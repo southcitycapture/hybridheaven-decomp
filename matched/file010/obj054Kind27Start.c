@@ -13,7 +13,7 @@ typedef struct {
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern u8 D_80217DE8[];
 extern f32 D_8021ADB0, D_8021ADB4, D_8021ADB8;
-extern u8 func_801FD110[];
+extern u8 obj054Kind27Destruct[];
 
 extern u8 D_8017AF90[];
 void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
@@ -62,5 +62,5 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   arg0->unkA6 = 0x16;
   v = arg0->unk24->unk30;
   func_8013E570(arg1[0], 0, v + 4, v + 8, v + 0xC);
-  arg0->unk8C = func_801FD110;
+  arg0->unk8C = obj054Kind27Destruct;
 }

@@ -24,8 +24,8 @@ typedef struct fileStreamBegin_Struct {
 } fileStreamBegin_Struct;
 extern fileStreamBegin_Struct D_800892B0;
 
-extern s32 func_800044FC(u16);
-extern s32 func_80004560(u16);
+extern s32 fileLoadAtHeapTopStep(u16);
+extern s32 fileLoadAllocStep(u16);
 extern s32 func_800045E8(u16);
 extern s32 fileFillTextures(u16, s32);
 extern s32 fileFillTexturesStep(u16, s32);
@@ -51,9 +51,9 @@ u16 fileEnsureLoaded(u16 arg0)
         }
         if (D_800892B0.unk42C0 == 1) {
             if (*((u8 *) &D_800892B0 + 0x42FF) != 0) {
-                D_800892B0.unk42C4 = func_800044FC(*id);
+                D_800892B0.unk42C4 = fileLoadAtHeapTopStep(*id);
             } else {
-                D_800892B0.unk42C4 = func_80004560(*id);
+                D_800892B0.unk42C4 = fileLoadAllocStep(*id);
             }
             if (D_800892B0.unk42C4 == 0) {
                 return 0;

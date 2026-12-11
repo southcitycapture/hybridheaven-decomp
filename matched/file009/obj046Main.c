@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern struct func_801C88BC_Fwd D_801E4048;
+extern struct playerStateSave_Fwd D_801E4048;
 extern s32 D_801E4054;
 extern s32 D_801E4058;
 extern s16 D_801E405C;

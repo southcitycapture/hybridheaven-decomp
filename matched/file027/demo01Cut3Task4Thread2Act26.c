@@ -10,10 +10,10 @@ typedef struct demo01Cut2Task4Thread2Act9_Struct0 {
     s16 unk12;
 } demo01Cut2Task4Thread2Act9_Struct0;
 #define OBJ ((demo01Cut2Task4Thread2Act9_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 0x24) + 0x2C)))
-extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern s32 func_801D271C(s32);
+extern void demoTimerStart(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern s32 demo01Actor32SetFaceAnim(s32);
 
 
 s32 demo01Cut3Task4Thread2Act26(s32 arg0, s32 arg1) {
@@ -26,14 +26,14 @@ s32 demo01Cut3Task4Thread2Act26(s32 arg0, s32 arg1) {
     if (D_801F4D08 == 1) goto c1;
     return 0x1A;
 c0:
-    func_801C0D04(4, 2);
-    func_801D271C(1);
+    demoTimerStart(4, 2);
+    demo01Actor32SetFaceAnim(1);
     D_801F4D08 = 1;
     goto end;
 c1:
-    if (func_801C0DE4(4, 2, time) != 0) {
-        func_801C0EB0(4, 2);
-        func_801D271C(0);
+    if (demoTimerElapsed(4, 2, time) != 0) {
+        demoTimerStop(4, 2);
+        demo01Actor32SetFaceAnim(0);
         return 0x1B;
     }
     p = OBJ;

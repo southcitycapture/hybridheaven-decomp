@@ -49,7 +49,7 @@ extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 extern void cam_operation1_selfview_init(void *, void *);
 extern struct cam_operation3_main_Struct1 *D_801BBCD0;
 extern u8 func_801E5010[];
-extern u8 func_80379970[];
+extern u8 playerDamageStart[];
 
 #define G_80118768 ((cam_operation2_init_Struct3 *) &D_801BBBF0)
 #define YAW_80118768 (*(s16 *) D_801BBB90)
@@ -68,7 +68,7 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
     if (G_80118768->unkEF0 & 0x1000) {
         arg0->unk24->unk22 = 1;
         camChangeToDefault((s32) arg0);
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
     if (!(G_80118768->unk9E & 4) || (D_801BBBF0.unk18E != 0) || !(arg0->unk30 & 4)) {

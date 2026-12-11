@@ -10,7 +10,7 @@ typedef struct {
     u8 unk90;
     u8 pad3[0x94 - 0x91];
     f32 unk94;
-} func_801D6AD0_Struct;
+} doorType12Idle_Struct;
 
 s32 func_8012C97C(u16, u16);
 s32 func_80133A24(s32);
@@ -18,7 +18,7 @@ void doorSetKind(void *, s32);
 extern u8 D_8018295A[];
 extern u8 D_8018295C[];
 
-void func_801D6AD0(func_801D6AD0_Struct *arg0, s32 arg1) {
+void doorType12Idle(doorType12Idle_Struct *arg0, s32 arg1) {
     if (((func_80133A24(5) != 0) && (func_80133A24(3) == 0)) || (func_80133A24(6) != 0)) {
         arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
     } else {
@@ -32,7 +32,7 @@ void func_801D6AD0(func_801D6AD0_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6BC4_Struct {
+struct doorType13Idle_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x74 - 0x38];
@@ -44,7 +44,7 @@ struct func_801D6BC4_Struct {
 };
 
 
-void func_801D6BC4(struct func_801D6BC4_Struct *arg0, s32 arg1) {
+void doorType13Idle(struct doorType13Idle_Struct *arg0, s32 arg1) {
     if (func_80133A24(3) != 0) {
         arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
     } else {
@@ -58,7 +58,7 @@ void func_801D6BC4(struct func_801D6BC4_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6C98_Struct {
+struct doorType15Idle_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x3C];
@@ -69,8 +69,8 @@ struct func_801D6C98_Struct {
 
 void func_8012D844(void *, s32, s32);
 
-void func_801D6C98(void *arg0, s32 arg1) {
-    struct func_801D6C98_Struct *s = arg0;
+void doorType15Idle(void *arg0, s32 arg1) {
+    struct doorType15Idle_Struct *s = arg0;
 
     if (func_80133A24(3) != 0) {
         s->unk74 = func_8012C97C(s->unk36, *(u16 *)(D_8018295A + s->unk90 * 0x14));
@@ -82,17 +82,17 @@ void func_801D6C98(void *arg0, s32 arg1) {
 }
 
 
-void func_801D6D48(void *arg0, s32 arg1) {
+void doorType16Idle(void *arg0, s32 arg1) {
     func_8012D844(arg0, 0x78, 1);
 }
 
 
-struct func_801D6D70_Struct {
+struct doorType65Idle_Struct {
     u8 pad0[0x91];
     u8 unk91;
 };
 
-void func_801D6D70(struct func_801D6D70_Struct *arg0, s32 arg1) {
+void doorType65Idle(struct doorType65Idle_Struct *arg0, s32 arg1) {
     if (arg0->unk91 & 0x40) {
         if (func_80133A24(0x11C) != 0) {
             arg0->unk91 = arg0->unk91 & 0xFFBF;
@@ -101,12 +101,12 @@ void func_801D6D70(struct func_801D6D70_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6DC4_Struct {
+struct doorType66Idle_Struct {
     u8 pad0[0x91];
     u8 unk91;
 };
 
-void func_801D6DC4(struct func_801D6DC4_Struct *arg0, s32 arg1) {
+void doorType66Idle(struct doorType66Idle_Struct *arg0, s32 arg1) {
     if (arg0->unk91 & 0x40) {
         if (func_80133A24(0x11D) != 0) {
             arg0->unk91 = arg0->unk91 & 0xFFBF;
@@ -115,12 +115,12 @@ void func_801D6DC4(struct func_801D6DC4_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6E18_Struct {
+struct doorType67Idle_Struct {
     u8 pad0[0x91];
     u8 unk91;
 };
 
-void func_801D6E18(struct func_801D6E18_Struct *arg0, s32 arg1) {
+void doorType67Idle(struct doorType67Idle_Struct *arg0, s32 arg1) {
     if (arg0->unk91 & 0x40) {
         if (func_80133A24(0x122) != 0) {
             arg0->unk91 = arg0->unk91 & 0xFFBF;
@@ -129,12 +129,12 @@ void func_801D6E18(struct func_801D6E18_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6E6C_Struct {
+struct doorType68Idle_Struct {
     u8 pad0[0x91];
     u8 unk91;
 };
 
-void func_801D6E6C(struct func_801D6E6C_Struct *arg0, s32 arg1) {
+void doorType68Idle(struct doorType68Idle_Struct *arg0, s32 arg1) {
     if (arg0->unk91 & 0x40) {
         if (func_80133A24(0x123) != 0) {
             arg0->unk91 = arg0->unk91 & 0xFFBF;
@@ -143,7 +143,7 @@ void func_801D6E6C(struct func_801D6E6C_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D6EC0_Inner {
+struct doorType32Approach_Inner {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -153,24 +153,24 @@ struct func_801D6EC0_Inner {
     f32 unk44;
 };
 
-struct func_801D6EC0_Outer {
+struct doorType32Approach_Outer {
     u8 pad[0x2C];
-    struct func_801D6EC0_Inner *unk2C;
+    struct doorType32Approach_Inner *unk2C;
 };
 
-struct func_801D6EC0_Obj {
+struct doorType32Approach_Obj {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
 };
 
-extern struct func_801D6EC0_Outer *D_801BBCD8;
+extern struct doorType32Approach_Outer *D_801BBCD8;
 extern u8 D_801E37B0[];
 
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-s32 func_801D6EC0(struct func_801D6EC0_Obj *arg0, s32 arg1) {
-    struct func_801D6EC0_Inner *temp_v0;
+s32 doorType32Approach(struct doorType32Approach_Obj *arg0, s32 arg1) {
+    struct doorType32Approach_Inner *temp_v0;
     f32 zero;
 
     zero = 0.0f;
@@ -182,7 +182,7 @@ s32 func_801D6EC0(struct func_801D6EC0_Obj *arg0, s32 arg1) {
 }
 
 
-struct func_801D6F80_Inner {
+struct doorType35Approach_Inner {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -192,12 +192,12 @@ struct func_801D6F80_Inner {
     f32 unk44;
 };
 
-struct func_801D6F80_Outer {
+struct doorType35Approach_Outer {
     u8 pad[0x2C];
-    struct func_801D6F80_Inner *unk2C;
+    struct doorType35Approach_Inner *unk2C;
 };
 
-struct func_801D6F80_Obj {
+struct doorType35Approach_Obj {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
@@ -206,8 +206,8 @@ struct func_801D6F80_Obj {
 extern u8 D_801E37F0[];
 
 
-s32 func_801D6F80(struct func_801D6F80_Obj *arg0, s32 arg1) {
-    struct func_801D6F80_Inner *temp_v0;
+s32 doorType35Approach(struct doorType35Approach_Obj *arg0, s32 arg1) {
+    struct doorType35Approach_Inner *temp_v0;
     f32 zero;
 
     zero = 0.0f;
@@ -219,28 +219,28 @@ s32 func_801D6F80(struct func_801D6F80_Obj *arg0, s32 arg1) {
 }
 
 
-extern s32 func_801FC720(u16, u16, s32);
+extern s32 musicTaskSet(u16, u16, s32);
 
-void func_801D7040(u8 *arg0, s32 arg1) {
+void doorType08Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FC720(0x69C, 1, 0);
+        musicTaskSet(0x69C, 1, 0);
     }
 }
 
 
 extern void sndPlay(s32 arg0);
 
-void func_801D7078(u8 *arg0, s32 arg1) {
+void doorType09Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
         sndPlay(0x1F7);
-        func_801FC720(0x69D, 2, 1);
+        musicTaskSet(0x69D, 2, 1);
     }
 }
 
 
 extern void func_800208C4(s32);
 
-void func_801D70BC(void *arg0, s32 arg1) {
+void doorType10Setup(void *arg0, s32 arg1) {
     if (((u8 *)arg0)[0x92] == 1) {
         func_800208C4(0x1B);
         sndPlay(0x69C);
@@ -251,7 +251,7 @@ void func_801D70BC(void *arg0, s32 arg1) {
 
 
 
-void func_801D7108(u8 *arg0, s32 arg1) {
+void doorType11Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x1B);
         return;
@@ -262,14 +262,14 @@ void func_801D7108(u8 *arg0, s32 arg1) {
 
 extern void func_80133980(s32 arg0);
 
-void func_801D714C(s32 arg0, s32 arg1) {
+void doorType15Setup(s32 arg0, s32 arg1) {
     func_80133980(7);
 }
 
 
 s32 func_801505AC(s32);
 
-void func_801D7174(s32 arg0, s32 arg1) {
+void doorType17Setup(s32 arg0, s32 arg1) {
     doorSetKind(func_801505AC(0), 0xD);
     doorSetKind(func_801505AC(1), 0xB);
     doorSetKind(func_801505AC(2), 0xA);
@@ -281,9 +281,9 @@ void func_801D7174(s32 arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D71E4_Struct;
+} doorType18Setup_Struct;
 
-void func_801D71E4(func_801D71E4_Struct *arg0, s32 arg1) {
+void doorType18Setup(doorType18Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x20);
     }
@@ -291,7 +291,7 @@ void func_801D71E4(func_801D71E4_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7218(u8 *arg0, s32 arg1) {
+void doorType19Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x21);
         return;
@@ -301,17 +301,17 @@ void func_801D7218(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D725C(u8 *arg0, s32 arg1) {
+void doorType20Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_801FC720(0x1F9, 3, 0);
+        musicTaskSet(0x1F9, 3, 0);
     }
 }
 
 
 
-void func_801D7294(u8 *arg0, s32 arg1) {
+void doorType21Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_801FC720(0x1F9, 3, 0);
+        musicTaskSet(0x1F9, 3, 0);
         func_800208C4(0x23);
     }
 }
@@ -321,9 +321,9 @@ void func_801D7294(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D72D4_Struct;
+} doorType22Setup_Struct;
 
-void func_801D72D4(func_801D72D4_Struct *arg0, s32 arg1) {
+void doorType22Setup(doorType22Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         func_800208C4(0x20);
     }
@@ -331,7 +331,7 @@ void func_801D72D4(func_801D72D4_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7308(s32 arg0, s32 arg1) {
+void doorType23Setup(s32 arg0, s32 arg1) {
     sndPlay(8);
 }
 
@@ -340,9 +340,9 @@ void func_801D7308(s32 arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7330_Struct;
+} doorType24Setup_Struct;
 
-void func_801D7330(func_801D7330_Struct *arg0, s32 arg1) {
+void doorType24Setup(doorType24Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x6BA);
     }
@@ -353,9 +353,9 @@ void func_801D7330(func_801D7330_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7364_Struct;
+} doorType25Setup_Struct;
 
-void func_801D7364(func_801D7364_Struct *arg0, s32 arg1) {
+void doorType25Setup(doorType25Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6BA);
     }
@@ -363,16 +363,16 @@ void func_801D7364(func_801D7364_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7398(u8 *arg0, s32 arg1) {
+void doorType26Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
         sndPlay(0x6BA);
-        func_801FC720(0x6AA, 2, 1);
+        musicTaskSet(0x6AA, 2, 1);
     }
 }
 
 
 
-void func_801D73DC(u8 *arg0, s32 arg1) {
+void doorType27Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x1E);
         return;
@@ -382,7 +382,7 @@ void func_801D73DC(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7420(u8 *arg0, s32 arg1) {
+void doorType28Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x21);
         return;
@@ -391,7 +391,7 @@ void func_801D7420(u8 *arg0, s32 arg1) {
 }
 
 
-struct func_801D7464_Struct {
+struct doorType29Setup_Struct {
     u8 pad0[0x91];
     u8 unk91;
     u8 pad1[0x9E - 0x92];
@@ -400,7 +400,7 @@ struct func_801D7464_Struct {
 
 extern u8 D_801BBCDC[];
 
-void func_801D7464(struct func_801D7464_Struct *arg0, s32 arg1) {
+void doorType29Setup(struct doorType29Setup_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 3) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
@@ -409,12 +409,12 @@ void func_801D7464(struct func_801D7464_Struct *arg0, s32 arg1) {
 }
 
 
-void func_801D74B0(void *arg0, s32 arg1) {
+void doorType31Setup(void *arg0, s32 arg1) {
     ((u8 *)arg0)[0x93] = 4;
 }
 
 
-struct func_801D74C0_Struct {
+struct doorType33Setup_Struct {
     u8 pad0[0x91];
     u8 unk91;
     u8 pad1[0x9E - 0x92];
@@ -422,7 +422,7 @@ struct func_801D74C0_Struct {
 };
 
 
-void func_801D74C0(struct func_801D74C0_Struct *arg0, s32 arg1) {
+void doorType33Setup(struct doorType33Setup_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 4) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
@@ -431,7 +431,7 @@ void func_801D74C0(struct func_801D74C0_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801D750C_Struct {
+struct doorType34Setup_Struct {
     u8 pad0[0x91];
     u8 unk91;
     u8 pad1[0x9E - 0x92];
@@ -439,7 +439,7 @@ struct func_801D750C_Struct {
 };
 
 
-void func_801D750C(struct func_801D750C_Struct *arg0, s32 arg1) {
+void doorType34Setup(struct doorType34Setup_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 4) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
@@ -452,9 +452,9 @@ void func_801D750C(struct func_801D750C_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7558_Struct;
+} doorType36Setup_Struct;
 
-void func_801D7558(func_801D7558_Struct *arg0, s32 arg1) {
+void doorType36Setup(doorType36Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x6BA);
     }
@@ -462,7 +462,7 @@ void func_801D7558(func_801D7558_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D758C(u8 *arg0, s32 arg1) {
+void doorType38Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x2A);
         return;
@@ -472,7 +472,7 @@ void func_801D758C(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D75D0(u8 *arg0, s32 arg1) {
+void doorType39Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x28);
         return;
@@ -482,7 +482,7 @@ void func_801D75D0(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7614(u8 *arg0, s32 arg1) {
+void doorType40Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x29);
         return;
@@ -492,7 +492,7 @@ void func_801D7614(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7658(u8 *arg0, s32 arg1) {
+void doorType41Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x2C);
         return;
@@ -501,14 +501,14 @@ void func_801D7658(u8 *arg0, s32 arg1) {
 }
 
 
-struct func_801D769C_Struct {
+struct doorType42Setup_Struct {
     u8 pad0[0x92];
     u8 unk92;
 };
 
 s32 roomGetStartRoom();
 
-void func_801D769C(struct func_801D769C_Struct *arg0, s32 arg1) {
+void doorType42Setup(struct doorType42Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         func_800208C4(0x27);
         func_800208C4(0x2C);
@@ -522,14 +522,14 @@ void func_801D769C(struct func_801D769C_Struct *arg0, s32 arg1) {
 }
 
 
-void func_801D770C(u8 *arg0, s32 arg1) {
+void doorType43Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] != 1) {
         func_800208C4(0x2E);
     }
 }
 
 
-void func_801D7740(u8 *arg0, s32 arg1) {
+void doorType37Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x30);
         return;
@@ -540,7 +540,7 @@ void func_801D7740(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D778C(u8 *arg0, s32 arg1) {
+void doorType44Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x2F);
         return;
@@ -549,7 +549,7 @@ void func_801D778C(u8 *arg0, s32 arg1) {
 }
 
 
-void func_801D77D0(u8 *arg0, s32 arg1) {
+void doorType45Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x27);
         func_800208C4(0x28);
@@ -561,12 +561,12 @@ void func_801D77D0(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7824(s32 arg0, s32 arg1) {
+void doorType46Setup(s32 arg0, s32 arg1) {
     func_80133980(112);
 }
 
 
-void func_801D784C(u8 *arg0, s32 arg1) {
+void doorType47Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x27);
         func_800208C4(0x28);
@@ -578,12 +578,12 @@ void func_801D784C(u8 *arg0, s32 arg1) {
 
 
 
-struct func_801D78A0_Struct {
+struct doorType48Setup_Struct {
     u8 pad0[0x92];
     u8 unk92;
 };
 
-void func_801D78A0(struct func_801D78A0_Struct *arg0, s32 arg1) {
+void doorType48Setup(struct doorType48Setup_Struct *arg0, s32 arg1) {
     func_80133980(0x79);
     if (arg0->unk92 == 1) {
         func_800208C4(0x30);
@@ -594,23 +594,23 @@ void func_801D78A0(struct func_801D78A0_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D78F4(s32 arg0, s32 arg1) {
+void doorType50Setup(s32 arg0, s32 arg1) {
     func_80133980(124);
 }
 
 
-extern void func_801FCBA8(s32);
+extern void musicPlayIfNotPlaying(s32);
 
-void func_801D791C(u8 *arg0, s32 arg1) {
+void doorType55Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x38);
+        musicPlayIfNotPlaying(0x38);
         return;
     }
-    func_801FCBA8(0x37);
+    musicPlayIfNotPlaying(0x37);
 }
 
 
-struct func_801D7960_Struct {
+struct doorType52Setup_Struct {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad1[0x9C - 0x93];
@@ -618,18 +618,18 @@ struct func_801D7960_Struct {
 };
 
 
-void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
+void doorType52Setup(struct doorType52Setup_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     if (arg0->unk92 == 1) {
         temp_v0 = arg0->unk9C;
         if ((temp_v0 == 0) || (temp_v0 == 7)) {
-            func_801FCBA8(0x39);
+            musicPlayIfNotPlaying(0x39);
         }
     } else {
         temp_v0 = arg0->unk9C;
         if ((temp_v0 == 0) || (temp_v0 == 7)) {
-            func_801FCBA8(0x38);
+            musicPlayIfNotPlaying(0x38);
         }
         sndPlay(0x17B);
     }
@@ -637,22 +637,22 @@ void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D79DC(u8 *arg0, s32 arg1) {
+void doorType56Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x39);
+        musicPlayIfNotPlaying(0x39);
         return;
     }
-    func_801FCBA8(0x3A);
+    musicPlayIfNotPlaying(0x3A);
 }
 
 
 
-void func_801D7A20(u8 *arg0, s32 arg1) {
+void doorType57Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x3B);
+        musicPlayIfNotPlaying(0x3B);
         return;
     }
-    func_801FCBA8(0x39);
+    musicPlayIfNotPlaying(0x39);
 }
 
 
@@ -660,9 +660,9 @@ void func_801D7A20(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7A64_Struct;
+} doorType53Setup_Struct;
 
-void func_801D7A64(func_801D7A64_Struct *arg0, s32 arg1) {
+void doorType53Setup(doorType53Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x17C);
     }
@@ -670,62 +670,62 @@ void func_801D7A64(func_801D7A64_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7A98(u8 *arg0, s32 arg1) {
+void doorType58Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x3C);
+        musicPlayIfNotPlaying(0x3C);
         return;
     }
-    func_801FCBA8(0x39);
+    musicPlayIfNotPlaying(0x39);
 }
 
 
 
-void func_801D7ADC(u8 *arg0, s32 arg1) {
+void doorType59Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x39);
+        musicPlayIfNotPlaying(0x39);
         return;
     }
-    func_801FCBA8(0x3C);
+    musicPlayIfNotPlaying(0x3C);
 }
 
 
 
-void func_801D7B20(u8 *arg0, s32 arg1) {
+void doorType60Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x3D);
+        musicPlayIfNotPlaying(0x3D);
         return;
     }
-    func_801FCBA8(0x39);
+    musicPlayIfNotPlaying(0x39);
 }
 
 
 
-void func_801D7B64(u8 *arg0, s32 arg1) {
+void doorType61Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x39);
+        musicPlayIfNotPlaying(0x39);
         return;
     }
-    func_801FCBA8(0x3D);
+    musicPlayIfNotPlaying(0x3D);
 }
 
 
 
-void func_801D7BA8(u8 *arg0, s32 arg1) {
+void doorType62Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x3F);
+        musicPlayIfNotPlaying(0x3F);
         return;
     }
-    func_801FCBA8(0x39);
+    musicPlayIfNotPlaying(0x39);
 }
 
 
 
-void func_801D7BEC(u8 *arg0, s32 arg1) {
+void doorType63Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FCBA8(0x40);
+        musicPlayIfNotPlaying(0x40);
         return;
     }
-    func_801FCBA8(0x3F);
+    musicPlayIfNotPlaying(0x3F);
 }
 
 
@@ -733,9 +733,9 @@ void func_801D7BEC(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7C30_Struct;
+} doorType64Setup_Struct;
 
-void func_801D7C30(func_801D7C30_Struct *arg0, s32 arg1) {
+void doorType64Setup(doorType64Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         func_800208C4(0x43);
     }
@@ -743,7 +743,7 @@ void func_801D7C30(func_801D7C30_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7C64(u8 *arg0, s32 arg1) {
+void doorType78Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x4E);
         return;
@@ -753,7 +753,7 @@ void func_801D7C64(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7CA8(u8 *arg0, s32 arg1) {
+void doorType79Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x4E);
         return;
@@ -763,7 +763,7 @@ void func_801D7CA8(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7CEC(u8 *arg0, s32 arg1) {
+void doorType80Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x50);
         return;
@@ -775,9 +775,9 @@ void func_801D7CEC(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7D30_Struct;
+} doorType75Setup_Struct;
 
-void func_801D7D30(func_801D7D30_Struct *arg0, s32 arg1) {
+void doorType75Setup(doorType75Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6B9);
         func_800208C4(0x53);
@@ -787,7 +787,7 @@ void func_801D7D30(func_801D7D30_Struct *arg0, s32 arg1) {
 }
 
 
-void func_801D7D7C(u8 *arg0, s32 arg1) {
+void doorType76Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] != 1) {
         sndPlay(0x6B9);
     }
@@ -798,9 +798,9 @@ void func_801D7D7C(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7DB0_Struct;
+} doorType77Setup_Struct;
 
-void func_801D7DB0(func_801D7DB0_Struct *arg0, s32 arg1) {
+void doorType77Setup(doorType77Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6B9);
     }
@@ -808,7 +808,7 @@ void func_801D7DB0(func_801D7DB0_Struct *arg0, s32 arg1) {
 
 
 
-void func_801D7DE4(u8 *arg0, s32 arg1) {
+void doorType81Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x52);
         return;
@@ -818,7 +818,7 @@ void func_801D7DE4(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7E28(u8 *arg0, s32 arg1) {
+void doorType82Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x50);
         return;
@@ -828,7 +828,7 @@ void func_801D7E28(u8 *arg0, s32 arg1) {
 
 
 extern void func_801339D0(s32);
-void func_801D7E6C(u8 *arg0, s32 arg1) {
+void doorType86Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] != 1) {
         func_801339D0(0x287);
     }
@@ -836,7 +836,7 @@ void func_801D7E6C(u8 *arg0, s32 arg1) {
 
 
 
-void func_801D7EA0(u8 *arg0, s32 arg1) {
+void doorType87Setup(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_800208C4(0x58);
         return;
@@ -849,19 +849,19 @@ void func_801D7EA0(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801D7EE4_Struct;
+} doorType88Setup_Struct;
 
-void func_801D7EE4(func_801D7EE4_Struct *arg0, s32 arg1) {
+void doorType88Setup(doorType88Setup_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         func_800208C4(0x59);
     }
 }
 
-#define D_80182954 D_80182954__func_801D7F18
-#define func_8001EAD0 func_8001EAD0__func_801D7F18
-#define func_8001EB64 func_8001EB64__func_801D7F18
-#define func_801C2F0C func_801C2F0C__func_801D7F18
-#define func_801C3B5C func_801C3B5C__func_801D7F18
+#define D_80182954 D_80182954__doorType15Open
+#define func_8001EAD0 func_8001EAD0__doorType15Open
+#define func_8001EB64 func_8001EB64__doorType15Open
+#define func_801C2F0C func_801C2F0C__doorType15Open
+#define func_801C3B5C func_801C3B5C__doorType15Open
 
 
 typedef struct {
@@ -869,7 +869,7 @@ typedef struct {
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D7F18_Struct14;
+} doorType15Open_Struct14;
 
 typedef struct {
     u8 pad0[4];
@@ -878,16 +878,16 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D7F18_Struct30;
+} doorType15Open_Struct30;
 
 typedef struct {
     u8 pad0[0x30];
-    func_801D7F18_Struct30 *unk30;
-} func_801D7F18_Struct24;
+    doorType15Open_Struct30 *unk30;
+} doorType15Open_Struct24;
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D7F18_Struct24 *unk24;
+    doorType15Open_Struct24 *unk24;
     u8 pad1[0x90 - 0x28];
     u8 unk90;
     u8 pad2[2];
@@ -895,37 +895,37 @@ typedef struct {
     f32 unk94;
     u8 pad3[0xA0 - 0x98];
     s16 unkA0;
-} func_801D7F18_Struct;
+} doorType15Open_Struct;
 
 typedef struct {
     s16 unk0;
     s32 unk4;
     f32 unk8;
     s16 unkC;
-} func_801D7F18_Arg;
+} doorType15Open_Arg;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 extern f32 D_80182954[];
-extern func_801D7F18_Struct14 B_8018294C[];
+extern doorType15Open_Struct14 B_8018294C[];
 
 #undef D_80182954
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_801C2F0C
 #undef func_801C3B5C
-#define B_8018294C B_8018294C__func_801D7F18_20a0dcac
-#define D_80182954 D_80182954__func_801D7F18_20a0dcac
-#define func_8001EAD0 func_8001EAD0__func_801D7F18_20a0dcac
-#define func_8001EB64 func_8001EB64__func_801D7F18_20a0dcac
-#define func_801C2F0C func_801C2F0C__func_801D7F18_20a0dcac
-#define func_801C3B5C func_801C3B5C__func_801D7F18_20a0dcac
-#define func_801D7F18_Arg func_801D7F18_Arg__func_801D7F18_20a0dcac
-#define func_801D7F18_Struct func_801D7F18_Struct__func_801D7F18_20a0dcac
-#define func_801D7F18_Struct14 func_801D7F18_Struct14__func_801D7F18_20a0dcac
-#define func_801D7F18_Struct24 func_801D7F18_Struct24__func_801D7F18_20a0dcac
-#define func_801D7F18_Struct30 func_801D7F18_Struct30__func_801D7F18_20a0dcac
+#define B_8018294C B_8018294C__doorType15Open_20a0dcac
+#define D_80182954 D_80182954__doorType15Open_20a0dcac
+#define func_8001EAD0 func_8001EAD0__doorType15Open_20a0dcac
+#define func_8001EB64 func_8001EB64__doorType15Open_20a0dcac
+#define func_801C2F0C func_801C2F0C__doorType15Open_20a0dcac
+#define func_801C3B5C func_801C3B5C__doorType15Open_20a0dcac
+#define doorType15Open_Arg doorType15Open_Arg__doorType15Open_20a0dcac
+#define doorType15Open_Struct doorType15Open_Struct__doorType15Open_20a0dcac
+#define doorType15Open_Struct14 doorType15Open_Struct14__doorType15Open_20a0dcac
+#define doorType15Open_Struct24 doorType15Open_Struct24__doorType15Open_20a0dcac
+#define doorType15Open_Struct30 doorType15Open_Struct30__doorType15Open_20a0dcac
 
 
 
@@ -934,7 +934,7 @@ typedef struct {
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D7F18_Struct14;
+} doorType15Open_Struct14;
 
 typedef struct {
     u8 pad0[4];
@@ -943,16 +943,16 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D7F18_Struct30;
+} doorType15Open_Struct30;
 
 typedef struct {
     u8 pad0[0x30];
-    func_801D7F18_Struct30 *unk30;
-} func_801D7F18_Struct24;
+    doorType15Open_Struct30 *unk30;
+} doorType15Open_Struct24;
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D7F18_Struct24 *unk24;
+    doorType15Open_Struct24 *unk24;
     u8 pad1[0x90 - 0x28];
     u8 unk90;
     u8 pad2[2];
@@ -960,33 +960,33 @@ typedef struct {
     f32 unk94;
     u8 pad3[0xA0 - 0x98];
     s16 unkA0;
-} func_801D7F18_Struct;
+} doorType15Open_Struct;
 
 typedef struct {
     s16 unk0;
     s32 unk4;
     f32 unk8;
     s16 unkC;
-} func_801D7F18_Arg;
+} doorType15Open_Arg;
 
 typedef struct {
     s32 unk0;
     s32 unk4;
-    func_801D7F18_Arg arg;
-} func_801D7F18_ArgBlock;
+    doorType15Open_Arg arg;
+} doorType15Open_ArgBlock;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 extern f32 D_80182954[];
-extern func_801D7F18_Struct14 B_8018294C[];
+extern doorType15Open_Struct14 B_8018294C[];
 
-s32 func_801D7F18(func_801D7F18_Struct *arg0, s32 arg1) {
+s32 doorType15Open(doorType15Open_Struct *arg0, s32 arg1) {
     s32 r;
-    func_801D7F18_Struct14 *p;
+    doorType15Open_Struct14 *p;
     u8 state;
     f32 g;
-    func_801D7F18_ArgBlock sp28;
+    doorType15Open_ArgBlock sp28;
 
     state = arg0->unk93;
     if (state == 1) goto case1;
@@ -1041,39 +1041,39 @@ end:
 #undef func_8001EB64
 #undef func_801C2F0C
 #undef func_801C3B5C
-#undef func_801D7F18_Arg
-#undef func_801D7F18_Struct
-#undef func_801D7F18_Struct14
-#undef func_801D7F18_Struct24
-#undef func_801D7F18_Struct30
-#define D_80182954 D_80182954__func_801D7F18
-#define func_8001EAD0 func_8001EAD0__func_801D7F18
-#define func_8001EB64 func_8001EB64__func_801D7F18
-#define func_801C2F0C func_801C2F0C__func_801D7F18
-#define func_801C3B5C func_801C3B5C__func_801D7F18
+#undef doorType15Open_Arg
+#undef doorType15Open_Struct
+#undef doorType15Open_Struct14
+#undef doorType15Open_Struct24
+#undef doorType15Open_Struct30
+#define D_80182954 D_80182954__doorType15Open
+#define func_8001EAD0 func_8001EAD0__doorType15Open
+#define func_8001EB64 func_8001EB64__doorType15Open
+#define func_801C2F0C func_801C2F0C__doorType15Open
+#define func_801C3B5C func_801C3B5C__doorType15Open
 #undef D_80182954
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_801C2F0C
 #undef func_801C3B5C
 
-#define D_8018294C D_8018294C__func_801D8250
-#define D_801BBBF0 D_801BBBF0__func_801D8250
-#define func_8001EAD0 func_8001EAD0__func_801D8250
-#define func_8001EB64 func_8001EB64__func_801D8250
-#define func_8012FE50 func_8012FE50__func_801D8250
-#define func_801C2F0C func_801C2F0C__func_801D8250
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D8250
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D8250
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D8250
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D8250
+#define D_8018294C D_8018294C__doorType23Open
+#define D_801BBBF0 D_801BBBF0__doorType23Open
+#define func_8001EAD0 func_8001EAD0__doorType23Open
+#define func_8001EB64 func_8001EB64__doorType23Open
+#define func_8012FE50 func_8012FE50__doorType23Open
+#define func_801C2F0C func_801C2F0C__doorType23Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType23Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType23Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType23Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType23Open
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1081,14 +1081,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1097,18 +1097,18 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C2F0C(u16, void *);
 
 
-typedef struct { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } func_801D8250_In;
-typedef struct { u8 pad0[0x30]; func_801D8250_In *unk30; } func_801D8250_Mid;
-typedef struct { u8 pad0[0x12]; s16 unk12; } func_801D8250_Sub;
-typedef struct { u8 pad0[0x24]; struct { u8 pad[0x30]; func_801D8250_Sub *unk30; } *unk24; u8 pad28[0x90-0x28]; u8 unk90; u8 pad91[2]; u8 unk93; f32 unk94; } func_801D8250_Obj;
-typedef struct { s16 a; s32 b; f32 c; s16 d; } func_801D8250_Loc;
+typedef struct { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } doorType23Open_In;
+typedef struct { u8 pad0[0x30]; doorType23Open_In *unk30; } doorType23Open_Mid;
+typedef struct { u8 pad0[0x12]; s16 unk12; } doorType23Open_Sub;
+typedef struct { u8 pad0[0x24]; struct { u8 pad[0x30]; doorType23Open_Sub *unk30; } *unk24; u8 pad28[0x90-0x28]; u8 unk90; u8 pad91[2]; u8 unk93; f32 unk94; } doorType23Open_Obj;
+typedef struct { s16 a; s32 b; f32 c; s16 d; } doorType23Open_Loc;
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 #undef D_8018294C
@@ -1117,32 +1117,32 @@ extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 #undef func_8001EB64
 #undef func_8012FE50
 #undef func_801C2F0C
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#define D_8018294C D_8018294C__func_801D8250_b6dfb412
-#define D_801BBBF0 D_801BBBF0__func_801D8250_b6dfb412
-#define func_8001EAD0 func_8001EAD0__func_801D8250_b6dfb412
-#define func_8001EB64 func_8001EB64__func_801D8250_b6dfb412
-#define func_8012FE50 func_8012FE50__func_801D8250_b6dfb412
-#define func_801C2F0C func_801C2F0C__func_801D8250_b6dfb412
-#define func_801D8250_In func_801D8250_In__func_801D8250_b6dfb412
-#define func_801D8250_Loc func_801D8250_Loc__func_801D8250_b6dfb412
-#define func_801D8250_Mid func_801D8250_Mid__func_801D8250_b6dfb412
-#define func_801D8250_Obj func_801D8250_Obj__func_801D8250_b6dfb412
-#define func_801D8250_Sub func_801D8250_Sub__func_801D8250_b6dfb412
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D8250_b6dfb412
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D8250_b6dfb412
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D8250_b6dfb412
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D8250_b6dfb412
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#define D_8018294C D_8018294C__doorType23Open_b6dfb412
+#define D_801BBBF0 D_801BBBF0__doorType23Open_b6dfb412
+#define func_8001EAD0 func_8001EAD0__doorType23Open_b6dfb412
+#define func_8001EB64 func_8001EB64__doorType23Open_b6dfb412
+#define func_8012FE50 func_8012FE50__doorType23Open_b6dfb412
+#define func_801C2F0C func_801C2F0C__doorType23Open_b6dfb412
+#define doorType23Open_In doorType23Open_In__doorType23Open_b6dfb412
+#define doorType23Open_Loc doorType23Open_Loc__doorType23Open_b6dfb412
+#define doorType23Open_Mid doorType23Open_Mid__doorType23Open_b6dfb412
+#define doorType23Open_Obj doorType23Open_Obj__doorType23Open_b6dfb412
+#define doorType23Open_Sub doorType23Open_Sub__doorType23Open_b6dfb412
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType23Open_b6dfb412
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType23Open_b6dfb412
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType23Open_b6dfb412
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType23Open_b6dfb412
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1150,14 +1150,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1166,22 +1166,22 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C2F0C(u16, void *);
 
 
-typedef struct { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } func_801D8250_In;
-typedef struct { u8 pad0[0x30]; func_801D8250_In *unk30; } func_801D8250_Mid;
-typedef struct { u8 pad0[0x12]; s16 unk12; } func_801D8250_Sub;
-typedef struct { u8 pad0[0x24]; struct { u8 pad[0x30]; func_801D8250_Sub *unk30; } *unk24; u8 pad28[0x90-0x28]; u8 unk90; u8 pad91[2]; u8 unk93; f32 unk94; } func_801D8250_Obj;
-typedef struct { s16 a; s32 b; f32 c; s16 d; u8 pad1[0x10]; } func_801D8250_Loc;
+typedef struct { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } doorType23Open_In;
+typedef struct { u8 pad0[0x30]; doorType23Open_In *unk30; } doorType23Open_Mid;
+typedef struct { u8 pad0[0x12]; s16 unk12; } doorType23Open_Sub;
+typedef struct { u8 pad0[0x24]; struct { u8 pad[0x30]; doorType23Open_Sub *unk30; } *unk24; u8 pad28[0x90-0x28]; u8 unk90; u8 pad91[2]; u8 unk93; f32 unk94; } doorType23Open_Obj;
+typedef struct { s16 a; s32 b; f32 c; s16 d; u8 pad1[0x10]; } doorType23Open_Loc;
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
-s32 func_801D8250(func_801D8250_Obj *arg0, func_801D8250_Mid **arg1) {
-    func_801D8250_Loc sp;
+s32 doorType23Open(doorType23Open_Obj *arg0, doorType23Open_Mid **arg1) {
+    doorType23Open_Loc sp;
     s32 hit;
 
     if (arg0->unk93 == 1) goto c1;
@@ -1219,51 +1219,51 @@ end:
 #undef func_8001EB64
 #undef func_8012FE50
 #undef func_801C2F0C
-#undef func_801D8250_In
-#undef func_801D8250_Loc
-#undef func_801D8250_Mid
-#undef func_801D8250_Obj
-#undef func_801D8250_Sub
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#define D_8018294C D_8018294C__func_801D8250
-#define D_801BBBF0 D_801BBBF0__func_801D8250
-#define func_8001EAD0 func_8001EAD0__func_801D8250
-#define func_8001EB64 func_8001EB64__func_801D8250
-#define func_8012FE50 func_8012FE50__func_801D8250
-#define func_801C2F0C func_801C2F0C__func_801D8250
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D8250
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D8250
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D8250
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D8250
+#undef doorType23Open_In
+#undef doorType23Open_Loc
+#undef doorType23Open_Mid
+#undef doorType23Open_Obj
+#undef doorType23Open_Sub
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#define D_8018294C D_8018294C__doorType23Open
+#define D_801BBBF0 D_801BBBF0__doorType23Open
+#define func_8001EAD0 func_8001EAD0__doorType23Open
+#define func_8001EB64 func_8001EB64__doorType23Open
+#define func_8012FE50 func_8012FE50__doorType23Open
+#define func_801C2F0C func_801C2F0C__doorType23Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType23Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType23Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType23Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType23Open
 #undef D_8018294C
 #undef D_801BBBF0
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8012FE50
 #undef func_801C2F0C
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
 
-#define D_8018294C D_8018294C__func_801D84F4
-#define D_801BBBF0 D_801BBBF0__func_801D84F4
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D84F4
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D84F4
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D84F4
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D84F4
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D84F4
-#define func_801FC830 func_801FC830__func_801D84F4
+#define D_8018294C D_8018294C__doorType31Open
+#define D_801BBBF0 D_801BBBF0__doorType31Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType31Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType31Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType31Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType31Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType31Open
+#define sndPlayAtRange sndPlayAtRange__doorType31Open
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1271,14 +1271,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1287,21 +1287,21 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
 
 
-typedef struct func_801D84F4_StructPos {
+typedef struct doorType31Open_StructPos {
     u8 pad[6];
     s16 x, y, z;
-} func_801D84F4_StructPos;
-typedef struct func_801D84F4_StructObj {
+} doorType31Open_StructPos;
+typedef struct doorType31Open_StructObj {
     u8 pad[0x38];
-    func_801D84F4_StructPos *pos;
+    doorType31Open_StructPos *pos;
     u8 pad3C[0x38];
     s32 unk74;
     u8 pad78[0x18];
@@ -1310,53 +1310,53 @@ typedef struct func_801D84F4_StructObj {
     u8 unk93;
     f32 unk94;
     s32 unk98;
-} func_801D84F4_StructObj;
-typedef struct func_801D84F4_StructTable {
+} doorType31Open_StructObj;
+typedef struct doorType31Open_StructTable {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_801D84F4_StructTable;
-extern void func_801FC830(f32, f32, f32, f32, s32);
-typedef struct func_801D84F4_StructGlobal {
+} doorType31Open_StructTable;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
+typedef struct doorType31Open_StructGlobal {
     u8 pad[0x434];
     u8 state;
-} func_801D84F4_StructGlobal;
+} doorType31Open_StructGlobal;
 
-#define TABLE ((func_801D84F4_StructTable *) D_8018294C)
-#define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
-#define STATEX (((func_801D84F4_StructGlobal *)state)->state)
+#define TABLE ((doorType31Open_StructTable *) D_8018294C)
+#define STATE (((doorType31Open_StructGlobal *)&D_801BBBF0)->state)
+#define STATEX (((doorType31Open_StructGlobal *)state)->state)
 
 #undef D_8018294C
 #undef D_801BBBF0
 #undef STATE
 #undef TABLE
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D84F4_d66dd2cf
-#define D_801BBBF0 D_801BBBF0__func_801D84F4_d66dd2cf
-#define func_801D84F4_StructGlobal func_801D84F4_StructGlobal__func_801D84F4_d66dd2cf
-#define func_801D84F4_StructObj func_801D84F4_StructObj__func_801D84F4_d66dd2cf
-#define func_801D84F4_StructPos func_801D84F4_StructPos__func_801D84F4_d66dd2cf
-#define func_801D84F4_StructTable func_801D84F4_StructTable__func_801D84F4_d66dd2cf
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D84F4_d66dd2cf
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D84F4_d66dd2cf
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D84F4_d66dd2cf
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D84F4_d66dd2cf
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D84F4_d66dd2cf
-#define func_801FC830 func_801FC830__func_801D84F4_d66dd2cf
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType31Open_d66dd2cf
+#define D_801BBBF0 D_801BBBF0__doorType31Open_d66dd2cf
+#define doorType31Open_StructGlobal doorType31Open_StructGlobal__doorType31Open_d66dd2cf
+#define doorType31Open_StructObj doorType31Open_StructObj__doorType31Open_d66dd2cf
+#define doorType31Open_StructPos doorType31Open_StructPos__doorType31Open_d66dd2cf
+#define doorType31Open_StructTable doorType31Open_StructTable__doorType31Open_d66dd2cf
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType31Open_d66dd2cf
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType31Open_d66dd2cf
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType31Open_d66dd2cf
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType31Open_d66dd2cf
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType31Open_d66dd2cf
+#define sndPlayAtRange sndPlayAtRange__doorType31Open_d66dd2cf
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1364,14 +1364,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1380,21 +1380,21 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
-extern void func_801FC830(f32, f32, f32, f32, s32);
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
-typedef struct func_801D84F4_StructPos {
+typedef struct doorType31Open_StructPos {
     u8 pad[6];
     s16 x, y, z;
-} func_801D84F4_StructPos;
-typedef struct func_801D84F4_StructObj {
+} doorType31Open_StructPos;
+typedef struct doorType31Open_StructObj {
     u8 pad[0x38];
-    func_801D84F4_StructPos *pos;
+    doorType31Open_StructPos *pos;
     u8 pad3C[0x38];
     s32 unk74;
     u8 pad78[0x18];
@@ -1403,28 +1403,28 @@ typedef struct func_801D84F4_StructObj {
     u8 unk93;
     f32 unk94;
     s32 unk98;
-} func_801D84F4_StructObj;
-typedef struct func_801D84F4_StructTable {
+} doorType31Open_StructObj;
+typedef struct doorType31Open_StructTable {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_801D84F4_StructTable;
-typedef struct func_801D84F4_StructGlobal {
+} doorType31Open_StructTable;
+typedef struct doorType31Open_StructGlobal {
     u8 pad[0x434];
     u8 state;
-} func_801D84F4_StructGlobal;
-#define TABLE ((func_801D84F4_StructTable *) D_8018294C)
-#define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
-#define entry ((func_801D84F4_StructTable *)state)
+} doorType31Open_StructGlobal;
+#define TABLE ((doorType31Open_StructTable *) D_8018294C)
+#define STATE (((doorType31Open_StructGlobal *)&D_801BBBF0)->state)
+#define entry ((doorType31Open_StructTable *)state)
 
-s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) {
+s32 doorType31Open(doorType31Open_StructObj *arg0, doorType32Open_Struct24 **arg1) {
     s32 state;
     s32 effect;
-    func_801D8948_Struct30 *p1;
-    func_801D8948_Struct30 *p2;
-    func_801D8948_Struct30 *p3;
+    doorType32Open_Struct30 *p1;
+    doorType32Open_Struct30 *p2;
+    doorType32Open_Struct30 *p3;
     f32 total;
     s32 one = 1;
 
@@ -1440,7 +1440,7 @@ s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) 
     arg0->unk98 = arg0->unk74;
     arg0->unk74 = 0;
     if ((effect = TABLE[arg0->unk90].unk12) != 0) {
-        func_801FC830((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
+        sndPlayAtRange((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
     }
     goto done;
 state1:
@@ -1493,38 +1493,38 @@ done:
 #undef entry
 #undef D_8018294C
 #undef D_801BBBF0
-#undef func_801D84F4_StructGlobal
-#undef func_801D84F4_StructObj
-#undef func_801D84F4_StructPos
-#undef func_801D84F4_StructTable
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D84F4
-#define D_801BBBF0 D_801BBBF0__func_801D84F4
-#define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
-#define TABLE ((func_801D84F4_StructTable *) D_8018294C)
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D84F4
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D84F4
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D84F4
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D84F4
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D84F4
-#define func_801FC830 func_801FC830__func_801D84F4
+#undef doorType31Open_StructGlobal
+#undef doorType31Open_StructObj
+#undef doorType31Open_StructPos
+#undef doorType31Open_StructTable
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType31Open
+#define D_801BBBF0 D_801BBBF0__doorType31Open
+#define STATE (((doorType31Open_StructGlobal *)&D_801BBBF0)->state)
+#define TABLE ((doorType31Open_StructTable *) D_8018294C)
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType31Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType31Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType31Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType31Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType31Open
+#define sndPlayAtRange sndPlayAtRange__doorType31Open
 #undef TABLE
 #undef STATE
 #undef STATEX
 #undef entry
 #undef D_8018294C
 #undef D_801BBBF0
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801FC830
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef sndPlayAtRange
 
 
 typedef struct {
@@ -1532,7 +1532,7 @@ typedef struct {
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
+} doorType32Open_Struct14;
 
 typedef struct {
     u8 pad0[4];
@@ -1541,40 +1541,40 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
 
 typedef struct {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[2];
     s16 unkA;
-} func_801D8948_Struct38;
+} doorType32Open_Struct38;
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D8948_Struct38 *unk38;
+    doorType32Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90;
     u8 pad3[2];
     u8 unk93;
     f32 unk94;
-} func_801D8948_Struct;
+} doorType32Open_Struct;
 
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1583,44 +1583,44 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
+} doorType32Open_StructBBF0;
 
 typedef struct {
     s16 unk0;
     s32 unk4;
     f32 unk8;
     s16 unkC;
-} func_801D8948_Arg;
+} doorType32Open_Arg;
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 doorWalkPlayerThrough(f32, f32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
-extern func_801D8948_Struct14 D_8018294C[];
+extern doorType32Open_Struct14 D_8018294C[];
 extern f32 D_80182954[];
-extern func_801D8948_StructBBF0 D_801BBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 extern u8 D_801E3994[];
 
-#define D_8018294C D_8018294C__func_801D8948
-#define D_801BBBF0 D_801BBBF0__func_801D8948
-#define func_801D8948_Arg func_801D8948_Arg__func_801D8948
-#define func_801D8948_Struct func_801D8948_Struct__func_801D8948
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D8948
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D8948
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D8948
-#define func_801D8948_Struct38 func_801D8948_Struct38__func_801D8948
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D8948
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D8948
-typedef struct func_801D8948_Struct_s func_801D8948_Struct;
-typedef struct func_801D8948_Struct38_s func_801D8948_Struct38;
+#define D_8018294C D_8018294C__doorType32Open
+#define D_801BBBF0 D_801BBBF0__doorType32Open
+#define doorType32Open_Arg doorType32Open_Arg__doorType32Open
+#define doorType32Open_Struct doorType32Open_Struct__doorType32Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType32Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType32Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType32Open
+#define doorType32Open_Struct38 doorType32Open_Struct38__doorType32Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType32Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType32Open
+typedef struct doorType32Open_Struct_s doorType32Open_Struct;
+typedef struct doorType32Open_Struct38_s doorType32Open_Struct38;
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1628,14 +1628,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1644,26 +1644,26 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
 
 
-struct func_801D8948_Struct38_s {
+struct doorType32Open_Struct38_s {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[2];
     s16 unkA;
 };
 
-struct func_801D8948_Struct_s {
+struct doorType32Open_Struct_s {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D8948_Struct38 *unk38;
+    doorType32Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90;
     u8 pad3[2];
@@ -1677,12 +1677,12 @@ typedef struct {
     f32 unk8;
     s16 unkC;
     f64 unk10;
-} func_801D8948_Arg;
+} doorType32Open_Arg;
 
-s32 func_801D8948(func_801D8948_Struct *arg0, s32 arg1) {
+s32 doorType32Open(doorType32Open_Struct *arg0, s32 arg1) {
     f32 t;
-    func_801D8948_Struct14 *e;
-    func_801D8948_Arg sp68;
+    doorType32Open_Struct14 *e;
+    doorType32Open_Arg sp68;
 
     if (arg0->unk93 == 1) goto c1;
     if (arg0->unk93 == 2) goto c2;
@@ -1733,34 +1733,34 @@ end:
 }
 #undef D_8018294C
 #undef D_801BBBF0
-#undef func_801D8948_Arg
-#undef func_801D8948_Struct
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_Struct38
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
+#undef doorType32Open_Arg
+#undef doorType32Open_Struct
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_Struct38
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
 
 
 extern u8 D_801E39D4[];
 
-#define D_8018294C D_8018294C__func_801D8D8C
-#define D_801BBBF0 D_801BBBF0__func_801D8D8C
-#define func_801D8948_Struct func_801D8948_Struct__func_801D8D8C
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D8D8C
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D8D8C
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D8D8C
-#define func_801D8948_Struct38 func_801D8948_Struct38__func_801D8D8C
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D8D8C
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D8D8C
+#define D_8018294C D_8018294C__doorType35Open
+#define D_801BBBF0 D_801BBBF0__doorType35Open
+#define doorType32Open_Struct doorType32Open_Struct__doorType35Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType35Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType35Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType35Open
+#define doorType32Open_Struct38 doorType32Open_Struct38__doorType35Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType35Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType35Open
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1768,14 +1768,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -1784,29 +1784,29 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
 typedef struct {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[2];
     s16 unkA;
-} func_801D8948_Struct38;
+} doorType32Open_Struct38;
 typedef struct {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D8948_Struct38 *unk38;
+    doorType32Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90;
     u8 pad3[2];
     u8 unk93;
     f32 unk94;
-} func_801D8948_Struct;
+} doorType32Open_Struct;
 
 
 
@@ -1817,12 +1817,12 @@ typedef struct {
     s16 unkC;
     s32 unk10;
     s32 unk14;
-} func_801D8D8C_StructArg;
+} doorType35Open_StructArg;
 
-s32 func_801D8D8C(func_801D8948_Struct *arg0, s32 arg1) {
+s32 doorType35Open(doorType32Open_Struct *arg0, s32 arg1) {
     f32 t;
-    func_801D8948_Struct14 *e;
-    func_801D8D8C_StructArg sp68;
+    doorType32Open_Struct14 *e;
+    doorType35Open_StructArg sp68;
 
     if (arg0->unk93 == 1) goto c1;
     if (arg0->unk93 == 2) goto c2;
@@ -1873,33 +1873,33 @@ end:
 }
 #undef D_8018294C
 #undef D_801BBBF0
-#undef func_801D8948_Struct
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_Struct38
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
+#undef doorType32Open_Struct
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_Struct38
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
 
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D8948_Struct38 *unk38;
+    doorType32Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 pad3;
     u8 unk93;
     f32 unk94;
-} func_801D91D0_Struct;
+} doorType48Open_Struct;
 extern void doorStartPassCamera(void *);
 
-s32 func_801D91D0(func_801D91D0_Struct *arg0, s32 arg1) {
+s32 doorType48Open(doorType48Open_Struct *arg0, s32 arg1) {
     s32 v;
     f32 t;
-    func_801D8948_Struct14 *p;
+    doorType32Open_Struct14 *p;
 
     if (arg0->unk93 == 1) goto c1;
     if (arg0->unk93 == 2) goto c2;
@@ -1957,20 +1957,20 @@ end:
 }
 
 
-struct func_801D95C0_C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801D95C0_B { u8 pad0[0x30]; struct func_801D95C0_C *unk30; };
-struct func_801D95C0_D { u8 pad0[6]; s16 unk6; u8 pad8[2]; s16 unkA; };
-struct func_801D95C0_Struct {
-    u8 pad0[0x24]; struct func_801D95C0_B *unk24;
-    u8 pad28[0xC]; u16 unk34; u16 unk36; struct func_801D95C0_D *unk38;
+struct doorType49Open_C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct doorType49Open_B { u8 pad0[0x30]; struct doorType49Open_C *unk30; };
+struct doorType49Open_D { u8 pad0[6]; s16 unk6; u8 pad8[2]; s16 unkA; };
+struct doorType49Open_Struct {
+    u8 pad0[0x24]; struct doorType49Open_B *unk24;
+    u8 pad28[0xC]; u16 unk34; u16 unk36; struct doorType49Open_D *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90; u8 unk91; u8 pad92; u8 unk93; f32 unk94; s32 unk98;
 };
 extern s32 doorIsPlayerTarget(void *);
 extern void func_801C3B7C(s32);
 
-s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
-    func_801D8948_Struct14 *e;
+s32 doorType49Open(struct doorType49Open_Struct *arg0, s32 arg1) {
+    doorType32Open_Struct14 *e;
     f32 t;
 
     if (func_80133A24(0x7F) != 0) {
@@ -2027,23 +2027,23 @@ end:
     return 1;
 }
 
-#define D_8018294C D_8018294C__func_801D996C
-#define D_801BBBF0 D_801BBBF0__func_801D996C
-#define func_801C3044 func_801C3044__func_801D996C
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D996C
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D996C
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D996C
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D996C
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D996C
-#define func_801DA304_StructTable func_801DA304_StructTable__func_801D996C
-#define func_801FC830 func_801FC830__func_801D996C
+#define D_8018294C D_8018294C__doorType53Open
+#define D_801BBBF0 D_801BBBF0__doorType53Open
+#define func_801C3044 func_801C3044__doorType53Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType53Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType53Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType53Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType53Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType53Open
+#define doorType84Open_StructTable doorType84Open_StructTable__doorType53Open
+#define sndPlayAtRange sndPlayAtRange__doorType53Open
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -2051,14 +2051,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -2067,67 +2067,67 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
-typedef struct func_801DA304_StructTable {
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
+typedef struct doorType84Open_StructTable {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_801DA304_StructTable;
-extern void func_801FC830(f32, f32, f32, f32, s32);
+} doorType84Open_StructTable;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
 typedef struct {
     u8 pad0[6];
     s16 unk6, unk8, unkA;
-} func_801D996C_Struct38;
+} doorType53Open_Struct38;
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D996C_Struct38 *unk38;
+    doorType53Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90, pad3, unk92, unk93;
     f32 unk94;
-} func_801D996C_Struct;
+} doorType53Open_Struct;
 extern s32 func_801C3044(s32, void *);
 
 #undef D_8018294C
 #undef D_801BBBF0
 #undef func_801C3044
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801DA304_StructTable
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D996C_323ce5cf
-#define D_801BBBF0 D_801BBBF0__func_801D996C_323ce5cf
-#define func_801C3044 func_801C3044__func_801D996C_323ce5cf
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D996C_323ce5cf
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D996C_323ce5cf
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D996C_323ce5cf
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D996C_323ce5cf
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D996C_323ce5cf
-#define func_801D996C_Struct func_801D996C_Struct__func_801D996C_323ce5cf
-#define func_801D996C_Struct38 func_801D996C_Struct38__func_801D996C_323ce5cf
-#define func_801DA304_StructTable func_801DA304_StructTable__func_801D996C_323ce5cf
-#define func_801FC830 func_801FC830__func_801D996C_323ce5cf
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef doorType84Open_StructTable
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType53Open_323ce5cf
+#define D_801BBBF0 D_801BBBF0__doorType53Open_323ce5cf
+#define func_801C3044 func_801C3044__doorType53Open_323ce5cf
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType53Open_323ce5cf
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType53Open_323ce5cf
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType53Open_323ce5cf
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType53Open_323ce5cf
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType53Open_323ce5cf
+#define doorType53Open_Struct doorType53Open_Struct__doorType53Open_323ce5cf
+#define doorType53Open_Struct38 doorType53Open_Struct38__doorType53Open_323ce5cf
+#define doorType84Open_StructTable doorType84Open_StructTable__doorType53Open_323ce5cf
+#define sndPlayAtRange sndPlayAtRange__doorType53Open_323ce5cf
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -2135,14 +2135,14 @@ typedef struct {
     f32 unkC;
     u8 pad1[2];
     s16 unk12;
-} func_801D8948_Struct30;
+} doorType32Open_Struct30;
 typedef struct {
     u8 pad0[0x2C];
-    func_801D8948_Struct30 *unk2C;
-} func_801D8948_StructE0;
+    doorType32Open_Struct30 *unk2C;
+} doorType32Open_StructE0;
 typedef struct {
     u8 pad0[0xE0];
-    func_801D8948_StructE0 *unkE0;
+    doorType32Open_StructE0 *unkE0;
     u8 pad1[0x198 - 0xE4];
     f32 unk198;
     u8 pad2[4];
@@ -2151,50 +2151,50 @@ typedef struct {
     f32 unk328;
     f32 unk32C;
     f32 unk330;
-} func_801D8948_StructBBF0;
-extern func_801D8948_StructBBF0 D_801BBBF0;
+} doorType32Open_StructBBF0;
+extern doorType32Open_StructBBF0 D_801BBBF0;
 typedef struct {
     u8 pad0[0x30];
-    func_801D8948_Struct30 *unk30;
-} func_801D8948_Struct24;
-typedef struct func_801DA304_StructTable {
+    doorType32Open_Struct30 *unk30;
+} doorType32Open_Struct24;
+typedef struct doorType84Open_StructTable {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_801DA304_StructTable;
-extern void func_801FC830(f32, f32, f32, f32, s32);
+} doorType84Open_StructTable;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
 typedef struct {
     u8 pad0[6];
     s16 unk6, unk8, unkA;
-} func_801D996C_Struct38;
+} doorType53Open_Struct38;
 
 typedef struct {
     u8 pad0[0x24];
-    func_801D8948_Struct24 *unk24;
+    doorType32Open_Struct24 *unk24;
     u8 pad1[0x38 - 0x28];
-    func_801D996C_Struct38 *unk38;
+    doorType53Open_Struct38 *unk38;
     u8 pad2[0x90 - 0x3C];
     u8 unk90, pad3, unk92, unk93;
     f32 unk94;
-} func_801D996C_Struct;
+} doorType53Open_Struct;
 extern s32 func_801C3044();
 
-u32 func_801D996C(func_801D996C_Struct *arg0, s32 arg1) {
+u32 doorType53Open(doorType53Open_Struct *arg0, s32 arg1) {
     s32 id;
     u16 sw;
     s32 st;
     f32 v;
-    func_801D8948_Struct14 *speed;
+    doorType32Open_Struct14 *speed;
     f32 sinValue;
-    func_801D8948_Struct14 *entry;
-    func_801D8948_Struct14 *entry3;
+    doorType32Open_Struct14 *entry;
+    doorType32Open_Struct14 *entry3;
     s32 effect;
     f64 product;
-    func_801D8948_Struct30 *pos;
+    doorType32Open_Struct30 *pos;
 
     st = arg0->unk93;
     if (st == 1) goto c1;
@@ -2222,19 +2222,19 @@ c2:
         if (arg0->unk92 == 1) {
             arg0->unk93 = 3;
             arg0->unk94 = 0.0f;
-            id = ((func_801DA304_StructTable *)D_8018294C)[arg0->unk90].unk12;
+            id = ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12;
             sw = id;
-            if (((func_801DA304_StructTable *)D_8018294C)[arg0->unk90].unk12 == 0) goto end;
-            if ((effect = ((func_801DA304_StructTable *)D_8018294C)[arg0->unk90].unk12) != 0x127) goto effect_other;
+            if (((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12 == 0) goto end;
+            if ((effect = ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12) != 0x127) goto effect_other;
             sw = 0x21D;
-            func_801FC830((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, sw);
+            sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, sw);
             return 1;
 effect_other:
             if (effect != 0x128) goto effect_default;
-            func_801FC830((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x21E);
+            sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x21E);
             return 1;
 effect_default:
-            func_801FC830((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, ((func_801DA304_StructTable *)D_8018294C)[arg0->unk90].unk12);
+            sndPlayAtRange((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12);
             return 1;
         }
         arg0->unk24->unk30->unk4 = (f32)arg0->unk38->unk6 / 10.0;
@@ -2252,7 +2252,7 @@ c3:
     st = (s32)arg0->unk24->unk30;
     product = (f64)sinValue;
     product *= (f64)D_8018294C[arg0->unk90].unk8;
-    ((func_801D8948_Struct30 *)st)->unkC += product + product;
+    ((doorType32Open_Struct30 *)st)->unkC += product + product;
     speed = &D_8018294C[arg0->unk90];
     entry3 = &D_8018294C[arg0->unk90];
     if ((arg0->unk94 = (f64)arg0->unk94 + speed->unk8 * 2.0) >= (f32)(u32)entry3->unk6) {
@@ -2266,98 +2266,98 @@ end:
 #undef D_8018294C
 #undef D_801BBBF0
 #undef func_801C3044
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801D996C_Struct
-#undef func_801D996C_Struct38
-#undef func_801DA304_StructTable
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D996C
-#define D_801BBBF0 D_801BBBF0__func_801D996C
-#define func_801C3044 func_801C3044__func_801D996C
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D996C
-#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D996C
-#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D996C
-#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D996C
-#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D996C
-#define func_801DA304_StructTable func_801DA304_StructTable__func_801D996C
-#define func_801FC830 func_801FC830__func_801D996C
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef doorType53Open_Struct
+#undef doorType53Open_Struct38
+#undef doorType84Open_StructTable
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType53Open
+#define D_801BBBF0 D_801BBBF0__doorType53Open
+#define func_801C3044 func_801C3044__doorType53Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType53Open
+#define doorType32Open_Struct24 doorType32Open_Struct24__doorType53Open
+#define doorType32Open_Struct30 doorType32Open_Struct30__doorType53Open
+#define doorType32Open_StructBBF0 doorType32Open_StructBBF0__doorType53Open
+#define doorType32Open_StructE0 doorType32Open_StructE0__doorType53Open
+#define doorType84Open_StructTable doorType84Open_StructTable__doorType53Open
+#define sndPlayAtRange sndPlayAtRange__doorType53Open
 #undef D_8018294C
 #undef D_801BBBF0
 #undef func_801C3044
-#undef func_801D8948_Struct14
-#undef func_801D8948_Struct24
-#undef func_801D8948_Struct30
-#undef func_801D8948_StructBBF0
-#undef func_801D8948_StructE0
-#undef func_801DA304_StructTable
-#undef func_801FC830
+#undef doorType32Open_Struct14
+#undef doorType32Open_Struct24
+#undef doorType32Open_Struct30
+#undef doorType32Open_StructBBF0
+#undef doorType32Open_StructE0
+#undef doorType84Open_StructTable
+#undef sndPlayAtRange
 
-#define D_8018294C D_8018294C__func_801D9F00
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D9F00
-#define func_801FC830 func_801FC830__func_801D9F00
+#define D_8018294C D_8018294C__doorType73Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType73Open
+#define sndPlayAtRange sndPlayAtRange__doorType73Open
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
 
 
-typedef struct func_801D9F00_StructPos { u8 pad[8]; f32 y; } func_801D9F00_StructPos;
-typedef struct func_801D9F00_StructLink { u8 pad[0x30]; func_801D9F00_StructPos *pos; } func_801D9F00_StructLink;
-typedef struct func_801D9F00_StructCoords { u8 pad[6]; s16 x, y, z; } func_801D9F00_StructCoords;
-typedef struct func_801D9F00_Struct {
-    u8 pad[0x24]; func_801D9F00_StructLink *link;
-    u8 pad28[0xE]; u16 id; func_801D9F00_StructCoords *coords;
+typedef struct doorType73Open_StructPos { u8 pad[8]; f32 y; } doorType73Open_StructPos;
+typedef struct doorType73Open_StructLink { u8 pad[0x30]; doorType73Open_StructPos *pos; } doorType73Open_StructLink;
+typedef struct doorType73Open_StructCoords { u8 pad[6]; s16 x, y, z; } doorType73Open_StructCoords;
+typedef struct doorType73Open_Struct {
+    u8 pad[0x24]; doorType73Open_StructLink *link;
+    u8 pad28[0xE]; u16 id; doorType73Open_StructCoords *coords;
     u8 pad3C[0x54]; u8 kind, flag, pad92, state; f32 timer; s32 handle;
-} func_801D9F00_Struct;
-typedef struct func_801D9F00_StructEntry {
+} doorType73Open_Struct;
+typedef struct doorType73Open_StructEntry {
     u8 pad[6]; u16 limit; f32 speed; u8 padC[2]; u16 anim; u8 pad10[2]; u16 effect;
-} func_801D9F00_StructEntry;
-extern void func_801FC830(f32, f32, f32, f32, s32);
+} doorType73Open_StructEntry;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 #undef D_8018294C
-#undef func_801D8948_Struct14
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D9F00_2b432416
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D9F00_2b432416
-#define func_801D9F00_Struct func_801D9F00_Struct__func_801D9F00_2b432416
-#define func_801D9F00_StructCoords func_801D9F00_StructCoords__func_801D9F00_2b432416
-#define func_801D9F00_StructEntry func_801D9F00_StructEntry__func_801D9F00_2b432416
-#define func_801D9F00_StructLink func_801D9F00_StructLink__func_801D9F00_2b432416
-#define func_801FC830 func_801FC830__func_801D9F00_2b432416
+#undef doorType32Open_Struct14
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType73Open_2b432416
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType73Open_2b432416
+#define doorType73Open_Struct doorType73Open_Struct__doorType73Open_2b432416
+#define doorType73Open_StructCoords doorType73Open_StructCoords__doorType73Open_2b432416
+#define doorType73Open_StructEntry doorType73Open_StructEntry__doorType73Open_2b432416
+#define doorType73Open_StructLink doorType73Open_StructLink__doorType73Open_2b432416
+#define sndPlayAtRange sndPlayAtRange__doorType73Open_2b432416
 typedef struct {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 pad1[0x14 - 0xC];
-} func_801D8948_Struct14;
-extern func_801D8948_Struct14 D_8018294C[];
-extern void func_801FC830(f32, f32, f32, f32, s32);
+} doorType32Open_Struct14;
+extern doorType32Open_Struct14 D_8018294C[];
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
-typedef struct { u8 pad[6]; s16 x, y, z; } func_801D9F00_StructCoords;
-typedef struct { u8 pad[0x30]; f32 *position; } func_801D9F00_StructLink;
+typedef struct { u8 pad[6]; s16 x, y, z; } doorType73Open_StructCoords;
+typedef struct { u8 pad[0x30]; f32 *position; } doorType73Open_StructLink;
 typedef struct {
-    u8 pad[0x24]; func_801D9F00_StructLink *link;
-    u8 pad28[0xE]; u16 id; func_801D9F00_StructCoords *coords;
+    u8 pad[0x24]; doorType73Open_StructLink *link;
+    u8 pad28[0xE]; u16 id; doorType73Open_StructCoords *coords;
     u8 pad3C[0x54]; u8 kind, flag, pad92, state; f32 timer; s32 handle;
-} func_801D9F00_Struct;
+} doorType73Open_Struct;
 typedef struct {
     u8 pad[6]; u16 limit; f32 speed; u8 padC[2]; u16 anim; u8 pad10[2]; u16 effect;
-} func_801D9F00_StructEntry;
-#define SETTINGS ((func_801D9F00_StructEntry *)D_8018294C)
+} doorType73Open_StructEntry;
+#define SETTINGS ((doorType73Open_StructEntry *)D_8018294C)
 
-s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
+s32 doorType73Open(doorType73Open_Struct *arg0, s32 arg1)
 {
     s32 effect;
-    func_801D8948_Struct14 *setting;
-    func_801D9F00_StructCoords *coords;
+    doorType32Open_Struct14 *setting;
+    doorType73Open_StructCoords *coords;
     f32 *pos;
     f32 value;
     const u8 *movementKind;
@@ -2382,7 +2382,7 @@ state0:
         effect = SETTINGS[arg0->kind].effect;
         if (effect != 0) {
             coords = arg0->coords;
-            func_801FC830((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
+            sndPlayAtRange((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
         }
         if (arg0->kind == 0x65) {
             func_80133980(0x141);
@@ -2408,7 +2408,7 @@ state2:
         effect = SETTINGS[arg0->kind].effect;
         if (effect != 0) {
             coords = arg0->coords;
-            func_801FC830((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
+            sndPlayAtRange((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
         }
     }
     goto done;
@@ -2428,28 +2428,28 @@ done:
 }
 #undef SETTINGS
 #undef D_8018294C
-#undef func_801D8948_Struct14
-#undef func_801D9F00_Struct
-#undef func_801D9F00_StructCoords
-#undef func_801D9F00_StructEntry
-#undef func_801D9F00_StructLink
-#undef func_801FC830
-#define D_8018294C D_8018294C__func_801D9F00
-#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D9F00
-#define func_801FC830 func_801FC830__func_801D9F00
+#undef doorType32Open_Struct14
+#undef doorType73Open_Struct
+#undef doorType73Open_StructCoords
+#undef doorType73Open_StructEntry
+#undef doorType73Open_StructLink
+#undef sndPlayAtRange
+#define D_8018294C D_8018294C__doorType73Open
+#define doorType32Open_Struct14 doorType32Open_Struct14__doorType73Open
+#define sndPlayAtRange sndPlayAtRange__doorType73Open
 #undef D_8018294C
-#undef func_801D8948_Struct14
-#undef func_801FC830
+#undef doorType32Open_Struct14
+#undef sndPlayAtRange
 
-#define func_801FC830 func_801FC830__func_801DA304
+#define sndPlayAtRange sndPlayAtRange__doorType84Open
 
-typedef struct func_801DA304_StructPos {
+typedef struct doorType84Open_StructPos {
     u8 pad[6];
     s16 x, y, z;
-} func_801DA304_StructPos;
-typedef struct func_801DA304_StructObj {
+} doorType84Open_StructPos;
+typedef struct doorType84Open_StructObj {
     u8 pad[0x38];
-    func_801DA304_StructPos *unk38;
+    doorType84Open_StructPos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 pad91[2];
@@ -2457,23 +2457,23 @@ typedef struct func_801DA304_StructObj {
     f32 unk94;
     u8 pad98[4];
     u8 unk9C;
-} func_801DA304_StructObj;
-typedef struct func_801DA304_StructTable {
+} doorType84Open_StructObj;
+typedef struct doorType84Open_StructTable {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_801DA304_StructTable;
-extern void func_801FC830(f32, f32, f32, f32, s32);
+} doorType84Open_StructTable;
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
-s32 func_801DA304(func_801DA304_StructObj *arg0, func_801D8948_Struct24 **arg1) {
+s32 doorType84Open(doorType84Open_StructObj *arg0, doorType32Open_Struct24 **arg1) {
     u8 state;
     u32 effect;
-    func_801DA304_StructPos *pos;
-    func_801D8948_Struct30 *p;
-    func_801D8948_Struct30 *p1;
-    func_801D8948_Struct30 *p2;
+    doorType84Open_StructPos *pos;
+    doorType32Open_Struct30 *p;
+    doorType32Open_Struct30 *p1;
+    doorType32Open_Struct30 *p2;
     f32 value;
 
     state = arg0->unk93;
@@ -2503,10 +2503,10 @@ s32 func_801DA304(func_801DA304_StructObj *arg0, func_801D8948_Struct24 **arg1) 
     state1:
     {
         if (arg0->unk94 == 0.0f) {
-            effect = ((func_801DA304_StructTable *)D_8018294C)[arg0->unk90].unk12;
+            effect = ((doorType84Open_StructTable *)D_8018294C)[arg0->unk90].unk12;
             if (effect != 0) {
                 pos = arg0->unk38;
-                func_801FC830((f32)pos->x / 10.0, (f32)pos->y / 10.0, (f32)pos->z / 10.0, 500.0f, effect);
+                sndPlayAtRange((f32)pos->x / 10.0, (f32)pos->y / 10.0, (f32)pos->z / 10.0, 500.0f, effect);
             }
         }
         p = arg1[0]->unk30;
@@ -2515,10 +2515,10 @@ s32 func_801DA304(func_801DA304_StructObj *arg0, func_801D8948_Struct24 **arg1) 
         p1->unk8 += (2.0 * (f64)D_8018294C[arg0->unk90].unk8) / 3.0;
         p2 = arg1[2]->unk30;
         p2->unk8 += (f64)D_8018294C[arg0->unk90].unk8;
-        effect = (u32)&((func_801DA304_StructTable *)D_8018294C)[arg0->unk90];
-        value = (f64)arg0->unk94 + (f64)((func_801DA304_StructTable *)effect)->unk8;
+        effect = (u32)&((doorType84Open_StructTable *)D_8018294C)[arg0->unk90];
+        value = (f64)arg0->unk94 + (f64)((doorType84Open_StructTable *)effect)->unk8;
         arg0->unk94 = value;
-        if ((f32)(u32)((func_801DA304_StructTable *)effect)->unk6 <= value) {
+        if ((f32)(u32)((doorType84Open_StructTable *)effect)->unk6 <= value) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -2526,35 +2526,35 @@ s32 func_801DA304(func_801DA304_StructObj *arg0, func_801D8948_Struct24 **arg1) 
     done:
     return 1;
 }
-#undef func_801FC830
+#undef sndPlayAtRange
 
 
 
-void func_801DA758(u8 *arg0, s32 arg1) {
+void doorType08AfterOpen(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_801FC720(0x69D, 1, 0);
+        musicTaskSet(0x69D, 1, 0);
     }
 }
 
 
 
-void func_801DA790(u8 *arg0, s32 arg1) {
+void doorType09AfterOpen(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FC720(0x6B3, 1, 0);
+        musicTaskSet(0x6B3, 1, 0);
     }
 }
 
 
 
-void func_801DA7C8(u8 *arg0, s32 arg1) {
+void doorType10AfterOpen(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_801FC720(0x69D, 1, 0);
+        musicTaskSet(0x69D, 1, 0);
     }
 }
 
 
 
-void func_801DA800(s32 arg0, s32 arg1) {
+void doorType12AfterOpen(s32 arg0, s32 arg1) {
     if (func_80133A24(5) == 0) {
         func_80133980(5);
         return;
@@ -2566,9 +2566,9 @@ void func_801DA800(s32 arg0, s32 arg1) {
 
 
 
-void func_801DA858(u8 *arg0, s32 arg1) {
+void doorType20AfterOpen(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
-        func_801FC720(0x6B4, 1, 0);
+        musicTaskSet(0x6B4, 1, 0);
     }
 }
 
@@ -2577,9 +2577,9 @@ void func_801DA858(u8 *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DA890_Struct;
+} doorType24AfterOpen_Struct;
 
-void func_801DA890(func_801DA890_Struct *arg0, s32 arg1) {
+void doorType24AfterOpen(doorType24AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6AB);
     }
@@ -2590,9 +2590,9 @@ void func_801DA890(func_801DA890_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DA8C4_Struct;
+} doorType25AfterOpen_Struct;
 
-void func_801DA8C4(func_801DA8C4_Struct *arg0, s32 arg1) {
+void doorType25AfterOpen(doorType25AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x6AB);
     }
@@ -2603,9 +2603,9 @@ void func_801DA8C4(func_801DA8C4_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DA8F8_Struct;
+} doorType26AfterOpen_Struct;
 
-void func_801DA8F8(func_801DA8F8_Struct *arg0, s32 arg1) {
+void doorType26AfterOpen(doorType26AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6AB);
     }
@@ -2613,7 +2613,7 @@ void func_801DA8F8(func_801DA8F8_Struct *arg0, s32 arg1) {
 
 
 
-void func_801DA92C(s32 arg0, s32 arg1) {
+void doorType30AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(70);
 }
 
@@ -2622,9 +2622,9 @@ void func_801DA92C(s32 arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DA954_Struct;
+} doorType36AfterOpen_Struct;
 
-void func_801DA954(func_801DA954_Struct *arg0, s32 arg1) {
+void doorType36AfterOpen(doorType36AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x6AB);
     }
@@ -2632,7 +2632,7 @@ void func_801DA954(func_801DA954_Struct *arg0, s32 arg1) {
 
 
 
-void func_801DA988(s32 arg0, s32 arg1) {
+void doorType46AfterOpen(s32 arg0, s32 arg1) {
     if (func_80133A24(0x72) == 0) {
         func_80133980(0x71);
     }
@@ -2640,13 +2640,13 @@ void func_801DA988(s32 arg0, s32 arg1) {
 
 
 
-void func_801DA9C0(s32 arg0, s32 arg1) {
+void doorType48AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(122);
 }
 
 
 
-void func_801DA9E8(s32 arg0, s32 arg1) {
+void doorType50AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(125);
 }
 
@@ -2655,9 +2655,9 @@ void func_801DA9E8(s32 arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DAA10_Struct;
+} doorType52AfterOpen_Struct;
 
-void func_801DAA10(func_801DAA10_Struct *arg0, s32 arg1) {
+void doorType52AfterOpen(doorType52AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x65B);
     }
@@ -2668,9 +2668,9 @@ void func_801DAA10(func_801DAA10_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DAA44_Struct;
+} doorType53AfterOpen_Struct;
 
-void func_801DAA44(func_801DAA44_Struct *arg0, s32 arg1) {
+void doorType53AfterOpen(doorType53AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x65B);
     }
@@ -2678,25 +2678,25 @@ void func_801DAA44(func_801DAA44_Struct *arg0, s32 arg1) {
 
 
 
-void func_801DAA78(s32 arg0, s32 arg1) {
+void doorType69AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(301);
 }
 
 
 
-void func_801DAAA0(s32 arg0, s32 arg1) {
+void doorType70AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(302);
 }
 
 
 
-void func_801DAAC8(s32 arg0, s32 arg1) {
+void doorType71AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(303);
 }
 
 
 
-void func_801DAAF0(s32 arg0, s32 arg1) {
+void doorType72AfterOpen(s32 arg0, s32 arg1) {
     func_80133980(304);
 }
 
@@ -2705,9 +2705,9 @@ void func_801DAAF0(s32 arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DAB18_Struct;
+} doorType75AfterOpen_Struct;
 
-void func_801DAB18(func_801DAB18_Struct *arg0, s32 arg1) {
+void doorType75AfterOpen(doorType75AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x64E);
     }
@@ -2718,9 +2718,9 @@ void func_801DAB18(func_801DAB18_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DAB4C_Struct;
+} doorType76AfterOpen_Struct;
 
-void func_801DAB4C(func_801DAB4C_Struct *arg0, s32 arg1) {
+void doorType76AfterOpen(doorType76AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
         sndPlay(0x64E);
     }
@@ -2731,9 +2731,9 @@ void func_801DAB4C(func_801DAB4C_Struct *arg0, s32 arg1) {
 typedef struct {
     u8 pad0[0x92];
     u8 unk92;
-} func_801DAB80_Struct;
+} doorType77AfterOpen_Struct;
 
-void func_801DAB80(func_801DAB80_Struct *arg0, s32 arg1) {
+void doorType77AfterOpen(doorType77AfterOpen_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
         sndPlay(0x64E);
     }
@@ -2741,13 +2741,13 @@ void func_801DAB80(func_801DAB80_Struct *arg0, s32 arg1) {
 
 
 
-void func_801DABB4(s32 arg0, s32 arg1) {
+void doorType83AfterOpen(s32 arg0, s32 arg1) {
     sndPlay(416);
 }
 
 
 
-void func_801DABDC(u8 *arg0, s32 arg1) {
+void doorType86AfterOpen(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_80133980(0x287);
         sndPlay(0x649);

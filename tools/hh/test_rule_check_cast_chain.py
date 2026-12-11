@@ -1,5 +1,5 @@
 """cast-chain (12-01, owner's ruling): a chain of 2+ directly nested casts that changes nothing is hard, written out or
-hidden in a file-level macro (func_8037BFB8's saved match: WORD7(x), seven `(u32)(unsigned long long)` round trips)."""
+hidden in a file-level macro (battleBodyStatusAddPiece's saved match: WORD7(x), seven `(u32)(unsigned long long)` round trips)."""
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rule_check as RC

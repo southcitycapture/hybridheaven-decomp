@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern f32 D_801FD40C;
 extern f32 D_801FD410;
 
@@ -12,7 +12,7 @@ s32 demo00Cut3Task4Thread1Act12Wait(s32 arg0, s32 arg1) {
         FUNC_801F9354_NDATA->y = 0.0f;
         FUNC_801F9354_NDATA->z = (-6.69999981f);
         FUNC_801F9354_NDATA->rotY = 0x1B60;
-        func_801CC470(1, 0x0348008B, 0, 0, 2.0f);
+        demoMotionSet(1, 0x0348008B, 0, 0, 2.0f);
         return 0xD;
     }
     return 0xC;

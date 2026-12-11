@@ -1,5 +1,5 @@
 #include "common.h"
-s32 func_80004EE8(u32 arg0, s32 arg1);
+s32 fileLoadOrSubFile(u32 arg0, s32 arg1);
 extern s32 fileRomSize(u32, s32 *);
 extern s32 heapMalloc();
 
@@ -44,7 +44,7 @@ u8 resDecodeSubFile(s32 arg0, u8 *arg1) {
         sp32 = D_80089354;
         D_80089354 = 1;
     }
-    e = (u8 *)func_80004EE8(arg0, (s32)s0);
+    e = (u8 *)fileLoadOrSubFile(arg0, (s32)s0);
     if (s0[0] == 0x50 && s0[1] == 0x49 && s0[2] == 0x43) {
         picOpen(s0, &sp34);
         picDecode(s0, arg1, &sp34);

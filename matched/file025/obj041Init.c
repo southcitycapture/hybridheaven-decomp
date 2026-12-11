@@ -2,9 +2,9 @@
 
 extern void gobjSetMidProc(s32, void *);
 extern s32 demoTaskInit(s32);
-extern void func_801CC9FC(void);
-extern void func_801CCA44(void);
-extern void func_801CCAB0(void);
+extern void demoTask4FilesReset(void);
+extern void demoMotionBindReset(void);
+extern void demoBlinkReset(void);
 extern void obj041Main(s32 arg0, s32 arg1);
 extern s32 D_801DAABC;
 extern s32 D_801DAB14;
@@ -15,8 +15,8 @@ void obj041Init(s32 arg0, s32 arg1) {
     D_801DAB14 = 0;
     D_801DAB18 = 0;
     demoTaskInit(4);
-    func_801CC9FC();
-    func_801CCA44();
-    func_801CCAB0();
+    demoTask4FilesReset();
+    demoMotionBindReset();
+    demoBlinkReset();
     gobjSetMidProc(arg0, (void *)obj041Main);
 }

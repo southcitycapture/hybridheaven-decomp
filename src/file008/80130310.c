@@ -9,11 +9,11 @@ extern f32 D_801773A0[];
 extern f32 D_801773A4[];
 extern f32 D_801783A0[];
 extern f32 D_801783A4[];
-extern f32 func_80014798(f32, f32);
+extern f32 mathAtan2Rad(f32, f32);
 extern f32 func_8001EAD0(s16);                             /* extern */
 extern f32 func_8001EB64(s16);                             /* extern */
 extern f32 func_8002FC20(f32);
-extern f32 func_801306D0(s32, f32 *);                      /* extern */
+extern f32 mathSinCosU16(s32, f32 *);                      /* extern */
 #define mathSinCos mathSinCos__decl
 extern f32 mathSinCos(s32, f32 *);
 extern f64 D_8018D6C0;
@@ -145,34 +145,34 @@ f32 mathCosU16(u16 arg0) {
 
 
 
-#define mathSinU16 mathSinU16__func_801306D0
-#define mathCosU16 mathCosU16__func_801306D0
+#define mathSinU16 mathSinU16__mathSinCosU16
+#define mathCosU16 mathCosU16__mathSinCosU16
 f32 mathSinU16(u16 arg0);
 f32 mathCosU16(u16 arg0);
 
 
-f32 func_801306D0(arg0, arg1) u16 arg0; f32 *arg1; { *arg1 = mathCosU16(arg0); return mathSinU16(arg0); }
+f32 mathSinCosU16(arg0, arg1) u16 arg0; f32 *arg1; { *arg1 = mathCosU16(arg0); return mathSinU16(arg0); }
 #undef mathSinU16
 #undef mathCosU16
 
 
 
-#define func_801306D0 func_801306D0__mathTanU16
+#define mathSinCosU16 mathSinCosU16__mathTanU16
 
 /* private prototype: this call only matches with a u16 first parameter (the file's definition says s32) */
-f32 func_801306D0(u16, f32 *);                      /* extern */
+f32 mathSinCosU16(u16, f32 *);                      /* extern */
 
 f32 mathTanU16(u16 angle) {
     f32 sine;
     f32 cosine;
 
-    sine = func_801306D0(angle, &cosine);
+    sine = mathSinCosU16(angle, &cosine);
     if (cosine == 0.0f) {
         return 0.0f;
     }
     return sine / cosine;
 }
-#undef func_801306D0
+#undef mathSinCosU16
 
 
 
@@ -268,7 +268,7 @@ f32 mathAsin(f32 arg0) {
 
     temp_fv1 = (f64) func_8002FC20(1.0f - (arg0 * arg0));
     if (temp_fv1 != 0.0) {
-        return func_80014798(arg0, (f32) temp_fv1);
+        return mathAtan2Rad(arg0, (f32) temp_fv1);
     }
     if (arg0 > 0.0f) {
         return 1.5707964f;

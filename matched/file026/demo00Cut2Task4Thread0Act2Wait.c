@@ -40,7 +40,7 @@ c0:
     goto end;
 c1:
     if (demoTimeElapsed(0x0169A220)) {
-        func_801CC470(0, 0x0168001C, 0, 0x100, 1.0f);
+        demoMotionSet(0, 0x0168001C, 0, 0x100, 1.0f);
         D_801FB4C0 = 2;
     }
     goto end;

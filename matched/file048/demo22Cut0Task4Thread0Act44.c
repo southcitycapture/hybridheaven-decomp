@@ -27,12 +27,12 @@ typedef struct demo22Cut0Task4Thread0Act44_StructA {
 s32 demo22Cut0Task4Thread0Act44(s32 arg0, s32 arg1) {
     demo22Cut0Task4Thread0Act44_StructD *temp_v0;
 
-    if (func_801CE284() != 0) {
+    if (demoActor29MotionDone() != 0) {
         return 0x2D;
     }
     if (++D_801EA000 == 0x24) {
         temp_v0 = ((demo22Cut0Task4Thread0Act44_StructA *)D_801DAB14)->unk8->unk24->unk2C;
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67C, 1.20000005f, 1.0f);
+        demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67C, 1.20000005f, 1.0f);
     }
     return 0x2C;
 }

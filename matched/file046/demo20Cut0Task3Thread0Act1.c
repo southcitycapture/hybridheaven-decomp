@@ -39,7 +39,7 @@ typedef struct demo20Cut0Task3Thread0Act1_StructNode {
     demo20Cut0Task3Thread0Act1_StructLeaf *unk30;
 } demo20Cut0Task3Thread0Act1_StructNode;
 typedef struct demo20Cut0Task3Thread0Act1_StructData { s32 a, b, c, d; } demo20Cut0Task3Thread0Act1_StructData;
-extern void func_801C28F0(void *);
+extern void demoSetTileOrigin(void *);
 extern u8 D_801DA088[];
 extern u8 D_801D9FE8[];
 extern u8 func_801D9F00[];
@@ -166,7 +166,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[6]->unk30->unkC = 0.0f;
     ITEMS[6]->unk30->unk12 = 0;
     sp34 = D_801EA698[0];
-    func_801C28F0(&sp34);
+    demoSetTileOrigin(&sp34);
     ITEMS[6]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
     ITEMS[6]->unk30->unk24 = 0x300;
     ITEMS[6]->unk30->unk48 = 0xFF;

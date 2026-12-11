@@ -1,26 +1,26 @@
 #include "common.h"
 
 
-extern u8 D_800433A0__func_80007BD0[];
-typedef struct { s32 w[4]; } func_80007BD0_V;
+extern u8 D_800433A0__dobjCamPerspLookAtInit[];
+typedef struct { s32 w[4]; } dobjCamPerspLookAtInit_V;
 typedef struct {
     s16 a, b, c, d;
-    func_80007BD0_V v;
+    dobjCamPerspLookAtInit_V v;
     f32 f[16];
-} func_80007BD0_In;
+} dobjCamPerspLookAtInit_In;
 typedef struct {
     u8 pad[0x22];
     u8 flag;
     u8 pad2[9];
-    func_80007BD0_In *p;
-} func_80007BD0_Struct;
+    dobjCamPerspLookAtInit_In *p;
+} dobjCamPerspLookAtInit_Struct;
 
 extern s32 func_80130290();
 extern s32 func_801302CC();
-extern func_80007BD0_V D_800433B0;
-extern func_80007BD0_V D_800433C0;
+extern dobjCamPerspLookAtInit_V D_800433B0;
+extern dobjCamPerspLookAtInit_V D_800433C0;
 
-void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
+void dobjCamPerspLookAtInit(dobjCamPerspLookAtInit_Struct *arg0, f32 *arg1) {
     arg0->flag = 1;
     if (func_80130290() != 0) {
         arg0->p->a = 0x20;
@@ -39,7 +39,7 @@ void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
         arg0->p->b = 8;
         arg0->p->c = 0x130;
         arg0->p->d = 0xE8;
-        arg0->p->v = *(func_80007BD0_V *)D_800433A0__func_80007BD0;
+        arg0->p->v = *(dobjCamPerspLookAtInit_V *)D_800433A0__dobjCamPerspLookAtInit;
     }
     arg0->p->f[1] = arg1[0];
     arg0->p->f[2] = arg1[1];
@@ -57,78 +57,78 @@ void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
     arg0->p->f[14] = arg1[13];
 }
 
-#define D_800433E0 D_800433E0__func_80007DE4
-#define D_800892B0 D_800892B0__func_80007DE4
-#define D_8008D5BC D_8008D5BC__func_80007DE4
-#define gmtxAlloc gmtxAlloc__func_80007DE4
-#define gvpAlloc gvpAlloc__func_80007DE4
-#define func_80008F30_StructArg func_80008F30_StructArg__func_80007DE4
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_80007DE4
-#define func_80008F30_StructRect func_80008F30_StructRect__func_80007DE4
-#define func_80008F30_StructState func_80008F30_StructState__func_80007DE4
-#define func_80029220 func_80029220__func_80007DE4
-#define func_8002A2C8 func_8002A2C8__func_80007DE4
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-typedef struct func_80008F30_StructRect {
+#define D_800433E0 D_800433E0__dobjCamPerspLookAtDraw
+#define D_800892B0 D_800892B0__dobjCamPerspLookAtDraw
+#define D_8008D5BC D_8008D5BC__dobjCamPerspLookAtDraw
+#define gmtxAlloc gmtxAlloc__dobjCamPerspLookAtDraw
+#define gvpAlloc gvpAlloc__dobjCamPerspLookAtDraw
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamPerspLookAtDraw
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamPerspLookAtDraw
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamPerspLookAtDraw
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamPerspLookAtDraw
+#define guPerspective guPerspective__dobjCamPerspLookAtDraw
+#define func_8002A2C8 func_8002A2C8__dobjCamPerspLookAtDraw
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-extern func_80008F30_StructState D_800892B0;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+extern dobjCamScreenDraw_StructState D_800892B0;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructGfx *D_8008D5BC;
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
 
-typedef struct { s32 w[4]; } func_80007DE4_StructV;
+typedef struct { s32 w[4]; } dobjCamPerspLookAtDraw_StructV;
 typedef struct {
     s16 a, b, c, d;
-    func_80007DE4_StructV v;
+    dobjCamPerspLookAtDraw_StructV v;
     u16 h[2];
     f32 f1C, f20, f24, f28, f2C;
     f32 f30, f34, f38, f3C, f40, f44, f48, f4C, f50;
-} func_80007DE4_StructIn;
+} dobjCamPerspLookAtDraw_StructIn;
 typedef struct {
     u8 pad[0x1C];
     s32 matrix;
     u8 pad2[0xC];
-    func_80007DE4_StructIn *p;
-} func_80007DE4_StructA;
+    dobjCamPerspLookAtDraw_StructIn *p;
+} dobjCamPerspLookAtDraw_StructA;
 extern s32 gmtxAlloc(void);
-extern func_80007DE4_StructV *gvpAlloc(void);
-extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
+extern dobjCamPerspLookAtDraw_StructV *gvpAlloc(void);
+extern void guPerspective(s32, void *, f32, f32, f32, f32, f32);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_800433E0[];
 
 #define F80007DE4_SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 
-void func_80007DE4(func_80007DE4_StructA *arg0) {
+void dobjCamPerspLookAtDraw(dobjCamPerspLookAtDraw_StructA *arg0) {
     s32 sp3C;
     s32 sp38;
-    func_80007DE4_StructV *v;
+    dobjCamPerspLookAtDraw_StructV *v;
 
     sp3C = gmtxAlloc();
     sp38 = gmtxAlloc();
     v = gvpAlloc();
     arg0->matrix = sp3C;
-    D_800892B0.arg = (func_80008F30_StructArg *)arg0;
+    D_800892B0.arg = (dobjCamScreenDraw_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
     *v = arg0->p->v;
     GFX2(D_8008D5BC++, 0xDC080008, v);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
     GFX2(D_8008D5BC++, 0xD7000000, 0);
-    func_80029220(sp3C, arg0->p->h, arg0->p->f1C, arg0->p->f20, arg0->p->f24, arg0->p->f28, arg0->p->f2C);
+    guPerspective(sp3C, arg0->p->h, arg0->p->f1C, arg0->p->f20, arg0->p->f24, arg0->p->f28, arg0->p->f2C);
     GFX2(D_8008D5BC++, 0xDB0E0000, arg0->p->h[0]);
     GFX2(D_8008D5BC++, 0xDA380007, sp3C + 0x80000000);
     func_8002A2C8(sp38, arg0->p->f30, arg0->p->f34, arg0->p->f38, arg0->p->f3C, arg0->p->f40, arg0->p->f44,
@@ -152,20 +152,20 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
 #undef D_8008D5BC
 #undef gmtxAlloc
 #undef gvpAlloc
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
-#undef func_80029220
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
+#undef guPerspective
 #undef func_8002A2C8
 
 
 typedef struct {
     f32 f[8];
     s16 h[3];
-} func_800080D4_Src;
+} dobjCamPerspAnglesInit_Src;
 
-void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
+void dobjCamPerspAnglesInit(dobjCamPerspLookAtInit_Struct *arg0, dobjCamPerspAnglesInit_Src *arg1) {
     arg0->flag = 1;
     if (func_80130290() != 0) {
         arg0->p->a = 0x20;
@@ -184,7 +184,7 @@ void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
         arg0->p->b = 8;
         arg0->p->c = 0x130;
         arg0->p->d = 0xE8;
-        arg0->p->v = *(func_80007BD0_V *)D_800433A0__func_80007BD0;
+        arg0->p->v = *(dobjCamPerspLookAtInit_V *)D_800433A0__dobjCamPerspLookAtInit;
     }
     arg0->p->f[1] = arg1->f[0];
     arg0->p->f[2] = arg1->f[1];
@@ -199,40 +199,40 @@ void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
     ((s16 *)&arg0->p->f[9])[2] = arg1->h[2];
 }
 
-#define D_800433E0 D_800433E0__func_800082C4
-#define D_800892B0 D_800892B0__func_800082C4
-#define D_8008D5BC D_8008D5BC__func_800082C4
-#define gmtxAlloc gmtxAlloc__func_800082C4
-#define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4
-#define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4
-#define func_80008F30_StructState func_80008F30_StructState__func_800082C4
-#define func_80014B2C func_80014B2C__func_800082C4
-#define func_80029220 func_80029220__func_800082C4
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-typedef struct func_80008F30_StructRect {
+#define D_800433E0 D_800433E0__dobjCamPerspAnglesDraw
+#define D_800892B0 D_800892B0__dobjCamPerspAnglesDraw
+#define D_8008D5BC D_8008D5BC__dobjCamPerspAnglesDraw
+#define gmtxAlloc gmtxAlloc__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamPerspAnglesDraw
+#define mathMtxRotXYZTrans mathMtxRotXYZTrans__dobjCamPerspAnglesDraw
+#define guPerspective guPerspective__dobjCamPerspAnglesDraw
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-extern func_80008F30_StructState D_800892B0;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+extern dobjCamScreenDraw_StructState D_800892B0;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructGfx *D_8008D5BC;
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
 
-typedef struct func_800082C4_StructIn {
+typedef struct dobjCamPerspAnglesDraw_StructIn {
     s16 a, b, c, d;
     u8 pad[0x10];
     u16 persp;
@@ -240,16 +240,16 @@ typedef struct func_800082C4_StructIn {
     f32 x1, x2, x3, x4, x5;
     f32 x, y, z;
     s16 rx, ry, rz;
-} func_800082C4_StructIn;
-typedef struct func_800082C4_StructObj {
+} dobjCamPerspAnglesDraw_StructIn;
+typedef struct dobjCamPerspAnglesDraw_StructObj {
     u8 pad[0x1C];
     s32 matrix;
     u8 pad2[0xC];
-    func_800082C4_StructIn *p;
-} func_800082C4_StructObj;
+    dobjCamPerspAnglesDraw_StructIn *p;
+} dobjCamPerspAnglesDraw_StructObj;
 extern s32 gmtxAlloc(void);
-extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
-extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
+extern void guPerspective(s32, void *, f32, f32, f32, f32, f32);
+extern void mathMtxRotXYZTrans(s32, f32, f32, f32, s32, s32, s32);
 extern u8 D_800433E0[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -260,51 +260,51 @@ extern u8 D_800433E0[];
 #undef GFX2
 #undef _SHIFTL
 #undef gmtxAlloc
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
-#undef func_80014B2C
-#undef func_80029220
-#define D_800433E0 D_800433E0__func_800082C4_179f990c
-#define D_800892B0 D_800892B0__func_800082C4_179f990c
-#define D_8008D5BC D_8008D5BC__func_800082C4_179f990c
-#define gmtxAlloc gmtxAlloc__func_800082C4_179f990c
-#define func_800082C4_StructIn func_800082C4_StructIn__func_800082C4_179f990c
-#define func_800082C4_StructObj func_800082C4_StructObj__func_800082C4_179f990c
-#define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4_179f990c
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4_179f990c
-#define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4_179f990c
-#define func_80008F30_StructState func_80008F30_StructState__func_800082C4_179f990c
-#define func_80014B2C func_80014B2C__func_800082C4_179f990c
-#define func_80029220 func_80029220__func_800082C4_179f990c
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
+#undef mathMtxRotXYZTrans
+#undef guPerspective
+#define D_800433E0 D_800433E0__dobjCamPerspAnglesDraw_179f990c
+#define D_800892B0 D_800892B0__dobjCamPerspAnglesDraw_179f990c
+#define D_8008D5BC D_8008D5BC__dobjCamPerspAnglesDraw_179f990c
+#define gmtxAlloc gmtxAlloc__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamPerspAnglesDraw_StructIn dobjCamPerspAnglesDraw_StructIn__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamPerspAnglesDraw_StructObj dobjCamPerspAnglesDraw_StructObj__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamPerspAnglesDraw_179f990c
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamPerspAnglesDraw_179f990c
+#define mathMtxRotXYZTrans mathMtxRotXYZTrans__dobjCamPerspAnglesDraw_179f990c
+#define guPerspective guPerspective__dobjCamPerspAnglesDraw_179f990c
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 extern u8 D_800433E0[];
-typedef struct func_80008F30_StructRect {
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-extern func_80008F30_StructState D_800892B0;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+extern dobjCamScreenDraw_StructState D_800892B0;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructGfx *D_8008D5BC;
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
 extern s32 gmtxAlloc(void);
-extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
-extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
+extern void mathMtxRotXYZTrans(s32, f32, f32, f32, s32, s32, s32);
+extern void guPerspective(s32, void *, f32, f32, f32, f32, f32);
 
 
-typedef struct func_800082C4_StructIn {
+typedef struct dobjCamPerspAnglesDraw_StructIn {
     s16 a, b, c, d;
     u8 unk8[0x10];
     u16 persp;
@@ -312,36 +312,36 @@ typedef struct func_800082C4_StructIn {
     f32 x1, x2, x3, x4, x5;
     f32 x, y, z;
     s16 rx, ry, rz;
-} func_800082C4_StructIn;
-typedef struct func_800082C4_StructObj {
+} dobjCamPerspAnglesDraw_StructIn;
+typedef struct dobjCamPerspAnglesDraw_StructObj {
     u8 pad[0x1C];
     s32 matrix;
     u8 pad2[0xC];
-    func_800082C4_StructIn *p;
-} func_800082C4_StructObj;
+    dobjCamPerspAnglesDraw_StructIn *p;
+} dobjCamPerspAnglesDraw_StructObj;
 
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (pkt);_g->w0 = (a); _g->w1 = (u32)(b); }
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (pkt);_g->w0 = (a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 
-void func_800082C4(func_800082C4_StructObj *arg0) {
+void dobjCamPerspAnglesDraw(dobjCamPerspAnglesDraw_StructObj *arg0) {
     s32 sp34;
     s32 sp30;
 
     sp34 = gmtxAlloc();
     sp30 = gmtxAlloc();
     arg0->matrix = sp34;
-    D_800892B0.arg = (func_80008F30_StructArg *)arg0;
+    D_800892B0.arg = (dobjCamScreenDraw_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
     GFX2(D_8008D5BC++, 0xDC080008, arg0->p->unk8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
     GFX2(D_8008D5BC++, 0xD7000000, 0);
-    func_80029220(sp34, &arg0->p->persp, arg0->p->x1, arg0->p->x2, arg0->p->x3, arg0->p->x4, arg0->p->x5);
+    guPerspective(sp34, &arg0->p->persp, arg0->p->x1, arg0->p->x2, arg0->p->x3, arg0->p->x4, arg0->p->x5);
     GFX2(D_8008D5BC++, 0xDB0E0000, arg0->p->persp);
     GFX2(D_8008D5BC++, 0xDA380007, sp34 + 0x80000000);
-    func_80014B2C(sp30, -arg0->p->x, -arg0->p->y, -arg0->p->z, -arg0->p->rx, -arg0->p->ry, -arg0->p->rz);
+    mathMtxRotXYZTrans(sp30, -arg0->p->x, -arg0->p->y, -arg0->p->z, -arg0->p->rx, -arg0->p->ry, -arg0->p->rz);
     GFX2(D_8008D5BC++, 0xDA380005, sp30 + 0x80000000);
     {
-        func_80008F30_StructGfx *_g = D_8008D5BC++;
+        dobjCamScreenDraw_StructGfx *_g = D_8008D5BC++;
         _g->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((int)((float)(arg0->p->a) * 4.0F), 12, 12) | _SHIFTL((int)((float)(arg0->p->b) * 4.0F), 0, 12);
         _g->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((int)((float)(arg0->p->c) * 4.0F), 12, 12) | _SHIFTL((int)((float)(arg0->p->d) * 4.0F), 0, 12);
     }
@@ -357,58 +357,58 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
 #undef D_800892B0
 #undef D_8008D5BC
 #undef gmtxAlloc
-#undef func_800082C4_StructIn
-#undef func_800082C4_StructObj
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
-#undef func_80014B2C
-#undef func_80029220
-#define D_800433E0 D_800433E0__func_800082C4
-#define D_800892B0 D_800892B0__func_800082C4
-#define D_8008D5BC D_8008D5BC__func_800082C4
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#undef dobjCamPerspAnglesDraw_StructIn
+#undef dobjCamPerspAnglesDraw_StructObj
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
+#undef mathMtxRotXYZTrans
+#undef guPerspective
+#define D_800433E0 D_800433E0__dobjCamPerspAnglesDraw
+#define D_800892B0 D_800892B0__dobjCamPerspAnglesDraw
+#define D_8008D5BC D_8008D5BC__dobjCamPerspAnglesDraw
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define gmtxAlloc gmtxAlloc__func_800082C4
-#define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4
-#define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4
-#define func_80008F30_StructState func_80008F30_StructState__func_800082C4
-#define func_80014B2C func_80014B2C__func_800082C4
-#define func_80029220 func_80029220__func_800082C4
+#define gmtxAlloc gmtxAlloc__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamPerspAnglesDraw
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamPerspAnglesDraw
+#define mathMtxRotXYZTrans mathMtxRotXYZTrans__dobjCamPerspAnglesDraw
+#define guPerspective guPerspective__dobjCamPerspAnglesDraw
 #undef GFX2
 #undef _SHIFTL
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
 #undef gmtxAlloc
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
-#undef func_80014B2C
-#undef func_80029220
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
+#undef mathMtxRotXYZTrans
+#undef guPerspective
 
 
-typedef struct { s32 w[4]; } func_800085A0_V;
+typedef struct { s32 w[4]; } dobjCamFrustumLookAtInit_V;
 typedef struct {
     s16 a, b, c, d;
-    func_800085A0_V v;
+    dobjCamFrustumLookAtInit_V v;
     f32 f[16];
-} func_800085A0_In;
+} dobjCamFrustumLookAtInit_In;
 typedef struct {
     u8 pad[0x22];
     u8 flag;
     u8 pad2[9];
-    func_800085A0_In *p;
-} func_800085A0_S;
+    dobjCamFrustumLookAtInit_In *p;
+} dobjCamFrustumLookAtInit_S;
 
 extern s32 mainIsHiRes();
-extern func_800085A0_V D_800433A0;
-extern func_800085A0_V D_800433D0;
+extern dobjCamFrustumLookAtInit_V D_800433A0;
+extern dobjCamFrustumLookAtInit_V D_800433D0;
 
-void func_800085A0(func_800085A0_S *arg0, f32 *arg1) {
+void dobjCamFrustumLookAtInit(dobjCamFrustumLookAtInit_S *arg0, f32 *arg1) {
     arg0->flag = 1;
     if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
@@ -441,67 +441,67 @@ void func_800085A0(func_800085A0_S *arg0, f32 *arg1) {
     arg0->p->f[15] = arg1[15];
 }
 
-#define D_800433E0 D_800433E0__func_80008754
-#define D_800892B0 D_800892B0__func_80008754
-#define D_8008D5BC D_8008D5BC__func_80008754
-#define gmtxAlloc gmtxAlloc__func_80008754
-#define func_80008F30_StructArg func_80008F30_StructArg__func_80008754
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_80008754
-#define func_80008F30_StructRect func_80008F30_StructRect__func_80008754
-#define func_80008F30_StructState func_80008F30_StructState__func_80008754
-#define func_8002A2C8 func_8002A2C8__func_80008754
-#define func_80031F84 func_80031F84__func_80008754
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define D_800433E0 D_800433E0__dobjCamFrustumLookAtDraw
+#define D_800892B0 D_800892B0__dobjCamFrustumLookAtDraw
+#define D_8008D5BC D_8008D5BC__dobjCamFrustumLookAtDraw
+#define gmtxAlloc gmtxAlloc__dobjCamFrustumLookAtDraw
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamFrustumLookAtDraw
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamFrustumLookAtDraw
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamFrustumLookAtDraw
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamFrustumLookAtDraw
+#define func_8002A2C8 func_8002A2C8__dobjCamFrustumLookAtDraw
+#define func_80031F84 func_80031F84__dobjCamFrustumLookAtDraw
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 extern u8 D_800433E0[];
-typedef struct func_80008F30_StructRect {
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-extern func_80008F30_StructState D_800892B0;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+extern dobjCamScreenDraw_StructState D_800892B0;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructGfx *D_8008D5BC;
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 extern s32 gmtxAlloc(void);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 
 
-typedef struct func_80008754_StructIn {
+typedef struct dobjCamFrustumLookAtDraw_StructIn {
     s16 a, b, c, d;
     u8 unk8[0x10];
     s32 v18, v1c, v20;
     f32 f24, f28, f2c, f30;
     f32 f34, f38, f3c, f40, f44, f48, f4c, f50, f54;
-} func_80008754_StructIn;
+} dobjCamFrustumLookAtDraw_StructIn;
 
-typedef struct func_80008754_StructObj {
+typedef struct dobjCamFrustumLookAtDraw_StructObj {
     u8 pad[0x1c];
     s32 matrix;
     u8 pad2[0xc];
-    func_80008754_StructIn *p;
-} func_80008754_StructObj;
+    dobjCamFrustumLookAtDraw_StructIn *p;
+} dobjCamFrustumLookAtDraw_StructObj;
 
-void func_80008754(func_80008754_StructObj *arg0) {
+void dobjCamFrustumLookAtDraw(dobjCamFrustumLookAtDraw_StructObj *arg0) {
     s32 sp3c;
     s32 sp38;
-    func_80008754_StructIn *in1;
+    dobjCamFrustumLookAtDraw_StructIn *in1;
 
     sp3c = gmtxAlloc();
     sp38 = gmtxAlloc();
     arg0->matrix = sp3c;
-    D_800892B0.arg = (func_80008F30_StructArg *)arg0;
+    D_800892B0.arg = (dobjCamScreenDraw_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
     GFX2(D_8008D5BC++, 0xDC080008, (u32)arg0->p->unk8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
@@ -526,34 +526,34 @@ void func_80008754(func_80008754_StructObj *arg0) {
 #undef D_800892B0
 #undef D_8008D5BC
 #undef gmtxAlloc
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
 #undef func_8002A2C8
 #undef func_80031F84
 
 
-typedef struct func_80008A0C_StructB {
+typedef struct dobjCamFrustumAnglesInit_StructB {
     s16 a, b, c, d;
-    func_800085A0_V w;
+    dobjCamFrustumLookAtInit_V w;
     f32 f[10];
     s16 h[3];
-} func_80008A0C_StructB;
+} dobjCamFrustumAnglesInit_StructB;
 
-typedef struct func_80008A0C_StructA {
+typedef struct dobjCamFrustumAnglesInit_StructA {
     u8 pad[0x22];
     u8 flag;
     u8 pad2[0x9];
-    func_80008A0C_StructB *p;
-} func_80008A0C_StructA;
+    dobjCamFrustumAnglesInit_StructB *p;
+} dobjCamFrustumAnglesInit_StructA;
 
-typedef struct func_80008A0C_StructC {
+typedef struct dobjCamFrustumAnglesInit_StructC {
     f32 f[10];
     s16 h[3];
-} func_80008A0C_StructC;
+} dobjCamFrustumAnglesInit_StructC;
 
-void func_80008A0C(func_80008A0C_StructA *arg0, func_80008A0C_StructC *arg1) {
+void dobjCamFrustumAnglesInit(dobjCamFrustumAnglesInit_StructA *arg0, dobjCamFrustumAnglesInit_StructC *arg1) {
     arg0->flag = 1;
     if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
@@ -583,37 +583,37 @@ void func_80008A0C(func_80008A0C_StructA *arg0, func_80008A0C_StructC *arg1) {
     arg0->p->h[2] = arg1->h[2];
 }
 
-#define D_800433E0 D_800433E0__func_80008B9C
-#define D_800892B0 D_800892B0__func_80008B9C
-#define D_8008D5BC D_8008D5BC__func_80008B9C
-#define gmtxAlloc gmtxAlloc__func_80008B9C
-#define func_80008F30_StructArg func_80008F30_StructArg__func_80008B9C
-#define func_80008F30_StructGfx func_80008F30_StructGfx__func_80008B9C
-#define func_80008F30_StructRect func_80008F30_StructRect__func_80008B9C
-#define func_80008F30_StructState func_80008F30_StructState__func_80008B9C
-#define func_80014B2C func_80014B2C__func_80008B9C
-#define func_80031F84 func_80031F84__func_80008B9C
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-typedef struct func_80008F30_StructRect {
+#define D_800433E0 D_800433E0__dobjCamFrustumAnglesDraw
+#define D_800892B0 D_800892B0__dobjCamFrustumAnglesDraw
+#define D_8008D5BC D_8008D5BC__dobjCamFrustumAnglesDraw
+#define gmtxAlloc gmtxAlloc__dobjCamFrustumAnglesDraw
+#define dobjCamScreenDraw_StructArg dobjCamScreenDraw_StructArg__dobjCamFrustumAnglesDraw
+#define dobjCamScreenDraw_StructGfx dobjCamScreenDraw_StructGfx__dobjCamFrustumAnglesDraw
+#define dobjCamScreenDraw_StructRect dobjCamScreenDraw_StructRect__dobjCamFrustumAnglesDraw
+#define dobjCamScreenDraw_StructState dobjCamScreenDraw_StructState__dobjCamFrustumAnglesDraw
+#define mathMtxRotXYZTrans mathMtxRotXYZTrans__dobjCamFrustumAnglesDraw
+#define func_80031F84 func_80031F84__dobjCamFrustumAnglesDraw
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-extern func_80008F30_StructState D_800892B0;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+extern dobjCamScreenDraw_StructState D_800892B0;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructGfx *D_8008D5BC;
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
 
 typedef struct {
@@ -621,26 +621,26 @@ typedef struct {
     s32 a, b, c;
     f32 f24, f28, f2c, f30, f34, f38, f3c;
     s16 s40, s42, s44;
-} func_80008B9C_Inner;
+} dobjCamFrustumAnglesDraw_Inner;
 typedef struct {
     u8 pad[0x1C];
     s32 x1c;
     u8 pad2[0xC];
-    func_80008B9C_Inner *p;
-} func_80008B9C_Struct;
+    dobjCamFrustumAnglesDraw_Inner *p;
+} dobjCamFrustumAnglesDraw_Struct;
 extern s32 gmtxAlloc();
-extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
+extern void mathMtxRotXYZTrans(s32, f32, f32, f32, s32, s32, s32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 extern u8 D_800433E0[];
 
-void func_80008B9C(func_80008B9C_Struct *arg0) {
+void dobjCamFrustumAnglesDraw(dobjCamFrustumAnglesDraw_Struct *arg0) {
     s32 sp34;
     s32 sp30;
 
     sp34 = gmtxAlloc();
     sp30 = gmtxAlloc();
     arg0->x1c = sp34;
-    D_800892B0.arg = (func_80008F30_StructArg *)arg0;
+    D_800892B0.arg = (dobjCamScreenDraw_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
     GFX2(D_8008D5BC++, 0xDC080008, (u32)arg0->p + 8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
@@ -648,19 +648,19 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
     func_80031F84(sp34, arg0->p->a, arg0->p->b, arg0->p->c, arg0->p->f24, arg0->p->f28,
                   arg0->p->f2c, arg0->p->f30);
     GFX2(D_8008D5BC++, 0xDA380007, sp34 + 0x80000000);
-    func_80014B2C(sp30, -arg0->p->f34, -arg0->p->f38, -arg0->p->f3c, -arg0->p->s40,
+    mathMtxRotXYZTrans(sp30, -arg0->p->f34, -arg0->p->f38, -arg0->p->f3c, -arg0->p->s40,
                   -arg0->p->s42, -arg0->p->s44);
     GFX2(D_8008D5BC++, 0xDA380005, sp30 + 0x80000000);
     GFX2(D_8008D5BC++,
-         (((s32) (((func_80008F30_StructRect *) arg0->p)->x0 * 4.0f) & 0xFFF) << 12 |
+         (((s32) (((dobjCamScreenDraw_StructRect *) arg0->p)->x0 * 4.0f) & 0xFFF) << 12 |
           0xED000000) |
-         ((s32) (((func_80008F30_StructRect *) arg0->p)->y0 * 4.0f) & 0xFFF),
-         ((s32) (((func_80008F30_StructRect *) arg0->p)->x1 * 4.0f) & 0xFFF) << 12 |
-         ((s32) (((func_80008F30_StructRect *) arg0->p)->y1 * 4.0f) & 0xFFF));
-    D_800892B0.x0 = ((func_80008F30_StructRect *) arg0->p)->x0;
-    D_800892B0.y0 = ((func_80008F30_StructRect *) arg0->p)->y0;
-    D_800892B0.x1 = ((func_80008F30_StructRect *) arg0->p)->x1;
-    D_800892B0.y1 = ((func_80008F30_StructRect *) arg0->p)->y1;
+         ((s32) (((dobjCamScreenDraw_StructRect *) arg0->p)->y0 * 4.0f) & 0xFFF),
+         ((s32) (((dobjCamScreenDraw_StructRect *) arg0->p)->x1 * 4.0f) & 0xFFF) << 12 |
+         ((s32) (((dobjCamScreenDraw_StructRect *) arg0->p)->y1 * 4.0f) & 0xFFF));
+    D_800892B0.x0 = ((dobjCamScreenDraw_StructRect *) arg0->p)->x0;
+    D_800892B0.y0 = ((dobjCamScreenDraw_StructRect *) arg0->p)->y0;
+    D_800892B0.x1 = ((dobjCamScreenDraw_StructRect *) arg0->p)->x1;
+    D_800892B0.y1 = ((dobjCamScreenDraw_StructRect *) arg0->p)->y1;
     GFX2(D_8008D5BC++, 0xDE000000, D_800433E0);
 }
 #undef GFX2
@@ -668,18 +668,18 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
 #undef D_800892B0
 #undef D_8008D5BC
 #undef gmtxAlloc
-#undef func_80008F30_StructArg
-#undef func_80008F30_StructGfx
-#undef func_80008F30_StructRect
-#undef func_80008F30_StructState
-#undef func_80014B2C
+#undef dobjCamScreenDraw_StructArg
+#undef dobjCamScreenDraw_StructGfx
+#undef dobjCamScreenDraw_StructRect
+#undef dobjCamScreenDraw_StructState
+#undef mathMtxRotXYZTrans
 #undef func_80031F84
 
 /* Readonly diagnostics, formerly D_8004C6F0.s. */
 const u8 D_8004C6F0[0xC] =
     "InitFlat\n\000\000";
 
-void func_80008E60(func_800085A0_S *arg0, u32 *arg1) {
+void dobjCamScreenInit(dobjCamFrustumLookAtInit_S *arg0, u32 *arg1) {
     arg0->flag = 1;
     if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
@@ -704,32 +704,32 @@ void func_80008E60(func_800085A0_S *arg0, u32 *arg1) {
 }
 
 
-typedef struct func_80008F30_StructRect {
+typedef struct dobjCamScreenDraw_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
-} func_80008F30_StructRect;
-typedef struct func_80008F30_StructArg {
+} dobjCamScreenDraw_StructRect;
+typedef struct dobjCamScreenDraw_StructArg {
     u8 pad[0x2C];
-    func_80008F30_StructRect *rect;
-} func_80008F30_StructArg;
-typedef struct func_80008F30_StructState {
+    dobjCamScreenDraw_StructRect *rect;
+} dobjCamScreenDraw_StructArg;
+typedef struct dobjCamScreenDraw_StructState {
     u8 pad[0x1B0];
-    func_80008F30_StructArg *arg;
+    dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
-} func_80008F30_StructState;
-typedef struct func_80008F30_StructGfx {
+} dobjCamScreenDraw_StructState;
+typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
-} func_80008F30_StructGfx;
-extern func_80008F30_StructState D_800892B0;
-extern func_80008F30_StructGfx *D_8008D5BC;
+} dobjCamScreenDraw_StructGfx;
+extern dobjCamScreenDraw_StructState D_800892B0;
+extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
 extern u8 D_80043430[], D_800434A0[], D_80043510[];
 
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define GFX2(pkt, a, b) { dobjCamScreenDraw_StructGfx *_g = (dobjCamScreenDraw_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_80008F30(func_80008F30_StructArg *arg0) {
-    func_80008F30_StructGfx *p, *p6;
-    func_80008F30_StructRect *r;
+void dobjCamScreenDraw(dobjCamScreenDraw_StructArg *arg0) {
+    dobjCamScreenDraw_StructGfx *p, *p6;
+    dobjCamScreenDraw_StructRect *r;
 
     p = D_8008D5BC;
     D_800892B0.arg = arg0;
@@ -742,12 +742,12 @@ void func_80008F30(func_80008F30_StructArg *arg0) {
         GFX2(D_8008D5BC++, 0xDC080008, &D_800433A0);
     }
     {
-        func_80008F30_StructGfx *_g = D_8008D5BC++;
+        dobjCamScreenDraw_StructGfx *_g = D_8008D5BC++;
         _g->w1 = 0;
         _g->w0 = 0xD9C0F9FA;
     }
     {
-        func_80008F30_StructGfx *_g = D_8008D5BC++;
+        dobjCamScreenDraw_StructGfx *_g = D_8008D5BC++;
         _g->w1 = 0;
         _g->w0 = 0xD7000000;
     }

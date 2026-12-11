@@ -35,15 +35,15 @@ extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_80133A24(u16);
-struct func_80241358_Struct {
+struct a05DemoCamLine17E_Struct {
     u8 pad[0x90];
     f32 unk90;
     f32 unk94;
     f32 unk98;
     s16 unk9C;
 };
-void func_80241358(struct func_80241358_Struct *arg0, void *arg1);
-extern void func_80241784(s32, s32);
+void a05DemoCamLine17E(struct a05DemoCamLine17E_Struct *arg0, void *arg1);
+extern void a05DemoIdle2(s32, s32);
 
 
 extern s32 D_80006214(void *);
@@ -69,9 +69,9 @@ void func_802411F8(struct func_802411F8_StructP *arg0, struct func_802411F8_Stru
     func_8012C89C(arg0, 0, arg0->unk9E, arg0->unkA0);
     if (func_80133A24(arg0->unkA2) == 0) {
         func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
-        gobjSetMidProc(arg0, func_80241358);
+        gobjSetMidProc(arg0, a05DemoCamLine17E);
         return;
     }
     func_8012D918(arg0, 0x2F8, 9, 0, 0);
-    gobjSetMidProc(arg0, func_80241784);
+    gobjSetMidProc(arg0, a05DemoIdle2);
 }

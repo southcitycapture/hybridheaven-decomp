@@ -16,9 +16,25 @@ const u8 D_8025CA08[0x7C] =
     "\311\364\262\260\243\262\244\330\302\263\244\257\310\342\312\304\272\277\n\000"
     "\311\364\262\260\243\261\244\330\302\263\244\257\310\342\312\304\272\277\n";
 
-#define func_802482A0 func_802482A0__obj091Init
-#define func_8024836C func_8024836C__obj091Init
+#define obj091ChangeRoom obj091ChangeRoom__obj091Init
+#define obj091WaitFlag124 obj091WaitFlag124__obj091Init
 
+typedef struct obj091Init_StructV {
+    s32 a, b, c, d;
+} obj091Init_StructV;
+extern obj091Init_StructV D_80164F40;
+extern u8 D_8017AF90[];
+extern u8 D_801BBBF0[];
+extern u8 D_80258AA8[];
+extern u8 D_80258B48[];
+extern void gobjSetMidProc(void *arg0, void *arg1);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
+extern void func_8012C89C(void *, s32, s32, s32);
+extern s32 func_8012C97C(s32, s32);
+extern void func_8012D918(s32, s32, s32, s32, s32);
+extern s32 func_80133A24(s32);
+extern void *a05DemoCreateChild2(f32, f32, f32, u16, u16, u16, u16);
 typedef struct obj091Init_StructT {
     u8 pad0[4];
     f32 unk4;
@@ -69,30 +85,8 @@ typedef struct obj091Init_StructO {
     s16 unk90;
     u8 unk92;
 } obj091Init_StructO;
-typedef struct obj091Init_StructV {
-    s32 a, b, c, d;
-} obj091Init_StructV;
-
-extern void *dobjCreate(s32, void *);
-extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8012C97C(s32, s32);
-extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
-extern obj091Init_StructV D_80164F40;
-extern u8 D_8017AF90[];
-extern u8 D_801BBBF0[];
-extern u8 D_80258AA8[];
-extern u8 D_80258B48[];
-
-extern u8 D_801BBBF0[];
-extern void gobjSetMidProc(void *arg0, void *arg1);
-extern void func_8012D918(s32, s32, s32, s32, s32);
-extern s32 func_80133A24(s32);
-struct func_802482A0_StructObj;
-void func_802482A0(struct func_802482A0_StructObj *arg0, s32 arg1);
-struct func_8024836C_Struct;
-void func_8024836C(struct func_8024836C_Struct *arg0, s32 *arg1);
-
+void obj091WaitFlag124(struct obj091WaitFlag124_StructObj *arg0, s32 arg1);
+void obj091ChangeRoom(struct obj091ChangeRoom_Struct *arg0, s32 *arg1);
 void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     obj091Init_StructV sp40;
     s32 t;
@@ -199,8 +193,8 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     arg1->n[7]->unk30->unk4D = D_801BBBF0[0xF33];
     arg1->n[7]->unk30->unk4E = D_801BBBF0[0xF34];
     arg1->n[7]->unk30->unk4F = D_801BBBF0[0xF35];
-    func_80241854((-385.0f), -200.0f, 20.0f, 0x1000, 0x2FF, 9, 0x122);
-    func_80241854((-385.0f), -200.0f, -20.0f, 0, 0x2FF, 8, 0x123);
+    a05DemoCreateChild2((-385.0f), -200.0f, 20.0f, 0x1000, 0x2FF, 9, 0x122);
+    a05DemoCreateChild2((-385.0f), -200.0f, -20.0f, 0, 0x2FF, 8, 0x123);
     sp34 = func_80133A24(0x126) == 0;
     t = (func_80133A24(0x127) == 0) + sp34;
     arg0->unk92 = t;
@@ -231,34 +225,34 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     }
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0) {
         arg1->n[3 - arg0->unk92]->unk22 = 1;
-        gobjSetMidProc(arg0, (void *)func_8024836C);
+        gobjSetMidProc(arg0, (void *)obj091ChangeRoom);
         return;
     }
-    gobjSetMidProc(arg0, (void *)func_802482A0);
+    gobjSetMidProc(arg0, (void *)obj091WaitFlag124);
 }
-#undef func_802482A0
-#undef func_8024836C
+#undef obj091ChangeRoom
+#undef obj091WaitFlag124
 
-#define func_80248334 func_80248334__func_802482A0
+#define obj091IdleUpdate obj091IdleUpdate__obj091WaitFlag124
 
 extern void *func_801505AC(s32 arg0);
-void func_80248334(void);
+void obj091IdleUpdate(void);
 
-typedef struct func_802482A0_StructObj {
+typedef struct obj091WaitFlag124_StructObj {
     u8 pad[0x3C];
     u16 unk3C;
-} func_802482A0_StructObj;
+} obj091WaitFlag124_StructObj;
 
-typedef struct func_802482A0_StructSub {
+typedef struct obj091WaitFlag124_StructSub {
     u8 pad[0x91];
     u8 unk91;
-} func_802482A0_StructSub;
+} obj091WaitFlag124_StructSub;
 
-void func_802482A0(func_802482A0_StructObj *arg0, s32 arg1) {
+void obj091WaitFlag124(obj091WaitFlag124_StructObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v1;
-    func_802482A0_StructSub *temp_v0_2;
-    func_802482A0_StructSub *temp_v0_3;
+    obj091WaitFlag124_StructSub *temp_v0_2;
+    obj091WaitFlag124_StructSub *temp_v0_3;
 
     temp_v0 = arg0->unk3C;
     temp_v1 = arg0->unk3C < 2;
@@ -272,93 +266,69 @@ void func_802482A0(func_802482A0_StructObj *arg0, s32 arg1) {
             temp_v0_3 = func_801505AC(2);
             temp_v0_3->unk91 = temp_v0_3->unk91 | 0x40;
         }
-        gobjSetMidProc(arg0, &func_80248334);
+        gobjSetMidProc(arg0, &obj091IdleUpdate);
     }
 }
-#undef func_80248334
+#undef obj091IdleUpdate
 
 
-extern void func_80241910(f32 a, f32 b, f32 c);
+extern void a05Sound189Update3d(f32 a, f32 b, f32 c);
 
-void func_80248334(void) {
-    extern void func_80248538();
+void obj091IdleUpdate(void) {
+    extern void obj091CheckFlag122();
 
-    func_80248538();
-    func_80241910(0.0f, -200.0f, 0.0f);
+    obj091CheckFlag122();
+    a05Sound189Update3d(0.0f, -200.0f, 0.0f);
 }
 
-/* Readonly diagnostics, formerly _ro_func_8024836C.s. */
+/* Readonly diagnostics, formerly _ro_obj091ChangeRoom.s. */
 const u8 D_8025CA84[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s07demo.c";
 
-#define func_80248538 func_80248538__func_8024836C
-
-typedef struct func_8024836C_Struct {
+#define obj091CheckFlag122 obj091CheckFlag122__obj091ChangeRoom
+struct obj091CheckFlag122_Target {
+    u8 pad[0x4C];
+    u8 unk4C;
+};
+struct obj091CheckFlag122_Node {
     u8 pad[0x30];
-    struct func_8024836C_Struct *unk30;
+    struct obj091CheckFlag122_Target *unk30;
+};
+struct obj091CheckFlag122_Args {
+    u8 pad[4];
+    struct obj091CheckFlag122_Node *unk4;
+    struct obj091CheckFlag122_Node *unk8;
+    struct obj091CheckFlag122_Node *unkC;
+};
+
+typedef struct obj091ChangeRoom_Struct {
+    u8 pad[0x30];
+    struct obj091ChangeRoom_Struct *unk30;
     u8 pad34[8];
     u16 unk3C;
     u8 pad3E[0x4B - 0x3E];
     u8 unk4B;
     u8 pad4C[0x92 - 0x4C];
     u8 unk92;
-} func_8024836C_Struct;
-
+} obj091ChangeRoom_Struct;
 extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-struct func_80248538_Args;
-void func_80248538(s32 arg0, struct func_80248538_Args *arg1);
+struct obj091CheckFlag122_Args;
+void obj091CheckFlag122(s32 arg0, struct obj091CheckFlag122_Args *arg1);
 extern const u8 D_8025CA84[];
 
 
-#undef func_80248538
-#define D_8025CA84 D_8025CA84__func_8024836C_bc2c902e
-#define func_8024836C_Struct func_8024836C_Struct__func_8024836C_bc2c902e
-#define func_80248538 func_80248538__func_8024836C_bc2c902e
-#define func_80248538_Args func_80248538_Args__func_8024836C_bc2c902e
-#define func_80248538_Node func_80248538_Node__func_8024836C_bc2c902e
-#define func_80248538_Target func_80248538_Target__func_8024836C_bc2c902e
-struct func_80248538_Target {
-    u8 pad[0x4C];
-    u8 unk4C;
-};
-struct func_80248538_Node {
-    u8 pad[0x30];
-    struct func_80248538_Target *unk30;
-};
-struct func_80248538_Args {
-    u8 pad[4];
-    struct func_80248538_Node *unk4;
-    struct func_80248538_Node *unk8;
-    struct func_80248538_Node *unkC;
-};
-
-typedef struct func_8024836C_Struct {
-    u8 pad[0x30];
-    struct func_8024836C_Struct *unk30;
-    u8 pad34[8];
-    u16 unk3C;
-    u8 pad3E[0x4B - 0x3E];
-    u8 unk4B;
-    u8 pad4C[0x92 - 0x4C];
-    u8 unk92;
-} func_8024836C_Struct;
-struct func_80248538_Args;
-void func_80248538(s32 arg0, struct func_80248538_Args *arg1);
-extern u8 D_8025CA84[];
-
-
-void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
-    func_8024836C_Struct *v;
+void obj091ChangeRoom(obj091ChangeRoom_Struct *arg0, s32 *arg1) {
+    obj091ChangeRoom_Struct *v;
     s32 sp50;
     s32 i;
 
     sp50 = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;
-    func_80248538((s32)arg0, (struct func_80248538_Args *)arg1);
+    obj091CheckFlag122((s32)arg0, (struct obj091CheckFlag122_Args *)arg1);
     if (sp50 == 0) {
         func_801C3B2C(2);
         func_801C3B10(1);
@@ -369,7 +339,7 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
             sndPlay(0x14F);
         }
         i = 3 - arg0->unk92;
-        v = ((func_8024836C_Struct **)arg1)[i]->unk30;
+        v = ((obj091ChangeRoom_Struct **)arg1)[i]->unk30;
         if (v->unk4B >= 5) {
             v->unk4B -= 4;
         }
@@ -388,38 +358,34 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
         }
     }
 }
-#undef D_8025CA84
-#undef func_8024836C_Struct
-#undef func_80248538
-#undef func_80248538_Args
-#undef func_80248538_Node
-#undef func_80248538_Target
-#define func_80248538 func_80248538__func_8024836C
-#undef func_80248538
+#undef obj091CheckFlag122
+
+#define obj091CheckFlag122_Args obj091CheckFlag122_Args__obj091CheckFlag122
+#define obj091CheckFlag122_Node obj091CheckFlag122_Node__obj091CheckFlag122
+#define obj091CheckFlag122_Target obj091CheckFlag122_Target__obj091CheckFlag122
 
 
-
-struct func_80248538_Target {
+struct obj091CheckFlag122_Target {
     u8 pad[0x4C];
     u8 unk4C;
 };
 
-struct func_80248538_Node {
+struct obj091CheckFlag122_Node {
     u8 pad[0x30];
-    struct func_80248538_Target *unk30;
+    struct obj091CheckFlag122_Target *unk30;
 };
 
-struct func_80248538_Args {
+struct obj091CheckFlag122_Args {
     u8 pad[4];
-    struct func_80248538_Node *unk4;
-    struct func_80248538_Node *unk8;
-    struct func_80248538_Node *unkC;
+    struct obj091CheckFlag122_Node *unk4;
+    struct obj091CheckFlag122_Node *unk8;
+    struct obj091CheckFlag122_Node *unkC;
 };
 
-void func_80248538(s32 arg0, struct func_80248538_Args *arg1) {
-    struct func_80248538_Target *temp_a2;
-    struct func_80248538_Target *temp_v0;
-    struct func_80248538_Target *temp_v1;
+void obj091CheckFlag122(s32 arg0, struct obj091CheckFlag122_Args *arg1) {
+    struct obj091CheckFlag122_Target *temp_a2;
+    struct obj091CheckFlag122_Target *temp_v0;
+    struct obj091CheckFlag122_Target *temp_v1;
 
     temp_v0 = arg1->unk4->unk30;
     temp_v0->unk4C = temp_v0->unk4C + 1;
@@ -438,4 +404,7 @@ void func_80248538(s32 arg0, struct func_80248538_Args *arg1) {
     }
     func_8012D918(arg0, 0x2F8, 0, 5, 0);
 }
+#undef obj091CheckFlag122_Args
+#undef obj091CheckFlag122_Node
+#undef obj091CheckFlag122_Target
 

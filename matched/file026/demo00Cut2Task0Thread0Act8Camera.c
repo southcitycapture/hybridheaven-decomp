@@ -28,7 +28,7 @@ s32 demo00Cut2Task0Thread0Act8Camera(s32 arg0, s32 arg1) {
     if (D_8038C17C(0.0f, 10.6f, 64.2f, 7.9f, (-21.2f), 63.3f, 11.7f, (-22.7f), 74.0f, 15.8f, (-10.8f), 73.5f, 16.7f, -11.0f, 24.0f, 24.0f) != 0) {
         demoCamSetEye(100.5f, 12.6f, -16.6f);
         D_8038BD88(74.3f, 9.8f, -11.5f);
-        func_8038BE98(33.3f);
+        demoCamSetFov(33.3f);
         return 9;
     }
     return 8;

@@ -1,6 +1,6 @@
 #include "context.h"
-extern struct func_802253B8_Struct D_801BBBF0;
-struct func_80224B64_Globals {
+extern struct battleFighterRumblePort_Struct D_801BBBF0;
+struct battleFighterOpponentTurnClass_Globals {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xEC - 0xE0];
@@ -41,9 +41,9 @@ s32 func_802242D0(struct func_802242D0_StructA *arg0) {
     }
     angle = arg0->unk24->unk2C->angle;
     if (arg0 == (void *)D_801BBBF0.unkDC) {
-        var_v0 = ((struct func_80224B64_Globals *)&D_801BBBF0)->unkB98;
+        var_v0 = ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkB98;
     } else {
-        var_v0 = ((struct func_80224B64_Globals *)&D_801BBBF0)->unkB98 + 0x1000;
+        var_v0 = ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkB98 + 0x1000;
     }
     temp_a0 = var_v0 - angle;
     temp_a2 = temp_a0 & 0x1000;

@@ -117,8 +117,8 @@ s32 func_8024402C(u8 arg0) {
 #define D_8017DC94 D_8017DC94__func_80244174
 #define D_8017DC95 D_8017DC95__func_80244174
 #define D_80388410 D_80388410__func_80244174
-#define func_80376D10 func_80376D10__func_80244174
-extern s32 func_80376D10(void);
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174
+extern s32 battleLevelCapByDifficulty(void);
 extern u8 D_8017DC44[];
 extern u8 D_8017DC4A[];
 extern u8 D_8017DC92[];
@@ -134,7 +134,7 @@ extern u8 D_80388410[];
 #undef D_8017DC94
 #undef D_8017DC95
 #undef D_80388410
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 #define D_8017DC44 D_8017DC44__func_80244174_8b1c8a88
 #define D_8017DC4A D_8017DC4A__func_80244174_8b1c8a88
 #define D_8017DC92 D_8017DC92__func_80244174_8b1c8a88
@@ -142,8 +142,8 @@ extern u8 D_80388410[];
 #define D_8017DC94 D_8017DC94__func_80244174_8b1c8a88
 #define D_8017DC95 D_8017DC95__func_80244174_8b1c8a88
 #define D_80388410 D_80388410__func_80244174_8b1c8a88
-#define func_80376D10 func_80376D10__func_80244174_8b1c8a88
-extern s32 func_80376D10(void);
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174_8b1c8a88
+extern s32 battleLevelCapByDifficulty(void);
 extern u8 D_8017DC44[];
 extern u8 D_8017DC4A[];
 extern u8 D_8017DC92[];
@@ -196,7 +196,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
                     val = val - *(u16 *)var_sp34;
                 }
             } else {
-                if (func_80376D10() > (end + count)) {
+                if (battleLevelCapByDifficulty() > (end + count)) {
                     val += *(u16 *)var_sp34;
                     var_sp34 += 2;
                 }
@@ -213,7 +213,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #undef D_8017DC94
 #undef D_8017DC95
 #undef D_80388410
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 #define D_8017DC44 D_8017DC44__func_80244174
 #define D_8017DC4A D_8017DC4A__func_80244174
 #define D_8017DC92 D_8017DC92__func_80244174
@@ -221,7 +221,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #define D_8017DC94 D_8017DC94__func_80244174
 #define D_8017DC95 D_8017DC95__func_80244174
 #define D_80388410 D_80388410__func_80244174
-#define func_80376D10 func_80376D10__func_80244174
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174
 #undef D_8017DC44
 #undef D_8017DC4A
 #undef D_8017DC92
@@ -229,7 +229,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #undef D_8017DC94
 #undef D_8017DC95
 #undef D_80388410
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 
 #define gPlayerParams gPlayerParams__func_80244410
 #define D_8017DCDE D_8017DCDE__func_80244410

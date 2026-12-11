@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801E8084;
 extern s32 D_801E8088;
-extern void func_801CCE50(s32, s32, s32);
+extern void demoLightSetAmbient(s32, s32, s32);
 
 
 s32 func_801E2290()
@@ -11,7 +11,7 @@ s32 func_801E2290()
   s32 n;
   u8 r;
   u8 gb;
-  /* func_801CCE50 under its address name: the context prototype has only three s32 params */
+  /* demoLightSetAmbient under its address name: the context prototype has only three s32 params */
   extern void D_801CCE50(u8, u8, u8, s32 *);
   if (D_801E8084 != 0)
   {

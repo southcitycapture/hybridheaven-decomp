@@ -6,11 +6,11 @@ s32 demo14Cut0Task4Thread0Act21Wait(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk24->unk2C->unkC = 31.0f;
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1C00;
-        func_801CC470(0, 0x3480066, 0, 1, 1.0f);
+        demoMotionSet(0, 0x3480066, 0, 1, 1.0f);
         return 0x16;
     }
-    if (D_801E83B8 == 0 && func_801CE284() != 0) {
-        func_8038D28C(0x586);
+    if (D_801E83B8 == 0 && demoActor29MotionDone() != 0) {
+        demoSoundPlay(0x586);
         D_801E83B8 = 1;
     }
     return 0x15;

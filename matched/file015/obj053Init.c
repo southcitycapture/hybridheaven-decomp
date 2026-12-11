@@ -144,9 +144,9 @@ void obj053Init(obj053Init_StructState *arg0, obj053Init_StructObj **arg1) {
             arg1[7]->p->ry = 0;
             func_801339D0(0x73);
             func_801339D0(0x77);
-            gobjSetMidProc(arg0, func_802453FC);
+            gobjSetMidProc(arg0, obj053CamLine218);
             return;
         }
-        gobjSetMidProc(arg0, func_802453F0);
+        gobjSetMidProc(arg0, obj053Idle);
     }
 }

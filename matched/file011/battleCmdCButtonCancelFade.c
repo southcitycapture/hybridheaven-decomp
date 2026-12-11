@@ -30,7 +30,7 @@ void battleCmdCButtonCancelFade(battleCmdCButtonCancelFade_Struct *arg0, s32 arg
     battleCmdCButtonCancelFade_StructState *state;
     s16 value;
     battleCmdCButtonCancelFade_StructNode *node;
-    extern void func_8023B148();
+    extern void battleCmdCButtonPrintLabels();
 
     node = arg0->node;
     state = arg0->state;
@@ -39,7 +39,7 @@ void battleCmdCButtonCancelFade(battleCmdCButtonCancelFade_Struct *arg0, s32 arg
     }
     value -= 25;
     if (value > 0) {
-        func_8023B148(arg0, (u8)value, value);
+        battleCmdCButtonPrintLabels(arg0, (u8)value, value);
         while (node != NULL) {
             node->data->value = (u8)value;
             node = node->next;

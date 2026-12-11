@@ -25,9 +25,9 @@ typedef struct demo01Cut2Task4Thread2Act8_Base {
 s32 demo01Cut2Task4Thread2Act8(s32 arg0, s32 arg1) {
     if (D_801F4888 >= 0x10) {
         ((demo01Cut2Task4Thread2Act8_Base *)func_801DAAF0)->unk24->unk8->unk8->unk8->unk24->unk2C->unk12 = 0xB8E;
-        func_801CC470(2, 0x01680003, 0, 0x1100, 1.0f);
+        demoMotionSet(2, 0x01680003, 0, 0x1100, 1.0f);
         D_801F488C = 0;
-        func_801C0D04(4, 2);
+        demoTimerStart(4, 2);
         return 9;
     }
     D_801F4888 += 1;

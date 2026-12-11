@@ -8,7 +8,7 @@ extern s32 D_8038DB90;
 extern s32 D_8038DB94;
 extern s32 D_8038E110;
 
-void func_8038CA40(void) {
+void demoTalkInit(void) {
     D_8038E110 = 0;
     func_8038D1A0(D_8038DB90, D_8038DB94);
     demoTaskInit(7);
@@ -17,24 +17,24 @@ void func_8038CA40(void) {
 }
 
 
-extern s32 func_801BF968(void);
-extern s32 func_801BF850(void (**)(), s32, void *);
+extern s32 demoIsRunning(void);
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
 extern s32 func_8038D1B0(void);
 extern u8 D_8038DB80[];
 extern u8 D_8038E118[];
 
-void func_8038CA8C(void) {
-    if (func_801BF968() != 0) {
+void demoTalkRun(void) {
+    if (demoIsRunning() != 0) {
         D_8038DB90 = 0;
         D_8038DB94 = 0;
-        func_801BF850(D_8038DB80, 7, D_8038E118);
+        demoTaskDispatch(D_8038DB80, 7, D_8038E118);
         func_8038D1B0();
     }
 }
 
 
 
-s32 func_8038CAE0(void) {
+s32 demoTalkReady(void) {
     return D_8038E110;
 }
 
@@ -44,7 +44,7 @@ s32 func_8038CAEC(void) {
 }
 
 
-void func_8038CAF4(u8 *arg0, u8 *arg1, s32 arg2) {
+void demoCopyBytes(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
@@ -53,11 +53,11 @@ void func_8038CAF4(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 
 
-extern void func_801C0D04(s32 a0, s32 a1);
-#define func_8038CC28 func_8038CC28__decl56
-extern s32 func_8038CC28(void);
-extern s32 func_8038CCC4(void);
-extern s32 func_8038CD0C(void);
+extern void demoTimerStart(s32 a0, s32 a1);
+#define demoTalkStateWait demoTalkStateWait__decl56
+extern s32 demoTalkStateWait(void);
+extern s32 demoTalkStateRun(void);
+extern s32 demoTalkStateEnd(void);
 extern void *D_8038E128[];
 extern s32 D_8038E134;
 extern s32 D_8038E138;
@@ -68,37 +68,37 @@ void demoTalkStart(f32 arg0, s32 arg1) {
     D_8038E134 = 0x65C816;
     D_8038E138 = 0;
     D_8038E13C = arg0;
-    D_8038E128[0] = func_8038CC28;
-    D_8038E128[1] = func_8038CCC4;
-    D_8038E128[2] = func_8038CD0C;
+    D_8038E128[0] = demoTalkStateWait;
+    D_8038E128[1] = demoTalkStateRun;
+    D_8038E128[2] = demoTalkStateEnd;
     if (D_8038E13C > 0.0f) {
-        func_801C0D04(7, 0x1F40);
+        demoTimerStart(7, 0x1F40);
     }
     D_8038E140 = arg1;
 }
-#undef func_8038CC28
+#undef demoTalkStateWait
 
 
 void demoTalkUpdate(void) {
     ((void (*)(void))D_8038E128[D_8038E138])();
 }
 
-#define func_801C0DE4 func_801C0DE4__func_8038CC28
-#define func_801C0EB0 func_801C0EB0__func_8038CC28
-#define func_8038CD1C func_8038CD1C__func_8038CC28
-#define func_8038CC28 D_8038CC28
-extern void func_8038CD1C(s32 arg0, struct func_800179B0_Struct *arg1);
-#undef func_8038CC28
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
+#define demoTimerElapsed demoTimerElapsed__demoTalkStateWait
+#define demoTimerStop demoTimerStop__demoTalkStateWait
+#define demoTalkStartScript demoTalkStartScript__demoTalkStateWait
+#define demoTalkStateWait D_8038CC28
+extern void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1);
+#undef demoTalkStateWait
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
 
-s32 func_8038CC28(void) {
-extern void func_8038CD1C();
+s32 demoTalkStateWait(void) {
+extern void demoTalkStartScript();
 
     if (D_8038E13C > 0.0f) {
-        if (func_801C0DE4(7, 0x1F40, D_8038E13C) != 0) {
-            func_801C0EB0(7, 0x1F40);
-            func_8038CD1C(D_8038E140);
+        if (demoTimerElapsed(7, 0x1F40, D_8038E13C) != 0) {
+            demoTimerStop(7, 0x1F40);
+            demoTalkStartScript(D_8038E140);
             D_8038E138 = 1;
             return 0;
         } else {
@@ -106,19 +106,19 @@ extern void func_8038CD1C();
             return 0;
         }
     } else {
-        func_8038CD1C(D_8038E140);
+        demoTalkStartScript(D_8038E140);
         D_8038E138 = 1;
         return 0;
     }
 }
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_8038CD1C
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTalkStartScript
 
 
 s32 func_800178E8();
 
-s32 func_8038CCC4(void) {
+s32 demoTalkStateRun(void) {
     if (func_800178E8() != 0) {
         D_8038E138 = 2;
         return 0;
@@ -129,14 +129,14 @@ s32 func_8038CCC4(void) {
 
 
 
-s32 func_8038CD0C(void) {
+s32 demoTalkStateEnd(void) {
     D_8038E134 = 0;
     return 1;
 }
 
 extern void func_800179B0();
 
-void func_8038CD1C(s32 arg0, struct func_800179B0_Struct *arg1) {
+void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1) {
     func_800179B0(arg0, arg1);
 }
 
@@ -340,7 +340,7 @@ s32 func_8038D1B0(void) {
 }
 
 
-void func_8038D1B8(s32 arg0, s32 arg1) {
+void demoTalkState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -348,7 +348,7 @@ void func_8038D1B8(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038D1C4(s32 arg0, s32 arg1) {
+void demoTalkState6(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -356,7 +356,7 @@ void func_8038D1C4(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038D1D0(s32 arg0, s32 arg1) {
+void demoTalkState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

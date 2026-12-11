@@ -51,7 +51,7 @@ typedef struct baseInitFromStart_Struct {
 extern void gobjSetMidProc(s32, void *);
 extern void flagAClearAll();
 extern f32 func_8002FC20(f32);
-extern s32 func_80017608(void);
+extern s32 resRefFreeAll(void);
 extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
@@ -328,7 +328,7 @@ loop5:
     D_801BBE08 = 0;
     demoJoyInit();
     func_8001F6FC();
-    func_80017608();
+    resRefFreeAll();
     roomResetFrameFlags();
     F(s16, 0x18C) = 0;
     F(u8, 0x1035) = 0;

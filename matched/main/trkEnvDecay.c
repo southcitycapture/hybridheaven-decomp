@@ -19,7 +19,7 @@ void trkEnvDecay(void) {
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk49 = 1;
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A - ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk54;
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk50;
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     trkEnvSustain();

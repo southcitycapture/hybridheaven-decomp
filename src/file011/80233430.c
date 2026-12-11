@@ -48,31 +48,31 @@ const u8 D_8023FCF0[0x778] =
     "hit_\?\?\?\?\?\?\?\n\000\000\000\000"
     "\245\253\245\341\245\351\312\375\270\376\300\332\302\330 %d \242\252 %d\n\000\000\000";
 
-#define D_801636F8 D_801636F8__func_80233430
-#define D_801BBCD8 D_801BBCD8__func_80233430
-#define D_8023E390 D_8023E390__func_80233430
-#define func_8001DFFC func_8001DFFC__func_80233430
-#define func_8001EAD0 func_8001EAD0__func_80233430
-#define func_8001EB64 func_8001EB64__func_80233430
-#define colLineAnyHit colLineAnyHit__func_80233430
+#define D_801636F8 D_801636F8__camBattlePickFreeDirection
+#define D_801BBCD8 D_801BBCD8__camBattlePickFreeDirection
+#define D_8023E390 D_8023E390__camBattlePickFreeDirection
+#define dbgPrintf dbgPrintf__camBattlePickFreeDirection
+#define func_8001EAD0 func_8001EAD0__camBattlePickFreeDirection
+#define func_8001EB64 func_8001EB64__camBattlePickFreeDirection
+#define colLineAnyHit colLineAnyHit__camBattlePickFreeDirection
 
 
-typedef struct func_80233430_StructB {
+typedef struct camBattlePickFreeDirection_StructB {
     u8 pad[0x3C];
     f32 x, y, z;
-} func_80233430_StructB;
-typedef struct func_80233430_StructA {
+} camBattlePickFreeDirection_StructB;
+typedef struct camBattlePickFreeDirection_StructA {
     u8 pad[0x2C];
-    func_80233430_StructB *unk2C;
-} func_80233430_StructA;
-extern func_80233430_StructA *D_801BBCD8;
+    camBattlePickFreeDirection_StructB *unk2C;
+} camBattlePickFreeDirection_StructA;
+extern camBattlePickFreeDirection_StructA *D_801BBCD8;
 extern s32 D_801636F8;
 extern u8 D_8023E390;
 #define direction D_8023E390
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void *colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
-extern void func_8001DFFC(s32, s32, s32, char *, ...);
+extern void dbgPrintf(s32, s32, s32, char *, ...);
 
 #define POS D_801BBCD8->unk2C
 #define PROJECT(n,a) x##n = POS->x - func_8001EB64(a)*arg1; z##n = POS->z - func_8001EAD0(a)*arg1
@@ -83,7 +83,7 @@ extern void func_8001DFFC(s32, s32, s32, char *, ...);
 #define DPRINT(args) ((void)(args))
 #define DEBUG_ANGLE(a) if (D_801636F8 != 0) { mk++; }
 
-void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
+void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
     f32 x0,y0,z0,x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,x5,y5,z5,x6,y6,z6,x7,y7,z7;
     s16 a5C,a58,a54,a50,a4C,a48,a44;
     void *p0,*p1,*p2,*p3,*p4,*p5,*p6,*p7;
@@ -279,8 +279,8 @@ void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
     else if (a48 == cur) { direction = 7; }
     else if (a44 == cur) { direction = 0; }
     DPRINT(((sel == 0 ? '*' : ' '),(sel == 1 ? '*' : ' '),(sel == 2 ? '*' : ' '),(sel == 3 ? '*' : ' '),(sel == 4 ? '*' : ' '),(sel == 5 ? '*' : ' '),(sel == 6 ? '*' : ' '),(sel == 7 ? '*' : ' '),(sel == 0 ? '*' : ' ')));
-    func_8001DFFC(8,0x14,0x6E,"HIT   L : %d %d %d %d %d %d %d %d %d : R",p1,p4,p3,p2,p0,p5,p6,p7,p1);
-    func_8001DFFC(9,0x14,0x78,"HIT   L :|%s|%s %s %s|%s|%s %s %s|%s|: R",MARK(0),MARK(1),MARK(2),MARK(3),MARK(4),MARK(5),MARK(6),MARK(7),MARK(0));
+    dbgPrintf(8,0x14,0x6E,"HIT   L : %d %d %d %d %d %d %d %d %d : R",p1,p4,p3,p2,p0,p5,p6,p7,p1);
+    dbgPrintf(9,0x14,0x78,"HIT   L :|%s|%s %s %s|%s|%s %s %s|%s|: R",MARK(0),MARK(1),MARK(2),MARK(3),MARK(4),MARK(5),MARK(6),MARK(7),MARK(0));
 }
 #undef direction
 #undef POS
@@ -294,7 +294,7 @@ void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
 #undef D_801636F8
 #undef D_801BBCD8
 #undef D_8023E390
-#undef func_8001DFFC
+#undef dbgPrintf
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef colLineAnyHit

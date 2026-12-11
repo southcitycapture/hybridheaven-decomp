@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_8023A2BC_Struct {
+struct battleCmdCButtonSetLayout_Struct {
     u8 pad0[0x10];
     s16 unk10;
     s16 unk12;
@@ -12,10 +12,10 @@ struct func_8023A2BC_Struct {
     u8 unk6A;
     u8 unk6B;
 };
-extern struct func_8023A2BC_Struct D_80240880;
+extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 extern void (*D_80216D10[])(void *, s32);
-s32 func_8023A210(void);
-s32 func_8023A234(void);
+s32 battleCmdFailMarkExists(void);
+s32 battleCmdFailMarkCreate(void);
 
 
 typedef struct battleCmdCButtonReadCode_Struct2 {
@@ -43,7 +43,7 @@ s32 battleCmdCButtonReadCode(void *arg0) {
     sp1E = 0xFF;
     sp22 = temp_v0->unk4;
     sp20 = temp_v0->unk2;
-    if (func_8023A210() != 0) {
+    if (battleCmdFailMarkExists() != 0) {
         return 0;
     }
     if (D_80240880.unk6A == 0xFF) {
@@ -83,7 +83,7 @@ s32 battleCmdCButtonReadCode(void *arg0) {
                 }
             }
             D_80240880.unk6A = D_80240880.unk6B = 0xFF;
-            func_8023A234();
+            battleCmdFailMarkCreate();
             return 0;
         ret1:
             return 1;

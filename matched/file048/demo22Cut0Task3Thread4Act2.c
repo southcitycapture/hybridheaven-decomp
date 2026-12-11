@@ -4,11 +4,11 @@ s32 demo22Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     u32 v;
     f32 q;
 
-    if (func_801C1088(3, 4, 0x1E) != 0) {
-        func_801C10D8(3, 4);
+    if (demoFrameTimerElapsed(3, 4, 0x1E) != 0) {
+        demoFrameTimerStop(3, 4);
         return 3;
     }
-    q = (f32)func_801C1134(3, 4) / 30.0f;
+    q = (f32)demoFrameTimerGet(3, 4) / 30.0f;
     v = (u32)(127.0f * q);
     S(5)->unk4B = v;
     S(5)->unk4F = v;

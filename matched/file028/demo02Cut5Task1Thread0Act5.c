@@ -6,9 +6,9 @@ extern s8 D_80208E35;
 extern s8 D_80208E36;
 
 s32 demo02Cut5Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801CCE0C(1);
-    func_801CCE88(0, 0xFF, 0, 0);
-    func_801CCEC8(0, D_80208E34, D_80208E35, D_80208E36);
+    demoLightSetCount(1);
+    demoLightSetColor(0, 0xFF, 0, 0);
+    demoLightSetDir(0, D_80208E34, D_80208E35, D_80208E36);
     if (D_8020790C != 0) {
         D_80208E36 = (u8) D_80208E36 + 4 + (D_80208E35 = (u8) D_80208E35 + 4 + (D_80208E34 = (u8) D_80208E34 + 4, 0), 0);
         if ((u8) D_80208E34 >= 0x7C) {

@@ -22,7 +22,7 @@ s32 demo09Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
         ((demo09Cut0Task4Thread2Act1_Struct *)FN_OBJ)->unk8 = 0.0f;
         ((demo09Cut0Task4Thread2Act1_Struct *)FN_OBJ)->unkC = -39.0f;
         ((demo09Cut0Task4Thread2Act1_Struct *)FN_OBJ)->unk12 = 0xC71;
-        func_801CC470(2, 0x02A80060, 0, 0, 1.0f);
+        demoMotionSet(2, 0x02A80060, 0, 0, 1.0f);
         return 2;
     }
     return 1;

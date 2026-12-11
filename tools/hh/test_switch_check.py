@@ -61,7 +61,7 @@ class SwitchCheckTests(unittest.TestCase):
         self.assertFalse(verdict(self.audit(), True, False))
 
     def test_explicit_master_gaps_do_not_waive_other_gates(self):
-        allowed = parse_allow_missing('file028:func_801F8008,file028:func_801FC490')
+        allowed = parse_allow_missing('file028:func_801F8008,file028:func_801FFFF0')
         audit = self.audit(missing_master=[list(key) for key in sorted(allowed)])
         self.assertTrue(verdict(audit, True, True, allowed))
         self.assertFalse(verdict(audit, True, True))

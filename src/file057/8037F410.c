@@ -5,7 +5,7 @@ extern void *gobjCreateChild(void *, void *);
 extern u8 D_801BBCCC[];
 extern u8 D_80389780[];
 
-void func_8037F410(s32 arg0) {
+void battleKeepComboMenuOpen(s32 arg0) {
     u8 *p;
 
     p = gobjCreateChild(*(void **)D_801BBCCC, D_80389780);
@@ -14,11 +14,11 @@ void func_8037F410(s32 arg0) {
 
 
 extern u8 gCustomCombosP1[];
-typedef struct func_8037F448_Struct { u8 pad[0x375]; u8 n; u8 pad2[2]; u8 d[5]; } func_8037F448_Struct;
+typedef struct battleStoreCustomCombo_Struct { u8 pad[0x375]; u8 n; u8 pad2[2]; u8 d[5]; } battleStoreCustomCombo_Struct;
 
-void func_8037F448(arg0, arg1)
+void battleStoreCustomCombo(arg0, arg1)
 u8 arg0;
-func_8037F448_Struct *arg1;
+battleStoreCustomCombo_Struct *arg1;
 {
     s32 i;
 
@@ -35,14 +35,14 @@ func_8037F448_Struct *arg1;
 }
 
 
-struct func_8037F58C_Struct {
+struct battleSetFreeComboLength_Struct {
     u8 pad0[6];
     s16 unk6;
     u8 pad8[0x375 - 8];
     u8 unk375;
 };
 
-void func_8037F58C(struct func_8037F58C_Struct *arg0) {
+void battleSetFreeComboLength(struct battleSetFreeComboLength_Struct *arg0) {
     s16 temp_v0;
 
     temp_v0 = arg0->unk6;
@@ -68,16 +68,16 @@ void func_8037F58C(struct func_8037F58C_Struct *arg0) {
 extern u8 D_801BBBF0[];
 extern u8 D_8038BC90[];
 extern u8 D_8038BCB4[];
-typedef struct { s32 *p; u8 pad[0x18]; } func_8037F5F0_Struct;
-extern func_8037F5F0_Struct gTechTable[];
+typedef struct { s32 *p; u8 pad[0x18]; } battleKeepComboMenuInit_Struct;
+extern battleKeepComboMenuInit_Struct gTechTable[];
 extern s32 gobjCollectDobjs(void *);
 extern void joySetRepeat();
 extern void dobjCreateFillRect2();
 extern void gobjSetMidProc(s32, void *);
-struct func_8037F8C4_Struct;
-void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1);
+struct battleKeepComboMenuAsk_Struct;
+void battleKeepComboMenuAsk(struct battleKeepComboMenuAsk_Struct *arg0, s32 *arg1);
 
-void func_8037F5F0(struct func_8037F8C4_Struct *arg0, s32 arg1) {
+void battleKeepComboMenuInit(struct battleKeepComboMenuAsk_Struct *arg0, s32 arg1) {
     s8 sp6F;
     u8 i;
     extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
@@ -93,11 +93,11 @@ void func_8037F5F0(struct func_8037F8C4_Struct *arg0, s32 arg1) {
     gobjCollectDobjs(arg0);
     ((s8 *)arg0)[0x91] = 0;
     joySetRepeat(0x03000000, 0xA, 3, 0);
-    gobjSetMidProc((s32)arg0, func_8037F8C4);
+    gobjSetMidProc((s32)arg0, battleKeepComboMenuAsk);
 }
 
 
-struct func_8037F8C4_Struct {
+struct battleKeepComboMenuAsk_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
@@ -111,11 +111,11 @@ extern u8 D_8038BCD8[];
 extern u8 D_8038BCDC[];
 extern void dobjDestroy();
 extern void sndPlay();
-extern void func_8037FAF4();
-struct func_8037FEE4_Struct;
-void func_8037FEE4(struct func_8037FEE4_Struct *arg0, s32 arg1);
+extern void battleKeepComboMenuPickSlot();
+struct battleKeepComboMenuClose_Struct;
+void battleKeepComboMenuClose(struct battleKeepComboMenuClose_Struct *arg0, s32 arg1);
 
-void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1) {
+void battleKeepComboMenuAsk(struct battleKeepComboMenuAsk_Struct *arg0, s32 *arg1) {
     s8 sp67;
     s32 a, b, c, d;
     extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
@@ -142,21 +142,21 @@ void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1) {
             func_8001B204(1, 0x42, 0x57, D_8038BCDC, 4, 0);
             dobjCreateFillRect2(arg0, &sp67, 0x3C, 0x78, 0xA8, 0x28, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
             joySetRepeat(0x0C000C00, 0xA, 3, 0);
-            gobjSetMidProc((s32)arg0, func_8037FAF4);
+            gobjSetMidProc((s32)arg0, battleKeepComboMenuPickSlot);
             return;
         }
         if (arg0->unk91 != 0) {
-            gobjSetMidProc((s32)arg0, func_8037FEE4);
+            gobjSetMidProc((s32)arg0, battleKeepComboMenuClose);
         }
     }
 }
 
-struct func_8037FAF4_Pair { s32 a; s32 b; };
-extern struct func_8037FAF4_Pair D_80389794;
+struct battleKeepComboMenuPickSlot_Pair { s32 a; s32 b; };
+extern struct battleKeepComboMenuPickSlot_Pair D_80389794;
 extern u8 D_801BC03C[];
 extern u8 D_8038BD28[], D_8038BD3C[], D_8038BD44[], D_8038BD4C[], D_8038BD54[], D_8038BD60[], D_8038BD6C[];
 extern s32 battleComboIconString(s32, void *);
-struct func_8037FAF4_Struct {
+struct battleKeepComboMenuPickSlot_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
@@ -164,8 +164,8 @@ struct func_8037FAF4_Struct {
 extern s32 D_8001B204();
 extern void D_8037F448();
 #define PAD (*(u16 *)&D_801BBC8E[0xA])
-void func_8037FAF4(struct func_8037FAF4_Struct *arg0, s32 arg1) {
-    struct func_8037FAF4_Pair sp48;
+void battleKeepComboMenuPickSlot(struct battleKeepComboMenuPickSlot_Struct *arg0, s32 arg1) {
+    struct battleKeepComboMenuPickSlot_Pair sp48;
     extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
     extern void gobjSetMidProc();
 
@@ -199,16 +199,16 @@ void func_8037FAF4(struct func_8037FAF4_Struct *arg0, s32 arg1) {
     if (*(u16 *)&D_801BBC8E[2] & 0x8000) {
         sndPlay(0x104);
         if (arg0->unk91 != 0) {
-            gobjSetMidProc(arg0, func_8037FEE4);
+            gobjSetMidProc(arg0, battleKeepComboMenuClose);
         } else {
             D_8037F448((u8)arg0->unk90, D_801BC03C);
-            gobjSetMidProc(arg0, func_8037FEE4);
+            gobjSetMidProc(arg0, battleKeepComboMenuClose);
         }
     }
 }
 
 
-struct func_8037FEE4_Struct {
+struct battleKeepComboMenuClose_Struct {
     u8 pad[0x94];
     s32 unk94;
 };
@@ -226,7 +226,7 @@ extern u8 D_8038BD90[];
 extern u8 D_8038BD94[];
 extern void battleMgrJudgeAction();
 
-void func_8037FEE4(struct func_8037FEE4_Struct *arg0, s32 arg1) {
+void battleKeepComboMenuClose(struct battleKeepComboMenuClose_Struct *arg0, s32 arg1) {
     joyResetRepeat(0);
     func_8001B204(1, 0, 0, D_8038BD78);
     func_8001B204(2, 0, 0, D_8038BD7C);

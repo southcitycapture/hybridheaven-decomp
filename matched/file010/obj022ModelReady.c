@@ -19,12 +19,12 @@ struct obj022ModelReady_Struct {
     s32 unkB0;
 };
 
-void func_801F4AA0();                               /* extern */
+void obj022InitMotion();                               /* extern */
 extern s32 gobjCreateChild();
 void gobjSetMidProc(void *, s32);                    /* extern */
-s32 func_801F5490(void *);                          /* extern */
-s32 func_801F5524(void *);                          /* extern */
-void func_801F5574(void *, s32);                    /* extern */
+s32 obj022HasNoKillFlag(void *);                          /* extern */
+s32 obj022TestFlag14Hi(void *);                          /* extern */
+void obj022SetEventFlag(void *, s32);                    /* extern */
 
 extern void (*D_80216D10[])(void *, s32);
 extern u8 D_80216E54[];
@@ -33,13 +33,13 @@ void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1) {
     u8 sp27;
 
     sp27 = (u8) (arg0->unk38->unk18 >> 0x18);
-    func_801F4AA0();
+    obj022InitMotion();
     arg0->unkB0 = 0;
     if (D_80216D10[sp27] != NULL) {
         D_80216D10[sp27](arg0, arg1);
     }
-    if ((func_801F5490(arg0) != 0) && (func_801F5524(arg0) == 0) && (sp27 != 2)) {
-        func_801F5574(arg0, 1);
+    if ((obj022HasNoKillFlag(arg0) != 0) && (obj022TestFlag14Hi(arg0) == 0) && (sp27 != 2)) {
+        obj022SetEventFlag(arg0, 1);
         arg0->unk24->unk22 = 0;
         gobjCreateChild(arg0, D_80216E54);
     }

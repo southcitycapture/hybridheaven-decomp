@@ -13,7 +13,7 @@ s32 demo00Cut2Task4Thread3Act1Wait(s32 arg0, s32 arg1) {
             F(8) = 0.0f;
             F(0xC) = 3.4000001f;
             *(s16 *)(H(NODE, 0x2C) + 0x12) = 0x1182;
-            func_801CC470(3, 0x01B80013, 0, 0x1001, 1.0f);
+            demoMotionSet(3, 0x01B80013, 0, 0x1001, 1.0f);
             return 2;
         }
         F(4) = 5120.0f;

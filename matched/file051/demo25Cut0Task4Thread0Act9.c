@@ -7,7 +7,7 @@ s32 demo25Cut0Task4Thread0Act9(s32 arg0, s32 arg1) {
         return 9;
     }
     if (D_801E732C == 0x12) {
-        func_8038D28C(0x677);
+        demoSoundPlay(0x677);
     }
     temp_v1 = D_801E732C;
     D_801E732C = temp_v1 + 1;

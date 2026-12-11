@@ -6,23 +6,23 @@
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(s32);
 void obj035Main(s32 arg0, s32 arg1);
-struct func_80246478_Child {
+struct obj035Motion3_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80246478_Sub {
+struct obj035Motion3_Sub {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_80246478_Mid {
+struct obj035Motion3_Mid {
     u8 pad0[0x2C];
-    struct func_80246478_Sub *unk2C;
+    struct obj035Motion3_Sub *unk2C;
 };
-struct func_80246478_Obj {
+struct obj035Motion3_Obj {
     u8 pad0[0x24];
-    struct func_80246478_Mid *unk24;
+    struct obj035Motion3_Mid *unk24;
     u8 pad1[0x34];
-    struct func_80246478_Child *unk5C;
+    struct obj035Motion3_Child *unk5C;
     u8 pad2[0x34];
     s16 unk94;
     u8 pad96[0x6];
@@ -30,21 +30,21 @@ struct func_80246478_Obj {
     s16 unk9E;
     s16 unkA0;
 };
-void obj035WaitFlag47(struct func_80246478_Obj *arg0, s32 arg1);
-struct func_80245048_StructInfo {
+void obj035WaitFlag47(struct obj035Motion3_Obj *arg0, s32 arg1);
+struct obj035BlendMotion13_StructInfo {
     u8 pad[0x10];
     u32 unk10;
 };
-struct func_80245048_StructObj {
+struct obj035BlendMotion13_StructObj {
     u8 pad[0x38];
-    struct func_80245048_StructInfo *unk38;
+    struct obj035BlendMotion13_StructInfo *unk38;
     u8 pad2[0x20];
-    struct func_80246478_Child *unk5C;
+    struct obj035Motion3_Child *unk5C;
     u8 pad3[0x42];
     u16 unkA2;
 };
-void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1);
-struct func_80245E80_StructObj {
+void obj035BlendMotion13(struct obj035BlendMotion13_StructObj *arg0, s32 arg1);
+struct obj035BlendMotion14_StructObj {
     u8 pad0[0x5C];
     void *unk5C;
     u8 pad1[0x34];
@@ -53,8 +53,8 @@ struct func_80245E80_StructObj {
     u16 unkA2;
     u16 unkA4;
 };
-void func_80245E80(struct func_80245E80_StructObj *arg0, s32 arg1);
-struct func_80245F30_Obj {
+void obj035BlendMotion14(struct obj035BlendMotion14_StructObj *arg0, s32 arg1);
+struct obj035WaitFlag4B_Obj {
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad1[0x34];
@@ -62,8 +62,8 @@ struct func_80245F30_Obj {
     u8 pad2[0xE];
     u16 unkA4;
 };
-void func_80245F30(struct func_80245F30_Obj *arg0, s32 arg1);
-struct func_80246828_Obj {
+void obj035WaitFlag4B(struct obj035WaitFlag4B_Obj *arg0, s32 arg1);
+struct obj035BlendMotion15_Obj {
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad1[0x34];
@@ -71,8 +71,8 @@ struct func_80246828_Obj {
     u8 pad2[0xE];
     u16 unkA4;
 };
-void func_802463CC(struct func_80246828_Obj *arg0, s32 arg1);
-void func_80246828(struct func_80246828_Obj *arg0, s32 arg1);
+void obj035WaitFlag4E(struct obj035BlendMotion15_Obj *arg0, s32 arg1);
+void obj035BlendMotion15(struct obj035BlendMotion15_Obj *arg0, s32 arg1);
 struct func_802468BC_Inner {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -161,7 +161,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 1:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245048);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = -0x35;
             arg0->unk9E = 0x14;
             arg0->unkA0 = 0x9F;
@@ -173,7 +173,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 2:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245048);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = 0xC8;
             arg0->unk9E = 0xA;
             arg0->unkA0 = -0x50;
@@ -185,7 +185,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 3:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245048);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = 0x13A;
             arg0->unk9E = -0x4C;
             arg0->unkA0 = -0x4E;
@@ -197,7 +197,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 4:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245048);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion13);
             arg0->unk9C = -0x9A;
             arg0->unk9E = -0x88;
             arg0->unkA0 = -0x2D;
@@ -209,7 +209,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 5:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245F30);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4B);
             arg0->unk9C = -0x176;
             arg0->unk9E = -0x5E;
             arg0->unkA0 = -0x158;
@@ -220,11 +220,11 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 6:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_802463CC);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag4E);
 
             break;
         case 7:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80245E80);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion14);
             arg0->unk9C = 0x2C;
             arg0->unk9E = 0x3F;
             arg0->unkA0 = -0x262;
@@ -236,7 +236,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
 
             break;
         case 8:
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_80246828);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035BlendMotion15);
             arg0->unk9C = 0x148;
             arg0->unk9E = 0xCD;
             arg0->unkA0 = 0x90;

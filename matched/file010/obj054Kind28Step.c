@@ -4,7 +4,7 @@ extern f32 func_8001EB64(s16);
 extern s32 randInt();
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern f32 func_801FD780(u8);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 struct obj054Kind28Step_StructIn {
@@ -105,10 +105,10 @@ s32 obj054Kind28Step(struct obj054Kind28Step_StructA0 *arg0, struct obj054Kind28
         func_80129FB8((f32)(((f64)(random.x - 0x64) / 100.0) + (f64)arg0->unk94), (f32)(((f64)(random.y - 0x64) / 100.0) + (f64)arg0->unk98), (f32)(((f64)(random.z - 0x64) / 100.0) + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x50, -6, (f32)(((f64)random.size / (1e+03)) + (0.15)), 9, 0);
     }
     if (!(sp90 % 4)) {
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 40.0f)) != 0) {
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1E);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1E);
         return 0;
     }
     (*arg1)->unk30->unk4 = arg0->unk94;

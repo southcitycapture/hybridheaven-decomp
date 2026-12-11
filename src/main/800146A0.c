@@ -5,13 +5,13 @@ extern f32 D_80043860[];
 extern f32 func_8001518C();                                /* extern */
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80014B88(void *, s16, s16, s16);
-#define func_80014E14 func_80014E14__decl
-extern void func_80014E14(void *, void *, s32, s32, f32);
+extern void mathMtxRotRPYF(void *, s16, s16, s16);
+#define mathMtxScaleRowsF mathMtxScaleRowsF__decl
+extern void mathMtxScaleRowsF(void *, void *, s32, s32, f32);
 extern void guMtxF2L(void *, s32);
 
 
-f32 func_800146A0(f32 arg0) {
+f32 mathAtan(f32 arg0) {
     f64 t2;
     f64 t0;
     f64 x;
@@ -49,7 +49,7 @@ f32 func_800146A0(f32 arg0) {
 
 
 
-f32 func_80014798(f32 arg0, f32 arg1) {
+f32 mathAtan2Rad(f32 arg0, f32 arg1) {
     s32 i;
     f32 a;
     f32 b;
@@ -101,18 +101,18 @@ f32 func_80014798(f32 arg0, f32 arg1) {
 
 typedef struct {
     f32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38, f3C;
-} func_80014990_Struct;
+} mathMtxRotXYZTransF_Struct;
 
-#define func_80014990_Struct func_80014990_Struct__func_80014990
+#define mathMtxRotXYZTransF_Struct mathMtxRotXYZTransF_Struct__mathMtxRotXYZTransF
 
 
 
 typedef struct {
     f32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38, f3C;
-} func_80014990_Struct;
+} mathMtxRotXYZTransF_Struct;
 
-void func_80014990(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a6) {
-    func_80014990_Struct *m = a0;
+void mathMtxRotXYZTransF(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a6) {
+    mathMtxRotXYZTransF_Struct *m = a0;
     f32 sp40;
     f32 sp3C;
     f32 neg_s0;
@@ -147,21 +147,21 @@ void func_80014990(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a6) {
     m->f38 = m->f28 * a3 + (m->f8 * a1 + m->f18 * a2);
     m->f3C = 1.0f;
 }
-#undef func_80014990_Struct
+#undef mathMtxRotXYZTransF_Struct
 
 
-void func_80014990(void *, f32, f32, f32, s16, s16, s16);
+void mathMtxRotXYZTransF(void *, f32, f32, f32, s16, s16, s16);
 
-void func_80014B2C(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6) {
+void mathMtxRotXYZTrans(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6) {
     s32 sp28[16];
 
-    func_80014990(sp28, arg1, arg2, arg3, arg4, arg5, arg6);
+    mathMtxRotXYZTransF(sp28, arg1, arg2, arg3, arg4, arg5, arg6);
     guMtxF2L(sp28, arg0);
 }
 
 
 
-void func_80014B88(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void mathMtxRotRPYF(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     f32 sx;
     f32 cx;
     f32 sy;
@@ -204,7 +204,7 @@ void func_80014B88(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 
 
-void func_80014CCC(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
+void mathMtxRotXYZF(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
     f32 sx;
     f32 cx;
     f32 sy;
@@ -239,10 +239,10 @@ void func_80014CCC(f32 arg0[4][4], s16 arg1, s16 arg2, s16 arg3) {
     m[3][3] = 1.0f;
 }
 
-#undef func_80014E14
+#undef mathMtxScaleRowsF
 
 
-void func_80014E14(f32 *src, f32 *dst, f32 x, f32 y, f32 z)
+void mathMtxScaleRowsF(f32 *src, f32 *dst, f32 x, f32 y, f32 z)
 {
     s32 i;
 
@@ -253,11 +253,11 @@ void func_80014E14(f32 *src, f32 *dst, f32 x, f32 y, f32 z)
         dst[i + 12] = src[i + 12];
     }
 }
-#define func_80014E14 func_80014E14__decl
+#define mathMtxScaleRowsF mathMtxScaleRowsF__decl
 
 
 
-void func_80014F10(f32 arg0[][4], f32 arg1[][4], f32 arg2, f32 arg3, f32 arg4) {
+void mathMtxScaleColsF(f32 arg0[][4], f32 arg1[][4], f32 arg2, f32 arg3, f32 arg4) {
     s32 i;
 
     for (i = 0; i < 4; i += 2) {
@@ -273,16 +273,16 @@ void func_80014F10(f32 arg0[][4], f32 arg1[][4], f32 arg2, f32 arg3, f32 arg4) {
 }
 
 
-struct func_8001500C_Struct {
+struct mathMtxRPYScaleTransF_Struct {
     u8 pad[0x30];
     f32 f30;
     f32 f34;
     f32 f38;
 };
 
-void func_8001500C(struct func_8001500C_Struct *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
-    func_80014B88(arg0, arg1, arg2, arg3);
-    func_80014E14(arg0, arg0, arg4, arg5, arg6);
+void mathMtxRPYScaleTransF(struct mathMtxRPYScaleTransF_Struct *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
+    mathMtxRotRPYF(arg0, arg1, arg2, arg3);
+    mathMtxScaleRowsF(arg0, arg0, arg4, arg5, arg6);
     arg0->f30 = arg7;
     arg0->f34 = arg8;
     arg0->f38 = arg9;
@@ -290,7 +290,7 @@ void func_8001500C(struct func_8001500C_Struct *arg0, s16 arg1, s16 arg2, s16 ar
 
 
 
-struct func_80015088_Struct {
+struct mathMtxRPYScaleTrans_Struct {
     u8 pad[0x30];
     f32 f30;
     f32 f34;
@@ -298,11 +298,11 @@ struct func_80015088_Struct {
     u8 tail[4];
 };
 
-void func_80015088(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
-    struct func_80015088_Struct sp20;
+void mathMtxRPYScaleTrans(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
+    struct mathMtxRPYScaleTrans_Struct sp20;
 
-    func_80014B88(&sp20, arg1, arg2, arg3);
-    func_80014E14(&sp20, &sp20, arg4, arg5, arg6);
+    mathMtxRotRPYF(&sp20, arg1, arg2, arg3);
+    mathMtxScaleRowsF(&sp20, &sp20, arg4, arg5, arg6);
     sp20.f30 = arg7;
     sp20.f34 = arg8;
     sp20.f38 = arg9;
@@ -310,7 +310,7 @@ void func_80015088(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f
 }
 
 
-struct func_80015110_Struct {
+struct mathMtxFromPosRotScale_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -324,7 +324,7 @@ struct func_80015110_Struct {
     f32 unk20;
 };
 
-struct func_80015110_Local {
+struct mathMtxFromPosRotScale_Local {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -333,11 +333,11 @@ struct func_80015110_Local {
 };
 
 
-void func_80015110(s32 arg0, struct func_80015110_Struct *arg1) {
-    struct func_80015110_Local sp28;
+void mathMtxFromPosRotScale(s32 arg0, struct mathMtxFromPosRotScale_Struct *arg1) {
+    struct mathMtxFromPosRotScale_Local sp28;
 
-    func_80014B88(&sp28, arg1->unk10, arg1->unk12, arg1->unk14);
-    func_80014E14(&sp28, &sp28, arg1->unk18, arg1->unk1C, arg1->unk20);
+    mathMtxRotRPYF(&sp28, arg1->unk10, arg1->unk12, arg1->unk14);
+    mathMtxScaleRowsF(&sp28, &sp28, arg1->unk18, arg1->unk1C, arg1->unk20);
     sp28.unk30 = arg1->unk4;
     sp28.unk34 = arg1->unk8;
     sp28.unk38 = arg1->unkC;
@@ -363,7 +363,7 @@ f32 func_8001518C(f32 arg0) {
 
 
 
-f32 func_80015214(f32 arg0) {
+f32 mathWrapDeg180(f32 arg0) {
     if (((f64) arg0 < -180.0) || (180.0 <= (f64) arg0)) {
         if (((f64) arg0 < 0.0) || (360.0 <= (f64) arg0)) {
             arg0 = func_8001518C();
@@ -376,7 +376,7 @@ f32 func_80015214(f32 arg0) {
 }
 
 
-f64 func_800152C8(f64 arg0, f64 *arg2) {
+f64 mathModf(f64 arg0, f64 *arg2) {
     f64 var_fa1;
     f64 var_fv1;
     s32 temp_ft1;

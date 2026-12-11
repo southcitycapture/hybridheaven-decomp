@@ -19,7 +19,7 @@ extern s32 heapFree();
 
 struct picReadPalette_Struct;
 void picReadPalette(s32 arg0, struct picReadPalette_Struct *arg1);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 s32 picIsWritten(s32 arg0, s32 arg1);
 
 typedef struct picDecode4_Struct {
@@ -52,7 +52,7 @@ s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2) {
         arg2->unk20 = (arg2->unk1C + palette_bytes + 7) & ~7;
         picReadPalette(0x10, (struct picReadPalette_Struct *)arg2);
     }
-    D_8008DFB4 = (s32)func_80016BA0((temp_lo / 8) + 1, &sp40);
+    D_8008DFB4 = (s32)picScratchAlloc((temp_lo / 8) + 1, &sp40);
     picDecodeSkips((struct picDecodeSkips_Struct__picDecodeSkips *)arg2);
     k = 0;
     for (i = 0; i < arg2->unk4; i++) {

@@ -50,7 +50,7 @@ s32 demo26Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
         temp_v0->unk1C = temp_v0->unk1C * scale;
         temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C;
         temp_v0->unk20 = temp_v0->unk20 * scale;
-        func_801CC470(1, 0x01B80046, 0, 1, 1.0f);
+        demoMotionSet(1, 0x01B80046, 0, 1, 1.0f);
         return 2;
     }
     return 1;

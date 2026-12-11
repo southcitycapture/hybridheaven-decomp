@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void func_801339D0(s32);
-extern void func_80251F80();
+extern void obj077CamLine25C();
 
 typedef struct func_80251E6C_Inner {
     u8 pad0[4];
@@ -57,6 +57,6 @@ void func_80251E6C(func_80251E6C_Obj *arg0, func_80251E6C_Args *arg1) {
         arg0->unk98 = 0;
         func_801339D0(0x131);
         func_801339D0(0x132);
-        gobjSetMidProc(arg0, func_80251F80);
+        gobjSetMidProc(arg0, obj077CamLine25C);
     }
 }

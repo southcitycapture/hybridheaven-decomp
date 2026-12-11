@@ -65,32 +65,16 @@ extern u8 D_8038DCC0[];
 extern u8 D_8038E120[];
 extern u8 D_8038F800[];
 extern u8 D_80400000[];
-extern void func_80017B80();
-extern void func_8001A490();
-extern void func_8001AA50();
-extern void func_8001ADD4();
-extern void func_8001DE38();
-extern void func_8001E4C0();
-extern void func_80022528();
-extern void func_80022694();
-extern void func_80022930();
-extern void func_80022954();
-extern void func_80022BE0();
-extern void func_80022C08();
-extern void func_80022C44();
-extern void func_80022C68();
-extern void func_80024C84();
-extern void func_80025448();
-extern void func_80025B10();
-extern void func_80025CBC();
-extern void func_80025ED4();
-extern void func_800262C4();
-extern void func_800262DC();
+extern void dbgTextInit();
+extern void fadeInit();
 extern void func_801BF1A0();
 extern void func_802408F0();
 extern void func_8038D9F0();
 extern void func_8038DA40();
 extern void func_8038DBA0();
+extern void msgInit();
+extern void msgLinesInit();
+extern void msgLinesInitCam();
 extern void sndCmdBank();
 extern void sndCmdDetune();
 extern void sndCmdEnd();
@@ -106,11 +90,13 @@ extern void sndCmdFxMix();
 extern void sndCmdFxParams();
 extern void sndCmdGlide();
 extern void sndCmdInstrument();
+extern void sndCmdJumpMark();
 extern void sndCmdLoop2End();
 extern void sndCmdLoop2Start();
 extern void sndCmdLoopEnd();
 extern void sndCmdLoopStart();
 extern void sndCmdMark();
+extern void sndCmdMusicCue();
 extern void sndCmdPan();
 extern void sndCmdPanSlide();
 extern void sndCmdPitchBend();
@@ -119,10 +105,15 @@ extern void sndCmdRepeatStart();
 extern void sndCmdRest();
 extern void sndCmdScaleBase();
 extern void sndCmdSkip1();
+extern void sndCmdSkip2();
+extern void sndCmdSkip3();
 extern void sndCmdTempo();
 extern void sndCmdTempoSlide();
 extern void sndCmdTie();
+extern void sndCmdTrack15Done();
 extern void sndCmdTranspose();
+extern void sndCmdUnused3();
+extern void sndCmdVariation();
 extern void sndCmdVibrato();
 extern void sndCmdVibratoRise();
 extern void sndCmdVolInstrument();
@@ -130,9 +121,18 @@ extern void sndCmdVolInstrumentPan();
 extern void sndCmdVolume();
 extern void sndCmdVolumeSlide();
 extern void sndCmdWobble();
+extern void sndDuckOff();
+extern void sndDuckOn();
+extern void sndFadeOutAll();
+extern void sndMusicDuckOff();
+extern void sndMusicDuckOn();
+extern void sndMusicTempoUp();
 extern void sndSetMono();
 extern void sndSetStereo();
 extern void sndStartRamp();
+extern void sndStopAll();
+extern void sndStopMusic();
+extern void winInit();
 extern u32 D_8003C8A4[];
 extern u32 D_8003C8A8[];
 extern u32 D_8003C8D4[];
@@ -4903,7 +4903,7 @@ u32 D_8004408C[0x1] = {
 };
 
 u32 D_80044090[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80017B80,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)msgInit,
     0x00000000,
 };
 
@@ -4993,7 +4993,7 @@ u32 D_80044214[0x3] = {
 };
 
 u32 D_80044220[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8001A490,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)winInit,
     0x00000000,
 };
 
@@ -5084,12 +5084,12 @@ u32 D_80044360[0x30] = {
 };
 
 u32 D_80044420[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8001AA50,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)msgLinesInit,
     0x00000000,
 };
 
 u32 D_80044434[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8001ADD4,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)msgLinesInitCam,
     0x00000000,
 };
 
@@ -5258,7 +5258,7 @@ u32 D_800447D0[0x8] = {
 };
 
 u32 D_800447F0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8001DE38,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)dbgTextInit,
     0x00000000,
 };
 
@@ -5287,7 +5287,7 @@ u32 D_8004481C[0x31] = {
 };
 
 u32 D_800448E0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8001E4C0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)fadeInit,
     0x00000000,
 };
 
@@ -6226,33 +6226,33 @@ u16 D_80047E00[0x6] = {
 
 /* D_80047E3A = D_80047E0C + 0x2E (unaligned: IDO aligns C objects to 4) */
 u32 D_80047E0C[0x71] = {
-    (u32)func_80022528, (u32)func_80022694, (u32)func_80022930, (u32)func_80022954,
+    (u32)sndStopAll, (u32)sndStopMusic, (u32)sndDuckOn, (u32)sndDuckOff,
     (u32)sndSetStereo, (u32)sndSetMono, (u32)sndStartRamp, (u32)sndStartRamp,
-    (u32)sndStartRamp, (u32)sndStartRamp, (u32)func_80022C08, 0x80022C2C,
-    (u32)func_80022C44, (u32)func_80022C68, (u32)func_80022BE0, 0x06000300,
+    (u32)sndStartRamp, (u32)sndStartRamp, (u32)sndMusicTempoUp, 0x80022C2C,
+    (u32)sndMusicDuckOn, (u32)sndMusicDuckOff, (u32)sndFadeOutAll, 0x06000300,
     0x020004CC, (u32)sndCmdTempo, (u32)sndCmdTempoSlide, (u32)sndCmdInstrument,
     (u32)sndCmdVolInstrument, (u32)sndCmdVolInstrumentPan, (u32)sndCmdVolume, (u32)sndCmdVolumeSlide,
     (u32)sndCmdEnvAttackDecay, (u32)sndCmdEnvSustain, (u32)sndCmdEnvRelease, (u32)sndCmdFxParams,
-    (u32)sndCmdEnd, (u32)func_80024C84, (u32)sndCmdPan, (u32)sndCmdPanSlide,
+    (u32)sndCmdEnd, (u32)sndCmdMusicCue, (u32)sndCmdPan, (u32)sndCmdPanSlide,
     (u32)sndCmdTranspose, (u32)sndCmdDetune, (u32)sndCmdVibrato, (u32)sndCmdVibratoRise,
-    (u32)sndCmdWobble, (u32)func_80025448, (u32)sndCmdPitchBend, (u32)sndCmdGlide,
+    (u32)sndCmdWobble, (u32)sndCmdUnused3, (u32)sndCmdPitchBend, (u32)sndCmdGlide,
     (u32)sndCmdLoopStart, (u32)sndCmdLoopEnd, (u32)sndCmdLoop2Start, (u32)sndCmdLoop2End,
-    (u32)sndCmdMark, (u32)func_80025B10, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
-    (u32)sndCmdFxMix, (u32)sndCmdBank, (u32)func_80025CBC, (u32)sndCmdRest,
+    (u32)sndCmdMark, (u32)sndCmdJumpMark, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
+    (u32)sndCmdFxMix, (u32)sndCmdBank, (u32)sndCmdTrack15Done, (u32)sndCmdRest,
     (u32)sndCmdTie, (u32)sndCmdEnd, (u32)sndCmdEnd, (u32)sndCmdEnd,
-    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)func_80025ED4, (u32)sndCmdEvent,
+    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)sndCmdVariation, (u32)sndCmdEvent,
     (u32)sndCmdEventArg, (u32)sndCmdEventKind2, (u32)sndCmdEventKind3, (u32)sndCmdEventKind4,
     (u32)sndCmdEnd, (u32)sndCmdTempo, (u32)sndCmdTempoSlide, (u32)sndCmdSkip1,
-    (u32)func_800262C4, (u32)func_800262DC, (u32)sndCmdSkip1, (u32)func_800262C4,
-    (u32)func_800262DC, (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_800262C4,
-    (u32)func_800262C4, (u32)func_80024C84, (u32)sndCmdSkip1, (u32)func_800262C4,
-    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_800262DC, (u32)sndCmdSkip1,
-    (u32)func_800262DC, (u32)func_800262DC, (u32)func_800262DC, (u32)sndCmdSkip1,
+    (u32)sndCmdSkip2, (u32)sndCmdSkip3, (u32)sndCmdSkip1, (u32)sndCmdSkip2,
+    (u32)sndCmdSkip3, (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)sndCmdSkip2,
+    (u32)sndCmdSkip2, (u32)sndCmdMusicCue, (u32)sndCmdSkip1, (u32)sndCmdSkip2,
+    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)sndCmdSkip3, (u32)sndCmdSkip1,
+    (u32)sndCmdSkip3, (u32)sndCmdSkip3, (u32)sndCmdSkip3, (u32)sndCmdSkip1,
     (u32)sndCmdLoopStart, (u32)sndCmdLoopEnd, (u32)sndCmdLoop2Start, (u32)sndCmdLoop2End,
-    (u32)sndCmdMark, (u32)func_80025B10, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
-    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_80025CBC, (u32)sndCmdRest,
+    (u32)sndCmdMark, (u32)sndCmdJumpMark, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
+    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)sndCmdTrack15Done, (u32)sndCmdRest,
     (u32)sndCmdTie, (u32)sndCmdEnd, (u32)sndCmdEnd, (u32)sndCmdEnd,
-    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)func_80025ED4, (u32)sndCmdEvent,
+    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)sndCmdVariation, (u32)sndCmdEvent,
     (u32)sndCmdEventArg, (u32)sndCmdEventKind2, (u32)sndCmdEventKind3, (u32)sndCmdEventKind4,
     (u32)sndCmdEnd,
 };

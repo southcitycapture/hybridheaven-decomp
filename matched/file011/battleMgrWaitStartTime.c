@@ -10,7 +10,7 @@ extern u64 func_80026E58(u64, u64);
 extern f64 func_80034C24();
 extern u64 func_80034AB8(f64);
 extern s32 demoGetMode(void);
-extern void func_802332D8(void);
+extern void battlePlayBgm(void);
 extern f64 D_8023E948;
 extern u64 D_80240758;
 
@@ -28,7 +28,7 @@ void battleMgrWaitStartTime(s32 arg0, s32 arg1) {
     if (temp_ret_4 >= 0x1F) {
         if ((D_801BBBF0[0x181] == 0) && (D_801BBBF0[0x182] == 0)) {
             if (demoGetMode() != 2) {
-                func_802332D8();
+                battlePlayBgm();
             }
             gobjSetMidProc((void *) arg0, (void *) battleMgrWaitCamera);
         }

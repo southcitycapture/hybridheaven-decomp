@@ -367,8 +367,8 @@ extern void func_8001A804();
 #define D_8018F600 D_8018F600__pakDrawDirectory
 #define D_8018F604 D_8018F604__pakDrawDirectory
 #define D_8018F614 D_8018F614__pakDrawDirectory
-#define func_8014456C func_8014456C__pakDrawDirectory
-extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+#define pakSlotBoxDraw pakSlotBoxDraw__pakDrawDirectory
+extern void pakSlotBoxDraw(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
 
 extern u8 D_8018F49C[];
@@ -431,12 +431,12 @@ typedef struct pakDrawDirectory_Struct {
 extern pakDrawDirectory_Struct D_801814B8;
 
 #undef D_801814B8
-#undef func_8014456C
+#undef pakSlotBoxDraw
 #define D_801814B8 D_801814B8__pakDrawDirectory_2469fc1a
 #define pakDrawDirectory_Struct pakDrawDirectory_Struct__pakDrawDirectory_2469fc1a
 #define pakDrawDirectory_StructE pakDrawDirectory_StructE__pakDrawDirectory_2469fc1a
-#define func_8014456C func_8014456C__pakDrawDirectory_2469fc1a
-extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+#define pakSlotBoxDraw pakSlotBoxDraw__pakDrawDirectory_2469fc1a
+extern void pakSlotBoxDraw(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 typedef struct pakDrawDirectory_StructE {
     u8 p0;
     u8 a;
@@ -467,8 +467,8 @@ extern void func_8001A804();
     func_8001A804(p->b, "sx sy sf wa fa", 0, 0, 0, 0, 0);
     switch (arg1) {
     case 0:
-        func_8014456C(p->a, p->c, 0x48, arg2[0], arg2[2], arg2[3], *(u16 *)(arg2 + 4), arg2[6], arg2[7]);
-        func_8014456C(p->b, p->c, 0x76, arg2[8], arg2[10], arg2[11], *(u16 *)(arg2 + 12), arg2[14], arg2[15]);
+        pakSlotBoxDraw(p->a, p->c, 0x48, arg2[0], arg2[2], arg2[3], *(u16 *)(arg2 + 4), arg2[6], arg2[7]);
+        pakSlotBoxDraw(p->b, p->c, 0x76, arg2[8], arg2[10], arg2[11], *(u16 *)(arg2 + 12), arg2[14], arg2[15]);
         break;
     case 1:
         func_8001B204((u8)p->d, (s16)(p->e + 1000), 0x6A, "%m", 4);
@@ -564,9 +564,9 @@ extern void func_8001A804();
 #undef D_801814B8
 #undef pakDrawDirectory_Struct
 #undef pakDrawDirectory_StructE
-#undef func_8014456C
+#undef pakSlotBoxDraw
 #define D_801814B8 D_801814B8__pakDrawDirectory
-#define func_8014456C func_8014456C__pakDrawDirectory
+#define pakSlotBoxDraw pakSlotBoxDraw__pakDrawDirectory
 #undef D_801814B8
 #undef D_8018F49C
 #undef D_8018F4A0
@@ -612,9 +612,9 @@ extern void func_8001A804();
 #undef D_8018F600
 #undef D_8018F604
 #undef D_8018F614
-#undef func_8014456C
+#undef pakSlotBoxDraw
 
-extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+extern void pakSlotBoxDraw(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
 typedef struct pakRedrawSlots_StructE {
     u8 p0;
@@ -634,8 +634,8 @@ void pakRedrawSlots(u8 arg0, u8 arg1, u8 *arg2) {
 
     sp = D_801814CC;
     if (arg1 == 1) {
-        func_8014456C(sp.e[arg0 & 1].a, sp.e[arg0 & 1].c, 0x48, arg2[0], arg2[2], arg2[3], *(u16 *)(arg2 + 4), arg2[6], arg2[7]);
-        func_8014456C(sp.e[arg0 & 1].b, sp.e[arg0 & 1].c, 0x76, arg2[8], arg2[10], arg2[11], *(u16 *)(arg2 + 12), arg2[14], arg2[15]);
+        pakSlotBoxDraw(sp.e[arg0 & 1].a, sp.e[arg0 & 1].c, 0x48, arg2[0], arg2[2], arg2[3], *(u16 *)(arg2 + 4), arg2[6], arg2[7]);
+        pakSlotBoxDraw(sp.e[arg0 & 1].b, sp.e[arg0 & 1].c, 0x76, arg2[8], arg2[10], arg2[11], *(u16 *)(arg2 + 12), arg2[14], arg2[15]);
     }
 }
 
@@ -717,7 +717,7 @@ done:
 }
 
 extern s16 gPakScrollOffset;
-void func_80144A4C(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
+void pakSlotBoxMove(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
 
 typedef struct pakScrollLeftDownStart_Struct {
     s16 a;
@@ -737,11 +737,11 @@ void pakScrollLeftDownStart(s32 arg0)
   sp40 = D_801814E0;
   sp3C = (u8 *) (arg0 - 0x10);
   gPakScrollOffset = 6;
-  func_8014456C(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
+  pakSlotBoxDraw(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
   sp3C = (u8 *) (arg0 - ((unsigned int) 0x10));
-  func_8014456C(1, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
-  func_8014456C(2, sp40.e, sp40.f, sp3C[0x10], sp3C[0x12], sp3C[0x13], *((u16 *) (sp3C + 0x14)), sp3C[0x16], sp3C[0x17]);
-  func_80144A4C(2, sp40.e, sp40.f, 0x42, 0x9E);
+  pakSlotBoxDraw(1, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
+  pakSlotBoxDraw(2, sp40.e, sp40.f, sp3C[0x10], sp3C[0x12], sp3C[0x13], *((u16 *) (sp3C + 0x14)), sp3C[0x16], sp3C[0x17]);
+  pakSlotBoxMove(2, sp40.e, sp40.f, 0x42, 0x9E);
 }
 
 
@@ -762,9 +762,9 @@ s32 pakScrollLeftDownStep(void) {
 
     sp.w = D_801814EC;
     gPakScrollOffset += 8;
-    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(1, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(2, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(1, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(2, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
     if (gPakScrollOffset >= 0x2E) {
         pakSlotBoxHide(5);
         return 1;
@@ -796,10 +796,10 @@ void pakScrollLeftUpStart(u8 *arg0) {
 
     *(pakScrollLeftUpStart_StructWords *) &sp38 = D_801814F8;
     gPakScrollOffset = 6;
-    func_8014456C(1, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
-    func_80144A4C(1, sp38.x0, sp38.y0, 0x42, 0x9E);
-    func_8014456C(2, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
-    func_8014456C(5, sp38.x2, sp38.y2, arg0[0x10], arg0[0x12], arg0[0x13], ((u16 *) arg0)[10], arg0[0x16], arg0[0x17]);
+    pakSlotBoxDraw(1, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
+    pakSlotBoxMove(1, sp38.x0, sp38.y0, 0x42, 0x9E);
+    pakSlotBoxDraw(2, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
+    pakSlotBoxDraw(5, sp38.x2, sp38.y2, arg0[0x10], arg0[0x12], arg0[0x13], ((u16 *) arg0)[10], arg0[0x16], arg0[0x17]);
 }
 
 
@@ -819,9 +819,9 @@ s32 pakScrollLeftUpStep(void) {
 
     sp = D_80181504;
     gPakScrollOffset += 8;
-    func_80144A4C(1, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(2, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(1, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(2, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
     if (gPakScrollOffset >= 0x2E) {
         pakSlotBoxHide(5);
         return 1;
@@ -848,11 +848,11 @@ void pakScrollRightDownStart(s32 arg0)
   sp40 = D_80181510;
   sp3C = (u8 *) (arg0 - 0x10);
   gPakScrollOffset = 6;
-  func_8014456C(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
+  pakSlotBoxDraw(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
   sp3C = (u8 *) (arg0 - ((unsigned int) 0x10));
-  func_8014456C(3, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
-  func_8014456C(4, sp40.e, sp40.f, sp3C[0x10], sp3C[0x12], sp3C[0x13], *((u16 *) (sp3C + 0x14)), sp3C[0x16], sp3C[0x17]);
-  func_80144A4C(4, sp40.e, sp40.f, 0x42, 0x9E);
+  pakSlotBoxDraw(3, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
+  pakSlotBoxDraw(4, sp40.e, sp40.f, sp3C[0x10], sp3C[0x12], sp3C[0x13], *((u16 *) (sp3C + 0x14)), sp3C[0x16], sp3C[0x17]);
+  pakSlotBoxMove(4, sp40.e, sp40.f, 0x42, 0x9E);
 }
 
 
@@ -872,9 +872,9 @@ s32 pakScrollRightDownStep(void) {
 
     sp.w = D_8018151C;
     gPakScrollOffset += 8;
-    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(3, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(4, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(3, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(4, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
     if (gPakScrollOffset >= 0x2E) {
         pakSlotBoxHide(5);
         return 1;
@@ -906,10 +906,10 @@ void pakScrollRightUpStart(u8 *arg0) {
 
     *(pakScrollRightUpStart_StructWords *) &sp38 = D_80181528;
     gPakScrollOffset = 6;
-    func_8014456C(3, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
-    func_80144A4C(3, sp38.x0, sp38.y0, 0x42, 0x9E);
-    func_8014456C(4, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
-    func_8014456C(5, sp38.x2, sp38.y2, arg0[0x10], arg0[0x12], arg0[0x13], ((u16 *) arg0)[10], arg0[0x16], arg0[0x17]);
+    pakSlotBoxDraw(3, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
+    pakSlotBoxMove(3, sp38.x0, sp38.y0, 0x42, 0x9E);
+    pakSlotBoxDraw(4, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
+    pakSlotBoxDraw(5, sp38.x2, sp38.y2, arg0[0x10], arg0[0x12], arg0[0x13], ((u16 *) arg0)[10], arg0[0x16], arg0[0x17]);
 }
 
 
@@ -929,9 +929,9 @@ s32 pakScrollRightUpStep(void) {
 
     sp = D_80181534;
     gPakScrollOffset += 8;
-    func_80144A4C(3, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(4, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(3, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(4, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
     if (gPakScrollOffset >= 0x2E) {
         pakSlotBoxHide(5);
         return 1;
@@ -1040,33 +1040,33 @@ const u8 D_8018F7D0[0x4] =
 const u8 D_8018F7D4[0x10] =
     "  px  py  sy\000\000\000";
 
-#define D_80181540 D_80181540__func_8014456C
-#define D_80181560 D_80181560__func_8014456C
-#define D_8018F644 D_8018F644__func_8014456C
-#define D_8018F680 D_8018F680__func_8014456C
-#define D_8018F684 D_8018F684__func_8014456C
-#define D_8018F69C D_8018F69C__func_8014456C
-#define D_8018F6A0 D_8018F6A0__func_8014456C
-#define D_8018F6BC D_8018F6BC__func_8014456C
-#define D_8018F6DC D_8018F6DC__func_8014456C
-#define D_8018F6FC D_8018F6FC__func_8014456C
-#define D_8018F71C D_8018F71C__func_8014456C
-#define D_8018F73C D_8018F73C__func_8014456C
-#define D_8018F758 D_8018F758__func_8014456C
-#define D_8018F75C D_8018F75C__func_8014456C
-#define D_8018F778 D_8018F778__func_8014456C
-#define D_8018F77C D_8018F77C__func_8014456C
-#define D_8018F784 D_8018F784__func_8014456C
-#define D_8018F7A4 D_8018F7A4__func_8014456C
-#define D_8018F7A8 D_8018F7A8__func_8014456C
-#define D_8018F7B0 D_8018F7B0__func_8014456C
-#define D_8018F7D0 D_8018F7D0__func_8014456C
-#define func_8001A804 func_8001A804__func_8014456C
-#define func_8001B204 func_8001B204__func_8014456C
+#define D_80181540 D_80181540__pakSlotBoxDraw
+#define D_80181560 D_80181560__pakSlotBoxDraw
+#define D_8018F644 D_8018F644__pakSlotBoxDraw
+#define D_8018F680 D_8018F680__pakSlotBoxDraw
+#define D_8018F684 D_8018F684__pakSlotBoxDraw
+#define D_8018F69C D_8018F69C__pakSlotBoxDraw
+#define D_8018F6A0 D_8018F6A0__pakSlotBoxDraw
+#define D_8018F6BC D_8018F6BC__pakSlotBoxDraw
+#define D_8018F6DC D_8018F6DC__pakSlotBoxDraw
+#define D_8018F6FC D_8018F6FC__pakSlotBoxDraw
+#define D_8018F71C D_8018F71C__pakSlotBoxDraw
+#define D_8018F73C D_8018F73C__pakSlotBoxDraw
+#define D_8018F758 D_8018F758__pakSlotBoxDraw
+#define D_8018F75C D_8018F75C__pakSlotBoxDraw
+#define D_8018F778 D_8018F778__pakSlotBoxDraw
+#define D_8018F77C D_8018F77C__pakSlotBoxDraw
+#define D_8018F784 D_8018F784__pakSlotBoxDraw
+#define D_8018F7A4 D_8018F7A4__pakSlotBoxDraw
+#define D_8018F7A8 D_8018F7A8__pakSlotBoxDraw
+#define D_8018F7B0 D_8018F7B0__pakSlotBoxDraw
+#define D_8018F7D0 D_8018F7D0__pakSlotBoxDraw
+#define func_8001A804 func_8001A804__pakSlotBoxDraw
+#define func_8001B204 func_8001B204__pakSlotBoxDraw
 
-typedef struct func_8014456C_Struct { s32 w[8]; } func_8014456C_Struct;
-extern func_8014456C_Struct D_80181540;
-extern func_8014456C_Struct D_80181560;
+typedef struct pakSlotBoxDraw_Struct { s32 w[8]; } pakSlotBoxDraw_Struct;
+extern pakSlotBoxDraw_Struct D_80181540;
+extern pakSlotBoxDraw_Struct D_80181560;
 extern const u8 D_8018F644[];
 extern const u8 D_8018F680[];
 extern const u8 D_8018F684[];
@@ -1088,11 +1088,11 @@ extern const u8 D_8018F7B0[];
 extern const u8 D_8018F7D0[];
 extern void func_8001A804(u8, void *, ...);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-void func_8014456C(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+void pakSlotBoxDraw(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
 u8 arg0; s16 arg1; s16 arg2; u8 arg3; u8 arg4; u8 arg5; u16 arg6; u8 arg7; u8 arg8;
 {
-    func_8014456C_Struct a = D_80181540;
-    func_8014456C_Struct b = D_80181560;
+    pakSlotBoxDraw_Struct a = D_80181540;
+    pakSlotBoxDraw_Struct b = D_80181560;
 
     func_8001A804(arg0, D_8018F644, arg1, arg2, 110, 35, 1, 0, 0, 0, 128, 128, 128, 128, 128);
     switch (arg3) {
@@ -1161,9 +1161,9 @@ u8 arg0; s16 arg1; s16 arg2; u8 arg3; u8 arg4; u8 arg5; u16 arg6; u8 arg7; u8 ar
 #undef func_8001A804
 #undef func_8001B204
 
-#define D_8001A804 D_8001A804__func_80144A4C
-#define D_8018F7D4 D_8018F7D4__func_80144A4C
-#define func_8001B194 func_8001B194__func_80144A4C
+#define D_8001A804 D_8001A804__pakSlotBoxMove
+#define D_8018F7D4 D_8018F7D4__pakSlotBoxMove
+#define func_8001B194 func_8001B194__pakSlotBoxMove
 
 extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
@@ -1172,9 +1172,9 @@ extern const u8 D_8018F7D4[];
 #undef D_8001A804
 #undef D_8018F7D4
 #undef func_8001B194
-#define D_8001A804 D_8001A804__func_80144A4C_9a61f8df
-#define D_8018F7D4 D_8018F7D4__func_80144A4C_9a61f8df
-#define func_8001B194 func_8001B194__func_80144A4C_9a61f8df
+#define D_8001A804 D_8001A804__pakSlotBoxMove_9a61f8df
+#define D_8018F7D4 D_8018F7D4__pakSlotBoxMove_9a61f8df
+#define func_8001B194 func_8001B194__pakSlotBoxMove_9a61f8df
 
 
 #define DPRINT(args) ((void)(args))
@@ -1183,7 +1183,7 @@ extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
 extern const u8 D_8018F7D4[];
 
-void func_80144A4C(a0, a1, a2, a3, a4)
+void pakSlotBoxMove(a0, a1, a2, a3, a4)
 u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
 {
     s32 n = 0x23;
@@ -1228,9 +1228,9 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
 #undef D_8001A804
 #undef D_8018F7D4
 #undef func_8001B194
-#define D_8001A804 D_8001A804__func_80144A4C
-#define D_8018F7D4 D_8018F7D4__func_80144A4C
-#define func_8001B194 func_8001B194__func_80144A4C
+#define D_8001A804 D_8001A804__pakSlotBoxMove
+#define D_8018F7D4 D_8018F7D4__pakSlotBoxMove
+#define func_8001B194 func_8001B194__pakSlotBoxMove
 #undef D_8001A804
 #undef D_8018F7D4
 #undef func_8001B194

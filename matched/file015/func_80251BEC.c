@@ -37,7 +37,7 @@ extern u8 D_80254C18[];
 extern f32 D_8025A250;
 extern f32 D_8025A254;
 void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
-    func_8024E43C_StructV sp20;
+    obj064WaitFlag79_StructV sp20;
     sp20 = D_80164F40;
     sp20.w[1] = 0x80000600;
     dobjCreate(arg0, &sp20);

@@ -7,15 +7,15 @@ extern u8 D_80000000[];
 extern u8 D_80164EF0[];
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_801C83C0();
-extern void func_801C8A94();
-extern void func_801C8E48();
-extern void func_801CBEF8();
-extern void func_801CCFEC();
+extern void fxWallHitInit();
+extern void itemUseFxInit();
 extern void obj043Main();
 extern void obj046Init();
 extern void plAft();
 extern void plPre();
+extern void playerInit();
+extern void playerProbeDebugInit();
+extern void playerStepFxInit();
 extern u8 D_801E0CA0[];
 extern u32 D_801E0CA8[];
 
@@ -33,15 +33,15 @@ u32 D_801E0B74[0x1] = {
 
 u32 D_801E0B78[0x16] = {
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)plPre, (u32)func_801C83C0, (u32)plAft, 0x00000000,
+    (u32)plPre, (u32)playerInit, (u32)plAft, 0x00000000,
     (u32)D_80000000, 0x00000000, (u32)obj043Main, 0x00000000,
     0x00000000, (u32)D_80000000, 0x00000000, (u32)obj046Init,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)func_801C8A94, 0x00000000,
+    (u32)playerProbeDebugInit, 0x00000000,
 };
 
 u32 D_801E0BD0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_801C8E48,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerStepFxInit,
     (u32)func_8012E654,
 };
 
@@ -98,11 +98,11 @@ u32 D_801E0CB8[0xC] = {
 };
 
 u32 D_801E0CE8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CBEF8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemUseFxInit,
     0x00000000,
 };
 
 u32 D_801E0CFC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CCFEC,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)fxWallHitInit,
     0x00000000,
 };

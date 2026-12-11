@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 func_8013D4A0(u8, s32);
+extern u8 itemGetCount(u8, s32);
 extern s32 itemMenuCreateIcon(void *, u16, u8, f32, f32, f32, s32);
 
 typedef struct itemMenuBuildPage_Struct {
@@ -47,7 +47,7 @@ void itemMenuBuildPage(void *arg0, s32 arg1) {
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 4; j++) {
             p->unk90 = D_80148124(j, i);
-            r = func_8013D4A0(((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].pad0[1],
+            r = itemGetCount(((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].pad0[1],
                               (u8)((sp64 == (itemMenuBuildPage_Blk *)D_801BBBF0) ? 0 : 1));
             t4 = gobjCollectDobjs(p);
             itemMenuCreateIcon(p, ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk2,

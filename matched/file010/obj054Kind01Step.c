@@ -29,19 +29,19 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern void obj054DropItem(obj054Kind24Step_Struct *);
 extern u16 func_801FD284(s16, s16, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern f32 func_801FD780(u8);
 extern s32 func_801FDB3C(s32);
-struct func_80212A28_Struct {
+struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
 };
-void func_80212A28(struct func_80212A28_Struct *arg0);
-u8 func_80212A48(struct func_80212A28_Struct *arg0);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+void obj054NextSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+u8 obj054GetSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 extern u8 D_801BBBF0[];
@@ -57,7 +57,7 @@ extern void func_8012C89C(void *, s32, s32, s32);
 extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
 typedef struct func_8020CRAWLER_StructA {
@@ -83,7 +83,7 @@ extern func_8020CRAWLER_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
-extern s32 func_801FD4F4(s16,s16,s32);
+extern s32 mathAngleWithin(s16,s16,s32);
 extern f32 func_8002FC20(f32);
 extern void dobjSetPriority(void *,s32);
 
@@ -215,23 +215,23 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         if (!(a->timer % 4)) { CRAWLER_FLASH(0); CRAWLER_FLASH(1); }
         else { CRAWLER_RESTORE(0,B_801BBBF0,0xF32); CRAWLER_RESTORE(1,D_801BBBF0,0xF32); }
         if (a->timer == 30) {
-            func_80380F94(a->x,a->y,a->z,0.0f,0.0f,0.0f,0);
-            func_801FC830(a->x,a->y,a->z,400.0f,D_80217C70[func_80212A48((void *)a)%3]);
+            fxPoolSpawn(a->x,a->y,a->z,0.0f,0.0f,0.0f,0);
+            sndPlayAtRange(a->x,a->y,a->z,400.0f,D_80217C70[obj054GetSoundIndex((void *)a)%3]);
             if (!func_80150584()) {
                 damage=roomGetStartRoom();
                 if (func_801FD644(a->x,a->y,a->z,10.5f,(s16)(B_801BBCD0->pos->ay+0x1000)&0x1FFF,2.0f,0.4f,(u32)((damage/10+1)*10*func_801FD780(a->kind)))) {
-                    func_80380F94(a->x,a->y,a->z,0,0,0,2);
+                    fxPoolSpawn(a->x,a->y,a->z,0,0,0,2);
                 }
             }
-            func_801FCF98((void *)a);
+            obj054DropItem((void *)a);
         }
         if (a->timer++ >= 32) { CRAWLER_FINISH(0.0f); }
         break;
     case 8:
         old=a->timer++;
         if (old == 0) {
-            func_801FC830(a->x,a->y,a->z,400.0f,0x116);
-            func_80380F94(a->x,a->y+2.0f,a->z,0.0f,0.0f,0.0f,18);
+            sndPlayAtRange(a->x,a->y,a->z,400.0f,0x116);
+            fxPoolSpawn(a->x,a->y+2.0f,a->z,0.0f,0.0f,0.0f,18);
         }
         if (old >= 4) { CRAWLER_FINISH(0.0f); }
         break;
@@ -244,10 +244,10 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         angle=func_8001EF38(dx,dz);
         distSq = dx*dx+dz*dz;
         dist = func_8002FC20(distSq);
-        if (dist <= 30.0 &&a->y-1.0f <= B_801BBCD0->pos->y && B_801BBCD0->pos->y <= a->y+4.0f && func_801FD4F4(a->angle,angle,0xAAA)) {
+        if (dist <= 30.0 &&a->y-1.0f <= B_801BBCD0->pos->y && B_801BBCD0->pos->y <= a->y+4.0f && mathAngleWithin(a->angle,angle,0xAAA)) {
             a->state=7; a->timer=0; a->vx=0.0f; a->vz=0.0f;
-            func_80212A28((void *)a);
-            func_801FC830(a->x,a->y,a->z,400.0f,D_80217C68[func_80212A48((void *)a)%3]);
+            obj054NextSoundIndex((void *)a);
+            sndPlayAtRange(a->x,a->y,a->z,400.0f,D_80217C68[obj054GetSoundIndex((void *)a)%3]);
         }
         break;
     }
@@ -256,9 +256,9 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         a->health--; a->vx=0.0f; a->vz=0.0f;
         if (!a->health) { a->state=8; a->timer=0; }
         else {
-            func_801FC830(a->x,a->y,a->z,400.0f,0x3A9);
+            sndPlayAtRange(a->x,a->y,a->z,400.0f,0x3A9);
             a->state=10; a->timer=0;
-            func_80380F94(a->x,a->y+3.0f,a->z,0.0f,0.0f,0.0f,16);
+            fxPoolSpawn(a->x,a->y+3.0f,a->z,0.0f,0.0f,0.0f,16);
         }
         func_801FDB3C(hit);
     }

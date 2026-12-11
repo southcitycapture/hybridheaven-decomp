@@ -1,7 +1,7 @@
 #include "context.h"
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern u8 *D_801DAB14;
-extern void func_801C53E0(f32, f32, f32);
+extern void demo07Sprite1084SetOrigin(f32, f32, f32);
 
 typedef struct demo07Cut0Task0Thread0Act55CameraWait_Z {
     u8 pad0[4];
@@ -32,12 +32,12 @@ s32 demo07Cut0Task0Thread0Act55CameraWait(s32 arg0, s32 arg1) {
         ((demo07Cut0Task0Thread0Act55CameraWait_W *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (-3.2f);
         ((demo07Cut0Task0Thread0Act55CameraWait_W *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((demo07Cut0Task0Thread0Act55CameraWait_W *)D_801DAB14)->unk8->unk24->unk2C->unkC = (-42.7f);
-        func_801CC470(0, 0x03480031, 0, 1, 1.0f);
+        demoMotionSet(0, 0x03480031, 0, 1, 1.0f);
         demoCamSetEye((29.9f), (-6.2f), -14.5f);
         D_8038BD88(-4.5f, (15.7f), -52.5f);
         z = ((demo07Cut0Task0Thread0Act55CameraWait_W *)D_801DAB14)->unk8->unk24->unk2C;
-        func_801C53E0(z->unk4 + (2.7f), z->unkC, 0.8f);
-        func_8038BED4();
+        demo07Sprite1084SetOrigin(z->unk4 + (2.7f), z->unkC, 0.8f);
+        demoCamMoveStart();
         return 0x38;
     }
     return 0x37;

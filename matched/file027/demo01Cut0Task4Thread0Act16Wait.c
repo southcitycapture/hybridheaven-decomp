@@ -3,7 +3,7 @@
 extern u8 *D_801DAB14;
 extern s32 D_801F3DDC;
 extern s32 demoTimeElapsed(u64);
-extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 struct demo01Cut0Task4Thread0Act16Wait_W {
     s32 pad0;
     f32 f4;
@@ -34,7 +34,7 @@ s32 demo01Cut0Task4Thread0Act16Wait(s32 arg0, s32 arg1) {
         (*p)->y->z->w->f8 = 10.6999998f;
         (*p)->y->z->w->fC = -45.0f;
         (*p)->y->z->w->h12 = 0;
-        func_801CC470(0, 0x0348000F, 0, 0x1000, 3.0f);
+        demoMotionSet(0, 0x0348000F, 0, 0x1000, 3.0f);
         D_801F3DDC = 0;
         return 0x11;
     }

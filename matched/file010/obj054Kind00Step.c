@@ -20,7 +20,7 @@ extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -51,12 +51,12 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern void obj054DropItem(obj054Kind24Step_Struct *);
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s32 func_801FDB3C(s32);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 struct obj054Kind00Step_Inner {
@@ -113,7 +113,7 @@ struct obj054Kind00Step_Global {
 extern void sndPlay(s32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944(void);
-extern s32 func_801FD4F4(s16, s16, s32);
+extern s32 mathAngleWithin(s16, s16, s32);
 extern u16 D_801BCAE0;
 
 s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step_Outer **arg1) {
@@ -201,7 +201,7 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
                 if (t != 0) {
                     func_801FD260(t, arg0);
                 }
-                func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3CD);
+                sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3CD);
             }
         }
         b = arg0->unk3C >= 0xF;
@@ -255,8 +255,8 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
         a = arg0->unk3C;
         arg0->unk3C = a + 1;
         if (t == 0) {
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
         }
         if (t >= 4) {
             if (arg0->unkAC & 0x20) {
@@ -266,7 +266,7 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
             arg1[1]->unk22 = 0;
             arg1[2]->unk22 = 0;
             arg0->unk90 = 0;
-            func_801FCF98(arg0);
+            obj054DropItem(arg0);
         }
         break;
     }
@@ -320,7 +320,7 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
         }
         if (dist <= 45.0) {
             if (arg0->unk98 - dx <= D_801BBCD0->inner->y && D_801BBCD0->inner->y <= arg0->unk98 - 1.0 &&
-                func_801FD4F4(arg0->unkA2, ang, 0xCC) != 0) {
+                mathAngleWithin(arg0->unkA2, ang, 0xCC) != 0) {
                 arg0->unk90 = 9;
                 arg0->unk3C = 0;
                 sndPlay(0x3CC);
@@ -349,11 +349,11 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
                 arg0->unk90 = 7;
                 arg0->unk3C = 0;
             } else {
-                func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
+                sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
                 arg0->unk90 = 0xA;
                 arg0->unk3C = 0;
                 arg1[2]->unk22 = 0;
-                func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
+                fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
             }
             func_801FDB3C(hit);
         }

@@ -96,22 +96,22 @@ typedef struct obj013Init_Struct_Obj {
 } obj013Init_Struct_Obj;
 extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-typedef struct func_8014F400_Struct_Pos {
+typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F400_Struct_Pos;
-typedef struct func_8014F400_Struct {
+} doorStartFrontCamera_Struct_Pos;
+typedef struct doorStartFrontCamera_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8014F400_Struct_Pos *unk38;
+    doorStartFrontCamera_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 unk92;
-} func_8014F400_Struct;
+} doorStartFrontCamera_Struct;
 
 
 typedef struct doorPlaceArrivingPlayer_Struct_G {
@@ -131,7 +131,7 @@ extern f64 D_801906C8;
 #define FBG ((doorPlaceArrivingPlayer_Struct_G *)D_801BBBF0)
 #define FBT(i) (*(u16 *)&D_80182950[i].pad[6])
 
-void doorPlaceArrivingPlayer(func_8014F400_Struct *arg0, s32 arg1) {
+void doorPlaceArrivingPlayer(doorStartFrontCamera_Struct *arg0, s32 arg1) {
     u16 angle;
     f32 distance;
 

@@ -20,7 +20,7 @@ typedef struct func_8013A334_StructData {
 extern func_8013A334_StructData *gKindTable[];
 extern Vec3f D_8017BCC0;
 extern Vec3f *resSegToAddr(u16, Vec3f *, Vec3f *, u16);
-extern void func_8000B67C(void *, f32 *);
+extern void mathMtxLToF(void *, f32 *);
 
 Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
     func_8013A334_StructData *data;
@@ -40,13 +40,13 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
         base = vecs[arg2->index];
         vec = *resSegToAddr(*data->id, &base[(s32)arg3 - 1], base, arg3);
         if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
+        mathMtxLToF(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];
         result.y = matrix[0][1] * vec.x + matrix[1][1] * vec.y + matrix[2][1] * vec.z + matrix[3][1];
         result.z = matrix[0][2] * vec.x + matrix[1][2] * vec.y + matrix[2][2] * vec.z + matrix[3][2];
     } else if (arg3) {
         if (arg1[arg3]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[arg3]->matrix, &matrix[0][0]);
+        mathMtxLToF(arg1[arg3]->matrix, &matrix[0][0]);
         result.x = matrix[3][0];
         result.y = matrix[3][1];
         result.z = matrix[3][2];

@@ -49,14 +49,14 @@ c0:
     return 1;
 c7:
     if (t == 0) {
-        func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
+        sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
     }
     if (t >= 8) {
         arg0->unk90 = 0;
         arg1[0]->unk22 = 0;
         arg1[1]->unk22 = 0;
-        func_801FCF98((obj054Kind24Step_Struct *)arg0);
+        obj054DropItem((obj054Kind24Step_Struct *)arg0);
         return 0;
     }
 block:
@@ -71,8 +71,8 @@ block:
                 arg0->unk90 = 7;
                 arg0->unk3C = 0;
             } else {
-                func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
-                func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
+                sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
+                fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
             }
             func_801FDB3C(ret);
         }

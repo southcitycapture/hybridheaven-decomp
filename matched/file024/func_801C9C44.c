@@ -6,7 +6,7 @@ typedef struct func_801C9C44_Struct {
 } func_801C9C44_Struct;
 
 extern void gobjSetMidProc(s32, void (*)(void));
-extern void func_801C9D0C();
+extern void obj172FadeInSprites();
 extern func_801C9C44_Struct D_801CD238;
 extern func_801C9C44_Struct *D_801CFDD4;
 extern f32 D_801CFDD0;
@@ -24,6 +24,6 @@ void func_801C9C44(s32 arg0, s32 arg1)
   D_801CFDD0 += 1.0f;
   if ((6.63e+03f) <= D_801CFDD0)
   {
-    gobjSetMidProc(arg0, func_801C9D0C);
+    gobjSetMidProc(arg0, obj172FadeInSprites);
   }
 }

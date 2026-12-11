@@ -7,7 +7,7 @@ struct obj012MoveToEnd_Struct30 {
     f32 unk8;
     s32 unkC;
 };
-void func_801F3430(void *arg0, void *arg1);
+void obj050Arrive(void *arg0, void *arg1);
 
 
 struct obj050MoveToEnd_S38 {
@@ -60,6 +60,6 @@ void obj050MoveToEnd(struct obj050MoveToEnd_Arg *arg0, s32 arg1) {
     }
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f64)(f32)(s16)(v1->unk10 >> 16) + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
-        gobjSetMidProc((s32)arg0, (void *)func_801F3430);
+        gobjSetMidProc((s32)arg0, (void *)obj050Arrive);
     }
 }

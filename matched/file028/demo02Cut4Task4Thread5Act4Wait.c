@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 *D_801DAB14;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 #define FUNC_801F9450_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
 #define FUNC_801F9450_SUB(p, off) (*(u8 **)((u8 *)(p) + (off)))
@@ -14,7 +14,7 @@ s32 demo02Cut4Task4Thread5Act4Wait(s32 arg0, s32 arg1) {
         *(f32 *)(FUNC_801F9450_TGT(FUNC_801F9450_CHAIN(D_801DAB14)) + 0x8) = 0.0f;
         *(f32 *)(FUNC_801F9450_TGT(FUNC_801F9450_CHAIN(D_801DAB14)) + 0xC) = 52.5f;
         *(s16 *)(FUNC_801F9450_TGT(FUNC_801F9450_CHAIN(D_801DAB14)) + 0x12) = 0xFD2;
-        func_801CC470(5, 0x03480010, 0, 0x1100, 6.0f);
+        demoMotionSet(5, 0x03480010, 0, 0x1100, 6.0f);
         return 5;
     }
     return 4;

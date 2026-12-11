@@ -396,7 +396,7 @@ void cpuVsP1AttackThinkInit(struct cpuVsP1AttackThinkInit_Struct *arg0, s32 arg1
 #define D_80248F14 D_80248F14__cpuVsP1AttackThink
 #define randInt randInt__cpuVsP1AttackThink
 #define func_80242874 func_80242874__cpuVsP1AttackThink
-#define func_80376300 func_80376300__cpuVsP1AttackThink
+#define battleOpponentYawNearLine battleOpponentYawNearLine__cpuVsP1AttackThink
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -461,7 +461,7 @@ typedef struct cpuVsP1AttackThink_T9 {
 typedef struct cpuVsP1AttackThink_T3 {
     u8 b[3];
 } cpuVsP1AttackThink_T3;
-extern s32 func_80376300(void *);
+extern s32 battleOpponentYawNearLine(void *);
 extern cpuVsP1AttackThink_T9 D_80248F08;
 extern cpuVsP1AttackThink_T3 D_80248F14;
 
@@ -486,7 +486,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                     a->unk2D8 = 8;
                     a->unk2D9 = 0x3E;
                 } else if (o->unk30_11 == 1) {
-                    if (func_80376300(a) != 0) {
+                    if (battleOpponentYawNearLine(a) != 0) {
                         a->unk2D8 = 5;
                         a->unk2D9 = 0x46;
                     } else {
@@ -494,7 +494,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                         a->unk2D9 = 0x41;
                     }
                 } else {
-                    if (func_80376300(a) != 0) {
+                    if (battleOpponentYawNearLine(a) != 0) {
                         a->unk2D8 = 6;
                         a->unk2D9 = 0x44;
                     } else {
@@ -585,7 +585,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
 #undef D_80248F14
 #undef randInt
 #undef func_80242874
-#undef func_80376300
+#undef battleOpponentYawNearLine
 
 #define D_801BBBF0 D_801BBBF0__func_80242874
 #define D_801BC03C D_801BC03C__func_80242874

@@ -76,27 +76,27 @@ extern s32 gobjCollectDobjs(void *);
 extern void sndPlay();
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
-extern void func_801FF52C();
-extern void func_801FF588();
-extern void func_801FF774();
-extern void func_801FF83C();
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
+extern void itemObjLoadModel();
+extern void itemObjSetup();
+extern void itemObjReleaseWait();
+extern void itemObjBoxMain();
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 extern void (*D_8021793C[])();
 extern void (*D_80217948[])();
-typedef struct func_801FF438_Struct {
+typedef struct itemObjDestroy_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801FF438_Struct;
-extern void *func_8012C4D0(s32, func_801FF438_Struct, s32);
+} itemObjDestroy_Struct;
+extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
 
-extern func_801FF438_Struct D_80217710;
+extern itemObjDestroy_Struct D_80217710;
 
-struct func_801FF180_Struct {
+struct itemObjCreate_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x40 - 0x30];
@@ -116,9 +116,9 @@ struct func_801FF180_Struct {
     u16 unkA8;
 };
 
-struct func_801FF180_Struct *func_801FF180(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
+struct itemObjCreate_Struct *itemObjCreate(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
 {
-    struct func_801FF180_Struct *temp_v0;
+    struct itemObjCreate_Struct *temp_v0;
 
     temp_v0 = func_8012C4D0(D_801BBC2C, D_80217710, 7);
     if (temp_v0 != NULL) {
@@ -142,9 +142,9 @@ struct func_801FF180_Struct *func_801FF180(f32 arg0, f32 arg1, f32 arg2, s16 arg
 }
 
 
-extern func_801FF438_Struct D_80217738;
+extern itemObjDestroy_Struct D_80217738;
 
-struct func_801FF260_Struct {
+struct itemObjCreateBox_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x40 - 0x30];
@@ -164,9 +164,9 @@ struct func_801FF260_Struct {
     u16 unkA8;
 };
 
-struct func_801FF260_Struct *func_801FF260(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
+struct itemObjCreateBox_Struct *itemObjCreateBox(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s32 arg4, u8 arg5, u16 arg6)
 {
-  struct func_801FF260_Struct *temp_v0;
+  struct itemObjCreateBox_Struct *temp_v0;
   temp_v0 = func_8012C4D0(D_801BBC2C, D_80217738, 7);
   if (temp_v0 != 0)
   {
@@ -192,7 +192,7 @@ struct func_801FF260_Struct *func_801FF260(f32 arg0, f32 arg1, f32 arg2, s16 arg
 
 
 
-struct func_801FF348_Struct {
+struct itemObjBoxStartOpen_Struct {
     u8 pad0[0x9E];
     u8 unk9E;
     u8 pad9F;
@@ -203,7 +203,7 @@ struct func_801FF348_Struct {
 };
 
 
-s32 func_801FF348(struct func_801FF348_Struct *arg0) {
+s32 itemObjBoxStartOpen(struct itemObjBoxStartOpen_Struct *arg0) {
     void (*temp_v1)();
     u8 *temp_v0;
 
@@ -225,7 +225,7 @@ s32 func_801FF348(struct func_801FF348_Struct *arg0) {
 }
 
 
-struct func_801FF3D0_Struct {
+struct itemObjBoxStartClose_Struct {
     u8 pad0[0x9E];
     u8 unk9E;
     u8 pad9F;
@@ -235,7 +235,7 @@ struct func_801FF3D0_Struct {
     u16 unkA8;
 };
 
-s32 func_801FF3D0(struct func_801FF3D0_Struct *arg0) {
+s32 itemObjBoxStartClose(struct itemObjBoxStartClose_Struct *arg0) {
     u8 *temp_v1;
 
     if (!(arg0->unkA8 & 2)) {
@@ -255,21 +255,21 @@ s32 func_801FF3D0(struct func_801FF3D0_Struct *arg0) {
 
 
 
-extern func_801FF438_Struct D_80217724;
+extern itemObjDestroy_Struct D_80217724;
 
-#define D_80217724 D_80217724__func_801FF438
-#define func_8012C4D0 func_8012C4D0__func_801FF438
-#define func_801FF180_Struct func_801FF180_Struct__func_801FF438
-#define func_801FF438_Struct func_801FF438_Struct__func_801FF438
-typedef struct func_801FF438_Struct {
+#define D_80217724 D_80217724__itemObjDestroy
+#define func_8012C4D0 func_8012C4D0__itemObjDestroy
+#define itemObjCreate_Struct itemObjCreate_Struct__itemObjDestroy
+#define itemObjDestroy_Struct itemObjDestroy_Struct__itemObjDestroy
+typedef struct itemObjDestroy_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_801FF438_Struct;
-extern void *func_8012C4D0(s32, func_801FF438_Struct, s32);
-struct func_801FF180_Struct {
+} itemObjDestroy_Struct;
+extern void *func_8012C4D0(s32, itemObjDestroy_Struct, s32);
+struct itemObjCreate_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x40 - 0x30];
@@ -288,10 +288,10 @@ struct func_801FF180_Struct {
     s32 unkA4;
     u16 unkA8;
 };
-extern func_801FF438_Struct D_80217724;
+extern itemObjDestroy_Struct D_80217724;
 
-s32 func_801FF438(u8 *arg0, s32 arg1) {
-    struct func_801FF180_Struct *replacement;
+s32 itemObjDestroy(u8 *arg0, s32 arg1) {
+    struct itemObjCreate_Struct *replacement;
     u16 saved;
 
     if (arg0 != NULL) {
@@ -305,51 +305,51 @@ s32 func_801FF438(u8 *arg0, s32 arg1) {
 }
 #undef D_80217724
 #undef func_8012C4D0
-#undef func_801FF180_Struct
-#undef func_801FF438_Struct
+#undef itemObjCreate_Struct
+#undef itemObjDestroy_Struct
 
-#define gobjSetMidProc gobjSetMidProc__func_801FF4C8
-#define func_801FF52C func_801FF52C__func_801FF4C8
-#define func_801FF588 func_801FF588__func_801FF4C8
+#define gobjSetMidProc gobjSetMidProc__itemObjProcInit
+#define itemObjLoadModel itemObjLoadModel__itemObjProcInit
+#define itemObjSetup itemObjSetup__itemObjProcInit
 
-typedef struct func_801FF4C8_Struct {
+typedef struct itemObjProcInit_Struct {
     u8 pad0[0x9F];
     u8 unk9F;
     u8 pad1[0xA8 - 0xA0];
     u16 unkA8;
-} func_801FF4C8_Struct;
+} itemObjProcInit_Struct;
 
-extern void func_801FF52C();
-extern void func_801FF588();
+extern void itemObjLoadModel();
+extern void itemObjSetup();
 void gobjSetMidProc(void *self, void *fn);
 
-void func_801FF4C8(func_801FF4C8_Struct *arg0, s32 arg1) {
+void itemObjProcInit(itemObjProcInit_Struct *arg0, s32 arg1) {
     if (D_8021774C[arg0->unk9F] == 0) {
-        gobjSetMidProc(arg0, func_801FF588);
+        gobjSetMidProc(arg0, itemObjSetup);
         return;
     }
     arg0->unkA8 = arg0->unkA8 | 4;
-    gobjSetMidProc(arg0, func_801FF52C);
+    gobjSetMidProc(arg0, itemObjLoadModel);
 }
 #undef gobjSetMidProc
-#undef func_801FF52C
-#undef func_801FF588
+#undef itemObjLoadModel
+#undef itemObjSetup
 
 
 
-typedef struct func_801FF52C_Arg0 {
+typedef struct itemObjLoadModel_Arg0 {
     u8 pad0[0xA8];
     u16 unkA8;
-} func_801FF52C_Arg0;
-void func_801FF52C(func_801FF52C_Arg0 *arg0, s32 arg1) {
+} itemObjLoadModel_Arg0;
+void itemObjLoadModel(itemObjLoadModel_Arg0 *arg0, s32 arg1) {
     if (func_80126A0C(arg0, D_8021774C[((u8 *) arg0)[0x9F]], 0) != 0) {
         arg0->unkA8 = arg0->unkA8 & 0xFFFB;
-        gobjSetMidProc(arg0, &func_801FF588);
+        gobjSetMidProc(arg0, &itemObjSetup);
     }
 }
 
 
-struct func_801FF588_Struct {
+struct itemObjSetup_Struct {
     u8 pad0[0x9F];
     u8 unk9F;
     u16 unkA0;
@@ -357,11 +357,11 @@ struct func_801FF588_Struct {
     u16 unkA8;
 };
 
-void func_801FF588(struct func_801FF588_Struct *arg0, s32 arg1) {
+void itemObjSetup(struct itemObjSetup_Struct *arg0, s32 arg1) {
     extern void (*D_802177A8[])();
     extern void (*D_802177B8[])();
-    extern void func_801FF628();
-    extern void func_801FF73C(s32, s32);
+    extern void itemObjMain();
+    extern void itemObjIdle(s32, s32);
     void (*temp_v0)();
     void (*temp_v0_2)(void *, s32);
 
@@ -374,24 +374,24 @@ void func_801FF588(struct func_801FF588_Struct *arg0, s32 arg1) {
         temp_v0_2(arg0, arg1);
     }
     if (arg0->unkA8 & 1) {
-        gobjSetMidProc(arg0, func_801FF73C);
+        gobjSetMidProc(arg0, itemObjIdle);
         return;
     }
-    gobjSetMidProc(arg0, func_801FF628);
+    gobjSetMidProc(arg0, itemObjMain);
 }
 
 
-typedef struct func_801FF628_StructQ {
+typedef struct itemObjMain_StructQ {
     u8 pad0[8];
     f32 unk8;
-} func_801FF628_StructQ;
+} itemObjMain_StructQ;
 
-typedef struct func_801FF628_StructP {
+typedef struct itemObjMain_StructP {
     u8 pad0[0x2C];
-    func_801FF628_StructQ *unk2C;
-} func_801FF628_StructP;
+    itemObjMain_StructQ *unk2C;
+} itemObjMain_StructP;
 
-typedef struct func_801FF628_StructA {
+typedef struct itemObjMain_StructA {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -406,11 +406,11 @@ typedef struct func_801FF628_StructA {
     u16 unkA0;
     u8 padA2[6];
     u16 unkA8;
-} func_801FF628_StructA;
+} itemObjMain_StructA;
 
-extern func_801FF628_StructP *D_801BBCD0;
+extern itemObjMain_StructP *D_801BBCD0;
 
-void func_801FF628(func_801FF628_StructA *arg0, s32 arg1)
+void itemObjMain(itemObjMain_StructA *arg0, s32 arg1)
 {
   void *temp_v0;
   void *temp_v0_2;
@@ -426,7 +426,7 @@ void func_801FF628(func_801FF628_StructA *arg0, s32 arg1)
     temp_v0_2 = D_80217880[arg0->unk9F];
     if (temp_v0_2 != 0)
     {
-      ((void (*)(func_801FF628_StructA *, s32)) temp_v0_2)(arg0, arg1);
+      ((void (*)(itemObjMain_StructA *, s32)) temp_v0_2)(arg0, arg1);
     }
   }
   if (arg0->unk74 != 0)
@@ -437,52 +437,52 @@ void func_801FF628(func_801FF628_StructA *arg0, s32 arg1)
 }
 
 
-void func_801FF73C(s32 arg0, s32 arg1) {
+void itemObjIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_801FF774 func_801FF774__func_801FF748
+#define itemObjReleaseWait itemObjReleaseWait__itemObjReleaseInit
 
-extern void func_801FF774();
+extern void itemObjReleaseWait();
 
-typedef struct func_801FF748_Struct {
+typedef struct itemObjReleaseInit_Struct {
     u8 pad0[0xA2];
     s16 unkA2;
-} func_801FF748_Struct;
+} itemObjReleaseInit_Struct;
 
-void func_801FF748(func_801FF748_Struct *arg0, s32 arg1) {
+void itemObjReleaseInit(itemObjReleaseInit_Struct *arg0, s32 arg1) {
     arg0->unkA2 = 0;
-    gobjSetMidProc(arg0, func_801FF774);
+    gobjSetMidProc(arg0, itemObjReleaseWait);
 }
-#undef func_801FF774
+#undef itemObjReleaseWait
 
 
-struct func_801FF774_Struct {
+struct itemObjReleaseWait_Struct {
     u8 pad0[0x9F];
     u8 unk9F;
     u8 pad1[2];
     s16 unkA2;
 };
 
-void func_801FF774(struct func_801FF774_Struct *arg0, s32 arg1) {
+void itemObjReleaseWait(struct itemObjReleaseWait_Struct *arg0, s32 arg1) {
     if (arg0->unkA2++ >= 4 && func_80126E88(D_8021774C[arg0->unk9F], arg0) != 0) {
         gobjDestroy(arg0);
     }
 }
 
-#define func_801FF83C func_801FF83C__func_801FF7DC
+#define itemObjBoxMain itemObjBoxMain__itemObjBoxInit
 
-typedef struct func_801FF7DC_Struct {
+typedef struct itemObjBoxInit_Struct {
     u8 pad[0xA0];
     u16 unkA0;
-} func_801FF7DC_Struct;
+} itemObjBoxInit_Struct;
 
-extern void func_801FF83C();
+extern void itemObjBoxMain();
 
-void func_801FF7DC(func_801FF7DC_Struct *arg0, s32 arg1) {
+void itemObjBoxInit(itemObjBoxInit_Struct *arg0, s32 arg1) {
     void (*temp_v0)(void *, s32);
 
     if (func_801C3D90(arg0, arg1) != 0) {
@@ -490,25 +490,25 @@ void func_801FF7DC(func_801FF7DC_Struct *arg0, s32 arg1) {
         if (temp_v0 != NULL) {
             temp_v0(arg0, arg1);
         }
-        gobjSetMidProc(arg0, func_801FF83C);
+        gobjSetMidProc(arg0, itemObjBoxMain);
     }
 }
-#undef func_801FF83C
+#undef itemObjBoxMain
 
 
-typedef struct func_801FF83C_StructQ {
+typedef struct itemObjBoxMain_StructQ {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
-} func_801FF83C_StructQ;
-typedef struct func_801FF83C_StructP {
+} itemObjBoxMain_StructQ;
+typedef struct itemObjBoxMain_StructP {
     u8 pad[0x2C];
-    func_801FF83C_StructQ *unk2C;
-} func_801FF83C_StructP;
-extern func_801FF83C_StructP *D_801BBCD8;
+    itemObjBoxMain_StructQ *unk2C;
+} itemObjBoxMain_StructP;
+extern itemObjBoxMain_StructP *D_801BBCD8;
 
-void func_801FF83C(func_801FF628_StructA *arg0) {
+void itemObjBoxMain(itemObjMain_StructA *arg0) {
     extern void (*D_80217954[])();
     void (*temp_v0)();
     f32 temp_fv0;
@@ -517,7 +517,7 @@ void func_801FF83C(func_801FF628_StructA *arg0) {
     f32 temp_fv1;
     f32 temp_fv1_2;
     f32 temp_fv1_3;
-    func_801FF83C_StructQ *temp_v0_2;
+    itemObjBoxMain_StructQ *temp_v0_2;
 
     temp_v0 = D_80217954[arg0->unkA0];
     if (temp_v0 != NULL) {
@@ -549,7 +549,7 @@ const u8 D_80219360[0x1FC] =
     "\245\242\245\244\245\306\245\340\244\254\272\302\311\270\244\316\310\317\260\317\263\260\244\313\244\242\244\353\244\316\244\307\245\271\245\310\245\303\245\327\244\267\244\336\244\271\n\000"
     "\245\242\245\244\245\306\245\340\243\302\243\317\243\330\276\256\244\254\272\302\311\270\244\316\310\317\260\317\263\260\244\313\244\242\244\353\244\316\244\307\245\271\245\310\245\303\245\327\244\267\244\336\244\271\n";
 
-struct func_801FF9C0_StructX {
+struct itemObjKind01Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -564,12 +564,12 @@ struct func_801FF9C0_StructX {
     void *unk30;
 };
 
-struct func_801FF9C0_StructO {
+struct itemObjKind01Model_StructO {
     u8 pad0[0x30];
-    struct func_801FF9C0_StructX *unk30;
+    struct itemObjKind01Model_StructX *unk30;
 };
 
-struct func_801FF9C0_StructA {
+struct itemObjKind01Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -580,9 +580,9 @@ struct func_801FF9C0_StructA {
 };
 
 
-void func_801FF9C0(struct func_801FF9C0_StructA *arg0, struct func_801FF9C0_StructO **arg1) {
+void itemObjKind01Model(struct itemObjKind01Model_StructA *arg0, struct itemObjKind01Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FF9C0_StructX *temp_v0;
+    struct itemObjKind01Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -602,7 +602,7 @@ void func_801FF9C0(struct func_801FF9C0_StructA *arg0, struct func_801FF9C0_Stru
 }
 
 
-struct func_801FFAB0_StructX {
+struct itemObjKind02Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -617,12 +617,12 @@ struct func_801FFAB0_StructX {
     void *unk30;
 };
 
-struct func_801FFAB0_StructO {
+struct itemObjKind02Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFAB0_StructX *unk30;
+    struct itemObjKind02Model_StructX *unk30;
 };
 
-struct func_801FFAB0_StructA {
+struct itemObjKind02Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -633,9 +633,9 @@ struct func_801FFAB0_StructA {
 };
 
 
-void func_801FFAB0(struct func_801FFAB0_StructA *arg0, struct func_801FFAB0_StructO **arg1) {
+void itemObjKind02Model(struct itemObjKind02Model_StructA *arg0, struct itemObjKind02Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFAB0_StructX *temp_v0;
+    struct itemObjKind02Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -655,7 +655,7 @@ void func_801FFAB0(struct func_801FFAB0_StructA *arg0, struct func_801FFAB0_Stru
 }
 
 
-struct func_801FFBA0_StructX {
+struct itemObjKind03Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -670,12 +670,12 @@ struct func_801FFBA0_StructX {
     void *unk30;
 };
 
-struct func_801FFBA0_StructO {
+struct itemObjKind03Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFBA0_StructX *unk30;
+    struct itemObjKind03Model_StructX *unk30;
 };
 
-struct func_801FFBA0_StructA {
+struct itemObjKind03Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -686,9 +686,9 @@ struct func_801FFBA0_StructA {
 };
 
 
-void func_801FFBA0(struct func_801FFBA0_StructA *arg0, struct func_801FFBA0_StructO **arg1) {
+void itemObjKind03Model(struct itemObjKind03Model_StructA *arg0, struct itemObjKind03Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFBA0_StructX *temp_v0;
+    struct itemObjKind03Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -708,7 +708,7 @@ void func_801FFBA0(struct func_801FFBA0_StructA *arg0, struct func_801FFBA0_Stru
 }
 
 
-struct func_801FFC90_StructX {
+struct itemObjKind04Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -723,12 +723,12 @@ struct func_801FFC90_StructX {
     void *unk30;
 };
 
-struct func_801FFC90_StructO {
+struct itemObjKind04Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFC90_StructX *unk30;
+    struct itemObjKind04Model_StructX *unk30;
 };
 
-struct func_801FFC90_StructA {
+struct itemObjKind04Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -739,9 +739,9 @@ struct func_801FFC90_StructA {
 };
 
 
-void func_801FFC90(struct func_801FFC90_StructA *arg0, struct func_801FFC90_StructO **arg1) {
+void itemObjKind04Model(struct itemObjKind04Model_StructA *arg0, struct itemObjKind04Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFC90_StructX *temp_v0;
+    struct itemObjKind04Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -761,7 +761,7 @@ void func_801FFC90(struct func_801FFC90_StructA *arg0, struct func_801FFC90_Stru
 }
 
 
-struct func_801FFD80_StructX {
+struct itemObjKind05Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -776,12 +776,12 @@ struct func_801FFD80_StructX {
     void *unk30;
 };
 
-struct func_801FFD80_StructO {
+struct itemObjKind05Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFD80_StructX *unk30;
+    struct itemObjKind05Model_StructX *unk30;
 };
 
-struct func_801FFD80_StructA {
+struct itemObjKind05Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -792,9 +792,9 @@ struct func_801FFD80_StructA {
 };
 
 
-void func_801FFD80(struct func_801FFD80_StructA *arg0, struct func_801FFD80_StructO **arg1) {
+void itemObjKind05Model(struct itemObjKind05Model_StructA *arg0, struct itemObjKind05Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFD80_StructX *temp_v0;
+    struct itemObjKind05Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -814,7 +814,7 @@ void func_801FFD80(struct func_801FFD80_StructA *arg0, struct func_801FFD80_Stru
 }
 
 
-struct func_801FFE70_StructX {
+struct itemObjKind06Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -829,12 +829,12 @@ struct func_801FFE70_StructX {
     void *unk30;
 };
 
-struct func_801FFE70_StructO {
+struct itemObjKind06Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFE70_StructX *unk30;
+    struct itemObjKind06Model_StructX *unk30;
 };
 
-struct func_801FFE70_StructA {
+struct itemObjKind06Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -845,9 +845,9 @@ struct func_801FFE70_StructA {
 };
 
 
-void func_801FFE70(struct func_801FFE70_StructA *arg0, struct func_801FFE70_StructO **arg1) {
+void itemObjKind06Model(struct itemObjKind06Model_StructA *arg0, struct itemObjKind06Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFE70_StructX *temp_v0;
+    struct itemObjKind06Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -867,7 +867,7 @@ void func_801FFE70(struct func_801FFE70_StructA *arg0, struct func_801FFE70_Stru
 }
 
 
-struct func_801FFF60_StructX {
+struct itemObjKind07Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -882,12 +882,12 @@ struct func_801FFF60_StructX {
     void *unk30;
 };
 
-struct func_801FFF60_StructO {
+struct itemObjKind07Model_StructO {
     u8 pad0[0x30];
-    struct func_801FFF60_StructX *unk30;
+    struct itemObjKind07Model_StructX *unk30;
 };
 
-struct func_801FFF60_StructA {
+struct itemObjKind07Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -898,9 +898,9 @@ struct func_801FFF60_StructA {
 };
 
 
-void func_801FFF60(struct func_801FFF60_StructA *arg0, struct func_801FFF60_StructO **arg1) {
+void itemObjKind07Model(struct itemObjKind07Model_StructA *arg0, struct itemObjKind07Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_801FFF60_StructX *temp_v0;
+    struct itemObjKind07Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -920,7 +920,7 @@ void func_801FFF60(struct func_801FFF60_StructA *arg0, struct func_801FFF60_Stru
 }
 
 
-struct func_80200050_StructX {
+struct itemObjKind08Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -935,12 +935,12 @@ struct func_80200050_StructX {
     void *unk30;
 };
 
-struct func_80200050_StructO {
+struct itemObjKind08Model_StructO {
     u8 pad0[0x30];
-    struct func_80200050_StructX *unk30;
+    struct itemObjKind08Model_StructX *unk30;
 };
 
-struct func_80200050_StructA {
+struct itemObjKind08Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -951,9 +951,9 @@ struct func_80200050_StructA {
 };
 
 
-void func_80200050(struct func_80200050_StructA *arg0, struct func_80200050_StructO **arg1) {
+void itemObjKind08Model(struct itemObjKind08Model_StructA *arg0, struct itemObjKind08Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200050_StructX *temp_v0;
+    struct itemObjKind08Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -973,7 +973,7 @@ void func_80200050(struct func_80200050_StructA *arg0, struct func_80200050_Stru
 }
 
 
-struct func_80200140_StructX {
+struct itemObjKind09Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -988,12 +988,12 @@ struct func_80200140_StructX {
     void *unk30;
 };
 
-struct func_80200140_StructO {
+struct itemObjKind09Model_StructO {
     u8 pad0[0x30];
-    struct func_80200140_StructX *unk30;
+    struct itemObjKind09Model_StructX *unk30;
 };
 
-struct func_80200140_StructA {
+struct itemObjKind09Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1004,9 +1004,9 @@ struct func_80200140_StructA {
 };
 
 
-void func_80200140(struct func_80200140_StructA *arg0, struct func_80200140_StructO **arg1) {
+void itemObjKind09Model(struct itemObjKind09Model_StructA *arg0, struct itemObjKind09Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200140_StructX *temp_v0;
+    struct itemObjKind09Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1026,7 +1026,7 @@ void func_80200140(struct func_80200140_StructA *arg0, struct func_80200140_Stru
 }
 
 
-struct func_80200230_StructX {
+struct itemObjKind10Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1041,12 +1041,12 @@ struct func_80200230_StructX {
     void *unk30;
 };
 
-struct func_80200230_StructO {
+struct itemObjKind10Model_StructO {
     u8 pad0[0x30];
-    struct func_80200230_StructX *unk30;
+    struct itemObjKind10Model_StructX *unk30;
 };
 
-struct func_80200230_StructA {
+struct itemObjKind10Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1057,9 +1057,9 @@ struct func_80200230_StructA {
 };
 
 
-void func_80200230(struct func_80200230_StructA *arg0, struct func_80200230_StructO **arg1) {
+void itemObjKind10Model(struct itemObjKind10Model_StructA *arg0, struct itemObjKind10Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200230_StructX *temp_v0;
+    struct itemObjKind10Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1079,7 +1079,7 @@ void func_80200230(struct func_80200230_StructA *arg0, struct func_80200230_Stru
 }
 
 
-struct func_80200320_StructX {
+struct itemObjKind11Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1094,12 +1094,12 @@ struct func_80200320_StructX {
     void *unk30;
 };
 
-struct func_80200320_StructO {
+struct itemObjKind11Model_StructO {
     u8 pad0[0x30];
-    struct func_80200320_StructX *unk30;
+    struct itemObjKind11Model_StructX *unk30;
 };
 
-struct func_80200320_StructA {
+struct itemObjKind11Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1110,9 +1110,9 @@ struct func_80200320_StructA {
 };
 
 
-void func_80200320(struct func_80200320_StructA *arg0, struct func_80200320_StructO **arg1) {
+void itemObjKind11Model(struct itemObjKind11Model_StructA *arg0, struct itemObjKind11Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200320_StructX *temp_v0;
+    struct itemObjKind11Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1132,7 +1132,7 @@ void func_80200320(struct func_80200320_StructA *arg0, struct func_80200320_Stru
 }
 
 
-struct func_80200410_StructX {
+struct itemObjKind12Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1147,12 +1147,12 @@ struct func_80200410_StructX {
     void *unk30;
 };
 
-struct func_80200410_StructO {
+struct itemObjKind12Model_StructO {
     u8 pad0[0x30];
-    struct func_80200410_StructX *unk30;
+    struct itemObjKind12Model_StructX *unk30;
 };
 
-struct func_80200410_StructA {
+struct itemObjKind12Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1163,9 +1163,9 @@ struct func_80200410_StructA {
 };
 
 
-void func_80200410(struct func_80200410_StructA *arg0, struct func_80200410_StructO **arg1) {
+void itemObjKind12Model(struct itemObjKind12Model_StructA *arg0, struct itemObjKind12Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200410_StructX *temp_v0;
+    struct itemObjKind12Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1185,7 +1185,7 @@ void func_80200410(struct func_80200410_StructA *arg0, struct func_80200410_Stru
 }
 
 
-struct func_80200500_StructX {
+struct itemObjKind13Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1200,12 +1200,12 @@ struct func_80200500_StructX {
     void *unk30;
 };
 
-struct func_80200500_StructO {
+struct itemObjKind13Model_StructO {
     u8 pad0[0x30];
-    struct func_80200500_StructX *unk30;
+    struct itemObjKind13Model_StructX *unk30;
 };
 
-struct func_80200500_StructA {
+struct itemObjKind13Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1216,9 +1216,9 @@ struct func_80200500_StructA {
 };
 
 
-void func_80200500(struct func_80200500_StructA *arg0, struct func_80200500_StructO **arg1) {
+void itemObjKind13Model(struct itemObjKind13Model_StructA *arg0, struct itemObjKind13Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200500_StructX *temp_v0;
+    struct itemObjKind13Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1238,7 +1238,7 @@ void func_80200500(struct func_80200500_StructA *arg0, struct func_80200500_Stru
 }
 
 
-struct func_802005F0_StructX {
+struct itemObjKind14Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1253,12 +1253,12 @@ struct func_802005F0_StructX {
     void *unk30;
 };
 
-struct func_802005F0_StructO {
+struct itemObjKind14Model_StructO {
     u8 pad0[0x30];
-    struct func_802005F0_StructX *unk30;
+    struct itemObjKind14Model_StructX *unk30;
 };
 
-struct func_802005F0_StructA {
+struct itemObjKind14Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1269,9 +1269,9 @@ struct func_802005F0_StructA {
 };
 
 
-void func_802005F0(struct func_802005F0_StructA *arg0, struct func_802005F0_StructO **arg1) {
+void itemObjKind14Model(struct itemObjKind14Model_StructA *arg0, struct itemObjKind14Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802005F0_StructX *temp_v0;
+    struct itemObjKind14Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1291,7 +1291,7 @@ void func_802005F0(struct func_802005F0_StructA *arg0, struct func_802005F0_Stru
 }
 
 
-struct func_802006E0_StructX {
+struct itemObjKind15Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1306,12 +1306,12 @@ struct func_802006E0_StructX {
     void *unk30;
 };
 
-struct func_802006E0_StructO {
+struct itemObjKind15Model_StructO {
     u8 pad0[0x30];
-    struct func_802006E0_StructX *unk30;
+    struct itemObjKind15Model_StructX *unk30;
 };
 
-struct func_802006E0_StructA {
+struct itemObjKind15Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1322,9 +1322,9 @@ struct func_802006E0_StructA {
 };
 
 
-void func_802006E0(struct func_802006E0_StructA *arg0, struct func_802006E0_StructO **arg1) {
+void itemObjKind15Model(struct itemObjKind15Model_StructA *arg0, struct itemObjKind15Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802006E0_StructX *temp_v0;
+    struct itemObjKind15Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1344,7 +1344,7 @@ void func_802006E0(struct func_802006E0_StructA *arg0, struct func_802006E0_Stru
 }
 
 
-struct func_802007D0_StructX {
+struct itemObjKind16Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1359,12 +1359,12 @@ struct func_802007D0_StructX {
     void *unk30;
 };
 
-struct func_802007D0_StructO {
+struct itemObjKind16Model_StructO {
     u8 pad0[0x30];
-    struct func_802007D0_StructX *unk30;
+    struct itemObjKind16Model_StructX *unk30;
 };
 
-struct func_802007D0_StructA {
+struct itemObjKind16Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1375,9 +1375,9 @@ struct func_802007D0_StructA {
 };
 
 
-void func_802007D0(struct func_802007D0_StructA *arg0, struct func_802007D0_StructO **arg1) {
+void itemObjKind16Model(struct itemObjKind16Model_StructA *arg0, struct itemObjKind16Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802007D0_StructX *temp_v0;
+    struct itemObjKind16Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1397,7 +1397,7 @@ void func_802007D0(struct func_802007D0_StructA *arg0, struct func_802007D0_Stru
 }
 
 
-struct func_802008C0_StructX {
+struct itemObjKind17Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1412,12 +1412,12 @@ struct func_802008C0_StructX {
     void *unk30;
 };
 
-struct func_802008C0_StructO {
+struct itemObjKind17Model_StructO {
     u8 pad0[0x30];
-    struct func_802008C0_StructX *unk30;
+    struct itemObjKind17Model_StructX *unk30;
 };
 
-struct func_802008C0_StructA {
+struct itemObjKind17Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1428,9 +1428,9 @@ struct func_802008C0_StructA {
 };
 
 
-void func_802008C0(struct func_802008C0_StructA *arg0, struct func_802008C0_StructO **arg1) {
+void itemObjKind17Model(struct itemObjKind17Model_StructA *arg0, struct itemObjKind17Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802008C0_StructX *temp_v0;
+    struct itemObjKind17Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1450,7 +1450,7 @@ void func_802008C0(struct func_802008C0_StructA *arg0, struct func_802008C0_Stru
 }
 
 
-struct func_802009B0_StructX {
+struct itemObjKind18Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1465,12 +1465,12 @@ struct func_802009B0_StructX {
     void *unk30;
 };
 
-struct func_802009B0_StructO {
+struct itemObjKind18Model_StructO {
     u8 pad0[0x30];
-    struct func_802009B0_StructX *unk30;
+    struct itemObjKind18Model_StructX *unk30;
 };
 
-struct func_802009B0_StructA {
+struct itemObjKind18Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1481,9 +1481,9 @@ struct func_802009B0_StructA {
 };
 
 
-void func_802009B0(struct func_802009B0_StructA *arg0, struct func_802009B0_StructO **arg1) {
+void itemObjKind18Model(struct itemObjKind18Model_StructA *arg0, struct itemObjKind18Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802009B0_StructX *temp_v0;
+    struct itemObjKind18Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1556,7 +1556,7 @@ void func_80200AA0(struct func_80200AA0_StructA *arg0, struct func_80200AA0_Stru
 }
 
 
-struct func_80200B90_StructX {
+struct itemObjKind20Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1571,12 +1571,12 @@ struct func_80200B90_StructX {
     void *unk30;
 };
 
-struct func_80200B90_StructO {
+struct itemObjKind20Model_StructO {
     u8 pad0[0x30];
-    struct func_80200B90_StructX *unk30;
+    struct itemObjKind20Model_StructX *unk30;
 };
 
-struct func_80200B90_StructA {
+struct itemObjKind20Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1587,9 +1587,9 @@ struct func_80200B90_StructA {
 };
 
 
-void func_80200B90(struct func_80200B90_StructA *arg0, struct func_80200B90_StructO **arg1) {
+void itemObjKind20Model(struct itemObjKind20Model_StructA *arg0, struct itemObjKind20Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200B90_StructX *temp_v0;
+    struct itemObjKind20Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1609,7 +1609,7 @@ void func_80200B90(struct func_80200B90_StructA *arg0, struct func_80200B90_Stru
 }
 
 
-struct func_80200C80_StructX {
+struct itemObjKind21Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1624,12 +1624,12 @@ struct func_80200C80_StructX {
     void *unk30;
 };
 
-struct func_80200C80_StructO {
+struct itemObjKind21Model_StructO {
     u8 pad0[0x30];
-    struct func_80200C80_StructX *unk30;
+    struct itemObjKind21Model_StructX *unk30;
 };
 
-struct func_80200C80_StructA {
+struct itemObjKind21Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1640,9 +1640,9 @@ struct func_80200C80_StructA {
 };
 
 
-void func_80200C80(struct func_80200C80_StructA *arg0, struct func_80200C80_StructO **arg1) {
+void itemObjKind21Model(struct itemObjKind21Model_StructA *arg0, struct itemObjKind21Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200C80_StructX *temp_v0;
+    struct itemObjKind21Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1662,7 +1662,7 @@ void func_80200C80(struct func_80200C80_StructA *arg0, struct func_80200C80_Stru
 }
 
 
-struct func_80200D70_StructX {
+struct itemObjKind22Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1677,12 +1677,12 @@ struct func_80200D70_StructX {
     void *unk30;
 };
 
-struct func_80200D70_StructO {
+struct itemObjKind22Model_StructO {
     u8 pad0[0x30];
-    struct func_80200D70_StructX *unk30;
+    struct itemObjKind22Model_StructX *unk30;
 };
 
-struct func_80200D70_StructA {
+struct itemObjKind22Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1693,9 +1693,9 @@ struct func_80200D70_StructA {
 };
 
 
-void func_80200D70(struct func_80200D70_StructA *arg0, struct func_80200D70_StructO **arg1) {
+void itemObjKind22Model(struct itemObjKind22Model_StructA *arg0, struct itemObjKind22Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200D70_StructX *temp_v0;
+    struct itemObjKind22Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1715,7 +1715,7 @@ void func_80200D70(struct func_80200D70_StructA *arg0, struct func_80200D70_Stru
 }
 
 
-struct func_80200E60_StructX {
+struct itemObjKind23Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1730,12 +1730,12 @@ struct func_80200E60_StructX {
     void *unk30;
 };
 
-struct func_80200E60_StructO {
+struct itemObjKind23Model_StructO {
     u8 pad0[0x30];
-    struct func_80200E60_StructX *unk30;
+    struct itemObjKind23Model_StructX *unk30;
 };
 
-struct func_80200E60_StructA {
+struct itemObjKind23Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1746,9 +1746,9 @@ struct func_80200E60_StructA {
 };
 
 
-void func_80200E60(struct func_80200E60_StructA *arg0, struct func_80200E60_StructO **arg1) {
+void itemObjKind23Model(struct itemObjKind23Model_StructA *arg0, struct itemObjKind23Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200E60_StructX *temp_v0;
+    struct itemObjKind23Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1768,7 +1768,7 @@ void func_80200E60(struct func_80200E60_StructA *arg0, struct func_80200E60_Stru
 }
 
 
-struct func_80200F50_StructX {
+struct itemObjKind24Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1783,12 +1783,12 @@ struct func_80200F50_StructX {
     void *unk30;
 };
 
-struct func_80200F50_StructO {
+struct itemObjKind24Model_StructO {
     u8 pad0[0x30];
-    struct func_80200F50_StructX *unk30;
+    struct itemObjKind24Model_StructX *unk30;
 };
 
-struct func_80200F50_StructA {
+struct itemObjKind24Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1799,9 +1799,9 @@ struct func_80200F50_StructA {
 };
 
 
-void func_80200F50(struct func_80200F50_StructA *arg0, struct func_80200F50_StructO **arg1) {
+void itemObjKind24Model(struct itemObjKind24Model_StructA *arg0, struct itemObjKind24Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80200F50_StructX *temp_v0;
+    struct itemObjKind24Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1821,7 +1821,7 @@ void func_80200F50(struct func_80200F50_StructA *arg0, struct func_80200F50_Stru
 }
 
 
-struct func_80201040_StructX {
+struct itemObjKind25Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1836,12 +1836,12 @@ struct func_80201040_StructX {
     void *unk30;
 };
 
-struct func_80201040_StructO {
+struct itemObjKind25Model_StructO {
     u8 pad0[0x30];
-    struct func_80201040_StructX *unk30;
+    struct itemObjKind25Model_StructX *unk30;
 };
 
-struct func_80201040_StructA {
+struct itemObjKind25Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1852,9 +1852,9 @@ struct func_80201040_StructA {
 };
 
 
-void func_80201040(struct func_80201040_StructA *arg0, struct func_80201040_StructO **arg1) {
+void itemObjKind25Model(struct itemObjKind25Model_StructA *arg0, struct itemObjKind25Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201040_StructX *temp_v0;
+    struct itemObjKind25Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1927,7 +1927,7 @@ void func_80201130(struct func_80201130_StructA *arg0, struct func_80201130_Stru
 }
 
 
-struct func_80201220_StructX {
+struct itemObjKind27Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1942,12 +1942,12 @@ struct func_80201220_StructX {
     void *unk30;
 };
 
-struct func_80201220_StructO {
+struct itemObjKind27Model_StructO {
     u8 pad0[0x30];
-    struct func_80201220_StructX *unk30;
+    struct itemObjKind27Model_StructX *unk30;
 };
 
-struct func_80201220_StructA {
+struct itemObjKind27Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -1958,9 +1958,9 @@ struct func_80201220_StructA {
 };
 
 
-void func_80201220(struct func_80201220_StructA *arg0, struct func_80201220_StructO **arg1) {
+void itemObjKind27Model(struct itemObjKind27Model_StructA *arg0, struct itemObjKind27Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201220_StructX *temp_v0;
+    struct itemObjKind27Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -1980,7 +1980,7 @@ void func_80201220(struct func_80201220_StructA *arg0, struct func_80201220_Stru
 }
 
 
-struct func_80201310_StructX {
+struct itemObjKind28Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1995,12 +1995,12 @@ struct func_80201310_StructX {
     void *unk30;
 };
 
-struct func_80201310_StructO {
+struct itemObjKind28Model_StructO {
     u8 pad0[0x30];
-    struct func_80201310_StructX *unk30;
+    struct itemObjKind28Model_StructX *unk30;
 };
 
-struct func_80201310_StructA {
+struct itemObjKind28Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2011,9 +2011,9 @@ struct func_80201310_StructA {
 };
 
 
-void func_80201310(struct func_80201310_StructA *arg0, struct func_80201310_StructO **arg1) {
+void itemObjKind28Model(struct itemObjKind28Model_StructA *arg0, struct itemObjKind28Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201310_StructX *temp_v0;
+    struct itemObjKind28Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2033,7 +2033,7 @@ void func_80201310(struct func_80201310_StructA *arg0, struct func_80201310_Stru
 }
 
 
-struct func_80201400_StructX {
+struct itemObjKind29Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2048,12 +2048,12 @@ struct func_80201400_StructX {
     void *unk30;
 };
 
-struct func_80201400_StructO {
+struct itemObjKind29Model_StructO {
     u8 pad0[0x30];
-    struct func_80201400_StructX *unk30;
+    struct itemObjKind29Model_StructX *unk30;
 };
 
-struct func_80201400_StructA {
+struct itemObjKind29Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2064,9 +2064,9 @@ struct func_80201400_StructA {
 };
 
 
-void func_80201400(struct func_80201400_StructA *arg0, struct func_80201400_StructO **arg1) {
+void itemObjKind29Model(struct itemObjKind29Model_StructA *arg0, struct itemObjKind29Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201400_StructX *temp_v0;
+    struct itemObjKind29Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2086,7 +2086,7 @@ void func_80201400(struct func_80201400_StructA *arg0, struct func_80201400_Stru
 }
 
 
-struct func_802014F0_StructX {
+struct itemObjKind30Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2101,12 +2101,12 @@ struct func_802014F0_StructX {
     void *unk30;
 };
 
-struct func_802014F0_StructO {
+struct itemObjKind30Model_StructO {
     u8 pad0[0x30];
-    struct func_802014F0_StructX *unk30;
+    struct itemObjKind30Model_StructX *unk30;
 };
 
-struct func_802014F0_StructA {
+struct itemObjKind30Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2117,9 +2117,9 @@ struct func_802014F0_StructA {
 };
 
 
-void func_802014F0(struct func_802014F0_StructA *arg0, struct func_802014F0_StructO **arg1) {
+void itemObjKind30Model(struct itemObjKind30Model_StructA *arg0, struct itemObjKind30Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802014F0_StructX *temp_v0;
+    struct itemObjKind30Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2139,7 +2139,7 @@ void func_802014F0(struct func_802014F0_StructA *arg0, struct func_802014F0_Stru
 }
 
 
-struct func_802015E0_StructX {
+struct itemObjKind31Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2154,12 +2154,12 @@ struct func_802015E0_StructX {
     void *unk30;
 };
 
-struct func_802015E0_StructO {
+struct itemObjKind31Model_StructO {
     u8 pad0[0x30];
-    struct func_802015E0_StructX *unk30;
+    struct itemObjKind31Model_StructX *unk30;
 };
 
-struct func_802015E0_StructA {
+struct itemObjKind31Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2170,9 +2170,9 @@ struct func_802015E0_StructA {
 };
 
 
-void func_802015E0(struct func_802015E0_StructA *arg0, struct func_802015E0_StructO **arg1) {
+void itemObjKind31Model(struct itemObjKind31Model_StructA *arg0, struct itemObjKind31Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802015E0_StructX *temp_v0;
+    struct itemObjKind31Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2192,7 +2192,7 @@ void func_802015E0(struct func_802015E0_StructA *arg0, struct func_802015E0_Stru
 }
 
 
-struct func_802016D0_StructX {
+struct itemObjKind32Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2207,12 +2207,12 @@ struct func_802016D0_StructX {
     void *unk30;
 };
 
-struct func_802016D0_StructO {
+struct itemObjKind32Model_StructO {
     u8 pad0[0x30];
-    struct func_802016D0_StructX *unk30;
+    struct itemObjKind32Model_StructX *unk30;
 };
 
-struct func_802016D0_StructA {
+struct itemObjKind32Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2223,9 +2223,9 @@ struct func_802016D0_StructA {
 };
 
 
-void func_802016D0(struct func_802016D0_StructA *arg0, struct func_802016D0_StructO **arg1) {
+void itemObjKind32Model(struct itemObjKind32Model_StructA *arg0, struct itemObjKind32Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802016D0_StructX *temp_v0;
+    struct itemObjKind32Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2245,7 +2245,7 @@ void func_802016D0(struct func_802016D0_StructA *arg0, struct func_802016D0_Stru
 }
 
 
-struct func_802017C0_StructX {
+struct itemObjKind33Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2260,12 +2260,12 @@ struct func_802017C0_StructX {
     void *unk30;
 };
 
-struct func_802017C0_StructO {
+struct itemObjKind33Model_StructO {
     u8 pad0[0x30];
-    struct func_802017C0_StructX *unk30;
+    struct itemObjKind33Model_StructX *unk30;
 };
 
-struct func_802017C0_StructA {
+struct itemObjKind33Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2276,9 +2276,9 @@ struct func_802017C0_StructA {
 };
 
 
-void func_802017C0(struct func_802017C0_StructA *arg0, struct func_802017C0_StructO **arg1) {
+void itemObjKind33Model(struct itemObjKind33Model_StructA *arg0, struct itemObjKind33Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802017C0_StructX *temp_v0;
+    struct itemObjKind33Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2298,7 +2298,7 @@ void func_802017C0(struct func_802017C0_StructA *arg0, struct func_802017C0_Stru
 }
 
 
-struct func_802018B0_StructX {
+struct itemObjKind34Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2313,12 +2313,12 @@ struct func_802018B0_StructX {
     void *unk30;
 };
 
-struct func_802018B0_StructO {
+struct itemObjKind34Model_StructO {
     u8 pad0[0x30];
-    struct func_802018B0_StructX *unk30;
+    struct itemObjKind34Model_StructX *unk30;
 };
 
-struct func_802018B0_StructA {
+struct itemObjKind34Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2329,9 +2329,9 @@ struct func_802018B0_StructA {
 };
 
 
-void func_802018B0(struct func_802018B0_StructA *arg0, struct func_802018B0_StructO **arg1) {
+void itemObjKind34Model(struct itemObjKind34Model_StructA *arg0, struct itemObjKind34Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802018B0_StructX *temp_v0;
+    struct itemObjKind34Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2351,7 +2351,7 @@ void func_802018B0(struct func_802018B0_StructA *arg0, struct func_802018B0_Stru
 }
 
 
-struct func_802019A0_StructX {
+struct itemObjKind35Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2366,12 +2366,12 @@ struct func_802019A0_StructX {
     void *unk30;
 };
 
-struct func_802019A0_StructO {
+struct itemObjKind35Model_StructO {
     u8 pad0[0x30];
-    struct func_802019A0_StructX *unk30;
+    struct itemObjKind35Model_StructX *unk30;
 };
 
-struct func_802019A0_StructA {
+struct itemObjKind35Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2382,9 +2382,9 @@ struct func_802019A0_StructA {
 };
 
 
-void func_802019A0(struct func_802019A0_StructA *arg0, struct func_802019A0_StructO **arg1) {
+void itemObjKind35Model(struct itemObjKind35Model_StructA *arg0, struct itemObjKind35Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_802019A0_StructX *temp_v0;
+    struct itemObjKind35Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2404,7 +2404,7 @@ void func_802019A0(struct func_802019A0_StructA *arg0, struct func_802019A0_Stru
 }
 
 
-struct func_80201A90_StructX {
+struct itemObjKind36Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2419,12 +2419,12 @@ struct func_80201A90_StructX {
     void *unk30;
 };
 
-struct func_80201A90_StructO {
+struct itemObjKind36Model_StructO {
     u8 pad0[0x30];
-    struct func_80201A90_StructX *unk30;
+    struct itemObjKind36Model_StructX *unk30;
 };
 
-struct func_80201A90_StructA {
+struct itemObjKind36Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2435,9 +2435,9 @@ struct func_80201A90_StructA {
 };
 
 
-void func_80201A90(struct func_80201A90_StructA *arg0, struct func_80201A90_StructO **arg1) {
+void itemObjKind36Model(struct itemObjKind36Model_StructA *arg0, struct itemObjKind36Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201A90_StructX *temp_v0;
+    struct itemObjKind36Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2457,7 +2457,7 @@ void func_80201A90(struct func_80201A90_StructA *arg0, struct func_80201A90_Stru
 }
 
 
-struct func_80201B80_StructX {
+struct itemObjKind37Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2472,12 +2472,12 @@ struct func_80201B80_StructX {
     void *unk30;
 };
 
-struct func_80201B80_StructO {
+struct itemObjKind37Model_StructO {
     u8 pad0[0x30];
-    struct func_80201B80_StructX *unk30;
+    struct itemObjKind37Model_StructX *unk30;
 };
 
-struct func_80201B80_StructA {
+struct itemObjKind37Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2488,9 +2488,9 @@ struct func_80201B80_StructA {
 };
 
 
-void func_80201B80(struct func_80201B80_StructA *arg0, struct func_80201B80_StructO **arg1) {
+void itemObjKind37Model(struct itemObjKind37Model_StructA *arg0, struct itemObjKind37Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201B80_StructX *temp_v0;
+    struct itemObjKind37Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2510,7 +2510,7 @@ void func_80201B80(struct func_80201B80_StructA *arg0, struct func_80201B80_Stru
 }
 
 
-struct func_80201C70_StructX {
+struct itemObjKind38Model_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2525,12 +2525,12 @@ struct func_80201C70_StructX {
     void *unk30;
 };
 
-struct func_80201C70_StructO {
+struct itemObjKind38Model_StructO {
     u8 pad0[0x30];
-    struct func_80201C70_StructX *unk30;
+    struct itemObjKind38Model_StructX *unk30;
 };
 
-struct func_80201C70_StructA {
+struct itemObjKind38Model_StructA {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -2541,9 +2541,9 @@ struct func_80201C70_StructA {
 };
 
 
-void func_80201C70(struct func_80201C70_StructA *arg0, struct func_80201C70_StructO **arg1) {
+void itemObjKind38Model(struct itemObjKind38Model_StructA *arg0, struct itemObjKind38Model_StructO **arg1) {
     f32 temp_fv0;
-    struct func_80201C70_StructX *temp_v0;
+    struct itemObjKind38Model_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
         dobjCreate(arg0, D_80164F40);
@@ -2564,81 +2564,81 @@ void func_80201C70(struct func_80201C70_StructA *arg0, struct func_80201C70_Stru
 
 
 
-typedef struct func_80201D60_Struct {
+typedef struct itemObjStyle1Ground_Struct {
     u8 pad[0x90];
     f32 unk90;
     f32 unk94;
     f32 unk98;
-} func_80201D60_Struct;
+} itemObjStyle1Ground_Struct;
 
-void func_80201D60(func_80201D60_Struct *arg0, s32 arg1) {
+void itemObjStyle1Ground(itemObjStyle1Ground_Struct *arg0, s32 arg1) {
     if (func_8010843C(arg0->unk90, arg0->unk94, arg0->unk98, arg0->unk90, arg0->unk94 - 1000.0f, arg0->unk98) != 0) {
         arg0->unk94 = D_801BBF74;
     }
 }
 
 
-void func_80201DC0(u8 *arg0, s32 arg1) {
+void itemObjStyle2Hide(u8 *arg0, s32 arg1) {
     *(u16 *)(arg0 + 0xA8) = *(u16 *)(arg0 + 0xA8) | 1;
 }
 
 
-typedef struct func_80201DD4_Arg0 {
+typedef struct itemObjStyle3Drop_Arg0 {
     u8 pad0[0xA8];
     u16 unkA8;
-} func_80201DD4_Arg0;
-void func_80201DD4(func_80201DD4_Arg0 *arg0, s32 arg1) {
+} itemObjStyle3Drop_Arg0;
+void itemObjStyle3Drop(itemObjStyle3Drop_Arg0 *arg0, s32 arg1) {
     u16 *flags = &arg0->unkA8;
 
     *flags = *flags | 8;
 }
 
 
-struct func_80201DE8_StructB {
+struct itemObjSyncModel_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
 };
 
-struct func_80201DE8_StructC {
+struct itemObjSyncModel_StructC {
     u8 pad0[0x30];
-    struct func_80201DE8_StructB *unk30;
+    struct itemObjSyncModel_StructB *unk30;
 };
 
-struct func_80201DE8_StructA {
+struct itemObjSyncModel_StructA {
     u8 pad0[0x24];
-    struct func_80201DE8_StructC *unk24;
+    struct itemObjSyncModel_StructC *unk24;
     u8 pad28[0x90 - 0x28];
     f32 unk90;
     f32 unk94;
     f32 unk98;
 };
 
-void func_80201DE8(struct func_80201DE8_StructA *arg0, s32 arg1) {
+void itemObjSyncModel(struct itemObjSyncModel_StructA *arg0, s32 arg1) {
     arg0->unk24->unk30->unk4 = arg0->unk90;
     arg0->unk24->unk30->unk8 = (f32) ((f64) arg0->unk94 + 1.5);
     arg0->unk24->unk30->unkC = arg0->unk98;
 }
 
 
-void func_80201E38(s32 arg0, s32 arg1) {
+void itemObjStyleStepNone(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-typedef struct func_802026C4_StructD {
+typedef struct itemObjBox2Build_StructD {
     u8 pad0[0xF32];
     u8 unkF32;
     u8 unkF33;
     u8 unkF34;
     u8 unkF35;
-} func_802026C4_StructD;
-extern func_802026C4_StructD D_801BBBF0;
+} itemObjBox2Build_StructD;
+extern itemObjBox2Build_StructD D_801BBBF0;
 
-typedef struct func_80201E44_Struct {
+typedef struct itemObjStyle3Fall_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -2649,22 +2649,22 @@ typedef struct func_80201E44_Struct {
     f32 unk98;
     u8 pad9C[0xA8 - 0x9C];
     u16 unkA8;
-} func_80201E44_Struct;
+} itemObjStyle3Fall_Struct;
 
 
-#define D_801BBBF0 D_801BBBF0__func_80201E44
-#define func_80201E44_Struct func_80201E44_Struct__func_80201E44
-#define func_80202BF0_StructD func_80202BF0_StructD__func_80201E44
+#define D_801BBBF0 D_801BBBF0__itemObjStyle3Fall
+#define itemObjStyle3Fall_Struct itemObjStyle3Fall_Struct__itemObjStyle3Fall
+#define itemObjBox0Main_StructD itemObjBox0Main_StructD__itemObjStyle3Fall
 extern u8 D_801BBBF0[];
-typedef struct func_80202BF0_StructD {
+typedef struct itemObjBox0Main_StructD {
     u8 pad0[0x35A];
     u8 unk35A;
     u8 pad35B[0x29];
     f32 unk384;
-} func_80202BF0_StructD;
+} itemObjBox0Main_StructD;
 
 
-typedef struct func_80201E44_Struct {
+typedef struct itemObjStyle3Fall_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -2675,9 +2675,9 @@ typedef struct func_80201E44_Struct {
     f32 unk98;
     u8 pad9C[0xA8 - 0x9C];
     u16 unkA8;
-} func_80201E44_Struct;
+} itemObjStyle3Fall_Struct;
 
-void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
+void itemObjStyle3Fall(itemObjStyle3Fall_Struct *arg0, s32 arg1)
 {
     if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
         arg0->unk40 = 0.0f;
@@ -2688,8 +2688,8 @@ void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
     if (arg0->unkA8 & 8) {
         arg0->unk94 = arg0->unk94 + arg0->unk44;
         arg0->unk44 = ((f64) arg0->unk44) - 0.2;
-        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((func_80202BF0_StructD *) D_801BBBF0)->unk35A != 0x16)) {
-            arg0->unk94 = ((func_80202BF0_StructD *) D_801BBBF0)->unk384;
+        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((itemObjBox0Main_StructD *) D_801BBBF0)->unk35A != 0x16)) {
+            arg0->unk94 = ((itemObjBox0Main_StructD *) D_801BBBF0)->unk384;
             arg0->unk44 = 0.0f;
         }
     }
@@ -2699,11 +2699,11 @@ void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
     }
 }
 #undef D_801BBBF0
-#undef func_80201E44_Struct
-#undef func_80202BF0_StructD
+#undef itemObjStyle3Fall_Struct
+#undef itemObjBox0Main_StructD
 
 
-struct func_80201F74_StructX {
+struct itemObjBox0Build_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2723,11 +2723,11 @@ struct func_80201F74_StructX {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80201F74_StructO {
+struct itemObjBox0Build_StructO {
     u8 pad0[0x30];
-    struct func_80201F74_StructX *unk30;
+    struct itemObjBox0Build_StructX *unk30;
 };
-struct func_80201F74_StructA {
+struct itemObjBox0Build_StructA {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -2746,7 +2746,7 @@ struct func_80201F74_StructA {
 
 
 
-struct func_80201F74_StructModel {
+struct itemObjBox0Build_StructModel {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2766,11 +2766,11 @@ struct func_80201F74_StructModel {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80201F74_StructObj {
+struct itemObjBox0Build_StructObj {
     u8 pad0[0x30];
-    struct func_80201F74_StructModel *unk30;
+    struct itemObjBox0Build_StructModel *unk30;
 };
-struct func_80201F74_StructActor {
+struct itemObjBox0Build_StructActor {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -2786,8 +2786,8 @@ struct func_80201F74_StructActor {
     u8 *unkA4;
 };
 
-void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_StructObj **arg1) {
-    struct func_80201F74_StructModel *v;
+void itemObjBox0Build(struct itemObjBox0Build_StructActor *arg0, struct itemObjBox0Build_StructObj **arg1) {
+    struct itemObjBox0Build_StructModel *v;
 
     dobjCreate(arg0, D_80164F40);
     dobjCreate(arg0, D_80164F40);
@@ -2857,7 +2857,7 @@ void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_
 }
 
 
-typedef struct func_80202408_B {
+typedef struct itemObjBox1Build_B {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2876,19 +2876,19 @@ typedef struct func_80202408_B {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80202408_B;
+} itemObjBox1Build_B;
 
-typedef struct func_80202408_A {
+typedef struct itemObjBox1Build_A {
     u8 pad0[0x30];
-    func_80202408_B *unk30;
-} func_80202408_A;
+    itemObjBox1Build_B *unk30;
+} itemObjBox1Build_A;
 
-typedef struct func_80202408_C {
-    func_80202408_A *unk0;
-    func_80202408_A *unk4;
-} func_80202408_C;
+typedef struct itemObjBox1Build_C {
+    itemObjBox1Build_A *unk0;
+    itemObjBox1Build_A *unk4;
+} itemObjBox1Build_C;
 
-typedef struct func_80202408_P {
+typedef struct itemObjBox1Build_P {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -2902,10 +2902,10 @@ typedef struct func_80202408_P {
     u8 pad9F;
     u8 padA0[4];
     u8 *unkA4;
-} func_80202408_P;
+} itemObjBox1Build_P;
 
-void func_80202408(func_80202408_P *arg0, func_80202408_C *arg1) {
-    func_80202408_B *v;
+void itemObjBox1Build(itemObjBox1Build_P *arg0, itemObjBox1Build_C *arg1) {
+    itemObjBox1Build_B *v;
     f32 f;
     dobjCreate(arg0, D_80164F40);
     dobjCreate(arg0, D_80164F40);
@@ -2956,7 +2956,7 @@ void func_80202408(func_80202408_P *arg0, func_80202408_C *arg1) {
 }
 
 
-typedef struct func_802026C4_StructX {
+typedef struct itemObjBox2Build_StructX {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2975,14 +2975,14 @@ typedef struct func_802026C4_StructX {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_802026C4_StructX;
+} itemObjBox2Build_StructX;
 
-typedef struct func_802026C4_StructO {
+typedef struct itemObjBox2Build_StructO {
     u8 pad0[0x30];
-    func_802026C4_StructX *unk30;
-} func_802026C4_StructO;
+    itemObjBox2Build_StructX *unk30;
+} itemObjBox2Build_StructO;
 
-typedef struct func_802026C4_StructA {
+typedef struct itemObjBox2Build_StructA {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -2992,21 +2992,21 @@ typedef struct func_802026C4_StructA {
     f32 unk94;
     f32 unk98;
     s16 unk9C;
-} func_802026C4_StructA;
+} itemObjBox2Build_StructA;
 
-typedef struct func_802026C4_StructS {
+typedef struct itemObjBox2Build_StructS {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_802026C4_StructS;
+} itemObjBox2Build_StructS;
 
 
 
-void func_802026C4(func_802026C4_StructA *arg0, func_802026C4_StructO **arg1) {
-    func_802026C4_StructS s;
+void itemObjBox2Build(itemObjBox2Build_StructA *arg0, itemObjBox2Build_StructO **arg1) {
+    itemObjBox2Build_StructS s;
 
-    s = *(func_802026C4_StructS *)D_80164F40;
+    s = *(itemObjBox2Build_StructS *)D_80164F40;
     s.unk4 = 0x80000C00;
     dobjCreate(arg0, &s);
     dobjCreate(arg0, &s);
@@ -3075,49 +3075,49 @@ void func_802026C4(func_802026C4_StructA *arg0, func_802026C4_StructO **arg1) {
 }
 
 
-struct func_80202BCC_Struct {
+struct itemObjBox0OpenStart_Struct {
     u8 pad0[0xA2];
     u16 unkA2;
     u8 pad1[0xAC - 0xA4];
     f32 unkAC;
 };
 
-void func_80202BCC(struct func_80202BCC_Struct *arg0) {
+void itemObjBox0OpenStart(struct itemObjBox0OpenStart_Struct *arg0) {
     arg0->unkAC = 0.400000006f;
     arg0->unkA2 = 0;
 }
 
 
-struct func_80202BE0_Struct {
+struct itemObjBox1OpenStart_Struct {
     u8 pad0[0xA2];
     u16 unkA2;
 };
 
-void func_80202BE0(struct func_80202BE0_Struct *arg0) {
+void itemObjBox1OpenStart(struct itemObjBox1OpenStart_Struct *arg0) {
     arg0->unkA2 = 0;
 }
 
 
-struct func_80202BE8_Struct {
+struct itemObjBox2OpenStart_Struct {
     u8 pad0[0xA2];
     u16 unkA2;
 };
 
-void func_80202BE8(struct func_80202BE8_Struct *arg0) {
+void itemObjBox2OpenStart(struct itemObjBox2OpenStart_Struct *arg0) {
     arg0->unkA2 = 0;
 }
 
-#define func_802026C4_StructD func_802026C4_StructD__func_80202BF0
-typedef struct func_802026C4_StructD {
+#define itemObjBox2Build_StructD itemObjBox2Build_StructD__itemObjBox0Main
+typedef struct itemObjBox2Build_StructD {
     u8 pad0[0xF32];
     u8 unkF32;
     u8 unkF33;
     u8 unkF34;
     u8 unkF35;
-} func_802026C4_StructD;
+} itemObjBox2Build_StructD;
 
 
-typedef struct func_80202BF0_StructA {
+typedef struct itemObjBox0Main_StructA {
     u8 pad0[0x40];
     f32 unk40, unk44, unk48;
     u8 pad4C[0x2C];
@@ -3132,32 +3132,32 @@ typedef struct func_80202BF0_StructA {
     u8 *unkA4;
     u8 padA8[4];
     f32 unkAC;
-} func_80202BF0_StructA;
-typedef struct func_80202BF0_StructM {
+} itemObjBox0Main_StructA;
+typedef struct itemObjBox0Main_StructM {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     s16 unk10;
-} func_80202BF0_StructM;
-typedef struct func_80202BF0_StructO {
+} itemObjBox0Main_StructM;
+typedef struct itemObjBox0Main_StructO {
     u8 pad0[0x30];
-    func_80202BF0_StructM *unk30;
-} func_80202BF0_StructO;
-typedef struct func_80202BF0_StructD {
+    itemObjBox0Main_StructM *unk30;
+} itemObjBox0Main_StructO;
+typedef struct itemObjBox0Main_StructD {
     u8 pad0[0x35A];
     u8 unk35A;
     u8 pad35B[0x29];
     f32 unk384;
-} func_80202BF0_StructD;
+} itemObjBox0Main_StructD;
 
-#define WORLD ((func_80202BF0_StructD *) &D_801BBBF0)
+#define WORLD ((itemObjBox0Main_StructD *) &D_801BBBF0)
 
-void func_80202BF0(func_80202BF0_StructA *arg0, func_80202BF0_StructO **arg1) {
+void itemObjBox0Main(itemObjBox0Main_StructA *arg0, itemObjBox0Main_StructO **arg1) {
     u8 *sp34;
     f32 mag, input, y, vel;
     f64 dy;
     s32 first;
     s32 v0;
-    func_80202BF0_StructM *p, *left, *right;
+    itemObjBox0Main_StructM *p, *left, *right;
     s16 angle;
 
     sp34 = arg0->unkA4;
@@ -3242,8 +3242,8 @@ done:
                 arg1[1]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 arg1[2]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 if (arg0->unk44 <= (-3.8)) {
-                    func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 400.0f, 0x1FE);
-                    func_80380F94(arg0->unk90, arg0->unk94, arg0->unk98, 0.0f, 0.0f, 0.0f, 0x1F);
+                    sndPlayAtRange(arg0->unk90, arg0->unk94, arg0->unk98, 400.0f, 0x1FE);
+                    fxPoolSpawn(arg0->unk90, arg0->unk94, arg0->unk98, 0.0f, 0.0f, 0.0f, 0x1F);
                 }
                 arg0->unk94 += WORLD->unk384 - arg0->unk94;
                 arg0->unk44 = 0.0f;
@@ -3275,13 +3275,13 @@ done:
     arg0->unk80 = arg0->unk98;
     arg0->unk86 = arg0->unk9C;
 }
-#undef func_802026C4_StructD
+#undef itemObjBox2Build_StructD
 
 
-struct func_80203254_StructM { u8 pad0[8]; f32 unk8; };
-struct func_80203254_StructO { u8 pad0[0x30]; struct func_80203254_StructM *unk30; };
-struct func_80203254_StructP { u8 pad0[4]; struct func_80203254_StructO *unk4; };
-struct func_80203254_Struct {
+struct itemObjBox1Main_StructM { u8 pad0[8]; f32 unk8; };
+struct itemObjBox1Main_StructO { u8 pad0[0x30]; struct itemObjBox1Main_StructM *unk30; };
+struct itemObjBox1Main_StructP { u8 pad0[4]; struct itemObjBox1Main_StructO *unk4; };
+struct itemObjBox1Main_Struct {
     u8 pad0[0x74];
     s32 unk74;
     f32 unk78;
@@ -3302,15 +3302,15 @@ struct func_80203254_Struct {
     u8 *unkA4;
 };
 
-#define func_80203254_Struct func_80203254_Struct__func_80203254
-#define func_80203254_StructM func_80203254_StructM__func_80203254
-#define func_80203254_StructO func_80203254_StructO__func_80203254
-#define func_80203254_StructP func_80203254_StructP__func_80203254
+#define itemObjBox1Main_Struct itemObjBox1Main_Struct__itemObjBox1Main
+#define itemObjBox1Main_StructM itemObjBox1Main_StructM__itemObjBox1Main
+#define itemObjBox1Main_StructO itemObjBox1Main_StructO__itemObjBox1Main
+#define itemObjBox1Main_StructP itemObjBox1Main_StructP__itemObjBox1Main
 
-struct func_80203254_StructM { u8 pad0[8]; f32 unk8; };
-struct func_80203254_StructO { u8 pad0[0x30]; struct func_80203254_StructM *unk30; };
-struct func_80203254_StructP { u8 pad0[4]; struct func_80203254_StructO *unk4; };
-struct func_80203254_Struct {
+struct itemObjBox1Main_StructM { u8 pad0[8]; f32 unk8; };
+struct itemObjBox1Main_StructO { u8 pad0[0x30]; struct itemObjBox1Main_StructM *unk30; };
+struct itemObjBox1Main_StructP { u8 pad0[4]; struct itemObjBox1Main_StructO *unk4; };
+struct itemObjBox1Main_Struct {
     u8 pad0[0x74];
     s32 unk74;
     f32 unk78;
@@ -3331,10 +3331,10 @@ struct func_80203254_Struct {
     u8 *unkA4;
 };
 
-void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_StructP *arg1)
+void itemObjBox1Main(struct itemObjBox1Main_Struct *arg0, struct itemObjBox1Main_StructP *arg1)
 {
   f32 fv;
-  struct func_80203254_StructM *m;
+  struct itemObjBox1Main_StructM *m;
   switch (arg0->unk9E) {
   case 1:
     if ((arg0->unkA2++) == 0) {
@@ -3372,34 +3372,34 @@ void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_Struc
   arg0->unk80 = arg0->unk98;
   arg0->unk86 = arg0->unk9C;
 }
-#undef func_80203254_Struct
-#undef func_80203254_StructM
-#undef func_80203254_StructO
-#undef func_80203254_StructP
+#undef itemObjBox1Main_Struct
+#undef itemObjBox1Main_StructM
+#undef itemObjBox1Main_StructO
+#undef itemObjBox1Main_StructP
 
 
-typedef struct func_802033F8_StructB {
+typedef struct itemObjBox2Main_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_802033F8_StructB;
+} itemObjBox2Main_StructB;
 
-typedef struct func_802033F8_StructA {
+typedef struct itemObjBox2Main_StructA {
     u8 pad0[0x30];
-    func_802033F8_StructB *unk30;
-} func_802033F8_StructA;
+    itemObjBox2Main_StructB *unk30;
+} itemObjBox2Main_StructA;
 
-typedef struct func_802033F8_StructC {
+typedef struct itemObjBox2Main_StructC {
     u8 pad0[4];
-    func_802033F8_StructA *unk4;
-    func_802033F8_StructA *unk8;
-    func_802033F8_StructA *unkC;
-} func_802033F8_StructC;
+    itemObjBox2Main_StructA *unk4;
+    itemObjBox2Main_StructA *unk8;
+    itemObjBox2Main_StructA *unkC;
+} itemObjBox2Main_StructC;
 
-typedef struct func_802033F8_Struct {
+typedef struct itemObjBox2Main_Struct {
     u8 pad0[0x74];
     s32 unk74;
     f32 unk78;
@@ -3418,10 +3418,10 @@ typedef struct func_802033F8_Struct {
     u8 padA0[2];
     s16 unkA2;
     u8 *unkA4;
-} func_802033F8_Struct;
+} itemObjBox2Main_Struct;
 
 
-void func_802033F8(func_802033F8_Struct *arg0, func_802033F8_StructC *arg1) {
+void itemObjBox2Main(itemObjBox2Main_Struct *arg0, itemObjBox2Main_StructC *arg1) {
     s32 v;
     f64 d;
 

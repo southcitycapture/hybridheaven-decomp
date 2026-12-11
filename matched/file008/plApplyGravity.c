@@ -10,7 +10,7 @@ typedef struct plApplyGravity_Struct {
     f32 unk44;
 } plApplyGravity_Struct;
 
-extern s32 func_801F1114();
+extern s32 playerGetFloorType();
 extern u8 D_801BBBF5;
 extern u16 D_801BCAE0;
 
@@ -21,7 +21,7 @@ void plApplyGravity(plApplyGravity_Struct *arg0) {
             arg0->unk44 = -10.0f;
         } else if (arg0->unk30 & 4) {
             if (roomInGroundClampList(D_801BBBF5) != 0) {
-                if ((D_801BCAE0 & 0x80) || (func_801F1114() != 0x11)) {
+                if ((D_801BCAE0 & 0x80) || (playerGetFloorType() != 0x11)) {
                     if ((arg0->unk44 < 0.0) && (arg0->unk44 > -0.5)) {
                         arg0->unk44 = -0.5f;
                     }

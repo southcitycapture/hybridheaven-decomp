@@ -8,8 +8,8 @@ void playerAct4Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
         return;
     }
     if (func_80010550(arg1, temp) != 0) {
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
     }
 }

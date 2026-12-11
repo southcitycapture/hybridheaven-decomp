@@ -1,7 +1,7 @@
 #include "context.h"
-extern void func_801CCE50(s32, s32, s32);
-extern void func_801CCE88(s32, s32, s32, s32);
-extern void func_801CCEC8(s32, s32, s32, s32);
+extern void demoLightSetAmbient(s32, s32, s32);
+extern void demoLightSetColor(s32, s32, s32, s32);
+extern void demoLightSetDir(s32, s32, s32, s32);
 extern f32 D_801FBD24, D_801FBD28, D_801FBD2C, D_801FBD30, D_801FBD34, D_801FBD38;
 
 extern const f32 D_801FBD24__load_demo00Cut1Task0Thread0Act2Wait;
@@ -11,9 +11,9 @@ extern const f32 D_801FBD30__load_demo00Cut1Task0Thread0Act2Wait;
 extern const f32 D_801FBD34__load_demo00Cut1Task0Thread0Act2Wait;
 extern const f32 D_801FBD38__load_demo00Cut1Task0Thread0Act2Wait;
 s32 demo00Cut1Task0Thread0Act2Wait(s32 arg0, s32 arg1) {
-    func_801CCE50(0xFF, 0xFF, 0xFF);
-    func_801CCE88(0, 0xFF, 0xFF, 0xFF);
-    func_801CCEC8(0, 0, 0, 0x7F);
+    demoLightSetAmbient(0xFF, 0xFF, 0xFF);
+    demoLightSetColor(0, 0xFF, 0xFF, 0xFF);
+    demoLightSetDir(0, 0, 0, 0x7F);
     if (demoTimeElapsed(0x01769A70) != 0) {
         struct demo00Cut0Task0Thread0Act1CameraWait_Struct *p;
         p = (struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C;

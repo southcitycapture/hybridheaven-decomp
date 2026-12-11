@@ -1,18 +1,18 @@
 #include "context.h"
-struct func_801C4848_Vec {
+struct objAngleToPlayer2_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_801C4848_Obj {
+struct objAngleToPlayer2_Obj {
     u8 pad0[0x2C];
-    struct func_801C4848_Vec *vec;
+    struct objAngleToPlayer2_Vec *vec;
 };
-extern struct func_801C4848_Obj *D_801BBCD0;
+extern struct objAngleToPlayer2_Obj *D_801BBCD0;
 
 s32 func_801C3D20(f32 arg0, f32 arg1, f32 arg2) {
-    struct func_801C4848_Vec *temp_v0;
+    struct objAngleToPlayer2_Vec *temp_v0;
     f32 temp_fv0;
     f32 temp_fv1;
 

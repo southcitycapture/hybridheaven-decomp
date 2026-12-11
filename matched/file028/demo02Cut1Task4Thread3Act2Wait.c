@@ -29,8 +29,8 @@ extern s32 demoTimeElapsed(u64);
 
 extern s32 D_80206474;
 extern f32 D_802089E4;
-extern void func_801C0D04(s32, s32);
-extern s32 func_801CC470(s32, s32, s32, s32, f32);
+extern void demoTimerStart(s32, s32);
+extern s32 demoMotionSet(s32, s32, s32, s32, f32);
 
 #define FUNC_801EE778_NDATA ((*(GObj **)&D_801DAB14)->child->child->child->child->dobjs->ndata)
 
@@ -40,8 +40,8 @@ s32 demo02Cut1Task4Thread3Act2Wait(s32 arg0, s32 arg1) {
         FUNC_801EE778_NDATA->y = 21.0f;
         FUNC_801EE778_NDATA->z = 26.8999996f;
         FUNC_801EE778_NDATA->rotY = 0x1000;
-        func_801CC470(3, 0x03480011, 0, 1, 1.0f);
-        func_801C0D04(4, 3);
+        demoMotionSet(3, 0x03480011, 0, 1, 1.0f);
+        demoTimerStart(4, 3);
         D_80206474 = 0;
         return 3;
     }

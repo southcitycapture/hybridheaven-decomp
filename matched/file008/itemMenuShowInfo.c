@@ -3,7 +3,7 @@ extern u8 gItemTable[];
 extern u8 D_80181ABD[];
 extern u8 D_801BBBF0[];
 extern s32 func_8001B204(s32, s32, s32, void *);
-extern u8 func_8013D4A0(u8, s32);
+extern u8 itemGetCount(u8, s32);
 void msgClearLinesFrom(u8 arg0);
 typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
@@ -54,7 +54,7 @@ extern s32 func_8001B204();
     } else {
         v = 1;
     }
-    sp2B = func_8013D4A0(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], v & 0xFF);
+    sp2B = itemGetCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], v & 0xFF);
     if (sp2B != 0 && itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)arg0) != 0) {
         func_8001B204(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
         func_8001B204(4, 0xFA, 0xA3, D_8018F9C8, 0);

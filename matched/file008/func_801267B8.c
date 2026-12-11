@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80017594(u16);
+extern s32 resRefRetain(u16);
 extern u16 fileEnsureLoaded(u16);
 
 s32 func_801267B8(u16 arg0, s32 arg1) {
@@ -16,7 +16,7 @@ s32 func_801267B8(u16 arg0, s32 arg1) {
         return 0;
     }
     if (temp_v1 == 2) {
-        func_80017594(arg0);
+        resRefRetain(arg0);
     }
     fileStreamEnd();
     return 1;

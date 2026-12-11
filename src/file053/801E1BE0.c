@@ -2,27 +2,27 @@
 
 extern void D_8038BD88(f32, f32, f32);
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
-extern void func_8038D28C(s32 arg0);
+extern void demoCamSetFov(f32);
+extern void demoSoundPlay(s32 arg0);
 
 extern void func_8038C53C(s32 arg0);
-extern void func_8038BEC8(f32 arg0);
+extern void demoCamSetNear(f32 arg0);
 
 s32 demo27Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
     func_8038C53C(1);
-    func_8038BEC8(5.0f);
-    func_8038BE98(33.2999992f);
+    demoCamSetNear(5.0f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-18.7000008f), 21.6000004f, 23.2f);
     D_8038BD88(0.800000012f, 1.0f, 39.5f);
-    func_8038D28C(0x91);
-    func_8038D28C(0x501);
+    demoSoundPlay(0x91);
+    demoSoundPlay(0x501);
     return 1;
 }
 
 
 s32 demo27Cut0Task0Thread0Act1CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xBBAEE0) != 0) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye(-4.0f, 13.6000004f, -23.5f);
         D_8038BD88(0.5f, 14.5f, -39.9f);
         return 2;
@@ -62,7 +62,7 @@ s32 demo27Cut0Task0Thread0Act2CameraWait(s32 arg0, s32 arg1)
   struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **pp;
   if (demoTimeElapsed(0x011D56DE) != 0)
   {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-80.1999969f), 125.900002f, 83.6f);
     D_8038BD88(-0.5f, 16.1000004f, -41.7f);
     pp = (struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **) &D_801DAB14;
@@ -137,7 +137,7 @@ struct demo27Cut0Task0Thread0Act3Camera_StructR {
 
 s32 demo27Cut0Task0Thread0Act3Camera(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task0Thread0Act3Camera_StructR *) demoGetTask(3))->unkC >= 4) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye(-18.0f, 17.3999996f, -462.4f);
         D_8038BD88(3.0999999f, 13.3999996f, -481.2f);
         ((struct demo27Cut0Task0Thread0Act3Camera_Struct0 *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = 4.80000019f;
@@ -155,12 +155,12 @@ struct demo27Cut0Task0Thread0Act4Camera_S2 { u8 pad0[8]; struct demo27Cut0Task0T
 struct demo27Cut0Task0Thread0Act4Camera_S1 { u8 pad0[8]; struct demo27Cut0Task0Thread0Act4Camera_S2 *unk8; };
 struct demo27Cut0Task0Thread0Act4Camera_R { u8 pad[0x24]; s32 unk24; };
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 #define G ((struct demo27Cut0Task0Thread0Act4Camera_S1 *)D_801DAB14)
 
 s32 demo27Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task0Thread0Act4Camera_R *)demoGetTask(4))->unk24 >= 0xA) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye(1.89999998f, 13.8000002f, -435.4f);
         D_8038BD88((-2.0999999f), 13.6999998f, -464.8f);
         G->unk8->unk24->unk2C->unk4 = (-4.9000001f);
@@ -171,7 +171,7 @@ s32 demo27Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
         G->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         G->unk8->unk8->unk24->unk2C->unkC = (-472.799988f);
         G->unk8->unk8->unk24->unk2C->unk12 = 0x1E38;
-        func_801CC470(1, 0x02A80045, 0, 0, 3.0f);
+        demoMotionSet(1, 0x02A80045, 0, 0, 3.0f);
         return 5;
     }
     return 4;
@@ -204,7 +204,7 @@ s32 demo27Cut0Task0Thread0Act7(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task0Thread0Act8Camera(s32 arg0, s32 arg1) {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye(7.9000001f, 13.8999996f, -452.0f);
     D_8038BD88(6.0999999f, 13.8000002f, -465.9f);
     return 9;
@@ -233,7 +233,7 @@ s32 demo27Cut0Task0Thread0Act10(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task0Thread0Act11Camera(s32 arg0, s32 arg1) {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye(1.89999998f, 13.8000002f, -435.4f);
     D_8038BD88((-2.0999999f), 13.6999998f, -464.8f);
     return 0xC;
@@ -261,30 +261,30 @@ s32 demo27Cut0Task0Thread0Act14Hold(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801CD044(void);
+extern void demoRoomLightsClear(void);
 extern s32 D_801CCF48(s32, void *);
 extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 
 s32 demo27Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
-    func_801CD044();
+    demoRoomLightsClear();
     D_801CCF48(D_801DABB8, D_801DABBC);
     return 1;
 }
 
 
-extern s32 func_801CCE0C(s32);
-extern void func_801CCE50(s32, s32, s32);
-extern void func_801CCE88(s32, s32, s32, s32);
-extern void func_801CCEC8(s32, s32, s32, s32);
+extern s32 demoLightSetCount(s32);
+extern void demoLightSetAmbient(s32, s32, s32);
+extern void demoLightSetColor(s32, s32, s32, s32);
+extern void demoLightSetDir(s32, s32, s32, s32);
 
 s32 demo27Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
-    func_801CCE0C(2);
-    func_801CCE88(0, 0xB3, 0xB3, 0xB3);
-    func_801CCEC8(0, -0x40, -0x40, 0x1A);
-    func_801CCE88(1, 0xB3, 0xB3, 0xB3);
-    func_801CCEC8(1, 0x40, 0x40, -0x1A);
-    func_801CCE50(0x28, 0x28, 0x28);
+    demoLightSetCount(2);
+    demoLightSetColor(0, 0xB3, 0xB3, 0xB3);
+    demoLightSetDir(0, -0x40, -0x40, 0x1A);
+    demoLightSetColor(1, 0xB3, 0xB3, 0xB3);
+    demoLightSetDir(1, 0x40, 0x40, -0x1A);
+    demoLightSetAmbient(0x28, 0x28, 0x28);
     return 3;
 }
 
@@ -328,10 +328,10 @@ struct demo27Cut0Task3Thread0Act0_Struct {
     s32 unk1C;
 };
 
-extern s32 func_801C2420(s32, void *);
-extern s32 func_801C2570(s32 a0, void *a1);
+extern s32 demoLoadKindFiles(s32, void *);
+extern s32 demoAllocKindFile0(s32 a0, void *a1);
 extern void D_8038BA70(void);
-extern void func_8038BA8C(void);
+extern void demoMeshCountTex(void);
 extern u8 D_8038DD90[];
 extern struct demo27Cut0Task3Thread0Act0_Struct D_8038DF70;
 extern s32 D_8038DF98;
@@ -344,27 +344,27 @@ extern struct demo27Cut0Task3Thread0Act0_Struct2 func_8038DFA0;
 extern s32 D_8038DFA4;
 
 s32 demo27Cut0Task3Thread0Act0(s32 arg0, s32 arg1) {
-    func_801C2420(0x470, D_8038DD90);
+    demoLoadKindFiles(0x470, D_8038DD90);
     D_8038BA70();
     D_8038DF70.unk4 = 0x200;
-    if (func_801C2570(0x372, &D_8038DF70) != 0) {
-        func_8038BA8C();
+    if (demoAllocKindFile0(0x372, &D_8038DF70) != 0) {
+        demoMeshCountTex();
     }
     D_8038DF70.unk10 = 0x1000;
-    if (func_801C2570(0x471, (u8 *)&D_8038DF70 + 0xC) != 0) {
-        func_8038BA8C();
+    if (demoAllocKindFile0(0x471, (u8 *)&D_8038DF70 + 0xC) != 0) {
+        demoMeshCountTex();
     }
     D_8038DF70.unk1C = 0x4000;
-    if (func_801C2570(0x473, (u8 *)&D_8038DF70 + 0x18) != 0) {
-        func_8038BA8C();
+    if (demoAllocKindFile0(0x473, (u8 *)&D_8038DF70 + 0x18) != 0) {
+        demoMeshCountTex();
     }
     D_8038DF98 = 0x4000;
-    if (func_801C2570(0x474, D_8038DF94) != 0) {
-        func_8038BA8C();
+    if (demoAllocKindFile0(0x474, D_8038DF94) != 0) {
+        demoMeshCountTex();
     }
     D_8038DFA4 = 0x1000;
-    if (func_801C2570(0x475, &func_8038DFA0) != 0) {
-        func_8038BA8C();
+    if (demoAllocKindFile0(0x475, &func_8038DFA0) != 0) {
+        demoMeshCountTex();
     }
     return 1;
 }
@@ -677,8 +677,8 @@ struct demo27Cut0Task3Thread0Act2_Struct {
 
 s32 demo27Cut0Task3Thread0Act2(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task3Thread0Act2_Struct *) demoGetTask(4))->unkC >= 0xD) {
-        func_801C1000(3, 0);
-        func_8038D28C(0x202);
+        demoFrameTimerStart(3, 0);
+        demoSoundPlay(0x202);
         return 3;
     }
     return 2;
@@ -699,9 +699,9 @@ struct demo27Cut0Task3Thread0Act9_Struct0 {
     u8 pad0[0x24];
     struct demo27Cut0Task3Thread0Act9_Struct1 *unk24;
 };
-s32 func_801C1088(s32 a0, s32 a1, s32 a2);
-void func_801C10D8(s32 a0, s32 a1);
-s32 func_801C1134(s32 a0, s32 a1);
+s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
+void demoFrameTimerStop(s32 a0, s32 a1);
+s32 demoFrameTimerGet(s32 a0, s32 a1);
 
 
 struct demo27Cut0Task3Thread0Act3_Struct1 {
@@ -721,11 +721,11 @@ struct demo27Cut0Task3Thread0Act3_Struct0 {
 s32 demo27Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
     f32 t;
 
-    t = (f32)(u32)func_801C1134(3, 0) / 10.0f;
+    t = (f32)(u32)demoFrameTimerGet(3, 0) / 10.0f;
     ((struct demo27Cut0Task3Thread0Act3_Struct0 *)D_8038D8D0)->unk8->unk30->unk4 = 15.0f * t;
     ((struct demo27Cut0Task3Thread0Act3_Struct0 *)D_8038D8D0)->unkC->unk30->unk4 = -15.0f * t;
-    if (func_801C1088(3, 0, 10) != 0) {
-        func_801C10D8(3, 0);
+    if (demoFrameTimerElapsed(3, 0, 10) != 0) {
+        demoFrameTimerStop(3, 0);
         return 4;
     }
     return 3;
@@ -762,7 +762,7 @@ struct demo27Cut0Task3Thread0Act8_Struct {
 
 s32 demo27Cut0Task3Thread0Act8(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task3Thread0Act8_Struct *) demoGetTask(4))->unkC >= 0x2B) {
-        func_801C1000(3, 0);
+        demoFrameTimerStart(3, 0);
         return 9;
     }
     return 8;
@@ -779,12 +779,12 @@ s32 demo27Cut0Task3Thread0Act9(s32 arg0, s32 arg1) {
     f32 var_ft0;
     u32 temp_v0;
 
-    temp_v0 = func_801C1134(3, 0);
+    temp_v0 = demoFrameTimerGet(3, 0);
     var_ft1 = (f32) temp_v0;
     var_ft0 = var_ft1 / 10.0f;
     D_8038D8D0->unk24->unk30->unk4 = 20.0f * var_ft0;
-    if (func_801C1088(3, 0, 0xA) != 0) {
-        func_801C10D8(3, 0);
+    if (demoFrameTimerElapsed(3, 0, 0xA) != 0) {
+        demoFrameTimerStop(3, 0);
         return 0xA;
     }
     return 9;
@@ -796,12 +796,12 @@ s32 demo27Cut0Task3Thread0Act10Hold(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_801BF628(s32, void *);
+extern s32 demoCopyTask(s32, void *);
 
 s32 demo27Cut0Task3Thread1Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -809,11 +809,11 @@ s32 demo27Cut0Task3Thread1Act0(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_801C1000(s32 arg0, s32 arg1);
+extern s32 demoFrameTimerStart(s32 arg0, s32 arg1);
 
 s32 demo27Cut0Task3Thread1Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x325A9F) != 0) {
-        func_801C1000(3, 1);
+        demoFrameTimerStart(3, 1);
         return 2;
     }
     return 1;
@@ -836,10 +836,10 @@ struct demo27Cut0Task3Thread1Act2_Struct0 {
 s32 demo27Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
     f32 q;
 
-    q = (f32)(u32)func_801C1134(3, 1) / 240.0f;
+    q = (f32)(u32)demoFrameTimerGet(3, 1) / 240.0f;
     ((struct demo27Cut0Task3Thread1Act2_Struct0 *)D_8038D8D0)->unk20->unk30->unk4B = (u32)(255.0f * q);
-    if (func_801C1088(3, 1, 0xF0) != 0) {
-        func_801C10D8(3, 1);
+    if (demoFrameTimerElapsed(3, 1, 0xF0) != 0) {
+        demoFrameTimerStop(3, 1);
         return 3;
     }
     return 2;
@@ -870,7 +870,7 @@ s32 demo27Cut0Task3Thread1Act6Hold(s32 arg0, s32 arg1) {
 s32 demo27Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -878,21 +878,21 @@ s32 demo27Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801C84E0(void);
+extern void demo27Sprite882Reset(void);
 
 s32 demo27Cut0Task3Thread2Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x13D61F) != 0) {
-        func_801C84E0();
+        demo27Sprite882Reset();
         return 2;
     }
     return 1;
 }
 
 
-extern void func_801C851C(f32 f0, f32 f1, f32 a2, f32 a3);
+extern void demo27Sprite882Spawn(f32 f0, f32 f1, f32 a2, f32 a3);
 
 s32 demo27Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801C851C(0.0f, 0.0f, 43.1f, 10.0f);
+    demo27Sprite882Spawn(0.0f, 0.0f, 43.1f, 10.0f);
     return 3;
 }
 
@@ -926,7 +926,7 @@ s32 demo27Cut0Task3Thread2Act7Hold(s32 arg0, s32 arg1) {
 s32 demo27Cut0Task3Thread3Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -950,12 +950,12 @@ s32 demoTimeElapsed(u64 time);
 typedef struct demo27Cut0Task3Thread3Act2Wait_S0 { u8 b[0x230]; } demo27Cut0Task3Thread3Act2Wait_S0;
 typedef struct demo27Cut0Task3Thread3Act2Wait_S2 { u8 b[0x6E0]; } demo27Cut0Task3Thread3Act2Wait_S2;
 typedef struct demo27Cut0Task3Thread3Act2Wait_S4 { u8 b[0x780]; } demo27Cut0Task3Thread3Act2Wait_S4;
-extern void func_801C6434(void);
-extern void func_801C645C(u32, void *);
-extern void func_801C64E8(void);
-extern void func_801C6C30(u32, void *);
-extern void func_801C72B0();
-extern void func_801C72D0(u32, void *);
+extern void demo27Sprite1139Enable(void);
+extern void demo27Sprite1139SpawnList(u32, void *);
+extern void demo27Sprite1139Disable(void);
+extern void demo27Sprite1140SpawnList(u32, void *);
+extern void demo27Sprite1141RandReset();
+extern void demo27Sprite1141SpawnList(u32, void *);
 
 extern demo27Cut0Task3Thread3Act2Wait_S0 D_801E8188;
 extern demo27Cut0Task3Thread3Act2Wait_S2 D_801E83B8;
@@ -968,20 +968,20 @@ s32 demo27Cut0Task3Thread3Act2Wait(s32 arg0, s32 arg1) {
 
     switch (D_801E8184) {
     case 0:
-        func_801C6434();
+        demo27Sprite1139Enable();
         buf0 = D_801E8188;
-        func_801C645C(0x14, &buf0);
+        demo27Sprite1139SpawnList(0x14, &buf0);
         D_801E8184 = 1;
         break;
     case 1:
         if (demoTimeElapsed(0x50DF20) != 0) {
-            func_801C64E8();
+            demo27Sprite1139Disable();
             D_801E8184 = 2;
         }
         break;
     case 2:
         buf2 = D_801E83B8;
-        func_801C6C30(0x37, &buf2);
+        demo27Sprite1140SpawnList(0x37, &buf2);
         D_801E8184 = 3;
         break;
     case 3:
@@ -991,8 +991,8 @@ s32 demo27Cut0Task3Thread3Act2Wait(s32 arg0, s32 arg1) {
         break;
     case 4:
         buf4 = D_801E8A98;
-        func_801C72B0();
-        func_801C72D0(0x3C, &buf4);
+        demo27Sprite1141RandReset();
+        demo27Sprite1141SpawnList(0x3C, &buf4);
         D_801E8184 = 5;
         break;
     case 5:
@@ -1031,7 +1031,7 @@ s32 demo27Cut0Task3Thread3Act7Hold(s32 arg0, s32 arg1) {
 s32 demo27Cut0Task3Thread4Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -1171,7 +1171,7 @@ extern f32 D_801E9258;
     D_801E9250 = (r);                               \
     D_801E9254 = (g);                               \
     D_801E9258 = (b);                               \
-    func_801CCE50(ir_, ig_, ib_);                   \
+    demoLightSetAmbient(ir_, ig_, ib_);                   \
   } while (0)
 
 
@@ -1299,7 +1299,7 @@ s32 demo27Cut0Task3Thread4Act5(s32 arg0, s32 arg1) {
 #undef func_801E382C
 #undef func_801E3A10
 
-#define func_801C2420 func_801C2420__demo27Cut0Task4Thread0Act0
+#define demoLoadKindFiles demoLoadKindFiles__demo27Cut0Task4Thread0Act0
 
 extern u8 D_801E0A48[];
 extern u8 D_801DAD28[];
@@ -1307,43 +1307,43 @@ extern u8 D_801DAD2C[];
 extern u8 D_801DBB74[];
 extern u8 D_801DBB78[];
 extern u8 func_801DAC30[];
-extern s32 func_801C2420(s32, void *);
-extern s32 func_801CC318(void);
-extern s32 func_801CC458(s32, s32);
-extern s32 func_801CC4C0(s32, s32);
+extern s32 demoLoadKindFiles(s32, void *);
+extern s32 demoTask4ModelsAdd(void);
+extern s32 demoMotionBindSet(s32, s32);
+extern s32 demoMotionBindBlend(s32, s32);
 
 s32 demo27Cut0Task4Thread0Act0(s32 arg0, s32 arg1) {
-    func_801C2420(0x29, D_801E0A48);
-    func_801CC318();
-    func_801CC458(0, func_801DAC30 + 0x40);
-    func_801CC4C0(0, func_801DAC30 + 0x44);
-    func_801C2420(0x2D, D_801E0A48 + 0x18);
-    func_801CC318();
-    func_801CC458(1, D_801DAD28);
-    func_801CC4C0(1, D_801DAD2C);
-    func_801C2420(0x11E, D_801E0A48 + 0x30);
-    func_801CC318();
-    func_801CC458(2, D_801DBB74);
-    func_801CC4C0(2, D_801DBB78);
+    demoLoadKindFiles(0x29, D_801E0A48);
+    demoTask4ModelsAdd();
+    demoMotionBindSet(0, func_801DAC30 + 0x40);
+    demoMotionBindBlend(0, func_801DAC30 + 0x44);
+    demoLoadKindFiles(0x2D, D_801E0A48 + 0x18);
+    demoTask4ModelsAdd();
+    demoMotionBindSet(1, D_801DAD28);
+    demoMotionBindBlend(1, D_801DAD2C);
+    demoLoadKindFiles(0x11E, D_801E0A48 + 0x30);
+    demoTask4ModelsAdd();
+    demoMotionBindSet(2, D_801DBB74);
+    demoMotionBindBlend(2, D_801DBB78);
     return 1;
 }
-#undef func_801C2420
+#undef demoLoadKindFiles
 
 
 extern void *gobjCreateChild(void *, s32 *);
-extern void func_801CC530(void);
-extern void func_801CEDBC(s32 a0);
-extern void func_801CEDC8(s32 a0);
+extern void demoActorsStart(void);
+extern void demoActor2DSetChild(s32 a0);
+extern void demoActor2DSetChildVisible(s32 a0);
 extern u8 D_801DBB60[];
 extern u8 D_801DAD14[];
 
 s32 demo27Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(*(void **)(func_801DAAF0 + 0x24), func_801DAC30 + 0x2C);
-    func_801CEDBC(0);
-    func_801CEDC8(0);
+    demoActor2DSetChild(0);
+    demoActor2DSetChildVisible(0);
     gobjCreateChild(*(void **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8), D_801DAD14);
     gobjCreateChild(*(void **)(*(u8 **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8) + 0x8), D_801DBB60);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }
 
@@ -1382,7 +1382,7 @@ s32 demo27Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         ((struct demo27Cut0Task4Thread0Act2_StructA *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((struct demo27Cut0Task4Thread0Act2_StructA *)D_801DAB14)->unk8->unk24->unk2C->unkC = -39.5f;
         ((struct demo27Cut0Task4Thread0Act2_StructA *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x0348007F, 0, 0x100, 5.0f);
+        demoMotionSet(0, 0x0348007F, 0, 0x100, 5.0f);
         return 3;
     }
     return 2;
@@ -1394,21 +1394,21 @@ s32 demo27Cut0Task4Thread0Act3Goto4(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread0Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xDA3360) != 0) {
-        func_801CC4D8(0, 0x0348007A, 0, 0, 50.0f);
+        demoMotionBlend(0, 0x0348007A, 0, 0, 50.0f);
         return 5;
     }
     return 4;
 }
 
-s32 func_801CE274(void);
+s32 demoActor29IsBlending(void);
 
 s32 demo27Cut0Task4Thread0Act5(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 6;
     }
     return 5;
@@ -1422,7 +1422,7 @@ s32 demo27Cut0Task4Thread0Act6Goto7(s32 arg0, s32 arg1) {
 
 s32 demo27Cut0Task4Thread0Act7Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x01173C5F) != 0) {
-        func_801CC4D8(0, 0x019100CD, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x019100CD, 0, 0, 5.0f);
         return 8;
     }
     return 7;
@@ -1431,8 +1431,8 @@ s32 demo27Cut0Task4Thread0Act7Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread0Act8(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x019100CD, 0, 0, 3.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x019100CD, 0, 0, 3.0f);
         return 9;
     }
     return 8;
@@ -1444,43 +1444,43 @@ s32 demo27Cut0Task4Thread0Act9Goto10(s32 arg0, s32 arg1) {
 }
 
 #define demoGetTask demoGetTask__demo27Cut0Task4Thread0Act10
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread0Act10
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread0Act10
 
 
 extern demo27Cut0Task4Thread0Act10_Struct *demoGetTask(s32 arg0);
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 3) {
-        func_801CC4D8(0, 0x0168003F, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x0168003F, 0, 0, 5.0f);
         return 0xB;
     }
     return 0xA;
 }
 #undef demoGetTask
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread0Act11(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0168003F, 0, 0x1100, 1.0f);
-        func_801C1000(4, 0);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0168003F, 0, 0x1100, 1.0f);
+        demoFrameTimerStart(4, 0);
         return 0xC;
     }
     return 0xB;
 }
 
-#define func_801C1088 func_801C1088__demo27Cut0Task4Thread0Act12
-#define func_801C10D8 func_801C10D8__demo27Cut0Task4Thread0Act12
-#define func_801C1134 func_801C1134__demo27Cut0Task4Thread0Act12
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread0Act12
+#define demoFrameTimerElapsed demoFrameTimerElapsed__demo27Cut0Task4Thread0Act12
+#define demoFrameTimerStop demoFrameTimerStop__demo27Cut0Task4Thread0Act12
+#define demoFrameTimerGet demoFrameTimerGet__demo27Cut0Task4Thread0Act12
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread0Act12
 
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
-extern s32 func_801CE2D0(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
+extern s32 demoActor29IsMotion(s32, s32);
 
 struct demo27Cut0Task4Thread0Act12_Struct3 {
     u8 pad[4];
@@ -1505,30 +1505,30 @@ s32 demo27Cut0Task4Thread0Act12(s32 arg0, s32 arg1) {
     struct demo27Cut0Task4Thread0Act12_Struct3 *pos;
     f32 fraction;
 
-    fraction = (f32)(u32)func_801C1134(4, 0) / 80.0f;
+    fraction = (f32)(u32)demoFrameTimerGet(4, 0) / 80.0f;
     (*(struct demo27Cut0Task4Thread0Act12_Struct0 **)(func_801DAAF0 + 0x24))->p->p->p->z =
         -73.5f * fraction + -39.5f;
-    if (func_801C1088(4, 0, 0x50) != 0) {
-        func_801C10D8(4, 0);
-        func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
+    if (demoFrameTimerElapsed(4, 0, 0x50) != 0) {
+        demoFrameTimerStop(4, 0);
+        demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
         return 0xD;
     }
-    if (func_801CE2D0(0x0168003F, 0xA) || func_801CE2D0(0x0168003F, 0x16)) {
+    if (demoActor29IsMotion(0x0168003F, 0xA) || demoActor29IsMotion(0x0168003F, 0x16)) {
         pos = (*(struct demo27Cut0Task4Thread0Act12_Struct0 **)(func_801DAAF0 + 0x24))->p->p->p;
-        func_8038D33C(pos->x, pos->y, *(s32 *)&pos->z, 0x677, 1.20000005f, 1.0f);
+        demoSoundPlayAt(pos->x, pos->y, *(s32 *)&pos->z, 0x677, 1.20000005f, 1.0f);
     }
     return 0xC;
 }
-#undef func_801C1088
-#undef func_801C10D8
-#undef func_801C1134
-#undef func_801CC4D8
+#undef demoFrameTimerElapsed
+#undef demoFrameTimerStop
+#undef demoFrameTimerGet
+#undef demoMotionBlend
 
-#define func_801CC470 func_801CC470__demo27Cut0Task4Thread0Act13
-#define func_801CE274 func_801CE274__demo27Cut0Task4Thread0Act13
-#define func_8038D33C func_8038D33C__demo27Cut0Task4Thread0Act13
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CE274();
+#define demoMotionSet demoMotionSet__demo27Cut0Task4Thread0Act13
+#define demoActor29IsBlending demoActor29IsBlending__demo27Cut0Task4Thread0Act13
+#define demoSoundPlayAt demoSoundPlayAt__demo27Cut0Task4Thread0Act13
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending();
 
 typedef struct demo27Cut0Task4Thread0Act13_StructC {
     u8 pad0[4];
@@ -1552,34 +1552,34 @@ typedef struct demo27Cut0Task4Thread0Act13_StructV {
     demo27Cut0Task4Thread0Act13_StructA *unk8;
 } demo27Cut0Task4Thread0Act13_StructV;
 
-extern void func_8038D33C(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
+extern void demoSoundPlayAt(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 
 s32 demo27Cut0Task4Thread0Act13(s32 arg0, s32 arg1) {
     demo27Cut0Task4Thread0Act13_StructC *temp_v0;
 
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         temp_v0 = (*(demo27Cut0Task4Thread0Act13_StructV **)(func_801DAAF0 + 0x24))->unk8->unk24->unk2C;
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x677, 1.20000005f, 1.0f);
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+        demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x677, 1.20000005f, 1.0f);
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 14;
     }
     return 13;
 }
-#undef func_801CC470
-#undef func_801CE274
-#undef func_8038D33C
+#undef demoMotionSet
+#undef demoActor29IsBlending
+#undef demoSoundPlayAt
 
 
 s32 demo27Cut0Task4Thread0Act14(s32 arg0, s32 arg1) {
-    func_801CC4D8(0, 0x0168003F, 0, 0, 5.0f);
+    demoMotionBlend(0, 0x0168003F, 0, 0, 5.0f);
     return 0xF;
 }
 
 
 s32 demo27Cut0Task4Thread0Act15(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0168003F, 0, 0x1100, 1.0f);
-        func_801C1000(4, 0);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0168003F, 0, 0x1100, 1.0f);
+        demoFrameTimerStart(4, 0);
         return 0x10;
     }
     return 0xF;
@@ -1608,12 +1608,12 @@ s32 demo27Cut0Task4Thread0Act16(s32 arg0, s32 arg1) {
     f32 temp_ft0;
     s32 temp_v0;
 
-    temp_v0 = func_801C1134(4, 0);
+    temp_v0 = demoFrameTimerGet(4, 0);
     var_ft1 = (f32) (u32) temp_v0;
     temp_ft0 = var_ft1 / 30.0f;
     ((struct demo27Cut0Task4Thread0Act16_Struct0 *) *(u8 **) (func_801DAAF0 + 0x24))->unk8->unk24->unk2C->unkC = ((-85.3000031f) * temp_ft0) + -113.0f;
-    if (func_801C1088(4, 0, 0x1E) != 0) {
-        func_801C10D8(4, 0);
+    if (demoFrameTimerElapsed(4, 0, 0x1E) != 0) {
+        demoFrameTimerStop(4, 0);
         return 0x11;
     }
     return 0x10;
@@ -1622,7 +1622,7 @@ s32 demo27Cut0Task4Thread0Act16(s32 arg0, s32 arg1) {
 
 s32 demo27Cut0Task4Thread0Act17(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 5) {
-        func_801CC4D8(0, 0x0168003F, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x0168003F, 0, 0, 5.0f);
         return 0x12;
     }
     return 0x11;
@@ -1630,46 +1630,46 @@ s32 demo27Cut0Task4Thread0Act17(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread0Act18(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0168003F, 0, 0x1100, 1.0f);
-        func_801C1000(4, 0);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0168003F, 0, 0x1100, 1.0f);
+        demoFrameTimerStart(4, 0);
         return 0x13;
     }
     return 0x12;
 }
 
-#define func_801CE2D0 func_801CE2D0__demo27Cut0Task4Thread0Act19
+#define demoActor29IsMotion demoActor29IsMotion__demo27Cut0Task4Thread0Act19
 
 struct demo27Cut0Task4Thread0Act19_StructC { u8 pad[4]; f32 f4; f32 f8; f32 fC; };
 struct demo27Cut0Task4Thread0Act19_StructB { u8 pad[0x2C]; struct demo27Cut0Task4Thread0Act19_StructC *p2C; };
 struct demo27Cut0Task4Thread0Act19_StructA { u8 pad[0x24]; struct demo27Cut0Task4Thread0Act19_StructB *p24; };
 struct demo27Cut0Task4Thread0Act19_StructR { u8 pad[8]; struct demo27Cut0Task4Thread0Act19_StructA *p8; };
 
-extern s32 func_801CE2D0();
+extern s32 demoActor29IsMotion();
 
 s32 demo27Cut0Task4Thread0Act19(s32 arg0, s32 arg1) {
     u32 t;
     f32 q;
-    t = func_801C1134(4, 0);
+    t = demoFrameTimerGet(4, 0);
     q = (f32)t / 15.0f;
     (*(struct demo27Cut0Task4Thread0Act19_StructR **)&D_801DAB14)->p8->p24->p2C->fC = (-19.4000244f) * q + (-434.799988f);
-    if (func_801C1088(4, 0, 0xF) != 0) {
-        func_801C10D8(4, 0);
-        func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
+    if (demoFrameTimerElapsed(4, 0, 0xF) != 0) {
+        demoFrameTimerStop(4, 0);
+        demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
         return 0x14;
     }
-    if (func_801CE2D0(0x0168003F, 0xA) != 0 || func_801CE2D0(0x0168003F, 0x16) != 0) {
+    if (demoActor29IsMotion(0x0168003F, 0xA) != 0 || demoActor29IsMotion(0x0168003F, 0x16) != 0) {
         struct demo27Cut0Task4Thread0Act19_StructC *c = (*(struct demo27Cut0Task4Thread0Act19_StructR **)&D_801DAB14)->p8->p24->p2C;
-        func_8038D33C(c->f4, c->f8, *(s32 *)&c->fC, 0x67B, 1.20000005f, 1.0f);
+        demoSoundPlayAt(c->f4, c->f8, *(s32 *)&c->fC, 0x67B, 1.20000005f, 1.0f);
     }
     return 0x13;
 }
-#undef func_801CE2D0
+#undef demoActor29IsMotion
 
 
 s32 demo27Cut0Task4Thread0Act20(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 21;
     }
     return 20;
@@ -1700,37 +1700,37 @@ s32 demo27Cut0Task4Thread0Act24(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread0Act25(s32 arg0, s32 arg1) {
-    func_801CC4D8(0, 0x01B8003C, 0, 0, 5.0f);
+    demoMotionBlend(0, 0x01B8003C, 0, 0, 5.0f);
     return 0x1A;
 }
 
 
 s32 demo27Cut0Task4Thread0Act26(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x01B8003C, 0, 0, 4.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x01B8003C, 0, 0, 4.0f);
         return 0x1B;
     }
     return 26;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread0Act27
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread0Act27
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern s32 func_801CE284();
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern s32 demoActor29MotionDone();
 
 s32 demo27Cut0Task4Thread0Act27(s32 arg0, s32 arg1) {
-    if (func_801CE284() != 0) {
-        func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
         return 0x1C;
     }
     return 0x1B;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread0Act28(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 29;
     }
     return 28;
@@ -1796,40 +1796,40 @@ s32 demo27Cut0Task4Thread0Act37Goto38(s32 arg0, s32 arg1) {
     return 38;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread0Act38Wait
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread0Act38Wait
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread0Act38Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0) != 0) {
-        func_801CC4D8(0, 0x01B8001B, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x01B8001B, 0, 0, 5.0f);
         return 0x27;
     }
     return 0x26;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
-#define func_801C1000 func_801C1000__demo27Cut0Task4Thread0Act39
-#define func_801CC470 func_801CC470__demo27Cut0Task4Thread0Act39
-#define func_801CE274 func_801CE274__demo27Cut0Task4Thread0Act39
+#define demoFrameTimerStart demoFrameTimerStart__demo27Cut0Task4Thread0Act39
+#define demoMotionSet demoMotionSet__demo27Cut0Task4Thread0Act39
+#define demoActor29IsBlending demoActor29IsBlending__demo27Cut0Task4Thread0Act39
 
-extern void func_801C1000(s32 a0, s32 a1);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CE274();
+extern void demoFrameTimerStart(s32 a0, s32 a1);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending();
 
 s32 demo27Cut0Task4Thread0Act39(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x01B8001B, 0, 0x1100, 1.0f);
-        func_801C1000(4, 0);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x01B8001B, 0, 0x1100, 1.0f);
+        demoFrameTimerStart(4, 0);
         return 0x28;
     }
     return 39;
 }
-#undef func_801C1000
-#undef func_801CC470
-#undef func_801CE274
+#undef demoFrameTimerStart
+#undef demoMotionSet
+#undef demoActor29IsBlending
 
-#define func_801CE2D0 func_801CE2D0__demo27Cut0Task4Thread0Act40
+#define demoActor29IsMotion demoActor29IsMotion__demo27Cut0Task4Thread0Act40
 #define demo27Cut0Task0Thread0Act4Camera_S1 demo27Cut0Task0Thread0Act4Camera_S1__demo27Cut0Task4Thread0Act40
 #define demo27Cut0Task0Thread0Act4Camera_S2 demo27Cut0Task0Thread0Act4Camera_S2__demo27Cut0Task4Thread0Act40
 #define demo27Cut0Task0Thread0Act4Camera_S3 demo27Cut0Task0Thread0Act4Camera_S3__demo27Cut0Task4Thread0Act40
@@ -1875,7 +1875,7 @@ struct demo27Cut0Task4Thread0Act41_Struct3 {
     s32 unkC;
 };
 
-extern s32 func_801CE2D0(s32 a0, s32 a1);
+extern s32 demoActor29IsMotion(s32 a0, s32 a1);
 
 s32 demo27Cut0Task4Thread0Act40(s32 arg0, s32 arg1) {
     s32 t;
@@ -1884,24 +1884,24 @@ s32 demo27Cut0Task4Thread0Act40(s32 arg0, s32 arg1) {
     f32 z;
     struct demo27Cut0Task4Thread0Act41_Struct3 *p;
 
-    t = func_801C1134(4, 0);
+    t = demoFrameTimerGet(4, 0);
     fraction = (u32)t / 60.0f;
     x = 3.9f * fraction + -4.9f;
     z = -24 * fraction + -454.2f;
     G->unk8->unk24->unk2C->unk4 = x;
     G->unk8->unk24->unk2C->unkC = z;
-    if (func_801C1088(4, 0, 0x3C) != 0) {
-        func_801C10D8(4, 0);
-        func_801CC4D8(0, 0x4100045, 0, 0, 5.0f);
+    if (demoFrameTimerElapsed(4, 0, 0x3C) != 0) {
+        demoFrameTimerStop(4, 0);
+        demoMotionBlend(0, 0x4100045, 0, 0, 5.0f);
         return 0x29;
     }
-    if (func_801CE2D0(0x1B8001B, 0xC) != 0 || func_801CE2D0(0x1B8001B, 0x1E) != 0) {
+    if (demoActor29IsMotion(0x1B8001B, 0xC) != 0 || demoActor29IsMotion(0x1B8001B, 0x1E) != 0) {
         p = (struct demo27Cut0Task4Thread0Act41_Struct3 *)G->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67B, 1.20000005f, 1.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67B, 1.20000005f, 1.0f);
     }
     return 0x28;
 }
-#undef func_801CE2D0
+#undef demoActor29IsMotion
 #undef demo27Cut0Task0Thread0Act4Camera_S1
 #undef demo27Cut0Task0Thread0Act4Camera_S2
 #undef demo27Cut0Task0Thread0Act4Camera_S3
@@ -1913,8 +1913,8 @@ s32 demo27Cut0Task4Thread0Act40(s32 arg0, s32 arg1) {
 #undef demo27Cut0Task4Thread1Act1_Struct4
 
 #define demo27Cut0Task4Thread0Act41_Struct3 demo27Cut0Task4Thread0Act41_Struct3__demo27Cut0Task4Thread0Act41
-#define func_8038D33C func_8038D33C__demo27Cut0Task4Thread0Act41
-void func_8038D33C(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
+#define demoSoundPlayAt demoSoundPlayAt__demo27Cut0Task4Thread0Act41
+void demoSoundPlayAt(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
 
 struct demo27Cut0Task4Thread0Act41_Struct3 {
     u8 pad0[0x4];
@@ -1939,13 +1939,13 @@ struct demo27Cut0Task4Thread0Act41_Struct0 {
 };
 
 #undef demo27Cut0Task4Thread0Act41_Struct3
-#undef func_8038D33C
+#undef demoSoundPlayAt
 #define demo27Cut0Task4Thread0Act41_Struct0 demo27Cut0Task4Thread0Act41_Struct0__demo27Cut0Task4Thread0Act41_0d8fd9e8
 #define demo27Cut0Task4Thread0Act41_Struct1 demo27Cut0Task4Thread0Act41_Struct1__demo27Cut0Task4Thread0Act41_0d8fd9e8
 #define demo27Cut0Task4Thread0Act41_Struct2 demo27Cut0Task4Thread0Act41_Struct2__demo27Cut0Task4Thread0Act41_0d8fd9e8
 #define demo27Cut0Task4Thread0Act41_Struct3 demo27Cut0Task4Thread0Act41_Struct3__demo27Cut0Task4Thread0Act41_0d8fd9e8
-#define func_8038D33C func_8038D33C__demo27Cut0Task4Thread0Act41_0d8fd9e8
-void func_8038D33C(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
+#define demoSoundPlayAt demoSoundPlayAt__demo27Cut0Task4Thread0Act41_0d8fd9e8
+void demoSoundPlayAt(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
 
 struct demo27Cut0Task4Thread0Act41_Struct3 {
     u8 pad0[0x4];
@@ -1972,13 +1972,13 @@ struct demo27Cut0Task4Thread0Act41_Struct0 {
 s32 demo27Cut0Task4Thread0Act41(s32 arg0, s32 arg1)
 {
   struct demo27Cut0Task4Thread0Act41_Struct0 **new_var;
-  if (func_801CE274() == 0)
+  if (demoActor29IsBlending() == 0)
   {
     new_var = (struct demo27Cut0Task4Thread0Act41_Struct0 **) (func_801DAAF0 + 0x24);
     ;
     ;
-    func_8038D33C((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, 1.20000005f, 1.0f);
-    func_801CC470(0, 0x04100045, 0, 0, 3.0f);
+    demoSoundPlayAt((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, 1.20000005f, 1.0f);
+    demoMotionSet(0, 0x04100045, 0, 0, 3.0f);
     return 0x2A;
   }
   return 0x29;
@@ -1987,30 +1987,30 @@ s32 demo27Cut0Task4Thread0Act41(s32 arg0, s32 arg1)
 #undef demo27Cut0Task4Thread0Act41_Struct1
 #undef demo27Cut0Task4Thread0Act41_Struct2
 #undef demo27Cut0Task4Thread0Act41_Struct3
-#undef func_8038D33C
+#undef demoSoundPlayAt
 #define demo27Cut0Task4Thread0Act41_Struct3 demo27Cut0Task4Thread0Act41_Struct3__demo27Cut0Task4Thread0Act41
-#define func_8038D33C func_8038D33C__demo27Cut0Task4Thread0Act41
+#define demoSoundPlayAt demoSoundPlayAt__demo27Cut0Task4Thread0Act41
 #undef demo27Cut0Task4Thread0Act41_Struct3
-#undef func_8038D33C
+#undef demoSoundPlayAt
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread0Act42
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread0Act42
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread0Act42(s32 arg0, s32 arg1) {
-    if (func_801CE284() != 0) {
-        func_8038D28C(0x213);
-        func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoSoundPlay(0x213);
+        demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
         return 0x2B;
     }
     return 0x2A;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread0Act43(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 44;
     }
     return 43;
@@ -2026,7 +2026,7 @@ s32 demo27Cut0Task4Thread0Act44Hold(s32 arg0, s32 arg1) {
 s32 demo27Cut0Task4Thread1Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(4, buf);
+    demoCopyTask(4, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -2045,7 +2045,7 @@ s32 demo27Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk8->unk24->unk2C->unkC = (-476.700012f);
         D_801DAB14->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
-        func_801CC470(1, 0x04100022, 0, 1, 1.0f);
+        demoMotionSet(1, 0x04100022, 0, 1, 1.0f);
         return 2;
     }
     return 1;
@@ -2066,30 +2066,30 @@ s32 demo27Cut0Task4Thread1Act3(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act4(s32 arg0, s32 arg1) {
-    func_801CC470(1, 0x04100022, 0, 0, 5.0f);
+    demoMotionSet(1, 0x04100022, 0, 0, 5.0f);
     return 7;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act5
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act5
 
-s32 func_801CEDE4();
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+s32 demoActor2DMotionDone();
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CC4D8(1, 0x0410002F, 0, 0, 30.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoMotionBlend(1, 0x0410002F, 0, 0, 30.0f);
         return 6;
     }
     return 5;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
-extern s32 func_801CEDD4();
+extern s32 demoActor2DIsBlending();
 
 s32 demo27Cut0Task4Thread1Act6(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x0410002F, 0, 0, 5.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x0410002F, 0, 0, 5.0f);
         return 7;
     }
     return 6;
@@ -2097,8 +2097,8 @@ s32 demo27Cut0Task4Thread1Act6(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act7(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CC4D8(1, 0x02A80057, 0, 0, 15.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoMotionBlend(1, 0x02A80057, 0, 0, 15.0f);
         return 8;
     }
     return 7;
@@ -2106,35 +2106,35 @@ s32 demo27Cut0Task4Thread1Act7(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act8(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80057, 0, 0, 3.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80057, 0, 0, 3.0f);
         return 9;
     }
     return 8;
 }
 
-#define func_801CEDE4 func_801CEDE4__demo27Cut0Task4Thread1Act9
-#define func_8038D33C func_8038D33C__demo27Cut0Task4Thread1Act9
+#define demoActor2DMotionDone demoActor2DMotionDone__demo27Cut0Task4Thread1Act9
+#define demoSoundPlayAt demoSoundPlayAt__demo27Cut0Task4Thread1Act9
 
-s32 func_801CEDE4(void);
-s32 func_801CEE30(s32 a0, s32 a1);
-void func_8038D33C(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
+s32 demoActor2DMotionDone(void);
+s32 demoActor2DIsMotion(s32 a0, s32 a1);
+void demoSoundPlayAt(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
 
 
 s32 demo27Cut0Task4Thread1Act9(s32 arg0, s32 arg1) {
     u8 *temp_v0;
 
-    if (func_801CEDE4() != 0) {
+    if (demoActor2DMotionDone() != 0) {
         return 0xA;
     }
-    if ((func_801CEE30(0x02A80057, 0x12) != 0) || (func_801CEE30(0x02A80057, 0x33) != 0) || (func_801CEE30(0x02A80057, 0x3F) != 0) || (func_801CEE30(0x02A80057, 0x48) != 0)) {
+    if ((demoActor2DIsMotion(0x02A80057, 0x12) != 0) || (demoActor2DIsMotion(0x02A80057, 0x33) != 0) || (demoActor2DIsMotion(0x02A80057, 0x3F) != 0) || (demoActor2DIsMotion(0x02A80057, 0x48) != 0)) {
         temp_v0 = *(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8) + 0x8) + 0x24) + 0x2C);
-        func_8038D33C(*(f32 *)(temp_v0 + 0x4), *(f32 *)(temp_v0 + 0x8), *(s32 *)(temp_v0 + 0xC), 0x67A, 1.20000005f, 1.0f);
+        demoSoundPlayAt(*(f32 *)(temp_v0 + 0x4), *(f32 *)(temp_v0 + 0x8), *(s32 *)(temp_v0 + 0xC), 0x67A, 1.20000005f, 1.0f);
     }
     return 9;
 }
-#undef func_801CEDE4
-#undef func_8038D33C
+#undef demoActor2DMotionDone
+#undef demoSoundPlayAt
 
 
 s32 demo27Cut0Task4Thread1Act10Goto11(s32 arg0, s32 arg1) {
@@ -2146,43 +2146,43 @@ s32 demo27Cut0Task4Thread1Act11Goto12(s32 arg0, s32 arg1) {
     return 12;
 }
 
-void func_801CED5C(s32 arg0);
+void demoActor2DTalkAnim(s32 arg0);
 
 
 s32 demo27Cut0Task4Thread1Act12(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004E, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004E, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0xD;
 }
 
 
 
 s32 demo27Cut0Task4Thread1Act13(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004E, 0, 0, 5.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004E, 0, 0, 5.0f);
         return 0xE;
     }
     return 0xD;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act14
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act14
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act14(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0xF;
     }
     return 0xE;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act15(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x10;
     }
     return 15;
@@ -2213,38 +2213,38 @@ s32 demo27Cut0Task4Thread1Act17(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act18(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004D, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004D, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x13;
 }
 
 
 s32 demo27Cut0Task4Thread1Act19(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004D, 0, 0, 5.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004D, 0, 0, 5.0f);
         return 20;
     }
     return 19;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act20
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act20
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act20(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x15;
     }
     return 0x14;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act21(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x16;
     }
     return 21;
@@ -2269,38 +2269,38 @@ s32 demo27Cut0Task4Thread1Act23(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act24(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004F, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004F, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x19;
 }
 
 
 s32 demo27Cut0Task4Thread1Act25(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004F, 0, 0, 5.5f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004F, 0, 0, 5.5f);
         return 0x1A;
     }
     return 0x19;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act26
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act26
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act26(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x1B;
     }
     return 0x1A;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act27(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x1C;
     }
     return 27;
@@ -2324,38 +2324,38 @@ s32 demo27Cut0Task4Thread1Act29(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act30(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A80046, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A80046, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x1F;
 }
 
 
 s32 demo27Cut0Task4Thread1Act31(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80046, 0, 0, 3.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80046, 0, 0, 3.0f);
         return 0x20;
     }
     return 0x1F;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act32
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act32
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act32(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x21;
     }
     return 0x20;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act33(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x22;
     }
     return 33;
@@ -2380,38 +2380,38 @@ s32 demo27Cut0Task4Thread1Act35(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act36(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004F, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004F, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x25;
 }
 
 
 s32 demo27Cut0Task4Thread1Act37(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004F, 0, 0, 5.5f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004F, 0, 0, 5.5f);
         return 0x26;
     }
     return 0x25;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act38
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act38
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act38(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x27;
     }
     return 0x26;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act39(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x28;
     }
     return 39;
@@ -2436,16 +2436,16 @@ s32 demo27Cut0Task4Thread1Act41(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act42(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004E, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004E, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x2B;
 }
 
 
 
 s32 demo27Cut0Task4Thread1Act43(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004E, 0, 0, 5.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004E, 0, 0, 5.0f);
         return 0x2C;
     }
     return 0x2B;
@@ -2453,8 +2453,8 @@ s32 demo27Cut0Task4Thread1Act43(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act44(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x2D;
     }
     return 0x2C;
@@ -2462,9 +2462,9 @@ s32 demo27Cut0Task4Thread1Act44(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act45(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CED5C(0);
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x2E;
     }
     return 0x2D;
@@ -2488,38 +2488,38 @@ s32 demo27Cut0Task4Thread1Act47(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act48(s32 arg0, s32 arg1) {
-    func_801CC4D8(1, 0x02A8004D, 0, 0, 5.0f);
-    func_801CED5C(1);
+    demoMotionBlend(1, 0x02A8004D, 0, 0, 5.0f);
+    demoActor2DTalkAnim(1);
     return 0x31;
 }
 
 
 s32 demo27Cut0Task4Thread1Act49(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A8004D, 0, 0, 5.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A8004D, 0, 0, 5.0f);
         return 50;
     }
     return 49;
 }
 
-#define func_801CC4D8 func_801CC4D8__demo27Cut0Task4Thread1Act50
+#define demoMotionBlend demoMotionBlend__demo27Cut0Task4Thread1Act50
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo27Cut0Task4Thread1Act50(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x33;
     }
     return 0x32;
 }
-#undef func_801CC4D8
+#undef demoMotionBlend
 
 
 s32 demo27Cut0Task4Thread1Act51(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x34;
     }
     return 51;
@@ -2555,31 +2555,31 @@ s32 demo27Cut0Task4Thread1Act54Goto55(s32 arg0, s32 arg1) {
 
 s32 demo27Cut0Task4Thread1Act55Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0) != 0) {
-        func_801CC4D8(1, 0x02A80050, 0, 0, 5.0f);
+        demoMotionBlend(1, 0x02A80050, 0, 0, 5.0f);
         return 0x38;
     }
     return 0x37;
 }
 
-#define func_801C1000 func_801C1000__demo27Cut0Task4Thread1Act56
-#define func_801CC470 func_801CC470__demo27Cut0Task4Thread1Act56
-#define func_801CEDD4 func_801CEDD4__demo27Cut0Task4Thread1Act56
+#define demoFrameTimerStart demoFrameTimerStart__demo27Cut0Task4Thread1Act56
+#define demoMotionSet demoMotionSet__demo27Cut0Task4Thread1Act56
+#define demoActor2DIsBlending demoActor2DIsBlending__demo27Cut0Task4Thread1Act56
 
-extern void func_801C1000(s32, s32);
-extern s32 func_801CC470(s32, s32, s32, s32, f32);
-extern s32 func_801CEDD4(void);
+extern void demoFrameTimerStart(s32, s32);
+extern s32 demoMotionSet(s32, s32, s32, s32, f32);
+extern s32 demoActor2DIsBlending(void);
 
 s32 demo27Cut0Task4Thread1Act56(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80050, 0, 0, 3.0f);
-        func_801C1000(4, 1);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80050, 0, 0, 3.0f);
+        demoFrameTimerStart(4, 1);
         return 0x39;
     }
     return 0x38;
 }
-#undef func_801C1000
-#undef func_801CC470
-#undef func_801CEDD4
+#undef demoFrameTimerStart
+#undef demoMotionSet
+#undef demoActor2DIsBlending
 
 
 typedef struct demo27Cut0Task4Thread1Act57_Temp_v1 {
@@ -2589,12 +2589,12 @@ typedef struct demo27Cut0Task4Thread1Act57_Temp_v1 {
 s32 demo27Cut0Task4Thread1Act57(s32 arg0, s32 arg1) {
     demo27Cut0Task4Thread1Act57_Temp_v1 *temp_v1;
 
-    if ((func_801CEDE4() != 0) || (func_801C1088(4, 1, 0x1E) != 0)) {
-        func_801C10D8(4, 1);
-        func_801CC4D8(1, 0x02A80045, 0, 0, 5.0f);
+    if ((demoActor2DMotionDone() != 0) || (demoFrameTimerElapsed(4, 1, 0x1E) != 0)) {
+        demoFrameTimerStop(4, 1);
+        demoMotionBlend(1, 0x02A80045, 0, 0, 5.0f);
         return 0x3A;
     }
-    func_801C1134(4, 1);
+    demoFrameTimerGet(4, 1);
     temp_v1 = *(void **) ((u8 *) *(void **) ((u8 *) *(void **) ((u8 *) *(void **) ((u8 *) *(void **) (func_801DAAF0 + 0x24) + 0x8) + 0x8) + 0x24) + 0x2C);
     temp_v1->unk12 = temp_v1->unk12 - 0x44;
     return 0x39;
@@ -2602,8 +2602,8 @@ s32 demo27Cut0Task4Thread1Act57(s32 arg0, s32 arg1) {
 
 
 s32 demo27Cut0Task4Thread1Act58(s32 arg0, s32 arg1) {
-    if (func_801CEDD4() == 0) {
-        func_801CC470(1, 0x02A80045, 0, 0x100, 10.0f);
+    if (demoActor2DIsBlending() == 0) {
+        demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 0x3B;
     }
     return 58;
@@ -2614,9 +2614,9 @@ s32 demo27Cut0Task4Thread1Act59Hold(s32 arg0, s32 arg1) {
     return 59;
 }
 
-#define func_801BF628 func_801BF628__demo27Cut0Task4Thread2Act0
+#define demoCopyTask demoCopyTask__demo27Cut0Task4Thread2Act0
 
-extern s32 func_801BF628(s32, void *);
+extern s32 demoCopyTask(s32, void *);
 extern s32 D_801E9434;
 
 typedef struct demo27Cut0Task4Thread2Act0_Struct {
@@ -2628,14 +2628,14 @@ typedef struct demo27Cut0Task4Thread2Act0_Struct {
 s32 demo27Cut0Task4Thread2Act0(s32 arg0, s32 arg1) {
     demo27Cut0Task4Thread2Act0_Struct sp18;
 
-    func_801BF628(4, &sp18);
+    demoCopyTask(4, &sp18);
     if (sp18.unkC >= 2) {
         D_801E9434 = 1;
         return 1;
     }
     return 0;
 }
-#undef func_801BF628
+#undef demoCopyTask
 
 
 struct demo27Cut0Task4Thread2Act1_StructB {
@@ -2665,12 +2665,12 @@ s32 demo27Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
         if (D_801E9434 != 0) {
             CH->c2C->fC = 43.0999985f;
             CH->c2C->s12 = 0x1000;
-            func_801CC470(2, 0x01900017, 0, 1, 1.0f);
+            demoMotionSet(2, 0x01900017, 0, 1, 1.0f);
             return 2;
         }
         CH->c2C->fC = 41.0999985f;
         CH->c2C->s12 = 0x1000;
-        func_801CC470(2, 0x01900018, 0, 1, 1.0f);
+        demoMotionSet(2, 0x01900018, 0, 1, 1.0f);
         return 2;
     }
     return 1;
@@ -2692,50 +2692,50 @@ struct func_801E66F4_Struct {
     struct func_801E66F4_Struct *unk2C;
 };
 
-extern void func_801C78C0(void);
+extern void demoRandReset(void);
 extern f32 D_801E9990;
 
 void func_801E66F4(void) {
-    func_801C78C0();
+    demoRandReset();
     D_801E9990 = ((struct func_801E66F4_Struct *)func_801DAAF0)->unk24->unk8->unk8->unk8->unk24->unk2C->unk4;
 }
 
 
-extern f32 func_801C78F8();
+extern f32 demoRandFloat();
 
 void func_801E6738(void) {
     f32 v;
 
-    v = func_801C78F8() - 0.5f;
+    v = demoRandFloat() - 0.5f;
     ((struct func_801E66F4_Struct *) func_801DAAF0)->unk24->unk8->unk8->unk8->unk24->unk2C->unk4 = D_801E9990 + v;
 }
 
-#define func_801C1000 func_801C1000__demo27Cut0Task4Thread2Act3Wait
-#define func_8038D28C func_8038D28C__demo27Cut0Task4Thread2Act3Wait
+#define demoFrameTimerStart demoFrameTimerStart__demo27Cut0Task4Thread2Act3Wait
+#define demoSoundPlay demoSoundPlay__demo27Cut0Task4Thread2Act3Wait
 
-extern void func_801C1000(s32 a0, s32 a1);
-extern void func_8038D28C(s32 a0);
+extern void demoFrameTimerStart(s32 a0, s32 a1);
+extern void demoSoundPlay(s32 a0);
 
 s32 demo27Cut0Task4Thread2Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x13D61F) != 0) {
-        func_801C1000(4, 2);
-        func_8038D28C(0x212);
+        demoFrameTimerStart(4, 2);
+        demoSoundPlay(0x212);
         return 4;
     }
     return 3;
 }
-#undef func_801C1000
-#undef func_8038D28C
+#undef demoFrameTimerStart
+#undef demoSoundPlay
 
-extern void func_801D8ADC(s32 a0);
+extern void demo26Actor11ESetWhiteAlpha(s32 a0);
 s32 demo27Cut0Task4Thread2Act4(s32 arg0, s32 arg1) {
     f32 q;
-    q = (f32)(u32)func_801C1134(4, 2) / 90.0f;
-    func_801D8ADC((u32)(-128.0f * q + 255.0f) & 0xFF);
-    if (func_801C1088(4, 2, 0x5A) != 0) {
-        func_801C10D8(4, 2);
+    q = (f32)(u32)demoFrameTimerGet(4, 2) / 90.0f;
+    demo26Actor11ESetWhiteAlpha((u32)(-128.0f * q + 255.0f) & 0xFF);
+    if (demoFrameTimerElapsed(4, 2, 0x5A) != 0) {
+        demoFrameTimerStop(4, 2);
         func_801E66F4();
-        func_801C1000(4, 2);
+        demoFrameTimerStart(4, 2);
         return 5;
     }
     return 4;
@@ -2798,12 +2798,12 @@ s32 demo27Cut0Task4Thread2Act5(s32 arg0, s32 arg1) {
     u32 t;
     f32 f;
 
-    t = func_801C1134(4, 2);
+    t = demoFrameTimerGet(4, 2);
     f = (f32)t / 180.0f;
     CH->c2C->f8 = -5.0f * f;
-    func_801D8ADC((u32)(-127.0f * f + 127.0f) & 0xFF);
-    if (func_801C1088(4, 2, 0xB4) != 0) {
-        func_801C10D8(4, 2);
+    demo26Actor11ESetWhiteAlpha((u32)(-127.0f * f + 127.0f) & 0xFF);
+    if (demoFrameTimerElapsed(4, 2, 0xB4) != 0) {
+        demoFrameTimerStop(4, 2);
         CH->c2C->f4 = 5120.0f;
         return 6;
     }
@@ -2880,13 +2880,13 @@ s32 demo27Cut0Task6Thread0Act5Goto6(s32 arg0, s32 arg1) {
 
 extern void D_8038C97C(s32 a0, s32 a1, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6);
 extern s16 D_80089354;
-extern s32 D_801D8D60;
+extern s32 gDemoObj;
 
 s32 demo27Cut0Task6Thread0Act6Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x325A9F) != 0) {
         D_80089354 = 0;
-        D_8038C97C(D_801D8D60, 0, 0, 0, 0xF, 0, 1);
-        func_8038D28C(0xA);
+        D_8038C97C(gDemoObj, 0, 0, 0, 0xF, 0, 1);
+        demoSoundPlay(0xA);
         return 7;
     }
     return 6;

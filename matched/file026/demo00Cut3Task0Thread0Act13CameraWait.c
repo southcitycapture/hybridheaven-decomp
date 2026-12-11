@@ -27,7 +27,7 @@ extern void D_8038C158(void);
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 demoTimeElapsed(u64 time);
 void demoCamSetEye(f32, f32, f32);
-void func_8038BE98(f32);
+void demoCamSetFov(f32);
 
 
 extern f32 D_801FCF70;
@@ -146,7 +146,7 @@ s32 demo00Cut3Task0Thread0Act13CameraWait(s32 arg0, s32 arg1) {
         break;
     case 5:
         if (demoTimeElapsed(0x36746DF)) {
-            func_8038BE98(33.3f);
+            demoCamSetFov(33.3f);
             demoCamSetEye(14.9f, 20.4f, -5.7f);
             D_8038BD88(1.1f, 14.8f, 6.8f);
             ROOT26->next->child->leaf->x = -2.0f;

@@ -25,8 +25,8 @@ s32 demo22Cut0Task3Thread11Act1Wait(s32 arg0, s32 arg1) {
         ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk30->unk1C = 1.0f;
         ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk30->unk20 = 1.0f;
         ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk22 = 1;
-        func_801C1000(3, 0xB);
-        func_8038D28C(0x20B);
+        demoFrameTimerStart(3, 0xB);
+        demoSoundPlay(0x20B);
         return 2;
     }
     return 1;

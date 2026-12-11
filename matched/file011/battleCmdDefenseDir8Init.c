@@ -7,11 +7,11 @@ extern u8 D_801BBBF0[];
 extern u8 D_8023E408[];
 extern u8 D_8023E468[];
 extern u8 D_8023E4D0[];
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern void (*D_80216D10[])(void *, s32);
 extern void *dobjCreate(s32, void *);
 u8 gobjCollectDobjs();
@@ -27,8 +27,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir8Select();
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
@@ -69,7 +69,7 @@ typedef struct battleCmdDefenseDir8Init_Mid {
 
 typedef struct battleCmdDefenseDir8Init_Obj {
     u8 pad0[0x14];
-    func_80235FF8_S *unk14;
+    battleCmdSlideCursorPanel_S *unk14;
     u8 pad18[0x18];
     battleCmdDefenseDir8Init_Sub *unk30;
 } battleCmdDefenseDir8Init_Obj;
@@ -128,10 +128,10 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
         arg1[i]->unk30->unk10 = 0;
         arg1[i]->unk30->unk14 = 0;
     }
-    func_8023448C((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, 0, -0x14, 1, 3);
-    func_802345B0((s32)arg0, (s32 *)arg1, 0xC, 0, -0x14, 1);
-    D_80240874 = (func_80235FF8_S *)arg1[i];
-    D_80240878 = (func_80235FF8_S *)arg1[i + 1];
+    battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, 0, -0x14, 1, 3);
+    battleCmdCreateLabelSprite((s32)arg0, (s32 *)arg1, 0xC, 0, -0x14, 1);
+    D_80240874 = (battleCmdSlideCursorPanel_S *)arg1[i];
+    D_80240878 = (battleCmdSlideCursorPanel_S *)arg1[i + 1];
     D_8024087C = ((battleCmdDefenseDir8Init_Obj *)D_80240874)->unk14;
     arg0->unkAC = 0;
     arg0->unkA3 = 8;

@@ -21,7 +21,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
 };
 extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
 s32 demoTimeElapsed(u64 time);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 
 extern f32 D_801FC8F8;
@@ -35,7 +35,7 @@ s32 demo00Cut2Task4Thread3Act19Wait(s32 arg0, s32 arg1) {
         *(f32 *)((u8 *)LW(FUNC_801EEBFC_NODE, 0x2C) + 8) = 0.0f;
         *(f32 *)((u8 *)LW(FUNC_801EEBFC_NODE, 0x2C) + 12) = (-5.5999999f);
         *(s16 *)((u8 *)LW(FUNC_801EEBFC_NODE, 0x2C) + 18) = 0x800;
-        func_801CC470(3, 0x02A80006, 0, 0x100, 3.0f);
+        demoMotionSet(3, 0x02A80006, 0, 0x100, 3.0f);
         return 0x14;
     }
     return 0x13;

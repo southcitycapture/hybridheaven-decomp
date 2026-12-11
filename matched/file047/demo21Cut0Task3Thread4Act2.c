@@ -34,20 +34,20 @@ typedef struct demo21Cut0Task3Thread0Act1_Struct1 {
 } demo21Cut0Task3Thread0Act1_Struct1;
 #define OBJ ((demo21Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
 
-extern s32 func_801C1088();
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134();
+extern s32 demoFrameTimerElapsed();
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet();
 s32 demo21Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     static s32 D_801E3E50;
     u32 v;
     u32 n;
     f32 f;
 
-    if (func_801C1088(3, 9, 0x96) != 0) {
-        func_801C10D8(3, 9);
+    if (demoFrameTimerElapsed(3, 9, 0x96) != 0) {
+        demoFrameTimerStop(3, 9);
         return 3;
     }
-    v = func_801C1134(3, 9);
+    v = demoFrameTimerGet(3, 9);
     switch (D_801E3D38) {
     case 0:
         if (v >= 0x3D) {
@@ -63,7 +63,7 @@ s32 demo21Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     }
     switch (D_801E3D3C) {
     case 0:
-        if (func_801C1088(3, 9, 0xF, v) != 0) {
+        if (demoFrameTimerElapsed(3, 9, 0xF, v) != 0) {
             D_801E3E50 = 1;
             D_801E3D3C = 1;
         } else {

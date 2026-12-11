@@ -17,12 +17,12 @@ void camOperationPlayerMotion(camOperationPlayerMotion_Struct0 *arg0, s32 arg1) 
     s32 flags;
 
     sp24 = arg0->unk5C;
-    flags = ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0;
+    flags = ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0;
     if (flags & 0x2000) {
         D_80216BF8 -= 1;
         if (D_80216BF8 <= 0) {
             D_80216BF8 = 0;
-            ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
+            ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
         }
     } else {
         D_80216BF8 = 0;

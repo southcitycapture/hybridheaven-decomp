@@ -8,7 +8,7 @@ extern demo23Cut0Task0Thread0Act10Camera_StructD *D_801BBCD8;
 extern f32 D_801E7688, D_801E768C, D_801E7690, D_801E7694, D_801E7698, D_801E769C;
 extern f32 D_801E76A0, D_801E76A4, D_801E76A8, D_801E76AC, D_801E76B0, D_801E76B4, D_801E76B8;
 
-extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 demoMotionSet(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
 #define R (*(demo23Cut0Task0Thread0Act10Camera_StructA **)&D_801DAB14)
 #define L0 R->n8->n24->n2C
 #define L1 R->n8->n8->n24->n2C
@@ -18,7 +18,7 @@ extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
 
 s32 demo23Cut0Task0Thread0Act10Camera(s32 arg0, s32 arg1) {
     if (((demo23Cut0Task0Thread0Act7_Struct *)demoGetTask(4))->unkC >= 0xF) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye((-24.1000004f), 13.8999996f, 100.0f);
         D_8038BD88((-3.4000001f), 14.8999996f, 100.6f);
         L0->f4 = (-1.89999998f);
@@ -35,7 +35,7 @@ s32 demo23Cut0Task0Thread0Act10Camera(s32 arg0, s32 arg1) {
         L1->f8 = 0.0f;
         L1->fC = 105.5f;
         L1->s12 = 0;
-        func_801CC470(1, 0x01B8001B, 0, 0x1100, 2.0f);
+        demoMotionSet(1, 0x01B8001B, 0, 0x1100, 2.0f);
         L2->f4 = 14.8000002f;
         L2->f8 = 0.0f;
         L2->fC = 120.099998f;

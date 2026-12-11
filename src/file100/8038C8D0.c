@@ -7,7 +7,7 @@ extern s32 D_8038DB6C;
 extern s32 D_8038DB70;
 extern s32 D_8038DB74;
 
-void func_8038C8D0(void) {
+void demoFadeInit(void) {
     D_8038DB6C = 0;
     func_8038C9FC(D_8038DB70, D_8038DB74);
     demoTaskInit(6);
@@ -15,24 +15,24 @@ void func_8038C8D0(void) {
 }
 
 
-extern s32 func_801BF968(void);
-extern s32 func_801BF850(void (**)(), s32, void *);
+extern s32 demoIsRunning(void);
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
 extern s32 func_8038CA0C(void);
 extern u8 D_8038DB60[];
 extern u8 D_8038E100[];
 
-void func_8038C914(void) {
-    if (func_801BF968() != 0) {
+void demoFadeRun(void) {
+    if (demoIsRunning() != 0) {
         D_8038DB70 = 0;
         D_8038DB74 = 0;
-        func_801BF850(D_8038DB60, 6, D_8038E100);
+        demoTaskDispatch(D_8038DB60, 6, D_8038E100);
         func_8038CA0C();
     }
 }
 
 
 
-s32 func_8038C968(void) {
+s32 demoFadeReady(void) {
     return D_8038DB6C;
 }
 
@@ -42,11 +42,11 @@ s32 func_8038C974(void) {
 }
 
 
-extern void func_801C276C();
+extern void demoRumbleInitAll();
 extern void func_8001E978(s32, u8, u8, u8, s32, s32, s32, s32);
 
-void func_8038C97C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 arg6) {
-    func_801C276C();
+void demoFadeStart(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 arg6) {
+    demoRumbleInitAll();
     func_8001E978(arg0, arg1, arg2, arg3, (s32) arg4, (s32) arg5, (s32) arg6, 0);
 }
 
@@ -69,7 +69,7 @@ s32 func_8038CA0C(void) {
 }
 
 
-void func_8038CA14(s32 arg0, s32 arg1) {
+void demoFadeState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -77,7 +77,7 @@ void func_8038CA14(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038CA20(s32 arg0, s32 arg1) {
+void demoFadeState6(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -85,7 +85,7 @@ void func_8038CA20(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038CA2C(s32 arg0, s32 arg1) {
+void demoFadeState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

@@ -1,6 +1,6 @@
 #include "common.h"
-typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
-extern func_801C2DB8_V D_80164F40;
+typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
+extern titleIntroPartsInit_V D_80164F40;
 extern u16 mainIsHiRes();
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);

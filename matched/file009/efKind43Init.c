@@ -1,0 +1,59 @@
+#include "context.h"
+
+typedef struct efKind43Init_StructB {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0x2D];
+    u8 unk3D;
+    u16 unk3E;
+} efKind43Init_StructB;
+
+typedef struct efKind43Init_StructC {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0xD];
+    efKind43Init_StructB *unk30;
+} efKind43Init_StructC;
+
+typedef struct efKind43Init_StructA {
+    u8 pad0[0x6C];
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    u8 pad78[0x1C];
+    u8 unk94;
+} efKind43Init_StructA;
+
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern u8 efKind43Main[];
+
+void efKind43Init(efKind43Init_StructA *arg0, efKind43Init_StructC **arg1) {
+    efKind43Init_StructB *p;
+    u16 v;
+    s8 sp61;
+    u8 i;
+
+    sp61 = 0;
+    if (efSetupDobjs(arg0, &sp61) == 0) {
+        i = 0;
+        if (arg0->unk94 > 0) {
+            do {
+                v = randInt(0x2000);
+                p = arg1[i]->unk30;
+                p->unk4 = func_8001EAD0(v) * 5.0 + arg0->unk6C;
+                p->unkC = func_8001EB64(v) * 5.0 + arg0->unk74;
+                p->unk8 = ((randInt(0xF) - 7.0) / 10.0 + arg0->unk70) + (u32)i;
+                p->unk3E |= 1;
+                p->unk3D = (arg0->unk94 * 10) / 24;
+                if (i > 0) {
+                    arg1[i]->unk22 = 0;
+                }
+                i++;
+            } while (i < arg0->unk94);
+        }
+        gobjSetMidProc(arg0, (s32)efKind43Main);
+    }
+}

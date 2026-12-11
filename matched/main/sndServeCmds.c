@@ -1,0 +1,60 @@
+#include "context.h"
+typedef struct { u16 a; u8 t; u8 p[3]; } sndServeCmds_Struct;
+extern sndServeCmds_Struct D_800CBDD8[];
+extern u8 D_800CBDD0;
+extern void (*D_80047E0C[])(void);
+extern void sndStopSound();
+extern void sndStartSlide();
+extern void sndStartMusic(void);
+
+void sndServeCmds(void)
+{
+  sndServeCmds_Struct *e;
+  u16 v;
+  while (D_800CBDD0 != 0)
+  {
+    D_800CBDD0--;
+    e = &D_800CBDD8[D_800CBDD0];
+    v = e->a;
+    switch (e->t)
+    {
+      case 0:
+        D_800CBB48 = v;
+        if (v < 0x100U)
+      {
+        if (v < 0x10U)
+        {
+          D_80047E0C[v - 1]();
+        }
+        else
+        {
+          sndStartMusic();
+        }
+      }
+      else
+      {
+        sndStartSound(0);
+      }
+        break;
+
+      case 1:
+        sndStopSound(v, (unsigned long) v);
+        break;
+
+      case 2:
+        sndStartSlide(0);
+        break;
+
+      case 3:
+        sndStartSlide(1);
+        break;
+
+      case 4:
+        sndStartSlide(2);
+        break;
+
+    }
+
+  }
+
+}

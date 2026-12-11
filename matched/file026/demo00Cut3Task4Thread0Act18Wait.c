@@ -18,7 +18,7 @@ s32 demo00Cut3Task4Thread0Act18Wait(s32 arg0, s32 arg1) {
         Q->u8_ = 0.0f;
         Q->uC = 8.0f;
         Q->u12 = 0x844;
-        func_801CC470(0, 0x01B8000D, 0, 0, 1.0f);
+        demoMotionSet(0, 0x01B8000D, 0, 0, 1.0f);
         return 0x13;
     }
     v = D_801CFD90();

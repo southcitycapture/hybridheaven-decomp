@@ -214,9 +214,9 @@
    "from": "file008",
    "names": [
     "func_801E5010",
-    "func_801F1114",
+    "playerGetFloorType",
     "func_801FCA4C",
-    "func_801FC830"
+    "sndPlayAtRange"
    ],
    "to": "file010",
    "source": "file008 uses file010's stage functions, not the cutscene overlays' functions at the same addresses: func_80118768/func_80118BB0/func_8011913C set func_801E5010 as an object callback (file010's takes (object, arg); file029's is a cutscene step returning 19/20); func_8012CB4C/func_8012DE58 compare func_801F1114() with 0x11/0x28, file010's returns D_801BCAE0[6] (the caller reads D_801BCAE0 too; file033's returns 0xA1/0xA2); func_80137970/func_8014CE54 call func_801FCA4C/func_801FC830 with four floats and a u16, file010's signature (file028's take two ints and return 1/2)"
@@ -257,21 +257,21 @@
    "source": "src/file008/80124ED0.c: D_80175490[arg0] (room D_801BBBF4) points into the overlays func_801251BC loads for that room: stage 013-023 by room / 10, file012, file054, a cutscene 026-053 (type D_80175940[room]); shift_build.py room_overlays()"
   },
   {
-   "table": "D_801D8C00",
+   "table": "gDemoTimelines",
    "count": 29,
    "index": "cutscene",
    "segment": "file025",
    "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
   },
   {
-   "table": "D_801D8C74",
+   "table": "gDemoActTables",
    "count": 28,
    "index": "cutscene",
    "segment": "file025",
    "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
   },
   {
-   "table": "D_801D8DF0",
+   "table": "gDemoStepTables",
    "count": 28,
    "index": "cutscene",
    "segment": "file025",

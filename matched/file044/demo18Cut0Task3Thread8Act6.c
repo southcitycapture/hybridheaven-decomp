@@ -22,9 +22,9 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 
 
 struct demo18Cut0Task3Thread8Act6_Leaf {
@@ -49,12 +49,12 @@ s32 demo18Cut0Task3Thread8Act6(s32 arg0, s32 arg1) {
     f32 t;
     f32 a;
 
-    if (func_801C1088(3, 8, 10) != 0) {
-        func_801C10D8(3, 8);
+    if (demoFrameTimerElapsed(3, 8, 10) != 0) {
+        demoFrameTimerStop(3, 8);
         ((struct demo18Cut0Task3Thread8Act6_Obj *)D_8038D8D0)->unk20->unk22 = 0;
         return 7;
     }
-    t = (f32)(u32)func_801C1134(3, 8) / 10.0f;
+    t = (f32)(u32)demoFrameTimerGet(3, 8) / 10.0f;
     a = 19.0f * t + 1.0f;
     ((struct demo18Cut0Task3Thread8Act6_Obj *)D_8038D8D0)->unk20->unk30->unk18 = a;
     ((struct demo18Cut0Task3Thread8Act6_Obj *)D_8038D8D0)->unk20->unk30->unk1C = a;

@@ -8,7 +8,7 @@ struct itemObjRemove_Struct {
 
 extern void *itemObjFind(u16 arg0);
 extern s32 itemObjFindSaved(u16);
-extern void func_801FF438(s32, u16);
+extern void itemObjDestroy(s32, u16);
 
 s32 itemObjRemove(u16 arg0, u16 arg1) {
     s8 *temp_v0_2;
@@ -19,7 +19,7 @@ s32 itemObjRemove(u16 arg0, u16 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk0 = 0;
         if (temp_v0->unk4 != 0) {
-            func_801FF438(temp_v0->unk4, arg1);
+            itemObjDestroy(temp_v0->unk4, arg1);
         }
     } else {
         return 0;

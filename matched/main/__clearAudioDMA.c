@@ -8,8 +8,8 @@ struct __clearAudioDMA_Struct {
 };
 
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
-extern void func_80026890(void *a0);
-extern void func_800268C0(void *a0, void *a1);
+extern void alUnlink(void *a0);
+extern void alLink(void *a0, void *a1);
 extern u32 D_80047950;
 extern u32 D_80047954;
 extern u8 audDMAMessageQ[];
@@ -36,9 +36,9 @@ void __clearAudioDMA(void) {
                 if (var_s0_2 == (struct __clearAudioDMA_Struct *) dmaState.unk4) {
                     dmaState.unk4 = (s32) var_s0_2->unk0;
                 }
-                func_80026890(var_s0_2);
+                alUnlink(var_s0_2);
                 if (dmaState.unk8 != NULL) {
-                    func_800268C0(var_s0_2, dmaState.unk8);
+                    alLink(var_s0_2, dmaState.unk8);
                 } else {
                     dmaState.unk8 = var_s0_2;
                     var_s0_2->unk0 = NULL;

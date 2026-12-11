@@ -2,7 +2,7 @@
 
 extern f32 D_801EB3C0;
 extern f32 D_801EB3C4;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 struct demo20Cut0Task4Thread4Act1_Vals {
     u8 pad0[4];
@@ -34,7 +34,7 @@ s32 demo20Cut0Task4Thread4Act1(s32 arg0, s32 arg1) {
         (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->f8 = 10.0f;
         (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->fC = (208.60000610351562f);
         (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->h12 = 0xF77;
-        func_801CC470(4, 0x03200038, 0, 0x100, 6.0f);
+        demoMotionSet(4, 0x03200038, 0, 0x100, 6.0f);
         return 2;
     }
     return 1;

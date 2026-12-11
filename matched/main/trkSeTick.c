@@ -14,7 +14,7 @@ struct trkSeTick_Struct {
 extern void *D_800CBDA4;
 
 extern void trkSetPitch(void);
-extern s32 func_80023D04();
+extern s32 trkSetVolume();
 extern void trkEnvTick(void);
 extern void sndCmdVibratoStep();
 extern void sndCmdPortamentoTickSe(void);
@@ -41,6 +41,6 @@ void trkSeTick(void) {
         temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk6 & 1) {
-        func_80023D04();
+        trkSetVolume();
     }
 }

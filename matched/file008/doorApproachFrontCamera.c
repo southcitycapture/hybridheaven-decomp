@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8014F400();
+extern void doorStartFrontCamera();
 extern s32 gDoorCameraBusy;
 
 struct doorApproachFrontCamera_Struct {
@@ -15,7 +15,7 @@ s32 doorApproachFrontCamera(struct doorApproachFrontCamera_Struct *arg0, s32 arg
     temp_v0 = (s32) arg0->unk94;
     arg0->unk94 += 1.0f;
     if (temp_v0 == 0) {
-        func_8014F400();
+        doorStartFrontCamera();
         return 1;
     }
     if (gDoorCameraBusy == 0) {

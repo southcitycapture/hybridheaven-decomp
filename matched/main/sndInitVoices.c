@@ -5,7 +5,7 @@ extern u8 D_800CBBE0[];
 extern void (*D_80047E0C[])(void);
 extern void *D_800CBDA4;
 extern u32 D_801B5520;
-extern void func_80022528(void);
+extern void sndStopAll(void);
 
 
 typedef struct sndInitVoices_StructWave {
@@ -83,6 +83,6 @@ void sndInitVoices(void) {
         P->unkE = 1;
         alSynStartVoiceParams(alGlobals, voice, P->unk14, 1.0f, 0, 0x40, 0, 0);
     }
-    func_80022528();
+    sndStopAll();
     D_800CBE08 = alSynGetFXRef(alGlobals, 0, 0);
 }

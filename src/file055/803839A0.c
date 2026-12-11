@@ -4,15 +4,15 @@ extern void gobjSetMidProc(void *obj, void *fn);
 
 extern void *dobjCreate(s32, void *);
 extern u8 D_8038DCAC[];
-extern void func_803839DC(s32 arg0, s32 arg1);
+extern void bootLogoViewIdle(s32 arg0, s32 arg1);
 
-void func_803839A0(s32 arg0, s32 arg1) {
+void bootLogoViewInit(s32 arg0, s32 arg1) {
     dobjCreate(arg0, D_8038DCAC);
-    gobjSetMidProc(arg0, func_803839DC);
+    gobjSetMidProc(arg0, bootLogoViewIdle);
 }
 
 
-void func_803839DC(s32 arg0, s32 arg1) {
+void bootLogoViewIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -27,29 +27,29 @@ extern s32 D_8038DBCC;
 extern u8 D_8038DBD4;
 extern void *D_8038DDC4;
 
-typedef struct func_803839E8_StructB {
+typedef struct bootLogoInit_StructB {
     s16 f0;
     u8 pad[0x26];
     u32 f28;
-} func_803839E8_StructB;
-typedef struct func_803839E8_StructA {
+} bootLogoInit_StructB;
+typedef struct bootLogoInit_StructA {
     u8 pad[0x28];
     s16 f28;
     u8 pad2[2];
-    func_803839E8_StructB *f2C;
-} func_803839E8_StructA;
+    bootLogoInit_StructB *f2C;
+} bootLogoInit_StructA;
 
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
 extern void osViSetSpecialFeatures(s32, void *);
 extern u8 D_80164F30[];
-void func_80383AD4(s32 arg0, s32 arg1);
-void *func_80383E54(void *arg0, void *arg1);
+void bootLogoMain(s32 arg0, s32 arg1);
+void *bootLogoBuildDisplayList(void *arg0, void *arg1);
 extern s32 D_8038DBB4;
 extern s32 D_8038DBC4;
 
-void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
+void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
     dobjCreate(arg0, D_80164F30);
     gobjCollectDobjs(arg0);
     D_8038DDC4 = (void *)func_8001F430(0x178);
@@ -66,19 +66,19 @@ void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
     D_8038DBC8 = 0x14;
     D_8038DBCC = 0;
     D_8038DBD4 = 0;
-    func_80383E54(0, D_8038DDC4);
-    gobjSetMidProc((void *)arg0, func_80383AD4);
+    bootLogoBuildDisplayList(0, D_8038DDC4);
+    gobjSetMidProc((void *)arg0, bootLogoMain);
 }
 
 
 extern void gobjReplace(s32, void *);
 extern void gameSetFrameInterval(s32);
-extern void func_80383BCC(void);
-extern void func_80383D08(void);
+extern void bootLogoStepFirst(void);
+extern void bootLogoStepSecond(void);
 extern u8 D_80089474[];
 extern u8 D_80164E30[];
 
-void func_80383AD4(s32 arg0, s32 arg1) {
+void bootLogoMain(s32 arg0, s32 arg1) {
     u16 buttons;
 
     buttons = 0;
@@ -97,30 +97,30 @@ void func_80383AD4(s32 arg0, s32 arg1) {
             D_8038DBCC = 3;
         }
     }
-    func_80383BCC();
-    func_80383D08();
-    func_80383E54(NULL, D_8038DDC4);
+    bootLogoStepFirst();
+    bootLogoStepSecond();
+    bootLogoBuildDisplayList(NULL, D_8038DDC4);
     if (D_8038DBB0 != 0) {
         gameSetFrameInterval(2);
         gobjReplace(arg0, D_80164E30);
     }
 }
 
-#define D_8038DBBC D_8038DBBC__func_80383BCC
-#define D_8038DBD8 D_8038DBD8__func_80383BCC
+#define D_8038DBBC D_8038DBBC__bootLogoStepFirst
+#define D_8038DBD8 D_8038DBD8__bootLogoStepFirst
 extern s32 D_8038DBBC;
 extern s32 D_8038DBD8;
 
 
 #undef D_8038DBBC
 #undef D_8038DBD8
-#define D_8038DBBC D_8038DBBC__func_80383BCC_2ece3390
-#define D_8038DBD8 D_8038DBD8__func_80383BCC_2ece3390
+#define D_8038DBBC D_8038DBBC__bootLogoStepFirst_2ece3390
+#define D_8038DBD8 D_8038DBD8__bootLogoStepFirst_2ece3390
 extern s32 D_8038DBBC;
 extern s32 D_8038DBD8;
 
 
-void func_80383BCC(void) {
+void bootLogoStepFirst(void) {
 
     switch (D_8038DBB8) {
     case 0:
@@ -162,18 +162,18 @@ void func_80383BCC(void) {
 }
 #undef D_8038DBBC
 #undef D_8038DBD8
-#define D_8038DBBC D_8038DBBC__func_80383BCC
-#define D_8038DBD8 D_8038DBD8__func_80383BCC
+#define D_8038DBBC D_8038DBBC__bootLogoStepFirst
+#define D_8038DBD8 D_8038DBD8__bootLogoStepFirst
 #undef D_8038DBBC
 #undef D_8038DBD8
 
-#define D_8038DBD0 D_8038DBD0__func_80383D08
-#define D_8038DBD8 D_8038DBD8__func_80383D08
+#define D_8038DBD0 D_8038DBD0__bootLogoStepSecond
+#define D_8038DBD8 D_8038DBD8__bootLogoStepSecond
 extern s32 D_8038DBD0;
 extern s32 D_8038DBD8;
 
 
-void func_80383D08(void) {
+void bootLogoStepSecond(void) {
     switch (D_8038DBCC) {
     case 0:
         D_8038DBD0 = 0;
@@ -217,12 +217,12 @@ void func_80383D08(void) {
 #undef D_8038DBD8
 
 
-typedef struct func_80383E54_Struct {
+typedef struct bootLogoBuildDisplayList_Struct {
     u32 w0;
     u32 w1;
-} func_80383E54_Struct;
+} bootLogoBuildDisplayList_Struct;
 
-extern void func_80383F34(void *, void *, void *, u8);
+extern void bootLogoDrawImage(void *, void *, void *, u8);
 extern u8 D_80385070[];
 extern u8 D_80387D30[];
 extern u8 D_8038BD30[];
@@ -237,63 +237,63 @@ extern s32 D_8038DBD0;
 extern s32 D_8038DBD8;
 extern void *D_8038DDC0;
 
-#define D_8038DDC0 D_8038DDC0__func_80383E54
-#define func_80383E54_Struct func_80383E54_Struct__func_80383E54
+#define D_8038DDC0 D_8038DDC0__bootLogoBuildDisplayList
+#define bootLogoBuildDisplayList_Struct bootLogoBuildDisplayList_Struct__bootLogoBuildDisplayList
 
 
-typedef struct func_80383E54_Struct {
+typedef struct bootLogoBuildDisplayList_Struct {
     u32 w0;
     u32 w1;
-} func_80383E54_Struct;
-extern func_80383E54_Struct *D_8038DDC0;
+} bootLogoBuildDisplayList_Struct;
+extern bootLogoBuildDisplayList_Struct *D_8038DDC0;
 
-void *func_80383E54(void *arg0, void *arg1)
+void *bootLogoBuildDisplayList(void *arg0, void *arg1)
 {
   D_8038DDC0 = arg1;
   if (D_8038DBD8 == 1)
   {
-    func_80383F34(D_8038DBA4, D_8038BD30, D_8038D73C, 0xFF);
+    bootLogoDrawImage(D_8038DBA4, D_8038BD30, D_8038D73C, 0xFF);
   }
   if (D_8038DBBC == 1)
   {
-    func_80383F34(D_8038DAFC, D_80385070, D_8038BF30, D_8038DBC0);
+    bootLogoDrawImage(D_8038DAFC, D_80385070, D_8038BF30, D_8038DBC0);
   }
   if (D_8038DBD0 == 1)
   {
-    func_80383F34(D_8038DB44, D_80387D30, D_8038D2BC, D_8038DBD4);
+    bootLogoDrawImage(D_8038DB44, D_80387D30, D_8038D2BC, D_8038DBD4);
   }
   {
-    func_80383E54_Struct *g = D_8038DDC0++;
+    bootLogoBuildDisplayList_Struct *g = D_8038DDC0++;
     g->w1 = 0;
     g->w0 = 0xDF000000;
   }
   return D_8038DDC0;
 }
 #undef D_8038DDC0
-#undef func_80383E54_Struct
+#undef bootLogoBuildDisplayList_Struct
 
-#define D_8038DBE0 D_8038DBE0__func_80383F34
-#define mainIsHiRes mainIsHiRes__func_80383F34
+#define D_8038DBE0 D_8038DBE0__bootLogoDrawImage
+#define mainIsHiRes mainIsHiRes__bootLogoDrawImage
 
 
 typedef struct {
     u32 w0;
     u32 w1;
-} func_80383F34_Gwords;
+} bootLogoDrawImage_Gwords;
 
 typedef union {
-    func_80383F34_Gwords words;
+    bootLogoDrawImage_Gwords words;
     long long int force_structure_alignment;
-} func_80383F34_Gfx;
+} bootLogoDrawImage_Gfx;
 
-typedef struct func_80383F34_StructTex {
+typedef struct bootLogoDrawImage_StructTex {
     u16 width;
     u16 height;
     u8 pad4[4];
     void *timg;
-} func_80383F34_StructTex;
+} bootLogoDrawImage_StructTex;
 
-typedef struct func_80383F34_StructSpr {
+typedef struct bootLogoDrawImage_StructSpr {
     u8 flags;
     u8 w;
     u8 h;
@@ -302,58 +302,58 @@ typedef struct func_80383F34_StructSpr {
     s16 y;
     u16 s;
     u16 t;
-} func_80383F34_StructSpr;
+} bootLogoDrawImage_StructSpr;
 extern s32 mainIsHiRes();
 extern u8 D_8038DBE0[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define GP (*(func_80383F34_Gfx **)&D_8038DDC0)
+#define GP (*(bootLogoDrawImage_Gfx **)&D_8038DDC0)
 
 #define gDma0p(pkt, c, s, l) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL((c), 24, 8) | _SHIFTL((l), 0, 24); \
         _g->words.w1 = (u32)(s); \
     }
 
 #define gDPNoParam(pkt, cmd) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL(cmd, 24, 8); \
         _g->words.w1 = 0; \
     }
 
 #define gImmp1(pkt, c, p0) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL((c), 24, 8); \
         _g->words.w1 = (unsigned int)(p0); \
     }
 
 #define gDPSetColor(pkt, c, d) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL(c, 24, 8); \
         _g->words.w1 = (unsigned int)(d); \
     }
 
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = (_SHIFTL(0xFA, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); \
         _g->words.w1 = (_SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(a, 0, 8)); \
     }
 
 #define gSetImage(pkt, cmd, fmt, siz, width, i) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL(cmd, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12); \
         _g->words.w1 = (unsigned int)(i); \
     }
 
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | \
                        _SHIFTL(tmem, 0, 9); \
         _g->words.w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | \
@@ -362,21 +362,21 @@ extern u8 D_8038DBE0[];
 
 #define gDPLoadTileGeneric(pkt, c, tile, uls, ult, lrs, lrt) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = _SHIFTL(c, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12); \
         _g->words.w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12); \
     }
 
 #define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = (_SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12)); \
         _g->words.w1 = (_SHIFTL(tile, 24, 3) | (_SHIFTL(MIN(lrs, 0x7FF), 12, 12)) | _SHIFTL(dxt, 0, 12)); \
     }
 
 #define gDPLoadTLUTCmd(pkt, tile, count) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)pkt; \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)pkt; \
         _g->words.w0 = _SHIFTL(0xF0, 24, 8); \
         _g->words.w1 = _SHIFTL((tile), 24, 3) | _SHIFTL((count), 14, 10); \
     }
@@ -404,7 +404,7 @@ extern u8 D_8038DBE0[];
 
 #define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
     { \
-        func_80383F34_Gfx *_g = (func_80383F34_Gfx *)(pkt); \
+        bootLogoDrawImage_Gfx *_g = (bootLogoDrawImage_Gfx *)(pkt); \
         _g->words.w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12)); \
         _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \
         gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
@@ -412,9 +412,9 @@ extern u8 D_8038DBE0[];
     }
 
 #define DPRINT(args) ((void)(args))
-#define tex ((func_80383F34_StructTex *)arg0)
-#define spr ((func_80383F34_StructSpr *)arg2)
-void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
+#define tex ((bootLogoDrawImage_StructTex *)arg0)
+#define spr ((bootLogoDrawImage_StructSpr *)arg2)
+void bootLogoDrawImage(void *arg0, void *arg1, void *arg2, u8 alpha) {
     s32 scale;
     s32 xl;
     s32 yl;

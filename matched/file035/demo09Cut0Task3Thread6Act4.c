@@ -9,9 +9,9 @@ struct demo09Cut0Task3Thread3Act2Wait_Struct1 {
 };
 extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 typedef struct demo09Cut0Task3Thread6Act2_StructB { u8 pad[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad2[0x3B]; u8 unk4B; } demo09Cut0Task3Thread6Act2_StructB;
 typedef struct demo09Cut0Task3Thread6Act2_StructA { u8 pad[0x30]; demo09Cut0Task3Thread6Act2_StructB *unk30; } demo09Cut0Task3Thread6Act2_StructA;
 typedef struct demo09Cut0Task3Thread6Act2_Struct { u8 pad[0x18]; demo09Cut0Task3Thread6Act2_StructA *unk18; } demo09Cut0Task3Thread6Act2_Struct;
@@ -32,12 +32,12 @@ s32 demo09Cut0Task3Thread6Act4(s32 arg0, s32 arg1) {
     s32 sp1C;
     f32 t;
 
-    if (func_801C0DE4(3, 6, 4.5000038146972656f) != 0) {
-        func_801C0EB0(3, 6);
+    if (demoTimerElapsed(3, 6, 4.5000038146972656f) != 0) {
+        demoTimerStop(3, 6);
         return 5;
     }
-    sp1C = func_801C0DE4(3, 6, 2.2500019073486328f);
-    t = (f32)(func_80034C24(func_801C0F18(3, 6)) / (1000000.0)) / (4.500003814697266f);
+    sp1C = demoTimerElapsed(3, 6, 2.2500019073486328f);
+    t = (f32)(func_80034C24(demoTimerGetMicros(3, 6)) / (1000000.0)) / (4.500003814697266f);
     G->unk18->unk30->unk4 = LERP(373.0f, 373.0f, t);
     G->unk18->unk30->unk8 = (61.30000305175781f) * t + (81.19999694824219f);
     G->unk18->unk30->unkC = (202.30001831054688f) * t + (413.1000061035156f);

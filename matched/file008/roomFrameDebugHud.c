@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 extern u8 D_801BBBF0[];
 typedef struct camShakeUpdate_Struct {
@@ -85,7 +85,7 @@ extern roomFrameDebugHud_Vec D_801BBCAC;
 extern u16 D_801BBC1C;
 extern roomFrameDebugHud_Obj *D_801BBCD0;
 extern roomFrameDebugHud_Obj *D_801BBCD8;
-extern void func_8001DFFC(s32, s32, s32, void *, ...);
+extern void dbgPrintf(s32, s32, s32, void *, ...);
 extern s32 D_8001DFFC(s32, s32, s32, void *, ...);
 #define SQRTF(x) func_8002FC20(x)
 extern u16 roomGetAreaRoomCode();
@@ -159,19 +159,19 @@ void roomFrameDebugHud(void) {
         D_801760B0 += 1;
         return;
     }
-    func_8001DFFC(8, 20, 50, D_8018D38C);
-    func_8001DFFC(9, 20, 50, D_8018D390);
-    func_8001DFFC(10, 20, 50, D_8018D394);
+    dbgPrintf(8, 20, 50, D_8018D38C);
+    dbgPrintf(9, 20, 50, D_8018D390);
+    dbgPrintf(10, 20, 50, D_8018D394);
 
     a = D_801BBCD8->unk2C->unk30; sp44 = ABS(a);
     b = D_801BBCD8->unk2C->unk34; d = ABS(b);
     c = D_801BBCD8->unk2C->unk38; e = ABS(c);
-    func_8001DFFC(2, 20, 50, D_8018D398, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
+    dbgPrintf(2, 20, 50, D_8018D398, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
 
     a = D_801BBCD8->unk2C->unk3C; sp44 = ABS(a);
     b = D_801BBCD8->unk2C->unk40; d = ABS(b);
     c = D_801BBCD8->unk2C->unk44; e = ABS(c);
-    func_8001DFFC(3, 20, 60, D_8018D3B0, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
+    dbgPrintf(3, 20, 60, D_8018D3B0, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
 
     camGetViewAngles(&sp66, &sp64);
     camGetRoll(&sp62);
@@ -188,9 +188,9 @@ void roomFrameDebugHud(void) {
     c = func_801BBBF0->unkE8->unk2C->unk30 - func_801BBBF0->unkE0->unk2C->unk4;
     d = func_801BBBF0->unkE8->unk2C->unk38 - func_801BBBF0->unkE0->unk2C->unkC;
     sp54 = SQRTF(c * c + d * d);
-    func_8001DFFC(4, 20, 70, D_8018D3C8, sp66, sp64, ang, t);
-    func_8001DFFC(5, 20, 80, D_8018D3E0, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
-    func_8001DFFC(6, 20, 90, D_8018D3FC, (s32)(D_801BBCD8->unk2C->unk48 * 1000.0f), (s32)(D_801BBCD8->unk2C->unk4C * 1000.0f), (s32)(D_801BBCD8->unk2C->unk50 * 1000.0f), sp62);
+    dbgPrintf(4, 20, 70, D_8018D3C8, sp66, sp64, ang, t);
+    dbgPrintf(5, 20, 80, D_8018D3E0, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
+    dbgPrintf(6, 20, 90, D_8018D3FC, (s32)(D_801BBCD8->unk2C->unk48 * 1000.0f), (s32)(D_801BBCD8->unk2C->unk4C * 1000.0f), (s32)(D_801BBCD8->unk2C->unk50 * 1000.0f), sp62);
     sp40 = roomGetAreaRoomCode();
     D_8001DFFC(7, 20, 100, D_8018D410, sp40 >> 8, roomGetAreaRoomCode() & 0xFF);
 
@@ -199,5 +199,5 @@ void roomFrameDebugHud(void) {
     b = p->unk8; d = ABS(b);
     c = p->unkC; e = ABS(c);
     D_8001DFFC(0, 20, 30, D_8018D424, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
-    func_8001DFFC(1, 20, 40, D_8018D43C, D_801BBCD0->unk2C->unk10, (s16)(D_801BBCD0->unk2C->unk12 & 0x1FFF), D_801BBCD0->unk2C->unk14);
+    dbgPrintf(1, 20, 40, D_8018D43C, D_801BBCD0->unk2C->unk10, (s16)(D_801BBCD0->unk2C->unk12 & 0x1FFF), D_801BBCD0->unk2C->unk14);
 }

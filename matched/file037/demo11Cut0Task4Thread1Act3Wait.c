@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo11Cut0Task4Thread1Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x8ADAE0) != 0) {
@@ -8,7 +8,7 @@ s32 demo11Cut0Task4Thread1Act3Wait(s32 arg0, s32 arg1) {
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)D_801DAB14 + 0x8) + 0x8) + 0x24) + 0x2C) + 0x8) = 9.0f;
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)D_801DAB14 + 0x8) + 0x8) + 0x24) + 0x2C) + 0xC) = 42.0f;
         *(s16 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)D_801DAB14 + 0x8) + 0x8) + 0x24) + 0x2C) + 0x12) = 0xB3E;
-        func_801CC4D8(1, 0x02A80032, 0, 0, 5.0f);
+        demoMotionBlend(1, 0x02A80032, 0, 0, 5.0f);
         return 4;
     }
     return 3;

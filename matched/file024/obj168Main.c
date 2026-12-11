@@ -8,7 +8,7 @@ typedef struct obj168Main_Struct {
 extern void gobjSetLastDobjColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CF64C[];
-extern void func_801CAA20();
+extern void demoSelectWaitRoom();
 extern void func_8001A804();
 extern void gobjSetMidProc();
 
@@ -31,5 +31,5 @@ void obj168Main(s32 arg0, obj168Main_Struct **arg1) {
         arg1[i]->unk28 = 0x100;
     }
     func_8001A804(0, D_801CF64C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
-    gobjSetMidProc(arg0, func_801CAA20);
+    gobjSetMidProc(arg0, demoSelectWaitRoom);
 }

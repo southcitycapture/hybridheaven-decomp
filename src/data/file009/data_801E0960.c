@@ -4,10 +4,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern void func_801BF1C0();
+extern void playerDemoCamMain();
 
 u32 D_801E0960[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801BF1C0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)playerDemoCamMain,
     0x00000000,
 };
 

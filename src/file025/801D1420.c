@@ -5,75 +5,75 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB144;
 extern s32 D_801DB148;
 extern s32 D_801DB14C;
-extern void func_801D1474();
+extern void demo00Actor2AWaitBuilt();
 
-void func_801D1420(s32 arg0, s32 arg1) {
+void demo00Actor2AInit(s32 arg0, s32 arg1) {
     D_801DB144 = 0;
     D_801DB148 = 0;
     D_801DB14C = 1;
-    func_8013B570(arg0, 0x2A, 0, 4, &func_801D1474);
+    func_8013B570(arg0, 0x2A, 0, 4, &demo00Actor2AWaitBuilt);
 }
 
 
-struct func_801D1474_Struct {
+struct demo00Actor2AWaitBuilt_Struct {
     u8 pad[0x24];
     s32 unk24;
 };
 
 extern void func_8012D844(void *, s32, s32);
 extern void gobjSetMidProc(void *, void (*)(void));
-extern void func_801D14D0();
+extern void demo00Actor2AMain();
 
-void func_801D1474(struct func_801D1474_Struct *arg0, s32 arg1) {
+void demo00Actor2AWaitBuilt(struct demo00Actor2AWaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
         func_8012D844(arg0, 0x28, 0);
-        gobjSetMidProc(arg0, func_801D14D0);
+        gobjSetMidProc(arg0, demo00Actor2AMain);
         return;
     }
-    gobjSetMidProc(arg0, func_801D1474);
+    gobjSetMidProc(arg0, demo00Actor2AWaitBuilt);
 }
 
-#define D_801E1380 D_801E1380__func_801D14D0
-#define func_801D1720_Struct func_801D1720_Struct__func_801D14D0
-struct func_801D1720_Struct {
+#define D_801E1380 D_801E1380__demo00Actor2AMain
+#define demo00Actor2AIsAtMotionFrame_Struct demo00Actor2AIsAtMotionFrame_Struct__demo00Actor2AMain
+struct demo00Actor2AIsAtMotionFrame_Struct {
     s32 unk0;
     u16 unk4;
 };
-extern struct func_801D1720_Struct D_801E1380;
+extern struct demo00Actor2AIsAtMotionFrame_Struct D_801E1380;
 extern u8 D_801E1370;
-/* starting point: func_801D2D3C (file025), whose assembly is 100% the same as this function's */
-/* starting point: func_801D6D98 (file025), whose assembly is 97% the same as this function's */
+/* starting point: demo02Actor2FCopy2Main (file025), whose assembly is 100% the same as this function's */
+/* starting point: demo10Actor142Main (file025), whose assembly is 97% the same as this function's */
 
-struct func_801D14D0_StructA { s32 a, b, c; };
-struct func_801D14D0_StructB { s32 a, b; f32 c; };
-struct func_801D14D0_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
-struct func_801D14D0_StructQ { u8 pad[0x76]; u8 u76; };
-struct func_801D14D0_StructR { u8 pad[4]; struct func_801D14D0_StructS *u4; };
-struct func_801D14D0_StructS { u8 pad[0x2C]; struct func_801D14D0_StructP *u2C; };
-struct func_801D14D0_StructT { u8 pad[0x5C]; struct func_801D14D0_StructQ *u5C; };
+struct demo00Actor2AMain_StructA { s32 a, b, c; };
+struct demo00Actor2AMain_StructB { s32 a, b; f32 c; };
+struct demo00Actor2AMain_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
+struct demo00Actor2AMain_StructQ { u8 pad[0x76]; u8 u76; };
+struct demo00Actor2AMain_StructR { u8 pad[4]; struct demo00Actor2AMain_StructS *u4; };
+struct demo00Actor2AMain_StructS { u8 pad[0x2C]; struct demo00Actor2AMain_StructP *u2C; };
+struct demo00Actor2AMain_StructT { u8 pad[0x5C]; struct demo00Actor2AMain_StructQ *u5C; };
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_801CC540();
+extern s32 demoActorsWaiting();
 extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, struct func_801D14D0_StructB, u32);
-extern void func_8013A28C(void *, struct func_801D14D0_StructA);
+extern s32 func_80011140(void *, void *, struct demo00Actor2AMain_StructB, u32);
+extern void func_8013A28C(void *, struct demo00Actor2AMain_StructA);
 extern u8 D_8008DA88[];
 extern u8 D_801BC025[];
 
-void func_801D14D0(struct func_801D14D0_StructT *arg0, struct func_801D14D0_StructR *arg1) {
-    struct func_801D14D0_StructB *p;
-    struct func_801D14D0_StructQ *q;
-    if (func_801CC540() != 0) {
-        gobjSetMidProc(arg0, (void (*)(void))func_801D14D0);
+void demo00Actor2AMain(struct demo00Actor2AMain_StructT *arg0, struct demo00Actor2AMain_StructR *arg1) {
+    struct demo00Actor2AMain_StructB *p;
+    struct demo00Actor2AMain_StructQ *q;
+    if (demoActorsWaiting() != 0) {
+        gobjSetMidProc(arg0, (void (*)(void))demo00Actor2AMain);
         return;
     }
     if (D_801DB144 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct func_801D14D0_StructA *)D_801DB144);
+        func_8013A28C(D_8008DA88, *(struct demo00Actor2AMain_StructA *)D_801DB144);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB144 = 0;
     }
-    p = (struct func_801D14D0_StructB *)D_801DB148;
+    p = (struct demo00Actor2AMain_StructB *)D_801DB148;
     if (p != 0) {
         if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB148 = 0;
@@ -84,22 +84,22 @@ void func_801D14D0(struct func_801D14D0_StructT *arg0, struct func_801D14D0_Stru
         } else {
             D_801DB14C = 0;
         }
-        *(struct func_801D14D0_StructA *)&D_801E1380 = *(struct func_801D14D0_StructA *)&arg1->u4->u2C->u5C;
-        *(struct func_801D14D0_StructA *)&D_801E1370 = *(struct func_801D14D0_StructA *)&D_801BC025[3];
+        *(struct demo00Actor2AMain_StructA *)&D_801E1380 = *(struct demo00Actor2AMain_StructA *)&arg1->u4->u2C->u5C;
+        *(struct demo00Actor2AMain_StructA *)&D_801E1370 = *(struct demo00Actor2AMain_StructA *)&D_801BC025[3];
     }
 }
 #undef D_801E1380
-#undef func_801D1720_Struct
+#undef demo00Actor2AIsAtMotionFrame_Struct
 
 
 
-s32 func_801D16C4(void) {
+s32 demo00Actor2AIsBlending(void) {
     return D_801DB148 != 0;
 }
 
 
 
-s32 func_801D16D4(void) {
+s32 demo00Actor2AIsMotionEnded(void) {
     if (D_801DB148 != 0) {
         return 0;
     }
@@ -111,19 +111,19 @@ s32 func_801D16D4(void) {
 
 extern u8 D_801E1370;
 
-u8 *func_801D1714(void) {
+u8 *demo00Actor2AGetMotionDelta(void) {
     return &D_801E1370;
 }
 
 
-struct func_801D1720_Struct {
+struct demo00Actor2AIsAtMotionFrame_Struct {
     s32 unk0;
     u16 unk4;
 };
 
-extern struct func_801D1720_Struct D_801E1380;
+extern struct demo00Actor2AIsAtMotionFrame_Struct D_801E1380;
 
-s32 func_801D1720(s32 arg0, u16 arg1) {
+s32 demo00Actor2AIsAtMotionFrame(s32 arg0, u16 arg1) {
     if (arg0 != D_801E1380.unk0) {
         return 0;
     }

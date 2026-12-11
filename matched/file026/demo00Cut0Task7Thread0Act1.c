@@ -3,7 +3,7 @@ extern s32 D_801FD47C;
 extern s32 D_801FD480;
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_801302CC(void);
-extern s32 func_8038D28C(s32 arg0);
+extern s32 demoSoundPlay(s32 arg0);
 
 
 extern s32 D_8038CAF4(u8 *, s32, s32);
@@ -41,7 +41,7 @@ s32 demo00Cut0Task7Thread0Act1(s32 arg0, s32 arg1)
     }
     if (((u16) *(D_801FD488 + sp28) != 0x20) && ((u16) *(D_801FD488 + sp28) != 0))
     {
-      func_8038D28C(0x1C9);
+      demoSoundPlay(0x1C9);
     }
     D_801FD47C = D_801FD47C + 1;
     if (D_801FD47C >= 0x20)

@@ -16,11 +16,11 @@
  * Field names are those the code that writes them supports; the rest stay unkXX. */
 
 /* A model DOBJ's data block (kind 6: NDATA, 0xB8 bytes; kind 12: SDATA, the first 0x50 bytes of the same layout).
- * From the kinds' setup functions (func_8000B960 for kind 6, func_8000BAD8 for kind 12, both copying a model
+ * From the kinds' setup functions (dobjModelInit for kind 6, dobjModelSmallInit for kind 12, both copying a model
  * descriptor) and dobjDraw (main 0x8000C768), which reads the block as NDATA when the DOBJ has one, else as SDATA.
- * Other kinds use the block differently (kinds 1 and 5 keep a screen rectangle at 0x0-0x6, e.g. func_80007BD0). */
+ * Other kinds use the block differently (kinds 1 and 5 keep a screen rectangle at 0x0-0x6, e.g. dobjCamPerspLookAtInit). */
 typedef struct SData {
-    /* 0x00 */ u16 file;            /* the model's file id: dobjDraw sets segment 3 to its base (func_80005204) */
+    /* 0x00 */ u16 file;            /* the model's file id: dobjDraw sets segment 3 to its base (resFileAddr) */
     /* 0x02 */ u8 pad2[2];
     /* 0x04 */ f32 x;               /* position (the descriptor's first three floats) */
     /* 0x08 */ f32 y;
@@ -55,7 +55,7 @@ typedef struct SData {
 } SData; /* size 0x50: initobj's SDATA pool step */
 
 typedef struct NData {            /* 0x00-0x4F: as SData */
-    /* 0x00 */ u16 file;            /* the model's file id: dobjDraw sets segment 3 to its base (func_80005204) */
+    /* 0x00 */ u16 file;            /* the model's file id: dobjDraw sets segment 3 to its base (resFileAddr) */
     /* 0x02 */ u8 pad2[2];
     /* 0x04 */ f32 x;               /* position (the descriptor's first three floats) */
     /* 0x08 */ f32 y;

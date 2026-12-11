@@ -2,15 +2,15 @@
 extern u8 D_80164F40[];
 extern u8 D_8017AF38[];
 extern u8 D_801BBBF0[];
-typedef struct func_80247978_StructGlobal {
+typedef struct a05S06DemoWaitBattle_StructGlobal {
     u8 pad[0xA2];
     u16 unkA2;
-} func_80247978_StructGlobal;
-extern struct func_80247978_StructGlobal *D_8025DDC0;
+} a05S06DemoWaitBattle_StructGlobal;
+extern struct a05S06DemoWaitBattle_StructGlobal *D_8025DDC0;
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(u16);
-extern u8 func_80247530[];
-void func_802479E8(s32 arg0, s32 arg1);
+extern u8 a05S06DemoCamLine14E[];
+void a05S06DemoIdle(s32 arg0, s32 arg1);
 
 
 struct obj090Init_StructG {
@@ -63,7 +63,7 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern f32 func_8001EB64();
 extern f32 func_8001EAD0();
-extern s32 func_80241790(f32, f32, f32, s32, s32, s32, s32, s32);
+extern s32 a05DemoCreateChild(f32, f32, f32, s32, s32, s32, s32, s32);
 
 void obj090Init(struct obj090Init_StructO *arg0, struct obj090Init_StructP *arg1) {
     struct obj090Init_Sq sp38;
@@ -118,11 +118,11 @@ void obj090Init(struct obj090Init_StructO *arg0, struct obj090Init_StructP *arg1
         G.unk2A0 = 200.0f;
         arg0->unkA4 = 0.0f;
         arg0->unkA8 = -408.0f;
-        D_8025DDC0 = func_80241790(0.0f, -100.0f, -529.0f, 0x1000, 0x121, 0x129, 0x11F, 0x2C);
+        D_8025DDC0 = a05DemoCreateChild(0.0f, -100.0f, -529.0f, 0x1000, 0x121, 0x129, 0x11F, 0x2C);
         if (func_80133A24(0x121) == 0) {
-            gobjSetMidProc(arg0, func_80247530);
+            gobjSetMidProc(arg0, a05S06DemoCamLine14E);
             return;
         }
-        gobjSetMidProc(arg0, func_802479E8);
+        gobjSetMidProc(arg0, a05S06DemoIdle);
     }
 }

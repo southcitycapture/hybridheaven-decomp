@@ -19,9 +19,9 @@ s32 demo02Cut5Task0Thread0Act9Camera(s32 arg0, s32 arg1)
 
   new_var = m5;
   m5 = m2;
-  if (func_8038BEF8(0.0f, 1.0f, -1.9f, 9.2f, 24.3999996f, 6.19999981f, 7.30000019f, 21.2000008f, new_var, m1, m2, new_var, m1, m5) != 0)
+  if (demoCamMove(0.0f, 1.0f, -1.9f, 9.2f, 24.3999996f, 6.19999981f, 7.30000019f, 21.2000008f, new_var, m1, m2, new_var, m1, m5) != 0)
   {
-    func_8038BED4();
+    demoCamMoveStart();
     return 0xA;
   }
   return 9;

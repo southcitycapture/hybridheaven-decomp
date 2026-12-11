@@ -2,7 +2,7 @@
 
 extern struct demo19Cut0Task4Thread0Act2_Node *D_801DAB14;
 extern void D_8038BD88(f32, f32, f32);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 struct demo19Cut0Task0Thread0Act7CameraWait_Struct4 {
     u8 pad0[0x4];
     f32 unk4;
@@ -24,17 +24,17 @@ struct demo19Cut0Task0Thread0Act7CameraWait_Struct1 {
     struct demo19Cut0Task0Thread0Act7CameraWait_Struct2 *unk8;
 };
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 s32 demo19Cut0Task0Thread0Act7CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0) != 0) {
         (*(struct demo19Cut0Task0Thread0Act7CameraWait_Struct1 **)&D_801DAB14)->unk8->unk24->unk2C->unk4 = -113.0f;
         (*(struct demo19Cut0Task0Thread0Act7CameraWait_Struct1 **)&D_801DAB14)->unk8->unk24->unk2C->unk8 = 10.5f;
         (*(struct demo19Cut0Task0Thread0Act7CameraWait_Struct1 **)&D_801DAB14)->unk8->unk24->unk2C->unkC = 30.0f;
         (*(struct demo19Cut0Task0Thread0Act7CameraWait_Struct1 **)&D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1800;
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye((-127.199997f), -2.5f, 42.0f);
         D_8038BD88((-121.699997f), 9.10000038f, 31.6f);
-        func_801CC470(0, 0x02A80037, 0, 1, 1.0f);
+        demoMotionSet(0, 0x02A80037, 0, 1, 1.0f);
         return 8;
     }
     return 7;

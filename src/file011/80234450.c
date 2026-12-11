@@ -8,11 +8,11 @@ extern s32 D_8024086C;
 extern s32 D_80240870;
 extern s32 gobjCreateChild();
 extern s32 itemMenuIsUnloaded(void);
-extern s32 func_80226980(u8);
-extern s32 func_80235D48();
-extern s32 func_80235EB4();
+extern s32 battleGaugePowerLow(u8);
+extern s32 battleCmdMoveCursor();
+extern s32 battleCmdMoveCursorEnabled();
 extern s32 func_8023639C(void *arg0);
-extern s32 func_80236A48();
+extern s32 battleCmdItemReloadFiles();
 extern s32 func_80236C9C(void);
 extern s8 D_801BCC21;
 extern s8 D_8023E3A4;
@@ -41,7 +41,7 @@ extern u8 D_8038CD70[];
 extern u8 D_8038CE18[];
 extern u8 D_8038CEC0[];
 extern u8 gobjCollectDobjs();
-extern u8 func_802362B8(void *arg0);
+extern u8 battleCmdPageEntryCount(void *arg0);
 #define battleCmdFreeComboMenu battleCmdFreeComboMenu__decl
 extern u8 battleCmdFreeComboMenu[];
 extern void gobjSetMidProc();
@@ -58,13 +58,13 @@ extern s32 dobjCreateFillRect(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8)
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern s32 gobjDestroyDobjs(void *);
 extern void msgClearLines();
-extern void func_80235AD4(s32);
-extern void func_80235AF8(s32);
-extern void func_80235B1C(s32);
-extern void func_80235FF8(void *, s32 *, s32);
-extern void func_80236408();
-extern void func_802364E8(void *, s32);
-extern void func_80236BC8(s32);
+extern void battleCmdPanelColorSelected(s32);
+extern void battleCmdPanelColorNormal(s32);
+extern void battleCmdPanelColorMarked(s32);
+extern void battleCmdSlideCursorPanel(void *, s32 *, s32);
+extern void battleCmdBuildTopRow();
+extern void battleCmdBuildAttackMenu(void *, s32);
+extern void battleSetOutsideItemScreen(s32);
 extern void battleCmdTopMenu();
 extern void battleCmdItemMenu();
 extern void battleCmdItemScreenWait();
@@ -86,26 +86,26 @@ extern void battleCmdComboSlotChosen();
 extern void battleCmdDecide();
 extern void battleCmdCancel();
 extern void battleCmdCButtonMenu(void *, s32);
-extern void func_80376CCC();
+extern void battleSetItemCommand();
 
 
-typedef struct func_80234450_Struct {
+typedef struct battleCmdEnableAllEntries_Struct {
     u8 pad[0x8];
     u8 unk8;
     u8 pad2[0x3];
-} func_80234450_Struct;
+} battleCmdEnableAllEntries_Struct;
 
-void func_80234450(void) {
-    func_80234450_Struct *base;
+void battleCmdEnableAllEntries(void) {
+    battleCmdEnableAllEntries_Struct *base;
     s32 var_v0;
 
-    base = (func_80234450_Struct *)D_802407E8;
+    base = (battleCmdEnableAllEntries_Struct *)D_802407E8;
     for (var_v0 = 0; var_v0 < 5; var_v0 = (var_v0 + 1) & 0xFF) {
         base[var_v0].unk8 = 1;
     }
 }
 
-#define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__func_8023448C
+#define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdCreatePanelSprite
 extern void (*D_80216D10[])(void *, s32);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
@@ -118,7 +118,7 @@ typedef struct battleCmdTopMenuInit_Struct {
 } battleCmdTopMenuInit_Struct;
 
 
-s32 func_8023448C(void *obj, s32 *list, u8 kind, s16 x, s16 y, u8 arg5, u8 arg6) {
+s32 battleCmdCreatePanelSprite(void *obj, s32 *list, u8 kind, s16 x, s16 y, u8 arg5, u8 arg6) {
     s8 sp3F;
     u8 sp3E;
 
@@ -136,7 +136,7 @@ s32 func_8023448C(void *obj, s32 *list, u8 kind, s16 x, s16 y, u8 arg5, u8 arg6)
 
 
 
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5) {
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5) {
     s8 sp3F;
     u8 sp3E;
 
@@ -152,7 +152,7 @@ void func_80234664(void) {
 }
 
 
-struct func_8023466C_Struct {
+struct battleCmdDefenseDirHighlight_Struct {
     u8 pad[0xA3];
     s8 unkA3;
     u8 unkA4;
@@ -160,7 +160,7 @@ struct func_8023466C_Struct {
 };
 
 
-void func_8023466C(struct func_8023466C_Struct *arg0, s32 *arg1) {
+void battleCmdDefenseDirHighlight(struct battleCmdDefenseDirHighlight_Struct *arg0, s32 *arg1) {
     s8 var_s0;
 
     var_s0 = 0;
@@ -177,30 +177,30 @@ void func_8023466C(struct func_8023466C_Struct *arg0, s32 *arg1) {
 }
 
 
-typedef struct func_80234724_StructNode {
+typedef struct battleCmdUpdatePageArrows_StructNode {
     u8 pad[0x22];
     u8 unk22;
-} func_80234724_StructNode;
+} battleCmdUpdatePageArrows_StructNode;
 
-typedef struct func_80234724_StructPair {
-    func_80234724_StructNode *unk0;
-    func_80234724_StructNode *unk4;
-} func_80234724_StructPair;
+typedef struct battleCmdUpdatePageArrows_StructPair {
+    battleCmdUpdatePageArrows_StructNode *unk0;
+    battleCmdUpdatePageArrows_StructNode *unk4;
+} battleCmdUpdatePageArrows_StructPair;
 
-typedef struct func_80234724_StructState {
+typedef struct battleCmdUpdatePageArrows_StructState {
     u8 pad[0xA0];
     s8 unkA0;
     s8 unkA1;
     s8 unkA2;
-} func_80234724_StructState;
+} battleCmdUpdatePageArrows_StructState;
 
-void func_80234724(arg0, arg1, arg2)
+void battleCmdUpdatePageArrows(arg0, arg1, arg2)
 struct battleCmdComboSlotSelect_Struct *arg0;
 s32 arg1;
 s8 arg2;
 {
-    func_80234724_StructPair *pair = (func_80234724_StructPair *)arg1;
-    func_80234724_StructState *state = (func_80234724_StructState *)arg0;
+    battleCmdUpdatePageArrows_StructPair *pair = (battleCmdUpdatePageArrows_StructPair *)arg1;
+    battleCmdUpdatePageArrows_StructState *state = (battleCmdUpdatePageArrows_StructState *)arg0;
 
     if (state->unkA2 != 0) {
         pair->unk4->unk22 = 0;
@@ -242,17 +242,17 @@ end:
 
 
 
-typedef struct func_80234828_Struct0 {
+typedef struct battleCmdTopMenuColorEntries_Struct0 {
     u8 pad0[0xA9];
     u8 unkA9;
-} func_80234828_Struct0;
+} battleCmdTopMenuColorEntries_Struct0;
 
-typedef struct func_80234828_Struct1 {
+typedef struct battleCmdTopMenuColorEntries_Struct1 {
     s32 unk0;
     s32 unk4;
-} func_80234828_Struct1;
+} battleCmdTopMenuColorEntries_Struct1;
 
-void func_80234828(func_80234828_Struct0 *arg0, func_80234828_Struct1 *arg1) {
+void battleCmdTopMenuColorEntries(battleCmdTopMenuColorEntries_Struct0 *arg0, battleCmdTopMenuColorEntries_Struct1 *arg1) {
     if (arg0->unkA9 & 1) {
         dobjSetPaletteColors(arg1->unk4, 1, 3);
     } else {
@@ -266,25 +266,25 @@ void func_80234828(func_80234828_Struct0 *arg0, func_80234828_Struct1 *arg1) {
 }
 
 
-struct func_802348C8_StructPart {
+struct battleCmdPlaceArrowPair_StructPart {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 };
 
-struct func_802348C8_StructNode {
+struct battleCmdPlaceArrowPair_StructNode {
     u8 pad0[0x30];
-    struct func_802348C8_StructPart *unk30;
+    struct battleCmdPlaceArrowPair_StructPart *unk30;
 };
 
-struct func_802348C8_StructArg {
-    struct func_802348C8_StructNode *unk0;
-    struct func_802348C8_StructNode *unk4;
+struct battleCmdPlaceArrowPair_StructArg {
+    struct battleCmdPlaceArrowPair_StructNode *unk0;
+    struct battleCmdPlaceArrowPair_StructNode *unk4;
 };
 
-void func_802348C8(struct func_802348C8_StructArg *arg0, s16 arg1, s16 arg2) {
-    struct func_802348C8_StructPart *temp_v0;
-    struct func_802348C8_StructPart *temp_v1;
+void battleCmdPlaceArrowPair(struct battleCmdPlaceArrowPair_StructArg *arg0, s16 arg1, s16 arg2) {
+    struct battleCmdPlaceArrowPair_StructPart *temp_v0;
+    struct battleCmdPlaceArrowPair_StructPart *temp_v1;
 
     temp_v0 = arg0->unk0->unk30;
     temp_v0->unk0 = (arg1 - (temp_v0->unk4 / 2)) + 0xA0;
@@ -302,42 +302,42 @@ const u8 D_80240530[0x10] =
 const u8 D_80240540[0x10] =
     "SET\241\270COMBO\241\2702\000\000";
 
-#define D_80240530 D_80240530__func_80234934
-#define D_80240540 D_80240540__func_80234934
-#define battleComboCanUse battleComboCanUse__func_80234934
-#define battleComboIconString battleComboIconString__func_80234934
-#define func_8037F58C func_8037F58C__func_80234934
+#define D_80240530 D_80240530__battleCmdBuildComboEntries
+#define D_80240540 D_80240540__battleCmdBuildComboEntries
+#define battleComboCanUse battleComboCanUse__battleCmdBuildComboEntries
+#define battleComboIconString battleComboIconString__battleCmdBuildComboEntries
+#define battleSetFreeComboLength battleSetFreeComboLength__battleCmdBuildComboEntries
 extern void (*D_80216D10[])(void *, s32);
 
-typedef struct func_80234934_Ent {
+typedef struct battleCmdBuildComboEntries_Ent {
     s16 unk0;
     s16 unk2;
     void *unk4;
     u8 unk8;
     u8 pad[3];
-} func_80234934_Ent;
+} battleCmdBuildComboEntries_Ent;
 
-typedef struct func_80234934_Obj {
+typedef struct battleCmdBuildComboEntries_Obj {
     u8 pad[0x98];
     s32 unk98;
     u8 pad2[0x6];
     s8 unkA2;
     s8 unkA3;
-} func_80234934_Obj;
+} battleCmdBuildComboEntries_Obj;
 
-typedef struct func_80234934_Tgt {
+typedef struct battleCmdBuildComboEntries_Tgt {
     u8 pad[0x22];
     u8 unk22;
-} func_80234934_Tgt;
+} battleCmdBuildComboEntries_Tgt;
 extern u8 battleComboCanUse(s32, u8);
 extern void *battleComboIconString(u8, s32);
-extern void func_8037F58C(s32);
+extern void battleSetFreeComboLength(s32);
 extern const u8 D_80240530[];
 extern const u8 D_80240540[];
 
-#define E ((func_80234934_Ent *)D_802407E8 + i)
+#define E ((battleCmdBuildComboEntries_Ent *)D_802407E8 + i)
 
-void func_80234934(func_80234934_Obj *arg0, func_80234934_Tgt **arg1) {
+void battleCmdBuildComboEntries(battleCmdBuildComboEntries_Obj *arg0, battleCmdBuildComboEntries_Tgt **arg1) {
     s16 sp76;
     s32 x;
     s16 y;
@@ -346,7 +346,7 @@ void func_80234934(func_80234934_Obj *arg0, func_80234934_Tgt **arg1) {
     s32 h;
 
     h = arg0->unk98;
-    func_8037F58C(h);
+    battleSetFreeComboLength(h);
     for (i = 0; i < arg0->unkA3; i++) {
         E->unk8 = battleComboCanUse(h, i);
         if (i == 0) {
@@ -370,99 +370,99 @@ void func_80234934(func_80234934_Obj *arg0, func_80234934_Tgt **arg1) {
 #undef D_80240540
 #undef battleComboCanUse
 #undef battleComboIconString
-#undef func_8037F58C
+#undef battleSetFreeComboLength
 
-#define func_80235394_Struct func_80235394_Struct__func_80234AFC
-#define func_8023A1D4 func_8023A1D4__func_80234AFC
+#define battleCmdSlideWindow_Struct battleCmdSlideWindow_Struct__battleCmdBuildListEntries
+#define battleCmdStrLen battleCmdStrLen__battleCmdBuildListEntries
 #ifndef ARG0_80235394
 #endif
-typedef struct func_80235394_Struct {
+typedef struct battleCmdSlideWindow_Struct {
     u8 pad0[0xA2];
     s8 unkA2;
     s8 unkA3;
     s8 unkA4;
-} func_80235394_Struct;
-#define ARG0_80235394 ((func_80235394_Struct *)arg0)
-extern s32 func_8023A1D4(u8 *arg0);
+} battleCmdSlideWindow_Struct;
+#define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
+extern s32 battleCmdStrLen(u8 *arg0);
 
-typedef struct func_80234AFC_Item {
+typedef struct battleCmdBuildListEntries_Item {
     u8 unk0;
     u8 pad[3];
     s32 ***unk4;
-} func_80234AFC_Item;
-typedef struct func_80234AFC_Ent {
+} battleCmdBuildListEntries_Item;
+typedef struct battleCmdBuildListEntries_Ent {
     s16 unk0;
     s16 unk2;
     s32 unk4;
     u8 unk8;
     u8 pad[3];
-} func_80234AFC_Ent;
-typedef struct func_80234AFC_Obj {
+} battleCmdBuildListEntries_Ent;
+typedef struct battleCmdBuildListEntries_Obj {
     u8 pad[0xA1];
     s8 unkA1;
     s8 unkA2;
     s8 unkA3;
     u8 pad2[0xC];
     u8 *unkB0;
-} func_80234AFC_Obj;
-typedef struct func_80234AFC_Tgt {
+} battleCmdBuildListEntries_Obj;
+typedef struct battleCmdBuildListEntries_Tgt {
     u8 pad[0x22];
     u8 unk22;
-} func_80234AFC_Tgt;
+} battleCmdBuildListEntries_Tgt;
 
-#define FUNC_80234AFC_E ((func_80234AFC_Ent *)D_802407E8 + i)
+#define FUNC_80234AFC_E ((battleCmdBuildListEntries_Ent *)D_802407E8 + i)
 
 #undef ARG0_80235394
 #undef FUNC_80234AFC_E
-#undef func_80235394_Struct
-#undef func_8023A1D4
-#define func_80234AFC_Ent func_80234AFC_Ent__func_80234AFC_f1d29dde
-#define func_80234AFC_Item func_80234AFC_Item__func_80234AFC_f1d29dde
-#define func_80234AFC_Obj func_80234AFC_Obj__func_80234AFC_f1d29dde
-#define func_80234AFC_Tgt func_80234AFC_Tgt__func_80234AFC_f1d29dde
-#define func_80235394_Struct func_80235394_Struct__func_80234AFC_f1d29dde
-#define func_8023A1D4 func_8023A1D4__func_80234AFC_f1d29dde
-#define ARG0_80235394 ((func_80235394_Struct *)arg0)
+#undef battleCmdSlideWindow_Struct
+#undef battleCmdStrLen
+#define battleCmdBuildListEntries_Ent battleCmdBuildListEntries_Ent__battleCmdBuildListEntries_f1d29dde
+#define battleCmdBuildListEntries_Item battleCmdBuildListEntries_Item__battleCmdBuildListEntries_f1d29dde
+#define battleCmdBuildListEntries_Obj battleCmdBuildListEntries_Obj__battleCmdBuildListEntries_f1d29dde
+#define battleCmdBuildListEntries_Tgt battleCmdBuildListEntries_Tgt__battleCmdBuildListEntries_f1d29dde
+#define battleCmdSlideWindow_Struct battleCmdSlideWindow_Struct__battleCmdBuildListEntries_f1d29dde
+#define battleCmdStrLen battleCmdStrLen__battleCmdBuildListEntries_f1d29dde
+#define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
 #ifndef ARG0_80235394
 #endif
-typedef struct func_80235394_Struct {
+typedef struct battleCmdSlideWindow_Struct {
     u8 pad0[0xA2];
     s8 unkA2;
     s8 unkA3;
     s8 unkA4;
-} func_80235394_Struct;
-#define ARG0_80235394 ((func_80235394_Struct *)arg0)
-typedef struct func_80234AFC_Obj {
+} battleCmdSlideWindow_Struct;
+#define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
+typedef struct battleCmdBuildListEntries_Obj {
     u8 pad[0xA1];
     s8 unkA1;
     s8 unkA2;
     s8 unkA3;
     u8 pad2[0xC];
     u8 *unkB0;
-} func_80234AFC_Obj;
-typedef struct func_80234AFC_Tgt {
+} battleCmdBuildListEntries_Obj;
+typedef struct battleCmdBuildListEntries_Tgt {
     u8 pad[0x22];
     u8 unk22;
-} func_80234AFC_Tgt;
-s32 func_8023A1D4(u8 *arg0);
+} battleCmdBuildListEntries_Tgt;
+s32 battleCmdStrLen(u8 *arg0);
 
 
-typedef struct func_80234AFC_Item {
+typedef struct battleCmdBuildListEntries_Item {
     u8 unk0;
     u8 pad[3];
     s32 ***unk4;
-} func_80234AFC_Item;
-typedef struct func_80234AFC_Ent {
+} battleCmdBuildListEntries_Item;
+typedef struct battleCmdBuildListEntries_Ent {
     s16 unk0;
     s16 unk2;
     s32 unk4;
     u8 unk8;
     u8 pad[3];
-} func_80234AFC_Ent;
+} battleCmdBuildListEntries_Ent;
 
-#define FUNC_80234AFC_E ((func_80234AFC_Ent *)D_802407E8 + i)
+#define FUNC_80234AFC_E ((battleCmdBuildListEntries_Ent *)D_802407E8 + i)
 
-void func_80234AFC(func_80234AFC_Obj *arg0, func_80234AFC_Tgt **arg1) {
+void battleCmdBuildListEntries(battleCmdBuildListEntries_Obj *arg0, battleCmdBuildListEntries_Tgt **arg1) {
     s8 h;
     s8 r;
     s8 sp7D;
@@ -470,17 +470,17 @@ void func_80234AFC(func_80234AFC_Obj *arg0, func_80234AFC_Tgt **arg1) {
     u8 k;
     s16 y;
     s32 x;
-    func_80234AFC_Item *base;
-    func_80234AFC_Item *it;
+    battleCmdBuildListEntries_Item *base;
+    battleCmdBuildListEntries_Item *it;
 
     sp7D = 0;
-    base = (func_80234AFC_Item *)(arg0->unkB0 + 4);
+    base = (battleCmdBuildListEntries_Item *)(arg0->unkB0 + 4);
     for (i = 0; i < arg0->unkA3; i++) {
         k = arg0->unkA1 * 5 + i - 5;
-        it = (func_80234AFC_Item *)((u8 *)base + (k << 3));
+        it = (battleCmdBuildListEntries_Item *)((u8 *)base + (k << 3));
         FUNC_80234AFC_E->unk4 = (s32)**it->unk4;
         FUNC_80234AFC_E->unk8 = it->unk0;
-        h = func_8023A1D4((u8 *)**it->unk4) / 2;
+        h = battleCmdStrLen((u8 *)**it->unk4) / 2;
         x = (s16)(arg0->unkA2 * -0x118 + 0xA0);
         y = arg0->unkA3 * -9 + i * 0x12 + 0x85;
         r = gobjCollectDobjs(arg0);
@@ -492,20 +492,20 @@ void func_80234AFC(func_80234AFC_Obj *arg0, func_80234AFC_Tgt **arg1) {
 }
 #undef FUNC_80234AFC_E
 #undef ARG0_80235394
-#undef func_80234AFC_Ent
-#undef func_80234AFC_Item
-#undef func_80234AFC_Obj
-#undef func_80234AFC_Tgt
-#undef func_80235394_Struct
-#undef func_8023A1D4
-#define ARG0_80235394 ((func_80235394_Struct *)arg0)
-#define FUNC_80234AFC_E ((func_80234AFC_Ent *)D_802407E8 + i)
-#define func_80235394_Struct func_80235394_Struct__func_80234AFC
-#define func_8023A1D4 func_8023A1D4__func_80234AFC
+#undef battleCmdBuildListEntries_Ent
+#undef battleCmdBuildListEntries_Item
+#undef battleCmdBuildListEntries_Obj
+#undef battleCmdBuildListEntries_Tgt
+#undef battleCmdSlideWindow_Struct
+#undef battleCmdStrLen
+#define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
+#define FUNC_80234AFC_E ((battleCmdBuildListEntries_Ent *)D_802407E8 + i)
+#define battleCmdSlideWindow_Struct battleCmdSlideWindow_Struct__battleCmdBuildListEntries
+#define battleCmdStrLen battleCmdStrLen__battleCmdBuildListEntries
 #undef FUNC_80234AFC_E
 #undef ARG0_80235394
-#undef func_80235394_Struct
-#undef func_8023A1D4
+#undef battleCmdSlideWindow_Struct
+#undef battleCmdStrLen
 
 
 struct battleCmdTopMenuInit_Struct;
@@ -564,23 +564,23 @@ s32 battleCmdAvailability(struct battleCmdTopMenuInit_Struct *arg0) {
 #undef battleCmdTopMenuInit_Struct
 
 
-struct func_80234D2C_StructPart {
+struct battleCmdIsPowerFull_StructPart {
     u8 pad[4];
     s16 unk4;
     s16 unk6;
 };
 
-struct func_80234D2C_StructArg {
+struct battleCmdIsPowerFull_StructArg {
     u8 pad0[0x98];
-    struct func_80234D2C_StructPart *unk98;
+    struct battleCmdIsPowerFull_StructPart *unk98;
     u8 pad1[0x5];
     s8 unkA1;
     u8 pad2[0x7];
     u8 unkA9;
 };
 
-s32 func_80234D2C(struct func_80234D2C_StructArg *arg0) {
-    struct func_80234D2C_StructPart *temp_v0;
+s32 battleCmdIsPowerFull(struct battleCmdIsPowerFull_StructArg *arg0) {
+    struct battleCmdIsPowerFull_StructPart *temp_v0;
 
     temp_v0 = arg0->unk98;
     if ((temp_v0->unk6 == temp_v0->unk4) && (arg0->unkA1 >= 0) && (arg0->unkA9 & 1)) {
@@ -590,17 +590,17 @@ s32 func_80234D2C(struct func_80234D2C_StructArg *arg0) {
 }
 
 
-typedef struct func_80234D70_Struct {
+typedef struct battleCmdGreyUnavailablePanels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234D70_Struct;
+} battleCmdGreyUnavailablePanels_Struct;
 
-typedef struct func_80234D70_Struct2 {
+typedef struct battleCmdGreyUnavailablePanels_Struct2 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234D70_Struct2;
+} battleCmdGreyUnavailablePanels_Struct2;
 
-void func_80234D70(func_80234D70_Struct *arg0, func_80234D70_Struct2 *arg1) {
+void battleCmdGreyUnavailablePanels(battleCmdGreyUnavailablePanels_Struct *arg0, battleCmdGreyUnavailablePanels_Struct2 *arg1) {
     s32 var_v0;
 
     var_v0 = arg0->unkA9;
@@ -615,17 +615,17 @@ void func_80234D70(func_80234D70_Struct *arg0, func_80234D70_Struct2 *arg1) {
 
 
 
-typedef struct func_80234DD4_Struct {
+typedef struct battleCmdGreyUnavailableLabels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234DD4_Struct;
+} battleCmdGreyUnavailableLabels_Struct;
 
-typedef struct func_80234DD4_Struct1 {
+typedef struct battleCmdGreyUnavailableLabels_Struct1 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234DD4_Struct1;
+} battleCmdGreyUnavailableLabels_Struct1;
 
-void func_80234DD4(func_80234DD4_Struct *arg0, func_80234DD4_Struct1 *arg1) {
+void battleCmdGreyUnavailableLabels(battleCmdGreyUnavailableLabels_Struct *arg0, battleCmdGreyUnavailableLabels_Struct1 *arg1) {
     s32 var_v0;
 
     var_v0 = arg0->unkA9;
@@ -639,18 +639,18 @@ void func_80234DD4(func_80234DD4_Struct *arg0, func_80234DD4_Struct1 *arg1) {
 }
 
 
-struct func_80234E30_Struct {
+struct battleCmdGreyDisabledEntries_Struct {
     u8 pad[0xA3];
     s8 unkA3;
 };
 
-struct func_80234E30_Node {
+struct battleCmdGreyDisabledEntries_Node {
     u8 pad[0x10];
-    struct func_80234E30_Node *unk10;
+    struct battleCmdGreyDisabledEntries_Node *unk10;
 };
 
 
-void func_80234E30(struct func_80234E30_Struct *arg0, struct func_80234E30_Node *arg1) {
+void battleCmdGreyDisabledEntries(struct battleCmdGreyDisabledEntries_Struct *arg0, struct battleCmdGreyDisabledEntries_Node *arg1) {
     s32 var_s0;
     s8 var_v0;
 
@@ -672,119 +672,119 @@ void func_80234E30(struct func_80234E30_Struct *arg0, struct func_80234E30_Node 
 void func_80234ECC(void) {
 }
 
-#define D_8023448C D_8023448C__func_80234ED4
-#define D_802345B0 D_802345B0__func_80234ED4
-#define D_8023E400 D_8023E400__func_80234ED4
-#define D_80240864 D_80240864__func_80234ED4
-#define D_80240868 D_80240868__func_80234ED4
-#define func_80234450 func_80234450__func_80234ED4
-#define func_802348C8 func_802348C8__func_80234ED4
-#define func_802348C8_StructArg func_802348C8_StructArg__func_80234ED4
-#define func_802348C8_StructNode func_802348C8_StructNode__func_80234ED4
-#define func_802348C8_StructPart func_802348C8_StructPart__func_80234ED4
-#define func_80234934 func_80234934__func_80234ED4
-#define func_80234934_Obj func_80234934_Obj__func_80234ED4
-#define func_80234934_Tgt func_80234934_Tgt__func_80234ED4
-#define func_80234AFC func_80234AFC__func_80234ED4
-#define func_80234AFC_Obj func_80234AFC_Obj__func_80234ED4
-#define func_80234AFC_Tgt func_80234AFC_Tgt__func_80234ED4
-#define func_80234D70 func_80234D70__func_80234ED4
-#define func_80234D70_Struct func_80234D70_Struct__func_80234ED4
-#define func_80234D70_Struct2 func_80234D70_Struct2__func_80234ED4
-#define func_80234DD4 func_80234DD4__func_80234ED4
-#define func_80234DD4_Struct func_80234DD4_Struct__func_80234ED4
-#define func_80234DD4_Struct1 func_80234DD4_Struct1__func_80234ED4
-#define func_80234E30 func_80234E30__func_80234ED4
-#define func_80234E30_Node func_80234E30_Node__func_80234ED4
-#define func_80234E30_Struct func_80234E30_Struct__func_80234ED4
-#define func_80235FF8_P func_80235FF8_P__func_80234ED4
-#define func_80235FF8_S func_80235FF8_S__func_80234ED4
-#define func_80235FF8_StructP func_80235FF8_StructP__func_80234ED4
-#define func_80235FF8_StructS func_80235FF8_StructS__func_80234ED4
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_8023448C(void *, s32 *, s32, s16, s32, s32, s32);
-struct func_802348C8_StructPart {
+#define D_8023448C D_8023448C__battleCmdBuildWindow
+#define D_802345B0 D_802345B0__battleCmdBuildWindow
+#define D_8023E400 D_8023E400__battleCmdBuildWindow
+#define D_80240864 D_80240864__battleCmdBuildWindow
+#define D_80240868 D_80240868__battleCmdBuildWindow
+#define battleCmdEnableAllEntries battleCmdEnableAllEntries__battleCmdBuildWindow
+#define battleCmdPlaceArrowPair battleCmdPlaceArrowPair__battleCmdBuildWindow
+#define battleCmdPlaceArrowPair_StructArg battleCmdPlaceArrowPair_StructArg__battleCmdBuildWindow
+#define battleCmdPlaceArrowPair_StructNode battleCmdPlaceArrowPair_StructNode__battleCmdBuildWindow
+#define battleCmdPlaceArrowPair_StructPart battleCmdPlaceArrowPair_StructPart__battleCmdBuildWindow
+#define battleCmdBuildComboEntries battleCmdBuildComboEntries__battleCmdBuildWindow
+#define battleCmdBuildComboEntries_Obj battleCmdBuildComboEntries_Obj__battleCmdBuildWindow
+#define battleCmdBuildComboEntries_Tgt battleCmdBuildComboEntries_Tgt__battleCmdBuildWindow
+#define battleCmdBuildListEntries battleCmdBuildListEntries__battleCmdBuildWindow
+#define battleCmdBuildListEntries_Obj battleCmdBuildListEntries_Obj__battleCmdBuildWindow
+#define battleCmdBuildListEntries_Tgt battleCmdBuildListEntries_Tgt__battleCmdBuildWindow
+#define battleCmdGreyUnavailablePanels battleCmdGreyUnavailablePanels__battleCmdBuildWindow
+#define battleCmdGreyUnavailablePanels_Struct battleCmdGreyUnavailablePanels_Struct__battleCmdBuildWindow
+#define battleCmdGreyUnavailablePanels_Struct2 battleCmdGreyUnavailablePanels_Struct2__battleCmdBuildWindow
+#define battleCmdGreyUnavailableLabels battleCmdGreyUnavailableLabels__battleCmdBuildWindow
+#define battleCmdGreyUnavailableLabels_Struct battleCmdGreyUnavailableLabels_Struct__battleCmdBuildWindow
+#define battleCmdGreyUnavailableLabels_Struct1 battleCmdGreyUnavailableLabels_Struct1__battleCmdBuildWindow
+#define battleCmdGreyDisabledEntries battleCmdGreyDisabledEntries__battleCmdBuildWindow
+#define battleCmdGreyDisabledEntries_Node battleCmdGreyDisabledEntries_Node__battleCmdBuildWindow
+#define battleCmdGreyDisabledEntries_Struct battleCmdGreyDisabledEntries_Struct__battleCmdBuildWindow
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdBuildWindow
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdBuildWindow
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdBuildWindow
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdBuildWindow
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_8023448C(void *, s32 *, s32, s16, s32, s32, s32);
+struct battleCmdPlaceArrowPair_StructPart {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 };
-struct func_802348C8_StructNode {
+struct battleCmdPlaceArrowPair_StructNode {
     u8 pad0[0x30];
-    struct func_802348C8_StructPart *unk30;
+    struct battleCmdPlaceArrowPair_StructPart *unk30;
 };
-extern struct func_802348C8_StructNode **D_80240864;
-extern struct func_802348C8_StructNode **D_80240868;
-void func_80234450(void);
-struct func_802348C8_StructArg {
-    struct func_802348C8_StructNode *unk0;
-    struct func_802348C8_StructNode *unk4;
+extern struct battleCmdPlaceArrowPair_StructNode **D_80240864;
+extern struct battleCmdPlaceArrowPair_StructNode **D_80240868;
+void battleCmdEnableAllEntries(void);
+struct battleCmdPlaceArrowPair_StructArg {
+    struct battleCmdPlaceArrowPair_StructNode *unk0;
+    struct battleCmdPlaceArrowPair_StructNode *unk4;
 };
-void func_802348C8(struct func_802348C8_StructArg *arg0, s16 arg1, s16 arg2);
-typedef struct func_80234934_Obj {
+void battleCmdPlaceArrowPair(struct battleCmdPlaceArrowPair_StructArg *arg0, s16 arg1, s16 arg2);
+typedef struct battleCmdBuildComboEntries_Obj {
     u8 pad[0x98];
     s32 unk98;
     u8 pad2[0x6];
     s8 unkA2;
     s8 unkA3;
-} func_80234934_Obj;
-typedef struct func_80234934_Tgt {
+} battleCmdBuildComboEntries_Obj;
+typedef struct battleCmdBuildComboEntries_Tgt {
     u8 pad[0x22];
     u8 unk22;
-} func_80234934_Tgt;
-void func_80234934(func_80234934_Obj *arg0, func_80234934_Tgt **arg1);
-typedef struct func_80234AFC_Obj {
+} battleCmdBuildComboEntries_Tgt;
+void battleCmdBuildComboEntries(battleCmdBuildComboEntries_Obj *arg0, battleCmdBuildComboEntries_Tgt **arg1);
+typedef struct battleCmdBuildListEntries_Obj {
     u8 pad[0xA1];
     s8 unkA1;
     s8 unkA2;
     s8 unkA3;
     u8 pad2[0xC];
     u8 *unkB0;
-} func_80234AFC_Obj;
-typedef struct func_80234AFC_Tgt {
+} battleCmdBuildListEntries_Obj;
+typedef struct battleCmdBuildListEntries_Tgt {
     u8 pad[0x22];
     u8 unk22;
-} func_80234AFC_Tgt;
-void func_80234AFC(func_80234AFC_Obj *arg0, func_80234AFC_Tgt **arg1);
-typedef struct func_80234D70_Struct {
+} battleCmdBuildListEntries_Tgt;
+void battleCmdBuildListEntries(battleCmdBuildListEntries_Obj *arg0, battleCmdBuildListEntries_Tgt **arg1);
+typedef struct battleCmdGreyUnavailablePanels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234D70_Struct;
-typedef struct func_80234D70_Struct2 {
+} battleCmdGreyUnavailablePanels_Struct;
+typedef struct battleCmdGreyUnavailablePanels_Struct2 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234D70_Struct2;
-void func_80234D70(func_80234D70_Struct *arg0, func_80234D70_Struct2 *arg1);
-typedef struct func_80234DD4_Struct {
+} battleCmdGreyUnavailablePanels_Struct2;
+void battleCmdGreyUnavailablePanels(battleCmdGreyUnavailablePanels_Struct *arg0, battleCmdGreyUnavailablePanels_Struct2 *arg1);
+typedef struct battleCmdGreyUnavailableLabels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234DD4_Struct;
-typedef struct func_80234DD4_Struct1 {
+} battleCmdGreyUnavailableLabels_Struct;
+typedef struct battleCmdGreyUnavailableLabels_Struct1 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234DD4_Struct1;
-void func_80234DD4(func_80234DD4_Struct *arg0, func_80234DD4_Struct1 *arg1);
-struct func_80234E30_Node {
+} battleCmdGreyUnavailableLabels_Struct1;
+void battleCmdGreyUnavailableLabels(battleCmdGreyUnavailableLabels_Struct *arg0, battleCmdGreyUnavailableLabels_Struct1 *arg1);
+struct battleCmdGreyDisabledEntries_Node {
     u8 pad[0x10];
-    struct func_80234E30_Node *unk10;
+    struct battleCmdGreyDisabledEntries_Node *unk10;
 };
-struct func_80234E30_Struct {
+struct battleCmdGreyDisabledEntries_Struct {
     u8 pad[0xA3];
     s8 unkA3;
 };
-void func_80234E30(struct func_80234E30_Struct *arg0, struct func_80234E30_Node *arg1);
+void battleCmdGreyDisabledEntries(struct battleCmdGreyDisabledEntries_Struct *arg0, struct battleCmdGreyDisabledEntries_Node *arg1);
 
 
-typedef struct func_80234ED4_Struct {
+typedef struct battleCmdBuildWindow_Struct {
     u8 pad[0xA2];
     s8 unkA2;
     s8 unkA3;
-} func_80234ED4_Struct;
+} battleCmdBuildWindow_Struct;
 
 extern u8 D_8023E400[];
 extern s32 D_802345B0(s32, s32 *, u8, s16, s16, u8);
 
-void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 arg4) {
+void battleCmdBuildWindow(battleCmdBuildWindow_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 arg4) {
     s8 i;
     s8 sp5E;
     s8 sp5D;
@@ -793,7 +793,7 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
 
     x = arg0->unkA2 * -0x118;
     y = (arg0->unkA3 * -9) + 9;
-    func_80234450();
+    battleCmdEnableAllEntries();
     sp5E = gobjCollectDobjs(arg0);
     switch (arg4) {
     case 1:
@@ -802,20 +802,20 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x + i * 0x8C, 0, 1, 7);
         }
-        func_80234D70((void *)arg0, (void *)arg1[sp5D]);
+        battleCmdGreyUnavailablePanels((void *)arg0, (void *)arg1[sp5D]);
         sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_802345B0(arg0, arg1, arg2[i], x + i * 0x8C, 0, 1);
         }
-        func_80234DD4((void *)arg0, (void *)arg1[sp5D]);
+        battleCmdGreyUnavailableLabels((void *)arg0, (void *)arg1[sp5D]);
         break;
     case 2:
         sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x, y + i * 0x12, 8, 9);
         }
-        func_80234AFC((void *)arg0, (void *)arg1);
-        func_80234E30((void *)arg0, (void *)arg1[sp5D]);
+        battleCmdBuildListEntries((void *)arg0, (void *)arg1);
+        battleCmdGreyDisabledEntries((void *)arg0, (void *)arg1[sp5D]);
         break;
     case 0:
         for (i = 0; i < arg0->unkA3; i++) {
@@ -830,51 +830,51 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x, y + i * 0x12, 8, 9);
         }
-        func_80234934((void *)arg0, (void *)arg1);
-        func_80234E30((void *)arg0, (void *)arg1[sp5D]);
+        battleCmdBuildComboEntries((void *)arg0, (void *)arg1);
+        battleCmdGreyDisabledEntries((void *)arg0, (void *)arg1[sp5D]);
         break;
     }
     D_80240864 = (void *)(sp5E + arg1);
     D_80240868 = (void *)((arg0->unkA3 + sp5E) + arg1);
     if (arg4 == 1) {
-        func_802348C8((void *)arg1, -0xB, 0xC);
+        battleCmdPlaceArrowPair((void *)arg1, -0xB, 0xC);
         return;
     }
     if (arg4 == 2 || arg4 == 3) {
-        func_802348C8((void *)arg1, -0x78, 0x78);
+        battleCmdPlaceArrowPair((void *)arg1, -0x78, 0x78);
         return;
     }
-    func_802348C8((void *)arg1, -0x50, 0x50);
+    battleCmdPlaceArrowPair((void *)arg1, -0x50, 0x50);
 }
 #undef D_8023448C
 #undef D_802345B0
 #undef D_8023E400
 #undef D_80240864
 #undef D_80240868
-#undef func_80234450
-#undef func_802348C8
-#undef func_802348C8_StructArg
-#undef func_802348C8_StructNode
-#undef func_802348C8_StructPart
-#undef func_80234934
-#undef func_80234934_Obj
-#undef func_80234934_Tgt
-#undef func_80234AFC
-#undef func_80234AFC_Obj
-#undef func_80234AFC_Tgt
-#undef func_80234D70
-#undef func_80234D70_Struct
-#undef func_80234D70_Struct2
-#undef func_80234DD4
-#undef func_80234DD4_Struct
-#undef func_80234DD4_Struct1
-#undef func_80234E30
-#undef func_80234E30_Node
-#undef func_80234E30_Struct
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdEnableAllEntries
+#undef battleCmdPlaceArrowPair
+#undef battleCmdPlaceArrowPair_StructArg
+#undef battleCmdPlaceArrowPair_StructNode
+#undef battleCmdPlaceArrowPair_StructPart
+#undef battleCmdBuildComboEntries
+#undef battleCmdBuildComboEntries_Obj
+#undef battleCmdBuildComboEntries_Tgt
+#undef battleCmdBuildListEntries
+#undef battleCmdBuildListEntries_Obj
+#undef battleCmdBuildListEntries_Tgt
+#undef battleCmdGreyUnavailablePanels
+#undef battleCmdGreyUnavailablePanels_Struct
+#undef battleCmdGreyUnavailablePanels_Struct2
+#undef battleCmdGreyUnavailableLabels
+#undef battleCmdGreyUnavailableLabels_Struct
+#undef battleCmdGreyUnavailableLabels_Struct1
+#undef battleCmdGreyDisabledEntries
+#undef battleCmdGreyDisabledEntries_Node
+#undef battleCmdGreyDisabledEntries_Struct
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 
 
 
@@ -887,26 +887,26 @@ const u8 D_80240550[0x8] =
 const u8 D_80240558[0x8] =
     "%a%m%s\000";
 
-typedef struct func_80235394_Entry {
+typedef struct battleCmdSlideWindow_Entry {
     s16 unk0;
     s16 unk2;
     s32 unk4;
-} func_80235394_Entry;
+} battleCmdSlideWindow_Entry;
 
-typedef struct func_80235394_Struct {
+typedef struct battleCmdSlideWindow_Struct {
     u8 pad0[0xA2];
     s8 unkA2;
     s8 unkA3;
     s8 unkA4;
-} func_80235394_Struct;
+} battleCmdSlideWindow_Struct;
 
-#define ARG0_80235394 ((func_80235394_Struct *)arg0)
+#define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
 
 struct battleCmdComboSlotSelect_Struct;
-extern struct func_802348C8_StructNode **D_80240864;
-extern struct func_802348C8_StructNode **D_80240868;
+extern struct battleCmdPlaceArrowPair_StructNode **D_80240864;
+extern struct battleCmdPlaceArrowPair_StructNode **D_80240868;
 
-void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2) {
+void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2) {
     s16 x;
     s16 b;
     s16 mid;
@@ -947,13 +947,13 @@ void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 a
     }
     stride = 12;
     for (i = 0; i < ARG0_80235394->unkA4; i++) {
-        ((struct func_802348C8_StructNode **)D_8024086C)[i]->unk30->unk0 += step;
-        ((struct func_802348C8_StructNode **)D_80240870)[i]->unk30->unk0 += step;
+        ((struct battleCmdPlaceArrowPair_StructNode **)D_8024086C)[i]->unk30->unk0 += step;
+        ((struct battleCmdPlaceArrowPair_StructNode **)D_80240870)[i]->unk30->unk0 += step;
         if ((u8)arg2 & 1) {
-            ((func_80235394_Entry *)(D_80240828 + i * stride))->unk0 += step;
-            func_8001B204((u8)(i + 5), ((func_80235394_Entry *)(D_80240828 + i * stride))->unk0 + 1000,
-                          ((func_80235394_Entry *)(D_80240828 + i * stride))->unk2, D_80240550, 0x82, 4,
-                          ((func_80235394_Entry *)(D_80240828 + i * stride))->unk4);
+            ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk0 += step;
+            func_8001B204((u8)(i + 5), ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk0 + 1000,
+                          ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk2, D_80240550, 0x82, 4,
+                          ((battleCmdSlideWindow_Entry *)(D_80240828 + i * stride))->unk4);
         }
     }
     i = 0;
@@ -970,14 +970,14 @@ void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 a
                 D_80240864[i]->unk30->unk0 = off - half + 160;
                 D_80240868[i]->unk30->unk0 = off - D_80240868[i]->unk30->unk4 / 2 + 160;
                 if ((u8)arg2 & 2) {
-                    ((func_80235394_Entry *)(D_802407E8 + i * stride))->unk0 = 160 - step;
+                    ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 = 160 - step;
                 }
             }
             if ((u8)arg2 & 2) {
-                ((func_80235394_Entry *)(D_802407E8 + i * stride))->unk0 += step;
-                func_8001B204((u8)i, ((func_80235394_Entry *)(D_802407E8 + i * stride))->unk0 + 1000,
-                              ((func_80235394_Entry *)(D_802407E8 + i * stride))->unk2, D_80240558, 0x82, 4,
-                              ((func_80235394_Entry *)(D_802407E8 + i * stride))->unk4);
+                ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 += step;
+                func_8001B204((u8)i, ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk0 + 1000,
+                              ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk2, D_80240558, 0x82, 4,
+                              ((battleCmdSlideWindow_Entry *)(D_802407E8 + i * stride))->unk4);
             }
             i++;
         } while (i < ARG0_80235394->unkA3);
@@ -996,14 +996,14 @@ const u8 D_80240568[0x8] =
 
 extern u8 D_801BBBF0[];
 
-struct func_802358A0_Struct {
+struct battleCmdHighlightEntries_Struct {
     u8 pad[0xA1];
     s8 unkA1;
     u8 pad2[2];
     s8 unkA4;
     s8 unkA5;
 };
-struct func_802358A0_Ent {
+struct battleCmdHighlightEntries_Ent {
     s16 unk0;
     s16 unk2;
     s32 unk4;
@@ -1011,34 +1011,34 @@ struct func_802358A0_Ent {
     u8 pad[3];
 };
 
-void func_802358A0(struct func_802358A0_Struct *arg0) {
+void battleCmdHighlightEntries(struct battleCmdHighlightEntries_Struct *arg0) {
     s8 i;
     s32 off;
-    struct func_802358A0_Ent *e;
-    struct func_802358A0_Ent *e2;
+    struct battleCmdHighlightEntries_Ent *e;
+    struct battleCmdHighlightEntries_Ent *e2;
 
     for (i = 0; i < arg0->unkA4; i++) {
         if (i == arg0->unkA5) {
             off = i * 4;
             dobjSetPaletteColor(*(s32 *)(D_80240870 + off), 1);
             dobjSetPaletteColors(*(s32 *)(D_8024086C + off), 1, 7);
-            if (func_80234D2C((void *)arg0) != 0) {
+            if (battleCmdIsPowerFull((void *)arg0) != 0) {
                 dobjPulseColors(*(s32 *)(D_8024086C + off), 0, *((u8 *)&D_801BBBF0 + 0x1030), 1, 0x1B, 7, 0x1B);
             }
             if (arg0->unkA1 > 0) {
-                e = (struct func_802358A0_Ent *)D_802407E8 + i;
+                e = (struct battleCmdHighlightEntries_Ent *)D_802407E8 + i;
                 func_8001B204(i & 0xFF, e->unk0 + 0x3E8, e->unk2, D_80240560, 0xFF, 4, e->unk4);
             }
         } else {
             off = i * 4;
-            e2 = (struct func_802358A0_Ent *)D_802407E8 + i;
+            e2 = (struct battleCmdHighlightEntries_Ent *)D_802407E8 + i;
             if (e2->unk8 == 0) {
                 dobjSetPaletteColors(*(s32 *)(D_8024086C + off), 2, 0xE);
             } else {
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + off), 2);
                 dobjSetPaletteColors(*(s32 *)(D_8024086C + off), 8, 9);
                 if (arg0->unkA1 > 0) {
-                    e2 = (struct func_802358A0_Ent *)D_802407E8 + i;
+                    e2 = (struct battleCmdHighlightEntries_Ent *)D_802407E8 + i;
                     func_8001B204(i & 0xFF, e2->unk0 + 0x3E8, e2->unk2, D_80240568, 0x82, 4, e2->unk4);
                 }
             }
@@ -1047,33 +1047,33 @@ void func_802358A0(struct func_802358A0_Struct *arg0) {
 }
 
 
-void func_80235AD4(s32 arg0) {
+void battleCmdPanelColorSelected(s32 arg0) {
     dobjSetPaletteColors(arg0, 1, 3);
 }
 
 
-void func_80235AF8(s32 arg0) {
+void battleCmdPanelColorNormal(s32 arg0) {
     dobjSetPaletteColors(arg0, 2, 4);
 }
 
 
-void func_80235B1C(s32 arg0) {
+void battleCmdPanelColorMarked(s32 arg0) {
     dobjSetPaletteColors(arg0, 2, 14);
 }
 
-#define func_80235AD4 func_80235AD4__func_80235B40
-#define func_80235AF8 func_80235AF8__func_80235B40
+#define battleCmdPanelColorSelected battleCmdPanelColorSelected__battleCmdHighlightFreeCombo
+#define battleCmdPanelColorNormal battleCmdPanelColorNormal__battleCmdHighlightFreeCombo
 
-typedef struct func_80235B40_Struct {
+typedef struct battleCmdHighlightFreeCombo_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235B40_Struct;
+} battleCmdHighlightFreeCombo_Struct;
 
-extern void func_80235AD4(s32);
-extern void func_80235AF8(s32);
+extern void battleCmdPanelColorSelected(s32);
+extern void battleCmdPanelColorNormal(s32);
 
-void func_80235B40(func_80235B40_Struct *arg0) {
+void battleCmdHighlightFreeCombo(battleCmdHighlightFreeCombo_Struct *arg0) {
     s32 temp_s0;
     s32 temp_s0_2;
     s8 var_s1;
@@ -1084,30 +1084,30 @@ void func_80235B40(func_80235B40_Struct *arg0) {
             if (var_s1 == arg0->unkA5) {
                 temp_s0 = var_s1 * 4;
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + temp_s0), 1);
-                func_80235AD4(*(s32 *)(D_8024086C + temp_s0));
+                battleCmdPanelColorSelected(*(s32 *)(D_8024086C + temp_s0));
             } else {
                 temp_s0_2 = var_s1 * 4;
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + temp_s0_2), 2);
-                func_80235AF8(*(s32 *)(D_8024086C + temp_s0_2));
+                battleCmdPanelColorNormal(*(s32 *)(D_8024086C + temp_s0_2));
             }
             var_s1 += 1;
         } while (var_s1 < arg0->unkA4);
     }
 }
-#undef func_80235AD4
-#undef func_80235AF8
+#undef battleCmdPanelColorSelected
+#undef battleCmdPanelColorNormal
 
-#define func_80235B1C func_80235B1C__func_80235C1C
+#define battleCmdPanelColorMarked battleCmdPanelColorMarked__battleCmdHighlightDefense
 
-typedef struct func_80235C1C_Struct {
+typedef struct battleCmdHighlightDefense_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235C1C_Struct;
+} battleCmdHighlightDefense_Struct;
 
-extern void func_80235B1C(s32);
+extern void battleCmdPanelColorMarked(s32);
 
-void func_80235C1C(func_80235C1C_Struct *arg0) {
+void battleCmdHighlightDefense(battleCmdHighlightDefense_Struct *arg0) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 temp_s0_3;
@@ -1119,44 +1119,44 @@ void func_80235C1C(func_80235C1C_Struct *arg0) {
             if (var_s1 == arg0->unkA5) {
                 temp_s0 = var_s1 * 4;
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + temp_s0), 1);
-                func_80235AD4(*(s32 *)(D_8024086C + temp_s0));
+                battleCmdPanelColorSelected(*(s32 *)(D_8024086C + temp_s0));
             } else if (D_802407E0[var_s1] != 0) {
                 temp_s0_2 = var_s1 * 4;
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + temp_s0_2), 2);
-                func_80235B1C(*(s32 *)(D_8024086C + temp_s0_2));
+                battleCmdPanelColorMarked(*(s32 *)(D_8024086C + temp_s0_2));
             } else {
                 temp_s0_3 = var_s1 * 4;
                 dobjSetPaletteColor(*(s32 *)(D_80240870 + temp_s0_3), 2);
-                func_80235AF8(*(s32 *)(D_8024086C + temp_s0_3));
+                battleCmdPanelColorNormal(*(s32 *)(D_8024086C + temp_s0_3));
             }
             var_s1 += 1;
         } while (var_s1 < arg0->unkA4);
     }
 }
-#undef func_80235B1C
+#undef battleCmdPanelColorMarked
 
 
-typedef struct func_80235D48_Inner {
+typedef struct battleCmdMoveCursor_Inner {
     u8 pad[0xC];
     u16 unkC;
-} func_80235D48_Inner;
+} battleCmdMoveCursor_Inner;
 
-typedef struct func_80235D48_Struct {
+typedef struct battleCmdMoveCursor_Struct {
     u8 pad[0x94];
-    func_80235D48_Inner *unk94;
+    battleCmdMoveCursor_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235D48_Struct;
+} battleCmdMoveCursor_Struct;
 
-s32 func_80235D48(arg0)
-func_80235D48_Struct *arg0;
+s32 battleCmdMoveCursor(arg0)
+battleCmdMoveCursor_Struct *arg0;
 {
-    func_80235D48_Inner *inner;
+    battleCmdMoveCursor_Inner *inner;
     s8 a3 = 0;
     s8 a2 = 0;
     s32 v;
-    extern void func_802358A0();
+    extern void battleCmdHighlightEntries();
     inner = arg0->unk94;
     v = inner->unkC;
     if (v & 0x800) {
@@ -1174,34 +1174,34 @@ func_80235D48_Struct *arg0;
         func_80020744(0x300);
     }
     arg0->unkA5 = arg0->unkA5 + a2;
-    func_802358A0(arg0);
+    battleCmdHighlightEntries(arg0);
     return a3;
 }
 
 
-typedef struct func_80235E00_Struct {
+typedef struct battleCmdSelectPrevEnabled_Struct {
     u8 pad[0xA5];
     s8 unkA5;
-} func_80235E00_Struct;
+} battleCmdSelectPrevEnabled_Struct;
 
-#define func_80234450_Struct func_80234450_Struct__func_80235E00
-#define func_80235E00_Struct func_80235E00_Struct__func_80235E00
-typedef struct func_80234450_Struct {
+#define battleCmdEnableAllEntries_Struct battleCmdEnableAllEntries_Struct__battleCmdSelectPrevEnabled
+#define battleCmdSelectPrevEnabled_Struct battleCmdSelectPrevEnabled_Struct__battleCmdSelectPrevEnabled
+typedef struct battleCmdEnableAllEntries_Struct {
     u8 pad[0x8];
     u8 unk8;
     u8 pad2[0x3];
-} func_80234450_Struct;
-typedef struct func_80235E00_Struct {
+} battleCmdEnableAllEntries_Struct;
+typedef struct battleCmdSelectPrevEnabled_Struct {
     u8 pad[0xA5];
     s8 unkA5;
-} func_80235E00_Struct;
+} battleCmdSelectPrevEnabled_Struct;
 
 
 /* Search downward from entry arg1 for one with a nonzero unk8 and select it.
    Keep the loop opening on the function brace's line: IDO's output order depends on it. */
-void func_80235E00(func_80235E00_Struct *arg0, s8 arg1)
+void battleCmdSelectPrevEnabled(battleCmdSelectPrevEnabled_Struct *arg0, s8 arg1)
 {   while (1) {
-        if (((func_80234450_Struct *)D_802407E8)[arg1].unk8 > 0) {
+        if (((battleCmdEnableAllEntries_Struct *)D_802407E8)[arg1].unk8 > 0) {
             arg0->unkA5 = arg1;
             return;
         }
@@ -1211,101 +1211,101 @@ void func_80235E00(func_80235E00_Struct *arg0, s8 arg1)
         arg1--;
     }
 }
-#undef func_80234450_Struct
-#undef func_80235E00_Struct
+#undef battleCmdEnableAllEntries_Struct
+#undef battleCmdSelectPrevEnabled_Struct
 
 
 
-struct func_80235E54_Struct {
+struct battleCmdSelectNextEnabled_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
 };
 
-#define func_80234450_Struct func_80234450_Struct__func_80235E54
-#define func_80235E54_Struct func_80235E54_Struct__func_80235E54
-typedef struct func_80234450_Struct {
+#define battleCmdEnableAllEntries_Struct battleCmdEnableAllEntries_Struct__battleCmdSelectNextEnabled
+#define battleCmdSelectNextEnabled_Struct battleCmdSelectNextEnabled_Struct__battleCmdSelectNextEnabled
+typedef struct battleCmdEnableAllEntries_Struct {
     u8 pad[0x8];
     u8 unk8;
     u8 pad2[0x3];
-} func_80234450_Struct;
-struct func_80235E54_Struct {
+} battleCmdEnableAllEntries_Struct;
+struct battleCmdSelectNextEnabled_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
 };
 
 
-void func_80235E54(struct func_80235E54_Struct *arg0, s8 arg1) {
-    if (((func_80234450_Struct *) D_802407E8)[arg1].unk8 > 0) {
+void battleCmdSelectNextEnabled(struct battleCmdSelectNextEnabled_Struct *arg0, s8 arg1) {
+    if (((battleCmdEnableAllEntries_Struct *) D_802407E8)[arg1].unk8 > 0) {
         arg0->unkA5 = arg1;
     } else if (arg1 < arg0->unkA4 - 1) {
-        func_80235E54(arg0, arg1 + 1);
+        battleCmdSelectNextEnabled(arg0, arg1 + 1);
     }
 }
-#undef func_80234450_Struct
-#undef func_80235E54_Struct
+#undef battleCmdEnableAllEntries_Struct
+#undef battleCmdSelectNextEnabled_Struct
 
-#define func_802358A0 func_802358A0__func_80235EB4
-#define func_80235E00 func_80235E00__func_80235EB4
-typedef struct func_80235EB4_Inner { u8 pad[0xC]; u16 unkC; } func_80235EB4_Inner;
-typedef struct func_80235EB4_Struct {
+#define battleCmdHighlightEntries battleCmdHighlightEntries__battleCmdMoveCursorEnabled
+#define battleCmdSelectPrevEnabled battleCmdSelectPrevEnabled__battleCmdMoveCursorEnabled
+typedef struct battleCmdMoveCursorEnabled_Inner { u8 pad[0xC]; u16 unkC; } battleCmdMoveCursorEnabled_Inner;
+typedef struct battleCmdMoveCursorEnabled_Struct {
     u8 pad[0x94];
-    func_80235EB4_Inner *unk94;
+    battleCmdMoveCursorEnabled_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235EB4_Struct;
-extern void func_80235E00(func_80235EB4_Struct *, s8);
-extern void func_802358A0(func_80235EB4_Struct *);
+} battleCmdMoveCursorEnabled_Struct;
+extern void battleCmdSelectPrevEnabled(battleCmdMoveCursorEnabled_Struct *, s8);
+extern void battleCmdHighlightEntries(battleCmdMoveCursorEnabled_Struct *);
 
-#undef func_802358A0
-#undef func_80235E00
-#define func_80234450_Struct func_80234450_Struct__func_80235EB4_cf68006e
-#define func_802358A0 func_802358A0__func_80235EB4_cf68006e
-#define func_802358A0_Struct func_802358A0_Struct__func_80235EB4_cf68006e
-#define func_80235E00 func_80235E00__func_80235EB4_cf68006e
-#define func_80235E00_Struct func_80235E00_Struct__func_80235EB4_cf68006e
-#define func_80235E54 func_80235E54__func_80235EB4_cf68006e
-#define func_80235E54_Struct func_80235E54_Struct__func_80235EB4_cf68006e
-#define func_80235EB4_Inner func_80235EB4_Inner__func_80235EB4_cf68006e
-#define func_80235EB4_Struct func_80235EB4_Struct__func_80235EB4_cf68006e
-typedef struct func_80234450_Struct {
+#undef battleCmdHighlightEntries
+#undef battleCmdSelectPrevEnabled
+#define battleCmdEnableAllEntries_Struct battleCmdEnableAllEntries_Struct__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdHighlightEntries battleCmdHighlightEntries__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdHighlightEntries_Struct battleCmdHighlightEntries_Struct__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdSelectPrevEnabled battleCmdSelectPrevEnabled__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdSelectPrevEnabled_Struct battleCmdSelectPrevEnabled_Struct__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdSelectNextEnabled battleCmdSelectNextEnabled__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdSelectNextEnabled_Struct battleCmdSelectNextEnabled_Struct__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdMoveCursorEnabled_Inner battleCmdMoveCursorEnabled_Inner__battleCmdMoveCursorEnabled_cf68006e
+#define battleCmdMoveCursorEnabled_Struct battleCmdMoveCursorEnabled_Struct__battleCmdMoveCursorEnabled_cf68006e
+typedef struct battleCmdEnableAllEntries_Struct {
     u8 pad[0x8];
     u8 unk8;
     u8 pad2[0x3];
-} func_80234450_Struct;
-struct func_802358A0_Struct {
+} battleCmdEnableAllEntries_Struct;
+struct battleCmdHighlightEntries_Struct {
     u8 pad[0xA1];
     s8 unkA1;
     u8 pad2[2];
     s8 unkA4;
     s8 unkA5;
 };
-void func_802358A0(struct func_802358A0_Struct *arg0);
-typedef struct func_80235E00_Struct {
+void battleCmdHighlightEntries(struct battleCmdHighlightEntries_Struct *arg0);
+typedef struct battleCmdSelectPrevEnabled_Struct {
     u8 pad[0xA5];
     s8 unkA5;
-} func_80235E00_Struct;
-void func_80235E00(func_80235E00_Struct *arg0, s8 arg1);
-struct func_80235E54_Struct {
+} battleCmdSelectPrevEnabled_Struct;
+void battleCmdSelectPrevEnabled(battleCmdSelectPrevEnabled_Struct *arg0, s8 arg1);
+struct battleCmdSelectNextEnabled_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
 };
-void func_80235E54(struct func_80235E54_Struct *arg0, s8 arg1);
-typedef struct func_80235EB4_Inner { u8 pad[0xC]; u16 unkC; } func_80235EB4_Inner;
-typedef struct func_80235EB4_Struct {
+void battleCmdSelectNextEnabled(struct battleCmdSelectNextEnabled_Struct *arg0, s8 arg1);
+typedef struct battleCmdMoveCursorEnabled_Inner { u8 pad[0xC]; u16 unkC; } battleCmdMoveCursorEnabled_Inner;
+typedef struct battleCmdMoveCursorEnabled_Struct {
     u8 pad[0x94];
-    func_80235EB4_Inner *unk94;
+    battleCmdMoveCursorEnabled_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235EB4_Struct;
+} battleCmdMoveCursorEnabled_Struct;
 
 
-s32 func_80235EB4(func_80235EB4_Struct *arg0) {
-    func_80235EB4_Inner *p;
+s32 battleCmdMoveCursorEnabled(battleCmdMoveCursorEnabled_Struct *arg0) {
+    battleCmdMoveCursorEnabled_Inner *p;
 
     p = arg0->unk94;
     {
@@ -1314,9 +1314,9 @@ s32 func_80235EB4(func_80235EB4_Struct *arg0) {
         s8 sp19;
         s32 f;
         sp1B = 0;
-        if (((func_80234450_Struct *)D_802407E8)[arg0->unkA5].unk8 == 0) {
+        if (((battleCmdEnableAllEntries_Struct *)D_802407E8)[arg0->unkA5].unk8 == 0) {
             for (i = 0; i < arg0->unkA4; i++) {
-                if (((func_80234450_Struct *)D_802407E8)[i].unk8 > 0) {
+                if (((battleCmdEnableAllEntries_Struct *)D_802407E8)[i].unk8 > 0) {
                     arg0->unkA5 = i;
                     break;
                 }
@@ -1328,54 +1328,54 @@ s32 func_80235EB4(func_80235EB4_Struct *arg0) {
         if (f & 0x800) {
             sp1B = 1;
             if (arg0->unkA5 > 0) {
-                func_80235E00((func_80235E00_Struct *)arg0, arg0->unkA5 - 1);
+                battleCmdSelectPrevEnabled((battleCmdSelectPrevEnabled_Struct *)arg0, arg0->unkA5 - 1);
             }
         } else if (f & 0x400) {
             sp1B = 1;
             if (arg0->unkA5 < arg0->unkA4 - 1) {
-                func_80235E54((struct func_80235E54_Struct *)arg0, arg0->unkA5 + 1);
+                battleCmdSelectNextEnabled((struct battleCmdSelectNextEnabled_Struct *)arg0, arg0->unkA5 + 1);
             }
         }
         if (sp19 != arg0->unkA5) {
             func_80020744(0x300);
         }
-        func_802358A0((struct func_802358A0_Struct *)arg0);
+        battleCmdHighlightEntries((struct battleCmdHighlightEntries_Struct *)arg0);
         return sp1B;
     }
 }
-#undef func_80234450_Struct
-#undef func_802358A0
-#undef func_802358A0_Struct
-#undef func_80235E00
-#undef func_80235E00_Struct
-#undef func_80235E54
-#undef func_80235E54_Struct
-#undef func_80235EB4_Inner
-#undef func_80235EB4_Struct
-#define func_802358A0 func_802358A0__func_80235EB4
-#define func_80235E00 func_80235E00__func_80235EB4
-#undef func_802358A0
-#undef func_80235E00
+#undef battleCmdEnableAllEntries_Struct
+#undef battleCmdHighlightEntries
+#undef battleCmdHighlightEntries_Struct
+#undef battleCmdSelectPrevEnabled
+#undef battleCmdSelectPrevEnabled_Struct
+#undef battleCmdSelectNextEnabled
+#undef battleCmdSelectNextEnabled_Struct
+#undef battleCmdMoveCursorEnabled_Inner
+#undef battleCmdMoveCursorEnabled_Struct
+#define battleCmdHighlightEntries battleCmdHighlightEntries__battleCmdMoveCursorEnabled
+#define battleCmdSelectPrevEnabled battleCmdSelectPrevEnabled__battleCmdMoveCursorEnabled
+#undef battleCmdHighlightEntries
+#undef battleCmdSelectPrevEnabled
 
-#define D_8023448C D_8023448C__func_80235FF8
-#define D_80240874 D_80240874__func_80235FF8
-#define D_80240878 D_80240878__func_80235FF8
-#define D_8024087C D_8024087C__func_80235FF8
-#define dobjListFadeOut dobjListFadeOut__func_80235FF8
-#define func_802345B0 func_802345B0__func_80235FF8
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+#define D_8023448C D_8023448C__battleCmdSlideCursorPanel
+#define D_80240874 D_80240874__battleCmdSlideCursorPanel
+#define D_80240878 D_80240878__battleCmdSlideCursorPanel
+#define D_8024087C D_8024087C__battleCmdSlideCursorPanel
+#define dobjListFadeOut dobjListFadeOut__battleCmdSlideCursorPanel
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdSlideCursorPanel
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 
 
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-typedef struct func_80235FF8_StructA { u8 pad[0xAC]; u16 unkAC; } func_80235FF8_A;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+typedef struct battleCmdSlideCursorPanel_StructA { u8 pad[0xAC]; u16 unkAC; } battleCmdSlideCursorPanel_A;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern void dobjListFadeOut(s32);
-extern func_80235FF8_S *D_8023448C(void *, s32 *, s32, s16, s32, s32, s32);
+extern battleCmdSlideCursorPanel_S *D_8023448C(void *, s32 *, s32, s16, s32, s32, s32);
 
-void func_80235FF8(a0, arg1, arg2)
+void battleCmdSlideCursorPanel(a0, arg1, arg2)
     void *a0;
     s32 *arg1;
     u8 arg2;
@@ -1395,27 +1395,27 @@ void func_80235FF8(a0, arg1, arg2)
     D_80240878->unk30->y = D_80240874->unk30->y;
     dobjDestroy((s32)D_80240878);
     dobjDestroy((s32)D_80240874);
-    if (((func_80235FF8_A *)a0)->unkAC % 2 == 1) {
+    if (((battleCmdSlideCursorPanel_A *)a0)->unkAC % 2 == 1) {
         if ((a < 0 ? -a : a) >= 3 || (b < 0 ? -b : b) >= 3) {
             D_8023448C(a0, arg1, 1, sx, sy, 1, 3);
-            func_802345B0((s32)a0, arg1, arg2, sx, sy, 1);
+            battleCmdCreateLabelSprite((s32)a0, arg1, arg2, sx, sy, 1);
         }
     }
     if (D_8024087C->unk10 != 0) {
         dobjListFadeOut(D_8024087C->unk10);
     }
     D_80240874 = D_8023448C(a0, arg1, 1, sx, sy, 1, 3);
-    D_80240878 = (func_80235FF8_S *)func_802345B0((s32)a0, arg1, arg2, sx, sy, 1);
+    D_80240878 = (battleCmdSlideCursorPanel_S *)battleCmdCreateLabelSprite((s32)a0, arg1, arg2, sx, sy, 1);
 }
 #undef D_8023448C
 #undef D_80240874
 #undef D_80240878
 #undef D_8024087C
 #undef dobjListFadeOut
-#undef func_802345B0
+#undef battleCmdCreateLabelSprite
 
 
-u8 func_802362B8(void *arg0) {
+u8 battleCmdPageEntryCount(void *arg0) {
     u8 spC[10];
     s32 var_v1;
     u8 var_v0;
@@ -1434,18 +1434,18 @@ u8 func_802362B8(void *arg0) {
 }
 
 
-struct func_80236320_Struct98 {
+struct battleCmdHasTwoPowerStocks_Struct98 {
     u8 pad[6];
     s16 unk6;
 };
 
-struct func_80236320_Struct {
+struct battleCmdHasTwoPowerStocks_Struct {
     u8 pad[0x98];
-    struct func_80236320_Struct98 *unk98;
+    struct battleCmdHasTwoPowerStocks_Struct98 *unk98;
 };
 
-s32 func_80236320(struct func_80236320_Struct *arg0) {
-    struct func_80236320_Struct98 *temp_v0;
+s32 battleCmdHasTwoPowerStocks(struct battleCmdHasTwoPowerStocks_Struct *arg0) {
+    struct battleCmdHasTwoPowerStocks_Struct98 *temp_v0;
 
     temp_v0 = arg0->unk98;
     if (temp_v0->unk6 >= 0xC8) {
@@ -1525,7 +1525,7 @@ void func_802363D0(void) {
 
 
 
-s32 func_802363D8(void) {
+s32 battleCmdTryOpen(void) {
     if (D_8023E3A0 != 0) {
         return 0;
     }
@@ -1534,63 +1534,63 @@ s32 func_802363D8(void) {
 }
 
 
-typedef struct func_80236408_StructPair {
+typedef struct battleCmdBuildTopRow_StructPair {
     u8 unk0;
     u8 unk1;
-} func_80236408_StructPair;
+} battleCmdBuildTopRow_StructPair;
 
-typedef struct func_80236408_Struct {
+typedef struct battleCmdBuildTopRow_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_80236408_Struct;
+} battleCmdBuildTopRow_Struct;
 
-extern func_80236408_StructPair D_8023E4E8;
-#define func_80234ED4 func_80234ED4__decl1147
-extern void func_80234ED4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
+extern battleCmdBuildTopRow_StructPair D_8023E4E8;
+#define battleCmdBuildWindow battleCmdBuildWindow__decl1147
+extern void battleCmdBuildWindow(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 
-void func_80236408(func_80236408_Struct *arg0, s32 arg1) {
-    func_80236408_StructPair sp24 = D_8023E4E8;
+void battleCmdBuildTopRow(battleCmdBuildTopRow_Struct *arg0, s32 arg1) {
+    battleCmdBuildTopRow_StructPair sp24 = D_8023E4E8;
 
     arg0->unkA3 = 2;
-    func_80234ED4(arg0, arg1, &sp24, 0, 1);
+    battleCmdBuildWindow(arg0, arg1, &sp24, 0, 1);
 }
-#undef func_80234ED4
+#undef battleCmdBuildWindow
 
 
-typedef struct func_8023644C_Struct {
+typedef struct battleCmdBuildItemMenu_Struct {
     u8 data[2];
-} func_8023644C_Struct;
+} battleCmdBuildItemMenu_Struct;
 
-typedef struct func_8023644C_StructArg {
+typedef struct battleCmdBuildItemMenu_StructArg {
     u8 pad[0xA3];
     s8 unkA3;
-} func_8023644C_StructArg;
+} battleCmdBuildItemMenu_StructArg;
 
-extern func_8023644C_Struct D_8023E4EC;
+extern battleCmdBuildItemMenu_Struct D_8023E4EC;
 
-void func_8023644C(func_8023644C_StructArg *arg0, s32 arg1) {
-    func_8023644C_Struct sp24 = D_8023E4EC;
+void battleCmdBuildItemMenu(battleCmdBuildItemMenu_StructArg *arg0, s32 arg1) {
+    battleCmdBuildItemMenu_Struct sp24 = D_8023E4EC;
 
     arg0->unkA3 = 2;
-    func_80234ED4(arg0, arg1, &sp24, 0, 0);
+    battleCmdBuildWindow(arg0, arg1, &sp24, 0, 0);
 }
 
 
-typedef struct func_8023648C_Struct {
+typedef struct battleCmdBuildFreeComboMenu_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_8023648C_Struct;
+} battleCmdBuildFreeComboMenu_Struct;
 
-typedef struct func_8023648C_Struct3 {
+typedef struct battleCmdBuildFreeComboMenu_Struct3 {
     u8 unk0;
     u8 unk1;
     u8 unk2;
-} func_8023648C_Struct3;
+} battleCmdBuildFreeComboMenu_Struct3;
 
-extern func_8023648C_Struct3 D_8023E4F0;
+extern battleCmdBuildFreeComboMenu_Struct3 D_8023E4F0;
 
-void func_8023648C(func_8023648C_Struct *arg0, s32 arg1) {
-    func_8023648C_Struct3 sp24;
+void battleCmdBuildFreeComboMenu(battleCmdBuildFreeComboMenu_Struct *arg0, s32 arg1) {
+    battleCmdBuildFreeComboMenu_Struct3 sp24;
 
     sp24 = D_8023E4F0;
     if ((s32) D_8023E3AC >= 2) {
@@ -1598,40 +1598,40 @@ void func_8023648C(func_8023648C_Struct *arg0, s32 arg1) {
     } else {
         arg0->unkA3 = 2;
     }
-    func_80234ED4(arg0, arg1, &sp24, 0, 0);
+    battleCmdBuildWindow(arg0, arg1, &sp24, 0, 0);
 }
 
 
-struct func_802364E8_Struct { u8 b[5]; };
-extern struct func_802364E8_Struct D_8023E4F4;
+struct battleCmdBuildAttackMenu_Struct { u8 b[5]; };
+extern struct battleCmdBuildAttackMenu_Struct D_8023E4F4;
 
-void func_802364E8(void *arg0, s32 arg1) {
-    struct func_802364E8_Struct sp;
+void battleCmdBuildAttackMenu(void *arg0, s32 arg1) {
+    struct battleCmdBuildAttackMenu_Struct sp;
 
     sp = D_8023E4F4;
     if (func_80236374(arg0) != 0) {
-        ((struct func_8023466C_Struct *)arg0)->unkA3 = 1;
-        func_80234ED4(arg0, arg1, &sp.b[4], 0, 0);
+        ((struct battleCmdDefenseDirHighlight_Struct *)arg0)->unkA3 = 1;
+        battleCmdBuildWindow(arg0, arg1, &sp.b[4], 0, 0);
         return;
     }
     if (func_8023639C(arg0) != 0) {
-        ((struct func_8023466C_Struct *)arg0)->unkA3 = 2;
-        func_80234ED4(arg0, arg1, &sp.b[3], 0, 0);
+        ((struct battleCmdDefenseDirHighlight_Struct *)arg0)->unkA3 = 2;
+        battleCmdBuildWindow(arg0, arg1, &sp.b[3], 0, 0);
         return;
     }
-    if (func_80236320(arg0) != 0) {
-        ((struct func_8023466C_Struct *)arg0)->unkA3 = 3;
-        func_80234ED4(arg0, arg1, &sp, 0, 0);
+    if (battleCmdHasTwoPowerStocks(arg0) != 0) {
+        ((struct battleCmdDefenseDirHighlight_Struct *)arg0)->unkA3 = 3;
+        battleCmdBuildWindow(arg0, arg1, &sp, 0, 0);
         return;
     }
-    ((struct func_8023466C_Struct *)arg0)->unkA3 = 2;
-    func_80234ED4(arg0, arg1, &sp, 0, 0);
+    ((struct battleCmdDefenseDirHighlight_Struct *)arg0)->unkA3 = 2;
+    battleCmdBuildWindow(arg0, arg1, &sp, 0, 0);
 }
 
-#define func_802362B8 func_802362B8__func_802365E0
-u8 func_802362B8(void *arg0);
+#define battleCmdPageEntryCount battleCmdPageEntryCount__battleCmdBuildPunchList
+u8 battleCmdPageEntryCount(void *arg0);
 
-typedef struct func_802365E0_Struct {
+typedef struct battleCmdBuildPunchList_Struct {
     u8 pad0[0xA3];
     s8 unkA3;
     u8 pad1[0x3];
@@ -1640,21 +1640,21 @@ typedef struct func_802365E0_Struct {
     u8 unkAA;
     u8 pad3[0x5];
     void *unkB0;
-} func_802365E0_Struct;
+} battleCmdBuildPunchList_Struct;
 
-void func_802365E0(func_802365E0_Struct *arg0, s32 arg1) {
+void battleCmdBuildPunchList(battleCmdBuildPunchList_Struct *arg0, s32 arg1) {
     arg0->unkAA = 2;
     arg0->unkB0 = D_8038CD70;
     arg0->unkA7 = D_8038CD70[0];
-    arg0->unkA3 = func_802362B8(arg0);
-    func_80234ED4(arg0, arg1, 0, 1, 2);
+    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
 }
-#undef func_802362B8
+#undef battleCmdPageEntryCount
 
-#define func_802362B8 func_802362B8__func_80236640
-u8 func_802362B8(void *arg0);
+#define battleCmdPageEntryCount battleCmdPageEntryCount__battleCmdBuildKickList
+u8 battleCmdPageEntryCount(void *arg0);
 
-typedef struct func_80236640_Struct {
+typedef struct battleCmdBuildKickList_Struct {
     u8 pad0[0xA3];
     s8 unkA3;
     u8 pad1[0x3];
@@ -1663,21 +1663,21 @@ typedef struct func_80236640_Struct {
     u8 unkAA;
     u8 pad3[0x5];
     void *unkB0;
-} func_80236640_Struct;
+} battleCmdBuildKickList_Struct;
 
-void func_80236640(func_80236640_Struct *arg0, s32 arg1) {
+void battleCmdBuildKickList(battleCmdBuildKickList_Struct *arg0, s32 arg1) {
     arg0->unkAA = 3;
     arg0->unkB0 = D_8038CE18;
     arg0->unkA7 = D_8038CE18[0];
-    arg0->unkA3 = func_802362B8(arg0);
-    func_80234ED4(arg0, arg1, 0, 1, 2);
+    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
 }
-#undef func_802362B8
+#undef battleCmdPageEntryCount
 
-#define func_802362B8 func_802362B8__func_802366A0
-u8 func_802362B8(void *arg0);
+#define battleCmdPageEntryCount battleCmdPageEntryCount__battleCmdBuildOtherTechList
+u8 battleCmdPageEntryCount(void *arg0);
 
-typedef struct func_802366A0_Struct {
+typedef struct battleCmdBuildOtherTechList_Struct {
     u8 pad0[0xA3];
     s8 unkA3;
     u8 pad1[0x3];
@@ -1686,31 +1686,31 @@ typedef struct func_802366A0_Struct {
     u8 unkAA;
     u8 pad3[0x5];
     void *unkB0;
-} func_802366A0_Struct;
+} battleCmdBuildOtherTechList_Struct;
 
-void func_802366A0(func_802366A0_Struct *arg0, s32 arg1) {
+void battleCmdBuildOtherTechList(battleCmdBuildOtherTechList_Struct *arg0, s32 arg1) {
     arg0->unkAA = 4;
     arg0->unkB0 = D_8038CEC0;
     arg0->unkA7 = D_8038CEC0[0];
-    arg0->unkA3 = func_802362B8(arg0);
-    func_80234ED4(arg0, arg1, 0, 1, 2);
+    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
 }
-#undef func_802362B8
+#undef battleCmdPageEntryCount
 
 
-typedef struct func_80236700_StructData {
+typedef struct battleCmdBuildComboMenu_StructData {
     u8 bytes[2];
-} func_80236700_StructData;
+} battleCmdBuildComboMenu_StructData;
 
-extern func_80236700_StructData D_8023E4FC;
+extern battleCmdBuildComboMenu_StructData D_8023E4FC;
 
-void func_80236700(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
-    func_80236700_StructData sp24;
+void battleCmdBuildComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
+    battleCmdBuildComboMenu_StructData sp24;
 
     sp24 = D_8023E4FC;
     ((u8 *)arg0)[0xA1] = 0;
     ((s8 *)arg0)[0xA3] = 2;
-    func_80234ED4(arg0, arg1, &sp24, 0, 0);
+    battleCmdBuildWindow(arg0, arg1, &sp24, 0, 0);
 }
 
 
@@ -1854,30 +1854,30 @@ u8 func_80236788(void) {
 #undef battleCmdDefenseDir2Select
 
 
-void func_80236A3C(void) {
+void battleCmdItemReloadReset(void) {
     D_8023E3B0 = 0;
 }
 
-#define D_801BBC1C D_801BBC1C__func_80236A48
-#define D_8023E500 D_8023E500__func_80236A48
-#define D_8023E508 D_8023E508__func_80236A48
-#define D_8023E510 D_8023E510__func_80236A48
-#define func_80126A0C func_80126A0C__func_80236A48
+#define D_801BBC1C D_801BBC1C__battleCmdItemReloadFiles
+#define D_8023E500 D_8023E500__battleCmdItemReloadFiles
+#define D_8023E508 D_8023E508__battleCmdItemReloadFiles
+#define D_8023E510 D_8023E510__battleCmdItemReloadFiles
+#define func_80126A0C func_80126A0C__battleCmdItemReloadFiles
 
-typedef struct func_80236A48_StructA { u16 v[3]; } func_80236A48_StructA;
-typedef struct func_80236A48_StructB { u16 v[4]; } func_80236A48_StructB;
-extern func_80236A48_StructA D_8023E500;
-extern func_80236A48_StructB D_8023E508;
-extern func_80236A48_StructB D_8023E510;
+typedef struct battleCmdItemReloadFiles_StructA { u16 v[3]; } battleCmdItemReloadFiles_StructA;
+typedef struct battleCmdItemReloadFiles_StructB { u16 v[4]; } battleCmdItemReloadFiles_StructB;
+extern battleCmdItemReloadFiles_StructA D_8023E500;
+extern battleCmdItemReloadFiles_StructB D_8023E508;
+extern battleCmdItemReloadFiles_StructB D_8023E510;
 extern u16 D_801BBC1C;
 extern s32 func_80126A0C(s32, u16, s32);
 
-#define func_80236A48_CUR (*(u8 *)&D_8023E3B0)
+#define battleCmdItemReloadFiles_CUR (*(u8 *)&D_8023E3B0)
 
-s32 func_80236A48(s32 arg0) {
-    func_80236A48_StructA a = D_8023E500;
-    func_80236A48_StructB b = D_8023E508;
-    func_80236A48_StructB c = D_8023E510;
+s32 battleCmdItemReloadFiles(s32 arg0) {
+    battleCmdItemReloadFiles_StructA a = D_8023E500;
+    battleCmdItemReloadFiles_StructB b = D_8023E508;
+    battleCmdItemReloadFiles_StructB c = D_8023E510;
     u16 *p;
     u8 n;
     u8 i;
@@ -1894,19 +1894,19 @@ s32 func_80236A48(s32 arg0) {
         n = 3;
     }
     for (i = 0; i < n; i++) {
-        cur = func_80236A48_CUR;
+        cur = battleCmdItemReloadFiles_CUR;
         if (cur == i) {
-            func_80236A48_CUR += func_80126A0C(arg0, p[cur], 0);
+            battleCmdItemReloadFiles_CUR += func_80126A0C(arg0, p[cur], 0);
         }
     }
-    if (func_80236A48_CUR >= n) {
-        func_80236A48_CUR = 0xFF;
+    if (battleCmdItemReloadFiles_CUR >= n) {
+        battleCmdItemReloadFiles_CUR = 0xFF;
         return 1;
     }
     return 0;
 }
 
-#undef func_80236A48_CUR
+#undef battleCmdItemReloadFiles_CUR
 #undef D_801BBC1C
 #undef D_8023E500
 #undef D_8023E508
@@ -1923,11 +1923,11 @@ s32 func_80236BA4(void) {
     return 0;
 }
 
-#define D_8023E3B4 D_8023E3B4__func_80236BC8
+#define D_8023E3B4 D_8023E3B4__battleSetOutsideItemScreen
 
 extern s8 D_8023E3B4;
 
-void func_80236BC8(s32 arg0) {
+void battleSetOutsideItemScreen(s32 arg0) {
     s32 *p = &arg0;
     D_8023E3B4 = arg0;
 }
@@ -1978,7 +1978,7 @@ s32 func_80236C9C(void) {
 #define camera_create camera_create__battleCmdWaitRequest
 #define gameIsBattleMode gameIsBattleMode__battleCmdWaitRequest
 #define battleCallCpuOverlay battleCallCpuOverlay__battleCmdWaitRequest
-#define func_802363D8 func_802363D8__battleCmdWaitRequest
+#define battleCmdTryOpen battleCmdTryOpen__battleCmdWaitRequest
 #define battleCmdTopMenuInit battleCmdTopMenuInit__battleCmdWaitRequest
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdWaitRequest
 #define battleCmdDefenseOpen battleCmdDefenseOpen__battleCmdWaitRequest
@@ -1995,9 +1995,9 @@ s32 func_80236C9C(void) {
 #define battleCmdClose_Inner battleCmdClose_Inner__battleCmdWaitRequest
 #define battleCmdClose_Struct battleCmdClose_Struct__battleCmdWaitRequest
 #define battleCmdCButtonInit battleCmdCButtonInit__battleCmdWaitRequest
-#define func_80376B2C func_80376B2C__battleCmdWaitRequest
+#define battleBuildTechList battleBuildTechList__battleCmdWaitRequest
 extern u8 D_801BCC20;
-s32 func_802363D8(void);
+s32 battleCmdTryOpen(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -2125,7 +2125,7 @@ extern void func_8001F74C();
 extern s32 camera_create(u16);
 extern s32 gameIsBattleMode(void);
 extern void battleCallCpuOverlay();
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 extern void battleCmdCButtonInit();
 extern void battleCmdDefenseChosen();
 
@@ -2135,7 +2135,7 @@ extern void battleCmdDefenseChosen();
 #undef camera_create
 #undef gameIsBattleMode
 #undef battleCallCpuOverlay
-#undef func_802363D8
+#undef battleCmdTryOpen
 #undef battleCmdTopMenuInit
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseOpen
@@ -2152,14 +2152,14 @@ extern void battleCmdDefenseChosen();
 #undef battleCmdClose_Inner
 #undef battleCmdClose_Struct
 #undef battleCmdCButtonInit
-#undef func_80376B2C
+#undef battleBuildTechList
 #define D_801BCC20 D_801BCC20__battleCmdWaitRequest_51793d90
 #define joySetRepeat joySetRepeat__battleCmdWaitRequest_51793d90
 #define func_8001F74C func_8001F74C__battleCmdWaitRequest_51793d90
 #define camera_create camera_create__battleCmdWaitRequest_51793d90
 #define gameIsBattleMode gameIsBattleMode__battleCmdWaitRequest_51793d90
 #define battleCallCpuOverlay battleCallCpuOverlay__battleCmdWaitRequest_51793d90
-#define func_802363D8 func_802363D8__battleCmdWaitRequest_51793d90
+#define battleCmdTryOpen battleCmdTryOpen__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_Struct battleCmdWaitRequest_Struct__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_StructQ battleCmdWaitRequest_StructQ__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_StructR battleCmdWaitRequest_StructR__battleCmdWaitRequest_51793d90
@@ -2179,9 +2179,9 @@ extern void battleCmdDefenseChosen();
 #define battleCmdClose_Inner battleCmdClose_Inner__battleCmdWaitRequest_51793d90
 #define battleCmdClose_Struct battleCmdClose_Struct__battleCmdWaitRequest_51793d90
 #define battleCmdCButtonInit battleCmdCButtonInit__battleCmdWaitRequest_51793d90
-#define func_80376B2C func_80376B2C__battleCmdWaitRequest_51793d90
+#define battleBuildTechList battleBuildTechList__battleCmdWaitRequest_51793d90
 extern u8 D_801BCC20;
-s32 func_802363D8(void);
+s32 battleCmdTryOpen(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -2309,7 +2309,7 @@ extern void func_8001F74C();
 extern s32 camera_create(u16);
 extern s32 gameIsBattleMode(void);
 extern void battleCallCpuOverlay();
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 extern void battleCmdCButtonInit();
 extern void battleCmdDefenseChosen();
 
@@ -2319,7 +2319,7 @@ extern void battleCmdDefenseChosen();
 #undef camera_create
 #undef gameIsBattleMode
 #undef battleCallCpuOverlay
-#undef func_802363D8
+#undef battleCmdTryOpen
 #undef battleCmdWaitRequest_Struct
 #undef battleCmdWaitRequest_StructQ
 #undef battleCmdWaitRequest_StructR
@@ -2337,14 +2337,14 @@ extern void battleCmdDefenseChosen();
 #undef battleCmdClose_Inner
 #undef battleCmdClose_Struct
 #undef battleCmdCButtonInit
-#undef func_80376B2C
+#undef battleBuildTechList
 #define D_801BCC20 D_801BCC20__battleCmdWaitRequest_94920227
 #define joySetRepeat joySetRepeat__battleCmdWaitRequest_94920227
 #define func_8001F74C func_8001F74C__battleCmdWaitRequest_94920227
 #define camera_create camera_create__battleCmdWaitRequest_94920227
 #define gameIsBattleMode gameIsBattleMode__battleCmdWaitRequest_94920227
 #define battleCallCpuOverlay battleCallCpuOverlay__battleCmdWaitRequest_94920227
-#define func_802363D8 func_802363D8__battleCmdWaitRequest_94920227
+#define battleCmdTryOpen battleCmdTryOpen__battleCmdWaitRequest_94920227
 #define battleCmdWaitRequest_Struct battleCmdWaitRequest_Struct__battleCmdWaitRequest_94920227
 #define battleCmdWaitRequest_StructQ battleCmdWaitRequest_StructQ__battleCmdWaitRequest_94920227
 #define battleCmdWaitRequest_StructR battleCmdWaitRequest_StructR__battleCmdWaitRequest_94920227
@@ -2362,11 +2362,11 @@ extern void battleCmdDefenseChosen();
 #define battleCmdClose_Inner battleCmdClose_Inner__battleCmdWaitRequest_94920227
 #define battleCmdClose_Struct battleCmdClose_Struct__battleCmdWaitRequest_94920227
 #define battleCmdCButtonInit battleCmdCButtonInit__battleCmdWaitRequest_94920227
-#define func_80376B2C func_80376B2C__battleCmdWaitRequest_94920227
+#define battleBuildTechList battleBuildTechList__battleCmdWaitRequest_94920227
 extern u8 D_801BCC20;
 extern void joySetRepeat(s32, s32, s32, u8);
 extern s32 camera_create(u16);
-s32 func_802363D8(void);
+s32 battleCmdTryOpen(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -2422,7 +2422,7 @@ typedef struct battleCmdClose_Struct {
     battleCmdClose_Inner *unk90;
 } battleCmdClose_Struct;
 void battleCmdClose(struct battleCmdClose_Struct *arg0, s32 arg1);
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 
 
 typedef struct battleCmdWaitRequest_StructR {
@@ -2502,10 +2502,10 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
     v = sp2C->u.h.low;
     a = v & 2;
     if (a != 0 && (sp24->unk74 == 0 || sp24->unk74 == 1U || sp24->unk74 == 2)) {
-        if (func_802363D8() != 0) {
+        if (battleCmdTryOpen() != 0) {
             joySetRepeat(0x0F000000, 8, 2, D_801BCC20);
             camera_create(0x10);
-            func_80376B2C(sp2C);
+            battleBuildTechList(sp2C);
             D_8023E3B8 = (s32)arg0;
             *(s32 *)(D_801BBBF0 + 0x720) = 0;
             *(s32 *)(D_801BBBF0 + 0xABC) = 0;
@@ -2571,7 +2571,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #undef camera_create
 #undef gameIsBattleMode
 #undef battleCallCpuOverlay
-#undef func_802363D8
+#undef battleCmdTryOpen
 #undef battleCmdWaitRequest_Struct
 #undef battleCmdWaitRequest_StructQ
 #undef battleCmdWaitRequest_StructR
@@ -2589,14 +2589,14 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #undef battleCmdClose_Inner
 #undef battleCmdClose_Struct
 #undef battleCmdCButtonInit
-#undef func_80376B2C
+#undef battleBuildTechList
 #define D_801BCC20 D_801BCC20__battleCmdWaitRequest_51793d90
 #define joySetRepeat joySetRepeat__battleCmdWaitRequest_51793d90
 #define func_8001F74C func_8001F74C__battleCmdWaitRequest_51793d90
 #define camera_create camera_create__battleCmdWaitRequest_51793d90
 #define gameIsBattleMode gameIsBattleMode__battleCmdWaitRequest_51793d90
 #define battleCallCpuOverlay battleCallCpuOverlay__battleCmdWaitRequest_51793d90
-#define func_802363D8 func_802363D8__battleCmdWaitRequest_51793d90
+#define battleCmdTryOpen battleCmdTryOpen__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_Struct battleCmdWaitRequest_Struct__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_StructQ battleCmdWaitRequest_StructQ__battleCmdWaitRequest_51793d90
 #define battleCmdWaitRequest_StructR battleCmdWaitRequest_StructR__battleCmdWaitRequest_51793d90
@@ -2614,14 +2614,14 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #define battleCmdClose_Inner battleCmdClose_Inner__battleCmdWaitRequest_51793d90
 #define battleCmdClose_Struct battleCmdClose_Struct__battleCmdWaitRequest_51793d90
 #define battleCmdCButtonInit battleCmdCButtonInit__battleCmdWaitRequest_51793d90
-#define func_80376B2C func_80376B2C__battleCmdWaitRequest_51793d90
+#define battleBuildTechList battleBuildTechList__battleCmdWaitRequest_51793d90
 #undef D_801BCC20
 #undef joySetRepeat
 #undef func_8001F74C
 #undef camera_create
 #undef gameIsBattleMode
 #undef battleCallCpuOverlay
-#undef func_802363D8
+#undef battleCmdTryOpen
 #undef battleCmdWaitRequest_Struct
 #undef battleCmdWaitRequest_StructQ
 #undef battleCmdWaitRequest_StructR
@@ -2641,14 +2641,14 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #undef battleCmdClose_Inner
 #undef battleCmdClose_Struct
 #undef battleCmdCButtonInit
-#undef func_80376B2C
+#undef battleBuildTechList
 #define D_801BCC20 D_801BCC20__battleCmdWaitRequest
 #define joySetRepeat joySetRepeat__battleCmdWaitRequest
 #define func_8001F74C func_8001F74C__battleCmdWaitRequest
 #define camera_create camera_create__battleCmdWaitRequest
 #define gameIsBattleMode gameIsBattleMode__battleCmdWaitRequest
 #define battleCallCpuOverlay battleCallCpuOverlay__battleCmdWaitRequest
-#define func_802363D8 func_802363D8__battleCmdWaitRequest
+#define battleCmdTryOpen battleCmdTryOpen__battleCmdWaitRequest
 #define battleCmdTopMenuInit battleCmdTopMenuInit__battleCmdWaitRequest
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdWaitRequest
 #define battleCmdDefenseOpen battleCmdDefenseOpen__battleCmdWaitRequest
@@ -2665,14 +2665,14 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #define battleCmdClose_Inner battleCmdClose_Inner__battleCmdWaitRequest
 #define battleCmdClose_Struct battleCmdClose_Struct__battleCmdWaitRequest
 #define battleCmdCButtonInit battleCmdCButtonInit__battleCmdWaitRequest
-#define func_80376B2C func_80376B2C__battleCmdWaitRequest
+#define battleBuildTechList battleBuildTechList__battleCmdWaitRequest
 #undef D_801BCC20
 #undef joySetRepeat
 #undef func_8001F74C
 #undef camera_create
 #undef gameIsBattleMode
 #undef battleCallCpuOverlay
-#undef func_802363D8
+#undef battleCmdTryOpen
 #undef battleCmdTopMenuInit
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseOpen
@@ -2689,7 +2689,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
 #undef battleCmdClose_Inner
 #undef battleCmdClose_Struct
 #undef battleCmdCButtonInit
-#undef func_80376B2C
+#undef battleBuildTechList
 
 #define D_801BBBF0 D_801BBBF0__battleCmdTopMenuInit
 #define battleCmdAvailability battleCmdAvailability__battleCmdTopMenuInit
@@ -2705,29 +2705,29 @@ typedef struct battleCmdTopMenuInit_Struct {
 } battleCmdTopMenuInit_Struct;
 
 extern s32 battleCmdAvailability(battleCmdTopMenuInit_Struct *);
-#define func_8023448C func_8023448C__decl1817
-extern s32 func_8023448C(void *, s32 *, u8, s16, s16, u8, u8);
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__decl1817
+extern s32 battleCmdCreatePanelSprite(void *, s32 *, u8, s16, s16, u8, u8);
 extern struct battleCmdDefenseOpen_Glob D_801BBBF0;
 
 #undef D_801BBBF0
-#undef func_8023448C
+#undef battleCmdCreatePanelSprite
 #undef battleCmdAvailability
-#define func_80234450 func_80234450__battleCmdTopMenuInit_cd1bb248
-#define func_8023448C func_8023448C__battleCmdTopMenuInit_cd1bb248
-#define func_802345B0 func_802345B0__battleCmdTopMenuInit_cd1bb248
-#define func_80234828 func_80234828__battleCmdTopMenuInit_cd1bb248
-#define func_80234828_Struct0 func_80234828_Struct0__battleCmdTopMenuInit_cd1bb248
-#define func_80234828_Struct1 func_80234828_Struct1__battleCmdTopMenuInit_cd1bb248
+#define battleCmdEnableAllEntries battleCmdEnableAllEntries__battleCmdTopMenuInit_cd1bb248
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdTopMenuInit_cd1bb248
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdTopMenuInit_cd1bb248
+#define battleCmdTopMenuColorEntries battleCmdTopMenuColorEntries__battleCmdTopMenuInit_cd1bb248
+#define battleCmdTopMenuColorEntries_Struct0 battleCmdTopMenuColorEntries_Struct0__battleCmdTopMenuInit_cd1bb248
+#define battleCmdTopMenuColorEntries_Struct1 battleCmdTopMenuColorEntries_Struct1__battleCmdTopMenuInit_cd1bb248
 #define battleCmdAvailability battleCmdAvailability__battleCmdTopMenuInit_cd1bb248
-#define func_80234D70 func_80234D70__battleCmdTopMenuInit_cd1bb248
-#define func_80234D70_Struct func_80234D70_Struct__battleCmdTopMenuInit_cd1bb248
-#define func_80234D70_Struct2 func_80234D70_Struct2__battleCmdTopMenuInit_cd1bb248
-#define func_80234DD4 func_80234DD4__battleCmdTopMenuInit_cd1bb248
-#define func_80234DD4_Struct func_80234DD4_Struct__battleCmdTopMenuInit_cd1bb248
-#define func_80234DD4_Struct1 func_80234DD4_Struct1__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailablePanels battleCmdGreyUnavailablePanels__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailablePanels_Struct battleCmdGreyUnavailablePanels_Struct__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailablePanels_Struct2 battleCmdGreyUnavailablePanels_Struct2__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailableLabels battleCmdGreyUnavailableLabels__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailableLabels_Struct battleCmdGreyUnavailableLabels_Struct__battleCmdTopMenuInit_cd1bb248
+#define battleCmdGreyUnavailableLabels_Struct1 battleCmdGreyUnavailableLabels_Struct1__battleCmdTopMenuInit_cd1bb248
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdTopMenuInit_cd1bb248
 #define battleCmdTopMenu battleCmdTopMenu__battleCmdTopMenuInit_cd1bb248
-void func_80234450(void);
+void battleCmdEnableAllEntries(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -2737,36 +2737,36 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
-typedef struct func_80234828_Struct0 {
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+typedef struct battleCmdTopMenuColorEntries_Struct0 {
     u8 pad0[0xA9];
     u8 unkA9;
-} func_80234828_Struct0;
-typedef struct func_80234828_Struct1 {
+} battleCmdTopMenuColorEntries_Struct0;
+typedef struct battleCmdTopMenuColorEntries_Struct1 {
     s32 unk0;
     s32 unk4;
-} func_80234828_Struct1;
-void func_80234828(func_80234828_Struct0 *arg0, func_80234828_Struct1 *arg1);
+} battleCmdTopMenuColorEntries_Struct1;
+void battleCmdTopMenuColorEntries(battleCmdTopMenuColorEntries_Struct0 *arg0, battleCmdTopMenuColorEntries_Struct1 *arg1);
 s32 battleCmdAvailability(struct battleCmdTopMenuInit_Struct *arg0);
-typedef struct func_80234D70_Struct {
+typedef struct battleCmdGreyUnavailablePanels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234D70_Struct;
-typedef struct func_80234D70_Struct2 {
+} battleCmdGreyUnavailablePanels_Struct;
+typedef struct battleCmdGreyUnavailablePanels_Struct2 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234D70_Struct2;
-void func_80234D70(func_80234D70_Struct *arg0, func_80234D70_Struct2 *arg1);
-typedef struct func_80234DD4_Struct {
+} battleCmdGreyUnavailablePanels_Struct2;
+void battleCmdGreyUnavailablePanels(battleCmdGreyUnavailablePanels_Struct *arg0, battleCmdGreyUnavailablePanels_Struct2 *arg1);
+typedef struct battleCmdGreyUnavailableLabels_Struct {
     u8 pad[0xA9];
     u8 unkA9;
-} func_80234DD4_Struct;
-typedef struct func_80234DD4_Struct1 {
+} battleCmdGreyUnavailableLabels_Struct;
+typedef struct battleCmdGreyUnavailableLabels_Struct1 {
     u8 pad[0x10];
     s32 unk10;
-} func_80234DD4_Struct1;
-void func_80234DD4(func_80234DD4_Struct *arg0, func_80234DD4_Struct1 *arg1);
+} battleCmdGreyUnavailableLabels_Struct1;
+void battleCmdGreyUnavailableLabels(battleCmdGreyUnavailableLabels_Struct *arg0, battleCmdGreyUnavailableLabels_Struct1 *arg1);
 extern void battleCmdTopMenu();
 
 void battleCmdTopMenuInit(battleCmdTopMenuInit_Struct__battleCmdWaitRequest *arg0, s32 *arg1) {
@@ -2777,7 +2777,7 @@ void battleCmdTopMenuInit(battleCmdTopMenuInit_Struct__battleCmdWaitRequest *arg
     s32 off;
 
     sp5F = 0;
-    func_80234450();
+    battleCmdEnableAllEntries();
     if (D_801BBBF0[0x1030] == 0) {
         id = *(s32 *)&D_801BBBF0[0xDC];
     } else {
@@ -2787,50 +2787,50 @@ void battleCmdTopMenuInit(battleCmdTopMenuInit_Struct__battleCmdWaitRequest *arg
     arg0->unkA9 = battleCmdAvailability((struct battleCmdTopMenuInit_Struct *)arg0);
     dobjCreateSprite((s32)arg0, &sp5F, 0xE6, 0x85, 0x72, 0x20, 0x20, 0x20, 0, 0xFF, 0x220, 0x15);
     dobjCreateSprite((s32)arg0, &sp5F, 0x66, 0x9C, 0x72, 0x20, 0x20, 0, 0, 0xFF, 0x220, 0x15);
-    func_80234828((func_80234828_Struct0 *)arg0, (func_80234828_Struct1 *)arg1);
+    battleCmdTopMenuColorEntries((battleCmdTopMenuColorEntries_Struct0 *)arg0, (battleCmdTopMenuColorEntries_Struct1 *)arg1);
     arg0->unkA4 = 2;
     sp57 = gobjCollectDobjs(arg0);
     for (i = 0; i < arg0->unkA4; i++) {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, i * 0x8C - 0x46, 0, 1, 7);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, i * 0x8C - 0x46, 0, 1, 7);
     }
     off = sp57 * 4;
-    func_80234D70((func_80234D70_Struct *)arg0, *(func_80234D70_Struct2 **)((u8 *)arg1 + off));
+    battleCmdGreyUnavailablePanels((battleCmdGreyUnavailablePanels_Struct *)arg0, *(battleCmdGreyUnavailablePanels_Struct2 **)((u8 *)arg1 + off));
     D_8024086C = (u32)off + (u32)arg1;
     sp57 = gobjCollectDobjs(arg0);
-    func_802345B0((s32)arg0, arg1, 4, -0x46, 0, 1);
-    func_802345B0((s32)arg0, arg1, 3, 0x46, 0, 1);
+    battleCmdCreateLabelSprite((s32)arg0, arg1, 4, -0x46, 0, 1);
+    battleCmdCreateLabelSprite((s32)arg0, arg1, 3, 0x46, 0, 1);
     off = sp57 * 4;
-    func_80234DD4((func_80234DD4_Struct *)arg0, *(func_80234DD4_Struct1 **)((u8 *)arg1 + off));
+    battleCmdGreyUnavailableLabels((battleCmdGreyUnavailableLabels_Struct *)arg0, *(battleCmdGreyUnavailableLabels_Struct1 **)((u8 *)arg1 + off));
     D_80240870 = (u32)off + (u32)arg1;
     arg0->unkA2 = 0;
     gobjSetMidProc(arg0, battleCmdTopMenu);
 }
-#undef func_80234450
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80234828
-#undef func_80234828_Struct0
-#undef func_80234828_Struct1
+#undef battleCmdEnableAllEntries
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdTopMenuColorEntries
+#undef battleCmdTopMenuColorEntries_Struct0
+#undef battleCmdTopMenuColorEntries_Struct1
 #undef battleCmdAvailability
-#undef func_80234D70
-#undef func_80234D70_Struct
-#undef func_80234D70_Struct2
-#undef func_80234DD4
-#undef func_80234DD4_Struct
-#undef func_80234DD4_Struct1
+#undef battleCmdGreyUnavailablePanels
+#undef battleCmdGreyUnavailablePanels_Struct
+#undef battleCmdGreyUnavailablePanels_Struct2
+#undef battleCmdGreyUnavailableLabels
+#undef battleCmdGreyUnavailableLabels_Struct
+#undef battleCmdGreyUnavailableLabels_Struct1
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdTopMenu
 #define D_801BBBF0 D_801BBBF0__battleCmdTopMenuInit
-#define func_8023448C func_8023448C__decl1817
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__decl1817
 #define battleCmdAvailability battleCmdAvailability__battleCmdTopMenuInit
-#undef func_8023448C
+#undef battleCmdCreatePanelSprite
 #undef D_801BBBF0
 #undef battleCmdAvailability
 
 #define D_801BCC20 D_801BCC20__battleCmdTopMenu
 #define dobjArraySetVisible dobjArraySetVisible__battleCmdTopMenu
-#define func_8023644C func_8023644C__battleCmdTopMenu
-#define func_802364E8 func_802364E8__battleCmdTopMenu
+#define battleCmdBuildItemMenu battleCmdBuildItemMenu__battleCmdTopMenu
+#define battleCmdBuildAttackMenu battleCmdBuildAttackMenu__battleCmdTopMenu
 #define battleCmdAttackMenu battleCmdAttackMenu__battleCmdTopMenu
 #define battleCmdTopMenuFadeOut battleCmdTopMenuFadeOut__battleCmdTopMenu
 #define battleCmdTopMenuFadeOut_Arg0 battleCmdTopMenuFadeOut_Arg0__battleCmdTopMenu
@@ -2884,8 +2884,8 @@ typedef struct battleCmdTopMenu_Struct {
     u8 unkAB;
 } battleCmdTopMenu_Struct;
 extern void dobjArraySetVisible(s32, s32, s32, s32);
-extern void func_8023644C(void *, s32);
-extern void func_802364E8(void *, s32);
+extern void battleCmdBuildItemMenu(void *, s32);
+extern void battleCmdBuildAttackMenu(void *, s32);
 extern u8 D_801BCC20;
 struct battleCmdTopMenuFadeOut_Arg0;
 struct battleCmdTopMenuFadeOut_Arg1;
@@ -2903,11 +2903,11 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
             func_80020744(0x300);
             arg0->unkA2 = 1;
             arg0->unkA1 = -1;
-            func_8023644C(arg0, arg1);
+            battleCmdBuildItemMenu(arg0, arg1);
         } else if (((p94->unkC & 0x100) || (p94->unk4 & 0x8000)) && (arg0->unkA9 & 1)) {
             func_80020744(0x300);
             arg0->unkA2 = -1;
-            func_802364E8(arg0, arg1);
+            battleCmdBuildAttackMenu(arg0, arg1);
         } else if (p94->unk4 & 0x4000) {
             if ((p98->unk38 >> 0x1F) != 0) {
                 p98->unk44 = 0xA;
@@ -2915,16 +2915,16 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
                 p98->unk44 = 0x14;
             }
             gobjSetMidProc(arg0, battleCmdTopMenuFadeOut);
-        } else if (func_80234D2C((void *)arg0) != 0) {
+        } else if (battleCmdIsPowerFull((void *)arg0) != 0) {
             dobjPulseColors(((s32 *)D_8024086C)[1], 0, D_801BCC20, 1, 0x1B, 7, 0x1B);
         }
-        func_80234828((void *)arg0, (void *)arg1);
+        battleCmdTopMenuColorEntries((void *)arg0, (void *)arg1);
         dobjArraySetVisible(arg1, 0, 2, 1);
         v = arg0->unkA2;
     }
     if (v == 1) {
         dobjArraySetVisible(arg1, 0, 2, 0);
-        func_80235394((void *)arg0, arg1, 0);
+        battleCmdSlideWindow((void *)arg0, arg1, 0);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = 0;
             arg0->unkAB = 0;
@@ -2932,7 +2932,7 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
         }
     } else if (v == -1) {
         dobjArraySetVisible(arg1, 0, 2, 0);
-        func_80235394((void *)arg0, arg1, 0);
+        battleCmdSlideWindow((void *)arg0, arg1, 0);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = (arg0->unkA3 - 1) / 2;
             gobjSetMidProc(arg0, battleCmdAttackMenu);
@@ -2941,8 +2941,8 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
 }
 #undef D_801BCC20
 #undef dobjArraySetVisible
-#undef func_8023644C
-#undef func_802364E8
+#undef battleCmdBuildItemMenu
+#undef battleCmdBuildAttackMenu
 #undef battleCmdAttackMenu
 #undef battleCmdTopMenuFadeOut
 #undef battleCmdTopMenuFadeOut_Arg0
@@ -2954,13 +2954,13 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
 #define D_80235D48 D_80235D48__battleCmdItemMenu
 #define dobjListSetVisible dobjListSetVisible__battleCmdItemMenu
 #define itemMenuSetProcDelayed itemMenuSetProcDelayed__battleCmdItemMenu
-#define func_80235394 func_80235394__battleCmdItemMenu
-#define func_80235D48_Inner func_80235D48_Inner__battleCmdItemMenu
-#define func_80235D48_Struct func_80235D48_Struct__battleCmdItemMenu
-#define func_80236408 func_80236408__battleCmdItemMenu
-#define func_80236408_Struct func_80236408_Struct__battleCmdItemMenu
-#define func_80236A3C func_80236A3C__battleCmdItemMenu
-#define func_80236BC8 func_80236BC8__battleCmdItemMenu
+#define battleCmdSlideWindow battleCmdSlideWindow__battleCmdItemMenu
+#define battleCmdMoveCursor_Inner battleCmdMoveCursor_Inner__battleCmdItemMenu
+#define battleCmdMoveCursor_Struct battleCmdMoveCursor_Struct__battleCmdItemMenu
+#define battleCmdBuildTopRow battleCmdBuildTopRow__battleCmdItemMenu
+#define battleCmdBuildTopRow_Struct battleCmdBuildTopRow_Struct__battleCmdItemMenu
+#define battleCmdItemReloadReset battleCmdItemReloadReset__battleCmdItemMenu
+#define battleSetOutsideItemScreen battleSetOutsideItemScreen__battleCmdItemMenu
 #define battleCmdDimmerCreate battleCmdDimmerCreate__battleCmdItemMenu
 #define battleCmdTopMenu battleCmdTopMenu__battleCmdItemMenu
 #define battleCmdItemScreenOpen battleCmdItemScreenOpen__battleCmdItemMenu
@@ -2984,25 +2984,25 @@ typedef struct battleCmdComboSlotSelect_Struct {
     u8 pad2[6];
     u16 unkAC;
 } battleCmdComboSlotSelect_Struct;
-void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
-typedef struct func_80235D48_Inner {
+void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
+typedef struct battleCmdMoveCursor_Inner {
     u8 pad[0xC];
     u16 unkC;
-} func_80235D48_Inner;
-typedef struct func_80235D48_Struct {
+} battleCmdMoveCursor_Inner;
+typedef struct battleCmdMoveCursor_Struct {
     u8 pad[0x94];
-    func_80235D48_Inner *unk94;
+    battleCmdMoveCursor_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235D48_Struct;
-typedef struct func_80236408_Struct {
+} battleCmdMoveCursor_Struct;
+typedef struct battleCmdBuildTopRow_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_80236408_Struct;
-void func_80236408(func_80236408_Struct *arg0, s32 arg1);
-void func_80236A3C(void);
-void func_80236BC8(s32 arg0);
+} battleCmdBuildTopRow_Struct;
+void battleCmdBuildTopRow(battleCmdBuildTopRow_Struct *arg0, s32 arg1);
+void battleCmdItemReloadReset(void);
+void battleSetOutsideItemScreen(s32 arg0);
 s32 battleCmdDimmerCreate(void);
 extern void battleCmdTopMenu();
 struct battleCmdItemScreenOpen_Struct {
@@ -3041,7 +3041,7 @@ typedef struct battleCmdItemMenu_Struct {
 } battleCmdItemMenu_Struct;
 extern void dobjListSetVisible(s32, s32);
 extern void itemMenuSetProcDelayed(void *, void (*)(struct battleCmdItemScreenOpen_Struct *, s32), s32, s32);
-extern s32 D_80235D48(func_80235D48_Struct *);
+extern s32 D_80235D48(battleCmdMoveCursor_Struct *);
 extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 
 #undef D_80234724
@@ -3053,13 +3053,13 @@ extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 #undef battleCmdItemScreenOpen_Struct
 #undef battleCmdTopMenu
 #undef dobjListSetVisible
-#undef func_80235394
-#undef func_80235D48_Inner
-#undef func_80235D48_Struct
-#undef func_80236408
-#undef func_80236408_Struct
-#undef func_80236A3C
-#undef func_80236BC8
+#undef battleCmdSlideWindow
+#undef battleCmdMoveCursor_Inner
+#undef battleCmdMoveCursor_Struct
+#undef battleCmdBuildTopRow
+#undef battleCmdBuildTopRow_Struct
+#undef battleCmdItemReloadReset
+#undef battleSetOutsideItemScreen
 #undef itemMenuSetProcDelayed
 #define D_80234724 D_80234724__battleCmdItemMenu_d4699c08
 #define D_80235D48 D_80235D48__battleCmdItemMenu_d4699c08
@@ -3072,13 +3072,13 @@ extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 #define battleCmdItemScreenOpen_Struct battleCmdItemScreenOpen_Struct__battleCmdItemMenu_d4699c08
 #define battleCmdTopMenu battleCmdTopMenu__battleCmdItemMenu_d4699c08
 #define dobjListSetVisible dobjListSetVisible__battleCmdItemMenu_d4699c08
-#define func_80235394 func_80235394__battleCmdItemMenu_d4699c08
-#define func_80235D48_Inner func_80235D48_Inner__battleCmdItemMenu_d4699c08
-#define func_80235D48_Struct func_80235D48_Struct__battleCmdItemMenu_d4699c08
-#define func_80236408 func_80236408__battleCmdItemMenu_d4699c08
-#define func_80236408_Struct func_80236408_Struct__battleCmdItemMenu_d4699c08
-#define func_80236A3C func_80236A3C__battleCmdItemMenu_d4699c08
-#define func_80236BC8 func_80236BC8__battleCmdItemMenu_d4699c08
+#define battleCmdSlideWindow battleCmdSlideWindow__battleCmdItemMenu_d4699c08
+#define battleCmdMoveCursor_Inner battleCmdMoveCursor_Inner__battleCmdItemMenu_d4699c08
+#define battleCmdMoveCursor_Struct battleCmdMoveCursor_Struct__battleCmdItemMenu_d4699c08
+#define battleCmdBuildTopRow battleCmdBuildTopRow__battleCmdItemMenu_d4699c08
+#define battleCmdBuildTopRow_Struct battleCmdBuildTopRow_Struct__battleCmdItemMenu_d4699c08
+#define battleCmdItemReloadReset battleCmdItemReloadReset__battleCmdItemMenu_d4699c08
+#define battleSetOutsideItemScreen battleSetOutsideItemScreen__battleCmdItemMenu_d4699c08
 #define itemMenuSetProcDelayed itemMenuSetProcDelayed__battleCmdItemMenu_d4699c08
 typedef struct battleCmdComboSlotSelect_Part {
     u8 pad0[4];
@@ -3097,25 +3097,25 @@ typedef struct battleCmdComboSlotSelect_Struct {
     u8 pad2[6];
     u16 unkAC;
 } battleCmdComboSlotSelect_Struct;
-void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
-typedef struct func_80235D48_Inner {
+void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
+typedef struct battleCmdMoveCursor_Inner {
     u8 pad[0xC];
     u16 unkC;
-} func_80235D48_Inner;
-typedef struct func_80235D48_Struct {
+} battleCmdMoveCursor_Inner;
+typedef struct battleCmdMoveCursor_Struct {
     u8 pad[0x94];
-    func_80235D48_Inner *unk94;
+    battleCmdMoveCursor_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235D48_Struct;
-typedef struct func_80236408_Struct {
+} battleCmdMoveCursor_Struct;
+typedef struct battleCmdBuildTopRow_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_80236408_Struct;
-void func_80236408(func_80236408_Struct *arg0, s32 arg1);
-void func_80236A3C(void);
-void func_80236BC8(s32 arg0);
+} battleCmdBuildTopRow_Struct;
+void battleCmdBuildTopRow(battleCmdBuildTopRow_Struct *arg0, s32 arg1);
+void battleCmdItemReloadReset(void);
+void battleSetOutsideItemScreen(s32 arg0);
 s32 battleCmdDimmerCreate(void);
 extern void battleCmdTopMenu();
 struct battleCmdItemScreenOpen_Struct {
@@ -3154,7 +3154,7 @@ typedef struct battleCmdItemMenu_Struct {
 } battleCmdItemMenu_Struct;
 extern void dobjListSetVisible(s32, s32);
 extern void itemMenuSetProcDelayed(void *, void (*)(struct battleCmdItemScreenOpen_Struct *, s32), s32, s32);
-extern s32 D_80235D48(func_80235D48_Struct *);
+extern s32 D_80235D48(battleCmdMoveCursor_Struct *);
 extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 
 void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
@@ -3165,12 +3165,12 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
     input = arg0->unk94;
     if (state == 0 && arg0->unk8 == 0) {
         dobjListSetVisible(arg0->unk24, 1);
-        if (D_80235D48((func_80235D48_Struct *)arg0) == 0) {
+        if (D_80235D48((battleCmdMoveCursor_Struct *)arg0) == 0) {
             if ((input->unkC & 0x100) || (input->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 0;
-                func_80236408((func_80236408_Struct *)arg0, arg1);
+                battleCmdBuildTopRow((battleCmdBuildTopRow_Struct *)arg0, arg1);
             } else if (input->unk4 & 0x8000) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
@@ -3192,14 +3192,14 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
         state = arg0->unkA2;
     }
     if (state == -1) {
-        func_80235394((struct battleCmdComboSlotSelect_Struct *)arg0, arg1, 0);
+        battleCmdSlideWindow((struct battleCmdComboSlotSelect_Struct *)arg0, arg1, 0);
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(arg0, battleCmdTopMenu);
         }
     } else if (state == 1 && arg0->unk8 == 0) {
         dobjListSetVisible(arg0->unk24, 0);
-        func_80236BC8(0);
-        func_80236A3C();
+        battleSetOutsideItemScreen(0);
+        battleCmdItemReloadReset();
         battleCmdDimmerCreate();
         itemMenuSetProcDelayed(arg0, battleCmdItemScreenOpen, 6, 0);
     }
@@ -3215,13 +3215,13 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
 #undef battleCmdItemScreenOpen_Struct
 #undef battleCmdTopMenu
 #undef dobjListSetVisible
-#undef func_80235394
-#undef func_80235D48_Inner
-#undef func_80235D48_Struct
-#undef func_80236408
-#undef func_80236408_Struct
-#undef func_80236A3C
-#undef func_80236BC8
+#undef battleCmdSlideWindow
+#undef battleCmdMoveCursor_Inner
+#undef battleCmdMoveCursor_Struct
+#undef battleCmdBuildTopRow
+#undef battleCmdBuildTopRow_Struct
+#undef battleCmdItemReloadReset
+#undef battleSetOutsideItemScreen
 #undef itemMenuSetProcDelayed
 #define D_80234724 D_80234724__battleCmdItemMenu
 #define D_80235D48 D_80235D48__battleCmdItemMenu
@@ -3232,25 +3232,25 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
 #define battleCmdItemScreenOpen_Struct battleCmdItemScreenOpen_Struct__battleCmdItemMenu
 #define battleCmdTopMenu battleCmdTopMenu__battleCmdItemMenu
 #define dobjListSetVisible dobjListSetVisible__battleCmdItemMenu
-#define func_80235394 func_80235394__battleCmdItemMenu
-#define func_80235D48_Inner func_80235D48_Inner__battleCmdItemMenu
-#define func_80235D48_Struct func_80235D48_Struct__battleCmdItemMenu
-#define func_80236408 func_80236408__battleCmdItemMenu
-#define func_80236408_Struct func_80236408_Struct__battleCmdItemMenu
-#define func_80236A3C func_80236A3C__battleCmdItemMenu
-#define func_80236BC8 func_80236BC8__battleCmdItemMenu
+#define battleCmdSlideWindow battleCmdSlideWindow__battleCmdItemMenu
+#define battleCmdMoveCursor_Inner battleCmdMoveCursor_Inner__battleCmdItemMenu
+#define battleCmdMoveCursor_Struct battleCmdMoveCursor_Struct__battleCmdItemMenu
+#define battleCmdBuildTopRow battleCmdBuildTopRow__battleCmdItemMenu
+#define battleCmdBuildTopRow_Struct battleCmdBuildTopRow_Struct__battleCmdItemMenu
+#define battleCmdItemReloadReset battleCmdItemReloadReset__battleCmdItemMenu
+#define battleSetOutsideItemScreen battleSetOutsideItemScreen__battleCmdItemMenu
 #define itemMenuSetProcDelayed itemMenuSetProcDelayed__battleCmdItemMenu
 #undef D_80234724
 #undef D_80235D48
 #undef dobjListSetVisible
 #undef itemMenuSetProcDelayed
-#undef func_80235394
-#undef func_80235D48_Inner
-#undef func_80235D48_Struct
-#undef func_80236408
-#undef func_80236408_Struct
-#undef func_80236A3C
-#undef func_80236BC8
+#undef battleCmdSlideWindow
+#undef battleCmdMoveCursor_Inner
+#undef battleCmdMoveCursor_Struct
+#undef battleCmdBuildTopRow
+#undef battleCmdBuildTopRow_Struct
+#undef battleCmdItemReloadReset
+#undef battleSetOutsideItemScreen
 #undef battleCmdDimmerCreate
 #undef battleCmdTopMenu
 #undef battleCmdItemScreenOpen
@@ -3287,7 +3287,7 @@ void battleCmdItemScreenOpen(struct battleCmdItemScreenOpen_Struct *arg0, s32 ar
 }
 #undef battleCmdItemScreenWait
 
-#define func_80236BC8 func_80236BC8__battleCmdItemScreenWait
+#define battleSetOutsideItemScreen battleSetOutsideItemScreen__battleCmdItemScreenWait
 #define func_80236C9C func_80236C9C__battleCmdItemScreenWait
 #define battleCmdItemUsedClose battleCmdItemUsedClose__battleCmdItemScreenWait
 
@@ -3311,7 +3311,7 @@ typedef struct battleCmdItemScreenWait_Struct2 {
     u8 unk31_lo : 3;
 } battleCmdItemScreenWait_Struct2;
 
-extern void func_80236BC8(s32);
+extern void battleSetOutsideItemScreen(s32);
 extern s32 func_80236C9C(void);
 extern void battleCmdItemUsedClose();
 
@@ -3321,14 +3321,14 @@ void battleCmdItemScreenWait(battleCmdItemScreenWait_Struct *arg0, s32 arg1) {
     temp_a2 = arg0->unk98;
     if (arg0->unkAB != 0) {
         arg0->unkB0 = D_8038CD70;
-        func_80376CCC(temp_a2);
+        battleSetItemCommand(temp_a2);
         temp_a2->unk31_lo = 0;
         temp_a2->unk31_hi = 1;
         gobjSetMidProc(arg0, battleCmdItemUsedClose, temp_a2);
         return;
     }
-    if (arg0->unk8 == 0 && func_80236A48(arg0) != 0) {
-        func_80236BC8(1);
+    if (arg0->unk8 == 0 && battleCmdItemReloadFiles(arg0) != 0) {
+        battleSetOutsideItemScreen(1);
         arg0->unkA2 = 0;
         if (func_80236C9C() != 0) {
             gobjSetMidProc(arg0, battleCmdCButtonMenu);
@@ -3337,7 +3337,7 @@ void battleCmdItemScreenWait(battleCmdItemScreenWait_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleCmdItemMenu);
     }
 }
-#undef func_80236BC8
+#undef battleSetOutsideItemScreen
 #undef func_80236C9C
 #undef battleCmdItemUsedClose
 
@@ -3351,8 +3351,8 @@ struct battleCmdClose_Struct;
 void battleCmdClose(struct battleCmdClose_Struct *arg0, s32 arg1);
 
 void battleCmdItemUsedClose(s32 arg0, s32 arg1) {
-    if ((itemMenuIsUnloaded() != 0) && (func_80236A48(arg0) != 0)) {
-        func_80236BC8(1);
+    if ((itemMenuIsUnloaded() != 0) && (battleCmdItemReloadFiles(arg0) != 0)) {
+        battleSetOutsideItemScreen(1);
         if (((battleCmdItemUsedClose_Struct *)arg0)->unk8 == 0) {
             gobjSetMidProc(arg0, battleCmdClose);
         }
@@ -3461,11 +3461,11 @@ void battleCmdDimmerFadeOut(struct battleCmdDimmerFadeIn_Arg *arg0, s32 arg1) {
 void func_802378D4(void) {
 }
 
-#define func_80234724 func_80234724__battleCmdAttackMenu
-#define func_80235D48 func_80235D48__battleCmdAttackMenu
+#define battleCmdUpdatePageArrows battleCmdUpdatePageArrows__battleCmdAttackMenu
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdAttackMenu
 #define func_8023639C func_8023639C__battleCmdAttackMenu
-#define func_80236408 func_80236408__battleCmdAttackMenu
-#define func_80236700 func_80236700__battleCmdAttackMenu
+#define battleCmdBuildTopRow battleCmdBuildTopRow__battleCmdAttackMenu
+#define battleCmdBuildComboMenu battleCmdBuildComboMenu__battleCmdAttackMenu
 #define battleCmdComboMenu battleCmdComboMenu__battleCmdAttackMenu
 
 typedef struct battleCmdAttackMenu_Struct {
@@ -3489,11 +3489,11 @@ struct battleCmdAttackMenu_Struct1 {
 };
 struct battleCmdComboSlotSelect_Struct;
 extern void battleCmdComboMenu();
-extern void func_80236700(struct battleCmdComboSlotSelect_Struct *, s32);
-extern void func_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
-extern s32 func_80235D48();
+extern void battleCmdBuildComboMenu(struct battleCmdComboSlotSelect_Struct *, s32);
+extern void battleCmdUpdatePageArrows(struct battleCmdComboSlotSelect_Struct *, s32, s32);
+extern s32 battleCmdMoveCursor();
 extern s32 func_8023639C();
-extern void func_80236408();
+extern void battleCmdBuildTopRow();
 #define V ((void *)arg0)
 
 void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
@@ -3501,58 +3501,58 @@ void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
     s32 t;
 
     if (arg0->unkA2 == 0) {
-        if (func_80235D48() == 0) {
+        if (battleCmdMoveCursor() == 0) {
             if ((v->unkC & 0x200) || (v->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
-                func_80236408(V, arg1);
+                battleCmdBuildTopRow(V, arg1);
             } else if ((v->unkC & 0x100) || (v->unk4 & 0x8000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 1;
                 D_8023E3A4 = 0;
                 if (func_80236374(V) != 0) {
-                    func_802366A0(V, arg1);
+                    battleCmdBuildOtherTechList(V, arg1);
                 } else if (func_8023639C(V) != 0) {
                     if ((t = arg0->unkA5) == 0) goto a0;
                     if (t != 1) goto join;
                     goto a1;
                 a0:
-                    func_80236640(V, arg1);
+                    battleCmdBuildKickList(V, arg1);
                     goto join;
                 a1:
-                    func_802366A0(V, arg1);
+                    battleCmdBuildOtherTechList(V, arg1);
                 } else {
                     if ((t = arg0->unkA5) == 0) goto b0;
                     if (t == 1) goto b1;
                     if (t != 2) goto join;
                     goto b2;
                 b0:
-                    func_802365E0(V, arg1);
+                    battleCmdBuildPunchList(V, arg1);
                     goto join;
                 b1:
-                    func_80236640(V, arg1);
+                    battleCmdBuildKickList(V, arg1);
                     goto join;
                 b2:
                     D_8023E3A4 = 1;
-                    func_80236700(V, arg1);
+                    battleCmdBuildComboMenu(V, arg1);
                 }
             join:
                 arg0->unkA0 = (arg0->unkA7 - 1) / 5 + 1;
             }
-            func_80234724(V, arg1, 0);
+            battleCmdUpdatePageArrows(V, arg1, 0);
         }
     }
     if (arg0->unkA2 == 1) {
-        func_80235394(V, arg1, 0);
+        battleCmdSlideWindow(V, arg1, 0);
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(V, battleCmdTopMenu);
         }
     } else if (arg0->unkA2 == -1) {
         if (arg0->unkA5 == 2) {
-            func_80235394(V, arg1, 0);
+            battleCmdSlideWindow(V, arg1, 0);
         } else {
-            func_80235394(V, arg1, 2);
+            battleCmdSlideWindow(V, arg1, 2);
         }
         if (arg0->unkA2 == 0) {
             arg0->unkA6 = arg0->unkA5;
@@ -3566,18 +3566,18 @@ void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
         }
     }
 }
-#undef func_80234724
-#undef func_80235D48
+#undef battleCmdUpdatePageArrows
+#undef battleCmdMoveCursor
 #undef func_8023639C
-#undef func_80236408
-#undef func_80236700
+#undef battleCmdBuildTopRow
+#undef battleCmdBuildComboMenu
 #undef battleCmdComboMenu
 
 
 
 #define D_80237B7C D_80237B7C__battleCmdTechList
 #define D_80240570 D_80240570__battleCmdTechList
-#define func_80234724 func_80234724__battleCmdTechList
+#define battleCmdUpdatePageArrows battleCmdUpdatePageArrows__battleCmdTechList
 #define battleCmdTechChosen battleCmdTechChosen__battleCmdTechList
 #define battleCmdFreeComboHitChosen battleCmdFreeComboHitChosen__battleCmdTechList
 #define battleCmdFreeComboHitChosen_A battleCmdFreeComboHitChosen_A__battleCmdTechList
@@ -3641,7 +3641,7 @@ typedef struct battleCmdFreeComboHitChosen_A {
     battleCmdFreeComboHitChosen_D *unkB0;
 } battleCmdFreeComboHitChosen_A;
 extern void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1);
-extern void func_80234724();
+extern void battleCmdUpdatePageArrows();
 extern u8 D_80240570[];
 
 typedef struct battleCmdTechList_Struct {
@@ -3686,15 +3686,15 @@ extern u8 D_80237B7C[];
 #undef battleCmdFreeComboHitChosen_F
 #undef battleCmdComboSlotChosen_Inner
 #define D_80237B7C D_80237B7C__battleCmdTechList_9254befd
-#define func_80234724 func_80234724__battleCmdTechList_9254befd
-#define func_80234ED4 func_80234ED4__battleCmdTechList_9254befd
-#define func_80235394 func_80235394__battleCmdTechList_9254befd
-#define func_80235EB4 func_80235EB4__battleCmdTechList_9254befd
-#define func_80235EB4_Inner func_80235EB4_Inner__battleCmdTechList_9254befd
-#define func_80235EB4_Struct func_80235EB4_Struct__battleCmdTechList_9254befd
-#define func_8023648C func_8023648C__battleCmdTechList_9254befd
-#define func_8023648C_Struct func_8023648C_Struct__battleCmdTechList_9254befd
-#define func_802364E8 func_802364E8__battleCmdTechList_9254befd
+#define battleCmdUpdatePageArrows battleCmdUpdatePageArrows__battleCmdTechList_9254befd
+#define battleCmdBuildWindow battleCmdBuildWindow__battleCmdTechList_9254befd
+#define battleCmdSlideWindow battleCmdSlideWindow__battleCmdTechList_9254befd
+#define battleCmdMoveCursorEnabled battleCmdMoveCursorEnabled__battleCmdTechList_9254befd
+#define battleCmdMoveCursorEnabled_Inner battleCmdMoveCursorEnabled_Inner__battleCmdTechList_9254befd
+#define battleCmdMoveCursorEnabled_Struct battleCmdMoveCursorEnabled_Struct__battleCmdTechList_9254befd
+#define battleCmdBuildFreeComboMenu battleCmdBuildFreeComboMenu__battleCmdTechList_9254befd
+#define battleCmdBuildFreeComboMenu_Struct battleCmdBuildFreeComboMenu_Struct__battleCmdTechList_9254befd
+#define battleCmdBuildAttackMenu battleCmdBuildAttackMenu__battleCmdTechList_9254befd
 #define battleCmdAttackMenu battleCmdAttackMenu__battleCmdTechList_9254befd
 #define battleCmdAttackMenu_Struct battleCmdAttackMenu_Struct__battleCmdTechList_9254befd
 #define battleCmdAttackMenu_Struct1 battleCmdAttackMenu_Struct1__battleCmdTechList_9254befd
@@ -3717,7 +3717,7 @@ extern u8 D_80237B7C[];
 #define battleCmdFreeComboHitChosen_E battleCmdFreeComboHitChosen_E__battleCmdTechList_9254befd
 #define battleCmdFreeComboHitChosen_F battleCmdFreeComboHitChosen_F__battleCmdTechList_9254befd
 #define battleCmdComboSlotChosen_Inner battleCmdComboSlotChosen_Inner__battleCmdTechList_9254befd
-extern void func_80234ED4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
+extern void battleCmdBuildWindow(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 typedef struct battleCmdComboSlotSelect_Part {
     u8 pad0[4];
     u16 unk4;
@@ -3735,22 +3735,22 @@ typedef struct battleCmdComboSlotSelect_Struct {
     u8 pad2[6];
     u16 unkAC;
 } battleCmdComboSlotSelect_Struct;
-void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
-typedef struct func_80235EB4_Inner { u8 pad[0xC]; u16 unkC; } func_80235EB4_Inner;
-typedef struct func_80235EB4_Struct {
+void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
+typedef struct battleCmdMoveCursorEnabled_Inner { u8 pad[0xC]; u16 unkC; } battleCmdMoveCursorEnabled_Inner;
+typedef struct battleCmdMoveCursorEnabled_Struct {
     u8 pad[0x94];
-    func_80235EB4_Inner *unk94;
+    battleCmdMoveCursorEnabled_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235EB4_Struct;
-s32 func_80235EB4(func_80235EB4_Struct *arg0);
-typedef struct func_8023648C_Struct {
+} battleCmdMoveCursorEnabled_Struct;
+s32 battleCmdMoveCursorEnabled(battleCmdMoveCursorEnabled_Struct *arg0);
+typedef struct battleCmdBuildFreeComboMenu_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_8023648C_Struct;
-void func_8023648C(func_8023648C_Struct *arg0, s32 arg1);
-void func_802364E8(void *arg0, s32 arg1);
+} battleCmdBuildFreeComboMenu_Struct;
+void battleCmdBuildFreeComboMenu(battleCmdBuildFreeComboMenu_Struct *arg0, s32 arg1);
+void battleCmdBuildAttackMenu(void *arg0, s32 arg1);
 struct battleCmdAttackMenu_Struct1 {
     u8 pad0[4];
     u16 unk4;
@@ -3846,7 +3846,7 @@ typedef struct battleCmdFreeComboHitChosen_A {
     battleCmdFreeComboHitChosen_D *unkB0;
 } battleCmdFreeComboHitChosen_A;
 void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1);
-extern void func_80234724();
+extern void battleCmdUpdatePageArrows();
 
 typedef struct battleCmdTechList_Struct {
     s16 unk0;
@@ -3888,28 +3888,28 @@ extern void gobjSetMidProc();
 
     p = arg0->unk94;
     if (arg0->unkA2 == 0) {
-        if (func_80235EB4((void *)arg0) == 0) {
+        if (battleCmdMoveCursorEnabled((void *)arg0) == 0) {
             if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
                 arg0->unkA1 = arg0->unkA1 - 1;
                 if (arg0->unkA1 == 0) {
                     if (*(u8 *)(&D_8023E3A4) == 0) {
-                        func_802364E8(arg0, arg1);
+                        battleCmdBuildAttackMenu(arg0, arg1);
                     } else {
-                        func_8023648C((void *)arg0, arg1);
+                        battleCmdBuildFreeComboMenu((void *)arg0, arg1);
                     }
                 } else {
-                    arg0->unkA3 = func_802362B8(arg0);
-                    func_80234ED4(arg0, arg1, 0, 1, 2);
+                    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+                    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
                 }
             } else if (p->unkC & 0x100) {
                 if (arg0->unkA0 != arg0->unkA1) {
                     func_80020744(0x300);
                     arg0->unkA2 = -1;
                     arg0->unkA1 = arg0->unkA1 + 1;
-                    arg0->unkA3 = func_802362B8(arg0);
-                    func_80234ED4(arg0, arg1, 0, 1, 2);
+                    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+                    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
                 }
             } else if ((p->unk4 & 0x8000) && (arg0->unkA5 < arg0->unkA4)) {
                 func_80020744(0x104);
@@ -3924,14 +3924,14 @@ extern void gobjSetMidProc();
                 gobjSetMidProc(arg0, battleCmdFreeComboHitChosen);
                 return;
             }
-            func_80234724((void *)arg0, arg1, 1);
+            battleCmdUpdatePageArrows((void *)arg0, arg1, 1);
         }
     }
     if (arg0->unkA2 == 1) {
         if (arg0->unkA1 == 0) {
-            func_80235394((void *)arg0, arg1, 1);
+            battleCmdSlideWindow((void *)arg0, arg1, 1);
         } else {
-            func_80235394((void *)arg0, arg1, 3);
+            battleCmdSlideWindow((void *)arg0, arg1, 3);
         }
         if (arg0->unkA2 == 0) {
             if (arg0->unkA1 == 0) {
@@ -3947,7 +3947,7 @@ extern void gobjSetMidProc();
             gobjSetMidProc(arg0, D_80237B7C);
         }
     } else if (arg0->unkA2 == -1) {
-        func_80235394((void *)arg0, arg1, 3);
+        battleCmdSlideWindow((void *)arg0, arg1, 3);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = arg0->unkA3 / 2;
             gobjSetMidProc(arg0, D_80237B7C);
@@ -3955,15 +3955,15 @@ extern void gobjSetMidProc();
     }
 }
 #undef D_80237B7C
-#undef func_80234724
-#undef func_80234ED4
-#undef func_80235394
-#undef func_80235EB4
-#undef func_80235EB4_Inner
-#undef func_80235EB4_Struct
-#undef func_8023648C
-#undef func_8023648C_Struct
-#undef func_802364E8
+#undef battleCmdUpdatePageArrows
+#undef battleCmdBuildWindow
+#undef battleCmdSlideWindow
+#undef battleCmdMoveCursorEnabled
+#undef battleCmdMoveCursorEnabled_Inner
+#undef battleCmdMoveCursorEnabled_Struct
+#undef battleCmdBuildFreeComboMenu
+#undef battleCmdBuildFreeComboMenu_Struct
+#undef battleCmdBuildAttackMenu
 #undef battleCmdAttackMenu
 #undef battleCmdAttackMenu_Struct
 #undef battleCmdAttackMenu_Struct1
@@ -3998,7 +3998,7 @@ extern void gobjSetMidProc();
 #define battleCmdComboSlotChosen_Inner battleCmdComboSlotChosen_Inner__battleCmdTechList
 #undef D_80237B7C
 #undef D_80240570
-#undef func_80234724
+#undef battleCmdUpdatePageArrows
 #undef battleCmdTechChosen
 #undef battleCmdFreeComboHitChosen
 #undef battleCmdFreeComboHitChosen_A
@@ -4009,8 +4009,8 @@ extern void gobjSetMidProc();
 #undef battleCmdComboSlotChosen_Inner
 
 #define D_8023E3A4 D_8023E3A4__battleCmdComboMenu
-#define func_80235D48 func_80235D48__battleCmdComboMenu
-#define func_802364E8 func_802364E8__battleCmdComboMenu
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdComboMenu
+#define battleCmdBuildAttackMenu battleCmdBuildAttackMenu__battleCmdComboMenu
 #define battleCmdAttackMenu battleCmdAttackMenu__battleCmdComboMenu
 
 typedef struct battleCmdComboMenu_Part {
@@ -4034,8 +4034,8 @@ typedef struct battleCmdComboMenu_Struct {
 
 #define A ((battleCmdComboMenu_Struct *)arg0)
 
-extern s32 func_80235D48();
-extern void func_802364E8(void *, s32);
+extern s32 battleCmdMoveCursor();
+extern void battleCmdBuildAttackMenu(void *, s32);
 extern u8 D_8023E3A4;
 extern u8 battleCmdAttackMenu[];
 
@@ -4044,12 +4044,12 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
     s8 v;
 
     if (A->unkA2 == 0) {
-        if (func_80235D48() == 0) {
+        if (battleCmdMoveCursor() == 0) {
             D_8023E3A8 = 0;
             if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 A->unkA2 = 1;
-                func_802364E8(arg0, arg1);
+                battleCmdBuildAttackMenu(arg0, arg1);
             } else if ((p->unkC & 0x100) || (p->unk4 & 0x8000)) {
                 func_80020744(0x300);
                 v = A->unkA5;
@@ -4061,19 +4061,19 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
             c0:
                 D_8023E3AC = 0;
                 D_8023E3A8 = 1;
-                func_8023648C((void *)arg0, arg1);
+                battleCmdBuildFreeComboMenu((void *)arg0, arg1);
                 goto end;
             c1:
                 A->unkA3 = 5;
-                func_80234ED4(arg0, arg1, 0, 1, 3);
+                battleCmdBuildWindow(arg0, arg1, 0, 1, 3);
             }
         end:
-            func_80234724(arg0, arg1, 0);
+            battleCmdUpdatePageArrows(arg0, arg1, 0);
         }
     }
     v = A->unkA2;
     if (v == 1) {
-        func_80235394(arg0, arg1, 0);
+        battleCmdSlideWindow(arg0, arg1, 0);
         A->unkA5 = 2;
         D_8023E3A4 = 0;
         if (A->unkA2 == 0) {
@@ -4081,9 +4081,9 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
         }
     } else if (v == -1) {
         if (A->unkA5 == 0) {
-            func_80235394(arg0, arg1, 0);
+            battleCmdSlideWindow(arg0, arg1, 0);
         } else {
-            func_80235394(arg0, arg1, 2);
+            battleCmdSlideWindow(arg0, arg1, 2);
         }
         if (A->unkA2 == 0) {
             v = A->unkA5;
@@ -4105,8 +4105,8 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
 
 #undef A
 #undef D_8023E3A4
-#undef func_80235D48
-#undef func_802364E8
+#undef battleCmdMoveCursor
+#undef battleCmdBuildAttackMenu
 #undef battleCmdAttackMenu
 
 
@@ -4117,10 +4117,10 @@ const u8 D_80240578[0x28] =
     "kaihi_kettei select_no %d\n\000\000"
     "\000\000\000";
 
-#define func_80234724 func_80234724__battleCmdComboSlotSelect
-#define func_80235394 func_80235394__battleCmdComboSlotSelect
-#define func_80235EB4 func_80235EB4__battleCmdComboSlotSelect
-#define func_80236700 func_80236700__battleCmdComboSlotSelect
+#define battleCmdUpdatePageArrows battleCmdUpdatePageArrows__battleCmdComboSlotSelect
+#define battleCmdSlideWindow battleCmdSlideWindow__battleCmdComboSlotSelect
+#define battleCmdMoveCursorEnabled battleCmdMoveCursorEnabled__battleCmdComboSlotSelect
+#define battleCmdBuildComboMenu battleCmdBuildComboMenu__battleCmdComboSlotSelect
 #define battleCmdComboMenu battleCmdComboMenu__battleCmdComboSlotSelect
 #define battleCmdComboSlotChosen battleCmdComboSlotChosen__battleCmdComboSlotSelect
 
@@ -4149,10 +4149,10 @@ typedef struct battleCmdComboSlotSelect_Table {
     s32 unk4;
 } battleCmdComboSlotSelect_Table;
 
-extern s32 func_80235EB4();
-extern void func_80236700(battleCmdComboSlotSelect_Struct *, s32);
-extern void func_80234724(battleCmdComboSlotSelect_Struct *, s32, s32);
-extern void func_80235394(battleCmdComboSlotSelect_Struct *, s32, s32);
+extern s32 battleCmdMoveCursorEnabled();
+extern void battleCmdBuildComboMenu(battleCmdComboSlotSelect_Struct *, s32);
+extern void battleCmdUpdatePageArrows(battleCmdComboSlotSelect_Struct *, s32, s32);
+extern void battleCmdSlideWindow(battleCmdComboSlotSelect_Struct *, s32, s32);
 extern void battleCmdComboMenu();
 extern void battleCmdComboSlotChosen();
 
@@ -4164,11 +4164,11 @@ void battleCmdComboSlotSelect(battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
 
     temp_v1 = arg0->unk94;
     if (arg0->unkA2 == 0) {
-        if (func_80235EB4() == 0) {
+        if (battleCmdMoveCursorEnabled() == 0) {
             if ((temp_v1->unkC & 0x200) || (temp_v0 = temp_v1->unk4, (temp_v0 & 0x4000))) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
-                func_80236700(arg0, arg1);
+                battleCmdBuildComboMenu(arg0, arg1);
             } else if ((temp_v0 & 0x8000) && (arg0->unkA5 < arg0->unkA4)) {
                 func_80020744(0x104);
                 temp_v1_2 = arg0->unkA5;
@@ -4177,27 +4177,27 @@ void battleCmdComboSlotSelect(battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
                 func_8001B204(temp_v1_2 & 0xFF, temp_v0_2->unk0 + 0x3E8, temp_v0_2->unk2, D_80240578, 8, 4, temp_v0_2->unk4);
                 gobjSetMidProc(arg0, battleCmdComboSlotChosen);
             }
-            func_80234724(arg0, arg1, 1);
+            battleCmdUpdatePageArrows(arg0, arg1, 1);
         }
     }
     if (arg0->unkA2 == 1) {
-        func_80235394(arg0, arg1, 1);
+        battleCmdSlideWindow(arg0, arg1, 1);
         arg0->unkA5 = 1;
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(arg0, battleCmdComboMenu);
         }
     }
 }
-#undef func_80234724
-#undef func_80235394
-#undef func_80235EB4
-#undef func_80236700
+#undef battleCmdUpdatePageArrows
+#undef battleCmdSlideWindow
+#undef battleCmdMoveCursorEnabled
+#undef battleCmdBuildComboMenu
 #undef battleCmdComboMenu
 #undef battleCmdComboSlotChosen
 
 #undef battleCmdFreeComboMenu
 #define D_8023E3A4 D_8023E3A4__battleCmdFreeComboMenu
-#define func_80235D48 func_80235D48__battleCmdFreeComboMenu
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdFreeComboMenu
 #define battleCmdTechList battleCmdTechList__battleCmdFreeComboMenu
 #define battleCmdFreeComboFinish battleCmdFreeComboFinish__battleCmdFreeComboMenu
 
@@ -4221,16 +4221,16 @@ typedef struct battleCmdFreeComboMenu_Struct {
     u8 unkA7;
 } battleCmdFreeComboMenu_Struct;
 extern u8 D_8023E3A4;
-extern s32 func_80235D48();
+extern s32 battleCmdMoveCursor();
 extern void battleCmdFreeComboFinish();
 extern void battleCmdTechList();
 
 #undef D_8023E3A4
-#undef func_80235D48
+#undef battleCmdMoveCursor
 #undef battleCmdTechList
 #undef battleCmdFreeComboFinish
 #define D_8023E3A4 D_8023E3A4__battleCmdFreeComboMenu_4d34f99b
-#define func_80235D48 func_80235D48__battleCmdFreeComboMenu_4d34f99b
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdTechList battleCmdTechList__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdFreeComboMenu_Struct battleCmdFreeComboMenu_Struct__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdFreeComboMenu_StructP battleCmdFreeComboMenu_StructP__battleCmdFreeComboMenu_4d34f99b
@@ -4256,18 +4256,18 @@ typedef struct battleCmdFreeComboMenu_Struct {
     u8 unkA7;
 } battleCmdFreeComboMenu_Struct;
 extern u8 D_8023E3A4;
-extern s32 func_80235D48();
+extern s32 battleCmdMoveCursor();
 extern void battleCmdFreeComboFinish();
 extern void battleCmdTechList();
 
 #undef D_8023E3A4
-#undef func_80235D48
+#undef battleCmdMoveCursor
 #undef battleCmdTechList
 #undef battleCmdFreeComboMenu_Struct
 #undef battleCmdFreeComboMenu_StructP
 #undef battleCmdFreeComboFinish
 #define D_8023E3A4 D_8023E3A4__battleCmdFreeComboMenu_bdda993e
-#define func_80235D48 func_80235D48__battleCmdFreeComboMenu_bdda993e
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdFreeComboMenu_bdda993e
 #define battleCmdTechList battleCmdTechList__battleCmdFreeComboMenu_bdda993e
 #define battleCmdFreeComboMenu_Struct battleCmdFreeComboMenu_Struct__battleCmdFreeComboMenu_bdda993e
 #define battleCmdFreeComboMenu_StructP battleCmdFreeComboMenu_StructP__battleCmdFreeComboMenu_bdda993e
@@ -4293,7 +4293,7 @@ typedef struct battleCmdFreeComboMenu_Struct {
     u8 unkA7;
 } battleCmdFreeComboMenu_Struct;
 extern u8 D_8023E3A4;
-extern s32 func_80235D48();
+extern s32 battleCmdMoveCursor();
 extern void battleCmdFreeComboFinish();
 extern void battleCmdTechList();
 
@@ -4301,12 +4301,12 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
     battleCmdFreeComboMenu_StructP *p = arg0->unk94;
     s8 t;
 
-    if (arg0->unkA2 == 0 && func_80235D48() == 0) {
+    if (arg0->unkA2 == 0 && battleCmdMoveCursor() == 0) {
         if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
             if (D_8023E3A4 != 2) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
-                func_80236700((void *)arg0, arg1);
+                battleCmdBuildComboMenu((void *)arg0, arg1);
             }
         } else if (((p->unkC & 0x100) || (p->unk4 & 0x8000)) && arg0->unkA5 < 2) {
             func_80020744(0x300);
@@ -4317,10 +4317,10 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
             if (t != 1) goto cend;
             goto c1;
         c0:
-            func_802365E0((void *)arg0, arg1);
+            battleCmdBuildPunchList((void *)arg0, arg1);
             goto cend;
         c1:
-            func_80236640((void *)arg0, arg1);
+            battleCmdBuildKickList((void *)arg0, arg1);
         cend:
             arg0->unkA0 = (arg0->unkA7 - 1) / 5 + 1;
         } else if ((p->unk4 & 0x8000) && arg0->unkA5 == 2) {
@@ -4328,19 +4328,19 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
             return;
         }
         if (D_8023E3A4 == 2) {
-            func_80234724((void *)arg0, arg1, -1);
+            battleCmdUpdatePageArrows((void *)arg0, arg1, -1);
         } else {
-            func_80234724((void *)arg0, arg1, 0);
+            battleCmdUpdatePageArrows((void *)arg0, arg1, 0);
         }
     }
     if (arg0->unkA2 == 1) {
-        func_80235394((void *)arg0, arg1, 0);
+        battleCmdSlideWindow((void *)arg0, arg1, 0);
         arg0->unkA5 = 0;
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(arg0, battleCmdComboMenu);
         }
     } else if (arg0->unkA2 == -1) {
-        func_80235394((void *)arg0, arg1, 2);
+        battleCmdSlideWindow((void *)arg0, arg1, 2);
         if (arg0->unkA2 == 0) {
             arg0->unkA6 = arg0->unkA5;
             gobjSetMidProc(arg0, battleCmdTechList);
@@ -4349,29 +4349,29 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
     }
 }
 #undef D_8023E3A4
-#undef func_80235D48
+#undef battleCmdMoveCursor
 #undef battleCmdTechList
 #undef battleCmdFreeComboMenu_Struct
 #undef battleCmdFreeComboMenu_StructP
 #undef battleCmdFreeComboFinish
 #define D_8023E3A4 D_8023E3A4__battleCmdFreeComboMenu_4d34f99b
-#define func_80235D48 func_80235D48__battleCmdFreeComboMenu_4d34f99b
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdTechList battleCmdTechList__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdFreeComboMenu_Struct battleCmdFreeComboMenu_Struct__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdFreeComboMenu_StructP battleCmdFreeComboMenu_StructP__battleCmdFreeComboMenu_4d34f99b
 #define battleCmdFreeComboFinish battleCmdFreeComboFinish__battleCmdFreeComboMenu_4d34f99b
 #undef D_8023E3A4
-#undef func_80235D48
+#undef battleCmdMoveCursor
 #undef battleCmdTechList
 #undef battleCmdFreeComboMenu_Struct
 #undef battleCmdFreeComboMenu_StructP
 #undef battleCmdFreeComboFinish
 #define D_8023E3A4 D_8023E3A4__battleCmdFreeComboMenu
-#define func_80235D48 func_80235D48__battleCmdFreeComboMenu
+#define battleCmdMoveCursor battleCmdMoveCursor__battleCmdFreeComboMenu
 #define battleCmdTechList battleCmdTechList__battleCmdFreeComboMenu
 #define battleCmdFreeComboFinish battleCmdFreeComboFinish__battleCmdFreeComboMenu
 #undef D_8023E3A4
-#undef func_80235D48
+#undef battleCmdMoveCursor
 #undef battleCmdTechList
 #undef battleCmdFreeComboFinish
 #define battleCmdFreeComboMenu battleCmdFreeComboMenu__decl
@@ -4382,18 +4382,18 @@ void battleCmdFreeComboMenu(battleCmdFreeComboMenu_Struct *arg0, s32 arg1) {
 #define D_8023E518 D_8023E518__battleCmdFreeComboNextInit
 #define joySetRepeat joySetRepeat__battleCmdFreeComboNextInit
 #define camera_create camera_create__battleCmdFreeComboNextInit
-#define func_80234450 func_80234450__battleCmdFreeComboNextInit
-#define func_8023448C func_8023448C__battleCmdFreeComboNextInit
-#define func_802345B0 func_802345B0__battleCmdFreeComboNextInit
-#define func_80235B40 func_80235B40__battleCmdFreeComboNextInit
-#define func_80235B40_Struct func_80235B40_Struct__battleCmdFreeComboNextInit
+#define battleCmdEnableAllEntries battleCmdEnableAllEntries__battleCmdFreeComboNextInit
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdFreeComboNextInit
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdFreeComboNextInit
+#define battleCmdHighlightFreeCombo battleCmdHighlightFreeCombo__battleCmdFreeComboNextInit
+#define battleCmdHighlightFreeCombo_Struct battleCmdHighlightFreeCombo_Struct__battleCmdFreeComboNextInit
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdFreeComboNextInit
 #define battleCmdFreeComboMenu battleCmdFreeComboMenu__battleCmdFreeComboNextInit
 #define battleCmdFreeComboMenu_Struct battleCmdFreeComboMenu_Struct__battleCmdFreeComboNextInit
 #define battleCmdFreeComboMenu_StructP battleCmdFreeComboMenu_StructP__battleCmdFreeComboNextInit
 #define battleCmdDefenseOpen_Glob battleCmdDefenseOpen_Glob__battleCmdFreeComboNextInit
-#define func_80376B2C func_80376B2C__battleCmdFreeComboNextInit
-void func_80234450(void);
+#define battleBuildTechList battleBuildTechList__battleCmdFreeComboNextInit
+void battleCmdEnableAllEntries(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -4403,14 +4403,14 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-extern s32 func_8023448C(void *, s32 *, u8, s16, s16, u8, u8);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
-typedef struct func_80235B40_Struct {
+extern s32 battleCmdCreatePanelSprite(void *, s32 *, u8, s16, s16, u8, u8);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+typedef struct battleCmdHighlightFreeCombo_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235B40_Struct;
-void func_80235B40(func_80235B40_Struct *arg0);
+} battleCmdHighlightFreeCombo_Struct;
+void battleCmdHighlightFreeCombo(battleCmdHighlightFreeCombo_Struct *arg0);
 typedef struct battleCmdFreeComboMenu_StructP {
     u8 pad0[4];
     u16 unk4;
@@ -4471,7 +4471,7 @@ typedef struct battleCmdFreeComboNextInit_Node {
 } battleCmdFreeComboNextInit_Node;
 extern void joySetRepeat(s32, s32, s32, u8);
 extern s32 camera_create(u16);
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern battleCmdFreeComboNextInit_Struct3 D_8023E518;
@@ -4513,9 +4513,9 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     }
     joySetRepeat(0x0F000000, 8, 2, D_801BBBF0[0x1030]);
     camera_create(0x10);
-    func_80376B2C(var_v0_2);
+    battleBuildTechList(var_v0_2);
     D_8023E3A4 = 2;
-    func_80234450();
+    battleCmdEnableAllEntries();
     dobjCreateSprite((s32)arg0, sp72, 0xE6, 0x40, 0x72, 0x20, 0x20, 0x20, 0, 0xFF, 0x220, 0x15);
     dobjCreateSprite((s32)arg0, sp72, 0x66, 0xE0, 0x72, 0x20, 0x20, 0, 0, 0xFF, 0x220, 0x15);
     dobjSetPaletteColors(arg1[0], 1, 3);
@@ -4529,17 +4529,17 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     temp_s4 = arg0->unkA4 * -9 + 9;
     sp71 = gobjCollectDobjs(arg0);
     for (var_s1 = 0; var_s1 < arg0->unkA4; var_s1++) {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, temp_s4 + var_s1 * 0x12, 8, 9);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, temp_s4 + var_s1 * 0x12, 8, 9);
     }
     D_8024086C = (s32)(arg1 + sp71);
     sp71 = gobjCollectDobjs(arg0);
     for (var_s1 = 0; var_s1 < arg0->unkA4; var_s1++) {
-        func_802345B0((s32)arg0, arg1, sp68.b[var_s1], 0, temp_s4 + var_s1 * 0x12, 1);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, sp68.b[var_s1], 0, temp_s4 + var_s1 * 0x12, 1);
     }
     D_80240870 = (s32)(arg1 + sp71);
     arg0->unkA2 = 0;
     arg0->unkA5 = arg0->unkA4 - 2;
-    func_80235B40((func_80235B40_Struct *)arg0);
+    battleCmdHighlightFreeCombo((battleCmdHighlightFreeCombo_Struct *)arg0);
     gobjSetMidProc(arg0, battleCmdFreeComboMenu);
 }
 #undef sp71
@@ -4549,17 +4549,17 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
 #undef D_8023E518
 #undef joySetRepeat
 #undef camera_create
-#undef func_80234450
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235B40
-#undef func_80235B40_Struct
+#undef battleCmdEnableAllEntries
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdHighlightFreeCombo
+#undef battleCmdHighlightFreeCombo_Struct
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdFreeComboMenu
 #undef battleCmdFreeComboMenu_Struct
 #undef battleCmdFreeComboMenu_StructP
 #undef battleCmdDefenseOpen_Glob
-#undef func_80376B2C
+#undef battleBuildTechList
 #define battleCmdFreeComboMenu battleCmdFreeComboMenu__decl
 
 #define D_801BBBF0 D_801BBBF0__battleCmdDefenseOpen
@@ -4671,7 +4671,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         arg0->unkA4 = 3;
     }
     for (i = 0; i < arg0->unkA4; i++) {
-        if (i == 1 && func_80226980(sp4F) != 0) {
+        if (i == 1 && battleGaugePowerLow(sp4F) != 0) {
             D_802407E0[i] = 1;
         } else {
             D_802407E0[i] = 0;
@@ -4687,12 +4687,12 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
     }
     sp5A = gobjCollectDobjs(arg0);
     if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0, 2, 4);
     } else {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0x14, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0x14, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, -0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, -0x14, 2, 4);
     }
     a = 0xD;
     b = 0xE;
@@ -4707,29 +4707,29 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         c = 0xC;
     }
     if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
-        func_802345B0((s32)arg0, arg1, 0xF, -0x46, 0, 2);
-        func_802345B0((s32)arg0, arg1, 0xE, 0x46, 0, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, 0xF, -0x46, 0, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, 0xE, 0x46, 0, 2);
     } else {
-        func_802345B0((s32)arg0, arg1, a, -0x46, 0x14, 2);
-        func_802345B0((s32)arg0, arg1, b, 0x46, 0x14, 2);
-        func_802345B0((s32)arg0, arg1, c, 0, -0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, a, -0x46, 0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, b, 0x46, 0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, c, 0, -0x14, 2);
     }
     D_8024086C = (s32)(arg1 + sp5A);
     D_80240870 = (s32)(arg1 + (arg0->unkA4 + sp5A));
     arg0->unkA2 = 0;
     arg0->unkA5 = 3;
-    func_80235C1C((func_80235C1C_Struct *)arg0);
+    battleCmdHighlightDefense((battleCmdHighlightDefense_Struct *)arg0);
     gobjSetMidProc(arg0, battleCmdDefenseMenu);
 }
 
-#define func_80235C1C_Struct func_80235C1C_Struct__battleCmdDefenseMenu
+#define battleCmdHighlightDefense_Struct battleCmdHighlightDefense_Struct__battleCmdDefenseMenu
 #define func_80236348_StructArg func_80236348_StructArg__battleCmdDefenseMenu
 #define func_80236348_StructNode func_80236348_StructNode__battleCmdDefenseMenu
-typedef struct func_80235C1C_Struct {
+typedef struct battleCmdHighlightDefense_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235C1C_Struct;
+} battleCmdHighlightDefense_Struct;
 struct func_80236348_StructNode {
     u8 pad0[0x30];
     u32 unk30;
@@ -4765,11 +4765,11 @@ typedef struct battleCmdDefenseMenu_Struct {
 } battleCmdDefenseMenu_Struct;
 extern void battleCmdDefenseChosen();
 
-#undef func_80235C1C_Struct
+#undef battleCmdHighlightDefense_Struct
 #undef func_80236348_StructArg
 #undef func_80236348_StructNode
-#define func_80235C1C func_80235C1C__battleCmdDefenseMenu_984692c6
-#define func_80235C1C_Struct func_80235C1C_Struct__battleCmdDefenseMenu_984692c6
+#define battleCmdHighlightDefense battleCmdHighlightDefense__battleCmdDefenseMenu_984692c6
+#define battleCmdHighlightDefense_Struct battleCmdHighlightDefense_Struct__battleCmdDefenseMenu_984692c6
 #define func_80236348 func_80236348__battleCmdDefenseMenu_984692c6
 #define func_80236348_StructArg func_80236348_StructArg__battleCmdDefenseMenu_984692c6
 #define func_80236348_StructNode func_80236348_StructNode__battleCmdDefenseMenu_984692c6
@@ -4778,12 +4778,12 @@ extern void battleCmdDefenseChosen();
 #define battleCmdDefenseMenu_Struct98 battleCmdDefenseMenu_Struct98__battleCmdDefenseMenu_984692c6
 #define battleCmdDefenseDir8Init battleCmdDefenseDir8Init__battleCmdDefenseMenu_984692c6
 #define battleCmdDefenseDir2Init battleCmdDefenseDir2Init__battleCmdDefenseMenu_984692c6
-typedef struct func_80235C1C_Struct {
+typedef struct battleCmdHighlightDefense_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235C1C_Struct;
-void func_80235C1C(func_80235C1C_Struct *arg0);
+} battleCmdHighlightDefense_Struct;
+void battleCmdHighlightDefense(battleCmdHighlightDefense_Struct *arg0);
 struct func_80236348_StructNode {
     u8 pad0[0x30];
     u32 unk30;
@@ -4851,7 +4851,7 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
         if (arg0->unkA5 ^ prev) {
             func_80020744(0x300);
         }
-        func_80235C1C((func_80235C1C_Struct *)arg0);
+        battleCmdHighlightDefense((battleCmdHighlightDefense_Struct *)arg0);
     }
     if ((var_a3->unk4 & 0x8000) && (arg0->unkA2 != 0)) {
         func_80020744(0x104);
@@ -4867,8 +4867,8 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleCmdDefenseChosen);
     }
 }
-#undef func_80235C1C
-#undef func_80235C1C_Struct
+#undef battleCmdHighlightDefense
+#undef battleCmdHighlightDefense_Struct
 #undef func_80236348
 #undef func_80236348_StructArg
 #undef func_80236348_StructNode
@@ -4877,10 +4877,10 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
 #undef battleCmdDefenseMenu_Struct98
 #undef battleCmdDefenseDir8Init
 #undef battleCmdDefenseDir2Init
-#define func_80235C1C_Struct func_80235C1C_Struct__battleCmdDefenseMenu
+#define battleCmdHighlightDefense_Struct battleCmdHighlightDefense_Struct__battleCmdDefenseMenu
 #define func_80236348_StructArg func_80236348_StructArg__battleCmdDefenseMenu
 #define func_80236348_StructNode func_80236348_StructNode__battleCmdDefenseMenu
-#undef func_80235C1C_Struct
+#undef battleCmdHighlightDefense_Struct
 #undef func_80236348_StructArg
 #undef func_80236348_StructNode
 
@@ -4899,19 +4899,19 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
 #define dobjCreate dobjCreate__battleCmdDefenseDir8Init
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir8Init
 #define func_801302CC func_801302CC__battleCmdDefenseDir8Init
-#define func_8023448C func_8023448C__battleCmdDefenseDir8Init
-#define func_802345B0 func_802345B0__battleCmdDefenseDir8Init
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir8Init
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir8Init
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir8Init
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir8Init
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir8Init
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir8Init
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir8Init
 #define battleCmdDefenseDir8Select battleCmdDefenseDir8Select__battleCmdDefenseDir8Init
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern void joySetRepeat(s32, s32, s32, u8);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
@@ -4922,8 +4922,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir8Select();
 
 
@@ -4961,7 +4961,7 @@ typedef struct battleCmdDefenseDir8Init_Mid {
 
 typedef struct battleCmdDefenseDir8Init_Obj {
     u8 pad0[0x14];
-    func_80235FF8_S *unk14;
+    battleCmdSlideCursorPanel_S *unk14;
     u8 pad18[0x18];
     battleCmdDefenseDir8Init_Sub *unk30;
 } battleCmdDefenseDir8Init_Obj;
@@ -5005,12 +5005,12 @@ extern s32 func_801302CC(void);
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir8Select
 #define D_80164F40 D_80164F40__battleCmdDefenseDir8Init_86bb3af7
@@ -5024,12 +5024,12 @@ extern s32 func_801302CC(void);
 #define dobjCreate dobjCreate__battleCmdDefenseDir8Init_86bb3af7
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir8Init_86bb3af7
 #define func_801302CC func_801302CC__battleCmdDefenseDir8Init_86bb3af7
-#define func_8023448C func_8023448C__battleCmdDefenseDir8Init_86bb3af7
-#define func_802345B0 func_802345B0__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Init_Copy battleCmdDefenseDir8Init_Copy__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Init_Mdl battleCmdDefenseDir8Init_Mdl__battleCmdDefenseDir8Init_86bb3af7
@@ -5038,11 +5038,11 @@ extern s32 func_801302CC(void);
 #define battleCmdDefenseDir8Init_Self battleCmdDefenseDir8Init_Self__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Init_Sub battleCmdDefenseDir8Init_Sub__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Select battleCmdDefenseDir8Select__battleCmdDefenseDir8Init_86bb3af7
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern void joySetRepeat(s32, s32, s32, u8);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
@@ -5053,8 +5053,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir8Select();
 
 
@@ -5092,7 +5092,7 @@ typedef struct battleCmdDefenseDir8Init_Mid {
 
 typedef struct battleCmdDefenseDir8Init_Obj {
     u8 pad0[0x14];
-    func_80235FF8_S *unk14;
+    battleCmdSlideCursorPanel_S *unk14;
     u8 pad18[0x18];
     battleCmdDefenseDir8Init_Sub *unk30;
 } battleCmdDefenseDir8Init_Obj;
@@ -5133,12 +5133,12 @@ extern s32 func_801302CC(void);
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir8Init_Copy
 #undef battleCmdDefenseDir8Init_Mdl
@@ -5158,12 +5158,12 @@ extern s32 func_801302CC(void);
 #define dobjCreate dobjCreate__battleCmdDefenseDir8Init_51142261
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir8Init_51142261
 #define func_801302CC func_801302CC__battleCmdDefenseDir8Init_51142261
-#define func_8023448C func_8023448C__battleCmdDefenseDir8Init_51142261
-#define func_802345B0 func_802345B0__battleCmdDefenseDir8Init_51142261
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir8Init_51142261
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir8Init_51142261
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir8Init_51142261
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir8Init_51142261
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir8Init_51142261
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir8Init_51142261
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir8Init_51142261
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir8Init_51142261
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir8Init_51142261
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir8Init_51142261
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir8Init_51142261
 #define battleCmdDefenseDir8Init_Copy battleCmdDefenseDir8Init_Copy__battleCmdDefenseDir8Init_51142261
 #define battleCmdDefenseDir8Init_Mdl battleCmdDefenseDir8Init_Mdl__battleCmdDefenseDir8Init_51142261
@@ -5180,11 +5180,11 @@ extern battleCmdDefenseDir2Init_Vec D_80164F40;
 extern u8 D_8023E408[];
 extern u8 D_8023E468[];
 extern u8 D_8023E4D0[];
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_801302CC();
@@ -5197,8 +5197,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir8Select();
 extern void joySetRepeat(s32, s32, s32, u8);
 
@@ -5237,7 +5237,7 @@ typedef struct battleCmdDefenseDir8Init_Mid {
 
 typedef struct battleCmdDefenseDir8Init_Obj {
     u8 pad0[0x14];
-    func_80235FF8_S *unk14;
+    battleCmdSlideCursorPanel_S *unk14;
     u8 pad18[0x18];
     battleCmdDefenseDir8Init_Sub *unk30;
 } battleCmdDefenseDir8Init_Obj;
@@ -5296,10 +5296,10 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
         arg1[i]->unk30->unk10 = 0;
         arg1[i]->unk30->unk14 = 0;
     }
-    func_8023448C((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, 0, -0x14, 1, 3);
-    func_802345B0((s32)arg0, (s32 *)arg1, 0xC, 0, -0x14, 1);
-    D_80240874 = (func_80235FF8_S *)arg1[i];
-    D_80240878 = (func_80235FF8_S *)arg1[i + 1];
+    battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, 0, -0x14, 1, 3);
+    battleCmdCreateLabelSprite((s32)arg0, (s32 *)arg1, 0xC, 0, -0x14, 1);
+    D_80240874 = (battleCmdSlideCursorPanel_S *)arg1[i];
+    D_80240878 = (battleCmdSlideCursorPanel_S *)arg1[i + 1];
     D_8024087C = ((battleCmdDefenseDir8Init_Obj *)D_80240874)->unk14;
     arg0->unkAC = 0;
     arg0->unkA3 = 8;
@@ -5320,12 +5320,12 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir8Init_Copy
 #undef battleCmdDefenseDir8Init_Mdl
@@ -5349,12 +5349,12 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #define dobjCreate dobjCreate__battleCmdDefenseDir8Init_86bb3af7
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir8Init_86bb3af7
 #define func_801302CC func_801302CC__battleCmdDefenseDir8Init_86bb3af7
-#define func_8023448C func_8023448C__battleCmdDefenseDir8Init_86bb3af7
-#define func_802345B0 func_802345B0__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir8Init_86bb3af7
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir8Init_86bb3af7
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Init_Copy battleCmdDefenseDir8Init_Copy__battleCmdDefenseDir8Init_86bb3af7
 #define battleCmdDefenseDir8Init_Mdl battleCmdDefenseDir8Init_Mdl__battleCmdDefenseDir8Init_86bb3af7
@@ -5378,12 +5378,12 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir8Init_Copy
 #undef battleCmdDefenseDir8Init_Mdl
@@ -5407,12 +5407,12 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #define dobjCreate dobjCreate__battleCmdDefenseDir8Init
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir8Init
 #define func_801302CC func_801302CC__battleCmdDefenseDir8Init
-#define func_8023448C func_8023448C__battleCmdDefenseDir8Init
-#define func_802345B0 func_802345B0__battleCmdDefenseDir8Init
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir8Init
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir8Init
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir8Init
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir8Init
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir8Init
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir8Init
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir8Init
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir8Init
 #define battleCmdDefenseDir8Select battleCmdDefenseDir8Select__battleCmdDefenseDir8Init
 #undef PROBE
@@ -5432,12 +5432,12 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir8Select
 
@@ -5453,22 +5453,22 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #define dobjCreate dobjCreate__battleCmdDefenseDir2Init
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir2Init
 #define func_801302CC func_801302CC__battleCmdDefenseDir2Init
-#define func_8023448C func_8023448C__battleCmdDefenseDir2Init
-#define func_802345B0 func_802345B0__battleCmdDefenseDir2Init
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir2Init
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir2Init
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir2Init
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir2Init
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir2Init
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir2Init
 #define func_80236788_Part func_80236788_Part__battleCmdDefenseDir2Init
 #define func_80236788_Struct func_80236788_Struct__battleCmdDefenseDir2Init
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir2Init
 #define battleCmdDefenseDir2Select battleCmdDefenseDir2Select__battleCmdDefenseDir2Init
 #define G ((struct func_80236788_Struct *)D_8023E3B8)
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 struct func_80236788_Part {
     u8 pad[0x38];
     u32 unk38;
@@ -5496,8 +5496,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir2Select();
 
 
@@ -5582,12 +5582,12 @@ extern s32 func_801302CC();
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef func_80236788_Part
 #undef func_80236788_Struct
 #undef battleCmdTopMenuInit_Struct
@@ -5603,12 +5603,12 @@ extern s32 func_801302CC();
 #define dobjCreate dobjCreate__battleCmdDefenseDir2Init_98c789e6
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir2Init_98c789e6
 #define func_801302CC func_801302CC__battleCmdDefenseDir2Init_98c789e6
-#define func_8023448C func_8023448C__battleCmdDefenseDir2Init_98c789e6
-#define func_802345B0 func_802345B0__battleCmdDefenseDir2Init_98c789e6
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir2Init_98c789e6
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir2Init_98c789e6
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir2Init_98c789e6
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir2Init_98c789e6
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir2Init_98c789e6
 #define func_80236788_Part func_80236788_Part__battleCmdDefenseDir2Init_98c789e6
 #define func_80236788_Struct func_80236788_Struct__battleCmdDefenseDir2Init_98c789e6
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir2Init_98c789e6
@@ -5627,11 +5627,11 @@ extern battleCmdDefenseDir8Init_Copy D_80164F40;
 extern u8 D_8023E408[];
 extern u8 D_8023E468[];
 extern u8 D_8023E4D0[];
-typedef struct func_80235FF8_StructP { s16 x; s16 y; s16 w; s16 h; } func_80235FF8_P;
-typedef struct func_80235FF8_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; func_80235FF8_P *unk30; } func_80235FF8_S;
-extern func_80235FF8_S *D_80240874;
-extern func_80235FF8_S *D_80240878;
-extern func_80235FF8_S *D_8024087C;
+typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
+typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
+extern battleCmdSlideCursorPanel_S *D_80240874;
+extern battleCmdSlideCursorPanel_S *D_80240878;
+extern battleCmdSlideCursorPanel_S *D_8024087C;
 struct func_80236788_Part {
     u8 pad[0x38];
     u32 unk38;
@@ -5662,8 +5662,8 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-s32 func_8023448C(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+s32 battleCmdCreatePanelSprite(battleCmdTopMenuInit_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 extern void battleCmdDefenseDir2Select();
 
 
@@ -5763,8 +5763,8 @@ void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDe
         arg1[i]->unk30->unk10 = 0;
         arg1[i]->unk30->unk14 = 0;
     }
-    func_8023448C((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, -0x46, 0, 1, 3);
-    func_802345B0((s32)arg0, (s32 *)arg1, 0xF, -0x46, 0, 1);
+    battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, (s32 *)arg1, 1, -0x46, 0, 1, 3);
+    battleCmdCreateLabelSprite((s32)arg0, (s32 *)arg1, 0xF, -0x46, 0, 1);
     D_80240874 = (void *)arg1[i];
     D_80240878 = (void *)arg1[i + 1];
     D_8024087C = ((battleCmdDefenseDir2Init_Struct2 *)D_80240874)->unk14;
@@ -5784,12 +5784,12 @@ void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDe
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef func_80236788_Part
 #undef func_80236788_Struct
 #undef battleCmdTopMenuInit_Struct
@@ -5812,12 +5812,12 @@ void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDe
 #define dobjCreate dobjCreate__battleCmdDefenseDir2Init
 #define func_8012C89C func_8012C89C__battleCmdDefenseDir2Init
 #define func_801302CC func_801302CC__battleCmdDefenseDir2Init
-#define func_8023448C func_8023448C__battleCmdDefenseDir2Init
-#define func_802345B0 func_802345B0__battleCmdDefenseDir2Init
-#define func_80235FF8_P func_80235FF8_P__battleCmdDefenseDir2Init
-#define func_80235FF8_S func_80235FF8_S__battleCmdDefenseDir2Init
-#define func_80235FF8_StructP func_80235FF8_StructP__battleCmdDefenseDir2Init
-#define func_80235FF8_StructS func_80235FF8_StructS__battleCmdDefenseDir2Init
+#define battleCmdCreatePanelSprite battleCmdCreatePanelSprite__battleCmdDefenseDir2Init
+#define battleCmdCreateLabelSprite battleCmdCreateLabelSprite__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_P battleCmdSlideCursorPanel_P__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_S battleCmdSlideCursorPanel_S__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_StructP battleCmdSlideCursorPanel_StructP__battleCmdDefenseDir2Init
+#define battleCmdSlideCursorPanel_StructS battleCmdSlideCursorPanel_StructS__battleCmdDefenseDir2Init
 #define func_80236788_Part func_80236788_Part__battleCmdDefenseDir2Init
 #define func_80236788_Struct func_80236788_Struct__battleCmdDefenseDir2Init
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir2Init
@@ -5833,12 +5833,12 @@ void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDe
 #undef dobjCreate
 #undef func_8012C89C
 #undef func_801302CC
-#undef func_8023448C
-#undef func_802345B0
-#undef func_80235FF8_P
-#undef func_80235FF8_S
-#undef func_80235FF8_StructP
-#undef func_80235FF8_StructS
+#undef battleCmdCreatePanelSprite
+#undef battleCmdCreateLabelSprite
+#undef battleCmdSlideCursorPanel_P
+#undef battleCmdSlideCursorPanel_S
+#undef battleCmdSlideCursorPanel_StructP
+#undef battleCmdSlideCursorPanel_StructS
 #undef func_80236788_Part
 #undef func_80236788_Struct
 #undef battleCmdTopMenuInit_Struct
@@ -5884,23 +5884,23 @@ typedef struct battleCmdDefenseDir8Select_Struct {
 #undef battleCmdDefenseDir8Select_StructB
 #undef battleCmdDefenseDir8Select_StructC
 #define D_8023E51C D_8023E51C__battleCmdDefenseDir8Select_cd9481de
-#define func_8023466C func_8023466C__battleCmdDefenseDir8Select_cd9481de
-#define func_8023466C_Struct func_8023466C_Struct__battleCmdDefenseDir8Select_cd9481de
-#define func_80235FF8 func_80235FF8__battleCmdDefenseDir8Select_cd9481de
+#define battleCmdDefenseDirHighlight battleCmdDefenseDirHighlight__battleCmdDefenseDir8Select_cd9481de
+#define battleCmdDefenseDirHighlight_Struct battleCmdDefenseDirHighlight_Struct__battleCmdDefenseDir8Select_cd9481de
+#define battleCmdSlideCursorPanel battleCmdSlideCursorPanel__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseMenuInit battleCmdDefenseMenuInit__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseDir8Select_Struct battleCmdDefenseDir8Select_Struct__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseDir8Select_StructA battleCmdDefenseDir8Select_StructA__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseDir8Select_StructB battleCmdDefenseDir8Select_StructB__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseDir8Select_StructC battleCmdDefenseDir8Select_StructC__battleCmdDefenseDir8Select_cd9481de
 #define battleCmdDefenseDirChosen battleCmdDefenseDirChosen__battleCmdDefenseDir8Select_cd9481de
-struct func_8023466C_Struct {
+struct battleCmdDefenseDirHighlight_Struct {
     u8 pad[0xA3];
     s8 unkA3;
     u8 unkA4;
     s8 unkA5;
 };
-void func_8023466C(struct func_8023466C_Struct *arg0, s32 *arg1);
-extern void func_80235FF8(void *, s32 *, s32);
+void battleCmdDefenseDirHighlight(struct battleCmdDefenseDirHighlight_Struct *arg0, s32 *arg1);
+extern void battleCmdSlideCursorPanel(void *, s32 *, s32);
 extern void battleCmdDefenseMenuInit();
 extern void battleCmdDefenseDirChosen();
 
@@ -5926,7 +5926,7 @@ void battleCmdDefenseDir8Select(battleCmdDefenseDir8Select_Struct *arg0, s32 *ar
     sp3A = ((battleCmdDefenseDir8Select_StructB *)sp3C)->unkC;
     sp28 = D_8023E51C;
     rows = 0xC;
-    func_80235FF8(arg0, arg1, rows);
+    battleCmdSlideCursorPanel(arg0, arg1, rows);
     if (sp3A & 0x100) {
         arg0->unkA5 = arg0->unkA5 - 1;
         func_80020744(0x300);
@@ -5938,7 +5938,7 @@ void battleCmdDefenseDir8Select(battleCmdDefenseDir8Select_Struct *arg0, s32 *ar
         arg0->unkA5 = arg0->unkA5 + 1;
     }
     arg0->unkA5 = arg0->unkA5 % 8;
-    func_8023466C((void *)arg0, arg1);
+    battleCmdDefenseDirHighlight((void *)arg0, arg1);
     if ((sp3C->unk4 & 0x4000) && (arg0->unkA8 != 0)) {
         gobjDestroyDobjs(arg0);
         arg0->unkA5 = 2;
@@ -5950,9 +5950,9 @@ void battleCmdDefenseDir8Select(battleCmdDefenseDir8Select_Struct *arg0, s32 *ar
     }
 }
 #undef D_8023E51C
-#undef func_8023466C
-#undef func_8023466C_Struct
-#undef func_80235FF8
+#undef battleCmdDefenseDirHighlight
+#undef battleCmdDefenseDirHighlight_Struct
+#undef battleCmdSlideCursorPanel
 #undef battleCmdDefenseMenuInit
 #undef battleCmdDefenseDir8Select_Struct
 #undef battleCmdDefenseDir8Select_StructA
@@ -5997,7 +5997,7 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
 
     sp24 = arg0->unk94;
     sp22 = sp24->unkC;
-    func_80235FF8(arg0, arg1, 0xF);
+    battleCmdSlideCursorPanel(arg0, arg1, 0xF);
     if (sp22 & 0x100) {
         arg0->unkA5--;
         func_80020744(0x300);
@@ -6009,7 +6009,7 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
         arg0->unkA5++;
     }
     arg0->unkA5 = arg0->unkA5 % 2;
-    func_8023466C((struct func_8023466C_Struct *) arg0, arg1);
+    battleCmdDefenseDirHighlight((struct battleCmdDefenseDirHighlight_Struct *) arg0, arg1);
     var_v0 = sp24->unk4;
     if (var_v0 & 0x4000) {
         gobjDestroyDobjs(arg0);
@@ -6150,12 +6150,12 @@ void battleCmdDefenseChosen(battleCmdDefenseChosen_StructArg *arg0, s32 arg1) {
 #undef battleCmdDecide_Struct
 #undef battleCmdDecide_StructInner
 
-#define func_80231CE4 func_80231CE4__battleCmdTechChosen
+#define battleCmdChosenNop battleCmdChosenNop__battleCmdTechChosen
 #define battleCmdTechChosen_StructArg battleCmdTechChosen_StructArg__battleCmdTechChosen
 #define battleCmdTechChosen_StructData battleCmdTechChosen_StructData__battleCmdTechChosen
 #define battleCmdTechChosen_StructEntry battleCmdTechChosen_StructEntry__battleCmdTechChosen
 #define battleCmdComboSlotChosen_Inner battleCmdComboSlotChosen_Inner__battleCmdTechChosen
-#define func_80376BE4 func_80376BE4__battleCmdTechChosen
+#define battleSetCommandFromTech battleSetCommandFromTech__battleCmdTechChosen
 struct battleCmdComboSlotChosen_Inner {
     u8 pad[0x74];
     u8 unk74;
@@ -6187,16 +6187,16 @@ typedef struct battleCmdTechChosen_StructGlobal {
     u8 unk2D8;
     u8 unk2D9;
 } battleCmdTechChosen_StructGlobal;
-extern void func_80376BE4(void *);
-extern void func_80231CE4(void *);
+extern void battleSetCommandFromTech(void *);
+extern void battleCmdChosenNop(void *);
 
-#undef func_80231CE4
+#undef battleCmdChosenNop
 #undef battleCmdTechChosen_StructArg
 #undef battleCmdTechChosen_StructData
 #undef battleCmdTechChosen_StructEntry
 #undef battleCmdComboSlotChosen_Inner
-#undef func_80376BE4
-#define func_80231CE4 func_80231CE4__battleCmdTechChosen_192dcae5
+#undef battleSetCommandFromTech
+#define battleCmdChosenNop battleCmdChosenNop__battleCmdTechChosen_192dcae5
 #define battleCmdTechChosen_StructArg battleCmdTechChosen_StructArg__battleCmdTechChosen_192dcae5
 #define battleCmdTechChosen_StructData battleCmdTechChosen_StructData__battleCmdTechChosen_192dcae5
 #define battleCmdTechChosen_StructEntry battleCmdTechChosen_StructEntry__battleCmdTechChosen_192dcae5
@@ -6205,7 +6205,7 @@ extern void func_80231CE4(void *);
 #define battleCmdDecide battleCmdDecide__battleCmdTechChosen_192dcae5
 #define battleCmdDecide_Struct battleCmdDecide_Struct__battleCmdTechChosen_192dcae5
 #define battleCmdDecide_StructInner battleCmdDecide_StructInner__battleCmdTechChosen_192dcae5
-#define func_80376BE4 func_80376BE4__battleCmdTechChosen_192dcae5
+#define battleSetCommandFromTech battleSetCommandFromTech__battleCmdTechChosen_192dcae5
 typedef struct battleCmdTechChosen_StructData {
     u8 pad[0xA];
     u8 unkA;
@@ -6249,8 +6249,8 @@ typedef struct battleCmdTechChosen_StructGlobal {
     u8 unk2D8;
     u8 unk2D9;
 } battleCmdTechChosen_StructGlobal;
-extern void func_80376BE4(void *);
-extern void func_80231CE4(void *);
+extern void battleSetCommandFromTech(void *);
+extern void battleCmdChosenNop(void *);
 
 void battleCmdTechChosen(battleCmdTechChosen_StructArg *arg0, s32 arg1) {
     struct battleCmdComboSlotChosen_Inner *inner;
@@ -6268,12 +6268,12 @@ void battleCmdTechChosen(battleCmdTechChosen_StructArg *arg0, s32 arg1) {
         index = arg0->unkA5 + arg0->unkA1 * 5 - 5;
         global->unk2D4 = table[index + 1].data;
         global->unk2D9 = global->unk2D4->unkA;
-        func_80376BE4(global);
-        func_80231CE4(global);
+        battleSetCommandFromTech(global);
+        battleCmdChosenNop(global);
         gobjSetMidProc(arg0, battleCmdDecide);
     }
 }
-#undef func_80231CE4
+#undef battleCmdChosenNop
 #undef battleCmdTechChosen_StructArg
 #undef battleCmdTechChosen_StructData
 #undef battleCmdTechChosen_StructEntry
@@ -6282,19 +6282,19 @@ void battleCmdTechChosen(battleCmdTechChosen_StructArg *arg0, s32 arg1) {
 #undef battleCmdDecide
 #undef battleCmdDecide_Struct
 #undef battleCmdDecide_StructInner
-#undef func_80376BE4
-#define func_80231CE4 func_80231CE4__battleCmdTechChosen
+#undef battleSetCommandFromTech
+#define battleCmdChosenNop battleCmdChosenNop__battleCmdTechChosen
 #define battleCmdTechChosen_StructArg battleCmdTechChosen_StructArg__battleCmdTechChosen
 #define battleCmdTechChosen_StructData battleCmdTechChosen_StructData__battleCmdTechChosen
 #define battleCmdTechChosen_StructEntry battleCmdTechChosen_StructEntry__battleCmdTechChosen
 #define battleCmdComboSlotChosen_Inner battleCmdComboSlotChosen_Inner__battleCmdTechChosen
-#define func_80376BE4 func_80376BE4__battleCmdTechChosen
-#undef func_80231CE4
+#define battleSetCommandFromTech battleSetCommandFromTech__battleCmdTechChosen
+#undef battleCmdChosenNop
 #undef battleCmdTechChosen_StructArg
 #undef battleCmdTechChosen_StructData
 #undef battleCmdTechChosen_StructEntry
 #undef battleCmdComboSlotChosen_Inner
-#undef func_80376BE4
+#undef battleSetCommandFromTech
 
 
 
@@ -6361,7 +6361,7 @@ typedef struct battleCmdFreeComboHitChosen_C {
     u8 unk2D9;
 } battleCmdFreeComboHitChosen_C;
 
-#define func_80231CE4 func_80231CE4__battleCmdFreeComboHitChosen
+#define battleCmdChosenNop battleCmdChosenNop__battleCmdFreeComboHitChosen
 #define battleCmdFreeComboHitChosen_A battleCmdFreeComboHitChosen_A__battleCmdFreeComboHitChosen
 #define battleCmdFreeComboHitChosen_B battleCmdFreeComboHitChosen_B__battleCmdFreeComboHitChosen
 #define battleCmdFreeComboHitChosen_C battleCmdFreeComboHitChosen_C__battleCmdFreeComboHitChosen
@@ -6371,7 +6371,7 @@ typedef struct battleCmdFreeComboHitChosen_C {
 #define battleCmdDecide battleCmdDecide__battleCmdFreeComboHitChosen
 #define battleCmdDecide_Struct battleCmdDecide_Struct__battleCmdFreeComboHitChosen
 #define battleCmdDecide_StructInner battleCmdDecide_StructInner__battleCmdFreeComboHitChosen
-extern void func_80231CE4(void *);
+extern void battleCmdChosenNop(void *);
 typedef struct battleCmdFreeComboHitChosen_B {
     u8 pad[0x74];
     u8 unk74;
@@ -6446,11 +6446,11 @@ void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1) 
         }
         D_8023E3A4 = 2;
         D_8023E3AC += 1;
-        func_80231CE4(a);
+        battleCmdChosenNop(a);
         gobjSetMidProc(arg0, battleCmdDecide);
     }
 }
-#undef func_80231CE4
+#undef battleCmdChosenNop
 #undef battleCmdFreeComboHitChosen_A
 #undef battleCmdFreeComboHitChosen_B
 #undef battleCmdFreeComboHitChosen_C
@@ -6519,7 +6519,7 @@ typedef struct battleCmdApplyPresetCommand_Struct {
 } battleCmdApplyPresetCommand_Struct;
 
 
-extern void func_80231CE4(s32);
+extern void battleCmdChosenNop(s32);
 void battleCmdApplyPresetCommand(battleCmdApplyPresetCommand_Struct *arg0, s32 arg1) {
     battleCmdApplyPresetCommand_StructG *p;
     battleCmdApplyPresetCommand_StructQ *q;
@@ -6535,7 +6535,7 @@ void battleCmdApplyPresetCommand(battleCmdApplyPresetCommand_Struct *arg0, s32 a
     }
     if (p->unk2D8 != 0xB && p->unk2D8 != 0xC) {
         p->unk2D4 = gTechTable + p->unk2D9 * 0x1C;
-        func_80231CE4(p);
+        battleCmdChosenNop(p);
         gobjSetMidProc(arg0, battleCmdDecide);
         return;
     }
@@ -6706,7 +6706,7 @@ void battleCmdCancel(battleCmdCancel_Struct *arg0, s32 arg1) {
 }
 
 
-s32 func_8023A1D4(u8 *arg0) {
+s32 battleCmdStrLen(u8 *arg0) {
     s32 var_v1;
     u8 *var_v0;
 

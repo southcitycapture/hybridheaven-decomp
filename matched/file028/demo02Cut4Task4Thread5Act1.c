@@ -32,7 +32,7 @@ s32 demo02Cut4Task4Thread5Act1(s32 arg0, s32 arg1) {
         FUNC_801F92F8_NODE->unk24->unk2C->unk8 = 2.0f;
         FUNC_801F92F8_NODE->unk24->unk2C->unkC = -29.0f;
         FUNC_801F92F8_NODE->unk24->unk2C->unk12 = 0x1DDD;
-        func_801CC470(5, 0x03480000, 0, 0x1000, 1.0f);
+        demoMotionSet(5, 0x03480000, 0, 0x1000, 1.0f);
         return 2;
     }
     return 1;

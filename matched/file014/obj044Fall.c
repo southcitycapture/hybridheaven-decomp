@@ -45,7 +45,7 @@ struct obj044Settle_Struct { u8 pad0[0x24]; struct obj044Settle_StructC *unk24; 
 void obj044Settle(struct obj044Settle_Struct *arg0, s32 arg1);
 struct obj044ShakeCamera_StructC { u8 pad[0xA0]; f32 unkA0; };
 void obj044ShakeCamera(struct obj044ShakeCamera_StructC *arg0, s32 arg1);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 extern u8 D_802483E8[];
@@ -71,7 +71,7 @@ void obj044Fall(struct obj044Fall_Struct *arg0, s32 arg1) {
         if (!(sp58 % 2)) {
             func_80129FB8(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x80, 0, 0x40, 0, 0, 0x50, -2, (f32)(((f64)randInt(0x28) / 1000.0) + 0.15), 0, 0);
         }
-        func_80380F94(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0xE);
+        fxPoolSpawn(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0xE);
     }
     if (arg0->unk24->unk30->unk10 >= -0x7FF) {
         arg0->unk24->unk30->unk10 = arg0->unk24->unk30->unk10 - 0x71;

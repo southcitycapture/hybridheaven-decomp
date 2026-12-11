@@ -1,0 +1,34 @@
+#include "context.h"
+
+typedef struct msgWaitKey_Struct {
+    u8 pad[4];
+    u16 flags;
+} msgWaitKey_Struct;
+
+void msgWaitKey(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+
+    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    if (msgIsTextAnimating() != 0) {
+        D_8008EE82 = 0;
+    } else {
+        *(s8 *)&D_8008EE82 = 1;
+    }
+    temp_v0 = ((msgWaitKey_Struct *)D_80044124[D_8008EBC0])->flags;
+    if (temp_v0 & 0xF000) {
+        if (temp_v0 & 0xB000) {
+            D_8008EBEC = 0;
+        } else {
+            D_8008EBEC = 1;
+        }
+        if (D_8008EE82 == 0) {
+            if (D_8008EBCC == 0) {
+                msgShowAllText();
+            }
+        } else {
+            D_8008EE82 = 0;
+            D_8008EE83 = 1;
+            gobjSetMidProc(arg0, msgKeyPulseEnd);
+        }
+    }
+}

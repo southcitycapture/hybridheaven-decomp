@@ -8,7 +8,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 D_80089354;
 extern s16 D_801BBD84;
-extern s32 *func_80377B48(u8);
+extern s32 *effectFindKind(u8);
 extern s32 D_8014B4A0(u16, f32 *);
 extern s32 resSegToAddr(u16, s32);
 extern void gobjDestroy(void *);
@@ -21,10 +21,10 @@ extern s32 func_8012A94C(void *, s32);
 extern s32 func_8012AE54(void *, s32, s32, f32);
 extern s32 pakSaveMenuUpdate(void);
 extern s32 itemLoadModel(u8);
-extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxIsMoving(u16);
 extern s32 func_801C3B3C();
-extern s32 func_803757E0(void *, s32, s32, s32);
-extern s32 func_80375A04(void *);
+extern s32 messengerMotionStep(void *, s32, s32, s32);
+extern s32 messengerCanTalk(void *);
 extern u16 D_801BBBF8;
 extern u16 D_803787A4[];
 extern u16 D_8038A8F8;
@@ -36,8 +36,8 @@ extern u8 D_803891E8[];
 extern u8 D_80389EE0;
 extern u8 D_80389EE1;
 extern u8 D_80389EF2;
-#define func_80376ADC func_80376ADC__decl
-extern u8 func_80376ADC[];
+#define obj055StartBattle obj055StartBattle__decl
+extern u8 obj055StartBattle[];
 extern void *gobjCreateChild(s32, void *);
 extern void gobjSetMidProc(void *, void *);
 extern void func_80011198(s32, s32);
@@ -56,37 +56,37 @@ extern void pakSaveMenuInit();
 extern void func_80142570(void);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 itemObjBoxOpen(u16);
-extern s32 itemObjBoxFinishOpen();
+extern s32 itemObjBoxClose();
 extern void func_801C4908(void *, s32, s32, s32);
 extern void func_801C4A5C(s32, s32);
 extern void func_801CD878(void *, void **);
 extern void func_801CD994(u8, u8, u8, u8);
 extern s32 func_801FA2E0(void);
-extern void func_80375F98(void *, s32);
-extern void func_80376218();
-extern void func_803762E0();
-extern void func_803764BC();
-extern void func_803769FC();
-extern void func_80376A80();
-extern void func_80376CA8();
-extern void func_80376DC0();
-extern void func_80376F84();
-extern void func_80377140(s32 arg0, s32 arg1);
-extern void func_803771A4();
-extern void func_8037741C(s32 arg0, s32 arg1);
-extern void func_80377478();
-extern void func_803775C0();
-extern void func_80377644();
-extern void func_8037769C();
-extern void func_8037775C();
-extern void func_80377AF0(s32 arg0, s32 arg1);
-extern void func_80377B18();
-#define func_80377D68 func_80377D68__decl
-extern s32 func_80377D68(s32, u16, s32, s32);
-extern void func_80378034();
-extern void func_80379498(s32, s32, f32, s32, f32, f32);
+extern void messengerCamReturn(void *, s32);
+extern void obj055Place();
+extern void obj055WaitPlayer();
+extern void obj055StartMessage();
+extern void obj055TurnBack();
+extern void obj055WaitMotion();
+extern void savePointWalkTo();
+extern void savePointCamSet();
+extern void savePointHeal();
+extern void savePointSaveMenuInit(s32 arg0, s32 arg1);
+extern void savePointSaveMenu();
+extern void savePointLoadWait(s32 arg0, s32 arg1);
+extern void savePointCamLine212();
+extern void savePointClose();
+extern void savePointWaitClose();
+extern void savePointStepOff();
+extern void savePointEnd();
+extern void savePointAuraWait(s32 arg0, s32 arg1);
+extern void savePointAuraDestroy();
+#define effectCreateDobjs effectCreateDobjs__decl
+extern s32 effectCreateDobjs(s32, u16, s32, s32);
+extern void effectDestroy();
+extern void itemGetPopupSet(s32, s32, f32, s32, f32, f32);
 
-#define func_80376218 func_80376218__obj055Main
+#define obj055Place obj055Place__obj055Main
 
 struct obj055Main_Struct {
     u8 pad0[0x18];
@@ -104,7 +104,7 @@ struct obj055Main_Inner {
     u32 unk10;
 };
 
-extern void func_80376218();
+extern void obj055Place();
 
 void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
     struct obj055Main_Inner *temp_v1;
@@ -116,19 +116,19 @@ void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
         arg0->unk18 = func_8012E5B0;
         arg0->unk20 = func_8012E6BC;
         if ((temp_v1->unk10 >> 0x18) == 2) {
-            func_8013B570(arg0, temp_v1->unk2, 2, 3, func_80376218);
+            func_8013B570(arg0, temp_v1->unk2, 2, 3, obj055Place);
             func_80126968();
             return;
         }
-        func_8013B570(arg0, temp_v1->unk2, 2, 4, func_80376218);
+        func_8013B570(arg0, temp_v1->unk2, 2, 4, obj055Place);
     }
 }
-#undef func_80376218
+#undef obj055Place
 
-#define func_803762E0 func_803762E0__func_80376218
-extern void func_803762E0();
+#define obj055WaitPlayer obj055WaitPlayer__obj055Place
+extern void obj055WaitPlayer();
 
-struct func_80376218_Sub {
+struct obj055Place_Sub {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -137,23 +137,23 @@ struct func_80376218_Sub {
     s16 unk12;
 };
 
-struct func_80376218_Mid {
+struct obj055Place_Mid {
     u8 pad0[0x2C];
-    struct func_80376218_Sub *unk2C;
+    struct obj055Place_Sub *unk2C;
 };
 
-struct func_80376218_Obj {
+struct obj055Place_Obj {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_80376218_Struct {
+struct obj055Place_Struct {
     u8 pad0[0x24];
-    struct func_80376218_Mid *unk24;
+    struct obj055Place_Mid *unk24;
     s32 unk28;
     s32 unk2C;
     u8 pad30[0x2C];
-    struct func_80376218_Obj *unk5C;
+    struct obj055Place_Obj *unk5C;
     u8 pad60[0x14];
     s32 unk74;
     f32 unk78;
@@ -164,16 +164,16 @@ struct func_80376218_Struct {
     s16 unk88;
 };
 
-struct func_80376218_Ptrs {
+struct obj055Place_Ptrs {
     u16 *unk0;
     s32 *unk4;
 };
 
-extern struct func_80376218_Ptrs *D_8017201C;
+extern struct obj055Place_Ptrs *D_8017201C;
 
-void func_80376218(struct func_80376218_Struct *arg0, s32 arg1) {
-    struct func_80376218_Obj *sp24;
-    struct func_80376218_Mid *temp_v1;
+void obj055Place(struct obj055Place_Struct *arg0, s32 arg1) {
+    struct obj055Place_Obj *sp24;
+    struct obj055Place_Mid *temp_v1;
 
     sp24 = arg0->unk5C;
     func_80010550(arg1, sp24);
@@ -188,94 +188,94 @@ void func_80376218(struct func_80376218_Struct *arg0, s32 arg1) {
     arg0->unk84 = 0;
     arg0->unk86 = temp_v1->unk2C->unk12;
     arg0->unk88 = 0;
-    gobjSetMidProc(arg0, &func_803762E0);
+    gobjSetMidProc(arg0, &obj055WaitPlayer);
 }
-#undef func_803762E0
+#undef obj055WaitPlayer
 
-#define func_8037644C func_8037644C__func_803762E0
-struct func_8037644C_Sub {
+#define obj055TurnToPlayer obj055TurnToPlayer__obj055WaitPlayer
+struct obj055TurnToPlayer_Sub {
     u8 pad[0x10];
     u32 unk10;
 };
-struct func_8037644C_Obj {
+struct obj055TurnToPlayer_Obj {
     u8 pad[0x78];
     s16 unk78;
 };
-struct func_8037644C_Struct {
+struct obj055TurnToPlayer_Struct {
     u8 pad0[0x38];
-    struct func_8037644C_Sub *unk38;
+    struct obj055TurnToPlayer_Sub *unk38;
     u8 pad3C[0x20];
-    struct func_8037644C_Obj *unk5C;
+    struct obj055TurnToPlayer_Obj *unk5C;
 };
-typedef struct func_80377140_Struct {
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
 
-struct func_803762E0_S { u8 pad[0x78]; s16 unk78; };
-struct func_803762E0_F { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; };
-struct func_803762E0_M { u8 pad[0x2C]; struct func_803762E0_F *unk2C; };
-struct func_803762E0_O { u8 pad[0x24]; struct func_803762E0_M *unk24; u8 pad28[0x10]; struct obj055Main_Inner *unk38; u8 pad3C[0x20]; struct func_803762E0_S *unk5C; };
-struct func_803762E0_G { u8 pad0[0xE0]; struct func_803762E0_M *unkE0; };
-struct func_8037644C_Struct;
-void func_8037644C(struct func_8037644C_Struct *arg0, s32 arg1);
+struct obj055WaitPlayer_S { u8 pad[0x78]; s16 unk78; };
+struct obj055WaitPlayer_F { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; };
+struct obj055WaitPlayer_M { u8 pad[0x2C]; struct obj055WaitPlayer_F *unk2C; };
+struct obj055WaitPlayer_O { u8 pad[0x24]; struct obj055WaitPlayer_M *unk24; u8 pad28[0x10]; struct obj055Main_Inner *unk38; u8 pad3C[0x20]; struct obj055WaitPlayer_S *unk5C; };
+struct obj055WaitPlayer_G { u8 pad0[0xE0]; struct obj055WaitPlayer_M *unkE0; };
+struct obj055TurnToPlayer_Struct;
+void obj055TurnToPlayer(struct obj055TurnToPlayer_Struct *arg0, s32 arg1);
 
-#undef func_8037644C
-#define D_801BBBF0 D_801BBBF0__func_803762E0_bf19e234
-#define obj055Main_Inner obj055Main_Inner__func_803762E0_bf19e234
-#define func_803762E0_F func_803762E0_F__func_803762E0_bf19e234
-#define func_803762E0_G func_803762E0_G__func_803762E0_bf19e234
-#define func_803762E0_M func_803762E0_M__func_803762E0_bf19e234
-#define func_803762E0_O func_803762E0_O__func_803762E0_bf19e234
-#define func_803762E0_S func_803762E0_S__func_803762E0_bf19e234
-#define func_8037644C func_8037644C__func_803762E0_bf19e234
-#define func_8037644C_Obj func_8037644C_Obj__func_803762E0_bf19e234
-#define func_8037644C_Struct func_8037644C_Struct__func_803762E0_bf19e234
-#define func_8037644C_Sub func_8037644C_Sub__func_803762E0_bf19e234
-#define func_80377140_Struct func_80377140_Struct__func_803762E0_bf19e234
+#undef obj055TurnToPlayer
+#define D_801BBBF0 D_801BBBF0__obj055WaitPlayer_bf19e234
+#define obj055Main_Inner obj055Main_Inner__obj055WaitPlayer_bf19e234
+#define obj055WaitPlayer_F obj055WaitPlayer_F__obj055WaitPlayer_bf19e234
+#define obj055WaitPlayer_G obj055WaitPlayer_G__obj055WaitPlayer_bf19e234
+#define obj055WaitPlayer_M obj055WaitPlayer_M__obj055WaitPlayer_bf19e234
+#define obj055WaitPlayer_O obj055WaitPlayer_O__obj055WaitPlayer_bf19e234
+#define obj055WaitPlayer_S obj055WaitPlayer_S__obj055WaitPlayer_bf19e234
+#define obj055TurnToPlayer obj055TurnToPlayer__obj055WaitPlayer_bf19e234
+#define obj055TurnToPlayer_Obj obj055TurnToPlayer_Obj__obj055WaitPlayer_bf19e234
+#define obj055TurnToPlayer_Struct obj055TurnToPlayer_Struct__obj055WaitPlayer_bf19e234
+#define obj055TurnToPlayer_Sub obj055TurnToPlayer_Sub__obj055WaitPlayer_bf19e234
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__obj055WaitPlayer_bf19e234
 struct obj055Main_Inner {
     u8 pad0[0x2];
     u16 unk2;
     u8 pad4[0xC];
     u32 unk10;
 };
-struct func_8037644C_Sub {
+struct obj055TurnToPlayer_Sub {
     u8 pad[0x10];
     u32 unk10;
 };
-struct func_8037644C_Obj {
+struct obj055TurnToPlayer_Obj {
     u8 pad[0x78];
     s16 unk78;
 };
-struct func_8037644C_Struct {
+struct obj055TurnToPlayer_Struct {
     u8 pad0[0x38];
-    struct func_8037644C_Sub *unk38;
+    struct obj055TurnToPlayer_Sub *unk38;
     u8 pad3C[0x20];
-    struct func_8037644C_Obj *unk5C;
+    struct obj055TurnToPlayer_Obj *unk5C;
 };
-typedef struct func_80377140_Struct {
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
 
-struct func_803762E0_S { u8 pad[0x78]; s16 unk78; };
-struct func_803762E0_F { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; };
-struct func_803762E0_M { u8 pad[0x2C]; struct func_803762E0_F *unk2C; };
-struct func_803762E0_O { u8 pad[0x24]; struct func_803762E0_M *unk24; u8 pad28[0x10]; struct obj055Main_Inner *unk38; u8 pad3C[0x20]; struct func_803762E0_S *unk5C; };
-struct func_803762E0_G { u8 pad0[0xE0]; struct func_803762E0_M *unkE0; };
-struct func_8037644C_Struct;
-void func_8037644C(struct func_8037644C_Struct *arg0, s32 arg1);
+struct obj055WaitPlayer_S { u8 pad[0x78]; s16 unk78; };
+struct obj055WaitPlayer_F { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; };
+struct obj055WaitPlayer_M { u8 pad[0x2C]; struct obj055WaitPlayer_F *unk2C; };
+struct obj055WaitPlayer_O { u8 pad[0x24]; struct obj055WaitPlayer_M *unk24; u8 pad28[0x10]; struct obj055Main_Inner *unk38; u8 pad3C[0x20]; struct obj055WaitPlayer_S *unk5C; };
+struct obj055WaitPlayer_G { u8 pad0[0xE0]; struct obj055WaitPlayer_M *unkE0; };
+struct obj055TurnToPlayer_Struct;
+void obj055TurnToPlayer(struct obj055TurnToPlayer_Struct *arg0, s32 arg1);
 
-void func_803762E0(struct func_803762E0_O *arg0, s32 arg1) {
-    struct func_803762E0_S *sp24;
+void obj055WaitPlayer(struct obj055WaitPlayer_O *arg0, s32 arg1) {
+    struct obj055WaitPlayer_S *sp24;
     f32 one;
 
     sp24 = arg0->unk5C;
-    func_803757E0(arg0, arg1, 4, (arg0->unk38->unk10 >> 8) & 0xFF);
+    messengerMotionStep(arg0, arg1, 4, (arg0->unk38->unk10 >> 8) & 0xFF);
     if ((arg0->unk38->unk10 >> 24) != 3) {
         if ((arg0->unk38->unk10 >> 16) & 0xFF) {
             if (func_801C3B3C() == 0) {
@@ -283,7 +283,7 @@ void func_803762E0(struct func_803762E0_O *arg0, s32 arg1) {
             }
         }
         if (((arg0->unk38->unk10 >> 16) & 0xFF) == 0) {
-            if (func_80375A04(arg0) != 0) {
+            if (messengerCanTalk(arg0) != 0) {
 blk:
                 one = 1.0f;
                 *(s16 *)((u8 *)&D_801BBBF0 + 0x18E) = 1;
@@ -291,97 +291,97 @@ blk:
                 *(s16 *)((u8 *)&D_801BBBF0 + 0x192) = 6;
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF14) = arg0->unk24->unk2C->unk4;
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF18) = arg0->unk24->unk2C->unkC;
-                *(f32 *)((u8 *)&D_801BBBF0 + 0x198) = ((struct func_803762E0_G *)&D_801BBBF0)->unkE0->unk2C->unk4;
-                *(f32 *)((u8 *)&D_801BBBF0 + 0x1A0) = ((struct func_803762E0_G *)&D_801BBBF0)->unkE0->unk2C->unkC;
+                *(f32 *)((u8 *)&D_801BBBF0 + 0x198) = ((struct obj055WaitPlayer_G *)&D_801BBBF0)->unkE0->unk2C->unk4;
+                *(f32 *)((u8 *)&D_801BBBF0 + 0x1A0) = ((struct obj055WaitPlayer_G *)&D_801BBBF0)->unkE0->unk2C->unkC;
                 *(s16 *)((u8 *)&D_801BBBF0 + 0xF00) = 0x1100;
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF04) = one;
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF08) = one;
                 sp24->unk78 = 1;
-                gobjSetMidProc(arg0, func_8037644C);
+                gobjSetMidProc(arg0, obj055TurnToPlayer);
             }
         }
     }
 }
 #undef D_801BBBF0
 #undef obj055Main_Inner
-#undef func_803762E0_F
-#undef func_803762E0_G
-#undef func_803762E0_M
-#undef func_803762E0_O
-#undef func_803762E0_S
-#undef func_8037644C
-#undef func_8037644C_Obj
-#undef func_8037644C_Struct
-#undef func_8037644C_Sub
-#undef func_80377140_Struct
-#define func_8037644C func_8037644C__func_803762E0
-#undef func_8037644C
+#undef obj055WaitPlayer_F
+#undef obj055WaitPlayer_G
+#undef obj055WaitPlayer_M
+#undef obj055WaitPlayer_O
+#undef obj055WaitPlayer_S
+#undef obj055TurnToPlayer
+#undef obj055TurnToPlayer_Obj
+#undef obj055TurnToPlayer_Struct
+#undef obj055TurnToPlayer_Sub
+#undef savePointSaveMenuInit_Struct
+#define obj055TurnToPlayer obj055TurnToPlayer__obj055WaitPlayer
+#undef obj055TurnToPlayer
 
 
 
 
 
 
-void func_8037644C(struct func_8037644C_Struct *arg0, s32 arg1) {
-    struct func_8037644C_Obj *sp1C;
+void obj055TurnToPlayer(struct obj055TurnToPlayer_Struct *arg0, s32 arg1) {
+    struct obj055TurnToPlayer_Obj *sp1C;
 
     sp1C = arg0->unk5C;
-    if (func_803757E0(arg0, arg1, 1, (arg0->unk38->unk10 >> 8) & 0xFF) == 0 && func_8012A94C(arg0, 0x80) == 0) {
+    if (messengerMotionStep(arg0, arg1, 1, (arg0->unk38->unk10 >> 8) & 0xFF) == 0 && func_8012A94C(arg0, 0x80) == 0) {
         sp1C->unk78 = 1;
-        gobjSetMidProc(arg0, (void *) func_803764BC);
+        gobjSetMidProc(arg0, (void *) obj055StartMessage);
     }
 }
 
-#define D_801BBC06 D_801BBC06__func_803764BC
-#define D_801BBF42 D_801BBF42__func_803764BC
-#define D_803884A4 D_803884A4__func_803764BC
-#define D_803884B8 D_803884B8__func_803764BC
-#define func_800179B0 func_800179B0__func_803764BC
-#define func_80133980 func_80133980__func_803764BC
-#define func_80133A24 func_80133A24__func_803764BC
-#define itemAddCount itemAddCount__func_803764BC
-#define func_80375B6C func_80375B6C__func_803764BC
-#define func_803768AC func_803768AC__func_803764BC
-#define func_803768AC_S24 func_803768AC_S24__func_803764BC
-#define func_803768AC_Struct func_803768AC_Struct__func_803764BC
-#define func_803768AC_Sub func_803768AC_Sub__func_803764BC
-struct func_803768AC_S24 {
+#define D_801BBC06 D_801BBC06__obj055StartMessage
+#define D_801BBF42 D_801BBF42__obj055StartMessage
+#define D_803884A4 D_803884A4__obj055StartMessage
+#define D_803884B8 D_803884B8__obj055StartMessage
+#define func_800179B0 func_800179B0__obj055StartMessage
+#define func_80133980 func_80133980__obj055StartMessage
+#define func_80133A24 func_80133A24__obj055StartMessage
+#define itemAddCount itemAddCount__obj055StartMessage
+#define messengerTalkCamera messengerTalkCamera__obj055StartMessage
+#define obj055Message obj055Message__obj055StartMessage
+#define obj055Message_S24 obj055Message_S24__obj055StartMessage
+#define obj055Message_Struct obj055Message_Struct__obj055StartMessage
+#define obj055Message_Sub obj055Message_Sub__obj055StartMessage
+struct obj055Message_S24 {
     u8 pad0[0x2C];
     f32 *unk2C;
 };
-struct func_803768AC_Sub {
+struct obj055Message_Sub {
     u8 pad0[0x10];
     u32 unk10;
 };
-struct func_803768AC_Struct {
+struct obj055Message_Struct {
     u8 pad0[0x24];
-    struct func_803768AC_S24 *unk24;
+    struct obj055Message_S24 *unk24;
     u8 pad28[0x10];
-    struct func_803768AC_Sub *unk38;
+    struct obj055Message_Sub *unk38;
     u8 pad3C[0x20];
     u8 *unk5C;
     u8 pad60[0x32];
     s16 unk92;
 };
-void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1);
+void obj055Message(struct obj055Message_Struct *arg0, s32 arg1);
 
 
-struct func_803764BC_Inner {
+struct obj055StartMessage_Inner {
     u8 pad0[0x10];
     u32 unk10;
     u32 unk14;
 };
 
-struct func_803764BC_O78 {
+struct obj055StartMessage_O78 {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_803764BC_Ctx {
+struct obj055StartMessage_Ctx {
     u8 pad0[0x38];
-    struct func_803764BC_Inner *unk38;
+    struct obj055StartMessage_Inner *unk38;
     u8 pad3C[0x20];
-    struct func_803764BC_O78 *unk5C;
+    struct obj055StartMessage_O78 *unk5C;
     u8 pad60[0x30];
     s16 unk90;
     s16 unk92;
@@ -390,7 +390,7 @@ extern s32 func_80133A24(s32);
 extern void func_80133980(s32);
 extern s32 itemAddCount(u8, s8, u8);
 extern void func_800179B0(s32);
-extern s32 func_80375B6C(void *, s32);
+extern s32 messengerTalkCamera(void *, s32);
 extern s16 D_801BBF42[];
 extern u8 D_801BBC06;
 extern u32 D_803884B8[];
@@ -404,64 +404,64 @@ extern u8 D_803884A4[];
 #undef func_80133980
 #undef func_80133A24
 #undef itemAddCount
-#undef func_80375B6C
-#undef func_803768AC
-#undef func_803768AC_S24
-#undef func_803768AC_Struct
-#undef func_803768AC_Sub
-#define D_801BBC06 D_801BBC06__func_803764BC_27db60f4
-#define D_801BBF42 D_801BBF42__func_803764BC_27db60f4
-#define D_803884A4 D_803884A4__func_803764BC_27db60f4
-#define D_803884B8 D_803884B8__func_803764BC_27db60f4
-#define func_800179B0 func_800179B0__func_803764BC_27db60f4
-#define func_80133980 func_80133980__func_803764BC_27db60f4
-#define func_80133A24 func_80133A24__func_803764BC_27db60f4
-#define itemAddCount itemAddCount__func_803764BC_27db60f4
-#define func_80375B6C func_80375B6C__func_803764BC_27db60f4
-#define func_803764BC_Ctx func_803764BC_Ctx__func_803764BC_27db60f4
-#define func_803764BC_Inner func_803764BC_Inner__func_803764BC_27db60f4
-#define func_803764BC_O78 func_803764BC_O78__func_803764BC_27db60f4
-#define func_803768AC func_803768AC__func_803764BC_27db60f4
-#define func_803768AC_S24 func_803768AC_S24__func_803764BC_27db60f4
-#define func_803768AC_Struct func_803768AC_Struct__func_803764BC_27db60f4
-#define func_803768AC_Sub func_803768AC_Sub__func_803764BC_27db60f4
-struct func_803768AC_S24 {
+#undef messengerTalkCamera
+#undef obj055Message
+#undef obj055Message_S24
+#undef obj055Message_Struct
+#undef obj055Message_Sub
+#define D_801BBC06 D_801BBC06__obj055StartMessage_27db60f4
+#define D_801BBF42 D_801BBF42__obj055StartMessage_27db60f4
+#define D_803884A4 D_803884A4__obj055StartMessage_27db60f4
+#define D_803884B8 D_803884B8__obj055StartMessage_27db60f4
+#define func_800179B0 func_800179B0__obj055StartMessage_27db60f4
+#define func_80133980 func_80133980__obj055StartMessage_27db60f4
+#define func_80133A24 func_80133A24__obj055StartMessage_27db60f4
+#define itemAddCount itemAddCount__obj055StartMessage_27db60f4
+#define messengerTalkCamera messengerTalkCamera__obj055StartMessage_27db60f4
+#define obj055StartMessage_Ctx obj055StartMessage_Ctx__obj055StartMessage_27db60f4
+#define obj055StartMessage_Inner obj055StartMessage_Inner__obj055StartMessage_27db60f4
+#define obj055StartMessage_O78 obj055StartMessage_O78__obj055StartMessage_27db60f4
+#define obj055Message obj055Message__obj055StartMessage_27db60f4
+#define obj055Message_S24 obj055Message_S24__obj055StartMessage_27db60f4
+#define obj055Message_Struct obj055Message_Struct__obj055StartMessage_27db60f4
+#define obj055Message_Sub obj055Message_Sub__obj055StartMessage_27db60f4
+struct obj055Message_S24 {
     u8 pad0[0x2C];
     f32 *unk2C;
 };
-struct func_803768AC_Sub {
+struct obj055Message_Sub {
     u8 pad0[0x10];
     u32 unk10;
 };
-struct func_803768AC_Struct {
+struct obj055Message_Struct {
     u8 pad0[0x24];
-    struct func_803768AC_S24 *unk24;
+    struct obj055Message_S24 *unk24;
     u8 pad28[0x10];
-    struct func_803768AC_Sub *unk38;
+    struct obj055Message_Sub *unk38;
     u8 pad3C[0x20];
     u8 *unk5C;
     u8 pad60[0x32];
     s16 unk92;
 };
-void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1);
+void obj055Message(struct obj055Message_Struct *arg0, s32 arg1);
 
 
-struct func_803764BC_Inner {
+struct obj055StartMessage_Inner {
     u8 pad0[0x10];
     u32 unk10;
     u32 unk14;
 };
 
-struct func_803764BC_O78 {
+struct obj055StartMessage_O78 {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_803764BC_Ctx {
+struct obj055StartMessage_Ctx {
     u8 pad0[0x38];
-    struct func_803764BC_Inner *unk38;
+    struct obj055StartMessage_Inner *unk38;
     u8 pad3C[0x20];
-    struct func_803764BC_O78 *unk5C;
+    struct obj055StartMessage_O78 *unk5C;
     u8 pad60[0x30];
     s16 unk90;
     s16 unk92;
@@ -470,7 +470,7 @@ extern s32 func_80133A24(s32);
 extern void func_80133980(s32);
 extern s32 itemAddCount(u8, s8, u8);
 extern void func_800179B0(s32);
-extern s32 func_80375B6C(void *, s32);
+extern s32 messengerTalkCamera(void *, s32);
 extern s16 D_801BBF42[];
 extern u8 D_801BBC06;
 extern u32 D_803884B8[];
@@ -484,67 +484,67 @@ extern u8 D_803884A4[];
 #undef func_80133980
 #undef func_80133A24
 #undef itemAddCount
-#undef func_80375B6C
-#undef func_803764BC_Ctx
-#undef func_803764BC_Inner
-#undef func_803764BC_O78
-#undef func_803768AC
-#undef func_803768AC_S24
-#undef func_803768AC_Struct
-#undef func_803768AC_Sub
-#define D_801BBC06 D_801BBC06__func_803764BC_7832452a
-#define D_801BBF42 D_801BBF42__func_803764BC_7832452a
-#define D_803884A4 D_803884A4__func_803764BC_7832452a
-#define D_803884B8 D_803884B8__func_803764BC_7832452a
-#define func_800179B0 func_800179B0__func_803764BC_7832452a
-#define func_80133980 func_80133980__func_803764BC_7832452a
-#define func_80133A24 func_80133A24__func_803764BC_7832452a
-#define itemAddCount itemAddCount__func_803764BC_7832452a
-#define func_80375B6C func_80375B6C__func_803764BC_7832452a
-#define func_803764BC_Ctx func_803764BC_Ctx__func_803764BC_7832452a
-#define func_803764BC_Inner func_803764BC_Inner__func_803764BC_7832452a
-#define func_803764BC_O78 func_803764BC_O78__func_803764BC_7832452a
-#define func_803768AC func_803768AC__func_803764BC_7832452a
-#define func_803768AC_S24 func_803768AC_S24__func_803764BC_7832452a
-#define func_803768AC_Struct func_803768AC_Struct__func_803764BC_7832452a
-#define func_803768AC_Sub func_803768AC_Sub__func_803764BC_7832452a
-struct func_803768AC_S24 {
+#undef messengerTalkCamera
+#undef obj055StartMessage_Ctx
+#undef obj055StartMessage_Inner
+#undef obj055StartMessage_O78
+#undef obj055Message
+#undef obj055Message_S24
+#undef obj055Message_Struct
+#undef obj055Message_Sub
+#define D_801BBC06 D_801BBC06__obj055StartMessage_7832452a
+#define D_801BBF42 D_801BBF42__obj055StartMessage_7832452a
+#define D_803884A4 D_803884A4__obj055StartMessage_7832452a
+#define D_803884B8 D_803884B8__obj055StartMessage_7832452a
+#define func_800179B0 func_800179B0__obj055StartMessage_7832452a
+#define func_80133980 func_80133980__obj055StartMessage_7832452a
+#define func_80133A24 func_80133A24__obj055StartMessage_7832452a
+#define itemAddCount itemAddCount__obj055StartMessage_7832452a
+#define messengerTalkCamera messengerTalkCamera__obj055StartMessage_7832452a
+#define obj055StartMessage_Ctx obj055StartMessage_Ctx__obj055StartMessage_7832452a
+#define obj055StartMessage_Inner obj055StartMessage_Inner__obj055StartMessage_7832452a
+#define obj055StartMessage_O78 obj055StartMessage_O78__obj055StartMessage_7832452a
+#define obj055Message obj055Message__obj055StartMessage_7832452a
+#define obj055Message_S24 obj055Message_S24__obj055StartMessage_7832452a
+#define obj055Message_Struct obj055Message_Struct__obj055StartMessage_7832452a
+#define obj055Message_Sub obj055Message_Sub__obj055StartMessage_7832452a
+struct obj055Message_S24 {
     u8 pad0[0x2C];
     f32 *unk2C;
 };
-struct func_803768AC_Sub {
+struct obj055Message_Sub {
     u8 pad0[0x10];
     u32 unk10;
 };
-struct func_803768AC_Struct {
+struct obj055Message_Struct {
     u8 pad0[0x24];
-    struct func_803768AC_S24 *unk24;
+    struct obj055Message_S24 *unk24;
     u8 pad28[0x10];
-    struct func_803768AC_Sub *unk38;
+    struct obj055Message_Sub *unk38;
     u8 pad3C[0x20];
     u8 *unk5C;
     u8 pad60[0x32];
     s16 unk92;
 };
-void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1);
+void obj055Message(struct obj055Message_Struct *arg0, s32 arg1);
 
 
-struct func_803764BC_Inner {
+struct obj055StartMessage_Inner {
     u8 pad0[0x10];
     u32 unk10;
     u32 unk14;
 };
 
-struct func_803764BC_O78 {
+struct obj055StartMessage_O78 {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_803764BC_Ctx {
+struct obj055StartMessage_Ctx {
     u8 pad0[0x38];
-    struct func_803764BC_Inner *unk38;
+    struct obj055StartMessage_Inner *unk38;
     u8 pad3C[0x20];
-    struct func_803764BC_O78 *unk5C;
+    struct obj055StartMessage_O78 *unk5C;
     u8 pad60[0x30];
     s16 unk90;
     s16 unk92;
@@ -553,22 +553,22 @@ extern s32 func_80133A24(s32);
 extern void func_80133980(s32);
 extern s32 itemAddCount();
 extern void func_800179B0(s32);
-extern s32 func_80375B6C(void *, s32);
+extern s32 messengerTalkCamera(void *, s32);
 extern s16 D_801BBF42[];
 extern u8 D_801BBC06;
 extern u32 D_803884B8[];
 extern u8 D_803884A4[];
 
-void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
-    struct func_803764BC_O78 *sp24 = arg0->unk5C;
+void obj055StartMessage(struct obj055StartMessage_Ctx *arg0, s32 arg1) {
+    struct obj055StartMessage_O78 *sp24 = arg0->unk5C;
 
     switch (arg0->unk38->unk10 >> 24) {
     case 1:
         if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
-            if (func_803757E0(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
+            if (messengerMotionStep(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
                 return;
             }
-        } else if (func_803757E0(arg0, arg1, 2, arg0->unk38->unk10 & 0xFF) != 0) {
+        } else if (messengerMotionStep(arg0, arg1, 2, arg0->unk38->unk10 & 0xFF) != 0) {
             return;
         }
         break;
@@ -576,17 +576,17 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
     case 2:
         if ((arg0->unk38->unk14 & 0xFFFF) != 0) {
             if (func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
-                if (func_803757E0(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
+                if (messengerMotionStep(arg0, arg1, 3, arg0->unk38->unk10 & 0xFF) != 0) {
                     return;
                 }
-            } else if (func_803757E0(arg0, arg1, 2, arg0->unk38->unk10 & 0xFF) != 0) {
+            } else if (messengerMotionStep(arg0, arg1, 2, arg0->unk38->unk10 & 0xFF) != 0) {
                 return;
             }
         } else if (arg0->unk90 != 0) {
-            if (func_803757E0(arg0, arg1, 3, (u8)(arg0->unk38->unk10 & 0xFF)) != 0) {
+            if (messengerMotionStep(arg0, arg1, 3, (u8)(arg0->unk38->unk10 & 0xFF)) != 0) {
                 return;
             }
-        } else if (func_803757E0(arg0, arg1, 2, (u8)(arg0->unk38->unk10 & 0xFF)) != 0) {
+        } else if (messengerMotionStep(arg0, arg1, 2, (u8)(arg0->unk38->unk10 & 0xFF)) != 0) {
             return;
         }
         break;
@@ -597,9 +597,9 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
         arg0->unk92 = 0x1E;
     }
     if ((arg0->unk38->unk10 >> 24) == 2) {
-        D_80389EE1 = func_80375B6C(arg0, 1);
+        D_80389EE1 = messengerTalkCamera(arg0, 1);
     } else {
-        D_80389EE1 = func_80375B6C(arg0, 0);
+        D_80389EE1 = messengerTalkCamera(arg0, 0);
     }
 
     switch (arg0->unk38->unk10 >> 24) {
@@ -641,7 +641,7 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
     }
 
     sp24->unk78 = 1;
-    gobjSetMidProc(arg0, (void *) func_803768AC);
+    gobjSetMidProc(arg0, (void *) obj055Message);
 }
 #undef D_801BBC06
 #undef D_801BBF42
@@ -651,30 +651,30 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
 #undef func_80133980
 #undef func_80133A24
 #undef itemAddCount
-#undef func_80375B6C
-#undef func_803764BC_Ctx
-#undef func_803764BC_Inner
-#undef func_803764BC_O78
-#undef func_803768AC
-#undef func_803768AC_S24
-#undef func_803768AC_Struct
-#undef func_803768AC_Sub
-#define D_801BBC06 D_801BBC06__func_803764BC_27db60f4
-#define D_801BBF42 D_801BBF42__func_803764BC_27db60f4
-#define D_803884A4 D_803884A4__func_803764BC_27db60f4
-#define D_803884B8 D_803884B8__func_803764BC_27db60f4
-#define func_800179B0 func_800179B0__func_803764BC_27db60f4
-#define func_80133980 func_80133980__func_803764BC_27db60f4
-#define func_80133A24 func_80133A24__func_803764BC_27db60f4
-#define itemAddCount itemAddCount__func_803764BC_27db60f4
-#define func_80375B6C func_80375B6C__func_803764BC_27db60f4
-#define func_803764BC_Ctx func_803764BC_Ctx__func_803764BC_27db60f4
-#define func_803764BC_Inner func_803764BC_Inner__func_803764BC_27db60f4
-#define func_803764BC_O78 func_803764BC_O78__func_803764BC_27db60f4
-#define func_803768AC func_803768AC__func_803764BC_27db60f4
-#define func_803768AC_S24 func_803768AC_S24__func_803764BC_27db60f4
-#define func_803768AC_Struct func_803768AC_Struct__func_803764BC_27db60f4
-#define func_803768AC_Sub func_803768AC_Sub__func_803764BC_27db60f4
+#undef messengerTalkCamera
+#undef obj055StartMessage_Ctx
+#undef obj055StartMessage_Inner
+#undef obj055StartMessage_O78
+#undef obj055Message
+#undef obj055Message_S24
+#undef obj055Message_Struct
+#undef obj055Message_Sub
+#define D_801BBC06 D_801BBC06__obj055StartMessage_27db60f4
+#define D_801BBF42 D_801BBF42__obj055StartMessage_27db60f4
+#define D_803884A4 D_803884A4__obj055StartMessage_27db60f4
+#define D_803884B8 D_803884B8__obj055StartMessage_27db60f4
+#define func_800179B0 func_800179B0__obj055StartMessage_27db60f4
+#define func_80133980 func_80133980__obj055StartMessage_27db60f4
+#define func_80133A24 func_80133A24__obj055StartMessage_27db60f4
+#define itemAddCount itemAddCount__obj055StartMessage_27db60f4
+#define messengerTalkCamera messengerTalkCamera__obj055StartMessage_27db60f4
+#define obj055StartMessage_Ctx obj055StartMessage_Ctx__obj055StartMessage_27db60f4
+#define obj055StartMessage_Inner obj055StartMessage_Inner__obj055StartMessage_27db60f4
+#define obj055StartMessage_O78 obj055StartMessage_O78__obj055StartMessage_27db60f4
+#define obj055Message obj055Message__obj055StartMessage_27db60f4
+#define obj055Message_S24 obj055Message_S24__obj055StartMessage_27db60f4
+#define obj055Message_Struct obj055Message_Struct__obj055StartMessage_27db60f4
+#define obj055Message_Sub obj055Message_Sub__obj055StartMessage_27db60f4
 #undef D_801BBC06
 #undef D_801BBF42
 #undef D_803884A4
@@ -683,27 +683,27 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
 #undef func_80133980
 #undef func_80133A24
 #undef itemAddCount
-#undef func_80375B6C
-#undef func_803764BC_Ctx
-#undef func_803764BC_Inner
-#undef func_803764BC_O78
-#undef func_803768AC
-#undef func_803768AC_S24
-#undef func_803768AC_Struct
-#undef func_803768AC_Sub
-#define D_801BBC06 D_801BBC06__func_803764BC
-#define D_801BBF42 D_801BBF42__func_803764BC
-#define D_803884A4 D_803884A4__func_803764BC
-#define D_803884B8 D_803884B8__func_803764BC
-#define func_800179B0 func_800179B0__func_803764BC
-#define func_80133980 func_80133980__func_803764BC
-#define func_80133A24 func_80133A24__func_803764BC
-#define itemAddCount itemAddCount__func_803764BC
-#define func_80375B6C func_80375B6C__func_803764BC
-#define func_803768AC func_803768AC__func_803764BC
-#define func_803768AC_S24 func_803768AC_S24__func_803764BC
-#define func_803768AC_Struct func_803768AC_Struct__func_803764BC
-#define func_803768AC_Sub func_803768AC_Sub__func_803764BC
+#undef messengerTalkCamera
+#undef obj055StartMessage_Ctx
+#undef obj055StartMessage_Inner
+#undef obj055StartMessage_O78
+#undef obj055Message
+#undef obj055Message_S24
+#undef obj055Message_Struct
+#undef obj055Message_Sub
+#define D_801BBC06 D_801BBC06__obj055StartMessage
+#define D_801BBF42 D_801BBF42__obj055StartMessage
+#define D_803884A4 D_803884A4__obj055StartMessage
+#define D_803884B8 D_803884B8__obj055StartMessage
+#define func_800179B0 func_800179B0__obj055StartMessage
+#define func_80133980 func_80133980__obj055StartMessage
+#define func_80133A24 func_80133A24__obj055StartMessage
+#define itemAddCount itemAddCount__obj055StartMessage
+#define messengerTalkCamera messengerTalkCamera__obj055StartMessage
+#define obj055Message obj055Message__obj055StartMessage
+#define obj055Message_S24 obj055Message_S24__obj055StartMessage
+#define obj055Message_Struct obj055Message_Struct__obj055StartMessage
+#define obj055Message_Sub obj055Message_Sub__obj055StartMessage
 #undef D_801BBC06
 #undef D_801BBF42
 #undef D_803884A4
@@ -712,35 +712,35 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
 #undef func_80133980
 #undef func_80133A24
 #undef itemAddCount
-#undef func_80375B6C
-#undef func_803768AC
-#undef func_803768AC_S24
-#undef func_803768AC_Struct
-#undef func_803768AC_Sub
+#undef messengerTalkCamera
+#undef obj055Message
+#undef obj055Message_S24
+#undef obj055Message_Struct
+#undef obj055Message_Sub
 
-#define func_803769FC func_803769FC__func_803768AC
+#define obj055TurnBack obj055TurnBack__obj055Message
 
-struct func_803768AC_Sub {
+struct obj055Message_Sub {
     u8 pad0[0x10];
     u32 unk10;
 };
-struct func_803768AC_Struct {
+struct obj055Message_Struct {
     u8 pad0[0x24];
-    struct func_803768AC_S24 *unk24;
+    struct obj055Message_S24 *unk24;
     u8 pad28[0x10];
-    struct func_803768AC_Sub *unk38;
+    struct obj055Message_Sub *unk38;
     u8 pad3C[0x20];
     u8 *unk5C;
     u8 pad60[0x32];
     s16 unk92;
 };
-struct func_803768AC_S24 {
+struct obj055Message_S24 {
     u8 pad0[0x2C];
     f32 *unk2C;
 };
-extern void func_803769FC();
+extern void obj055TurnBack();
 
-void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1) {
+void obj055Message(struct obj055Message_Struct *arg0, s32 arg1) {
     u8 *sp2C;
     f32 *v;
 
@@ -750,110 +750,110 @@ void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1) {
         *(s16 *)(sp2C + 0x78) = 1;
         if ((arg0->unk92 == 0x5A) && ((arg0->unk38->unk10 >> 0x18) != 2)) {
             v = arg0->unk24->unk2C;
-            func_80379498(0x27, ((s32 *)v)[1], (f32)((f64)v[2] + 14.0), ((s32 *)v)[3], 225.0f, 80.0f);
+            itemGetPopupSet(0x27, ((s32 *)v)[1], (f32)((f64)v[2] + 14.0), ((s32 *)v)[3], 225.0f, 80.0f);
             gobjCreateChild((s32)arg0, D_80388940);
         }
         if (arg0->unk92--) {
         } else {
             if ((arg0->unk38->unk10 >> 0x18) == 2) {
                 func_801FA2E0();
-                gobjSetMidProc(arg0, func_80376ADC);
+                gobjSetMidProc(arg0, obj055StartBattle);
                 return;
             }
             if (D_80389EE1 != 0) {
-                func_80375F98(arg0, 0);
+                messengerCamReturn(arg0, 0);
             }
-            gobjSetMidProc(arg0, (void *)func_803769FC);
+            gobjSetMidProc(arg0, (void *)obj055TurnBack);
         }
     }
 }
-#undef func_803769FC
+#undef obj055TurnBack
 
-#define func_80376A80 func_80376A80__func_803769FC
+#define obj055WaitMotion obj055WaitMotion__obj055TurnBack
 
-struct func_803769FC_Sub {
+struct obj055TurnBack_Sub {
     u8 pad0[0xC];
     s16 unkC;
     u8 pad2[2];
     u32 unk10;
 };
 
-struct func_803769FC_Obj2 {
+struct obj055TurnBack_Obj2 {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_803769FC_Obj {
+struct obj055TurnBack_Obj {
     u8 pad0[0x38];
-    struct func_803769FC_Sub *unk38;
+    struct obj055TurnBack_Sub *unk38;
     u8 pad3C[0x20];
-    struct func_803769FC_Obj2 *unk5C;
+    struct obj055TurnBack_Obj2 *unk5C;
 };
 
-extern void func_80376A80();
+extern void obj055WaitMotion();
 
-void func_803769FC(struct func_803769FC_Obj *arg0, s32 arg1) {
-    struct func_803769FC_Obj2 *sp1C;
+void obj055TurnBack(struct obj055TurnBack_Obj *arg0, s32 arg1) {
+    struct obj055TurnBack_Obj2 *sp1C;
 
     sp1C = arg0->unk5C;
-    if (func_803757E0(arg0, arg1, 1, (arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
+    if (messengerMotionStep(arg0, arg1, 1, (arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
         if (objTurnToAngle(arg0, arg0->unk38->unkC, 0x80) != 0) {
             sp1C->unk78 = 1;
             D_801BBD84 = 2;
-            gobjSetMidProc(arg0, &func_80376A80);
+            gobjSetMidProc(arg0, &obj055WaitMotion);
         }
     }
 }
-#undef func_80376A80
+#undef obj055WaitMotion
 
-#define func_803762E0 func_803762E0__func_80376A80
+#define obj055WaitPlayer obj055WaitPlayer__obj055WaitMotion
 
-struct func_80376A80_Inner {
+struct obj055WaitMotion_Inner {
     u8 pad0[0x10];
     s32 unk10;
 };
 
-struct func_80376A80_Sub {
+struct obj055WaitMotion_Sub {
     u8 pad0[0x78];
     s16 unk78;
 };
 
-struct func_80376A80_Struct {
+struct obj055WaitMotion_Struct {
     u8 pad0[0x38];
-    struct func_80376A80_Inner *unk38;
+    struct obj055WaitMotion_Inner *unk38;
     u8 pad3C[0x20];
-    struct func_80376A80_Sub *unk5C;
+    struct obj055WaitMotion_Sub *unk5C;
 };
 
-extern void func_803762E0();
+extern void obj055WaitPlayer();
 
-void func_80376A80(struct func_80376A80_Struct *arg0, s32 arg1) {
-    struct func_80376A80_Sub *sp1C;
+void obj055WaitMotion(struct obj055WaitMotion_Struct *arg0, s32 arg1) {
+    struct obj055WaitMotion_Sub *sp1C;
 
     sp1C = arg0->unk5C;
-    if (func_803757E0(arg0, arg1, 0, ((u32) arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
+    if (messengerMotionStep(arg0, arg1, 0, ((u32) arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
         sp1C->unk78 = 1;
-        gobjSetMidProc(arg0, &func_803762E0);
+        gobjSetMidProc(arg0, &obj055WaitPlayer);
     }
 }
-#undef func_803762E0
+#undef obj055WaitPlayer
 
-#undef func_80376ADC
+#undef obj055StartBattle
 
-struct func_80376ADC_Sub {
+struct obj055StartBattle_Sub {
     u8 pad[0x18];
     s32 unk18;
 };
-struct func_80376ADC_Struct {
+struct obj055StartBattle_Struct {
     u8 pad[0x38];
-    struct func_80376ADC_Sub *unk38;
+    struct obj055StartBattle_Sub *unk38;
 };
 
 extern s32 func_801270C0();
 extern s32 func_801268CC();
 extern void func_80020744(s32);
 
-void func_80376ADC(struct func_80376ADC_Struct *arg0, s32 arg1)
+void obj055StartBattle(struct obj055StartBattle_Struct *arg0, s32 arg1)
 {
   if (func_801270C0() != 0)
   {
@@ -863,116 +863,116 @@ void func_80376ADC(struct func_80376ADC_Struct *arg0, s32 arg1)
     func_80020744(7);
   }
 }
-#define func_80376ADC func_80376ADC__decl
+#define obj055StartBattle obj055StartBattle__decl
 
 
 
-void func_80376B44(s32 arg0, s32 arg1) {
+void obj055LoadItemModel(s32 arg0, s32 arg1) {
     if (itemLoadModel(D_80389EE0) != 0) {
         gobjDestroy(arg0);
     }
 }
 
-#define func_80376C24 func_80376C24__func_80376B80
-struct func_80376C24_Struct {
+#define savePointWaitOpen savePointWaitOpen__savePointStart
+struct savePointWaitOpen_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x2C];
     s32 unk5C;
 };
-void func_80376C24(struct func_80376C24_Struct *arg0, s32 arg1);
-typedef struct func_8037769C_Glob {
+void savePointWaitOpen(struct savePointWaitOpen_Struct *arg0, s32 arg1);
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
-extern struct func_8037769C_Glob D_80216B90;
+} savePointStepOff_Glob;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+extern struct savePointStepOff_Glob D_80216B90;
 
-struct func_80376B80_Obj {
+struct savePointStart_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
 };
-struct func_80376B80_Struct {
+struct savePointStart_Struct {
     u8 pad0[0x5C];
-    struct func_80376B80_Obj *unk5C;
+    struct savePointStart_Obj *unk5C;
 };
 
-void func_80376B80(struct func_80376B80_Struct *arg0, s32 arg1) {
-    struct func_80376B80_Obj *temp_a1;
+void savePointStart(struct savePointStart_Struct *arg0, s32 arg1) {
+    struct savePointStart_Obj *temp_a1;
 
     temp_a1 = arg0->unk5C;
     func_80011140(arg1, temp_a1, D_80216B90, 0xA);
     if ((temp_a1->unk1C == 0x01680041) && (func_80126A0C(arg0, 0x1AB, 0) != 0)) {
         itemObjBoxOpen(D_801BBBF8);
-        gobjSetMidProc(arg0, (void *)func_80376C24);
+        gobjSetMidProc(arg0, (void *)savePointWaitOpen);
     }
 }
-#undef func_80376C24
+#undef savePointWaitOpen
 
-#define func_80376CA8 func_80376CA8__func_80376C24
+#define savePointWalkTo savePointWalkTo__savePointWaitOpen
 
 
-extern void func_80376CA8();
+extern void savePointWalkTo();
 
-void func_80376C24(struct func_80376C24_Struct *arg0, s32 arg1) {
+void savePointWaitOpen(struct savePointWaitOpen_Struct *arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = arg0->unk5C;
     func_80010550(arg1, temp_a1);
-    if (itemObjBoxIsOpened(D_801BBBF8) == 0) {
+    if (itemObjBoxIsMoving(D_801BBBF8) == 0) {
         arg0->unk2C &= ~0x80;
         func_80011258(arg1, temp_a1 + 0x22);
         func_80011198(arg1, temp_a1);
-        gobjSetMidProc(arg0, func_80376CA8);
+        gobjSetMidProc(arg0, savePointWalkTo);
     }
 }
-#undef func_80376CA8
+#undef savePointWalkTo
 
-#define func_80376DC0 func_80376DC0__func_80376CA8
-extern func_8037769C_Glob D_80388778;
+#define savePointCamSet savePointCamSet__savePointWalkTo
+extern savePointStepOff_Glob D_80388778;
 
-extern void func_80376DC0();
+extern void savePointCamSet();
 
-struct func_80376CA8_Obj {
+struct savePointWalkTo_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
 };
-struct func_80376CA8_Struct {
+struct savePointWalkTo_Struct {
     u8 pad0[0x5C];
-    struct func_80376CA8_Obj *unk5C;
+    struct savePointWalkTo_Obj *unk5C;
 };
 
-#undef func_80376DC0
-#define D_80216B90 D_80216B90__func_80376CA8_414511cc
-#define D_80388778 D_80388778__func_80376CA8_414511cc
-#define func_80011140 func_80011140__func_80376CA8_414511cc
-#define func_80376CA8_Obj func_80376CA8_Obj__func_80376CA8_414511cc
-#define func_80376CA8_Struct func_80376CA8_Struct__func_80376CA8_414511cc
-#define func_80376DC0 func_80376DC0__func_80376CA8_414511cc
-#define func_8037769C_Glob func_8037769C_Glob__func_80376CA8_414511cc
-typedef struct func_8037769C_Glob {
+#undef savePointCamSet
+#define D_80216B90 D_80216B90__savePointWalkTo_414511cc
+#define D_80388778 D_80388778__savePointWalkTo_414511cc
+#define func_80011140 func_80011140__savePointWalkTo_414511cc
+#define savePointWalkTo_Obj savePointWalkTo_Obj__savePointWalkTo_414511cc
+#define savePointWalkTo_Struct savePointWalkTo_Struct__savePointWalkTo_414511cc
+#define savePointCamSet savePointCamSet__savePointWalkTo_414511cc
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointWalkTo_414511cc
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern func_8037769C_Glob D_80388778;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
-extern void func_80376DC0();
-extern struct func_8037769C_Glob D_80216B90;
+} savePointStepOff_Glob;
+extern savePointStepOff_Glob D_80388778;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+extern void savePointCamSet();
+extern struct savePointStepOff_Glob D_80216B90;
 
-struct func_80376CA8_Obj {
+struct savePointWalkTo_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
 };
-struct func_80376CA8_Struct {
+struct savePointWalkTo_Struct {
     u8 pad0[0x5C];
-    struct func_80376CA8_Obj *unk5C;
+    struct savePointWalkTo_Obj *unk5C;
 };
 
-void func_80376CA8(struct func_80376CA8_Struct *arg0, s32 arg1) {
+void savePointWalkTo(struct savePointWalkTo_Struct *arg0, s32 arg1) {
     f32 sp2C[7];
-    struct func_80376CA8_Obj *temp_s0;
+    struct savePointWalkTo_Obj *temp_s0;
 
     temp_s0 = arg0->unk5C;
     func_8014B4A0(D_801BBBF8, sp2C);
@@ -980,7 +980,7 @@ void func_80376CA8(struct func_80376CA8_Struct *arg0, s32 arg1) {
     if (func_8012AE54(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 3.0f) == 0) {
         func_80011198(arg1, (s32)temp_s0);
         func_80011140(arg1, temp_s0, D_80216B90, 5);
-        gobjSetMidProc(arg0, &func_80376DC0);
+        gobjSetMidProc(arg0, &savePointCamSet);
     }
     if (temp_s0->unk1C == 0x0168003E) {
         func_80010550(arg1, temp_s0);
@@ -991,154 +991,154 @@ void func_80376CA8(struct func_80376CA8_Struct *arg0, s32 arg1) {
 #undef D_80216B90
 #undef D_80388778
 #undef func_80011140
-#undef func_80376CA8_Obj
-#undef func_80376CA8_Struct
-#undef func_80376DC0
-#undef func_8037769C_Glob
+#undef savePointWalkTo_Obj
+#undef savePointWalkTo_Struct
+#undef savePointCamSet
+#undef savePointStepOff_Glob
 /* Readonly diagnostics, formerly frozen rodata_80376160_80389100. */
 const u8 D_8038910C[0x60] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_save_point.c\000\000\000\000"
     "lifestation_id = %x\n\000\000\000";
 
-#define func_80376DC0 func_80376DC0__func_80376CA8
-#undef func_80376DC0
+#define savePointCamSet savePointCamSet__savePointWalkTo
+#undef savePointCamSet
 
 
 
-struct func_80376DC0_Struct {
+struct savePointCamSet_Struct {
     u8 pad0[0x5C];
-    struct func_80376B80_Obj *unk5C;
+    struct savePointStart_Obj *unk5C;
 };
 
-#define D_80216B90 D_80216B90__func_80376DC0
-#define func_80011140 func_80011140__func_80376DC0
-#define func_80376B80_Obj func_80376B80_Obj__func_80376DC0
-#define func_80376DC0_Struct func_80376DC0_Struct__func_80376DC0
-#define func_80376F84 func_80376F84__func_80376DC0
-#define func_8037769C_Glob func_8037769C_Glob__func_80376DC0
-typedef struct func_8037769C_Glob {
+#define D_80216B90 D_80216B90__savePointCamSet
+#define func_80011140 func_80011140__savePointCamSet
+#define savePointStart_Obj savePointStart_Obj__savePointCamSet
+#define savePointCamSet_Struct savePointCamSet_Struct__savePointCamSet
+#define savePointHeal savePointHeal__savePointCamSet
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointCamSet
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern struct func_8037769C_Glob D_80216B90;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
-struct func_80376B80_Obj {
+} savePointStepOff_Glob;
+extern struct savePointStepOff_Glob D_80216B90;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+struct savePointStart_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
 };
-extern void func_80376F84();
+extern void savePointHeal();
 
-struct func_80376DC0_Struct {
+struct savePointCamSet_Struct {
     u8 pad0[0x5C];
-    struct func_80376B80_Obj *unk5C;
+    struct savePointStart_Obj *unk5C;
 };
 
-struct func_80376DC0_Pos {
+struct savePointCamSet_Pos {
     f32 v[4];
     f32 y;
     f32 x;
 };
 
-void func_80376DC0(struct func_80376DC0_Struct *arg0, s32 arg1) {
-    struct func_80376B80_Obj *obj;
+void savePointCamSet(struct savePointCamSet_Struct *arg0, s32 arg1) {
+    struct savePointStart_Obj *obj;
     struct { f32 f[3]; s16 h; u8 pad[0xA]; } sp6C;
-    struct func_80376DC0_Pos pos;
+    struct savePointCamSet_Pos pos;
 
     obj = arg0->unk5C;
     func_80011140(arg1, obj, D_80216B90, 5);
     if (obj->unk1C == 0x01680041) {
-        itemObjBoxFinishOpen(D_801BBBF8, obj);
+        itemObjBoxClose(D_801BBBF8, obj);
         func_8014B4A0(D_801BBBF8, (f32 *)&sp6C);
         pos.x = sp6C.f[0] + func_8001EAD0(sp6C.h + 0xC00) * 9.5;
         pos.y = sp6C.f[1] + 17.0;
         func_8011AAF4(D_8038910C, 0x17A, (s32)arg0, 0, 1, 10.0f, pos.x, pos.y,
                       sp6C.f[2] + func_8001EB64(sp6C.h + 0xC00) * 9.5, 10.0f, sp6C.f[0],
                       sp6C.f[1] + (15.6), sp6C.f[2], 0.0f, 35.0f, -1, -1);
-        gobjSetMidProc(arg0, func_80376F84);
+        gobjSetMidProc(arg0, savePointHeal);
     }
 }
 #undef D_80216B90
 #undef func_80011140
-#undef func_80376B80_Obj
-#undef func_80376DC0_Struct
-#undef func_80376F84
-#undef func_8037769C_Glob
+#undef savePointStart_Obj
+#undef savePointCamSet_Struct
+#undef savePointHeal
+#undef savePointStepOff_Glob
 
-#undef func_80376ADC
-#define gPlayerParams gPlayerParams__func_80376F84
-#define D_80388784 D_80388784__func_80376F84
-#define D_80388790 D_80388790__func_80376F84
-#define gobjCreateChild gobjCreateChild__func_80376F84
-#define gobjSetMidProc gobjSetMidProc__func_80376F84
-#define func_80011140 func_80011140__func_80376F84
-#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80376F84
-#define func_803770A8 func_803770A8__func_80376F84
-#define func_803770A8_Struct func_803770A8_Struct__func_80376F84
-#define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84
-#define func_8037769C_Glob func_8037769C_Glob__func_80376F84
-struct func_803770A8_StructInner {
+#undef obj055StartBattle
+#define gPlayerParams gPlayerParams__savePointHeal
+#define D_80388784 D_80388784__savePointHeal
+#define D_80388790 D_80388790__savePointHeal
+#define gobjCreateChild gobjCreateChild__savePointHeal
+#define gobjSetMidProc gobjSetMidProc__savePointHeal
+#define func_80011140 func_80011140__savePointHeal
+#define itemObjBoxIsMoving itemObjBoxIsMoving__savePointHeal
+#define savePointWaitMotion savePointWaitMotion__savePointHeal
+#define savePointWaitMotion_Struct savePointWaitMotion_Struct__savePointHeal
+#define savePointWaitMotion_StructInner savePointWaitMotion_StructInner__savePointHeal
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointHeal
+struct savePointWaitMotion_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
 };
-struct func_803770A8_Struct {
+struct savePointWaitMotion_Struct {
     u8 pad[0x5C];
-    struct func_803770A8_StructInner *unk5C;
+    struct savePointWaitMotion_StructInner *unk5C;
 };
-typedef struct func_8037769C_Glob {
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
+} savePointStepOff_Glob;
 
-typedef struct func_80376F84_Vec {
+typedef struct savePointHeal_Vec {
     f32 unk0;
     f32 unk4;
     f32 unk8;
     s16 unkC;
-} func_80376F84_Vec;
+} savePointHeal_Vec;
 
-typedef struct func_80376F84_Obj {
+typedef struct savePointHeal_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_80376F84_Obj;
+} savePointHeal_Obj;
 
-typedef struct func_80376F84_Arg0 {
+typedef struct savePointHeal_Arg0 {
     u8 pad0[0x5C];
-    func_80376F84_Obj *unk5C;
-} func_80376F84_Arg0;
+    savePointHeal_Obj *unk5C;
+} savePointHeal_Arg0;
 
-typedef struct func_80376F84_D {
+typedef struct savePointHeal_D {
     u16 unk0;
     u16 unk2;
-} func_80376F84_D;
+} savePointHeal_D;
 
-typedef struct func_80376F84_Sub2 {
+typedef struct savePointHeal_Sub2 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80376F84_Sub2;
+} savePointHeal_Sub2;
 
-typedef struct func_80376F84_Sub {
+typedef struct savePointHeal_Sub {
     u8 pad0[0x2C];
-    func_80376F84_Sub2 *unk2C;
-} func_80376F84_Sub;
+    savePointHeal_Sub2 *unk2C;
+} savePointHeal_Sub;
 
-typedef struct func_80376F84_Glob {
+typedef struct savePointHeal_Glob {
     u8 pad0[0xE0];
-    func_80376F84_Sub *unkE0;
-} func_80376F84_Glob;
+    savePointHeal_Sub *unkE0;
+} savePointHeal_Glob;
 
-#define GL ((func_80376F84_Glob *)&D_801BBBF0)
+#define GL ((savePointHeal_Glob *)&D_801BBBF0)
 
-struct func_803770A8_Struct;
-void func_803770A8(struct func_803770A8_Struct *arg0, s32 arg1);
+struct savePointWaitMotion_Struct;
+void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1);
 extern u8 D_80388790[];
-extern func_8037769C_Glob D_80388784;
-extern func_80376F84_D gPlayerParams;
+extern savePointStepOff_Glob D_80388784;
+extern savePointHeal_D gPlayerParams;
 
 #undef gPlayerParams
 #undef D_80388784
@@ -1147,105 +1147,105 @@ extern func_80376F84_D gPlayerParams;
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef func_80011140
-#undef itemObjBoxIsOpened
-#undef func_803770A8
-#undef func_803770A8_Struct
-#undef func_803770A8_StructInner
-#undef func_8037769C_Glob
-#define gPlayerParams gPlayerParams__func_80376F84_02143efe
-#define D_801BBBF0 D_801BBBF0__func_80376F84_02143efe
-#define D_80388784 D_80388784__func_80376F84_02143efe
-#define D_80388790 D_80388790__func_80376F84_02143efe
-#define func_80011140 func_80011140__func_80376F84_02143efe
-#define func_80376ADC func_80376ADC__func_80376F84_02143efe
-#define func_80376F84_Arg0 func_80376F84_Arg0__func_80376F84_02143efe
-#define func_80376F84_D func_80376F84_D__func_80376F84_02143efe
-#define func_80376F84_Glob func_80376F84_Glob__func_80376F84_02143efe
-#define func_80376F84_Obj func_80376F84_Obj__func_80376F84_02143efe
-#define func_80376F84_Sub func_80376F84_Sub__func_80376F84_02143efe
-#define func_80376F84_Sub2 func_80376F84_Sub2__func_80376F84_02143efe
-#define func_80376F84_Vec func_80376F84_Vec__func_80376F84_02143efe
-#define func_803770A8 func_803770A8__func_80376F84_02143efe
-#define func_803770A8_Struct func_803770A8_Struct__func_80376F84_02143efe
-#define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84_02143efe
-#define func_80377140_Struct func_80377140_Struct__func_80376F84_02143efe
-#define func_8037769C_Glob func_8037769C_Glob__func_80376F84_02143efe
-typedef struct func_80377140_Struct {
+#undef itemObjBoxIsMoving
+#undef savePointWaitMotion
+#undef savePointWaitMotion_Struct
+#undef savePointWaitMotion_StructInner
+#undef savePointStepOff_Glob
+#define gPlayerParams gPlayerParams__savePointHeal_02143efe
+#define D_801BBBF0 D_801BBBF0__savePointHeal_02143efe
+#define D_80388784 D_80388784__savePointHeal_02143efe
+#define D_80388790 D_80388790__savePointHeal_02143efe
+#define func_80011140 func_80011140__savePointHeal_02143efe
+#define obj055StartBattle obj055StartBattle__savePointHeal_02143efe
+#define savePointHeal_Arg0 savePointHeal_Arg0__savePointHeal_02143efe
+#define savePointHeal_D savePointHeal_D__savePointHeal_02143efe
+#define savePointHeal_Glob savePointHeal_Glob__savePointHeal_02143efe
+#define savePointHeal_Obj savePointHeal_Obj__savePointHeal_02143efe
+#define savePointHeal_Sub savePointHeal_Sub__savePointHeal_02143efe
+#define savePointHeal_Sub2 savePointHeal_Sub2__savePointHeal_02143efe
+#define savePointHeal_Vec savePointHeal_Vec__savePointHeal_02143efe
+#define savePointWaitMotion savePointWaitMotion__savePointHeal_02143efe
+#define savePointWaitMotion_Struct savePointWaitMotion_Struct__savePointHeal_02143efe
+#define savePointWaitMotion_StructInner savePointWaitMotion_StructInner__savePointHeal_02143efe
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__savePointHeal_02143efe
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointHeal_02143efe
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
-typedef struct func_8037769C_Glob {
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
-struct func_803770A8_StructInner {
+} savePointStepOff_Glob;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+struct savePointWaitMotion_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
 };
-struct func_803770A8_Struct {
+struct savePointWaitMotion_Struct {
     u8 pad[0x5C];
-    struct func_803770A8_StructInner *unk5C;
+    struct savePointWaitMotion_StructInner *unk5C;
 };
 
 
-typedef struct func_80376F84_Vec {
+typedef struct savePointHeal_Vec {
     f32 unk0;
     f32 unk4;
     f32 unk8;
     s16 unkC;
     s16 unkE;
     s32 unk10;
-} func_80376F84_Vec;
+} savePointHeal_Vec;
 
-typedef struct func_80376F84_Obj {
+typedef struct savePointHeal_Obj {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_80376F84_Obj;
+} savePointHeal_Obj;
 
-typedef struct func_80376F84_Arg0 {
+typedef struct savePointHeal_Arg0 {
     u8 pad0[0x5C];
-    func_80376F84_Obj *unk5C;
-} func_80376F84_Arg0;
+    savePointHeal_Obj *unk5C;
+} savePointHeal_Arg0;
 
-typedef struct func_80376F84_D {
+typedef struct savePointHeal_D {
     u16 unk0;
     u16 unk2;
-} func_80376F84_D;
+} savePointHeal_D;
 
-typedef struct func_80376F84_Sub2 {
+typedef struct savePointHeal_Sub2 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80376F84_Sub2;
+} savePointHeal_Sub2;
 
-typedef struct func_80376F84_Sub {
+typedef struct savePointHeal_Sub {
     u8 pad0[0x2C];
-    func_80376F84_Sub2 *unk2C;
-} func_80376F84_Sub;
+    savePointHeal_Sub2 *unk2C;
+} savePointHeal_Sub;
 
-typedef struct func_80376F84_Glob {
+typedef struct savePointHeal_Glob {
     u8 pad0[0xE0];
-    func_80376F84_Sub *unkE0;
-} func_80376F84_Glob;
+    savePointHeal_Sub *unkE0;
+} savePointHeal_Glob;
 
-#define GL ((func_80376F84_Glob *)&D_801BBBF0)
+#define GL ((savePointHeal_Glob *)&D_801BBBF0)
 
-struct func_803770A8_Struct;
-void func_803770A8(struct func_803770A8_Struct *arg0, s32 arg1);
+struct savePointWaitMotion_Struct;
+void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1);
 extern u8 D_80388790[];
-extern func_8037769C_Glob D_80388784;
-extern func_80376F84_D gPlayerParams;
+extern savePointStepOff_Glob D_80388784;
+extern savePointHeal_D gPlayerParams;
 
-void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
-    func_80376F84_Obj *sp34;
-    func_80376F84_Vec vec;
+void savePointHeal(savePointHeal_Arg0 *arg0, s32 arg1) {
+    savePointHeal_Obj *sp34;
+    savePointHeal_Vec vec;
 
     sp34 = arg0->unk5C;
     D_8014B4A0(D_801BBBF0.unk8, (f32 *)&vec);
@@ -1256,11 +1256,11 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
     if (sp34->unk1C != 0x01680059) {
         func_80011140(arg1, sp34, D_80388784, 0xA);
     }
-    if (itemObjBoxIsOpened(D_801BBBF0.unk8) == 0) {
+    if (itemObjBoxIsMoving(D_801BBBF0.unk8) == 0) {
         D_803887E4[0] = 1;
         gPlayerParams.unk2 = gPlayerParams.unk0;
         gobjCreateChild((s32)arg0, D_80388790);
-        gobjSetMidProc(arg0, (void *)func_803770A8);
+        gobjSetMidProc(arg0, (void *)savePointWaitMotion);
     }
 }
 #undef GL
@@ -1269,31 +1269,31 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
 #undef D_80388784
 #undef D_80388790
 #undef func_80011140
-#undef func_80376ADC
-#undef func_80376F84_Arg0
-#undef func_80376F84_D
-#undef func_80376F84_Glob
-#undef func_80376F84_Obj
-#undef func_80376F84_Sub
-#undef func_80376F84_Sub2
-#undef func_80376F84_Vec
-#undef func_803770A8
-#undef func_803770A8_Struct
-#undef func_803770A8_StructInner
-#undef func_80377140_Struct
-#undef func_8037769C_Glob
-#define gPlayerParams gPlayerParams__func_80376F84
-#define D_80388784 D_80388784__func_80376F84
-#define D_80388790 D_80388790__func_80376F84
-#define GL ((func_80376F84_Glob *)&D_801BBBF0)
-#define gobjCreateChild gobjCreateChild__func_80376F84
-#define gobjSetMidProc gobjSetMidProc__func_80376F84
-#define func_80011140 func_80011140__func_80376F84
-#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80376F84
-#define func_803770A8 func_803770A8__func_80376F84
-#define func_803770A8_Struct func_803770A8_Struct__func_80376F84
-#define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84
-#define func_8037769C_Glob func_8037769C_Glob__func_80376F84
+#undef obj055StartBattle
+#undef savePointHeal_Arg0
+#undef savePointHeal_D
+#undef savePointHeal_Glob
+#undef savePointHeal_Obj
+#undef savePointHeal_Sub
+#undef savePointHeal_Sub2
+#undef savePointHeal_Vec
+#undef savePointWaitMotion
+#undef savePointWaitMotion_Struct
+#undef savePointWaitMotion_StructInner
+#undef savePointSaveMenuInit_Struct
+#undef savePointStepOff_Glob
+#define gPlayerParams gPlayerParams__savePointHeal
+#define D_80388784 D_80388784__savePointHeal
+#define D_80388790 D_80388790__savePointHeal
+#define GL ((savePointHeal_Glob *)&D_801BBBF0)
+#define gobjCreateChild gobjCreateChild__savePointHeal
+#define gobjSetMidProc gobjSetMidProc__savePointHeal
+#define func_80011140 func_80011140__savePointHeal
+#define itemObjBoxIsMoving itemObjBoxIsMoving__savePointHeal
+#define savePointWaitMotion savePointWaitMotion__savePointHeal
+#define savePointWaitMotion_Struct savePointWaitMotion_Struct__savePointHeal
+#define savePointWaitMotion_StructInner savePointWaitMotion_StructInner__savePointHeal
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointHeal
 #undef GL
 #undef gPlayerParams
 #undef D_80388784
@@ -1301,68 +1301,68 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef func_80011140
-#undef itemObjBoxIsOpened
-#undef func_803770A8
-#undef func_803770A8_Struct
-#undef func_803770A8_StructInner
-#undef func_8037769C_Glob
-#define func_80376ADC func_80376ADC__decl
+#undef itemObjBoxIsMoving
+#undef savePointWaitMotion
+#undef savePointWaitMotion_Struct
+#undef savePointWaitMotion_StructInner
+#undef savePointStepOff_Glob
+#define obj055StartBattle obj055StartBattle__decl
 
-#define func_80377140 func_80377140__func_803770A8
+#define savePointSaveMenuInit savePointSaveMenuInit__savePointWaitMotion
 
-struct func_803770A8_StructInner {
+struct savePointWaitMotion_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
 };
-struct func_803770A8_Struct {
+struct savePointWaitMotion_Struct {
     u8 pad[0x5C];
-    struct func_803770A8_StructInner *unk5C;
+    struct savePointWaitMotion_StructInner *unk5C;
 };
 
-void func_80377140(s32 arg0, s32 arg1);
-extern s32 D_80011140(s32, void *, func_8037769C_Glob, s32);
+void savePointSaveMenuInit(s32 arg0, s32 arg1);
+extern s32 D_80011140(s32, void *, savePointStepOff_Glob, s32);
 
-void func_803770A8(struct func_803770A8_Struct *arg0, s32 arg1) {
-    struct func_803770A8_StructInner *temp;
+void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1) {
+    struct savePointWaitMotion_StructInner *temp;
 
     temp = arg0->unk5C;
     if (temp->unk1C != 0x01680041) {
         if (func_80010550(arg1, temp) != 0 &&
             D_80011140(arg1, temp, D_80216B90, 15) != 0) {
-            gobjSetMidProc(arg0, func_80377140);
+            gobjSetMidProc(arg0, savePointSaveMenuInit);
         }
     }
 }
-#undef func_80377140
+#undef savePointSaveMenuInit
 
-#define func_803771A4 func_803771A4__func_80377140
+#define savePointSaveMenu savePointSaveMenu__savePointSaveMenuInit
 
 
-extern void func_803771A4();
+extern void savePointSaveMenu();
 
-void func_80377140(s32 arg0, s32 arg1) {
+void savePointSaveMenuInit(s32 arg0, s32 arg1) {
     if (D_803887E4[0] == 0) {
         pakSaveMenuInit();
         D_801BBBF0.unk6 = D_803787A4[D_801BBBF0.unk8];
-        gobjSetMidProc((void *) arg0, (void *) func_803771A4);
+        gobjSetMidProc((void *) arg0, (void *) savePointSaveMenu);
     }
 }
-#undef func_803771A4
+#undef savePointSaveMenu
 
-#define gobjSetMidProc gobjSetMidProc__func_803771A4
-#define func_80377478 func_80377478__func_803771A4
+#define gobjSetMidProc gobjSetMidProc__savePointSaveMenu
+#define savePointCamLine212 savePointCamLine212__savePointSaveMenu
 
 extern void gobjSetMidProc(void *obj, void *fn);
-extern void func_80377478();
+extern void savePointCamLine212();
 
-void func_803771A4(s32 arg0, s32 arg1) {
+void savePointSaveMenu(s32 arg0, s32 arg1) {
     if (pakSaveMenuUpdate() != 0) {
         func_80142570();
-        gobjSetMidProc(arg0, func_80377478);
+        gobjSetMidProc(arg0, savePointCamLine212);
     }
 }
 #undef gobjSetMidProc
-#undef func_80377478
+#undef savePointCamLine212
 
 /* Readonly diagnostics, formerly frozen rodata_80376160_80389100. */
 const u8 D_8038916C[0x7C] =
@@ -1371,17 +1371,17 @@ const u8 D_8038916C[0x7C] =
     "fade print \n\000\000\000\000"
     "player_load_start ok.\n\000";
 
-#define func_8037741C func_8037741C__func_803771E8
+#define savePointLoadWait savePointLoadWait__savePointLoadStart
 
-void func_8037741C(s32 arg0, s32 arg1);
+void savePointLoadWait(s32 arg0, s32 arg1);
 
-struct func_803771E8_Sp {
+struct savePointLoadStart_Sp {
     f32 x;
     f32 y;
     f32 z;
     s16 a;
 };
-struct func_803771E8_Struct2C {
+struct savePointLoadStart_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1389,43 +1389,43 @@ struct func_803771E8_Struct2C {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_803771E8_StructE0 {
+struct savePointLoadStart_StructE0 {
     u8 pad[0x2C];
-    struct func_803771E8_Struct2C *unk2C;
+    struct savePointLoadStart_Struct2C *unk2C;
 };
-struct func_803771E8_Glob {
+struct savePointLoadStart_Glob {
     u8 pad0[8];
     u16 unk8;
     u8 pad0A[0xD6];
-    struct func_803771E8_StructE0 *unkE0;
+    struct savePointLoadStart_StructE0 *unkE0;
     u8 pad0E4[0xE0C];
     u16 unkEF0;
 };
-#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
+#define G ((struct savePointLoadStart_Glob *)&D_801BBBF0)
 
 #undef G
-#undef func_8037741C
-#define D_801BBBF0 D_801BBBF0__func_803771E8_3e27205e
-#define func_80377140_Struct func_80377140_Struct__func_803771E8_3e27205e
-#define func_803771E8_Glob func_803771E8_Glob__func_803771E8_3e27205e
-#define func_803771E8_Sp func_803771E8_Sp__func_803771E8_3e27205e
-#define func_803771E8_Struct2C func_803771E8_Struct2C__func_803771E8_3e27205e
-#define func_803771E8_StructE0 func_803771E8_StructE0__func_803771E8_3e27205e
-#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
-typedef struct func_80377140_Struct {
+#undef savePointLoadWait
+#define D_801BBBF0 D_801BBBF0__savePointLoadStart_3e27205e
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__savePointLoadStart_3e27205e
+#define savePointLoadStart_Glob savePointLoadStart_Glob__savePointLoadStart_3e27205e
+#define savePointLoadStart_Sp savePointLoadStart_Sp__savePointLoadStart_3e27205e
+#define savePointLoadStart_Struct2C savePointLoadStart_Struct2C__savePointLoadStart_3e27205e
+#define savePointLoadStart_StructE0 savePointLoadStart_StructE0__savePointLoadStart_3e27205e
+#define G ((struct savePointLoadStart_Glob *)&D_801BBBF0)
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
 
-struct func_803771E8_Sp {
+struct savePointLoadStart_Sp {
     f32 x;
     f32 y;
     f32 z;
     s16 a;
 };
-struct func_803771E8_Struct2C {
+struct savePointLoadStart_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1433,22 +1433,22 @@ struct func_803771E8_Struct2C {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_803771E8_StructE0 {
+struct savePointLoadStart_StructE0 {
     u8 pad[0x2C];
-    struct func_803771E8_Struct2C *unk2C;
+    struct savePointLoadStart_Struct2C *unk2C;
 };
-struct func_803771E8_Glob {
+struct savePointLoadStart_Glob {
     u8 pad0[8];
     u16 unk8;
     u8 pad0A[0xD6];
-    struct func_803771E8_StructE0 *unkE0;
+    struct savePointLoadStart_StructE0 *unkE0;
     u8 pad0E4[0xE0C];
     u16 unkEF0;
 };
-#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
+#define G ((struct savePointLoadStart_Glob *)&D_801BBBF0)
 
-void func_803771E8(s32 arg0, s32 arg1) {
-    struct func_803771E8_Sp sp;
+void savePointLoadStart(s32 arg0, s32 arg1) {
+    struct savePointLoadStart_Sp sp;
     f32 eyeX;
     f32 eyeY;
     f32 eyeZ;
@@ -1484,158 +1484,158 @@ void func_803771E8(s32 arg0, s32 arg1) {
         if (v == 0x8014) {
             sndPlay(0x232);
         }
-        gobjSetMidProc((void *)arg0, (void *)func_8037741C);
+        gobjSetMidProc((void *)arg0, (void *)savePointLoadWait);
     }
 }
 #undef G
 #undef D_801BBBF0
-#undef func_80377140_Struct
-#undef func_803771E8_Glob
-#undef func_803771E8_Sp
-#undef func_803771E8_Struct2C
-#undef func_803771E8_StructE0
-#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
-#define func_8037741C func_8037741C__func_803771E8
-#undef func_8037741C
+#undef savePointSaveMenuInit_Struct
+#undef savePointLoadStart_Glob
+#undef savePointLoadStart_Sp
+#undef savePointLoadStart_Struct2C
+#undef savePointLoadStart_StructE0
+#define G ((struct savePointLoadStart_Glob *)&D_801BBBF0)
+#define savePointLoadWait savePointLoadWait__savePointLoadStart
+#undef savePointLoadWait
 
-#define func_80377644 func_80377644__func_8037741C
+#define savePointWaitClose savePointWaitClose__savePointLoadWait
 
 
-extern void func_80377644();
+extern void savePointWaitClose();
 
-void func_8037741C(s32 arg0, s32 arg1) {
+void savePointLoadWait(s32 arg0, s32 arg1) {
     s32 cond;
 
     cond = (s32) D_80389EF2 >= 0xB;
     D_80389EF2 += 1;
     if (cond) {
         itemObjBoxOpen(D_801BBBF8);
-        gobjSetMidProc((void *) arg0, (void *) func_80377644);
+        gobjSetMidProc((void *) arg0, (void *) savePointWaitClose);
     }
 }
-#undef func_80377644
+#undef savePointWaitClose
 
-#define func_803775C0 func_803775C0__func_80377478
-extern void func_803775C0();
+#define savePointClose savePointClose__savePointCamLine212
+extern void savePointClose();
 
-#undef func_803775C0
-#define func_803775C0 func_803775C0__func_80377478_a0e21474
-extern void func_803775C0();
+#undef savePointClose
+#define savePointClose savePointClose__savePointCamLine212_a0e21474
+extern void savePointClose();
 
-void func_80377478(s32 arg0, s32 arg1) {
+void savePointCamLine212(s32 arg0, s32 arg1) {
     struct { u8 pad2[8]; f32 sp60; f32 sp64; f32 v[3]; s16 h; s16 pad; } L;
     func_8014B4A0(D_801BBBF8, L.v);
     L.sp64 = L.v[0] + func_8001EAD0(L.h) * (7e+01);
     L.sp60 = L.v[1] + 25.0;
     func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_save_point.c", 0x212, arg0, 0, 1, 10.0f, L.sp64, L.sp60,
         L.v[2] + func_8001EB64(L.h) * (7e+01), 10.0f, L.v[0], L.v[1] + 15.0, L.v[2], 0.0f, 35.0f, -1, -1);
-    gobjSetMidProc((void *)arg0, (void *)func_803775C0);
+    gobjSetMidProc((void *)arg0, (void *)savePointClose);
 }
-#undef func_803775C0
-#define func_803775C0 func_803775C0__func_80377478
-#undef func_803775C0
+#undef savePointClose
+#define savePointClose savePointClose__savePointCamLine212
+#undef savePointClose
 
-#define func_80377644 func_80377644__func_803775C0
+#define savePointWaitClose savePointWaitClose__savePointClose
 
-typedef struct func_803775C0_Struct {
+typedef struct savePointClose_Struct {
     u8 pad0[0x18];
     f32 unk10;
     f32 unk14;
     f32 unk18;
     s16 unk1C;
-} func_803775C0_Struct;
+} savePointClose_Struct;
 
-extern void func_80377644();
+extern void savePointWaitClose();
 
-void func_803775C0(s32 arg0, s32 arg1) {
-    func_803775C0_Struct sp30;
+void savePointClose(s32 arg0, s32 arg1) {
+    savePointClose_Struct sp30;
 
     func_8014B4A0(D_801BBBF0.unk8, (f32 *)&sp30.unk10);
     *(f32 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0x4) = sp30.unk10;
     *(f32 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0xC) = sp30.unk18;
     *(s16 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0x12) = sp30.unk1C;
     itemObjBoxOpen(D_801BBBF0.unk8);
-    gobjSetMidProc(arg0, (void *)func_80377644);
+    gobjSetMidProc(arg0, (void *)savePointWaitClose);
 }
-#undef func_80377644
+#undef savePointWaitClose
 
-#define func_8037769C func_8037769C__func_80377644
+#define savePointStepOff savePointStepOff__savePointWaitClose
 
-struct func_80377644_Struct {
+struct savePointWaitClose_Struct {
     u8 pad[0x2C];
     s32 unk2C;
 };
 
-extern void func_8037769C();
+extern void savePointStepOff();
 
-#undef func_8037769C
-#define func_80377644_Struct func_80377644_Struct__func_80377644_f557c7d9
-#define func_8037769C func_8037769C__func_80377644_f557c7d9
+#undef savePointStepOff
+#define savePointWaitClose_Struct savePointWaitClose_Struct__savePointWaitClose_f557c7d9
+#define savePointStepOff savePointStepOff__savePointWaitClose_f557c7d9
 
-struct func_80377644_Struct {
+struct savePointWaitClose_Struct {
     u8 pad[0x2C];
     s32 unk2C;
 };
-extern void func_8037769C();
+extern void savePointStepOff();
 
-#undef func_80377644_Struct
-#undef func_8037769C
-#define func_80377644_Struct func_80377644_Struct__func_80377644_0fdc7edf
-#define func_8037769C func_8037769C__func_80377644_0fdc7edf
+#undef savePointWaitClose_Struct
+#undef savePointStepOff
+#define savePointWaitClose_Struct savePointWaitClose_Struct__savePointWaitClose_0fdc7edf
+#define savePointStepOff savePointStepOff__savePointWaitClose_0fdc7edf
 
 
-struct func_80377644_Struct {
+struct savePointWaitClose_Struct {
     u8 pad[0x2C];
     s32 unk2C;
 };
-extern void func_8037769C();
+extern void savePointStepOff();
 
-void func_80377644(struct func_80377644_Struct *arg0, s32 arg1) {
-    if (itemObjBoxIsOpened(D_801BBBF8) == 0) {
+void savePointWaitClose(struct savePointWaitClose_Struct *arg0, s32 arg1) {
+    if (itemObjBoxIsMoving(D_801BBBF8) == 0) {
         arg0->unk2C = arg0->unk2C & ~0x80;
-        gobjSetMidProc(arg0, func_8037769C);
+        gobjSetMidProc(arg0, savePointStepOff);
     }
 }
-#undef func_80377644_Struct
-#undef func_8037769C
-#define func_80377644_Struct func_80377644_Struct__func_80377644_f557c7d9
-#define func_8037769C func_8037769C__func_80377644_f557c7d9
-#undef func_80377644_Struct
-#undef func_8037769C
-#define func_8037769C func_8037769C__func_80377644
-#undef func_8037769C
+#undef savePointWaitClose_Struct
+#undef savePointStepOff
+#define savePointWaitClose_Struct savePointWaitClose_Struct__savePointWaitClose_f557c7d9
+#define savePointStepOff savePointStepOff__savePointWaitClose_f557c7d9
+#undef savePointWaitClose_Struct
+#undef savePointStepOff
+#define savePointStepOff savePointStepOff__savePointWaitClose
+#undef savePointStepOff
 
 
 
-typedef struct func_8037769C_Obj {
+typedef struct savePointStepOff_Obj {
     s32 unk0;
     u16 unk4;
     u16 unk6;
     f32 unk8;
-} func_8037769C_Obj;
+} savePointStepOff_Obj;
 
-struct func_8037769C_Struct {
+struct savePointStepOff_Struct {
     u8 pad0[0x5C];
     u8 *unk5C;
 };
 
-extern void func_8013A28C(s32, func_8037769C_Obj);
+extern void func_8013A28C(s32, savePointStepOff_Obj);
 
-void func_8037769C(struct func_8037769C_Struct *arg0, s32 arg1)
+void savePointStepOff(struct savePointStepOff_Struct *arg0, s32 arg1)
 {
   u8 *temp_a1;
   void (*new_var)(void);
   u8 *new_var2;
-  func_8037769C_Obj *temp_v0;
+  savePointStepOff_Obj *temp_v0;
   temp_a1 = arg0->unk5C;
   new_var2 = temp_a1 + 0x1C;
   func_80011140(arg1, temp_a1, D_80388778, 0xA);
-  temp_v0 = (func_8037769C_Obj *) new_var2;
+  temp_v0 = (savePointStepOff_Obj *) new_var2;
   if (temp_v0->unk0 == 0x0168003E)
   {
     temp_v0->unk0 = 0x0168003E;
     temp_v0->unk4 = 0;
-    new_var = func_8037775C;
+    new_var = savePointEnd;
     temp_v0->unk6 = 0;
     temp_v0->unk8 = 1.0f;
     func_8013A28C(arg1, *temp_v0);
@@ -1656,40 +1656,40 @@ const u8 D_80389230[0x140] =
     "aura effect\n\000\000\000\000"
     "\000\000\000";
 
-#define D_8014C194 D_8014C194__func_8037775C
-#define D_801BBBF0 D_801BBBF0__func_8037775C
-#define D_80216B90 D_80216B90__func_8037775C
-#define D_80389230 D_80389230__func_8037775C
-#define func_80011140 func_80011140__func_8037775C
-#define func_8001F6FC func_8001F6FC__func_8037775C
-#define func_8001F74C func_8001F74C__func_8037775C
-#define func_8010843C func_8010843C__func_8037775C
-#define func_80126E88 func_80126E88__func_8037775C
-#define func_801E5010 func_801E5010__func_8037775C
-#define func_80377140_Struct func_80377140_Struct__func_8037775C
-#define func_8037769C_Glob func_8037769C_Glob__func_8037775C
-typedef struct func_80377140_Struct {
+#define D_8014C194 D_8014C194__savePointEnd
+#define D_801BBBF0 D_801BBBF0__savePointEnd
+#define D_80216B90 D_80216B90__savePointEnd
+#define D_80389230 D_80389230__savePointEnd
+#define func_80011140 func_80011140__savePointEnd
+#define func_8001F6FC func_8001F6FC__savePointEnd
+#define func_8001F74C func_8001F74C__savePointEnd
+#define func_8010843C func_8010843C__savePointEnd
+#define func_80126E88 func_80126E88__savePointEnd
+#define func_801E5010 func_801E5010__savePointEnd
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__savePointEnd
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointEnd
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
-typedef struct func_8037769C_Glob {
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern struct func_8037769C_Glob D_80216B90;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
+} savePointStepOff_Glob;
+extern struct savePointStepOff_Glob D_80216B90;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
 
 
-struct func_8037775C_StructV {
+struct savePointEnd_StructV {
     f32 x;
     f32 y;
     f32 z;
     s16 r;
 };
-struct func_8037775C_Struct {
+struct savePointEnd_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 };
@@ -1711,37 +1711,37 @@ extern u8 func_801E5010[];
 #undef func_8010843C
 #undef func_80126E88
 #undef func_801E5010
-#undef func_80377140_Struct
-#undef func_8037769C_Glob
-#define D_8014C194 D_8014C194__func_8037775C_057cc768
-#define D_801BBBF0 D_801BBBF0__func_8037775C_057cc768
-#define D_80216B90 D_80216B90__func_8037775C_057cc768
-#define D_80389230 D_80389230__func_8037775C_057cc768
-#define func_80011140 func_80011140__func_8037775C_057cc768
-#define func_8001F6FC func_8001F6FC__func_8037775C_057cc768
-#define func_8001F74C func_8001F74C__func_8037775C_057cc768
-#define func_8010843C func_8010843C__func_8037775C_057cc768
-#define func_80126E88 func_80126E88__func_8037775C_057cc768
-#define func_801E5010 func_801E5010__func_8037775C_057cc768
-#define func_80377140_Struct func_80377140_Struct__func_8037775C_057cc768
-#define func_8037769C_Glob func_8037769C_Glob__func_8037775C_057cc768
-#define func_8037775C_Struct func_8037775C_Struct__func_8037775C_057cc768
-#define func_8037775C_StructV func_8037775C_StructV__func_8037775C_057cc768
-typedef struct func_80377140_Struct {
+#undef savePointSaveMenuInit_Struct
+#undef savePointStepOff_Glob
+#define D_8014C194 D_8014C194__savePointEnd_057cc768
+#define D_801BBBF0 D_801BBBF0__savePointEnd_057cc768
+#define D_80216B90 D_80216B90__savePointEnd_057cc768
+#define D_80389230 D_80389230__savePointEnd_057cc768
+#define func_80011140 func_80011140__savePointEnd_057cc768
+#define func_8001F6FC func_8001F6FC__savePointEnd_057cc768
+#define func_8001F74C func_8001F74C__savePointEnd_057cc768
+#define func_8010843C func_8010843C__savePointEnd_057cc768
+#define func_80126E88 func_80126E88__savePointEnd_057cc768
+#define func_801E5010 func_801E5010__savePointEnd_057cc768
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__savePointEnd_057cc768
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointEnd_057cc768
+#define savePointEnd_Struct savePointEnd_Struct__savePointEnd_057cc768
+#define savePointEnd_StructV savePointEnd_StructV__savePointEnd_057cc768
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
-extern func_80377140_Struct D_801BBBF0;
-typedef struct func_8037769C_Glob {
+} savePointSaveMenuInit_Struct;
+extern savePointSaveMenuInit_Struct D_801BBBF0;
+typedef struct savePointStepOff_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037769C_Glob;
-extern struct func_8037769C_Glob D_80216B90;
-extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
+} savePointStepOff_Glob;
+extern struct savePointStepOff_Glob D_80216B90;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
 
-struct func_8037775C_StructV {
+struct savePointEnd_StructV {
     f32 x;
     f32 y;
     f32 z;
@@ -1749,7 +1749,7 @@ struct func_8037775C_StructV {
     s16 r2;
     s32 w;
 };
-struct func_8037775C_Struct {
+struct savePointEnd_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 };
@@ -1761,11 +1761,11 @@ extern void func_8001F74C(void *);
 extern const u8 D_80389230[];
 extern u8 func_801E5010[];
 
-void func_8037775C(struct func_8037775C_Struct *arg0, s32 arg1)
+void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
 {
   s32 sp8C;
   f32 z_temp;
-  struct func_8037775C_StructV v;
+  struct savePointEnd_StructV v;
   f32 sp70;
   f32 sp6C;
   f32 sp68;
@@ -1809,22 +1809,22 @@ void func_8037775C(struct func_8037775C_Struct *arg0, s32 arg1)
 #undef func_8010843C
 #undef func_80126E88
 #undef func_801E5010
-#undef func_80377140_Struct
-#undef func_8037769C_Glob
-#undef func_8037775C_Struct
-#undef func_8037775C_StructV
-#define D_8014C194 D_8014C194__func_8037775C
-#define D_801BBBF0 D_801BBBF0__func_8037775C
-#define D_80216B90 D_80216B90__func_8037775C
-#define D_80389230 D_80389230__func_8037775C
-#define func_80011140 func_80011140__func_8037775C
-#define func_8001F6FC func_8001F6FC__func_8037775C
-#define func_8001F74C func_8001F74C__func_8037775C
-#define func_8010843C func_8010843C__func_8037775C
-#define func_80126E88 func_80126E88__func_8037775C
-#define func_801E5010 func_801E5010__func_8037775C
-#define func_80377140_Struct func_80377140_Struct__func_8037775C
-#define func_8037769C_Glob func_8037769C_Glob__func_8037775C
+#undef savePointSaveMenuInit_Struct
+#undef savePointStepOff_Glob
+#undef savePointEnd_Struct
+#undef savePointEnd_StructV
+#define D_8014C194 D_8014C194__savePointEnd
+#define D_801BBBF0 D_801BBBF0__savePointEnd
+#define D_80216B90 D_80216B90__savePointEnd
+#define D_80389230 D_80389230__savePointEnd
+#define func_80011140 func_80011140__savePointEnd
+#define func_8001F6FC func_8001F6FC__savePointEnd
+#define func_8001F74C func_8001F74C__savePointEnd
+#define func_8010843C func_8010843C__savePointEnd
+#define func_80126E88 func_80126E88__savePointEnd
+#define func_801E5010 func_801E5010__savePointEnd
+#define savePointSaveMenuInit_Struct savePointSaveMenuInit_Struct__savePointEnd
+#define savePointStepOff_Glob savePointStepOff_Glob__savePointEnd
 #undef D_8014C194
 #undef D_801BBBF0
 #undef D_80216B90
@@ -1835,18 +1835,18 @@ void func_8037775C(struct func_8037775C_Struct *arg0, s32 arg1)
 #undef func_8010843C
 #undef func_80126E88
 #undef func_801E5010
-#undef func_80377140_Struct
-#undef func_8037769C_Glob
+#undef savePointSaveMenuInit_Struct
+#undef savePointStepOff_Glob
 
-#define func_80377AF0 func_80377AF0__func_8037797C
+#define savePointAuraWait savePointAuraWait__func_8037797C
 struct func_8037797C_Struct { u8 pad[0x79]; u8 unk79; u8 unk7A; u8 unk7B; };
 struct func_8037797C_Sub { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct func_8037797C_Mid { u8 pad[0x2C]; struct func_8037797C_Sub *unk2C; };
 struct func_8037797C_Ret { u8 pad[0x98]; u8 unk98; };
 extern struct func_8037797C_Mid *D_801BBCD0;
 extern void *D_80377BA0(s32, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16);
-void func_80377AF0(s32 arg0, s32 arg1);
-#undef func_80377AF0
+void savePointAuraWait(s32 arg0, s32 arg1);
+#undef savePointAuraWait
 #define D_801BBCD0 D_801BBCD0__func_8037797C_4349df8b
 #define D_80377BA0 D_80377BA0__func_8037797C_4349df8b
 #define func_8001F74C func_8001F74C__func_8037797C_4349df8b
@@ -1896,7 +1896,7 @@ void func_8037797C(struct func_8037797C_Struct *arg0, s32 arg1) {
     arg0->unk7B = 0;
     D_80377BA0((s32)arg0, 1, func_8001EAD0(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 1.0, func_8001EB64(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unkC,0xFF, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 1, 0x28)->unk98 = 0;
     sndPlay(0x10D);
-    gobjSetMidProc(arg0, (void *)func_80377AF0);
+    gobjSetMidProc(arg0, (void *)savePointAuraWait);
     DPRINT((pos));
     DPRINT((cs));
     DPRINT((sn));
@@ -1923,33 +1923,33 @@ void func_8037797C(struct func_8037797C_Struct *arg0, s32 arg1) {
 #undef func_8037797C_Ret
 #undef func_8037797C_Struct
 #undef func_8037797C_Sub
-#define func_80377AF0 func_80377AF0__func_8037797C
-#undef func_80377AF0
+#define savePointAuraWait savePointAuraWait__func_8037797C
+#undef savePointAuraWait
 
-#define gobjSetMidProc gobjSetMidProc__func_80377AF0
-#define func_80377B18 func_80377B18__func_80377AF0
+#define gobjSetMidProc gobjSetMidProc__savePointAuraWait
+#define savePointAuraDestroy savePointAuraDestroy__savePointAuraWait
 
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
-extern void func_80377B18();
+extern void savePointAuraDestroy();
 
-void func_80377AF0(s32 arg0, s32 arg1) {
-    gobjSetMidProc(arg0, func_80377B18);
+void savePointAuraWait(s32 arg0, s32 arg1) {
+    gobjSetMidProc(arg0, savePointAuraDestroy);
 }
 #undef gobjSetMidProc
-#undef func_80377B18
+#undef savePointAuraDestroy
 
 
-void func_80377B18(void *arg0, s32 arg1) {
+void savePointAuraDestroy(void *arg0, s32 arg1) {
     if (((u16 *) arg0)[0x2C / 2] > 0) {
         gobjDestroy((s32) arg0);
     }
 }
 
-struct func_80377B48_Struct { u8 pad0[8]; u8 unk8; u8 padC[3]; };
-extern struct func_80377B48_Struct D_803887E8[];
+struct effectFindKind_Struct { u8 pad0[8]; u8 unk8; u8 padC[3]; };
+extern struct effectFindKind_Struct D_803887E8[];
 
-s32 *func_80377B48(u8 arg0) {
-    struct func_80377B48_Struct *p;
+s32 *effectFindKind(u8 arg0) {
+    struct effectFindKind_Struct *p;
     s32 b = arg0;
     for (p = D_803887E8; p->unk8 != 0xFF; p++) {
         if (b == p->unk8) return (s32 *)p;
@@ -1957,9 +1957,9 @@ s32 *func_80377B48(u8 arg0) {
     return NULL;
 }
 
-#define func_80377B48 func_80377B48__func_80377BA0
+#define effectFindKind effectFindKind__effectCreate
 
-struct func_80377BA0_Struct {
+struct effectCreate_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -1995,14 +1995,14 @@ struct func_80377BA0_Struct {
     u8 unk95;
 };
 
-extern s32 *func_80377B48(u8);
-extern struct func_80377BA0_Struct D_80388800;
+extern s32 *effectFindKind(u8);
+extern struct effectCreate_Struct D_80388800;
 
-struct func_80377BA0_Struct *func_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22)
+struct effectCreate_Struct *effectCreate(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22)
 {
-  struct func_80377BA0_Struct *temp_v0_2;
+  struct effectCreate_Struct *temp_v0_2;
   s32 *temp_v0;
-  temp_v0 = func_80377B48(arg1);
+  temp_v0 = effectFindKind(arg1);
   D_80388800.unkC = *temp_v0;
   temp_v0_2 = gobjCreateChild(arg0, &D_80388800);
   temp_v0_2->unk30 = 0;
@@ -2036,35 +2036,35 @@ struct func_80377BA0_Struct *func_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3
   temp_v0_2->unk95 = arg1;
   return temp_v0_2;
 }
-#undef func_80377B48
+#undef effectFindKind
 
-#define func_80377BA0 func_80377BA0__func_80377CBC
+#define effectCreate effectCreate__effectCreateSimple
 
-extern struct func_80377BA0_Struct *func_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22);
+extern struct effectCreate_Struct *effectCreate(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22);
 
-void func_80377CBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u16 arg14) {
-    func_80377BA0(arg0, arg1 & 0xFF, arg2, arg3, arg4, (s32) arg5, (s32) arg6, (s32) arg7, (s32) arg8, (s32) arg9, (s32) arg10, (s32) arg11, (s32) arg12, 0, 0, 0, 0, 0, 0, 0, 0, (s32) arg13, (s32) arg14);
+void effectCreateSimple(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u16 arg14) {
+    effectCreate(arg0, arg1 & 0xFF, arg2, arg3, arg4, (s32) arg5, (s32) arg6, (s32) arg7, (s32) arg8, (s32) arg9, (s32) arg10, (s32) arg11, (s32) arg12, 0, 0, 0, 0, 0, 0, 0, 0, (s32) arg13, (s32) arg14);
 }
-#undef func_80377BA0
+#undef effectCreate
 
-#undef func_80377D68
-#undef func_80376ADC
-#define D_8008DA88 D_8008DA88__func_80377D68
-#define gKindTable gKindTable__func_80377D68
-#define D_80388770 D_80388770__func_80377D68
-#define D_80388814 D_80388814__func_80377D68
-#define D_80388878 D_80388878__func_80377D68
-#define D_803888D8 D_803888D8__func_80377D68
-#define D_80389EF8 D_80389EF8__func_80377D68
-#define D_8038A6F8 D_8038A6F8__func_80377D68
-#define gobjCollectDobjs gobjCollectDobjs__func_80377D68
-#define func_80146088 func_80146088__func_80377D68
-#define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68
-struct func_80377FC4_Struct {
+#undef effectCreateDobjs
+#undef obj055StartBattle
+#define D_8008DA88 D_8008DA88__effectCreateDobjs
+#define gKindTable gKindTable__effectCreateDobjs
+#define D_80388770 D_80388770__effectCreateDobjs
+#define D_80388814 D_80388814__effectCreateDobjs
+#define D_80388878 D_80388878__effectCreateDobjs
+#define D_803888D8 D_803888D8__effectCreateDobjs
+#define D_80389EF8 D_80389EF8__effectCreateDobjs
+#define D_8038A6F8 D_8038A6F8__effectCreateDobjs
+#define gobjCollectDobjs gobjCollectDobjs__effectCreateDobjs
+#define func_80146088 func_80146088__effectCreateDobjs
+#define effectCreateDobjsFromKind_Struct effectCreateDobjsFromKind_Struct__effectCreateDobjs
+struct effectCreateDobjsFromKind_Struct {
     u8 pad[4];
     s32 *unk4;
 };
-extern struct func_80377FC4_Struct *gKindTable[];
+extern struct effectCreateDobjsFromKind_Struct *gKindTable[];
 
 typedef struct {
     f32 unk0;
@@ -2084,7 +2084,7 @@ typedef struct {
     f32 unk34;
     f32 unk38;
     u8 pad3C[4];
-} func_80377D68_Struct40;
+} effectCreateDobjs_Struct40;
 
 typedef struct {
     s32 unk0;
@@ -2092,7 +2092,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
     void *unkC;
-} func_80377D68_Struct10;
+} effectCreateDobjs_Struct10;
 
 typedef struct {
     u8 pad0[0x6C];
@@ -2112,7 +2112,7 @@ typedef struct {
     void *unk88;
     u8 pad8C[8];
     u8 unk94;
-} func_80377D68_Obj;
+} effectCreateDobjs_Obj;
 
 typedef struct {
     u8 pad0[0x30];
@@ -2126,21 +2126,21 @@ typedef struct {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80377D68_Gfx;
+} effectCreateDobjs_Gfx;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80377D68_Gfx *unk30;
-} func_80377D68_Node;
+    effectCreateDobjs_Gfx *unk30;
+} effectCreateDobjs_Node;
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_80146088();
-extern func_80377D68_Node *D_8008DA88[];
+extern effectCreateDobjs_Node *D_8008DA88[];
 extern u8 D_80388770[];
-extern func_80377D68_Struct10 D_80388814;
+extern effectCreateDobjs_Struct10 D_80388814;
 extern u8 D_80388878[];
 extern u8 D_803888D8[];
-extern func_80377D68_Struct40 D_80389EF8[];
-extern func_80377D68_Struct10 D_8038A6F8[];
+extern effectCreateDobjs_Struct40 D_80389EF8[];
+extern effectCreateDobjs_Struct10 D_8038A6F8[];
 
 #undef D_8008DA88
 #undef gKindTable
@@ -2152,28 +2152,28 @@ extern func_80377D68_Struct10 D_8038A6F8[];
 #undef D_8038A6F8
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_80377FC4_Struct
-#define D_8008DA88 D_8008DA88__func_80377D68_627941ef
-#define gKindTable gKindTable__func_80377D68_627941ef
-#define D_80388770 D_80388770__func_80377D68_627941ef
-#define D_80388814 D_80388814__func_80377D68_627941ef
-#define D_80388878 D_80388878__func_80377D68_627941ef
-#define D_803888D8 D_803888D8__func_80377D68_627941ef
-#define D_80389EF8 D_80389EF8__func_80377D68_627941ef
-#define D_8038A6F8 D_8038A6F8__func_80377D68_627941ef
-#define gobjCollectDobjs gobjCollectDobjs__func_80377D68_627941ef
-#define func_80146088 func_80146088__func_80377D68_627941ef
-#define func_80377D68_Gfx func_80377D68_Gfx__func_80377D68_627941ef
-#define func_80377D68_Node func_80377D68_Node__func_80377D68_627941ef
-#define func_80377D68_Obj func_80377D68_Obj__func_80377D68_627941ef
-#define func_80377D68_Struct10 func_80377D68_Struct10__func_80377D68_627941ef
-#define func_80377D68_Struct40 func_80377D68_Struct40__func_80377D68_627941ef
-#define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68_627941ef
-struct func_80377FC4_Struct {
+#undef effectCreateDobjsFromKind_Struct
+#define D_8008DA88 D_8008DA88__effectCreateDobjs_627941ef
+#define gKindTable gKindTable__effectCreateDobjs_627941ef
+#define D_80388770 D_80388770__effectCreateDobjs_627941ef
+#define D_80388814 D_80388814__effectCreateDobjs_627941ef
+#define D_80388878 D_80388878__effectCreateDobjs_627941ef
+#define D_803888D8 D_803888D8__effectCreateDobjs_627941ef
+#define D_80389EF8 D_80389EF8__effectCreateDobjs_627941ef
+#define D_8038A6F8 D_8038A6F8__effectCreateDobjs_627941ef
+#define gobjCollectDobjs gobjCollectDobjs__effectCreateDobjs_627941ef
+#define func_80146088 func_80146088__effectCreateDobjs_627941ef
+#define effectCreateDobjs_Gfx effectCreateDobjs_Gfx__effectCreateDobjs_627941ef
+#define effectCreateDobjs_Node effectCreateDobjs_Node__effectCreateDobjs_627941ef
+#define effectCreateDobjs_Obj effectCreateDobjs_Obj__effectCreateDobjs_627941ef
+#define effectCreateDobjs_Struct10 effectCreateDobjs_Struct10__effectCreateDobjs_627941ef
+#define effectCreateDobjs_Struct40 effectCreateDobjs_Struct40__effectCreateDobjs_627941ef
+#define effectCreateDobjsFromKind_Struct effectCreateDobjsFromKind_Struct__effectCreateDobjs_627941ef
+struct effectCreateDobjsFromKind_Struct {
     u8 pad[4];
     s32 *unk4;
 };
-extern struct func_80377FC4_Struct *gKindTable[];
+extern struct effectCreateDobjsFromKind_Struct *gKindTable[];
 
 typedef struct {
     f32 unk0;
@@ -2193,7 +2193,7 @@ typedef struct {
     f32 unk34;
     f32 unk38;
     u8 pad3C[4];
-} func_80377D68_Struct40;
+} effectCreateDobjs_Struct40;
 
 typedef struct {
     s32 unk0;
@@ -2201,7 +2201,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
     void *unkC;
-} func_80377D68_Struct10;
+} effectCreateDobjs_Struct10;
 
 typedef struct {
     u8 pad0[0x6C];
@@ -2221,7 +2221,7 @@ typedef struct {
     void *unk88;
     u8 pad8C[8];
     u8 unk94;
-} func_80377D68_Obj;
+} effectCreateDobjs_Obj;
 
 typedef struct {
     u8 pad0[0x30];
@@ -2235,25 +2235,25 @@ typedef struct {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80377D68_Gfx;
+} effectCreateDobjs_Gfx;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80377D68_Gfx *unk30;
-} func_80377D68_Node;
+    effectCreateDobjs_Gfx *unk30;
+} effectCreateDobjs_Node;
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_80146088();
-extern func_80377D68_Node *D_8008DA88[];
+extern effectCreateDobjs_Node *D_8008DA88[];
 extern u8 D_80388770[];
-extern func_80377D68_Struct10 D_80388814;
+extern effectCreateDobjs_Struct10 D_80388814;
 extern u8 D_80388878[];
 extern u8 D_803888D8[];
-extern func_80377D68_Struct40 D_80389EF8[];
-extern func_80377D68_Struct10 D_8038A6F8[];
+extern effectCreateDobjs_Struct40 D_80389EF8[];
+extern effectCreateDobjs_Struct10 D_8038A6F8[];
 
-s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
-    func_80377D68_Struct40 *s0;
-    func_80377D68_Struct10 *s3;
+s32 effectCreateDobjs(effectCreateDobjs_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
+    effectCreateDobjs_Struct40 *s0;
+    effectCreateDobjs_Struct10 *s3;
     f32 f;
     u16 fp;
     u16 v1;
@@ -2305,7 +2305,7 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     gobjCollectDobjs(arg0);
     for (i = 0; i < arg0->unk94; i++) {
-        func_80377D68_Gfx *g = D_8008DA88[i]->unk30;
+        effectCreateDobjs_Gfx *g = D_8008DA88[i]->unk30;
 
         g->unk30 = a3;
         g->unk48 = arg0->unk78;
@@ -2329,23 +2329,23 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef D_8038A6F8
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_80377D68_Gfx
-#undef func_80377D68_Node
-#undef func_80377D68_Obj
-#undef func_80377D68_Struct10
-#undef func_80377D68_Struct40
-#undef func_80377FC4_Struct
-#define D_8008DA88 D_8008DA88__func_80377D68
-#define gKindTable gKindTable__func_80377D68
-#define D_80388770 D_80388770__func_80377D68
-#define D_80388814 D_80388814__func_80377D68
-#define D_80388878 D_80388878__func_80377D68
-#define D_803888D8 D_803888D8__func_80377D68
-#define D_80389EF8 D_80389EF8__func_80377D68
-#define D_8038A6F8 D_8038A6F8__func_80377D68
-#define gobjCollectDobjs gobjCollectDobjs__func_80377D68
-#define func_80146088 func_80146088__func_80377D68
-#define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68
+#undef effectCreateDobjs_Gfx
+#undef effectCreateDobjs_Node
+#undef effectCreateDobjs_Obj
+#undef effectCreateDobjs_Struct10
+#undef effectCreateDobjs_Struct40
+#undef effectCreateDobjsFromKind_Struct
+#define D_8008DA88 D_8008DA88__effectCreateDobjs
+#define gKindTable gKindTable__effectCreateDobjs
+#define D_80388770 D_80388770__effectCreateDobjs
+#define D_80388814 D_80388814__effectCreateDobjs
+#define D_80388878 D_80388878__effectCreateDobjs
+#define D_803888D8 D_803888D8__effectCreateDobjs
+#define D_80389EF8 D_80389EF8__effectCreateDobjs
+#define D_8038A6F8 D_8038A6F8__effectCreateDobjs
+#define gobjCollectDobjs gobjCollectDobjs__effectCreateDobjs
+#define func_80146088 func_80146088__effectCreateDobjs
+#define effectCreateDobjsFromKind_Struct effectCreateDobjsFromKind_Struct__effectCreateDobjs
 #undef D_8008DA88
 #undef gKindTable
 #undef D_80388770
@@ -2356,86 +2356,86 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef D_8038A6F8
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_80377FC4_Struct
-#define func_80376ADC func_80376ADC__decl
-#define func_80377D68 func_80377D68__decl
+#undef effectCreateDobjsFromKind_Struct
+#define obj055StartBattle obj055StartBattle__decl
+#define effectCreateDobjs effectCreateDobjs__decl
 
 
-struct func_80377FC4_Struct {
+struct effectCreateDobjsFromKind_Struct {
     u8 pad[4];
     s32 *unk4;
 };
 
-extern struct func_80377FC4_Struct *gKindTable[];
+extern struct effectCreateDobjsFromKind_Struct *gKindTable[];
 
-s32 func_80377FC4(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
+s32 effectCreateDobjsFromKind(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
     s32 *temp;
 
     temp = gKindTable[arg1]->unk4;
-    return func_80377D68(arg0, arg1, temp[arg2], arg3);
+    return effectCreateDobjs(arg0, arg1, temp[arg2], arg3);
 }
 
-#define gobjSetMidProc gobjSetMidProc__func_80378010
+#define gobjSetMidProc gobjSetMidProc__effectStart
 
 extern void gobjSetMidProc(void *arg0, s32 arg1);
 
-typedef struct func_80378010_Struct {
+typedef struct effectStart_Struct {
     u8 pad[0x8C];
     s32 unk8C;
-} func_80378010_Struct;
+} effectStart_Struct;
 
-void func_80378010(func_80378010_Struct *arg0, s32 arg1) {
+void effectStart(effectStart_Struct *arg0, s32 arg1) {
     gobjSetMidProc(arg0, arg0->unk8C);
 }
 #undef gobjSetMidProc
 
 
-struct func_80378034_Sub {
+struct effectDestroy_Sub {
     u8 pad[0x2C];
     u16 unk2C;
 };
-struct func_80378034_Struct {
+struct effectDestroy_Struct {
     u8 pad[0xC];
-    struct func_80378034_Sub *unkC;
+    struct effectDestroy_Sub *unkC;
 };
 
-void func_80378034(struct func_80378034_Struct *arg0, s32 arg1) {
-    struct func_80378034_Sub *temp_v0;
+void effectDestroy(struct effectDestroy_Struct *arg0, s32 arg1) {
+    struct effectDestroy_Sub *temp_v0;
 
     temp_v0 = arg0->unkC;
     temp_v0->unk2C = temp_v0->unk2C + 1;
     gobjDestroy((s32) arg0);
 }
 
-#define gobjCollectDobjs gobjCollectDobjs__func_80378064
-#define func_8012D814 func_8012D814__func_80378064
-#define func_801CD924 func_801CD924__func_80378064
-#define func_80377FC4 func_80377FC4__func_80378064
-#define func_80378034 func_80378034__func_80378064
-#define func_80378034_Struct func_80378034_Struct__func_80378064
-#define func_80378034_Sub func_80378034_Sub__func_80378064
-#define func_80378190 func_80378190__func_80378064
-#define func_80378190_Ctx func_80378190_Ctx__func_80378064
-#define func_80378190_Inner func_80378190_Inner__func_80378064
+#define gobjCollectDobjs gobjCollectDobjs__effectAuraInit
+#define func_8012D814 func_8012D814__effectAuraInit
+#define func_801CD924 func_801CD924__effectAuraInit
+#define effectCreateDobjsFromKind effectCreateDobjsFromKind__effectAuraInit
+#define effectDestroy effectDestroy__effectAuraInit
+#define effectDestroy_Struct effectDestroy_Struct__effectAuraInit
+#define effectDestroy_Sub effectDestroy_Sub__effectAuraInit
+#define effectAuraMain effectAuraMain__effectAuraInit
+#define effectAuraMain_Ctx effectAuraMain_Ctx__effectAuraInit
+#define effectAuraMain_Inner effectAuraMain_Inner__effectAuraInit
 #define HZC2(a, b) a##b
 #define HZC(a, b) HZC2(a, b)
 extern s32 gobjCollectDobjs(void *);
-struct func_80378034_Sub {
+struct effectDestroy_Sub {
     u8 pad[0x2C];
     u16 unk2C;
 };
-struct func_80378034_Struct {
+struct effectDestroy_Struct {
     u8 pad[0xC];
-    struct func_80378034_Sub *unkC;
+    struct effectDestroy_Sub *unkC;
 };
-void func_80378034(struct func_80378034_Struct *arg0, s32 arg1);
-struct func_80378190_Inner {
+void effectDestroy(struct effectDestroy_Struct *arg0, s32 arg1);
+struct effectAuraMain_Inner {
     u8 pad0[0x2C];
     u16 unk2C;
 };
-struct func_80378190_Ctx {
+struct effectAuraMain_Ctx {
     u8 pad0[0xC];
-    struct func_80378190_Inner *unkC;
+    struct effectAuraMain_Inner *unkC;
     u8 pad10[0x68];
     u8 unk78[4];
     u8 unk7C[4];
@@ -2445,22 +2445,22 @@ struct func_80378190_Ctx {
     u16 unk90;
     u16 unk92;
 };
-void func_80378190(struct func_80378190_Ctx *arg0, void **arg1);
-extern s32 func_80377FC4(s32, u16, u16, s32);
+void effectAuraMain(struct effectAuraMain_Ctx *arg0, void **arg1);
+extern s32 effectCreateDobjsFromKind(s32, u16, u16, s32);
 extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 
-struct func_80378064_Struct_Sub {
+struct effectAuraInit_Struct_Sub {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
 };
-struct func_80378064_Struct_Mid {
+struct effectAuraInit_Struct_Mid {
     u8 pad0[0x30];
-    struct func_80378064_Struct_Sub *unk30;
+    struct effectAuraInit_Struct_Sub *unk30;
 };
-struct func_80378064_Struct {
+struct effectAuraInit_Struct {
     u8 pad0[0x78];
     u8 unk78;
     u8 unk79;
@@ -2472,43 +2472,43 @@ struct func_80378064_Struct {
 #undef gobjCollectDobjs
 #undef func_8012D814
 #undef func_801CD924
-#undef func_80377FC4
-#undef func_80378034
-#undef func_80378034_Struct
-#undef func_80378034_Sub
-#undef func_80378190
-#undef func_80378190_Ctx
-#undef func_80378190_Inner
-#define gobjCollectDobjs gobjCollectDobjs__func_80378064_831ac8ca
-#define func_8012D814 func_8012D814__func_80378064_831ac8ca
-#define func_801CD924 func_801CD924__func_80378064_831ac8ca
-#define func_80377FC4 func_80377FC4__func_80378064_831ac8ca
-#define func_80378034 func_80378034__func_80378064_831ac8ca
-#define func_80378034_Struct func_80378034_Struct__func_80378064_831ac8ca
-#define func_80378034_Sub func_80378034_Sub__func_80378064_831ac8ca
-#define func_80378064_Struct func_80378064_Struct__func_80378064_831ac8ca
-#define func_80378064_Struct_Mid func_80378064_Struct_Mid__func_80378064_831ac8ca
-#define func_80378064_Struct_Sub func_80378064_Struct_Sub__func_80378064_831ac8ca
-#define func_80378190 func_80378190__func_80378064_831ac8ca
-#define func_80378190_Ctx func_80378190_Ctx__func_80378064_831ac8ca
-#define func_80378190_Inner func_80378190_Inner__func_80378064_831ac8ca
+#undef effectCreateDobjsFromKind
+#undef effectDestroy
+#undef effectDestroy_Struct
+#undef effectDestroy_Sub
+#undef effectAuraMain
+#undef effectAuraMain_Ctx
+#undef effectAuraMain_Inner
+#define gobjCollectDobjs gobjCollectDobjs__effectAuraInit_831ac8ca
+#define func_8012D814 func_8012D814__effectAuraInit_831ac8ca
+#define func_801CD924 func_801CD924__effectAuraInit_831ac8ca
+#define effectCreateDobjsFromKind effectCreateDobjsFromKind__effectAuraInit_831ac8ca
+#define effectDestroy effectDestroy__effectAuraInit_831ac8ca
+#define effectDestroy_Struct effectDestroy_Struct__effectAuraInit_831ac8ca
+#define effectDestroy_Sub effectDestroy_Sub__effectAuraInit_831ac8ca
+#define effectAuraInit_Struct effectAuraInit_Struct__effectAuraInit_831ac8ca
+#define effectAuraInit_Struct_Mid effectAuraInit_Struct_Mid__effectAuraInit_831ac8ca
+#define effectAuraInit_Struct_Sub effectAuraInit_Struct_Sub__effectAuraInit_831ac8ca
+#define effectAuraMain effectAuraMain__effectAuraInit_831ac8ca
+#define effectAuraMain_Ctx effectAuraMain_Ctx__effectAuraInit_831ac8ca
+#define effectAuraMain_Inner effectAuraMain_Inner__effectAuraInit_831ac8ca
 extern s32 gobjCollectDobjs(void *);
-struct func_80378034_Sub {
+struct effectDestroy_Sub {
     u8 pad[0x2C];
     u16 unk2C;
 };
-struct func_80378034_Struct {
+struct effectDestroy_Struct {
     u8 pad[0xC];
-    struct func_80378034_Sub *unkC;
+    struct effectDestroy_Sub *unkC;
 };
-void func_80378034(struct func_80378034_Struct *arg0, s32 arg1);
-struct func_80378190_Inner {
+void effectDestroy(struct effectDestroy_Struct *arg0, s32 arg1);
+struct effectAuraMain_Inner {
     u8 pad0[0x2C];
     u16 unk2C;
 };
-struct func_80378190_Ctx {
+struct effectAuraMain_Ctx {
     u8 pad0[0xC];
-    struct func_80378190_Inner *unkC;
+    struct effectAuraMain_Inner *unkC;
     u8 pad10[0x68];
     u8 unk78[4];
     u8 unk7C[4];
@@ -2518,22 +2518,22 @@ struct func_80378190_Ctx {
     u16 unk90;
     u16 unk92;
 };
-void func_80378190(struct func_80378190_Ctx *arg0, void **arg1);
-extern s32 func_80377FC4();
+void effectAuraMain(struct effectAuraMain_Ctx *arg0, void **arg1);
+extern s32 effectCreateDobjsFromKind();
 extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 
-struct func_80378064_Struct_Sub {
+struct effectAuraInit_Struct_Sub {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
 };
-struct func_80378064_Struct_Mid {
+struct effectAuraInit_Struct_Mid {
     u8 pad0[0x30];
-    struct func_80378064_Struct_Sub *unk30;
+    struct effectAuraInit_Struct_Sub *unk30;
 };
-struct func_80378064_Struct {
+struct effectAuraInit_Struct {
     u8 pad0[0x78];
     u8 unk78;
     u8 unk79;
@@ -2542,16 +2542,16 @@ struct func_80378064_Struct {
     u8 unk94;
 };
 
-void func_80378064(struct func_80378064_Struct *arg0, struct func_80378064_Struct_Mid **arg1) {
+void effectAuraInit(struct effectAuraInit_Struct *arg0, struct effectAuraInit_Struct_Mid **arg1) {
     f64 scale;
     s8 sp37;
     s32 i;
-    struct func_80378064_Struct_Sub *p;
+    struct effectAuraInit_Struct_Sub *p;
 
     sp37 = 0;
     arg0->unk94 = 1;
-    if (func_80377FC4(arg0, 0x371, 1, &sp37) != 0) {
-        gobjSetMidProc(arg0, func_80378034);
+    if (effectCreateDobjsFromKind(arg0, 0x371, 1, &sp37) != 0) {
+        gobjSetMidProc(arg0, effectDestroy);
     }
     func_8012D814(arg0, 0x371, 0, 1.0f, 1);
     gobjCollectDobjs(arg0);
@@ -2568,61 +2568,61 @@ void func_80378064(struct func_80378064_Struct *arg0, struct func_80378064_Struc
     }
     func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
     D_8038A8F8 = 0;
-    gobjSetMidProc(arg0, func_80378190);
+    gobjSetMidProc(arg0, effectAuraMain);
 }
 #undef gobjCollectDobjs
 #undef func_8012D814
 #undef func_801CD924
-#undef func_80377FC4
-#undef func_80378034
-#undef func_80378034_Struct
-#undef func_80378034_Sub
-#undef func_80378064_Struct
-#undef func_80378064_Struct_Mid
-#undef func_80378064_Struct_Sub
-#undef func_80378190
-#undef func_80378190_Ctx
-#undef func_80378190_Inner
-#define gobjCollectDobjs gobjCollectDobjs__func_80378064
-#define func_8012D814 func_8012D814__func_80378064
-#define func_801CD924 func_801CD924__func_80378064
-#define func_80377FC4 func_80377FC4__func_80378064
-#define func_80378034 func_80378034__func_80378064
-#define func_80378034_Struct func_80378034_Struct__func_80378064
-#define func_80378034_Sub func_80378034_Sub__func_80378064
-#define func_80378190 func_80378190__func_80378064
-#define func_80378190_Ctx func_80378190_Ctx__func_80378064
-#define func_80378190_Inner func_80378190_Inner__func_80378064
+#undef effectCreateDobjsFromKind
+#undef effectDestroy
+#undef effectDestroy_Struct
+#undef effectDestroy_Sub
+#undef effectAuraInit_Struct
+#undef effectAuraInit_Struct_Mid
+#undef effectAuraInit_Struct_Sub
+#undef effectAuraMain
+#undef effectAuraMain_Ctx
+#undef effectAuraMain_Inner
+#define gobjCollectDobjs gobjCollectDobjs__effectAuraInit
+#define func_8012D814 func_8012D814__effectAuraInit
+#define func_801CD924 func_801CD924__effectAuraInit
+#define effectCreateDobjsFromKind effectCreateDobjsFromKind__effectAuraInit
+#define effectDestroy effectDestroy__effectAuraInit
+#define effectDestroy_Struct effectDestroy_Struct__effectAuraInit
+#define effectDestroy_Sub effectDestroy_Sub__effectAuraInit
+#define effectAuraMain effectAuraMain__effectAuraInit
+#define effectAuraMain_Ctx effectAuraMain_Ctx__effectAuraInit
+#define effectAuraMain_Inner effectAuraMain_Inner__effectAuraInit
 #undef HZC2
 #undef HZC
 #undef gobjCollectDobjs
 #undef func_8012D814
 #undef func_801CD924
-#undef func_80377FC4
-#undef func_80378034
-#undef func_80378034_Struct
-#undef func_80378034_Sub
-#undef func_80378190
-#undef func_80378190_Ctx
-#undef func_80378190_Inner
+#undef effectCreateDobjsFromKind
+#undef effectDestroy
+#undef effectDestroy_Struct
+#undef effectDestroy_Sub
+#undef effectAuraMain
+#undef effectAuraMain_Ctx
+#undef effectAuraMain_Inner
 
-#define func_80378034 func_80378034__func_80378190
+#define effectDestroy effectDestroy__effectAuraMain
 
-extern void func_80378034();
+extern void effectDestroy();
 
-struct func_80378190_Glob {
+struct effectAuraMain_Glob {
     u8 pad0[0xDC];
-    struct func_80378190_A *unkDC;
+    struct effectAuraMain_A *unkDC;
 };
-struct func_80378190_A {
+struct effectAuraMain_A {
     u8 pad0[0x24];
-    struct func_80378190_B *unk24;
+    struct effectAuraMain_B *unk24;
 };
-struct func_80378190_B {
+struct effectAuraMain_B {
     u8 pad0[0x2C];
     u8 *unk2C;
 };
-struct func_80378190_Hdr {
+struct effectAuraMain_Hdr {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
@@ -2633,17 +2633,17 @@ struct func_80378190_Hdr {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80378190_Msg {
+struct effectAuraMain_Msg {
     u8 pad0[0x30];
-    struct func_80378190_Hdr *unk30;
+    struct effectAuraMain_Hdr *unk30;
 };
-struct func_80378190_Inner {
+struct effectAuraMain_Inner {
     u8 pad0[0x2C];
     u16 unk2C;
 };
-struct func_80378190_Ctx {
+struct effectAuraMain_Ctx {
     u8 pad0[0xC];
-    struct func_80378190_Inner *unkC;
+    struct effectAuraMain_Inner *unkC;
     u8 pad10[0x68];
     u8 unk78[4];
     u8 unk7C[4];
@@ -2654,18 +2654,18 @@ struct func_80378190_Ctx {
     u16 unk92;
 };
 
-void func_80378190(struct func_80378190_Ctx *arg0, void **arg1) {
-    struct func_80378190_Hdr *temp_v1;
+void effectAuraMain(struct effectAuraMain_Ctx *arg0, void **arg1) {
+    struct effectAuraMain_Hdr *temp_v1;
     u8 i;
     u8 tmp[4];
 
-    temp_v1 = ((struct func_80378190_Msg *) *arg1)->unk30;
+    temp_v1 = ((struct effectAuraMain_Msg *) *arg1)->unk30;
     func_8012D7A8();
     func_801CD878(arg0, arg1);
-    ((struct func_80378190_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4C] = ((struct func_80378190_Msg *) *arg1)->unk30->unk4C;
-    ((struct func_80378190_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4D] = ((struct func_80378190_Msg *) *arg1)->unk30->unk4D;
-    ((struct func_80378190_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4E] = ((struct func_80378190_Msg *) *arg1)->unk30->unk4E;
-    ((struct func_80378190_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4F] = ((struct func_80378190_Msg *) *arg1)->unk30->unk4F;
+    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4C] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4C;
+    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4D] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4D;
+    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4E] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4E;
+    ((struct effectAuraMain_Glob *) &D_801BBBF0)->unkDC->unk24->unk2C[0x4F] = ((struct effectAuraMain_Msg *) *arg1)->unk30->unk4F;
     func_801CD994(temp_v1->unk48, temp_v1->unk49, temp_v1->unk4A, temp_v1->unk4B);
     if ((arg0->unk92++ > arg0->unk90 - 1) || (arg0->unkC->unk2C & 0x8000)) {
         for (i = 0; i < 4; i++) {
@@ -2682,10 +2682,10 @@ void func_80378190(struct func_80378190_Ctx *arg0, void **arg1) {
         D_803887E4[0] = 0;
     }
     if (D_803887E4[0] == 0) {
-        gobjSetMidProc(arg0, (void *) func_80378034);
+        gobjSetMidProc(arg0, (void *) effectDestroy);
     }
 }
-#undef func_80378034
+#undef effectDestroy
 
 
 void func_80378330(void) {
@@ -2695,13 +2695,13 @@ void func_80378330(void) {
 
 
 
-/* hh-owned-pool func_80377D68 803893B0 803893B4 */
-/* hh-owned-pool func_80378064 803893B8 803893C0 */
+/* hh-owned-pool effectCreateDobjs 803893B0 803893B4 */
+/* hh-owned-pool effectAuraInit 803893B8 803893C0 */
 
 
 
 
 /* hh-layout-unit file056/80376160 */
-/* hh-placed-function func_80376DC0 */
-/* hh-placed-function func_803771E8 */
-/* hh-placed-function func_80377478 */
+/* hh-placed-function savePointCamSet */
+/* hh-placed-function savePointLoadStart */
+/* hh-placed-function savePointCamLine212 */

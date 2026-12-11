@@ -28,7 +28,7 @@ s32 demo22Cut0Task3Thread6Act1Wait(s32 arg0, s32 arg1) {
         ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk30->unkC = 46.7000008f;
         func_801E5BF8();
         ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk22 = 1;
-        func_801C1000(3, 6);
+        demoFrameTimerStart(3, 6);
         return 2;
     }
     return 1;

@@ -24,17 +24,17 @@ const u8 D_801E2620[0xB8] =
     "\265\336\244\313\315\275\304\352\312\321\271\271\n\000\000\000"
     "\314\334\305\252\303\317\305\376\303\345\n";
 
-#define D_801BBBF0 D_801BBBF0__func_801C1970
-#define gobjSetMidProc gobjSetMidProc__func_801C1970
-#define playerRequestDispatch playerRequestDispatch__func_801C1970
-#define playerRequest1Stand_Obj playerRequest1Stand_Obj__func_801C1970
-#define playerRequest1Stand_Sub playerRequest1Stand_Sub__func_801C1970
-#define playerRequest1Run_StructDC playerRequest1Run_StructDC__func_801C1970
-#define playerRequest5Walk_StructGlobal playerRequest5Walk_StructGlobal__func_801C1970
-#define playerActDispatch playerActDispatch__func_801C1970
-#define playerEventDispatch playerEventDispatch__func_801C1970
-#define func_801E5010 func_801E5010__func_801C1970
-#define func_802488E8 func_802488E8__func_801C1970
+#define D_801BBBF0 D_801BBBF0__playerScriptDispatch
+#define gobjSetMidProc gobjSetMidProc__playerScriptDispatch
+#define playerRequestDispatch playerRequestDispatch__playerScriptDispatch
+#define playerRequest1Stand_Obj playerRequest1Stand_Obj__playerScriptDispatch
+#define playerRequest1Stand_Sub playerRequest1Stand_Sub__playerScriptDispatch
+#define playerRequest1Run_StructDC playerRequest1Run_StructDC__playerScriptDispatch
+#define playerRequest5Walk_StructGlobal playerRequest5Walk_StructGlobal__playerScriptDispatch
+#define playerActDispatch playerActDispatch__playerScriptDispatch
+#define playerEventDispatch playerEventDispatch__playerScriptDispatch
+#define func_801E5010 func_801E5010__playerScriptDispatch
+#define func_802488E8 func_802488E8__playerScriptDispatch
 #define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
 extern u8 D_801BBBF0[];
 typedef struct playerRequest1Run_StructDC {
@@ -86,7 +86,7 @@ extern void func_802488E8();
 extern void playerActDispatch();
 extern void playerEventDispatch();
 
-void func_801C1970(void *arg0, s32 arg1)
+void playerScriptDispatch(void *arg0, s32 arg1)
 {
     if (G->unk18E == 2) {
         G->unkEF0 &= 0xEFFF;

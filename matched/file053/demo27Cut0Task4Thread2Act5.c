@@ -42,10 +42,10 @@ struct demo27Cut0Task4Thread2Act1_StructA {
 };
 #define ROOT (*(struct demo27Cut0Task4Thread2Act1_StructA **)&D_801DAB14)
 #define CH (ROOT->c8->c8->c8->c24)
-s32 func_801C1088(s32 a0, s32 a1, s32 a2);
-void func_801C10D8(s32 a0, s32 a1);
-s32 func_801C1134(s32 a0, s32 a1);
-extern void func_801D8ADC(s32 a0);
+s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
+void demoFrameTimerStop(s32 a0, s32 a1);
+s32 demoFrameTimerGet(s32 a0, s32 a1);
+extern void demo26Actor11ESetWhiteAlpha(s32 a0);
 void func_801E6738(void);
 
 
@@ -53,12 +53,12 @@ s32 demo27Cut0Task4Thread2Act5(s32 arg0, s32 arg1) {
     u32 t;
     f32 f;
 
-    t = func_801C1134(4, 2);
+    t = demoFrameTimerGet(4, 2);
     f = (f32)t / 180.0f;
     CH->c2C->f8 = -5.0f * f;
-    func_801D8ADC((u32)(-127.0f * f + 127.0f) & 0xFF);
-    if (func_801C1088(4, 2, 0xB4) != 0) {
-        func_801C10D8(4, 2);
+    demo26Actor11ESetWhiteAlpha((u32)(-127.0f * f + 127.0f) & 0xFF);
+    if (demoFrameTimerElapsed(4, 2, 0xB4) != 0) {
+        demoFrameTimerStop(4, 2);
         CH->c2C->f4 = 5120.0f;
         return 6;
     }

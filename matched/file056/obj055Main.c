@@ -20,7 +20,7 @@ extern s32 func_80126968(void);
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
-extern void func_80376218();
+extern void obj055Place();
 
 void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
     struct obj055Main_Inner *temp_v1;
@@ -32,10 +32,10 @@ void obj055Main(struct obj055Main_Struct *arg0, s32 arg1) {
         arg0->unk18 = func_8012E5B0;
         arg0->unk20 = func_8012E6BC;
         if ((temp_v1->unk10 >> 0x18) == 2) {
-            func_8013B570(arg0, temp_v1->unk2, 2, 3, func_80376218);
+            func_8013B570(arg0, temp_v1->unk2, 2, 3, obj055Place);
             func_80126968();
             return;
         }
-        func_8013B570(arg0, temp_v1->unk2, 2, 4, func_80376218);
+        func_8013B570(arg0, temp_v1->unk2, 2, 4, obj055Place);
     }
 }

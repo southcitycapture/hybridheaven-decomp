@@ -1,0 +1,88 @@
+#include "common.h"
+extern void D_801CD5E0(void *, void *, f32);
+extern void D_801CD728(void *, void *, f32);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 randInt(s32);
+extern void dobjTexAnimStep(void *, s32);
+typedef struct efDestroyDobjs_Struct {
+    u8 pad[0x94];
+    u8 unk94;
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
+    u8 pad0[0x4C];
+    u16 unk4C;
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
+    u8 pad0[0xC];
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
+
+
+typedef struct efKind43Main_StructB {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0x12];
+    u8 unk22;
+    u8 pad23[0xD];
+    struct efKind43Main_StructB *unk30;
+    u8 pad34[7];
+    u8 unk3B;
+    u8 unk3C;
+} efKind43Main_StructB;
+
+typedef struct efKind43Main_StructA {
+    u8 pad0[0xC];
+    efDestroy_StructInner *unkC;
+    u8 pad10[0x5C];
+    f32 unk6C;
+    u8 pad70[4];
+    f32 unk74;
+    u8 pad78[0x18];
+    u16 unk90;
+    u16 unk92;
+    u8 unk94;
+} efKind43Main_StructA;
+
+void efKind43Main(efKind43Main_StructA *arg0, efKind43Main_StructB **arg1) {
+    s32 i;
+    s32 j;
+    u8 n;
+    u16 r;
+    efKind43Main_StructB *s;
+    f32 k;
+
+    i = 0;
+    n = arg0->unk94;
+    if (n > 0) {
+        j = 0;
+        do {
+            if (j < arg0->unk92) {
+                arg1[i]->unk22 = 1;
+                s = arg1[i]->unk30;
+                if (s->unk3B == 7 && s->unk3C == 1) {
+                    r = randInt(0x2000);
+                    s->unk4 = func_8001EAD0(r) * 5.0 + arg0->unk6C;
+                    s->unkC = func_8001EB64(r) * 5.0 + arg0->unk74;
+                    s->unk8 = s->unk8 + (f64)(u32)arg0->unk94;
+                }
+                k = (f64)(u32)s->unk3B * 0.125;
+                D_801CD5E0(arg0, s, k);
+                D_801CD728(arg0, s, k);
+                dobjTexAnimStep(arg0, (u8)i);
+                n = arg0->unk94;
+            }
+            i = (i + 1) & 0xFF;
+            j = i;
+        } while (i < n);
+    }
+    if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
+    }
+}

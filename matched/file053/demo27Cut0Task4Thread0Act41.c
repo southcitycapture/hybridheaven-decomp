@@ -1,8 +1,8 @@
 #include "context.h"
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-s32 func_801CE274(void);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+s32 demoActor29IsBlending(void);
 extern u8 func_801DAAF0[];
-void func_8038D33C(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
+void demoSoundPlayAt(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
 
 extern f32 D_801E9974;
 
@@ -31,13 +31,13 @@ struct demo27Cut0Task4Thread0Act41_Struct0 {
 s32 demo27Cut0Task4Thread0Act41(s32 arg0, s32 arg1)
 {
   struct demo27Cut0Task4Thread0Act41_Struct0 **new_var;
-  if (func_801CE274() == 0)
+  if (demoActor29IsBlending() == 0)
   {
     new_var = (struct demo27Cut0Task4Thread0Act41_Struct0 **) (func_801DAAF0 + 0x24);
     ;
     ;
-    func_8038D33C((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, 1.20000005f, 1.0f);
-    func_801CC470(0, 0x04100045, 0, 0, 3.0f);
+    demoSoundPlayAt((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, 1.20000005f, 1.0f);
+    demoMotionSet(0, 0x04100045, 0, 0, 3.0f);
     return 0x2A;
   }
   return 0x29;

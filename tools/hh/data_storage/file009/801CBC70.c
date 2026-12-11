@@ -1,14 +1,14 @@
 extern u8 D_80000000[];
 extern u8 D_801E4070[];
-extern void func_801CD288();
-extern void func_801CD420();
+extern void fxDustBurstMain();
+extern void fxDustPuffInit();
 u32 D_801E0D10[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CD288,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)fxDustBurstMain,
     0x00000000,
 };
 
 u32 D_801E0D24[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CD420,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)fxDustPuffInit,
     0x00000000,
 };
 

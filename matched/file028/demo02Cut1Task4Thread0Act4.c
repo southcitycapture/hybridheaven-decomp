@@ -34,37 +34,37 @@ struct demo02Cut1Task4Thread0Act4_NodeA {
 s32 demo02Cut1Task4Thread0Act4(s32 arg0, s32 arg1) {
     switch (D_80206298) {
     case 0:
-        if (func_801C0DE4(4, 0, 0.5f) != 0) {
-            func_801C0EB0(4, 0);
-            func_801CC470(0, 0x320002B, 0, 0, 1.0f);
-            func_8038D28C(0x167);
+        if (demoTimerElapsed(4, 0, 0.5f) != 0) {
+            demoTimerStop(4, 0);
+            demoMotionSet(0, 0x320002B, 0, 0, 1.0f);
+            demoSoundPlay(0x167);
             D_80206298 = 1;
         } else {
-            OBJF->unk8 = (f32)(((f64)((f32)(func_80034C24(func_801C0F18(4, 0)) / 1000000.0) / 0.5f) * -21.0) + 21.0);
+            OBJF->unk8 = (f32)(((f64)((f32)(func_80034C24(demoTimerGetMicros(4, 0)) / 1000000.0) / 0.5f) * -21.0) + 21.0);
         }
         break;
     case 1:
-        if (func_801D2C10() != 0) {
-            func_801CC4D8(0, 0x320001B, 0, 0, 15.0f);
+        if (demo02Actor2FIsMotionEnded() != 0) {
+            demoMotionBlend(0, 0x320001B, 0, 0, 15.0f);
             D_80206298 = 2;
         }
         break;
     case 2:
-        if (func_801D2C00() == 0) {
-            func_801CC470(0, 0x320001B, 0, 0x100, 6.0f);
+        if (demo02Actor2FIsBlending() == 0) {
+            demoMotionSet(0, 0x320001B, 0, 0x100, 6.0f);
             D_80206298 = 3;
         }
         break;
     case 3:
         if ((f64)OBJF->unkC < 10.0) {
-            func_801CC4D8(0, 0x320001A, 0, 0, 6.0f);
+            demoMotionBlend(0, 0x320001A, 0, 0, 6.0f);
             D_80206298 = 4;
-        } else if ((func_801D2C5C(0x320001B, 0) != 0) || (func_801D2C5C(0x320001B, 0x24) != 0)) {
-            func_8038D33C(((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unk4, ((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unk8, ((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unkC, 0x4A1, 1.2f, 1.0f);
+        } else if ((demo02Actor2FIsAtMotionFrame(0x320001B, 0) != 0) || (demo02Actor2FIsAtMotionFrame(0x320001B, 0x24) != 0)) {
+            demoSoundPlayAt(((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unk4, ((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unk8, ((struct demo02Cut1Task4Thread0Act4_ObjI *)OBJF)->unkC, 0x4A1, 1.2f, 1.0f);
         }
         break;
     case 4:
-        if (func_801D2C00() == 0) {
+        if (demo02Actor2FIsBlending() == 0) {
             return 5;
         }
         break;

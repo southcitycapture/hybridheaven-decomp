@@ -7,7 +7,7 @@ struct demo23Cut0Task4Thread0Act15_Struct {
 };
 extern struct demo23Cut0Task4Thread0Act15_Struct *demoGetTask(s32);
 
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 extern f32 D_801E76BC;
 extern f32 D_801E76C0;
 extern f32 D_801E76C4;
@@ -21,7 +21,7 @@ s32 demo23Cut0Task0Thread0Act12Camera(s32 arg0, s32 arg1)
   func_801E2044();
   if (demoGetTask(4)->unkC >= 0x14)
   {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-1.89999998f), 15.5f, 155.2f);
     new_var = 8;
     D_8038BD88(-2.0f, 16.1000004f, 167.0f);

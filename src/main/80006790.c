@@ -1,57 +1,57 @@
 #include "common.h"
 
 
-struct func_80006790_StructNode {
-    struct func_80006790_StructNode *unk0;
+struct dobjDrawAll_StructNode {
+    struct dobjDrawAll_StructNode *unk0;
     u8 pad4[0x20];
     u32 unk24;
     u16 unk28;
     u16 unk2A;
 };
 
-struct func_80006790_StructHeader {
+struct dobjDrawAll_StructHeader {
     u32 unk0;
     u32 unk4;
 };
 
-struct func_80006790_StructState {
+struct dobjDrawAll_StructState {
     u8 pad0[0x9E];
     s16 unk9E;
     s16 unkA0;
     s16 unkA2;
     s16 unkA4;
     u8 pad_A6[0x17C - 0xA6];
-    struct func_80006790_StructNode *unk17C;
+    struct dobjDrawAll_StructNode *unk17C;
 };
 
-extern struct func_80006790_StructState D_800892B0;
-extern struct func_80006790_StructHeader *D_8008D5BC;
+extern struct dobjDrawAll_StructState D_800892B0;
+extern struct dobjDrawAll_StructHeader *D_8008D5BC;
 
-#define func_800068C0 func_800068C0__decl
-void func_800068C0(s32, void *);
-s32 func_80006AB4(void *);
-void func_80007750(void);
-extern void func_800078AC();
-extern void func_800079B0();
+#define dobjDrawTree dobjDrawTree__decl
+void dobjDrawTree(s32, void *);
+s32 dobjIsShown(void *);
+void gfxSetColorImage(void);
+extern void gfxFillScreen();
+extern void gfxClearZBuffer();
 
-void func_80006790(void) {
+void dobjDrawAll(void) {
     s32 var_s2;
     u32 var_s1;
-    struct func_80006790_StructNode *var_s0;
+    struct dobjDrawAll_StructNode *var_s0;
 
     {
-        struct func_80006790_StructHeader *temp_v1;
+        struct dobjDrawAll_StructHeader *temp_v1;
 
         temp_v1 = D_8008D5BC++;
         temp_v1->unk0 = 0xDB060000;
         temp_v1->unk4 = 0;
     }
     if (D_800892B0.unk9E == 0) {
-        func_800079B0(&D_8008D5BC);
+        gfxClearZBuffer(&D_8008D5BC);
     }
-    func_80007750();
+    gfxSetColorImage();
     if (D_800892B0.unkA0 == 0) {
-        func_800078AC();
+        gfxFillScreen();
     }
     var_s1 = 0x8000;
     var_s2 = 0;
@@ -60,8 +60,8 @@ void func_80006790(void) {
             var_s0 = D_800892B0.unk17C;
             if ((var_s0 != NULL) && (var_s0->unk24 >= 0xFFFFFFFEU)) {
 loop_7:
-                if (((s32) var_s0->unk2A < 6) && (var_s0->unk28 & var_s1) && (func_80006AB4(var_s0) != 0)) {
-                    func_800068C0(var_s1 & 0xFFFF, var_s0);
+                if (((s32) var_s0->unk2A < 6) && (var_s0->unk28 & var_s1) && (dobjIsShown(var_s0) != 0)) {
+                    dobjDrawTree(var_s1 & 0xFFFF, var_s0);
                 } else {
                     var_s0 = var_s0->unk0;
                     if ((var_s0 != NULL) && (var_s0->unk24 >= 0xFFFFFFFEU)) {
@@ -75,36 +75,36 @@ loop_7:
     }
 }
 
-#undef func_800068C0
-#define D_8008D548 D_8008D548__func_800068C0
-#define D_8008D5D8 D_8008D5D8__func_800068C0
-#define func_800069A8 func_800069A8__func_800068C0
-#define func_80006AB4 func_80006AB4__func_800068C0
-s32 func_80006AB4(void *);
+#undef dobjDrawTree
+#define D_8008D548 D_8008D548__dobjDrawTree
+#define D_8008D5D8 D_8008D5D8__dobjDrawTree
+#define dobjDrawKind dobjDrawKind__dobjDrawTree
+#define dobjIsShown dobjIsShown__dobjDrawTree
+s32 dobjIsShown(void *);
 
 
-struct func_800068C0_StructNode {
-    struct func_800068C0_StructNode *unk0;
+struct dobjDrawTree_StructNode {
+    struct dobjDrawTree_StructNode *unk0;
     u8 pad4[4];
-    struct func_800068C0_StructNode *unk8;
+    struct dobjDrawTree_StructNode *unk8;
     u8 padC[0x1C];
     u16 unk28;
 };
-extern void func_800069A8(void *);
+extern void dobjDrawKind(void *);
 extern s32 D_8008D548;
-extern struct func_800068C0_StructNode *D_8008D5D8[];
+extern struct dobjDrawTree_StructNode *D_8008D5D8[];
 
-void func_800068C0(u16 arg0, struct func_800068C0_StructNode *arg1) {
+void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
     s32 temp_v0;
     s32 var_s2;
-    struct func_800068C0_StructNode *temp_s1;
+    struct dobjDrawTree_StructNode *temp_s1;
 
     var_s2 = 0;
     D_8008D548 = 0;
     while (arg1 != NULL) {
         temp_s1 = arg1->unk0;
-        if ((arg1->unk28 & arg0) && (func_80006AB4(arg1) != 0)) {
-            func_800069A8(arg1);
+        if ((arg1->unk28 & arg0) && (dobjIsShown(arg1) != 0)) {
+            dobjDrawKind(arg1);
         }
         if (arg1->unk8 != NULL) {
             if (temp_s1 != NULL) {
@@ -124,92 +124,92 @@ void func_800068C0(u16 arg0, struct func_800068C0_StructNode *arg1) {
 }
 #undef D_8008D548
 #undef D_8008D5D8
-#undef func_800069A8
-#undef func_80006AB4
-#define func_800068C0 func_800068C0__decl
+#undef dobjDrawKind
+#undef dobjIsShown
+#define dobjDrawTree dobjDrawTree__decl
 
-#define func_80007DE4 func_80007DE4__func_800069A8
-#define func_800082C4 func_800082C4__func_800069A8
-#define func_80008754 func_80008754__func_800069A8
-#define func_80008B9C func_80008B9C__func_800069A8
-#define func_80008F30 func_80008F30__func_800069A8
-#define func_8000919C func_8000919C__func_800069A8
-#define func_8000A06C func_8000A06C__func_800069A8
-#define func_8000A828 func_8000A828__func_800069A8
-#define dobjDraw dobjDraw__func_800069A8
-#define func_8000D1CC func_8000D1CC__func_800069A8
-#define func_80011958 func_80011958__func_800069A8
-#define func_80013828 func_80013828__func_800069A8
-extern void func_80007DE4(void *);
-extern void func_800082C4(void *);
-extern void func_80008754(void *);
-extern void func_80008B9C(void *);
-extern void func_80008F30(void *);
-extern void func_8000919C(void *);
-extern void func_8000A06C(void *);
-extern void func_8000A828(void *);
+#define dobjCamPerspLookAtDraw dobjCamPerspLookAtDraw__dobjDrawKind
+#define dobjCamPerspAnglesDraw dobjCamPerspAnglesDraw__dobjDrawKind
+#define dobjCamFrustumLookAtDraw dobjCamFrustumLookAtDraw__dobjDrawKind
+#define dobjCamFrustumAnglesDraw dobjCamFrustumAnglesDraw__dobjDrawKind
+#define dobjCamScreenDraw dobjCamScreenDraw__dobjDrawKind
+#define dobjTextLineDraw dobjTextLineDraw__dobjDrawKind
+#define dobjFontTextDraw dobjFontTextDraw__dobjDrawKind
+#define dobjBoxDraw dobjBoxDraw__dobjDrawKind
+#define dobjDraw dobjDraw__dobjDrawKind
+#define dobjSprite2DDraw dobjSprite2DDraw__dobjDrawKind
+#define dobjScreenRectDraw dobjScreenRectDraw__dobjDrawKind
+#define dobjTileMapDraw dobjTileMapDraw__dobjDrawKind
+extern void dobjCamPerspLookAtDraw(void *);
+extern void dobjCamPerspAnglesDraw(void *);
+extern void dobjCamFrustumLookAtDraw(void *);
+extern void dobjCamFrustumAnglesDraw(void *);
+extern void dobjCamScreenDraw(void *);
+extern void dobjTextLineDraw(void *);
+extern void dobjFontTextDraw(void *);
+extern void dobjBoxDraw(void *);
 extern void dobjDraw(void *);
-extern void func_8000D1CC(void *);
-extern void func_80011958(void *);
-extern void func_80013828(void *);
-struct func_800069A8_Struct {
+extern void dobjSprite2DDraw(void *);
+extern void dobjScreenRectDraw(void *);
+extern void dobjTileMapDraw(void *);
+struct dobjDrawKind_Struct {
     u8 pad[0x1C];
     s32 unk1C;
     u8 pad2[0xA];
     u16 unk2A;
 };
-void func_800069A8(struct func_800069A8_Struct *arg0) {
+void dobjDrawKind(struct dobjDrawKind_Struct *arg0) {
     arg0->unk1C = 0;
     switch (arg0->unk2A) {
-    case 1: func_80007DE4(arg0); break;
-    case 2: func_800082C4(arg0); break;
-    case 3: func_80008754(arg0); break;
-    case 4: func_80008B9C(arg0); break;
-    case 5: func_80008F30(arg0); break;
+    case 1: dobjCamPerspLookAtDraw(arg0); break;
+    case 2: dobjCamPerspAnglesDraw(arg0); break;
+    case 3: dobjCamFrustumLookAtDraw(arg0); break;
+    case 4: dobjCamFrustumAnglesDraw(arg0); break;
+    case 5: dobjCamScreenDraw(arg0); break;
     case 6: dobjDraw(arg0); break;
     case 12: dobjDraw(arg0); break;
-    case 7: func_8000D1CC(arg0); break;
-    case 13: func_80011958(arg0); break;
-    case 8: func_8000A828(arg0); break;
-    case 9: func_8000919C(arg0); break;
-    case 10: func_8000A06C(arg0); break;
-    case 11: func_80013828(arg0); break;
+    case 7: dobjSprite2DDraw(arg0); break;
+    case 13: dobjScreenRectDraw(arg0); break;
+    case 8: dobjBoxDraw(arg0); break;
+    case 9: dobjTextLineDraw(arg0); break;
+    case 10: dobjFontTextDraw(arg0); break;
+    case 11: dobjTileMapDraw(arg0); break;
     }
 }
-#undef func_80007DE4
-#undef func_800082C4
-#undef func_80008754
-#undef func_80008B9C
-#undef func_80008F30
-#undef func_8000919C
-#undef func_8000A06C
-#undef func_8000A828
+#undef dobjCamPerspLookAtDraw
+#undef dobjCamPerspAnglesDraw
+#undef dobjCamFrustumLookAtDraw
+#undef dobjCamFrustumAnglesDraw
+#undef dobjCamScreenDraw
+#undef dobjTextLineDraw
+#undef dobjFontTextDraw
+#undef dobjBoxDraw
 #undef dobjDraw
-#undef func_8000D1CC
-#undef func_80011958
-#undef func_80013828
+#undef dobjSprite2DDraw
+#undef dobjScreenRectDraw
+#undef dobjTileMapDraw
 
 
-struct func_80006AB4_StructNode {
+struct dobjIsShown_StructNode {
     u8 pad0[0xC];
-    struct func_80006AB4_StructNode *next;
+    struct dobjIsShown_StructNode *next;
     u8 pad10[0x12];
     u8 flag;
 };
 
-#define func_80006AB4_StructNode func_80006AB4_StructNode__func_80006AB4
+#define dobjIsShown_StructNode dobjIsShown_StructNode__dobjIsShown
 
 
-struct func_80006AB4_StructNode {
+struct dobjIsShown_StructNode {
     u8 pad0[0xC];
-    const struct func_80006AB4_StructNode *next;
+    const struct dobjIsShown_StructNode *next;
     u8 pad10[0x12];
     u8 flag;
 };
 
-s32 func_80006AB4(void *arg0) {
+s32 dobjIsShown(void *arg0) {
     s32 value;
-    const struct func_80006AB4_StructNode *node = arg0;
+    const struct dobjIsShown_StructNode *node = arg0;
     value = node->flag;
     while (value != 0 && node->next != NULL) {
         node = node->next;
@@ -217,5 +217,5 @@ s32 func_80006AB4(void *arg0) {
     }
     return value;
 }
-#undef func_80006AB4_StructNode
+#undef dobjIsShown_StructNode
 

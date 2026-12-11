@@ -1,8 +1,8 @@
 #include "context.h"
 extern u8 func_801DAAF0[];
 
-extern void *func_801CF40C(void);
-extern void func_8038BDC0(f32, f32, s32);
+extern void *demoActor30GetMotionVec(void);
+extern void demoCamAddEye(f32, f32, s32);
 extern void D_8038BE10(f32, f32, s32);
 
 struct demo08Cut0Task0Thread0Act14_StructC {
@@ -35,9 +35,9 @@ s32 demo08Cut0Task0Thread0Act14(s32 arg0, s32 arg1) {
     if (((struct demo08Cut0Task0Thread0Act14_StructA *) *(struct demo08Cut0Task0Thread0Act14_StructA **)(func_801DAAF0 + 0x24))->unk8->unk8->unk24->unk2C->unk4 < -230.0f) {
         return 0xF;
     }
-    temp_v0 = func_801CF40C();
+    temp_v0 = demoActor30GetMotionVec();
     sp1C = *temp_v0;
-    func_8038BDC0(sp1C.unk0, sp1C.unk4, sp1C.unk8);
+    demoCamAddEye(sp1C.unk0, sp1C.unk4, sp1C.unk8);
     D_8038BE10(sp1C.unk0, sp1C.unk4, sp1C.unk8);
     return 0xE;
 }

@@ -438,7 +438,7 @@ extern u8 D_800CBDAF[];
 
 
 
-void func_80024C84(void) {
+void sndCmdMusicCue(void) {
     u8 id;
     u8 arg;
     s32 index;
@@ -865,7 +865,7 @@ void sndCmdWobbleTick(void) {
 
 
 
-void func_80025448(void) {
+void sndCmdUnused3(void) {
     D_800CBDA0 += 3;
 }
 
@@ -1363,7 +1363,7 @@ void sndCmdMark(void) {
 }
 
 
-void func_80025B10(void) {
+void sndCmdJumpMark(void) {
     D_800CBDA0 = ((SndTrack *)D_800CBDA4)->mark;
 }
 
@@ -1498,7 +1498,7 @@ void sndCmdBank(void) {
 
 extern s8 D_800CBBD8;
 
-void func_80025CBC(void) {
+void sndCmdTrack15Done(void) {
     if (gSndCurTrackIndex == 0xF) {
         D_800CBBD8 = 0;
     }
@@ -1540,7 +1540,7 @@ typedef struct sndCmdTie_Struct {
     u16 unk4C;
 } sndCmdTie_Struct;
 
-extern s32 func_80023D04(void);
+extern s32 trkSetVolume(void);
 extern void trkEnvTick(void *);
 
 /* GGA: sndCmdTie */
@@ -1566,7 +1566,7 @@ void sndCmdTie(void) {
             trkEnvTick(&D_800CBDA4);
         }
         if (((sndCmdTie_Struct *) D_800CBDA4)->unk6 & 1) {
-            func_80023D04();
+            trkSetVolume();
         }
     }
 }
@@ -1584,15 +1584,15 @@ void sndCmdScaleBase(void) {
     D_800CBDA0 += 1;
 }
 
-#define D_800488A4 D_800488A4__func_80025ED4
-#define D_800498E8 D_800498E8__func_80025ED4
-#define D_800498EC D_800498EC__func_80025ED4
-#define gSndTicks gSndTicks__func_80025ED4
-#define D_800CBDA4 D_800CBDA4__func_80025ED4
-#define D_800CBDB3 D_800CBDB3__func_80025ED4
-#define D_800CBDB8 D_800CBDB8__func_80025ED4
-#define D_800CBE10 D_800CBE10__func_80025ED4
-#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4
+#define D_800488A4 D_800488A4__sndCmdVariation
+#define D_800498E8 D_800498E8__sndCmdVariation
+#define D_800498EC D_800498EC__sndCmdVariation
+#define gSndTicks gSndTicks__sndCmdVariation
+#define D_800CBDA4 D_800CBDA4__sndCmdVariation
+#define D_800CBDB3 D_800CBDB3__sndCmdVariation
+#define D_800CBDB8 D_800CBDB8__sndCmdVariation
+#define D_800CBE10 D_800CBE10__sndCmdVariation
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdVariation
 struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
@@ -1602,21 +1602,21 @@ struct sndCmdTempo_Struct {
 extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025ED4_Struct {
+struct sndCmdVariation_Struct {
     u16 unk0;
     u8 pad2[2];
     SndLimit *unk4;
     s16 unk8;
 };
-struct func_80025ED4_StructLast {
+struct sndCmdVariation_StructLast {
     u8 command;
 };
 extern SndLimit D_800488A4[][8];
-extern struct func_80025ED4_StructLast D_800498E8;
+extern struct sndCmdVariation_StructLast D_800498E8;
 extern u8 D_800498EC;
 extern u16 gSndTicks;
 extern u8 D_800CBDB3;
-extern struct func_80025ED4_Struct D_800CBDB8[];
+extern struct sndCmdVariation_Struct D_800CBDB8[];
 extern u16 D_800CBE10;
 
 #undef D_800488A4
@@ -1628,17 +1628,17 @@ extern u16 D_800CBE10;
 #undef D_800CBDB8
 #undef D_800CBE10
 #undef sndCmdTempo_Struct
-#define D_800488A4 D_800488A4__func_80025ED4_3ed28399
-#define D_800498E8 D_800498E8__func_80025ED4_3ed28399
-#define D_800498EC D_800498EC__func_80025ED4_3ed28399
-#define gSndTicks gSndTicks__func_80025ED4_3ed28399
-#define D_800CBDA4 D_800CBDA4__func_80025ED4_3ed28399
-#define D_800CBDB3 D_800CBDB3__func_80025ED4_3ed28399
-#define D_800CBDB8 D_800CBDB8__func_80025ED4_3ed28399
-#define D_800CBE10 D_800CBE10__func_80025ED4_3ed28399
-#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4_3ed28399
-#define func_80025ED4_Struct func_80025ED4_Struct__func_80025ED4_3ed28399
-#define func_80025ED4_StructLast func_80025ED4_StructLast__func_80025ED4_3ed28399
+#define D_800488A4 D_800488A4__sndCmdVariation_3ed28399
+#define D_800498E8 D_800498E8__sndCmdVariation_3ed28399
+#define D_800498EC D_800498EC__sndCmdVariation_3ed28399
+#define gSndTicks gSndTicks__sndCmdVariation_3ed28399
+#define D_800CBDA4 D_800CBDA4__sndCmdVariation_3ed28399
+#define D_800CBDB3 D_800CBDB3__sndCmdVariation_3ed28399
+#define D_800CBDB8 D_800CBDB8__sndCmdVariation_3ed28399
+#define D_800CBE10 D_800CBE10__sndCmdVariation_3ed28399
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdVariation_3ed28399
+#define sndCmdVariation_Struct sndCmdVariation_Struct__sndCmdVariation_3ed28399
+#define sndCmdVariation_StructLast sndCmdVariation_StructLast__sndCmdVariation_3ed28399
 struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
@@ -1648,24 +1648,24 @@ struct sndCmdTempo_Struct {
 extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025ED4_Struct {
+struct sndCmdVariation_Struct {
     u16 unk0;
     u8 pad2[2];
     SndLimit *unk4;
     s16 unk8;
 };
-struct func_80025ED4_StructLast {
+struct sndCmdVariation_StructLast {
     u8 command;
 };
 extern SndLimit D_800488A4[][8];
-extern struct func_80025ED4_StructLast D_800498E8;
+extern struct sndCmdVariation_StructLast D_800498E8;
 extern u8 D_800498EC;
 extern u16 gSndTicks;
 extern u8 D_800CBDB3;
-extern struct func_80025ED4_Struct D_800CBDB8[];
+extern struct sndCmdVariation_Struct D_800CBDB8[];
 extern u16 D_800CBE10;
 
-void func_80025ED4(void) {
+void sndCmdVariation(void) {
     u8 cmd;
     s32 thr;
     s32 idx;
@@ -1711,17 +1711,17 @@ void func_80025ED4(void) {
 #undef D_800CBDB8
 #undef D_800CBE10
 #undef sndCmdTempo_Struct
-#undef func_80025ED4_Struct
-#undef func_80025ED4_StructLast
-#define D_800488A4 D_800488A4__func_80025ED4
-#define D_800498E8 D_800498E8__func_80025ED4
-#define D_800498EC D_800498EC__func_80025ED4
-#define gSndTicks gSndTicks__func_80025ED4
-#define D_800CBDA4 D_800CBDA4__func_80025ED4
-#define D_800CBDB3 D_800CBDB3__func_80025ED4
-#define D_800CBDB8 D_800CBDB8__func_80025ED4
-#define D_800CBE10 D_800CBE10__func_80025ED4
-#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4
+#undef sndCmdVariation_Struct
+#undef sndCmdVariation_StructLast
+#define D_800488A4 D_800488A4__sndCmdVariation
+#define D_800498E8 D_800498E8__sndCmdVariation
+#define D_800498EC D_800498EC__sndCmdVariation
+#define gSndTicks gSndTicks__sndCmdVariation
+#define D_800CBDA4 D_800CBDA4__sndCmdVariation
+#define D_800CBDB3 D_800CBDB3__sndCmdVariation
+#define D_800CBDB8 D_800CBDB8__sndCmdVariation
+#define D_800CBE10 D_800CBE10__sndCmdVariation
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdVariation
 #undef D_800488A4
 #undef D_800498E8
 #undef D_800498EC
@@ -1857,13 +1857,13 @@ void sndCmdSkip1(void) {
 
 
 
-void func_800262C4(void) {
+void sndCmdSkip2(void) {
     D_800CBDA0 += 2;
 }
 
 
 
-void func_800262DC(void) {
+void sndCmdSkip3(void) {
     D_800CBDA0 += 3;
 }
 

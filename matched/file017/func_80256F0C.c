@@ -56,7 +56,7 @@ extern void func_8012D814(s32, s32, s32, f32, s32);
 extern f32 D_8025DC80;
 extern f32 D_8025DC84;
 extern u8 D_802599D0[];
-extern u8 func_80257114[];
+extern u8 obj078ChildFWaitFlag13C[];
 
 void func_80256F0C(s32 arg0, func_80256F0C_StructA **arg1) {
     func_80257B10_V sp28;
@@ -86,5 +86,5 @@ void func_80256F0C(s32 arg0, func_80256F0C_StructA **arg1) {
     (*arg1)->unk30->unk4C = 0xFF;
     (*arg1)->unk30->unk4D = 0xFF;
     (*arg1)->unk30->unk4E = 0;
-    gobjSetMidProc(arg0, func_80257114);
+    gobjSetMidProc(arg0, obj078ChildFWaitFlag13C);
 }

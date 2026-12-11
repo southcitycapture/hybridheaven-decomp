@@ -12,7 +12,7 @@ extern dmaSubmitFrame_Gfx *D_8008D5BC;
 
 /* GGA: dmaSubmitFrame */
 void dmaSubmitFrame(void) {
-    func_80001BC0_Struct *a2;
+    mainInitGfxTasks_Struct *a2;
     dmaSubmitFrame_Gfx *g;
     g = D_8008D5BC;
     D_8008D5BC = g + 1;

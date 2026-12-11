@@ -13,15 +13,15 @@ typedef struct demo01Cut2Task4Thread2Act9_Struct0 {
     s16 unk12;
 } demo01Cut2Task4Thread2Act9_Struct0;
 #define FUNC_801ED14C_OBJ ((demo01Cut2Task4Thread2Act9_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 0x24) + 0x2C)))
-extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern s32 func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
-extern s32 func_801D277C();
-extern s32 func_801D27D8(s32, s32);
-extern void func_8038D33C(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
+extern void demoTimerStart(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern s32 demoMotionBlend(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 demo01Actor32IsBlending();
+extern s32 demo01Actor32IsAtMotionFrame(s32, s32);
+extern void demoSoundPlayAt(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 s32 demo01Cut2Task4Thread2Act9(s32 arg0, s32 arg1) {
-    extern s32 func_801D277C();
+    extern s32 demo01Actor32IsBlending();
     demo01Cut2Task4Thread2Act9_Struct0 *p;
     f32 n;
     /* the original had a variable here: see docs/FULL_C.md */
@@ -35,8 +35,8 @@ s32 demo01Cut2Task4Thread2Act9(s32 arg0, s32 arg1) {
     if (D_801F488C == 3) goto case3;
     return 9;
 case0:
-    if (func_801C0DE4(4, 2, turn_time) != 0) {
-        func_801C0EB0(4, 2);
+    if (demoTimerElapsed(4, 2, turn_time) != 0) {
+        demoTimerStop(4, 2);
         D_801F488C = 1;
     }
     n = (f32)(u32)(turn_time * 30.0f);
@@ -48,24 +48,24 @@ case1:
     n = (f32)(u32)(walk_time * 30.0f);
     *(f32 *)D_801F5A6C = (31.5f - p->unk4) / n;
     *(f32 *)D_801F5A70 = ((-22.7000008f) -p->unkC) / n;
-    func_801C0D04(4, 2);
+    demoTimerStart(4, 2);
     D_801F488C = 2;
     goto end;
 case2:
-    if (func_801C0DE4(4, 2, walk_time) != 0) {
-        func_801C0EB0(4, 2);
-        func_801CC4D8(2, 0x03200000, 0, 0, 15.0f);
+    if (demoTimerElapsed(4, 2, walk_time) != 0) {
+        demoTimerStop(4, 2);
+        demoMotionBlend(2, 0x03200000, 0, 0, 15.0f);
         D_801F488C = 3;
     }
     FUNC_801ED14C_OBJ->unk4 += *(f32 *)D_801F5A6C;
     FUNC_801ED14C_OBJ->unkC += *(f32 *)D_801F5A70;
-    if (func_801D27D8(0x01680003, 0x14) != 0 || func_801D27D8(0x01680003, 0x28) != 0) {
+    if (demo01Actor32IsAtMotionFrame(0x01680003, 0x14) != 0 || demo01Actor32IsAtMotionFrame(0x01680003, 0x28) != 0) {
         p = FUNC_801ED14C_OBJ;
-        func_8038D33C(p->unk4, p->unk8, *(s32 *)&p->unkC, 0x663, 1.20000005f, 1.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, *(s32 *)&p->unkC, 0x663, 1.20000005f, 1.0f);
     }
     goto end;
 case3:
-    if (func_801D277C() == 0) {
+    if (demo01Actor32IsBlending() == 0) {
         return 10;
     }
 end:

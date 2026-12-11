@@ -6,7 +6,7 @@ extern u8 D_8023E3AC;
 extern void (*D_80216D10[])(void *, s32);
 extern void gobjSetMidProc();
 extern s32 battleComboStart();
-extern void func_80231CE4(void *);
+extern void battleCmdChosenNop(void *);
 typedef struct battleCmdFreeComboHitChosen_B {
     u8 pad[0x74];
     u8 unk74;
@@ -81,7 +81,7 @@ void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1) 
         }
         D_8023E3A4 = 2;
         D_8023E3AC += 1;
-        func_80231CE4(a);
+        battleCmdChosenNop(a);
         gobjSetMidProc(arg0, battleCmdDecide);
     }
 }

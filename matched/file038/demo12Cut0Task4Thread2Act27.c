@@ -9,7 +9,7 @@ extern struct demo12Cut0Task4Thread0Act24_Struct *demoGetTask(s32 a0);
 
 s32 demo12Cut0Task4Thread2Act27(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 0x1A) {
-        func_801CC4D8(2, 0x03480075, 0, 0, 3.0f);
+        demoMotionBlend(2, 0x03480075, 0, 0, 3.0f);
         return 0x1C;
     }
     return 0x1B;

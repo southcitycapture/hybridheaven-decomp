@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 struct obj054Kind16Step_Struct_In {
@@ -62,7 +62,7 @@ s32 obj054Kind16Step(struct obj054Kind16Step_Struct_A0 *arg0, struct obj054Kind1
     if (arg0->unkA8 != 0 && sp38 < 0x14) {
         sp32 = func_8001EF38(arg0->unk40, arg0->unk48);
         if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.2f, sp32, 1.5f, (0.4f), (u32)(func_801FD780(arg0->unk91) * (f32)arg0->unkA8)) != 0) {
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
         }
     }
     (*arg1)->unk30->unk4 = arg0->unk94;

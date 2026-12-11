@@ -444,7 +444,7 @@ extern int D_80000008;
         self.assertIsNone(R.body_swap(lines, 'func_80000000', snippet.replace('int a;', 'short a;')))
 
     def test_one_line_definition_is_located(self):
-        # 12-06, file057 func_8035FFA8: a frozen K&R definition with its whole body on one line was invisible to
+        # 12-06, file057 battleGetStrikeEntry: a frozen K&R definition with its whole body on one line was invisible to
         # _definition_span, so no candidate could replace it and integration fell back to a registry re-render
         lines = ['extern s32 func_80000004(s32);', 'void *func_80000000(arg0) void *arg0; { if (arg0) {} return arg0; }',
                  'void func_80000008(void) {}', 'void func_8000000C(void) { func_80000004(1); }']
@@ -572,7 +572,7 @@ extern int D_80000008;
         self.assertIn('jtbl_80000020', twins[1])
 
     def test_earlier_reference_gets_an_old_style_declaration(self):
-        # file057 func_803596BC / file008 obj024Main: a neighbour takes the address before the definition, with a
+        # file057 battleItemUseSelf / file008 obj024Main: a neighbour takes the address before the definition, with a
         # declaration of another type; the definition's head names types the file defines only later
         lines = ['extern u8 func_80000010[];', 'void func_80000000(void) { use(func_80000010); }',
                  '#pragma GLOBAL_ASM("asm/nonmatchings/test/file/func_80000010.s")']
@@ -582,7 +582,7 @@ extern int D_80000008;
         self.assertEqual(fixes['fix-decl'][0], 'extern void func_80000010(Later *arg0, void *arg1);')
 
     def test_macro_defined_after_a_type_is_not_its_dependency(self):
-        # file057 func_8035E89C: a neighbour's `#define b31 u30.w.b31` follows the struct whose bit-field is b31
+        # file057 battleGrappleStep: a neighbour's `#define b31 u30.w.b31` follows the struct whose bit-field is b31
         context = ('typedef struct Entry { unsigned b31 : 1; } Entry;\n'
                    'void func_80000004(void);\n#define b31 u30.w.b31\n')
         text = self.dependencies('#include "context.h"\nvoid func_80000000(Entry *e) { use(e); }', context)

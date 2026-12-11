@@ -1,21 +1,21 @@
 #include "common.h"
-typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
-extern func_8024E43C_StructV D_80164F40;
+typedef struct obj064WaitFlag79_StructV { s32 w[4]; } obj064WaitFlag79_StructV;
+extern obj064WaitFlag79_StructV D_80164F40;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
-typedef struct func_80251B6C_Struct_Obj {
+typedef struct obj064ChildBWaitFlag7B_Struct_Obj {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0x4B - 0x14];
     u8 unk4B;
-} func_80251B6C_Struct_Obj;
-typedef struct func_80251B6C_Struct_Ref {
+} obj064ChildBWaitFlag7B_Struct_Obj;
+typedef struct obj064ChildBWaitFlag7B_Struct_Ref {
     u8 pad[0x30];
-    func_80251B6C_Struct_Obj *unk30;
-} func_80251B6C_Struct_Ref;
-void func_80251B6C(s32 arg0, func_80251B6C_Struct_Ref **arg1);
+    obj064ChildBWaitFlag7B_Struct_Obj *unk30;
+} obj064ChildBWaitFlag7B_Struct_Ref;
+void obj064ChildBWaitFlag7B(s32 arg0, obj064ChildBWaitFlag7B_Struct_Ref **arg1);
 
 extern void func_8012D814(void *, s32, s32, f32, s32);
 extern f32 D_8025A238;
@@ -35,7 +35,7 @@ typedef struct func_80251978_StructO { u8 pad[0x30]; func_80251978_StructI *p; }
 
 void func_80251978(func_80251978_StructP *arg0, func_80251978_StructO **arg1)
 {
-  func_8024E43C_StructV v;
+  obj064WaitFlag79_StructV v;
   v = D_80164F40;
   v.w[1] = 0x80000600;
   dobjCreate(arg0, &v);
@@ -61,5 +61,5 @@ void func_80251978(func_80251978_StructP *arg0, func_80251978_StructO **arg1)
   (*arg1)->p->b4C = 0x80;
   (*arg1)->p->b4D = 0xFF;
   (*arg1)->p->b4E = 0;
-  gobjSetMidProc(arg0, (void *) func_80251B6C);
+  gobjSetMidProc(arg0, (void *) obj064ChildBWaitFlag7B);
 }

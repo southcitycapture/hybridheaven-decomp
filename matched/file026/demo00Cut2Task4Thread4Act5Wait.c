@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 s32 demo00Cut2Task4Thread4Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x04B05BAA) != 0) {
-        func_801CC470(4, 0x01B8000B, 0, 0x1000, 6.0f);
+        demoMotionSet(4, 0x01B8000B, 0, 0x1000, 6.0f);
         return 6;
     }
     return 5;

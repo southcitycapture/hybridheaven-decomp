@@ -24,7 +24,7 @@ extern void gobjSetMidProc();
 
     s0 = D_801CD0A0[arg0->unk90].unk0;
     s1 = D_801CD0A0[arg0->unk90].unk4;
-    func_801C5C70(&D_801CFD10[arg0->unk90], (func_801C5C70_Struct *)&D_801CFD40[arg0->unk90], (f32)(u32)arg0->unk91);
+    vsVecAddScaled(&D_801CFD10[arg0->unk90], (vsVecAddScaled_Struct *)&D_801CFD40[arg0->unk90], (f32)(u32)arg0->unk91);
     func_801C5CC8(D_801CD094, &D_801CFD10[arg0->unk90].unk0, s0);
     ((s8 *)s1)[8] = -((s8 *)s0)[8];
     ((s8 *)s1)[9] = ((s8 *)s0)[9];

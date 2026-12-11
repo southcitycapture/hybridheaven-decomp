@@ -30,17 +30,17 @@ typedef struct demo17Cut0Task4Thread1Act5Wait_StructG {
 extern demo17Cut0Task4Thread1Act5Wait_StructG func_801DAAF0[];
 
 extern void *gobjCreateChild(void *, s32 *);
-extern void func_801CEDBC(s32 a0);
-extern void func_801CEDC8(s32 a0);
-extern void func_801CC530(void);
+extern void demoActor2DSetChild(s32 a0);
+extern void demoActor2DSetChildVisible(s32 a0);
+extern void demoActorsStart(void);
 extern u8 func_801DAC30[];
 extern u8 D_801DAD14[];
 
 s32 demo17Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild((void *)((GObj **)func_801DAAF0)[9], func_801DAC30 + 0x2C);
-    func_801CEDBC(0);
-    func_801CEDC8(0);
+    demoActor2DSetChild(0);
+    demoActor2DSetChildVisible(0);
     gobjCreateChild((void *)((GObj **)func_801DAAF0)[9]->child, D_801DAD14);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }

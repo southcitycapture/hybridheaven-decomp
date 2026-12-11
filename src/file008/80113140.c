@@ -836,7 +836,7 @@ s32 arg1;
 #define camGetViewAngles camGetViewAngles__cam_battle_init2
 #define camSetSlotInstant camSetSlotInstant__cam_battle_init2
 #define func_8022560C func_8022560C__cam_battle_init2
-#define func_80233430 func_80233430__cam_battle_init2
+#define camBattlePickFreeDirection camBattlePickFreeDirection__cam_battle_init2
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
@@ -923,7 +923,7 @@ typedef struct cam_battle_init2_StructState {
 
 extern f32 D_8002FC20(f32);
 extern s32 func_8022560C(s32);
-extern void func_80233430(s16, f32, f32, s32, s16 *);
+extern void camBattlePickFreeDirection(s16, f32, f32, s32, s16 *);
 extern s32 D_80163A04;
 extern f32 D_801639F4;
 extern f32 D_801639F8;
@@ -1059,7 +1059,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         } else {
             sp5C = 55.0f;
         }
-        func_80233430(hn[1], sp5C, (((Vec3f *)D_801BBAF8__cam_battle_init2_vec)->x + ((Vec3f *)D_801BBB00__cam_battle_init2_vec)->y) * 0.5 + 8.0, 0, hn);
+        camBattlePickFreeDirection(hn[1], sp5C, (((Vec3f *)D_801BBAF8__cam_battle_init2_vec)->x + ((Vec3f *)D_801BBB00__cam_battle_init2_vec)->y) * 0.5 + 8.0, 0, hn);
         if (D_801636F4 != 0) {
             dh = hn[0] - ANGLE;
             w = WRAP(dh);
@@ -1237,7 +1237,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
 #undef camGetViewAngles
 #undef camSetSlotInstant
 #undef func_8022560C
-#undef func_80233430
+#undef camBattlePickFreeDirection
 
 #define D_801BCC21 D_801BCC21__camBattleStepSwitchStub
 

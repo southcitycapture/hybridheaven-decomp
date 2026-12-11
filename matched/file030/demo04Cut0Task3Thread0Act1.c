@@ -111,6 +111,6 @@ s32 demo04Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ3BAC[5]->unk30->unk18 = 1.0f;
     OBJ3BAC[5]->unk30->unk1C = 1.0f;
     OBJ3BAC[5]->unk30->unk20 = 1.0f;
-    func_8038D28C(0x24E);
+    demoSoundPlay(0x24E);
     return 2;
 }

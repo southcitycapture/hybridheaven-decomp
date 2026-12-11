@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 func_801D7798(void);
+s32 demo25Actor11DAssembleStep(void);
 
 s32 demo25Cut0Task4Thread3Act7(s32 arg0, s32 arg1) {
-    if (func_801D7798() != 0) {
+    if (demo25Actor11DAssembleStep() != 0) {
         return 0x8;
     }
     return 0x7;

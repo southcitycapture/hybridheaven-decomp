@@ -43,7 +43,7 @@ def audit_file(job):
             original_asm = next(e[1] for e in S.entries(seg, cf) if e[0] == name)
             if standalone['class'] == 'match' and '.late_rodata' in S._rd(original_asm):
                 row['bucket'] = 'a'
-            if name == 'func_801CCAB0' or 'bss_owner' in row:
+            if name == 'demoBlinkReset' or 'bss_owner' in row:
                 row['bucket'] = 'c'
             if name == 'func_801E2648' and seg == 'file035':
                 row['bucket'] = 'd'
@@ -51,7 +51,7 @@ def audit_file(job):
             if name in present:
                 row['result'] = 'landed'
                 row['registry'] = 'matched/%s/%s.c' % (seg, name)
-                if name == 'func_801CCAB0':
+                if name == 'demoBlinkReset':
                     row['note'] = ('Reproduced 0x135BE vs 0x135B0; dummy BSS grew by 0x3A50 and changed 691 words. '
                                    'Removed the dummy pad; original array owns BSS [0x801E07A0,0x801E0A50). ROM exact.')
                 continue

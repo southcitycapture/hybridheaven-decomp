@@ -5,65 +5,65 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB354;
 extern s32 D_801DB358;
 extern s32 D_801DB35C;
-extern void func_801D3024();
+extern void demo02Actor2FCopy3WaitBuilt();
 
-void func_801D2FD0(s32 arg0, s32 arg1) {
+void demo02Actor2FCopy3Init(s32 arg0, s32 arg1) {
     D_801DB354 = 0;
     D_801DB358 = 0;
     D_801DB35C = 1;
-    func_8013B570(arg0, 0x2F, 0, 4, &func_801D3024);
+    func_8013B570(arg0, 0x2F, 0, 4, &demo02Actor2FCopy3WaitBuilt);
 }
 
-/* starting point: func_801D8764 (file025), whose assembly is 100% the same as this function's */
-struct func_801D3024_Struct { u8 pad[0x24]; s32 unk24; };
-extern void func_801D306C();
+/* starting point: demo26Actor11EWaitBuilt (file025), whose assembly is 100% the same as this function's */
+struct demo02Actor2FCopy3WaitBuilt_Struct { u8 pad[0x24]; s32 unk24; };
+extern void demo02Actor2FCopy3Main();
 extern u8 D_801D3024[];
 
 extern void gobjSetMidProc(void *, s32);
-void func_801D3024(struct func_801D3024_Struct *arg0, s32 arg1) {
+void demo02Actor2FCopy3WaitBuilt(struct demo02Actor2FCopy3WaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        gobjSetMidProc(arg0, (void (*)(void))func_801D306C);
+        gobjSetMidProc(arg0, (void (*)(void))demo02Actor2FCopy3Main);
         return;
     }
     gobjSetMidProc(arg0, (void (*)(void))D_801D3024);
 }
 
 extern u8 D_801E1480;
-/* starting point: func_801D6D98 (file025), whose assembly is 97% the same as this function's */
+/* starting point: demo10Actor142Main (file025), whose assembly is 97% the same as this function's */
 
-struct func_801D306C_StructA { s32 a, b, c; };
-struct func_801D306C_StructB { s32 a, b; f32 c; };
-struct func_801D306C_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
-struct func_801D306C_StructQ { u8 pad[0x76]; u8 u76; };
-struct func_801D306C_StructR { u8 pad[4]; struct func_801D306C_StructS *u4; };
-struct func_801D306C_StructS { u8 pad[0x2C]; struct func_801D306C_StructP *u2C; };
-struct func_801D306C_StructT { u8 pad[0x5C]; struct func_801D306C_StructQ *u5C; };
+struct demo02Actor2FCopy3Main_StructA { s32 a, b, c; };
+struct demo02Actor2FCopy3Main_StructB { s32 a, b; f32 c; };
+struct demo02Actor2FCopy3Main_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
+struct demo02Actor2FCopy3Main_StructQ { u8 pad[0x76]; u8 u76; };
+struct demo02Actor2FCopy3Main_StructR { u8 pad[4]; struct demo02Actor2FCopy3Main_StructS *u4; };
+struct demo02Actor2FCopy3Main_StructS { u8 pad[0x2C]; struct demo02Actor2FCopy3Main_StructP *u2C; };
+struct demo02Actor2FCopy3Main_StructT { u8 pad[0x5C]; struct demo02Actor2FCopy3Main_StructQ *u5C; };
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_801CC540();
+extern s32 demoActorsWaiting();
 extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, struct func_801D306C_StructB, u32);
-extern void func_8013A28C(void *, struct func_801D306C_StructA);
+extern s32 func_80011140(void *, void *, struct demo02Actor2FCopy3Main_StructB, u32);
+extern void func_8013A28C(void *, struct demo02Actor2FCopy3Main_StructA);
 extern u8 D_8008DA88[];
 extern u8 D_801D306C[];
 extern u8 D_801BC025[];
-extern struct func_801D32BC_Struct D_801E1490;
+extern struct demo02Actor2FCopy3IsAtMotionFrame_Struct D_801E1490;
 
 extern void gobjSetMidProc(void *, s32);
-void func_801D306C(struct func_801D306C_StructT *arg0, struct func_801D306C_StructR *arg1) {
-    struct func_801D306C_StructB *p;
-    struct func_801D306C_StructQ *q;
-    if (func_801CC540() != 0) {
+void demo02Actor2FCopy3Main(struct demo02Actor2FCopy3Main_StructT *arg0, struct demo02Actor2FCopy3Main_StructR *arg1) {
+    struct demo02Actor2FCopy3Main_StructB *p;
+    struct demo02Actor2FCopy3Main_StructQ *q;
+    if (demoActorsWaiting() != 0) {
         gobjSetMidProc(arg0, D_801D306C);
         return;
     }
     if (D_801DB354 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct func_801D306C_StructA *)D_801DB354);
+        func_8013A28C(D_8008DA88, *(struct demo02Actor2FCopy3Main_StructA *)D_801DB354);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB354 = 0;
     }
-    p = (struct func_801D306C_StructB *)D_801DB358;
+    p = (struct demo02Actor2FCopy3Main_StructB *)D_801DB358;
     if (p != 0) {
         if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB358 = 0;
@@ -74,20 +74,20 @@ void func_801D306C(struct func_801D306C_StructT *arg0, struct func_801D306C_Stru
         } else {
             D_801DB35C = 0;
         }
-        *(struct func_801D306C_StructA *)&D_801E1490 = *(struct func_801D306C_StructA *)&arg1->u4->u2C->u5C;
-        *(struct func_801D306C_StructA *)&D_801E1480 = *(struct func_801D306C_StructA *)&D_801BC025[3];
+        *(struct demo02Actor2FCopy3Main_StructA *)&D_801E1490 = *(struct demo02Actor2FCopy3Main_StructA *)&arg1->u4->u2C->u5C;
+        *(struct demo02Actor2FCopy3Main_StructA *)&D_801E1480 = *(struct demo02Actor2FCopy3Main_StructA *)&D_801BC025[3];
     }
 }
 
 
 
-s32 func_801D3260(void) {
+s32 demo02Actor2FCopy3IsBlending(void) {
     return D_801DB358 != 0;
 }
 
 
 
-s32 func_801D3270(void) {
+s32 demo02Actor2FCopy3IsMotionEnded(void) {
     if (D_801DB358 != 0) {
         return 0;
     }
@@ -98,18 +98,18 @@ s32 func_801D3270(void) {
 }
 
 
-u8 *func_801D32B0(void) {
+u8 *demo02Actor2FCopy3GetMotionDelta(void) {
     return &D_801E1480;
 }
 
 
-struct func_801D32BC_Struct {
+struct demo02Actor2FCopy3IsAtMotionFrame_Struct {
     s32 unk0;
     u16 unk4;
 };
 
 
-s32 func_801D32BC(s32 arg0, u16 arg1) {
+s32 demo02Actor2FCopy3IsAtMotionFrame(s32 arg0, u16 arg1) {
     if (arg0 != D_801E1490.unk0) {
         return 0;
     }

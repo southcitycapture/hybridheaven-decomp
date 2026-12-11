@@ -107,7 +107,7 @@ typedef struct camOperationClaim_Struct {
 extern f32 func_8002FC20(f32);
 
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32, s32, s32);
+extern void dbgPrintf(s32, s32, s32, void *, s32, s32, s32, s32);
 extern const u8 D_80189540[];
 
 void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
@@ -146,7 +146,7 @@ void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
         w = arg2 - *(f32 *)((u8 *)&D_801BBBF0 + 0x388);
         sp54 = func_8002FC20(x * x + y * y + w * w);
     }
-    func_8001DFFC(9, 0x14, 0x78, D_80189540, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
+    dbgPrintf(9, 0x14, 0x78, D_80189540, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
 }
 #undef camOperationClaim_Struct
 
@@ -273,40 +273,40 @@ void camChangeToYaw(s32 arg0, s16 arg1) {
 #undef camEyeAtForYaw
 
 
-typedef struct func_80117DA0_Struct0 {
+typedef struct camOperationPlayerBlend_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80117DA0_Struct0;
+} camOperationPlayerBlend_Struct0;
 
-typedef struct func_80117DA0_Struct1 {
+typedef struct camOperationPlayerBlend_Struct1 {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80117DA0_Struct1;
+} camOperationPlayerBlend_Struct1;
 
-typedef struct func_80117DA0_Struct2 {
+typedef struct camOperationPlayerBlend_Struct2 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_80117DA0_Struct2;
+} camOperationPlayerBlend_Struct2;
 
-extern s32 func_80011140(s32, s32, func_80117DA0_Struct2, s32);
+extern s32 func_80011140(s32, s32, camOperationPlayerBlend_Struct2, s32);
 extern s16 D_80216BF8;
-extern func_80117DA0_Struct2 D_80216B90;
+extern camOperationPlayerBlend_Struct2 D_80216B90;
 
-s32 func_80117DA0(arg0, arg1)
-func_80117DA0_Struct0 *arg0;
+s32 camOperationPlayerBlend(arg0, arg1)
+camOperationPlayerBlend_Struct0 *arg0;
 s32 arg1;
 {
     s32 sp24;
     s32 flags;
 
     sp24 = arg0->unk5C;
-    flags = ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0;
+    flags = ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0;
     if (flags & 0x2000) {
         D_80216BF8 -= 1;
         if (D_80216BF8 <= 0) {
             D_80216BF8 = 0;
-            ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
+            ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
         }
     } else {
         D_80216BF8 = 0;
@@ -385,12 +385,12 @@ void camOperationPlayerMotion(camOperationPlayerMotion_Struct0 *arg0, s32 arg1) 
     s32 flags;
 
     sp24 = arg0->unk5C;
-    flags = ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0;
+    flags = ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0;
     if (flags & 0x2000) {
         D_80216BF8 -= 1;
         if (D_80216BF8 <= 0) {
             D_80216BF8 = 0;
-            ((func_80117DA0_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
+            ((camOperationPlayerBlend_Struct1 *) &D_801BBBF0)->unkEF0 = flags & 0xDFFF;
         }
     } else {
         D_80216BF8 = 0;
@@ -441,11 +441,11 @@ extern const u8 D_801895E0[];
 #define A0 (*(s16 *)p0)
 #define A1 (*(s16 *)p1)
 void cam_operation1_selfview_init(void *p0, void *p1) {
-extern void func_8001DFFC();
+extern void dbgPrintf();
     f32 x, y;
     s16 t;
 
-    func_8001DFFC(8, 0x14, 0x6E, D_801895E0, H->unkA2, H->unkA4);
+    dbgPrintf(8, 0x14, 0x6E, D_801895E0, H->unkA2, H->unkA4);
     x = (ABS(H->unkA2) > 10) ? H->unkA2 : 0.0;
     y = (ABS(H->unkA4) > 10) ? (s32)(H->unkA4 * (u32)H->unk18) : 0.0;
     if (ABS(x) > ABS(y)) {
@@ -491,11 +491,11 @@ const u8 D_80189650[0x108] =
     "process(cam_operation1_selfview_main normal_end)\n\000\000\000"
     "\312\344\300\265\303\346\n";
 
-#define func_80117DA0 func_80117DA0__cam_operation1_selfview_main
+#define camOperationPlayerBlend camOperationPlayerBlend__cam_operation1_selfview_main
 #define cam_operation2_init cam_operation2_init__cam_operation1_selfview_main
-#define func_80117DA0 func_80117DA0_ctx
-#undef func_80117DA0
-extern s32 func_80117DA0();
+#define camOperationPlayerBlend camOperationPlayerBlend_ctx
+#undef camOperationPlayerBlend
+extern s32 camOperationPlayerBlend();
 
 typedef struct cam_operation1_selfview_main_StructB {
     u8 pad0[0x12];
@@ -523,7 +523,7 @@ extern void cam_operation2_init();
 #undef cam_operation2_init
 #define D_801BBCD0 D_801BBCD0__cam_operation1_selfview_main_e669883c
 #define D_801BBCD8 D_801BBCD8__cam_operation1_selfview_main_e669883c
-#define func_80117DA0 func_80117DA0__cam_operation1_selfview_main_e669883c
+#define camOperationPlayerBlend camOperationPlayerBlend__cam_operation1_selfview_main_e669883c
 #define camSelfviewEyeAt camSelfviewEyeAt__cam_operation1_selfview_main_e669883c
 #define cam_operation1_selfview_main_StructA cam_operation1_selfview_main_StructA__cam_operation1_selfview_main_e669883c
 #define cam_operation1_selfview_main_StructB cam_operation1_selfview_main_StructB__cam_operation1_selfview_main_e669883c
@@ -549,7 +549,7 @@ typedef struct cam_operation1_selfview_main_StructA {
 extern cam_operation1_selfview_main_StructA *D_801BBCD0;
 extern cam_operation1_selfview_main_StructA *D_801BBCD8;
 extern void camSelfviewEyeAt(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7);
-extern s32 func_80117DA0();
+extern s32 camOperationPlayerBlend();
 extern void cam_operation2_init();
 
 void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
@@ -567,7 +567,7 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
     sp7C = v->unk40 + (sp64 - v->unk40) * 0.25;
     sp78 = v->unk44 + (sp60 - v->unk44) * 0.25;
     func_8011AAF4(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
-    if (func_80117DA0(arg0, arg1) == 0) {
+    if (camOperationPlayerBlend(arg0, arg1) == 0) {
         *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
         *(s16 *)D_801BBB92 = 0;
         *(s16 *)D_801BBB98 = 0;
@@ -577,13 +577,13 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
 }
 #undef D_801BBCD0
 #undef D_801BBCD8
-#undef func_80117DA0
+#undef camOperationPlayerBlend
 #undef camSelfviewEyeAt
 #undef cam_operation1_selfview_main_StructA
 #undef cam_operation1_selfview_main_StructB
 #undef cam_operation2_init
 #define cam_operation2_init cam_operation2_init__cam_operation1_selfview_main
-#undef func_80117DA0
+#undef camOperationPlayerBlend
 #undef cam_operation2_init
 
 /* Readonly diagnostics, formerly _ro_cam_operation2_init.s. */
@@ -641,7 +641,7 @@ extern void D_80117F64();
 extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 extern void cam_operation1_selfview_init(void *, void *);
 extern u8 func_801E5010[];
-extern u8 func_80379970[];
+extern u8 playerDamageStart[];
 
 #define G_80118768 ((cam_operation2_init_Struct3 *) &D_801BBBF0)
 #define YAW_80118768 (*(s16 *) D_801BBB90)
@@ -660,7 +660,7 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
     if (G_80118768->unkEF0 & 0x1000) {
         arg0->unk24->unk22 = 1;
         camChangeToDefault((s32) arg0);
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
     if (!(G_80118768->unk9E & 4) || (D_801BBBF0.unk18E != 0) || !(arg0->unk30 & 4)) {
@@ -698,20 +698,20 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
 #undef camDebugWallDistance
 #undef cam_operation1_selfview_init
 
-#define func_80117DA0 func_80117DA0__camOperation2Start
+#define camOperationPlayerBlend camOperationPlayerBlend__camOperation2Start
 #define camOperationSaveView camOperationSaveView__camOperation2Start
 
-extern s32 func_80117DA0();
+extern s32 camOperationPlayerBlend();
 extern void camOperationSaveView();
 extern void cam_operation2_main();
 
 void camOperation2Start(s32 arg0) {
-    if (func_80117DA0() == 0) {
+    if (camOperationPlayerBlend() == 0) {
         camOperationSaveView();
         gobjSetMidProc(arg0, cam_operation2_main);
     }
 }
-#undef func_80117DA0
+#undef camOperationPlayerBlend
 #undef camOperationSaveView
 
 #undef G
@@ -829,7 +829,7 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
         if (D_801636F4 != 0) {
             DPRINT(D_801897E4 + 0x44); /* "process(cam_operation2_main damage_end)\n" */
         }
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
     } else if (!(G->unk9E & 1) || ((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0 || !(arg0->unk30 & 4)) {
         func_8011AAF4(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
         if (D_801636F4 != 0) {
@@ -883,20 +883,20 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
 #undef camUpFromRoll
 #define G ((func_801178E4_Struct *)&D_801BBBF0)
 
-#define func_80117DA0 func_80117DA0__camOperation3Start
+#define camOperationPlayerBlend camOperationPlayerBlend__camOperation3Start
 #define camOperationSaveView camOperationSaveView__camOperation3Start
 #define cam_operation3_main cam_operation3_main__camOperation3Start
-extern s32 func_80117DA0();
+extern s32 camOperationPlayerBlend();
 extern void camOperationSaveView();
 extern void cam_operation3_main();
 
 void camOperation3Start(s32 arg0) {
-    if (func_80117DA0() == 0) {
+    if (camOperationPlayerBlend() == 0) {
         camOperationSaveView();
         gobjSetMidProc(arg0, cam_operation3_main);
     }
 }
-#undef func_80117DA0
+#undef camOperationPlayerBlend
 #undef camOperationSaveView
 #undef cam_operation3_main
 
@@ -1147,7 +1147,7 @@ void cam_operation3_main(cam_operation3_main_Struct0 *arg0) {
     if (G->unkEF0 & 0x1000) {
         arg0->unk24->unk22 = 1;
         camChangeToYaw((s32)arg0, YAW);
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
     if (!(G->unk9E & 2) || (((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0) || !(arg0->unk30 & 4)) {

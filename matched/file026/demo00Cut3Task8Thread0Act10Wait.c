@@ -18,7 +18,7 @@ case0:
     if (demoTimeElapsed(0x031AFB9F) == 0) {
         goto block_10;
     }
-    func_8038D28C(0x1F0);
+    demoSoundPlay(0x1F0);
     D_801FBB08 = 1;
     goto block_10;
 
@@ -26,7 +26,7 @@ case1:
     if (demoTimeElapsed(0x0339801F) == 0) {
         goto block_10;
     }
-    func_8038D28C(0x1E7);
+    demoSoundPlay(0x1E7);
     D_801FBB08 = 2;
     goto block_10;
 
@@ -34,7 +34,7 @@ case2:
     if (demoTimeElapsed(0x036746DF) == 0) {
         goto block_10;
     }
-    func_8038D28C(0x1F2);
+    demoSoundPlay(0x1F2);
     D_801FBB08 = 0;
     return 0xB;
 
@@ -67,34 +67,34 @@ block_10:
     return 0xA;
 
 sub0:
-    func_8038D28C(0x1E9);
+    demoSoundPlay(0x1E9);
     return 0xA;
 
 sub1:
-    func_8038D28C(0x1EA);
+    demoSoundPlay(0x1EA);
     return 0xA;
 
 sub2:
-    func_8038D28C(0x1EB);
+    demoSoundPlay(0x1EB);
     return 0xA;
 
 sub3:
-    func_8038D28C(0x1EC);
+    demoSoundPlay(0x1EC);
     return 0xA;
 
 sub4:
-    func_8038D28C(0x1ED);
+    demoSoundPlay(0x1ED);
     return 0xA;
 
 sub5:
-    func_8038D28C(0x1EE);
+    demoSoundPlay(0x1EE);
     return 0xA;
 
 sub6:
-    func_8038D28C(0x1EF);
+    demoSoundPlay(0x1EF);
     return 0xA;
 
 sub7:
-    func_8038D28C(0x1F1);
+    demoSoundPlay(0x1F1);
     return 0xA;
 }

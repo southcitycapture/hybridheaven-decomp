@@ -33,7 +33,7 @@ s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0) {
     sp24 = arg0->unk98;
     sp20 = arg0->unk9C;
     sp1E = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
-    if (func_80148044() != 0) {
+    if (gameIsMode11() != 0) {
         return 0;
     }
     if (func_80126944() == 1) {

@@ -7,7 +7,7 @@ extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern s32 randInt();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -38,14 +38,14 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern void obj054DropItem(obj054Kind24Step_Struct *);
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);
-extern s16 func_801FD3EC(s16, s16, s16);
-extern s32 func_801FD4F4(s16, s16, s32);
+extern s16 mathAngleStep(s16, s16, s16);
+extern s32 mathAngleWithin(s16, s16, s32);
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s32 func_801FDB3C(s32);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 extern s16 func_801FD284(s16, s16, f32);
 extern s32 D_80217CBC[];
@@ -69,11 +69,11 @@ s32 obj054Kind22Step(obj054Kind24Step_Struct *arg0, struct obj054Kind22Step_Stru
  case 4:
   sp5E=func_8001EF38(D_801BBCD0__obj054Kind22Step->inner->x-arg0->unk94,D_801BBCD0__obj054Kind22Step->inner->z-arg0->unk9C);
   if(!(arg0->unkAC&1)) {
-   arg0->unkA2=func_801FD3EC(arg0->unkA2,sp5E,45);
-   if(func_801FD4F4(arg0->unkA2,sp5E,45)!=0) { arg0->unk90=9; arg0->unk3C=0; }
+   arg0->unkA2=mathAngleStep(arg0->unkA2,sp5E,45);
+   if(mathAngleWithin(arg0->unkA2,sp5E,45)!=0) { arg0->unk90=9; arg0->unk3C=0; }
   } else {
    arg0->unkA2=func_801FD284(arg0->unkA2,sp5E,0.2f);
-   if(func_801FD4F4(arg0->unkA2,sp5E,45)!=0) {
+   if(mathAngleWithin(arg0->unkA2,sp5E,45)!=0) {
     sp50=func_8001EAD0(arg0->unkA2);
     if(colLineTestPlayer((f32)((f64)sp50+arg0->unk94),(f32)((f64)arg0->unk98+5.0),(f32)((f64)func_8001EB64(arg0->unkA2)+arg0->unk9C),D_801BBCD0__obj054Kind22Step->inner->x,(f32)((f64)D_801BBCD0__obj054Kind22Step->inner->y+0.5),D_801BBCD0__obj054Kind22Step->inner->z)==0) { arg0->unk90=15; arg0->unk3C=0; }
     else { arg0->unk90=2; arg0->unk3C=0; }
@@ -106,11 +106,11 @@ s32 obj054Kind22Step(obj054Kind24Step_Struct *arg0, struct obj054Kind22Step_Stru
   goto common;
  case 7:
   if(sp58==0) {
-   func_801FC830(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x116);
-   func_80380F94(arg0->unk94,(f32)((f64)arg0->unk98+7.5),arg0->unk9C,0,0.0f,0.0f,0x13);
+   sndPlayAtRange(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x116);
+   fxPoolSpawn(arg0->unk94,(f32)((f64)arg0->unk98+7.5),arg0->unk9C,0,0.0f,0.0f,0x13);
   }
   if(sp58>=8) {
-   arg1->unk4->unk22=0; arg1->unk0->unk22=0; arg0->unk90=0; arg0->unk2C&=~0x800; func_801FCF98(arg0); return 0;
+   arg1->unk4->unk22=0; arg1->unk0->unk22=0; arg0->unk90=0; arg0->unk2C&=~0x800; obj054DropItem(arg0); return 0;
   }
 reload:
  default:
@@ -118,8 +118,8 @@ common:
   if(arg0->unk90!=7 && arg0->unk90!=0 && !(arg0->unkAC&2)) {
    if(colLineTestPlayer(arg0->unk94,arg0->unk98-arg0->unk44,arg0->unk9C,arg0->unk94,(f32)((f64)arg0->unk98-0.6),arg0->unk9C)!=0 && D_801BBF44[6]!=0x16) {
     if((f64)arg0->unk44<=-3.8) {
-     func_801FC830(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x1FE);
-     func_80380F94(arg0->unk94,arg0->unk98,arg0->unk9C,0.0f,0.0f,0.0f,0x1F);
+     sndPlayAtRange(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x1FE);
+     fxPoolSpawn(arg0->unk94,arg0->unk98,arg0->unk9C,0.0f,0.0f,0.0f,0x1F);
     }
     arg0->unk98=D_801BBF74; arg0->unk44=0.0f;
    } else { if((f64)arg0->unk44>-4.0) arg0->unk44=(f32)((f64)arg0->unk44-0.15); }
@@ -133,8 +133,8 @@ common:
     arg0->unkB0--;
     if(arg0->unkB0==0) { arg0->unk90=7; arg0->unk3C=0; }
     else {
-     func_801FC830(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x3A9);
-     func_80380F94(arg0->unk94,(f32)((f64)arg0->unk98+7.5),arg0->unk9C,0,0.0f,0.0f,0x11);
+     sndPlayAtRange(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x3A9);
+     fxPoolSpawn(arg0->unk94,(f32)((f64)arg0->unk98+7.5),arg0->unk9C,0,0.0f,0.0f,0x11);
     }
     func_801FDB3C(sp60);
    }

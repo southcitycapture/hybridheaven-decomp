@@ -7,8 +7,8 @@ extern void trkSetPitch(void);
 extern void trkEnvReleaseNow(void);
 extern void trkEnvRelease(void);
 extern void trkEnvTick(void);
-extern s32 func_80023D04();
-extern void func_80023A74(void);
+extern s32 trkSetVolume();
+extern void trkFadeVolume(void);
 
 typedef struct trkMusicTick_Struct {
     u8 pad0[6];
@@ -55,8 +55,8 @@ void trkMusicTick(void) {
         trkEnvTick();
     }
     if (((trkMusicTick_Struct *) D_800CBDA4)->unk6 & 1) {
-        func_80023D04();
+        trkSetVolume();
         return;
     }
-    func_80023A74();
+    trkFadeVolume();
 }

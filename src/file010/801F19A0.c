@@ -1680,7 +1680,7 @@ void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
 #define D_801BBBF0 D_801BBBF0__obj050RideToStart
 #define D_8021AFD0 D_8021AFD0__obj050RideToStart
 #define gobjSetMidProc gobjSetMidProc__obj050RideToStart
-#define func_801F3430 func_801F3430__obj050RideToStart
+#define obj050Arrive obj050Arrive__obj050RideToStart
 #define liftMoveAttached liftMoveAttached__obj050RideToStart
 #define liftMoveAttached_Base liftMoveAttached_Base__obj050RideToStart
 #define liftMoveAttached_Hi liftMoveAttached_Hi__obj050RideToStart
@@ -1718,7 +1718,7 @@ struct liftMoveAttached_Base {
 extern struct liftMoveAttached_Base D_801BBBF0;
 extern s8 D_8021AFD0;
 extern void gobjSetMidProc(void *, void *);
-void func_801F3430(void *arg0, void *arg1);
+void obj050Arrive(void *arg0, void *arg1);
 void liftMoveAttached(f32 arg0);
 
 
@@ -1758,7 +1758,7 @@ void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, H(d), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = H(arg0->unk38);
         ((struct obj050RideToStart_StructGlobal *) D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        gobjSetMidProc(arg0, func_801F3430);
+        gobjSetMidProc(arg0, obj050Arrive);
     } else {
         D_801BBBF0.unkE0->unk2C->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
     }
@@ -1786,7 +1786,7 @@ void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef D_8021AFD0
 #undef gobjSetMidProc
-#undef func_801F3430
+#undef obj050Arrive
 #undef liftMoveAttached
 #undef liftMoveAttached_Base
 #undef liftMoveAttached_Hi
@@ -1799,13 +1799,13 @@ void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
 extern u16 D_801BBBF4;
 extern void obj050WaitPlayerOff();
 
-typedef struct func_801F3430_Arg0 {
+typedef struct obj050Arrive_Arg0 {
     u8 pad0[0x24];
     u8 *unk24;
     u8 pad28[0x10];
     u8 *unk38;
-} func_801F3430_Arg0;
-void func_801F3430(func_801F3430_Arg0 *arg0, void *arg1) {
+} obj050Arrive_Arg0;
+void obj050Arrive(obj050Arrive_Arg0 *arg0, void *arg1) {
     if (D_801BBBF4 == 0xD) {
         if ((f64)*(f32 *)(*(u8 **)(arg0->unk24 + 0x30) + 8) == ((f64)(f32)*(s16 *)(arg0->unk38 + 8) / 10.0 + 0.5)) {
             sndPlay(0x1FC);
@@ -1843,7 +1843,7 @@ void obj050WaitPlayerOff(struct obj012WaitPlayerOff_O *arg0, s32 arg1) {
 
 #define gobjSetMidProc gobjSetMidProc__obj050MoveToEnd
 #define obj012MoveToEnd_Struct30 obj012MoveToEnd_Struct30__obj050MoveToEnd
-#define func_801F3430 func_801F3430__obj050MoveToEnd
+#define obj050Arrive obj050Arrive__obj050MoveToEnd
 extern void gobjSetMidProc(void *, void *);
 struct obj012MoveToEnd_Struct30 {
     u8 pad0[4];
@@ -1851,7 +1851,7 @@ struct obj012MoveToEnd_Struct30 {
     f32 unk8;
     s32 unkC;
 };
-void func_801F3430(void *arg0, void *arg1);
+void obj050Arrive(void *arg0, void *arg1);
 
 
 struct obj050MoveToEnd_S38 {
@@ -1904,12 +1904,12 @@ void obj050MoveToEnd(struct obj050MoveToEnd_Arg *arg0, s32 arg1) {
     }
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f64)(f32)(s16)(v1->unk10 >> 16) + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
-        gobjSetMidProc((s32)arg0, (void *)func_801F3430);
+        gobjSetMidProc((s32)arg0, (void *)obj050Arrive);
     }
 }
 #undef gobjSetMidProc
 #undef obj012MoveToEnd_Struct30
-#undef func_801F3430
+#undef obj050Arrive
 
 
 

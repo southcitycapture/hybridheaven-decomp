@@ -162,7 +162,7 @@ if __name__ == "__main__":
 
 
 class StrayDefinitions(unittest.TestCase):
-    """12-06: file057 func_8035FFA8, an unregistered one-line K&R definition with an empty `if` in src/: the audit
+    """12-06: file057 battleGetStrikeEntry, an unregistered one-line K&R definition with an empty `if` in src/: the audit
     reads it (one_line_definition) and reports C definitions with no registry entry (unregistered_definitions)."""
     ONE_LINE = ('#include "common.h"\n'
                 'void *func_80000040(arg0) void *arg0; { register s32 *p; p = arg0; if (p == NULL) {} return p; }\n')

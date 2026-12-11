@@ -12,9 +12,9 @@ struct demo20Cut0Task3Thread3Act2_StructOuter {
 };
 extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
 void *demoGetTask(s32 arg0);
-extern void func_801CCE50(s32, s32, s32);
-extern void func_801CCE88(s32, s32, s32, s32);
-extern void func_801CCEC8(s32, s32, s32, s32);
+extern void demoLightSetAmbient(s32, s32, s32);
+extern void demoLightSetColor(s32, s32, s32, s32);
+extern void demoLightSetDir(s32, s32, s32, s32);
 
 
 typedef struct func_801E43D8_StructC { u8 pad[0x4B]; u8 unk4B; } func_801E43D8_StructC;
@@ -42,11 +42,11 @@ s32 func_801E43D8() {
         a1 = (u32)(215.0f * t + 40.0f) & 0xFF;
         red = (u32)(87.0f * t + 40.0f) & 0xFF;
         blue = a1 & 0xFF;
-        func_801CCE50(red, a1, blue);
-        func_801CCEC8(0, -0x40, -0x40, 0xF);
-        func_801CCE88(0, 0x50, 0x46, 0x5A);
-        func_801CCEC8(1, 0x40, 0x40, 0xF);
-        func_801CCE88(1, 0x50, 0x46, 0x5A);
+        demoLightSetAmbient(red, a1, blue);
+        demoLightSetDir(0, -0x40, -0x40, 0xF);
+        demoLightSetColor(0, 0x50, 0x46, 0x5A);
+        demoLightSetDir(1, 0x40, 0x40, 0xF);
+        demoLightSetColor(1, 0x50, 0x46, 0x5A);
     }
     D_801EA740++;
     if (D_801EA740 >= 0x3C) {

@@ -24,8 +24,8 @@ extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
 extern void func_801C3C3C(s32);
 extern void gobjSetMidProc(void *, void *);
 extern void playerActDispatch();
-extern void func_801C3BAC(u16);
-extern s32 func_801C3B48(s32);
+extern void playerSetAct(u16);
+extern s32 playerSetReport(s32);
 extern s32 func_80010550(s32, s32);
 extern struct playerAct6Turn_Struct10 D_801E0B10;
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
@@ -60,8 +60,8 @@ void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
-            func_801C3BAC(0);
-            func_801C3B48(4);
+            playerSetAct(0);
+            playerSetReport(4);
             gobjSetMidProc(arg0, playerActDispatch);
         }
     }

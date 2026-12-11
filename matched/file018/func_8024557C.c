@@ -1,17 +1,17 @@
 #include "context.h"
-extern void func_8024564C();
-extern func_80246E60_StructGlobal D_80258F3C;
+extern void obj114BlendMotion3();
+extern obj114BlendMotion16_StructGlobal D_80258F3C;
 
 typedef struct func_8024557C_StructInner {
     u8 pad0[0x1C];
-    func_80246E60_StructGlobal unk1C;
+    obj114BlendMotion16_StructGlobal unk1C;
     u8 pad28[0x50];
     s16 unk78;
 } func_8024557C_StructInner;
 
 typedef struct func_8024557C_Struct {
     u8 pad0[0x24];
-    func_80244F28_StructMid *unk24;
+    obj114CamLine182_StructMid *unk24;
     u8 pad28[4];
     s32 unk2C;
     u8 pad30[0x1C];
@@ -50,5 +50,5 @@ void func_8024557C(func_8024557C_Struct *arg0, s32 *arg1) {
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
     func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
-    gobjSetMidProc(arg0, func_8024564C);
+    gobjSetMidProc(arg0, obj114BlendMotion3);
 }

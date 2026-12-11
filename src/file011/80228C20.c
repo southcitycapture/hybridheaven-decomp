@@ -57,7 +57,7 @@ battleAngleToOpponent_StructArg *arg0;
 }
 
 
-void func_80228CC4(battleAngleToOpponent_StructArg *arg0, f32 arg1, f32 arg2)
+void battleAngleToOpponentOffset(battleAngleToOpponent_StructArg *arg0, f32 arg1, f32 arg2)
 {
   battleAngleToOpponent_StructPos *v0;
   battleAngleToOpponent_StructPos *v1;
@@ -411,8 +411,8 @@ typedef struct func_80229404_Struct {
     func_80229404_StructSub *unk334;
 } func_80229404_Struct;
 
-s32 func_80376300();
-void func_80376BE4(void *);
+s32 battleOpponentYawNearLine();
+void battleSetCommandFromTech(void *);
 
 void func_80229404(BattleFighter *arg0) {
     BattleFighter *other;
@@ -423,17 +423,17 @@ void func_80229404(BattleFighter *arg0) {
         other = (BattleFighter *) &D_801BC03C;
     }
     if (((other->unk30 << 0xB) >> 0x1E) == 1) {
-        if (func_80376300() != 0) {
+        if (battleOpponentYawNearLine() != 0) {
             arg0->tech = arg0->enemyData[0x81];
         } else {
             arg0->tech = arg0->enemyData[0x7F];
         }
-    } else if (func_80376300() != 0) {
+    } else if (battleOpponentYawNearLine() != 0) {
         arg0->tech = arg0->enemyData[0x80];
     } else {
         arg0->tech = arg0->enemyData[0x82];
     }
-    func_80376BE4(arg0);
+    battleSetCommandFromTech(arg0);
 }
 
 
@@ -1480,7 +1480,7 @@ void func_8022B394(func_8022B394_Struct *arg0, s32 arg1) {
 
 extern void gobjDestroy();
 
-void func_8022B3C0(s32 arg0, s32 arg1) {
+void battleCpuDestroyProc(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     gobjDestroy(arg0, *p);

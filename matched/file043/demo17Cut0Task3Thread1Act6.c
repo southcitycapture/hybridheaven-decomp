@@ -23,9 +23,9 @@ struct demo17Cut0Task3Thread1Act1Wait_Struct3 {
 extern struct demo17Cut0Task3Thread1Act1Wait_Struct3 *D_8038D8D0;
 #define ENTRY(off) (*(struct demo17Cut0Task3Thread1Act1Wait_Struct2 **)((u8 *)D_8038D8D0 + (off)))
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, s32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, s32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 s32 demo17Cut0Task3Thread1Act6(s32 arg0, s32 arg1) {
     f64 t;
     f32 k;
@@ -34,11 +34,11 @@ s32 demo17Cut0Task3Thread1Act6(s32 arg0, s32 arg1) {
     s32 i;
     u64 r;
 
-    if (func_801C0DE4(3, 1, 0x40F33334) != 0) {
-        func_801C0EB0(3, 1);
+    if (demoTimerElapsed(3, 1, 0x40F33334) != 0) {
+        demoTimerStop(3, 1);
         return 7;
     }
-    r = func_801C0F18(3, 1);
+    r = demoTimerGetMicros(3, 1);
     t = func_80034C24(r);
     i = 1;
     if (D_801E96B8 + 1 >= 2) {

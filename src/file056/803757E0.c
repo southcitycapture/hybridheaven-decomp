@@ -4,53 +4,53 @@
 const u8 D_803890E0[0xC] =
     "\245\277\244\316\305\270\263\253\303\346\n";
 
-#define D_803885D8 D_803885D8__func_803757E0
-#define D_80388698 D_80388698__func_803757E0
-#define D_80388728 D_80388728__func_803757E0
-#define func_80010550 func_80010550__func_803757E0
-#define func_8012CE9C func_8012CE9C__func_803757E0
-#define func_80375A04_Arg func_80375A04_Arg__func_803757E0
-#define func_80375A04_Mid func_80375A04_Mid__func_803757E0
-#define func_80375A04_Obj func_80375A04_Obj__func_803757E0
-#define func_80375A04_Pos func_80375A04_Pos__func_803757E0
-typedef struct func_80375A04_Pos {
+#define D_803885D8 D_803885D8__messengerMotionStep
+#define D_80388698 D_80388698__messengerMotionStep
+#define D_80388728 D_80388728__messengerMotionStep
+#define func_80010550 func_80010550__messengerMotionStep
+#define func_8012CE9C func_8012CE9C__messengerMotionStep
+#define messengerCanTalk_Arg messengerCanTalk_Arg__messengerMotionStep
+#define messengerCanTalk_Mid messengerCanTalk_Mid__messengerMotionStep
+#define messengerCanTalk_Obj messengerCanTalk_Obj__messengerMotionStep
+#define messengerCanTalk_Pos messengerCanTalk_Pos__messengerMotionStep
+typedef struct messengerCanTalk_Pos {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[0x4];
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_80375A04_Pos;
-typedef struct func_80375A04_Mid {
+} messengerCanTalk_Pos;
+typedef struct messengerCanTalk_Mid {
     u8 pad0[0x2C];
-    func_80375A04_Pos *unk2C;
-} func_80375A04_Mid;
-typedef struct func_80375A04_Obj {
+    messengerCanTalk_Pos *unk2C;
+} messengerCanTalk_Mid;
+typedef struct messengerCanTalk_Obj {
     u8 pad0[0xE];
     u16 unkE;
-} func_80375A04_Obj;
-typedef struct func_80375A04_Arg {
+} messengerCanTalk_Obj;
+typedef struct messengerCanTalk_Arg {
     u8 pad0[0x24];
-    func_80375A04_Mid *unk24;
+    messengerCanTalk_Mid *unk24;
     u8 pad28[0x34];
-    func_80375A04_Obj *unk5C;
-} func_80375A04_Arg;
+    messengerCanTalk_Obj *unk5C;
+} messengerCanTalk_Arg;
 
 
-typedef struct func_803757E0_StructArg {
+typedef struct messengerMotionStep_StructArg {
     s32 w0;
     s32 w1;
     s32 w2;
-} func_803757E0_Arg;
+} messengerMotionStep_Arg;
 
-extern func_803757E0_Arg *D_80388728[][6];
-extern func_803757E0_Arg *D_80388698[][3];
-extern func_803757E0_Arg *D_803885D8[][8];
-extern s32 func_8012CE9C(s32, func_80375A04_Obj *, func_803757E0_Arg, s32);
+extern messengerMotionStep_Arg *D_80388728[][6];
+extern messengerMotionStep_Arg *D_80388698[][3];
+extern messengerMotionStep_Arg *D_803885D8[][8];
+extern s32 func_8012CE9C(s32, messengerCanTalk_Obj *, messengerMotionStep_Arg, s32);
 extern s32 func_80010550();
 
-s32 func_803757E0(func_80375A04_Arg *arg0, s32 arg1, u8 arg2, u8 arg3) {
-    func_80375A04_Obj *obj;
+s32 messengerMotionStep(messengerCanTalk_Arg *arg0, s32 arg1, u8 arg2, u8 arg3) {
+    messengerCanTalk_Obj *obj;
     s32 var_v1;
     s32 var_t0;
     s32 adjusted;
@@ -120,203 +120,203 @@ s32 func_803757E0(func_80375A04_Arg *arg0, s32 arg1, u8 arg2, u8 arg3) {
 #undef D_80388728
 #undef func_80010550
 #undef func_8012CE9C
-#undef func_80375A04_Arg
-#undef func_80375A04_Mid
-#undef func_80375A04_Obj
-#undef func_80375A04_Pos
+#undef messengerCanTalk_Arg
+#undef messengerCanTalk_Mid
+#undef messengerCanTalk_Obj
+#undef messengerCanTalk_Pos
 
-#define D_8012A630 D_8012A630__func_80375A04
-#define func_8001EF38 func_8001EF38__func_80375A04
+#define D_8012A630 D_8012A630__messengerCanTalk
+#define func_8001EF38 func_8001EF38__messengerCanTalk
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-typedef struct func_80377140_Struct {
+typedef struct savePointSaveMenuInit_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
-} func_80377140_Struct;
+} savePointSaveMenuInit_Struct;
 
 
-typedef struct func_80375A04_Pos {
+typedef struct messengerCanTalk_Pos {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[0x4];
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_80375A04_Pos;
+} messengerCanTalk_Pos;
 
-typedef struct func_80375A04_Mid {
+typedef struct messengerCanTalk_Mid {
     u8 pad0[0x2C];
-    func_80375A04_Pos *unk2C;
-} func_80375A04_Mid;
+    messengerCanTalk_Pos *unk2C;
+} messengerCanTalk_Mid;
 
-typedef struct func_80375A04_Glob {
+typedef struct messengerCanTalk_Glob {
     u8 pad0[0xE0];
-    func_80375A04_Mid *unkE0;
+    messengerCanTalk_Mid *unkE0;
     u8 padE4[0xE10];
     u8 unkEF4;
-} func_80375A04_Glob;
+} messengerCanTalk_Glob;
 
-typedef struct func_80375A04_Obj {
+typedef struct messengerCanTalk_Obj {
     u8 pad0[0xE];
     u16 unkE;
-} func_80375A04_Obj;
+} messengerCanTalk_Obj;
 
-typedef struct func_80375A04_Arg {
+typedef struct messengerCanTalk_Arg {
     u8 pad0[0x24];
-    func_80375A04_Mid *unk24;
+    messengerCanTalk_Mid *unk24;
     u8 pad28[0x34];
-    func_80375A04_Obj *unk5C;
-} func_80375A04_Arg;
+    messengerCanTalk_Obj *unk5C;
+} messengerCanTalk_Arg;
 
-extern func_80375A04_Glob D_801BBBF0__func_80375A04;
-extern struct func_80377140_Struct CAT(D_801BBBF, 0);
-#define func_80375A04_GG D_801BBBF0__func_80375A04
-#define func_80375A04_GC ((func_80375A04_Glob *)&CAT(D_801BBBF, 0))
+extern messengerCanTalk_Glob D_801BBBF0__messengerCanTalk;
+extern struct savePointSaveMenuInit_Struct CAT(D_801BBBF, 0);
+#define messengerCanTalk_GG D_801BBBF0__messengerCanTalk
+#define messengerCanTalk_GC ((messengerCanTalk_Glob *)&CAT(D_801BBBF, 0))
 extern s16 func_8001EF38(f32, f32);
 
 #undef D_8012A630
 #undef func_8001EF38
-#undef func_80375A04_GC
-#undef func_80375A04_GG
-#define D_8012A630 D_8012A630__func_80375A04_5eb7a373
-#define D_801BBBF0 D_801BBBF0__func_80375A04_5eb7a373
-#define D_801BBBF0__func_80375A04 D_801BBBF0__func_80375A04__func_80375A04_5eb7a373
-#define func_8001EF38 func_8001EF38__func_80375A04_5eb7a373
-#define func_80375A04_Arg func_80375A04_Arg__func_80375A04_5eb7a373
-#define func_80375A04_Glob func_80375A04_Glob__func_80375A04_5eb7a373
-#define func_80375A04_Mid func_80375A04_Mid__func_80375A04_5eb7a373
-#define func_80375A04_Obj func_80375A04_Obj__func_80375A04_5eb7a373
-#define func_80375A04_Pos func_80375A04_Pos__func_80375A04_5eb7a373
+#undef messengerCanTalk_GC
+#undef messengerCanTalk_GG
+#define D_8012A630 D_8012A630__messengerCanTalk_5eb7a373
+#define D_801BBBF0 D_801BBBF0__messengerCanTalk_5eb7a373
+#define D_801BBBF0__messengerCanTalk D_801BBBF0__messengerCanTalk__messengerCanTalk_5eb7a373
+#define func_8001EF38 func_8001EF38__messengerCanTalk_5eb7a373
+#define messengerCanTalk_Arg messengerCanTalk_Arg__messengerCanTalk_5eb7a373
+#define messengerCanTalk_Glob messengerCanTalk_Glob__messengerCanTalk_5eb7a373
+#define messengerCanTalk_Mid messengerCanTalk_Mid__messengerCanTalk_5eb7a373
+#define messengerCanTalk_Obj messengerCanTalk_Obj__messengerCanTalk_5eb7a373
+#define messengerCanTalk_Pos messengerCanTalk_Pos__messengerCanTalk_5eb7a373
 extern u8 D_801BBBF0[];
-typedef struct func_80375A04_Pos {
+typedef struct messengerCanTalk_Pos {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[0x4];
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_80375A04_Pos;
-typedef struct func_80375A04_Mid {
+} messengerCanTalk_Pos;
+typedef struct messengerCanTalk_Mid {
     u8 pad0[0x2C];
-    func_80375A04_Pos *unk2C;
-} func_80375A04_Mid;
-typedef struct func_80375A04_Obj {
+    messengerCanTalk_Pos *unk2C;
+} messengerCanTalk_Mid;
+typedef struct messengerCanTalk_Obj {
     u8 pad0[0xE];
     u16 unkE;
-} func_80375A04_Obj;
-typedef struct func_80375A04_Arg {
+} messengerCanTalk_Obj;
+typedef struct messengerCanTalk_Arg {
     u8 pad0[0x24];
-    func_80375A04_Mid *unk24;
+    messengerCanTalk_Mid *unk24;
     u8 pad28[0x34];
-    func_80375A04_Obj *unk5C;
-} func_80375A04_Arg;
+    messengerCanTalk_Obj *unk5C;
+} messengerCanTalk_Arg;
 
-typedef struct func_80375A04_Glob {
+typedef struct messengerCanTalk_Glob {
     u8 pad0[0xE0];
-    func_80375A04_Mid *unkE0;
+    messengerCanTalk_Mid *unkE0;
     u8 padE4[0xE10];
     u8 unkEF4;
-} func_80375A04_Glob;
+} messengerCanTalk_Glob;
 
-extern func_80375A04_Glob D_801BBBF0__func_80375A04;
-#define func_80375A04_GG D_801BBBF0__func_80375A04
-#define func_80375A04_GC ((func_80375A04_Glob *)D_801BBBF0)
+extern messengerCanTalk_Glob D_801BBBF0__messengerCanTalk;
+#define messengerCanTalk_GG D_801BBBF0__messengerCanTalk
+#define messengerCanTalk_GC ((messengerCanTalk_Glob *)D_801BBBF0)
 extern s32 func_8001EF38(f32, f32, void *);
 extern s32 D_8012A630(void *, f32, void *, s16);
 
-s32 func_80375A04(void *arg0) {
-    func_80375A04_Obj *obj;
+s32 messengerCanTalk(void *arg0) {
+    messengerCanTalk_Obj *obj;
     s32 diff;
     s16 angle;
 
-    obj = ((func_80375A04_Arg *)arg0)->unk5C;
-    diff = func_8001EF38(func_80375A04_GC->unkE0->unk2C->unk4 - ((func_80375A04_Arg *)arg0)->unk24->unk2C->unk4, func_80375A04_GC->unkE0->unk2C->unkC - ((func_80375A04_Arg *)arg0)->unk24->unk2C->unkC, func_80375A04_GC);
-    angle = (s16)(func_80375A04_GG.unkE0->unk2C->unk12 - diff) & 0x1FFF;
+    obj = ((messengerCanTalk_Arg *)arg0)->unk5C;
+    diff = func_8001EF38(messengerCanTalk_GC->unkE0->unk2C->unk4 - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unk4, messengerCanTalk_GC->unkE0->unk2C->unkC - ((messengerCanTalk_Arg *)arg0)->unk24->unk2C->unkC, messengerCanTalk_GC);
+    angle = (s16)(messengerCanTalk_GG.unkE0->unk2C->unk12 - diff) & 0x1FFF;
     if (obj->unkE == 0x2D) {
-        if (D_8012A630(arg0, 12.0f, &func_80375A04_GG, angle) != 0) {
-            func_80375A04_GG.unkEF4 |= 0x10;
-            if (func_80375A04_GG.unkEF4 & 1) {
+        if (D_8012A630(arg0, 12.0f, &messengerCanTalk_GG, angle) != 0) {
+            messengerCanTalk_GG.unkEF4 |= 0x10;
+            if (messengerCanTalk_GG.unkEF4 & 1) {
                 if (angle > 0x800 && angle < 0x1800) {
-                    func_80375A04_GG.unkEF4 &= ~1;
+                    messengerCanTalk_GG.unkEF4 &= ~1;
                     return 1;
                 }
-                func_80375A04_GG.unkEF4 &= ~1;
+                messengerCanTalk_GG.unkEF4 &= ~1;
             }
         }
     } else {
-        if (D_8012A630(arg0, 12.0f, &func_80375A04_GG, angle) != 0) {
-            func_80375A04_GG.unkEF4 |= 0x10;
-            if (func_80375A04_GG.unkEF4 & 1) {
+        if (D_8012A630(arg0, 12.0f, &messengerCanTalk_GG, angle) != 0) {
+            messengerCanTalk_GG.unkEF4 |= 0x10;
+            if (messengerCanTalk_GG.unkEF4 & 1) {
                 if (angle > 0x800 && angle < 0x1800) {
-                    func_80375A04_GG.unkEF4 &= ~1;
+                    messengerCanTalk_GG.unkEF4 &= ~1;
                     return 1;
                 }
-                func_80375A04_GG.unkEF4 &= ~1;
+                messengerCanTalk_GG.unkEF4 &= ~1;
             }
         } else {
-            func_80375A04_GG.unkEF4 &= ~0x10;
+            messengerCanTalk_GG.unkEF4 &= ~0x10;
         }
     }
     return 0;
 }
-#undef func_80375A04_GG
-#undef func_80375A04_GC
+#undef messengerCanTalk_GG
+#undef messengerCanTalk_GC
 #undef D_8012A630
 #undef D_801BBBF0
-#undef D_801BBBF0__func_80375A04
+#undef D_801BBBF0__messengerCanTalk
 #undef func_8001EF38
-#undef func_80375A04_Arg
-#undef func_80375A04_Glob
-#undef func_80375A04_Mid
-#undef func_80375A04_Obj
-#undef func_80375A04_Pos
-#define D_8012A630 D_8012A630__func_80375A04
-#define func_8001EF38 func_8001EF38__func_80375A04
-#define func_80375A04_GC ((func_80375A04_Glob *)&CAT(D_801BBBF, 0))
-#define func_80375A04_GG D_801BBBF0__func_80375A04
+#undef messengerCanTalk_Arg
+#undef messengerCanTalk_Glob
+#undef messengerCanTalk_Mid
+#undef messengerCanTalk_Obj
+#undef messengerCanTalk_Pos
+#define D_8012A630 D_8012A630__messengerCanTalk
+#define func_8001EF38 func_8001EF38__messengerCanTalk
+#define messengerCanTalk_GC ((messengerCanTalk_Glob *)&CAT(D_801BBBF, 0))
+#define messengerCanTalk_GG D_801BBBF0__messengerCanTalk
 #undef CAT2
 #undef CAT
-#undef func_80375A04_GG
-#undef func_80375A04_GC
+#undef messengerCanTalk_GG
+#undef messengerCanTalk_GC
 #undef D_8012A630
 #undef func_8001EF38
 
-#define D_801BBBF0 D_801BBBF0__func_80375B6C
-#define D_80388F60 D_80388F60__func_80375B6C
-#define D_80388FA0 D_80388FA0__func_80375B6C
-#define func_8001EAD0 func_8001EAD0__func_80375B6C
-#define func_8001EB64 func_8001EB64__func_80375B6C
-#define func_8002FC20 func_8002FC20__func_80375B6C
-#define func_8010843C func_8010843C__func_80375B6C
-#define func_8011AAF4 func_8011AAF4__func_80375B6C
-#define randInt randInt__func_80375B6C
+#define D_801BBBF0 D_801BBBF0__messengerTalkCamera
+#define D_80388F60 D_80388F60__messengerTalkCamera
+#define D_80388FA0 D_80388FA0__messengerTalkCamera
+#define func_8001EAD0 func_8001EAD0__messengerTalkCamera
+#define func_8001EB64 func_8001EB64__messengerTalkCamera
+#define func_8002FC20 func_8002FC20__messengerTalkCamera
+#define func_8010843C func_8010843C__messengerTalkCamera
+#define func_8011AAF4 func_8011AAF4__messengerTalkCamera
+#define randInt randInt__messengerTalkCamera
 extern u8 D_801BBBF0[];
 
 
-typedef struct func_80375B6C_StructPos {
+typedef struct messengerTalkCamera_StructPos {
     u8 pad0[4];
     f32 x;
     f32 y;
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_80375B6C_StructPos;
+} messengerTalkCamera_StructPos;
 
-typedef struct func_80375B6C_StructMid {
+typedef struct messengerTalkCamera_StructMid {
     u8 pad0[0x2C];
-    func_80375B6C_StructPos *pos;
-} func_80375B6C_StructMid;
+    messengerTalkCamera_StructPos *pos;
+} messengerTalkCamera_StructMid;
 
-typedef struct func_80375B6C_StructArg {
+typedef struct messengerTalkCamera_StructArg {
     u8 pad0[0x24];
-    func_80375B6C_StructMid *mid;
-} func_80375B6C_StructArg;
+    messengerTalkCamera_StructMid *mid;
+} messengerTalkCamera_StructArg;
 
-typedef struct func_80375B6C_StructGlobal {
+typedef struct messengerTalkCamera_StructGlobal {
     u8 pad0[0xE0];
-    func_80375B6C_StructMid *mid;
-} func_80375B6C_StructGlobal;
+    messengerTalkCamera_StructMid *mid;
+} messengerTalkCamera_StructGlobal;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
@@ -335,19 +335,19 @@ extern u8 D_80388FA0[];
 #undef func_8010843C
 #undef func_8011AAF4
 #undef randInt
-#define D_801BBBF0 D_801BBBF0__func_80375B6C_d7dbaf1b
-#define D_80388F60 D_80388F60__func_80375B6C_d7dbaf1b
-#define D_80388FA0 D_80388FA0__func_80375B6C_d7dbaf1b
-#define func_8001EAD0 func_8001EAD0__func_80375B6C_d7dbaf1b
-#define func_8001EB64 func_8001EB64__func_80375B6C_d7dbaf1b
-#define func_8002FC20 func_8002FC20__func_80375B6C_d7dbaf1b
-#define func_8010843C func_8010843C__func_80375B6C_d7dbaf1b
-#define func_8011AAF4 func_8011AAF4__func_80375B6C_d7dbaf1b
-#define randInt randInt__func_80375B6C_d7dbaf1b
-#define func_80375B6C_StructArg func_80375B6C_StructArg__func_80375B6C_d7dbaf1b
-#define func_80375B6C_StructGlobal func_80375B6C_StructGlobal__func_80375B6C_d7dbaf1b
-#define func_80375B6C_StructMid func_80375B6C_StructMid__func_80375B6C_d7dbaf1b
-#define func_80375B6C_StructPos func_80375B6C_StructPos__func_80375B6C_d7dbaf1b
+#define D_801BBBF0 D_801BBBF0__messengerTalkCamera_d7dbaf1b
+#define D_80388F60 D_80388F60__messengerTalkCamera_d7dbaf1b
+#define D_80388FA0 D_80388FA0__messengerTalkCamera_d7dbaf1b
+#define func_8001EAD0 func_8001EAD0__messengerTalkCamera_d7dbaf1b
+#define func_8001EB64 func_8001EB64__messengerTalkCamera_d7dbaf1b
+#define func_8002FC20 func_8002FC20__messengerTalkCamera_d7dbaf1b
+#define func_8010843C func_8010843C__messengerTalkCamera_d7dbaf1b
+#define func_8011AAF4 func_8011AAF4__messengerTalkCamera_d7dbaf1b
+#define randInt randInt__messengerTalkCamera_d7dbaf1b
+#define messengerTalkCamera_StructArg messengerTalkCamera_StructArg__messengerTalkCamera_d7dbaf1b
+#define messengerTalkCamera_StructGlobal messengerTalkCamera_StructGlobal__messengerTalkCamera_d7dbaf1b
+#define messengerTalkCamera_StructMid messengerTalkCamera_StructMid__messengerTalkCamera_d7dbaf1b
+#define messengerTalkCamera_StructPos messengerTalkCamera_StructPos__messengerTalkCamera_d7dbaf1b
 #define ZP2(a, b) a##_##b
 #define ZP(a, b) ZP2(a, b)
 #define zB_77 D_801BBBF0_ctx77
@@ -362,29 +362,29 @@ extern u8 D_801BBBF0[];
 
 
 
-typedef struct func_80375B6C_StructPos {
+typedef struct messengerTalkCamera_StructPos {
     u8 pad0[4];
     f32 x;
     f32 y;
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_80375B6C_StructPos;
+} messengerTalkCamera_StructPos;
 
-typedef struct func_80375B6C_StructMid {
+typedef struct messengerTalkCamera_StructMid {
     u8 pad0[0x2C];
-    func_80375B6C_StructPos *pos;
-} func_80375B6C_StructMid;
+    messengerTalkCamera_StructPos *pos;
+} messengerTalkCamera_StructMid;
 
-typedef struct func_80375B6C_StructArg {
+typedef struct messengerTalkCamera_StructArg {
     u8 pad0[0x24];
-    func_80375B6C_StructMid *mid;
-} func_80375B6C_StructArg;
+    messengerTalkCamera_StructMid *mid;
+} messengerTalkCamera_StructArg;
 
-typedef struct func_80375B6C_StructGlobal {
+typedef struct messengerTalkCamera_StructGlobal {
     u8 pad0[0xE0];
-    func_80375B6C_StructMid *mid;
-} func_80375B6C_StructGlobal;
+    messengerTalkCamera_StructMid *mid;
+} messengerTalkCamera_StructGlobal;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
@@ -394,7 +394,7 @@ extern s32 randInt(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
 
-s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
+s32 messengerTalkCamera(messengerTalkCamera_StructArg *arg0, u8 arg1) {
     f32 v[7];
     f32 dx;
     f32 dy;
@@ -411,14 +411,14 @@ s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
     s16 angle;
     u8 count;
     s32 mode = arg1;
-    func_80375B6C_StructPos *player;
-    func_80375B6C_StructPos *other;
-    func_80375B6C_StructArg *actor = arg0;
+    messengerTalkCamera_StructPos *player;
+    messengerTalkCamera_StructPos *other;
+    messengerTalkCamera_StructArg *actor = arg0;
 
     count = 0;
     angle = randInt(0x20) << 8;
     dx = (player = actor->mid->pos,
-          other = ((func_80375B6C_StructGlobal *)&D_801BBBF0)->mid->pos,
+          other = ((messengerTalkCamera_StructGlobal *)&D_801BBBF0)->mid->pos,
           player->x - other->x);
     dy = player->y - other->y;
     dz = player->z - other->z;
@@ -448,7 +448,7 @@ loop_3:
         break;
     default:
 generic:
-        other = ((func_80375B6C_StructGlobal *)&D_801BBBF0)->mid->pos;
+        other = ((messengerTalkCamera_StructGlobal *)&D_801BBBF0)->mid->pos;
         player = actor->mid->pos;
         var_fs0 = (f32)((f64)(other->x + player->x) * 0.5);
         var_fs1 = (f32)(((f64)(other->y + player->y) * 0.5) + 15.0);
@@ -481,19 +481,19 @@ generic:
 #undef func_8010843C
 #undef func_8011AAF4
 #undef randInt
-#undef func_80375B6C_StructArg
-#undef func_80375B6C_StructGlobal
-#undef func_80375B6C_StructMid
-#undef func_80375B6C_StructPos
-#define D_801BBBF0 D_801BBBF0__func_80375B6C
-#define D_80388F60 D_80388F60__func_80375B6C
-#define D_80388FA0 D_80388FA0__func_80375B6C
-#define func_8001EAD0 func_8001EAD0__func_80375B6C
-#define func_8001EB64 func_8001EB64__func_80375B6C
-#define func_8002FC20 func_8002FC20__func_80375B6C
-#define func_8010843C func_8010843C__func_80375B6C
-#define func_8011AAF4 func_8011AAF4__func_80375B6C
-#define randInt randInt__func_80375B6C
+#undef messengerTalkCamera_StructArg
+#undef messengerTalkCamera_StructGlobal
+#undef messengerTalkCamera_StructMid
+#undef messengerTalkCamera_StructPos
+#define D_801BBBF0 D_801BBBF0__messengerTalkCamera
+#define D_80388F60 D_80388F60__messengerTalkCamera
+#define D_80388FA0 D_80388FA0__messengerTalkCamera
+#define func_8001EAD0 func_8001EAD0__messengerTalkCamera
+#define func_8001EB64 func_8001EB64__messengerTalkCamera
+#define func_8002FC20 func_8002FC20__messengerTalkCamera
+#define func_8010843C func_8010843C__messengerTalkCamera
+#define func_8011AAF4 func_8011AAF4__messengerTalkCamera
+#define randInt randInt__messengerTalkCamera
 #undef D_801BBBF0
 #undef D_80388F60
 #undef D_80388FA0
@@ -504,11 +504,11 @@ generic:
 #undef func_8011AAF4
 #undef randInt
 
-#define D_801BBBF0 D_801BBBF0__func_80375F98
-#define D_801BBCD0 D_801BBCD0__func_80375F98
-#define D_80388FE0 D_80388FE0__func_80375F98
-#define func_8002FC20 func_8002FC20__func_80375F98
-#define func_8011AAF4 func_8011AAF4__func_80375F98
+#define D_801BBBF0 D_801BBBF0__messengerCamReturn
+#define D_801BBCD0 D_801BBCD0__messengerCamReturn
+#define D_80388FE0 D_80388FE0__messengerCamReturn
+#define func_8002FC20 func_8002FC20__messengerCamReturn
+#define func_8011AAF4 func_8011AAF4__messengerCamReturn
 #define ZP(a, b) ZP2(a, b)
 #define ZP2(a, b) a##_##b
 #define zB_77 D_801BBBF0_ctx77
@@ -519,7 +519,7 @@ extern f32 func_8002FC20(f32);
 extern void func_8011AAF4(u8 *, s32, void *, void *, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
-typedef struct func_80375F98_Pos {
+typedef struct messengerCamReturn_Pos {
     u8 pad0[0x4];
     f32 x;
     f32 y;
@@ -531,30 +531,30 @@ typedef struct func_80375F98_Pos {
     f32 unk3C;
     u8 pad40[4];
     f32 unk44;
-} func_80375F98_Pos;
+} messengerCamReturn_Pos;
 
-typedef struct func_80375F98_Mid {
+typedef struct messengerCamReturn_Mid {
     u8 pad0[0x2C];
-    func_80375F98_Pos *pos;
-} func_80375F98_Mid;
+    messengerCamReturn_Pos *pos;
+} messengerCamReturn_Mid;
 
-typedef struct func_80375F98_Arg {
+typedef struct messengerCamReturn_Arg {
     u8 pad0[0x24];
-    func_80375F98_Mid *mid;
-} func_80375F98_Arg;
+    messengerCamReturn_Mid *mid;
+} messengerCamReturn_Arg;
 
-typedef struct func_80375F98_Glob {
+typedef struct messengerCamReturn_Glob {
     u8 pad0[0xE0];
-    func_80375F98_Mid *unkE0;
+    messengerCamReturn_Mid *unkE0;
     u8 padE4[4];
-    func_80375F98_Mid *unkE8;
-} func_80375F98_Glob;
+    messengerCamReturn_Mid *unkE8;
+} messengerCamReturn_Glob;
 
-extern func_80375F98_Mid *D_801BBCD0;
+extern messengerCamReturn_Mid *D_801BBCD0;
 extern u8 D_80388FE0[];
-#define GL ((func_80375F98_Glob *)D_801BBBF0)
+#define GL ((messengerCamReturn_Glob *)D_801BBBF0)
 
-void func_80375F98(func_80375F98_Arg *arg0, s32 arg1) {
+void messengerCamReturn(messengerCamReturn_Arg *arg0, s32 arg1) {
     f32 x1, y1, z1;
     f32 x2, y2, z2;
 

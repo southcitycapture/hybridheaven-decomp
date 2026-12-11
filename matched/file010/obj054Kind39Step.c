@@ -19,7 +19,7 @@ extern f32 func_8002FC20(f32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -50,20 +50,20 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern void obj054DropItem(obj054Kind24Step_Struct *);
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);
 extern s16 func_801FD284(s16,s16,f32);
-extern s32 func_801FD4F4(s16, s16, s32);
+extern s32 mathAngleWithin(s16, s16, s32);
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s32 func_801FDB3C(s32);
-struct func_80212A28_Struct {
+struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
 };
-void func_80212A28(struct func_80212A28_Struct *arg0);
-u8 func_80212A48(struct func_80212A28_Struct *arg0);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+void obj054NextSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+u8 obj054GetSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -122,13 +122,13 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
         sp70 = func_8001EB64((s16)sp6A) * 40.0f + D_801BBCD0->inner->z;
         sp6A = func_8001EF38(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C);
         arg0->unkA2 = func_801FD284(arg0->unkA2, (s16)sp6A, 0.4f);
-        if (func_801FD4F4(arg0->unkA2, (s16)sp6A, 0x71)) {
+        if (mathAngleWithin(arg0->unkA2, (s16)sp6A, 0x71)) {
             arg0->unk40 = (sp74 - arg0->unk94) / 9.0f;
             arg0->unk48 = (sp70 - arg0->unk9C) / 9.0f;
             arg0->unk90 = 5;
             arg0->unk3C = 0;
-            func_80212A28((void *)arg0);
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C88[func_80212A48((void *)arg0) % 3]);
+            obj054NextSoundIndex((void *)arg0);
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C88[obj054GetSoundIndex((void *)arg0) % 3]);
         }
         break;
     case 5:
@@ -159,7 +159,7 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
             if (hit) func_801FD260(hit, arg0);
             hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 3.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.9 + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x15, 0, 0);
             if (hit) func_801FD260(hit, arg0);
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C90[func_80212A48((void *)arg0) % 3]);
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C90[obj054GetSoundIndex((void *)arg0) % 3]);
         }
         if (sp64 >= 45) {
             arg0->unk90 = 11;
@@ -178,14 +178,14 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         if (sp64 == 0) {
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x116);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x12);
         }
         if (sp64 >= 4) {
             arg1->unk0->unk22 = 0;
             arg1->unk4->unk22 = 0;
             arg0->unk90 = 0;
-            func_801FCF98((void *)arg0);
+            obj054DropItem((void *)arg0);
             return 0;
         }
         break;
@@ -219,8 +219,8 @@ s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *a
                 arg0->unk90 = 7;
                 arg0->unk3C = 0;
             } else {
-                func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
-                func_80380F94(arg0->unk94, arg0->unk98 + 2.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
+                sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
+                fxPoolSpawn(arg0->unk94, arg0->unk98 + 2.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x10);
                 arg0->unk90 = 4;
                 arg0->unk3C = 0;
                 arg1->unk4->unk30->unk48 = 0xFF;

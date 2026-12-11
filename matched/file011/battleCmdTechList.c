@@ -5,7 +5,7 @@ extern s8 D_8023E3A4;
 extern u8 D_80240828[];
 extern void (*D_80216D10[])(void *, s32);
 extern s32 func_8001B204(s32, s16, s16, void *, ...);
-extern void func_80234ED4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
+extern void battleCmdBuildWindow(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 typedef struct battleCmdComboSlotSelect_Part {
     u8 pad0[4];
     u16 unk4;
@@ -23,23 +23,23 @@ typedef struct battleCmdComboSlotSelect_Struct {
     u8 pad2[6];
     u16 unkAC;
 } battleCmdComboSlotSelect_Struct;
-void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
-typedef struct func_80235EB4_Inner { u8 pad[0xC]; u16 unkC; } func_80235EB4_Inner;
-typedef struct func_80235EB4_Struct {
+void battleCmdSlideWindow(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
+typedef struct battleCmdMoveCursorEnabled_Inner { u8 pad[0xC]; u16 unkC; } battleCmdMoveCursorEnabled_Inner;
+typedef struct battleCmdMoveCursorEnabled_Struct {
     u8 pad[0x94];
-    func_80235EB4_Inner *unk94;
+    battleCmdMoveCursorEnabled_Inner *unk94;
     u8 pad2[0xA4 - 0x98];
     s8 unkA4;
     s8 unkA5;
-} func_80235EB4_Struct;
-s32 func_80235EB4(func_80235EB4_Struct *arg0);
-u8 func_802362B8(void *arg0);
-typedef struct func_8023648C_Struct {
+} battleCmdMoveCursorEnabled_Struct;
+s32 battleCmdMoveCursorEnabled(battleCmdMoveCursorEnabled_Struct *arg0);
+u8 battleCmdPageEntryCount(void *arg0);
+typedef struct battleCmdBuildFreeComboMenu_Struct {
     u8 pad[0xA3];
     s8 unkA3;
-} func_8023648C_Struct;
-void func_8023648C(func_8023648C_Struct *arg0, s32 arg1);
-void func_802364E8(void *arg0, s32 arg1);
+} battleCmdBuildFreeComboMenu_Struct;
+void battleCmdBuildFreeComboMenu(battleCmdBuildFreeComboMenu_Struct *arg0, s32 arg1);
+void battleCmdBuildAttackMenu(void *arg0, s32 arg1);
 struct battleCmdAttackMenu_Struct1 {
     u8 pad0[4];
     u16 unk4;
@@ -136,7 +136,7 @@ typedef struct battleCmdFreeComboHitChosen_A {
 } battleCmdFreeComboHitChosen_A;
 void battleCmdFreeComboHitChosen(battleCmdFreeComboHitChosen_A *arg0, s32 arg1);
 
-extern void func_80234724();
+extern void battleCmdUpdatePageArrows();
 extern void func_80020744(s32);
 extern void gobjSetMidProc();
 
@@ -180,28 +180,28 @@ void battleCmdTechList(battleCmdTechList_Obj *arg0, s32 arg1) {
 
     p = arg0->unk94;
     if (arg0->unkA2 == 0) {
-        if (func_80235EB4((void *)arg0) == 0) {
+        if (battleCmdMoveCursorEnabled((void *)arg0) == 0) {
             if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
                 arg0->unkA1 = arg0->unkA1 - 1;
                 if (arg0->unkA1 == 0) {
                     if (*(u8 *)(&D_8023E3A4) == 0) {
-                        func_802364E8(arg0, arg1);
+                        battleCmdBuildAttackMenu(arg0, arg1);
                     } else {
-                        func_8023648C((void *)arg0, arg1);
+                        battleCmdBuildFreeComboMenu((void *)arg0, arg1);
                     }
                 } else {
-                    arg0->unkA3 = func_802362B8(arg0);
-                    func_80234ED4(arg0, arg1, 0, 1, 2);
+                    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+                    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
                 }
             } else if (p->unkC & 0x100) {
                 if (arg0->unkA0 != arg0->unkA1) {
                     func_80020744(0x300);
                     arg0->unkA2 = -1;
                     arg0->unkA1 = arg0->unkA1 + 1;
-                    arg0->unkA3 = func_802362B8(arg0);
-                    func_80234ED4(arg0, arg1, 0, 1, 2);
+                    arg0->unkA3 = battleCmdPageEntryCount(arg0);
+                    battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
                 }
             } else if ((p->unk4 & 0x8000) && (arg0->unkA5 < arg0->unkA4)) {
                 func_80020744(0x104);
@@ -216,14 +216,14 @@ void battleCmdTechList(battleCmdTechList_Obj *arg0, s32 arg1) {
                 gobjSetMidProc(arg0, battleCmdFreeComboHitChosen);
                 return;
             }
-            func_80234724((void *)arg0, arg1, 1);
+            battleCmdUpdatePageArrows((void *)arg0, arg1, 1);
         }
     }
     if (arg0->unkA2 == 1) {
         if (arg0->unkA1 == 0) {
-            func_80235394((void *)arg0, arg1, 1);
+            battleCmdSlideWindow((void *)arg0, arg1, 1);
         } else {
-            func_80235394((void *)arg0, arg1, 3);
+            battleCmdSlideWindow((void *)arg0, arg1, 3);
         }
         if (arg0->unkA2 == 0) {
             if (arg0->unkA1 == 0) {
@@ -239,7 +239,7 @@ void battleCmdTechList(battleCmdTechList_Obj *arg0, s32 arg1) {
             gobjSetMidProc(arg0, D_80237B7C);
         }
     } else if (arg0->unkA2 == -1) {
-        func_80235394((void *)arg0, arg1, 3);
+        battleCmdSlideWindow((void *)arg0, arg1, 3);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = arg0->unkA3 / 2;
             gobjSetMidProc(arg0, D_80237B7C);

@@ -17,7 +17,7 @@ extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126880(s32 arg0);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_8012C97C(u16, u16);
-extern s32 func_8012FFC0();
+extern s32 doorGetCodeKeyLevel();
 extern s32 func_80150584();
 extern s32 func_801C3044();
 extern s32 func_801C3B88();                                /* extern */
@@ -38,7 +38,7 @@ extern void gobjSetMidProc();
 extern s32 gobjCollectDobjs(void *);
 extern void func_800179B0();
 extern void func_8001F74C(void *);
-extern void func_8001F7D4(void *);
+extern void gobjSetFlag4(void *);
 extern void sndPlay(s32);
 extern void func_8012636C(void *, s32);
 extern s32 func_80126820(u16);
@@ -51,7 +51,7 @@ extern void doorStartOpen();
 extern void doorOpenMain();
 extern void doorRequestRoomUnload();
 extern void doorDestruct();
-extern void func_8014F400();
+extern void doorStartFrontCamera();
 extern void doorFrontCamMain();
 extern void doorPassCamMain();
 extern void doorCodeWaitPrompt();
@@ -188,7 +188,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
     s32 i;
 
     if (func_80126CC0(arg0, doorDestruct) != 0) {
-        func_8001F7D4(arg0);
+        gobjSetFlag4(arg0);
         arg0->unk90 = arg0->unk38->unk10 >> 24;
         arg0->unk91 = (arg0->unk38->unk10 >> 16) & 0xFF;
         arg0->unkA4 = arg0->unk38->unk14 >> 24;
@@ -634,7 +634,7 @@ extern u16 D_801BBBF4;
 extern u8 gEntryDoor;
 extern u8 D_801BBF97;
 extern s32 roomGetSpawnLatch(void);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern s32 func_8012FE50(s32, u16, u8, s32, s32);
 
 void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
@@ -660,7 +660,7 @@ void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
         sound = *(u16 *)table->pad12;
         if (sound != 0) {
             pos = arg0->pos;
-            func_801FC830((f32)pos->x / 10.0, (f32)pos->y / 10.0,
+            sndPlayAtRange((f32)pos->x / 10.0, (f32)pos->y / 10.0,
                          (f32)pos->z / 10.0, 500.0f, sound);
             table = &D_8018294C[arg0->unk90];
         }
@@ -809,7 +809,7 @@ s32 doorApproachFrontCamera(struct doorApproachFrontCamera_Struct *arg0, s32 arg
     temp_v0 = (s32) arg0->unk94;
     arg0->unk94 += 1.0f;
     if (temp_v0 == 0) {
-        func_8014F400();
+        doorStartFrontCamera();
         return 1;
     }
     if (gDoorCameraBusy == 0) {
@@ -1667,33 +1667,33 @@ s32 doorWalkPlayerThrough(f32 arg0, f32 arg1) {
 #undef func_801C3C3C
 
 
-typedef struct func_8014F400_Struct_Pos {
+typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F400_Struct_Pos;
+} doorStartFrontCamera_Struct_Pos;
 
-typedef struct func_8014F400_Struct {
+typedef struct doorStartFrontCamera_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8014F400_Struct_Pos *unk38;
+    doorStartFrontCamera_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 unk92;
-} func_8014F400_Struct;
+} doorStartFrontCamera_Struct;
 
-typedef struct func_8014F400_Struct_Table {
+typedef struct doorStartFrontCamera_Struct_Table {
     u8 pad0[0x6];
     u16 unk6;
     u8 pad8[0xC - 0x8];
     u16 unkC;
     u8 padE[0x14 - 0xE];
-} func_8014F400_Struct_Table;
+} doorStartFrontCamera_Struct_Table;
 
-typedef struct func_8014F400_Struct_Mtx {
+typedef struct doorStartFrontCamera_Struct_Mtx {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -1701,16 +1701,16 @@ typedef struct func_8014F400_Struct_Mtx {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_8014F400_Struct_Mtx;
+} doorStartFrontCamera_Struct_Mtx;
 
-typedef struct func_8014F400_Struct_Obj {
+typedef struct doorStartFrontCamera_Struct_Obj {
     u8 pad0[0x2C];
-    func_8014F400_Struct_Mtx *unk2C;
-} func_8014F400_Struct_Obj;
+    doorStartFrontCamera_Struct_Mtx *unk2C;
+} doorStartFrontCamera_Struct_Obj;
 
-typedef struct func_8014F400_Struct_G {
+typedef struct doorStartFrontCamera_Struct_G {
     u8 pad0[0xE8];
-    func_8014F400_Struct_Obj *unkE8;
+    doorStartFrontCamera_Struct_Obj *unkE8;
     u8 padEC[0x1E8 - 0xEC];
     f32 unk1E8;
     f32 unk1EC;
@@ -1729,50 +1729,50 @@ typedef struct func_8014F400_Struct_G {
     f32 unk380;
     f32 unk384;
     f32 unk388;
-} func_8014F400_Struct_G;
+} doorStartFrontCamera_Struct_G;
 
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
 
 
 #undef GG
 #undef TBL
-#define func_8014F400_Struct func_8014F400_Struct__func_8014F400
-#define func_8014F400_Struct_G func_8014F400_Struct_G__func_8014F400
-#define func_8014F400_Struct_Mtx func_8014F400_Struct_Mtx__func_8014F400
-#define func_8014F400_Struct_Obj func_8014F400_Struct_Obj__func_8014F400
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_8014F400
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_8014F400
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
+#define doorStartFrontCamera_Struct doorStartFrontCamera_Struct__doorStartFrontCamera
+#define doorStartFrontCamera_Struct_G doorStartFrontCamera_Struct_G__doorStartFrontCamera
+#define doorStartFrontCamera_Struct_Mtx doorStartFrontCamera_Struct_Mtx__doorStartFrontCamera
+#define doorStartFrontCamera_Struct_Obj doorStartFrontCamera_Struct_Obj__doorStartFrontCamera
+#define doorStartFrontCamera_Struct_Pos doorStartFrontCamera_Struct_Pos__doorStartFrontCamera
+#define doorStartFrontCamera_Struct_Table doorStartFrontCamera_Struct_Table__doorStartFrontCamera
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
 
-typedef struct func_8014F400_Struct_Pos {
+typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F400_Struct_Pos;
+} doorStartFrontCamera_Struct_Pos;
 
-typedef struct func_8014F400_Struct {
+typedef struct doorStartFrontCamera_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8014F400_Struct_Pos *unk38;
+    doorStartFrontCamera_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 unk92;
-} func_8014F400_Struct;
+} doorStartFrontCamera_Struct;
 
-typedef struct func_8014F400_Struct_Table {
+typedef struct doorStartFrontCamera_Struct_Table {
     u8 pad0[0x6];
     u16 unk6;
     u8 pad8[0xC - 0x8];
     u16 unkC;
     u8 padE[0x14 - 0xE];
-} func_8014F400_Struct_Table;
+} doorStartFrontCamera_Struct_Table;
 
-typedef struct func_8014F400_Struct_Mtx {
+typedef struct doorStartFrontCamera_Struct_Mtx {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -1780,16 +1780,16 @@ typedef struct func_8014F400_Struct_Mtx {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_8014F400_Struct_Mtx;
+} doorStartFrontCamera_Struct_Mtx;
 
-typedef struct func_8014F400_Struct_Obj {
+typedef struct doorStartFrontCamera_Struct_Obj {
     u8 pad0[0x2C];
-    func_8014F400_Struct_Mtx *unk2C;
-} func_8014F400_Struct_Obj;
+    doorStartFrontCamera_Struct_Mtx *unk2C;
+} doorStartFrontCamera_Struct_Obj;
 
-typedef struct func_8014F400_Struct_G {
+typedef struct doorStartFrontCamera_Struct_G {
     u8 pad0[0xE8];
-    func_8014F400_Struct_Obj *unkE8;
+    doorStartFrontCamera_Struct_Obj *unkE8;
     u8 padEC[0x1E8 - 0xEC];
     f32 unk1E8;
     f32 unk1EC;
@@ -1808,12 +1808,12 @@ typedef struct func_8014F400_Struct_G {
     f32 unk380;
     f32 unk384;
     f32 unk388;
-} func_8014F400_Struct_G;
+} doorStartFrontCamera_Struct_G;
 
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
-void func_8014F400(arg0)
-    func_8014F400_Struct *arg0;
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
+void doorStartFrontCamera(arg0)
+    doorStartFrontCamera_Struct *arg0;
 {
     s32 angle;
 
@@ -1854,14 +1854,14 @@ void func_8014F400(arg0)
 }
 #undef GG
 #undef TBL
-#undef func_8014F400_Struct
-#undef func_8014F400_Struct_G
-#undef func_8014F400_Struct_Mtx
-#undef func_8014F400_Struct_Obj
-#undef func_8014F400_Struct_Pos
-#undef func_8014F400_Struct_Table
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
+#undef doorStartFrontCamera_Struct
+#undef doorStartFrontCamera_Struct_G
+#undef doorStartFrontCamera_Struct_Mtx
+#undef doorStartFrontCamera_Struct_Obj
+#undef doorStartFrontCamera_Struct_Pos
+#undef doorStartFrontCamera_Struct_Table
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
 
 
 typedef struct doorStartPassCamera_Struct_Cam {
@@ -2002,7 +2002,7 @@ extern f64 D_801906C8;
 #define FBG ((doorPlaceArrivingPlayer_Struct_G *)D_801BBBF0)
 #define FBT(i) (*(u16 *)&D_80182950[i].pad[6])
 
-void doorPlaceArrivingPlayer(func_8014F400_Struct *arg0, s32 arg1) {
+void doorPlaceArrivingPlayer(doorStartFrontCamera_Struct *arg0, s32 arg1) {
     u16 angle;
     f32 distance;
 
@@ -2085,7 +2085,7 @@ typedef struct doorFrontCamMain_Struct {
 float func_8001EAD0(short);
 float func_8001EB64(short);
 #endif
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
 #define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 
 
@@ -2163,7 +2163,7 @@ void doorFrontCamMain(s32 arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef doorFrontCamMain_Struct
-#define GG ((func_8014F400_Struct_G *)D_801BBBF0)
+#define GG ((doorStartFrontCamera_Struct_G *)D_801BBBF0)
 #define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 #undef S
 
@@ -2422,9 +2422,9 @@ block_5:
 
 
 void doorCodePrompt(s32 arg0, s32 arg1) {
-    func_8014F400();
+    doorStartFrontCamera();
     func_800179B0(gMsgEnterCodeKey);
-    func_8012FFC0();
+    doorGetCodeKeyLevel();
     gobjSetMidProc(arg0, doorCodeWaitPrompt);
 }
 
@@ -2432,7 +2432,7 @@ void doorCodePrompt(s32 arg0, s32 arg1) {
 
 void doorCodeWaitPrompt(s32 arg0, s32 arg1) {
     if (func_800178E8() != 0) {
-        if (func_8012FFC0() == 0) {
+        if (doorGetCodeKeyLevel() == 0) {
             gobjSetMidProc(arg0, doorCodeStepBack);
             return;
         }
@@ -2444,18 +2444,18 @@ void doorCodeWaitPrompt(s32 arg0, s32 arg1) {
 #define D_801906EC D_801906EC__doorCodeWalkToDoor
 #define obj013Init_Struct_Data obj013Init_Struct_Data__doorCodeWalkToDoor
 #define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor
-#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct doorStartFrontCamera_Struct__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct_Pos doorStartFrontCamera_Struct_Pos__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct_Table doorStartFrontCamera_Struct_Table__doorCodeWalkToDoor
 #define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor
-typedef struct func_8014F400_Struct_Table {
+typedef struct doorStartFrontCamera_Struct_Table {
     u8 pad0[0x6];
     u16 unk6;
     u8 pad8[0xC - 0x8];
     u16 unkC;
     u8 padE[0x14 - 0xE];
-} func_8014F400_Struct_Table;
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
+} doorStartFrontCamera_Struct_Table;
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -2469,22 +2469,22 @@ typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
     obj013Init_Struct_Data *unk30;
 } obj013Init_Struct_Sub;
-typedef struct func_8014F400_Struct_Pos {
+typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F400_Struct_Pos;
-typedef struct func_8014F400_Struct {
+} doorStartFrontCamera_Struct_Pos;
+typedef struct doorStartFrontCamera_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8014F400_Struct_Pos *unk38;
+    doorStartFrontCamera_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 unk92;
-} func_8014F400_Struct;
+} doorStartFrontCamera_Struct;
 extern void doorCodeWaitArrive(s32 arg0, s32 arg1);
 
 typedef struct doorCodeWalkToDoor_Struct_Local {
@@ -2502,9 +2502,9 @@ extern f32 D_801906EC;
 #undef D_801906EC
 #undef obj013Init_Struct_Data
 #undef obj013Init_Struct_Sub
-#undef func_8014F400_Struct
-#undef func_8014F400_Struct_Pos
-#undef func_8014F400_Struct_Table
+#undef doorStartFrontCamera_Struct
+#undef doorStartFrontCamera_Struct_Pos
+#undef doorStartFrontCamera_Struct_Table
 #undef doorCodeWaitArrive
 #define D_8018294C D_8018294C__doorCodeWalkToDoor_0565bea3
 #define func_8001EAD0 func_8001EAD0__doorCodeWalkToDoor_0565bea3
@@ -2513,9 +2513,9 @@ extern f32 D_801906EC;
 #define obj013Init_Struct_Pair obj013Init_Struct_Pair__doorCodeWalkToDoor_0565bea3
 #define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor_0565bea3
 #define obj013Init_Struct_Table obj013Init_Struct_Table__doorCodeWalkToDoor_0565bea3
-#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor_0565bea3
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor_0565bea3
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor_0565bea3
+#define doorStartFrontCamera_Struct doorStartFrontCamera_Struct__doorCodeWalkToDoor_0565bea3
+#define doorStartFrontCamera_Struct_Pos doorStartFrontCamera_Struct_Pos__doorCodeWalkToDoor_0565bea3
+#define doorStartFrontCamera_Struct_Table doorStartFrontCamera_Struct_Table__doorCodeWalkToDoor_0565bea3
 #define doorCodeWalkToDoor_Struct_Local doorCodeWalkToDoor_Struct_Local__doorCodeWalkToDoor_0565bea3
 #define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor_0565bea3
 typedef struct obj013Init_Struct_Pair {
@@ -2546,29 +2546,29 @@ typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
     obj013Init_Struct_Data *unk30;
 } obj013Init_Struct_Sub;
-typedef struct func_8014F400_Struct_Pos {
+typedef struct doorStartFrontCamera_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F400_Struct_Pos;
-typedef struct func_8014F400_Struct {
+} doorStartFrontCamera_Struct_Pos;
+typedef struct doorStartFrontCamera_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8014F400_Struct_Pos *unk38;
+    doorStartFrontCamera_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
     u8 unk90;
     u8 unk91;
     u8 unk92;
-} func_8014F400_Struct;
-typedef struct func_8014F400_Struct_Table {
+} doorStartFrontCamera_Struct;
+typedef struct doorStartFrontCamera_Struct_Table {
     u8 pad0[0x6];
     u16 unk6;
     u8 pad8[0xC - 0x8];
     u16 unkC;
     u8 padE[0x14 - 0xE];
-} func_8014F400_Struct_Table;
+} doorStartFrontCamera_Struct_Table;
 void doorCodeWaitArrive(s32 arg0, s32 arg1);
 
 
@@ -2584,7 +2584,7 @@ typedef struct doorCodeWalkToDoor_Struct_Local {
     s32 unk1C;
 } doorCodeWalkToDoor_Struct_Local;
 
-void doorCodeWalkToDoor(func_8014F400_Struct *arg0, s32 arg1) {
+void doorCodeWalkToDoor(doorStartFrontCamera_Struct *arg0, s32 arg1) {
     doorCodeWalkToDoor_Struct_Local sp28;
     s16 angle;
 
@@ -2594,8 +2594,8 @@ void doorCodeWalkToDoor(func_8014F400_Struct *arg0, s32 arg1) {
         } else {
             angle = (s16)(arg0->unk24->unk30->unk12 + 0x1000) & 0x1FFF;
         }
-        sp28.x = func_8001EAD0(angle) * ((f32)((func_8014F400_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unk4;
-        sp28.z = func_8001EB64(angle) * ((f32)((func_8014F400_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unkC;
+        sp28.x = func_8001EAD0(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unk4;
+        sp28.z = func_8001EB64(angle) * ((f32)((doorStartFrontCamera_Struct_Table *)D_8018294C)[arg0->unk90].unkC * 0.5 + 2.5) + arg0->unk24->unk30->unkC;
         sp28.kind = 0x1100;
         sp28.flags = 0x01680003;
         sp28.a = 0;
@@ -2613,27 +2613,27 @@ void doorCodeWalkToDoor(func_8014F400_Struct *arg0, s32 arg1) {
 #undef obj013Init_Struct_Pair
 #undef obj013Init_Struct_Sub
 #undef obj013Init_Struct_Table
-#undef func_8014F400_Struct
-#undef func_8014F400_Struct_Pos
-#undef func_8014F400_Struct_Table
+#undef doorStartFrontCamera_Struct
+#undef doorStartFrontCamera_Struct_Pos
+#undef doorStartFrontCamera_Struct_Table
 #undef doorCodeWalkToDoor_Struct_Local
 #undef doorCodeWaitArrive
 #define D_801906EC D_801906EC__doorCodeWalkToDoor
 #define obj013Init_Struct_Data obj013Init_Struct_Data__doorCodeWalkToDoor
 #define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor
-#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct doorStartFrontCamera_Struct__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct_Pos doorStartFrontCamera_Struct_Pos__doorCodeWalkToDoor
+#define doorStartFrontCamera_Struct_Table doorStartFrontCamera_Struct_Table__doorCodeWalkToDoor
 #define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor
 #undef TBL
 #undef D_801906EC
 #undef obj013Init_Struct_Data
 #undef obj013Init_Struct_Sub
-#undef func_8014F400_Struct
-#undef func_8014F400_Struct_Pos
-#undef func_8014F400_Struct_Table
+#undef doorStartFrontCamera_Struct
+#undef doorStartFrontCamera_Struct_Pos
+#undef doorStartFrontCamera_Struct_Table
 #undef doorCodeWaitArrive
-#define TBL ((func_8014F400_Struct_Table *)D_8018294C)
+#define TBL ((doorStartFrontCamera_Struct_Table *)D_8018294C)
 
 
 struct doorCodeWaitArrive_Struct {
@@ -2872,7 +2872,7 @@ float func_8001EB64(short);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const u8 D_80190634[];
 extern s32 D_801C2F0C(s32, void *);
-extern func_8014F400_Struct_Obj *D_801BBCD8;
+extern doorStartFrontCamera_Struct_Obj *D_801BBCD8;
 
 void doorCodeEnd(s32 arg0, s32 arg1) {
     if (func_801C3044() == 0) {
@@ -2945,7 +2945,7 @@ const u8 D_80190634[0x3C] =
 static const f64 D_80190670__rodata[] = { 0.01 };
 static const f64 D_80190678__rodata[] = { 0.01 };
 /* hh-owned-pool doorWalkPlayerThrough 80190680 80190684 */
-/* hh-owned-pool func_8014F400 80190688 801906C0 */
+/* hh-owned-pool doorStartFrontCamera 80190688 801906C0 */
 /* hh-owned-pool doorPlaceArrivingPlayer 801906C0 801906D0 */
 /* hh-owned-pool doorFrontCamMain 801906D0 801906E8 */
 /* hh-owned-pool doorFindNearest 801906E8 801906EC */

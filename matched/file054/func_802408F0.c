@@ -42,7 +42,7 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8015105C(s32);
 extern func_802408F0_V D_80164F40;
-extern struct func_80246730_Struct D_801BBBF0;
+extern struct obj165RequestNextRoom_Struct D_801BBBF0;
 extern u8 D_8017AF38[];
 extern u8 D_802467D4[];
 extern f32 D_80248108;

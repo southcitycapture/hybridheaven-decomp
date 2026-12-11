@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801E9248;
 extern s32 D_801E924C;
-extern void func_801CCE50(s32, s32, s32);
+extern void demoLightSetAmbient(s32, s32, s32);
 
 
 #define DPRINT(args)
@@ -31,7 +31,7 @@ extern void func_801CCE50(s32, s32, s32);
     D_801E9250 = (r);                               \
     D_801E9254 = (g);                               \
     D_801E9258 = (b);                               \
-    func_801CCE50(ir_, ig_, ib_);                   \
+    demoLightSetAmbient(ir_, ig_, ib_);                   \
   } while (0)
 
 extern f32 D_801E9250;

@@ -1,12 +1,12 @@
 #include "common.h"
 extern void D_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3);
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
 extern void D_801CD5E0(void *, void *, f32);
@@ -68,7 +68,7 @@ void func_801D277C(func_801D277C_Struct *arg0, func_801D277C_StructEntry **arg1)
     D_801CD924(0x30, 0x80, 0xA0, fade);
     timer = (s32) arg0->timer++ >= 0x15;
     if (timer || (arg0->config->flags & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
-        gobjSetMidProc(arg0, (s32) func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *) arg0, (s32 *) arg1);
+        gobjSetMidProc(arg0, (s32) efDestroy);
     }
 }

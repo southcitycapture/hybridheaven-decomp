@@ -78,15 +78,15 @@ struct battleFighterRunCommand_StructFighter {
     u8 pad314[0x324-0x314]; void *callback; u8 unk328;
     u8 pad329[0x390-0x329]; u8 unk390; u8 pad391[3]; u8 unk394;
 };
-extern void func_803602D4(s32, s32);
-extern void func_80360818(s32, s32);
-extern void func_8036C110(s32, s32);
-extern void func_80367914(s32, s32);
-extern void func_80369994(s32, s32);
-extern void func_8036D938(s32, s32);
-extern void func_80365FE0(s32, s32);
-extern void func_8036F9B0(s32, s32);
-extern void func_8035C98C(s32, s32);
+extern void battleStrikeClearHitNodes(s32, s32);
+extern void battleStrikeStart(s32, s32);
+extern void battleDownAttackStart(s32, s32);
+extern void battleGrappleMoveStart(s32, s32);
+extern void battleGroundTechStart(s32, s32);
+extern void battleDownEvadeStart(s32, s32);
+extern void battleGetUpStart(s32, s32);
+extern void battleShotCommandInit(s32, s32);
+extern void battleGrabStart(s32, s32);
 
 void battleFighterRunCommand(s32 arg0, s32 arg1) {
     struct battleFighterRunCommand_StructFighter *p;
@@ -119,7 +119,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
     if (p->unk2DE != 0) {
         p->unk2DE = 0;
         p->unk2EC = 1.0f;
-        func_803602D4(arg0, arg1);
+        battleStrikeClearHitNodes(arg0, arg1);
     }
     if (p->flags.f.mode == 3) {
         p->unk312 = 0;
@@ -175,28 +175,28 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
     case 3:
     case 9:
     case 10:
-        func_80360818(arg0, arg1);
+        battleStrikeStart(arg0, arg1);
         return;
     case 8:
-        func_8036C110(arg0, arg1);
+        battleDownAttackStart(arg0, arg1);
         return;
     case 2:
         if ((p->flags38.w >> 31) && (other->flags38.w >> 31)) {
-            func_80367914(arg0, arg1);
+            battleGrappleMoveStart(arg0, arg1);
             return;
         }
         p->flags.byte0.active = 1;
-        func_8035C98C(arg0, arg1);
+        battleGrabStart(arg0, arg1);
         return;
     case 4:
     case 5:
     case 6:
     case 7:
-        func_80369994(arg0, arg1);
+        battleGroundTechStart(arg0, arg1);
         return;
     case 14:
         if (p->flags.f.action && (other->state == 12 || other->state == 19)) {
-            func_8036D938(arg0, arg1);
+            battleDownEvadeStart(arg0, arg1);
             return;
         }
     case 15:
@@ -206,7 +206,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
                 p->flags.b[0] &= ~1;
                 p->flags.b[0] &= 0x7F;
             }
-            func_80365FE0(arg0, arg1);
+            battleGetUpStart(arg0, arg1);
             return;
         }
     case 13:
@@ -217,7 +217,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleFighterDefenceSettle);
         return;
     case 19:
-        func_8036F9B0(arg0, arg1);
+        battleShotCommandInit(arg0, arg1);
         return;
     case 12:
         if (p->substate >= 20 && p->substate < 30) {
@@ -232,7 +232,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
     case 20:
     default:
         if (p->flags.f.action) {
-            func_80365FE0(arg0, arg1);
+            battleGetUpStart(arg0, arg1);
             return;
         }
         vec = &data->unk22;

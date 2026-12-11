@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_801D0498(s32 arg0);
-extern void func_801D0B04(s32 arg0);
+extern void demoActor57ATalkAnim(s32 arg0);
+extern void demoActor57BTalkAnim(s32 arg0);
 
 s32 demo00Cut2Task7Thread0Act10Wait(s32 arg0, s32 arg1) {
     u32 state;
@@ -22,29 +22,29 @@ s32 demo00Cut2Task7Thread0Act10Wait(s32 arg0, s32 arg1) {
     goto done;
 case0:
     if (demoTimeElapsed(0x058537DA) != 0) {
-        func_801D0498(0);
-        func_801D0B04(1);
+        demoActor57ATalkAnim(0);
+        demoActor57BTalkAnim(1);
         D_801FB6E8 = 1;
     }
     goto done;
 case1:
     if (demoTimeElapsed(0x05BA9FBA) != 0) {
-        func_801D0498(1);
-        func_801D0B04(0);
+        demoActor57ATalkAnim(1);
+        demoActor57BTalkAnim(0);
         D_801FB6E8 = 2;
     }
     goto done;
 case2:
     if (demoTimeElapsed(0x05C9E1FA) != 0) {
-        func_801D0498(0);
-        func_801D0B04(1);
+        demoActor57ATalkAnim(0);
+        demoActor57BTalkAnim(1);
         D_801FB6E8 = 3;
     }
 done:
     state = (u32) D_801FB6E4++ >= 0xCD;
     if (state) {
-        func_801D0498(0);
-        func_801D0B04(0);
+        demoActor57ATalkAnim(0);
+        demoActor57BTalkAnim(0);
         return 0xB;
     }
     return 0xA;

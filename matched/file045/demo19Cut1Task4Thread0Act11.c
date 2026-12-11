@@ -9,24 +9,24 @@ s32 demo19Cut1Task4Thread0Act11(s32 arg0, s32 arg1) {
     if (v == 3) goto c3;
     return 0xB;
 c0:
-    func_801CC4D8(0, 0x01B8003C, 0, 0, 3.0f);
+    demoMotionBlend(0, 0x01B8003C, 0, 0, 3.0f);
     D_801E8480 = 1;
     goto end;
 c1:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x01B8003C, 0, 0, 4.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x01B8003C, 0, 0, 4.0f);
         D_801E8480 = 2;
     }
     goto end;
 c2:
-    if (func_801CE284() != 0) {
-        func_801CC4D8(0, 0x0348007A, 0, 0, 3.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoMotionBlend(0, 0x0348007A, 0, 0, 3.0f);
         D_801E8480 = 3;
     }
     goto end;
 c3:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 0xC;
     }
 end:

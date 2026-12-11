@@ -1,10 +1,10 @@
 #include "common.h"
-void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4);
+void sndPlayPositionalScaled(Vec3f pos, u16 arg3, f32 arg4);
 typedef struct func_801DFAA4_StructB {
     u8 pad0[0x2C];
     f32 *unk2C;
 } func_801DFAA4_StructB;
-u8 func_801DFE00(s32 arg0);
+u8 floorSoundFlagA(s32 arg0);
 
 
 typedef struct func_801DFE50_StructInfo {
@@ -38,7 +38,7 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     pos.y = arg0->unk24->unk2C[2];
     pos.z = arg0->unk24->unk2C[3];
     if (arg1 != 6) {
-        variant = func_801DFE00((s32)arg0);
+        variant = floorSoundFlagA((s32)arg0);
     } else {
         scale = 1.5f;
         if (D_801BBBF4 == 0x29) {
@@ -53,14 +53,14 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     switch (info->id) {
     case 0x29:
     case 0x2C:
-    func_801DC9C4(pos, D_801E202C[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E202C[arg1][variant], scale);
     return;
     case 0x50:
-    func_801DC9C4(pos, D_801E2048[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E2048[arg1][variant], scale);
     return;
     case 0x11B:
     case 0x11C:
     default:
-    func_801DC9C4(pos, D_801E2010[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E2010[arg1][variant], scale);
     }
 }

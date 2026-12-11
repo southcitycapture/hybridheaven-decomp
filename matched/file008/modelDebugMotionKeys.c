@@ -27,8 +27,8 @@ typedef struct modelDebugMotionKeys_Arg0 {
     modelDebugMotionKeys_Sub1 *unk4;
 } modelDebugMotionKeys_Arg0;
 
-extern void func_8000F2B8(s32, s32, s32, s32);
-extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
+extern void dobjTreeSetMotionFlags(s32, s32, s32, s32);
+extern void dbgPrintf(u8, s16, s16, u8 *, ...);
 extern void func_8013A2E0();
 extern modelDebugMotionKeys_Input D_80089474;
 extern modelDebugMotionKeys_Entry D_801636B0[];
@@ -63,8 +63,8 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
         p++;
     }
     count = p->count;
-    func_8001DFFC(9, 0x14, 0xA0, "mot_kind %x  max %d", arg1->x, count);
-    func_8001DFFC(0xA, 0x14, 0xAA, "mot anime_no %d  speed %d", arg1->unk4, (u16)(arg1->unk8 * 100.0f));
+    dbgPrintf(9, 0x14, 0xA0, "mot_kind %x  max %d", arg1->x, count);
+    dbgPrintf(0xA, 0x14, 0xAA, "mot anime_no %d  speed %d", arg1->unk4, (u16)(arg1->unk8 * 100.0f));
     if (D_80089474.buttons & 0x800) {
         if (arg1->x & 0xFFFF) {
             arg1->x--;
@@ -84,15 +84,15 @@ void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_
     }
     if (D_80089474.buttons & 0x10) {
         arg1->unk6 ^= 2;
-        func_8000F2B8(arg0->unk0, 2, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 2, 3, 0);
     }
     if (D_80089474.buttons & 0x4000) {
         arg1->unk6 ^= 0x10;
-        func_8000F2B8(arg0->unk0, 0x10, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 0x10, 3, 0);
     }
     if (D_80089474.buttons & 0x8000) {
         arg1->unk6 ^= 1;
-        func_8000F2B8(arg0->unk0, 1, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 1, 3, 0);
     }
     if (arg1->unk6 & 1) {
         arg1->unk4 = arg0->unk4->unk2C->unk60;

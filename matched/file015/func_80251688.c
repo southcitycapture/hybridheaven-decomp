@@ -1,31 +1,31 @@
 #include "common.h"
-typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
-extern func_8024E43C_StructV D_80164F40;
+typedef struct obj064WaitFlag79_StructV { s32 w[4]; } obj064WaitFlag79_StructV;
+extern obj064WaitFlag79_StructV D_80164F40;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_80010550(void **, s32, void **);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
-typedef struct func_80251884_Arg {
+typedef struct obj064ChildAWaitFlag7B_Arg {
     u8 pad[0x90];
     f32 unk90;
     f32 unk94;
     f32 unk98;
-} func_80251884_Arg;
-typedef struct func_80251884_Obj {
+} obj064ChildAWaitFlag7B_Arg;
+typedef struct obj064ChildAWaitFlag7B_Obj {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80251884_Obj;
-typedef struct func_80251884_Ref {
+} obj064ChildAWaitFlag7B_Obj;
+typedef struct obj064ChildAWaitFlag7B_Ref {
     u8 pad[0x30];
-    func_80251884_Obj *unk30;
-} func_80251884_Ref;
-void func_80251884(func_80251884_Arg *arg0, func_80251884_Ref **arg1);
+    obj064ChildAWaitFlag7B_Obj *unk30;
+} obj064ChildAWaitFlag7B_Ref;
+void obj064ChildAWaitFlag7B(obj064ChildAWaitFlag7B_Arg *arg0, obj064ChildAWaitFlag7B_Ref **arg1);
 
 
 typedef struct func_80251688_StructI {
@@ -65,7 +65,7 @@ extern void func_8012D814(void *, s32, s32, f32, s32);
 extern u8 D_80254C78[];
 
 void func_80251688(func_80251688_StructP *arg0, func_80251688_StructO **arg1) {
-    func_8024E43C_StructV v;
+    obj064WaitFlag79_StructV v;
 
     v = D_80164F40;
     v.w[1] = 0x80000600;
@@ -91,5 +91,5 @@ void func_80251688(func_80251688_StructP *arg0, func_80251688_StructO **arg1) {
     (*arg1)->p->b4C = 0x20;
     (*arg1)->p->b4D = 0x80;
     (*arg1)->p->b4E = 0xFF;
-    gobjSetMidProc(arg0, func_80251884);
+    gobjSetMidProc(arg0, obj064ChildAWaitFlag7B);
 }

@@ -640,7 +640,7 @@ struct objAngleToPlayer_Obj {
     struct objAngleToPlayer_Vec *vec;
 };
 extern struct objAngleToPlayer_Obj *D_801BBCD0;
-typedef struct T_func_801EFE0C_ret { /* size >= 0x18 */
+typedef struct T_playerTurnByStick_ret { /* size >= 0x18 */
     /* 0x000 */ u8 pad0[0x4];
     /* 0x004 */ f32 x; /* 182 uses */
     /* 0x008 */ f32 y; /* 117 uses */
@@ -649,10 +649,10 @@ typedef struct T_func_801EFE0C_ret { /* size >= 0x18 */
     /* 0x012 */ s16 angle; /* 134 uses */
     /* 0x014 */ s16 unk14; /* 1 use */
     /* 0x016 */ u8 pad16[0x2];
-} T_func_801EFE0C_ret;
+} T_playerTurnByStick_ret;
 typedef struct T_D_801BBCD0_p0 { /* size >= 0x30 */
     /* 0x000 */ u8 pad0[0x2C];
-    /* 0x02C */ struct T_func_801EFE0C_ret *inner; /* 348 uses */
+    /* 0x02C */ struct T_playerTurnByStick_ret *inner; /* 348 uses */
 } T_D_801BBCD0_p0;
 
 

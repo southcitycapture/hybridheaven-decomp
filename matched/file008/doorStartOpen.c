@@ -23,7 +23,7 @@ extern u16 D_801BBBF4;
 extern u8 gEntryDoor;
 extern u8 D_801BBF97;
 extern s32 roomGetSpawnLatch(void);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern s32 func_8012FE50(s32, u16, u8, s32, s32);
 
 void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
@@ -49,7 +49,7 @@ void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
         sound = *(u16 *)table->pad12;
         if (sound != 0) {
             pos = arg0->pos;
-            func_801FC830((f32)pos->x / 10.0, (f32)pos->y / 10.0,
+            sndPlayAtRange((f32)pos->x / 10.0, (f32)pos->y / 10.0,
                          (f32)pos->z / 10.0, 500.0f, sound);
             table = &D_8018294C[arg0->unk90];
         }

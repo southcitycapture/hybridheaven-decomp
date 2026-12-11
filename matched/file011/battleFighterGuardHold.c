@@ -60,7 +60,7 @@ typedef struct {
     u8 unk392;
 } battleFighterGuardHold_Struct;
 extern void func_80225540(s32);
-extern void func_80367460();
+extern void battleKnockbackSlide();
 
 void battleFighterGuardHold(s32 arg0, s32 arg1) {
     s32 id;
@@ -77,7 +77,7 @@ void battleFighterGuardHold(s32 arg0, s32 arg1) {
         if (p->unk2 <= 0 || p->u30.f.b != 0) {
             gobjSetMidProc(arg0, battleFighterStartDown);
         }
-        func_80367460(arg0, arg1, q);
+        battleKnockbackSlide(arg0, arg1, q);
         kind = q->unk2D8;
         if (kind == 9 || kind == 10) {
             if (q->unk375 <= 0) {

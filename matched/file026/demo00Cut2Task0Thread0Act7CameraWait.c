@@ -46,7 +46,7 @@ s32 demo00Cut2Task0Thread0Act7CameraWait(s32 arg0, s32 arg1) {
         return 7;
     }
     if (demoTimeElapsed(0x02C40200)) {
-        r = func_801C0B2C();
+        r = demoTimeGetMicros();
         t = (f64)(f32)(func_80034C24(r) / 1000000.0 - 46.4) / (47.4 - 46.4);
         GG->q->p->f[0] = t * 12.900000000000006 + 65.6;
         GG->q->p->f[1] = t * (-1.5999999999999996) + 15.0;

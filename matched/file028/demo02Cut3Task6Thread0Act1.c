@@ -23,7 +23,7 @@ s32 demo02Cut3Task6Thread0Act1(s32 arg0, s32 arg1) {
             }
             break;
         case 2:
-            if (func_801C37FC() == 0) {
+            if (demoFadeBoardIsBusy() == 0) {
                 return 2;
             }
             break;

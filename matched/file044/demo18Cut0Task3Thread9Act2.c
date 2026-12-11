@@ -27,9 +27,9 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 
 
 typedef struct demo18Cut0Task3Thread9Act2_StructLeaf {
@@ -64,11 +64,11 @@ s32 demo18Cut0Task3Thread9Act2(s32 arg0, s32 arg1) {
     demo18Cut0Task3Thread9Act2_StructLeaf *leaf;
     s32 state;
 
-    if (func_801C1088(3, 9, 0x96) != 0) {
-        func_801C10D8(3, 9);
+    if (demoFrameTimerElapsed(3, 9, 0x96) != 0) {
+        demoFrameTimerStop(3, 9);
         return 3;
     }
-    time = func_801C1134(3, 9);
+    time = demoFrameTimerGet(3, 9);
     state = D_801ECD58;
     switch (state) {
     case 0:
@@ -93,7 +93,7 @@ s32 demo18Cut0Task3Thread9Act2(s32 arg0, s32 arg1) {
     }
     switch (D_801ECD5C) {
     case 0:
-        if (func_801C1088(3, 9, 0x4B) != 0) {
+        if (demoFrameTimerElapsed(3, 9, 0x4B) != 0) {
             D_801ECD5C = 1;
             D_801EDEF0 = 1;
             break;
@@ -129,7 +129,7 @@ s32 demo18Cut0Task3Thread9Act2(s32 arg0, s32 arg1) {
     }
     switch (D_801ECD60) {
     case 0:
-        if (func_801C1088(3, 9, 10) != 0) {
+        if (demoFrameTimerElapsed(3, 9, 10) != 0) {
             D_801ECD60 = 1;
             break;
         }

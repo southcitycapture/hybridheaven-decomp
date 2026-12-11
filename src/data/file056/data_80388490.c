@@ -38,85 +38,85 @@ extern u8 D_803899B4[];
 extern u8 D_803899B8[];
 extern u8 D_803899C8[];
 extern u8 D_803899CC[];
+extern void effectStart();
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_80376B44();
 extern void func_8037797C();
-extern void func_80378010();
-extern void func_80378340();
-extern void func_8037837C();
-extern void func_803794DC();
-extern void func_8037F138();
-extern void func_8037F15C();
-extern void func_8037F184();
-extern void func_8037F1AC();
-extern void func_8037F1D0();
-extern void func_8037F1F8();
-extern void func_8037F220();
-extern void func_8037F258();
-extern void func_8037F290();
-extern void func_8037F2C8();
-extern void func_8037F300();
-extern void func_8037F338();
-extern void func_80380E10();
-extern void func_80380E90();
-extern void func_80381078();
-extern void func_80381084();
-extern void func_80381204();
-extern void func_803813A8();
-extern void func_80381568();
-extern void func_803816EC();
-extern void func_803818A4();
-extern void func_80381A7C();
-extern void func_80381C08();
-extern void func_80381D78();
-extern void func_80381F30();
-extern void func_803820E0();
-extern void func_803820EC();
-extern void func_80382280();
-extern void func_80382410();
-extern void func_8038259C();
-extern void func_80382724();
-extern void func_803828BC();
-extern void func_80382B80();
-extern void func_80382CF8();
-extern void func_80383098();
-extern void func_803831D0();
-extern void func_80383490();
-extern void func_80383530();
-extern void func_803837A8();
-extern void func_803838EC();
-extern void func_80383C6C();
-extern void func_803840D0();
-extern void func_803841EC();
-extern void func_80384518();
-extern void func_803846EC();
-extern void func_8038480C();
-extern void func_80384AEC();
-extern void func_80384E5C();
-extern void func_80385114();
-extern void func_80385584();
-extern void func_80385918();
-extern void func_80385D08();
-extern void func_80386094();
-extern void func_80386420();
-extern void func_803864D8();
-extern void func_803865D4();
-extern void func_80386968();
-extern void func_80386C0C();
-extern void func_80386D54();
-extern void func_80386DFC();
-extern void func_80386EE0();
-extern void func_80386FD4();
-extern void func_80386FE0();
-extern void func_80387230();
-extern void func_8038755C();
-extern void func_80387764();
-extern void func_803877F0();
-extern void func_80387ED0();
+extern void fxPoolInit();
+extern void fxPoolType0Init();
+extern void fxPoolType0Step();
+extern void fxPoolType10Init();
+extern void fxPoolType10Step();
+extern void fxPoolType11Init();
+extern void fxPoolType11Step();
+extern void fxPoolType12Step();
+extern void fxPoolType13Step();
+extern void fxPoolType14Step();
+extern void fxPoolType15Step();
+extern void fxPoolType16Step();
+extern void fxPoolType17Step();
+extern void fxPoolType18Step();
+extern void fxPoolType19Step();
+extern void fxPoolType1Step();
+extern void fxPoolType20Init();
+extern void fxPoolType20Step();
+extern void fxPoolType21Init();
+extern void fxPoolType21Step();
+extern void fxPoolType22Init();
+extern void fxPoolType22Step();
+extern void fxPoolType23Init();
+extern void fxPoolType23Step();
+extern void fxPoolType24Init();
+extern void fxPoolType24Step();
+extern void fxPoolType25Init();
+extern void fxPoolType25Step();
+extern void fxPoolType26Init();
+extern void fxPoolType26Step();
+extern void fxPoolType27Init();
+extern void fxPoolType27Step();
+extern void fxPoolType28Init();
+extern void fxPoolType28Step();
+extern void fxPoolType29Init();
+extern void fxPoolType29Step();
+extern void fxPoolType2Step();
+extern void fxPoolType30Step();
+extern void fxPoolType31Step();
+extern void fxPoolType32Init();
+extern void fxPoolType32Step();
+extern void fxPoolType33Step();
+extern void fxPoolType3Init();
+extern void fxPoolType3Step();
+extern void fxPoolType4Step();
+extern void fxPoolType5Init();
+extern void fxPoolType5Step();
+extern void fxPoolType6Init();
+extern void fxPoolType6Step();
+extern void fxPoolType7Step();
+extern void fxPoolType8Init();
+extern void fxPoolType8Step();
+extern void fxPoolType9Init();
+extern void fxPoolType9Step();
 extern u8 gPlayerParams[];
+extern void itemGetPopupInit();
+extern void itemGetWindowInit();
+extern void itemUseMsgLoad();
 extern void obj018Count2();
 extern void obj055Init();
+extern void obj055LoadItemModel();
+extern void pauseHolderInit();
+extern void pauseOptGetBattleCam();
+extern void pauseOptGetBattleDisp();
+extern void pauseOptGetCamera();
+extern void pauseOptGetDefuser();
+extern void pauseOptGetMap();
+extern void pauseOptGetStance();
+extern void pauseOptSetBattleCam();
+extern void pauseOptSetBattleDisp();
+extern void pauseOptSetCamera();
+extern void pauseOptSetDefuser();
+extern void pauseOptSetMap();
+extern void pauseOptSetStance();
+extern void playerItemLoadModel();
 extern u32 D_8038850C[];
 extern u32 D_80388518[];
 extern u32 D_80388524[];
@@ -156,7 +156,7 @@ u32 D_80388490[0x5] = {
 };
 
 u32 D_803884A4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80376B44,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj055LoadItemModel,
     0x00000000,
 };
 
@@ -353,7 +353,7 @@ u8 D_803887E8[0x18] = {
 };
 
 u32 D_80388800[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80378010,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)effectStart,
     0x00000000,
 };
 
@@ -387,17 +387,17 @@ u32 D_803888D8[0x1A] = {
 };
 
 u32 D_80388940[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803794DC,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemGetPopupInit,
     0x00000000,
 };
 
 u32 D_80388954[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80378340,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)playerItemLoadModel,
     0x00000000,
 };
 
 u32 D_80388968[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037837C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemGetWindowInit,
     0x00000000,
 };
 
@@ -532,26 +532,26 @@ u32 D_80388BB8[0x6] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_80388BD0[0x6] = {
-    (u32)func_8037F138, (u32)func_8037F15C, (u32)func_8037F184, (u32)func_8037F1AC,
-    (u32)func_8037F1D0, (u32)func_8037F1F8,
+u32 gPauseOptionGetters[0x6] = {
+    (u32)pauseOptGetMap, (u32)pauseOptGetCamera, (u32)pauseOptGetDefuser, (u32)pauseOptGetStance,
+    (u32)pauseOptGetBattleCam, (u32)pauseOptGetBattleDisp,
 };
 
-u32 D_80388BE8[0x6] = {
-    (u32)func_8037F220, (u32)func_8037F258, (u32)func_8037F290, (u32)func_8037F2C8,
-    (u32)func_8037F300, (u32)func_8037F338,
+u32 gPauseOptionSetters[0x6] = {
+    (u32)pauseOptSetMap, (u32)pauseOptSetCamera, (u32)pauseOptSetDefuser, (u32)pauseOptSetStance,
+    (u32)pauseOptSetBattleCam, (u32)pauseOptSetBattleDisp,
 };
 
 u8 D_80388C00[0x4] = {
     0x02, 0x03, 0x04, 0x05,
 };
 
-u32 D_80388C04[0x5] = {
+u32 gPauseComboNames[0x5] = {
     (u32)D_80389910, (u32)D_8038991C, (u32)D_80389928, (u32)D_80389934,
     (u32)D_80389940,
 };
 
-u32 D_80388C18[0x12] = {
+u32 gPauseOptionTexts[0x12] = {
     (u32)D_8038994C, (u32)D_80389950, (u32)D_80389958, (u32)D_8038995C,
     (u32)D_80389964, (u32)D_8038996C, (u32)D_80389974, (u32)D_8038997C,
     (u32)D_80389984, (u32)D_8038998C, (u32)D_80389994, (u32)D_8038999C,
@@ -559,12 +559,12 @@ u32 D_80388C18[0x12] = {
     (u32)D_803899C8, (u32)D_803899CC,
 };
 
-u32 D_80388C60[0x1] = {
+u32 gPauseHolder[0x1] = {
     0x00000000,
 };
 
-u32 D_80388C64[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80380E10,
+u32 gPauseHolderDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)pauseHolderInit,
     0x00000000,
 };
 
@@ -642,33 +642,33 @@ u32 D_80388D5C[0x5] = {
     0x00000000,
 };
 
-u32 D_80388D70[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80380E90,
+u32 gFxPoolDesc[0x5] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxPoolInit,
     (u32)func_8012E654,
 };
 
-u32 D_80388D84[0x22] = {
-    (u32)func_80381078, 0x00000000, 0x00000000, (u32)func_80381084,
-    0x00000000, (u32)func_80381204, (u32)func_803813A8, 0x00000000,
-    (u32)func_80381568, (u32)func_803816EC, (u32)func_803818A4, (u32)func_80381A7C,
+u32 gFxPoolInitProcs[0x22] = {
+    (u32)fxPoolType0Init, 0x00000000, 0x00000000, (u32)fxPoolType3Init,
+    0x00000000, (u32)fxPoolType5Init, (u32)fxPoolType6Init, 0x00000000,
+    (u32)fxPoolType8Init, (u32)fxPoolType9Init, (u32)fxPoolType10Init, (u32)fxPoolType11Init,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_80381C08, (u32)func_80381D78, (u32)func_80381F30, (u32)func_803820E0,
-    (u32)func_803820EC, (u32)func_80382280, (u32)func_80382410, (u32)func_8038259C,
-    (u32)func_80382724, (u32)func_803828BC, 0x00000000, 0x00000000,
-    (u32)func_80382B80, 0x00000000,
+    (u32)fxPoolType20Init, (u32)fxPoolType21Init, (u32)fxPoolType22Init, (u32)fxPoolType23Init,
+    (u32)fxPoolType24Init, (u32)fxPoolType25Init, (u32)fxPoolType26Init, (u32)fxPoolType27Init,
+    (u32)fxPoolType28Init, (u32)fxPoolType29Init, 0x00000000, 0x00000000,
+    (u32)fxPoolType32Init, 0x00000000,
 };
 
-u32 D_80388E0C[0x23] = {
-    (u32)func_80382CF8, (u32)func_80383098, (u32)func_803831D0, (u32)func_80383490,
-    (u32)func_80383530, (u32)func_803837A8, (u32)func_803838EC, (u32)func_80383C6C,
-    (u32)func_803840D0, (u32)func_803841EC, (u32)func_80384518, (u32)func_803846EC,
-    (u32)func_8038480C, (u32)func_80384AEC, (u32)func_80384E5C, (u32)func_80385114,
-    (u32)func_80385584, (u32)func_80385918, (u32)func_80385D08, (u32)func_80386094,
-    (u32)func_80386420, (u32)func_803864D8, (u32)func_803865D4, (u32)func_80386968,
-    (u32)func_80386C0C, (u32)func_80386D54, (u32)func_80386DFC, (u32)func_80386EE0,
-    (u32)func_80386FD4, (u32)func_80386FE0, (u32)func_80387230, (u32)func_8038755C,
-    (u32)func_80387764, (u32)func_803877F0, 0x00000000,
+u32 gFxPoolStepProcs[0x23] = {
+    (u32)fxPoolType0Step, (u32)fxPoolType1Step, (u32)fxPoolType2Step, (u32)fxPoolType3Step,
+    (u32)fxPoolType4Step, (u32)fxPoolType5Step, (u32)fxPoolType6Step, (u32)fxPoolType7Step,
+    (u32)fxPoolType8Step, (u32)fxPoolType9Step, (u32)fxPoolType10Step, (u32)fxPoolType11Step,
+    (u32)fxPoolType12Step, (u32)fxPoolType13Step, (u32)fxPoolType14Step, (u32)fxPoolType15Step,
+    (u32)fxPoolType16Step, (u32)fxPoolType17Step, (u32)fxPoolType18Step, (u32)fxPoolType19Step,
+    (u32)fxPoolType20Step, (u32)fxPoolType21Step, (u32)fxPoolType22Step, (u32)fxPoolType23Step,
+    (u32)fxPoolType24Step, (u32)fxPoolType25Step, (u32)fxPoolType26Step, (u32)fxPoolType27Step,
+    (u32)fxPoolType28Step, (u32)fxPoolType29Step, (u32)fxPoolType30Step, (u32)fxPoolType31Step,
+    (u32)fxPoolType32Step, (u32)fxPoolType33Step, 0x00000000,
 };
 
 u32 D_80388E98[0x18] = {
@@ -685,7 +685,7 @@ u32 D_80388EF8[0x2] = {
 };
 
 u32 D_80388F00[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80387ED0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemUseMsgLoad,
     0x00000000,
 };
 

@@ -611,7 +611,7 @@ void func_8013A2E0(s32 a0, struct modelDebugMotionKeys_Struct arg1) {
 #define gKindTable gKindTable__func_8013A334
 #define D_8017BCC0 D_8017BCC0__func_8013A334
 #define resSegToAddr resSegToAddr__func_8013A334
-#define func_8000B67C func_8000B67C__func_8013A334
+#define mathMtxLToF mathMtxLToF__func_8013A334
 
 
 typedef struct func_8013A334_StructObj {
@@ -632,7 +632,7 @@ typedef struct func_8013A334_StructData {
 extern func_8013A334_StructData *gKindTable[];
 extern Vec3f D_8017BCC0;
 extern Vec3f *resSegToAddr(u16, Vec3f *, Vec3f *, u16);
-extern void func_8000B67C(void *, f32 *);
+extern void mathMtxLToF(void *, f32 *);
 
 Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
     func_8013A334_StructData *data;
@@ -652,13 +652,13 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
         base = vecs[arg2->index];
         vec = *resSegToAddr(*data->id, &base[(s32)arg3 - 1], base, arg3);
         if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
+        mathMtxLToF(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];
         result.y = matrix[0][1] * vec.x + matrix[1][1] * vec.y + matrix[2][1] * vec.z + matrix[3][1];
         result.z = matrix[0][2] * vec.x + matrix[1][2] * vec.y + matrix[2][2] * vec.z + matrix[3][2];
     } else if (arg3) {
         if (arg1[arg3]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[arg3]->matrix, &matrix[0][0]);
+        mathMtxLToF(arg1[arg3]->matrix, &matrix[0][0]);
         result.x = matrix[3][0];
         result.y = matrix[3][1];
         result.z = matrix[3][2];
@@ -674,7 +674,7 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
 #undef gKindTable
 #undef D_8017BCC0
 #undef resSegToAddr
-#undef func_8000B67C
+#undef mathMtxLToF
 
 #define D_800692B0 D_800692B0__modelDebugStickMove
 #define D_801BBE22 D_801BBE22__modelDebugStickMove
@@ -808,8 +808,8 @@ typedef struct modelDebugMotionKeys_Arg0 {
     modelDebugMotionKeys_Sub1 *unk4;
 } modelDebugMotionKeys_Arg0;
 
-extern void func_8000F2B8(s32, s32, s32, s32);
-extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
+extern void dobjTreeSetMotionFlags(s32, s32, s32, s32);
+extern void dbgPrintf(u8, s16, s16, u8 *, ...);
 extern modelDebugMotionKeys_Input D_80089474;
 extern modelDebugMotionKeys_Entry D_801636B0[];
 extern modelDebugMotionKeys_Entry D_801636E6[];
@@ -888,8 +888,8 @@ extern void func_8013A28C();
         p++;
     }
     count = p->count;
-    func_8001DFFC(9, 0x14, 0xA0, "mot_kind %x  max %d", arg1->x, count);
-    func_8001DFFC(0xA, 0x14, 0xAA, "mot anime_no %d  speed %d", arg1->unk4, (u16)(arg1->unk8 * 100.0f));
+    dbgPrintf(9, 0x14, 0xA0, "mot_kind %x  max %d", arg1->x, count);
+    dbgPrintf(0xA, 0x14, 0xAA, "mot anime_no %d  speed %d", arg1->unk4, (u16)(arg1->unk8 * 100.0f));
     if (D_80089474.buttons & 0x800) {
         if (arg1->x & 0xFFFF) {
             arg1->x--;
@@ -909,15 +909,15 @@ extern void func_8013A28C();
     }
     if (D_80089474.buttons & 0x10) {
         arg1->unk6 ^= 2;
-        func_8000F2B8(arg0->unk0, 2, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 2, 3, 0);
     }
     if (D_80089474.buttons & 0x4000) {
         arg1->unk6 ^= 0x10;
-        func_8000F2B8(arg0->unk0, 0x10, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 0x10, 3, 0);
     }
     if (D_80089474.buttons & 0x8000) {
         arg1->unk6 ^= 1;
-        func_8000F2B8(arg0->unk0, 1, 3, 0);
+        dobjTreeSetMotionFlags(arg0->unk0, 1, 3, 0);
     }
     if (arg1->unk6 & 1) {
         arg1->unk4 = arg0->unk4->unk2C->unk60;

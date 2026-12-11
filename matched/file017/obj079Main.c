@@ -9,7 +9,7 @@ typedef struct obj079Main_Struct {
 
 extern s32 func_80126944(void);
 extern s32 func_8012C97C(s32, s32);
-extern void func_80257E48();
+extern void obj079Sound();
 
 extern s32 func_80133A24(s32);
 void obj079Main(obj079Main_Struct *arg0, s32 arg1) {
@@ -23,7 +23,7 @@ void obj079Main(obj079Main_Struct *arg0, s32 arg1) {
             if (func_80133A24(0x135) != 0) {
                 if (func_80133A24(0x136) != 0) {
                     arg0->unk3C = 0;
-                    gobjSetMidProc(arg0, func_80257E48);
+                    gobjSetMidProc(arg0, obj079Sound);
                 }
             }
         }

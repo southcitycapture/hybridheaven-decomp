@@ -1,6 +1,6 @@
 #include "common.h"
-#define func_80254B3C_Node func_802574C8_NodeQ
-#define func_80254B3C_Args func_802574C8_ArgsQ
+#define obj078Sound_Node func_802574C8_NodeQ
+#define obj078Sound_Args func_802574C8_ArgsQ
 typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
 extern func_80257B10_V D_80164F40;
 extern u8 D_80175C58[];
@@ -9,8 +9,8 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D814(s32, s32, s32, f32, s32);
-typedef struct { u8 pad[0x28]; } func_80254B3C_Args;
-typedef struct { u8 pad[0x28]; } func_80254B3C_Node;
+typedef struct { u8 pad[0x28]; } obj078Sound_Args;
+typedef struct { u8 pad[0x28]; } obj078Sound_Node;
 typedef struct func_80256CB0_StructA {
     u8 pad0[0x90];
     u16 unk90;

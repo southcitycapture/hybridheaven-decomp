@@ -16,7 +16,7 @@ extern void gobjSetMidProc(void *, void *);
 extern void dobjDestroy(s32);
 extern void func_80020744();
 extern s32 func_80126944(void);
-extern u8 func_8013D4A0(u8, s32);
+extern u8 itemGetCount(u8, s32);
 extern void dobjListDestroy(s32);
 void msgClearLines(u8 arg0);
 void msgClearLinesFrom(u8 arg0);
@@ -136,9 +136,9 @@ typedef struct itemMenuMain_Struct {
     itemMenuMain_StructInput *unkA4;
 } itemMenuMain_Struct;
 extern void func_8001F75C(void *);
-extern void func_80232128(void *);
+extern void battleItemSetEffective(void *);
 extern s32 itemAddCount(u8, s8, u8);
-extern void func_80387A20(void *, u8);
+extern void itemUse(void *, u8);
 extern u16 D_801BCAE0;
 
 void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
@@ -209,13 +209,13 @@ void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
             itemMenuMain_StructRecord *p;
             k = sp23;
             p = (itemMenuMain_StructRecord *)&gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6];
-            if ((arg0->unk92 & p->mask) && func_8013D4A0(p->kind, k) && itemMenuSlotHasItem((void *)arg0) && itemMenuCanUse((void *)arg0)) {
+            if ((arg0->unk92 & p->mask) && itemGetCount(p->kind, k) && itemMenuSlotHasItem((void *)arg0) && itemMenuCanUse((void *)arg0)) {
                 func_8001F75C(D_801BBCCC);
                 sp28[0x2D9] = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
-                func_80232128(sp28);
+                battleItemSetEffective(sp28);
                 itemAddCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], -1, sp23);
                 if (func_80126944() == 0) {
-                    func_80387A20(D_801BBCCC, D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]);
+                    itemUse(D_801BBCCC, D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]);
                 } else if (func_80126944() == 1) {
                     arg0->unkC->unkAB = 1;
                     arg0->unkC->unkAA = arg0->unk91;

@@ -92,7 +92,7 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern s32 func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
-extern void func_80249284(void);
+extern void obj096CamLine3E9(void);
 extern s16 D_8024F51C;
 
 void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
@@ -133,14 +133,14 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
         func_8011AAF4(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
         return;
     case 2:
-        func_80249284();
+        obj096CamLine3E9();
         if (anim->unk1C == 0x03480042) {
             sndPlay(0x1FA);
             D_8024F518 = 3;
         }
         break;
     case 3: {
-        func_80249284();
+        obj096CamLine3E9();
         NODES[1]->unk30->unkC -= 0.5;
         if ((f64)NODES[1]->unk30->unkC <= 10.0) {
             sndPlay(0x1FC);
@@ -151,10 +151,10 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
     }
     case 4:
     case 5:
-        func_80249284();
+        obj096CamLine3E9();
         return;
     case 6: {
-        func_80249284();
+        obj096CamLine3E9();
         G.unkDC->unk2C &= ~0xE0;
         G.unkDC->unk54 = 0;
         if ((f64)NODES[0]->unk30->unk8 <= -239.0) {

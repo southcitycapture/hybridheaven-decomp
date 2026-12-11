@@ -7,7 +7,7 @@ extern void func_80029FA0(void *);
 extern void osSetEventMesg(s32, void *, s32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void func_800329F0(void *, s32, u8);
-extern void func_800346C0(s32);
+extern void osCreateViManager(s32);
 extern void func_80034C90(void *);
 extern u8 D_80049990[];
 extern u8 D_8004FBD0[];
@@ -43,7 +43,7 @@ void mainSchedCreate(Sched *arg0, u8 arg1, u8 arg2) {
     osCreateMesgQueue(&arg0->audioQ, arg0->audioMsgs, 8);
     osCreateMesgQueue(&arg0->audioDoneQ, arg0->audioDoneMsgs, 8);
     osCreateMesgQueue(&arg0->unk190, arg0->unk190Msgs, 8);
-    func_800346C0(0xFE);
+    osCreateViManager(0xFE);
     func_80029FA0(D_80049990 + arg1 * 0x50);
     func_800295D0(1);
     func_800329F0(&arg0->interruptQ, 0x29A, arg2);

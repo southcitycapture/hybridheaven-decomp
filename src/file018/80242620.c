@@ -31,7 +31,7 @@ extern s32 randInt(s32);
 extern s32 func_80133A24(s32);
 extern s32 func_8013B570(void *, s32, s32, s32, void *);
 extern s32 func_80242620();
-extern s32 func_80242714(void *);
+extern s32 obj113Sound(void *);
 extern s8 D_8025C6F8;
 extern s8 D_8025C6F9;
 extern s8 D_8025C6FA;
@@ -62,21 +62,21 @@ extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_801FBB20(void);
-#define func_802429C0 func_802429C0__decl
-extern void func_802429C0(void *, s32);
-extern void func_80242BC4();
+#define obj113WaitFlag13E obj113WaitFlag13E__decl
+extern void obj113WaitFlag13E(void *, s32);
+extern void obj113BlendMotion3();
 extern void func_80242D98();
-extern void func_80242E5C();
-extern void func_802431FC();
-extern void func_8024339C();
-extern void func_8024368C();
-extern void func_802438BC();
-extern void func_80243B94();
-extern void func_80243C54();
-extern void func_80243D20();
-extern void func_80243E0C();
+extern void obj113BlendMotion4();
+extern void obj113BlendMotion7();
+extern void obj113Motion();
+extern void obj113BlendMotion8();
+extern void obj113Motion2();
+extern void obj113BlendMotion11();
+extern void obj113BlendMotion12();
+extern void obj113BlendMotion13();
+extern void obj113Motion3();
 extern void func_80243F08();
-extern void func_80243F68();
+extern void obj113CamLine35D();
 extern void func_80244458(void *arg0, s32 *arg1);
 extern void obj116Main();
 extern void obj117Main();
@@ -87,7 +87,7 @@ extern void obj118WaitStage2();
 extern void obj118WaitStage3();
 extern void obj118WaitStage4();
 extern void obj118Fall();
-extern void func_8037BB4C(s16, f32, f32, s16);
+extern void playerDamageRequestAngle(s16, f32, f32, s16);
 
 /* Readonly diagnostics, formerly D_8025BE70.s. */
 const u8 D_8025BE70[0x5C] =
@@ -129,7 +129,7 @@ struct func_80242620_Top {
 s32 func_80242620(arg)
 struct func_80242620_Top *arg;
 {
-    extern void func_8037BB4C(s16, f32, f32, s16);
+    extern void playerDamageRequestAngle(s16, f32, f32, s16);
     struct func_80242620_Leaf *a = (*(struct func_80242620_Mid **)&D_801BBCD0__func_80242620)->unk2C;
     struct func_80242620_Leaf *b = arg->unk24->unk2C;
     f32 dx, dz;
@@ -137,57 +137,57 @@ struct func_80242620_Top *arg;
     if (a->unkC < b->unkC) dz = -(a->unkC - b->unkC); else dz = a->unkC - b->unkC;
     if (dz + dx < 10.0f) {
         D_80127430(b->unk4, b->unk8, b->unkC, 0x6BD, 1.20000005f, 1.0f);
-        func_8037BB4C(arg->unk24->unk2C->unk12, 2.0f, 2.0f, D_8025C6E2);
+        playerDamageRequestAngle(arg->unk24->unk2C->unk12, 2.0f, 2.0f, D_8025C6E2);
     }
     return 0;
 }
 
-#define func_80243B94 func_80243B94__func_80242714
+#define obj113BlendMotion11 obj113BlendMotion11__obj113Sound
 
-struct func_80243D20_Top;
-extern struct func_80243D20_Top *D_8025C6F0;
-extern void func_80243B94();
+struct obj113BlendMotion13_Top;
+extern struct obj113BlendMotion13_Top *D_8025C6F0;
+extern void obj113BlendMotion11();
 
-struct func_80242714_Inner {
+struct obj113Sound_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80242714_Leaf {
+struct obj113Sound_Leaf {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
 };
-struct func_80242714_Mid {
+struct obj113Sound_Mid {
     u8 pad0[0x2C];
-    struct func_80242714_Leaf *unk2C;
+    struct obj113Sound_Leaf *unk2C;
 };
-struct func_80242714_Top {
+struct obj113Sound_Top {
     u8 pad0[0x24];
-    struct func_80242714_Mid *unk24;
+    struct obj113Sound_Mid *unk24;
     u8 pad28[0x5C - 0x28];
-    struct func_80242714_Inner *unk5C;
+    struct obj113Sound_Inner *unk5C;
 };
 
-s32 func_80242714(arg)
+s32 obj113Sound(arg)
 void *arg;
 {
-    struct func_80242714_Inner *p;
-    struct func_80242714_Top *o = (struct func_80242714_Top *)D_8025C6F0;
-    struct func_80242714_Leaf *a;
-    struct func_80242714_Leaf *b;
+    struct obj113Sound_Inner *p;
+    struct obj113Sound_Top *o = (struct obj113Sound_Top *)D_8025C6F0;
+    struct obj113Sound_Leaf *a;
+    struct obj113Sound_Leaf *b;
     f32 dx;
     f32 dz;
 
     if (o != NULL) {
         a = o->unk24->unk2C;
-        b = ((struct func_80242714_Top *)arg)->unk24->unk2C;
-        p = ((struct func_80242714_Top *)arg)->unk5C;
+        b = ((struct obj113Sound_Top *)arg)->unk24->unk2C;
+        p = ((struct obj113Sound_Top *)arg)->unk5C;
         dx = a->unk4 - b->unk4;
         dz = a->unkC - b->unkC;
         if (dx * dx + dz * dz < 3600.0f) {
             p->unk78 = 1;
-            gobjSetMidProc(((struct func_80242714_Top *)arg), func_80243B94);
+            gobjSetMidProc(((struct obj113Sound_Top *)arg), obj113BlendMotion11);
             return 1;
         }
     }
@@ -200,14 +200,14 @@ void *arg;
         if (D_8025C6E4 < (s32)(u8)D_8025C6FC) {
             func_80020744(0x279);
         }
-        gobjSetMidProc(((struct func_80242714_Top *)arg), func_80243F68);
+        gobjSetMidProc(((struct obj113Sound_Top *)arg), obj113CamLine35D);
         return 1;
     }
     D_8025C6FD = 0;
     D_8025C700 += 1;
     return 0;
 }
-#undef func_80243B94
+#undef obj113BlendMotion11
 
 #define D_8025C6EC D_8025C6EC__obj113Main
 #define func_80243F08 func_80243F08__obj113Main
@@ -274,7 +274,7 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
         }
         D_8025C6EC = arg0;
         arg0->unk2C |= 0x80;
-        ret = func_8013B570(arg0, 0xF8, 2, 4, func_802429C0);
+        ret = func_8013B570(arg0, 0xF8, 2, 4, obj113WaitFlag13E);
         p = arg0->unk5C;
         p->unk78 = 1;
     }
@@ -282,49 +282,49 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
 #undef D_8025C6EC
 #undef func_80243F08
 
-#undef func_802429C0
-#define D_80258D8C D_80258D8C__func_802429C0
-#define func_8012CE9C func_8012CE9C__func_802429C0
-#define func_80242A5C func_80242A5C__func_802429C0
-#define func_80242A5C_Leaf func_80242A5C_Leaf__func_802429C0
-#define func_80242A5C_Mid func_80242A5C_Mid__func_802429C0
-#define func_80242A5C_Top func_80242A5C_Top__func_802429C0
-#define func_80242B30_Inner func_80242B30_Inner__func_802429C0
-#define func_80242C60_Cfg func_80242C60_Cfg__func_802429C0
-struct func_80242C60_Cfg {
+#undef obj113WaitFlag13E
+#define D_80258D8C D_80258D8C__obj113WaitFlag13E
+#define func_8012CE9C func_8012CE9C__obj113WaitFlag13E
+#define obj113BlendMotion obj113BlendMotion__obj113WaitFlag13E
+#define obj113BlendMotion_Leaf obj113BlendMotion_Leaf__obj113WaitFlag13E
+#define obj113BlendMotion_Mid obj113BlendMotion_Mid__obj113WaitFlag13E
+#define obj113BlendMotion_Top obj113BlendMotion_Top__obj113WaitFlag13E
+#define obj113BlendMotion2_Inner obj113BlendMotion2_Inner__obj113WaitFlag13E
+#define obj113WaitFlag140_Cfg obj113WaitFlag140_Cfg__obj113WaitFlag13E
+struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_80242C60_Cfg D_80258D8C;
-s32 func_8012CE9C(s32, void *, struct func_80242C60_Cfg, s32);
-struct func_80242A5C_Leaf {
+extern struct obj113WaitFlag140_Cfg D_80258D8C;
+s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+struct obj113BlendMotion_Leaf {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
 };
-struct func_80242A5C_Mid {
+struct obj113BlendMotion_Mid {
     u8 pad0[0x2C];
-    struct func_80242A5C_Leaf *unk2C;
+    struct obj113BlendMotion_Leaf *unk2C;
 };
-struct func_80242B30_Inner {
+struct obj113BlendMotion2_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80242A5C_Top {
+struct obj113BlendMotion_Top {
     u8 pad0[0x24];
-    struct func_80242A5C_Mid *unk24;
+    struct obj113BlendMotion_Mid *unk24;
     u8 pad28[0x5C - 0x28];
-    struct func_80242B30_Inner *unk5C;
+    struct obj113BlendMotion2_Inner *unk5C;
     u8 pad60[0x94 - 0x60];
     s16 unk94;
 };
-void func_80242A5C(struct func_80242A5C_Top *arg0, s32 arg1);
+void obj113BlendMotion(struct obj113BlendMotion_Top *arg0, s32 arg1);
 
 
-void func_802429C0(struct func_80242A5C_Top *arg0, s32 arg1) {
-    struct func_80242B30_Inner *sp24;
+void obj113WaitFlag13E(struct obj113BlendMotion_Top *arg0, s32 arg1) {
+    struct obj113BlendMotion2_Inner *sp24;
 
     sp24 = arg0->unk5C;
     if (func_8012CE9C(arg1, sp24, D_80258D8C, 0x14) == 0) {
@@ -332,61 +332,61 @@ void func_802429C0(struct func_80242A5C_Top *arg0, s32 arg1) {
         if (func_80133A24(0x13E) != 0) {
             sp24->unk78 = 1;
             arg0->unk94 = 0x50;
-            gobjSetMidProc(arg0, func_80242A5C);
+            gobjSetMidProc(arg0, obj113BlendMotion);
         }
     }
 }
 #undef D_80258D8C
 #undef func_8012CE9C
-#undef func_80242A5C
-#undef func_80242A5C_Leaf
-#undef func_80242A5C_Mid
-#undef func_80242A5C_Top
-#undef func_80242B30_Inner
-#undef func_80242C60_Cfg
-#define func_802429C0 func_802429C0__decl
+#undef obj113BlendMotion
+#undef obj113BlendMotion_Leaf
+#undef obj113BlendMotion_Mid
+#undef obj113BlendMotion_Top
+#undef obj113BlendMotion2_Inner
+#undef obj113WaitFlag140_Cfg
+#define obj113WaitFlag13E obj113WaitFlag13E__decl
 
-#define func_80242B30 func_80242B30__func_80242A5C
-struct func_80242C60_Cfg {
+#define obj113BlendMotion2 obj113BlendMotion2__obj113BlendMotion
+struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-s32 func_8012CE9C(s32, void *, struct func_80242C60_Cfg, s32);
-struct func_80242B30_Inner {
+s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
+struct obj113BlendMotion2_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80242B30_Struct {
+struct obj113BlendMotion2_Struct {
     u8 pad0[0x5C];
-    struct func_80242B30_Inner *unk5C;
+    struct obj113BlendMotion2_Inner *unk5C;
     u8 pad1[0x94 - 0x60];
     u16 unk94;
 };
-void func_80242B30(struct func_80242B30_Struct *arg0, s32 arg1);
-extern struct func_80242C60_Cfg D_80258DA4;
-struct func_80242A5C_Leaf {
+void obj113BlendMotion2(struct obj113BlendMotion2_Struct *arg0, s32 arg1);
+extern struct obj113WaitFlag140_Cfg D_80258DA4;
+struct obj113BlendMotion_Leaf {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
 };
-struct func_80242A5C_Mid {
+struct obj113BlendMotion_Mid {
     u8 pad0[0x2C];
-    struct func_80242A5C_Leaf *unk2C;
+    struct obj113BlendMotion_Leaf *unk2C;
 };
-struct func_80242A5C_Top {
+struct obj113BlendMotion_Top {
     u8 pad0[0x24];
-    struct func_80242A5C_Mid *unk24;
+    struct obj113BlendMotion_Mid *unk24;
     u8 pad28[0x5C - 0x28];
-    struct func_80242B30_Inner *unk5C;
+    struct obj113BlendMotion2_Inner *unk5C;
     u8 pad60[0x94 - 0x60];
     s16 unk94;
 };
 
-void func_80242A5C(struct func_80242A5C_Top *arg0, s32 arg1) {
-    struct func_80242B30_Inner *p = arg0->unk5C;
-    struct func_80242A5C_Leaf *l;
+void obj113BlendMotion(struct obj113BlendMotion_Top *arg0, s32 arg1) {
+    struct obj113BlendMotion2_Inner *p = arg0->unk5C;
+    struct obj113BlendMotion_Leaf *l;
     if (func_8012CE9C(arg1, p, D_80258DA4, 10) == 0) {
         func_80010550(arg1, p);
         if (arg0->unk94--) {
@@ -394,67 +394,67 @@ void func_80242A5C(struct func_80242A5C_Top *arg0, s32 arg1) {
             p->unk78 = 1;
             l = arg0->unk24->unk2C;
             func_80127430(l->unk4, l->unk8, l->unkC, 0x668, 1.79999995f, 1.0f);
-            gobjSetMidProc(arg0, func_80242B30);
+            gobjSetMidProc(arg0, obj113BlendMotion2);
         }
     }
 }
-#undef func_80242B30
+#undef obj113BlendMotion2
 
-#define func_80242BC4 func_80242BC4__func_80242B30
+#define obj113BlendMotion3 obj113BlendMotion3__obj113BlendMotion2
 
 
 
-extern struct func_80242C60_Cfg D_80258D80;
-extern void func_80242BC4();
+extern struct obj113WaitFlag140_Cfg D_80258D80;
+extern void obj113BlendMotion3();
 
-void func_80242B30(struct func_80242B30_Struct *arg0, s32 arg1) {
-    struct func_80242B30_Inner *sp24;
+void obj113BlendMotion2(struct obj113BlendMotion2_Struct *arg0, s32 arg1) {
+    struct obj113BlendMotion2_Inner *sp24;
 
     sp24 = arg0->unk5C;
     if ((func_8012CE9C(arg1, sp24, D_80258D80, 0x14) == 0) && (func_80010550(arg1, sp24) != 0)) {
         sp24->unk78 = 1;
         arg0->unk94 = 0xA0;
-        gobjSetMidProc(arg0, func_80242BC4);
+        gobjSetMidProc(arg0, obj113BlendMotion3);
     }
 }
-#undef func_80242BC4
+#undef obj113BlendMotion3
 
-#define func_80242C60 func_80242C60__func_80242BC4
+#define obj113WaitFlag140 obj113WaitFlag140__obj113BlendMotion3
 
-struct func_80242BC4_Struct {
+struct obj113BlendMotion3_Struct {
     u8 pad0[0x5C];
-    struct func_80242B30_Inner *unk5C;
+    struct obj113BlendMotion2_Inner *unk5C;
     u8 pad1[0x94 - 0x60];
     s16 unk94;
 };
-struct func_80242C60_Arg0;
-void func_80242C60(struct func_80242C60_Arg0 *arg0, s32 arg1);
+struct obj113WaitFlag140_Arg0;
+void obj113WaitFlag140(struct obj113WaitFlag140_Arg0 *arg0, s32 arg1);
 
-void func_80242BC4(arg0, arg1)
-struct func_80242BC4_Struct *arg0;
+void obj113BlendMotion3(arg0, arg1)
+struct obj113BlendMotion3_Struct *arg0;
 s32 arg1;
 {
-    struct func_80242B30_Inner *p;
+    struct obj113BlendMotion2_Inner *p;
 
     p = arg0->unk5C;
-    if (func_8012CE9C(arg1, p, *(struct func_80242C60_Cfg *)((u8 *)&D_80258D80 + 0x24), 0x14) == 0) {
+    if (func_8012CE9C(arg1, p, *(struct obj113WaitFlag140_Cfg *)((u8 *)&D_80258D80 + 0x24), 0x14) == 0) {
         func_80010550(arg1, p);
         if (arg0->unk94--) {
         } else {
             p->unk78 = 1;
-            gobjSetMidProc(arg0, func_80242C60);
+            gobjSetMidProc(arg0, obj113WaitFlag140);
         }
     }
 }
-#undef func_80242C60
+#undef obj113WaitFlag140
 
-#define func_80242D98 func_80242D98__func_80242C60
+#define func_80242D98 func_80242D98__obj113WaitFlag140
 
 
-extern struct func_80242C60_Cfg D_80258D8C;
+extern struct obj113WaitFlag140_Cfg D_80258D8C;
 extern void func_80242D98();
 
-struct func_80242C60_Body {
+struct obj113WaitFlag140_Body {
     u8 pad0[0x12];
     u16 unk12;
     u8 pad1[0x24 - 0x14];
@@ -468,27 +468,27 @@ struct func_80242C60_Body {
     u8 unk4B;
 };
 
-struct func_80242C60_Node {
+struct obj113WaitFlag140_Node {
     u8 pad0[0x2C];
-    struct func_80242C60_Body *unk2C;
+    struct obj113WaitFlag140_Body *unk2C;
 };
 
-struct func_80242C60_Sub {
+struct obj113WaitFlag140_Sub {
     u8 pad0[0xC];
     u16 unkC;
 };
 
-struct func_80242C60_Arg0 {
+struct obj113WaitFlag140_Arg0 {
     u8 pad0[0x24];
-    struct func_80242C60_Node *unk24;
+    struct obj113WaitFlag140_Node *unk24;
     u8 pad1[0x5C - 0x28];
-    struct func_80242C60_Sub *unk5C;
+    struct obj113WaitFlag140_Sub *unk5C;
 };
 
-void func_80242C60(struct func_80242C60_Arg0 *arg0, s32 arg1) {
-    struct func_80242C60_Body *temp_a0;
-    struct func_80242C60_Sub *temp_s0;
-    struct func_80242C60_Node **var_v0;
+void obj113WaitFlag140(struct obj113WaitFlag140_Arg0 *arg0, s32 arg1) {
+    struct obj113WaitFlag140_Body *temp_a0;
+    struct obj113WaitFlag140_Sub *temp_s0;
+    struct obj113WaitFlag140_Node **var_v0;
     s32 var_a1;
 
     temp_s0 = arg0->unk5C;
@@ -497,7 +497,7 @@ void func_80242C60(struct func_80242C60_Arg0 *arg0, s32 arg1) {
         func_80010550(arg1, temp_s0);
         if (func_80133A24(0x140) != 0) {
             var_a1 = 1;
-            var_v0 = (struct func_80242C60_Node **) arg1 + 1;
+            var_v0 = (struct obj113WaitFlag140_Node **) arg1 + 1;
             if (temp_s0->unkC >= 2) {
                 do {
                     var_a1 += 1;
@@ -573,32 +573,32 @@ void func_80242D98(func_80242D98_Struct *arg0, s32 *arg1) {
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
     func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
-    gobjSetMidProc(arg0, func_80242E5C);
+    gobjSetMidProc(arg0, obj113BlendMotion4);
 }
 
-#define D_80242620 D_80242620__func_80242E5C
-#define func_80242FE0 func_80242FE0__func_80242E5C
-#define func_802437C4 func_802437C4__func_80242E5C
+#define D_80242620 D_80242620__obj113BlendMotion4
+#define obj113BlendMotion5 obj113BlendMotion5__obj113BlendMotion4
+#define obj113BlendMotion9 obj113BlendMotion9__obj113BlendMotion4
 
 extern s32 D_80242620();
-extern void func_80242FE0();
-extern void func_802437C4();
+extern void obj113BlendMotion5();
+extern void obj113BlendMotion9();
 
-typedef struct func_80242E5C_StructInner {
+typedef struct obj113BlendMotion4_StructInner {
     u8 pad0[0x78];
     s16 unk78;
-} func_80242E5C_StructInner;
+} obj113BlendMotion4_StructInner;
 
-typedef struct func_80242E5C_Struct {
+typedef struct obj113BlendMotion4_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x2C];
-    func_80242E5C_StructInner *unk5C;
-} func_80242E5C_Struct;
+    obj113BlendMotion4_StructInner *unk5C;
+} obj113BlendMotion4_Struct;
 
-void func_80242E5C(func_80242E5C_Struct *arg0, s32 arg1) {
-    func_80242E5C_StructInner *sp2C;
-    func_80242E5C_StructInner **pp = &sp2C;
+void obj113BlendMotion4(obj113BlendMotion4_Struct *arg0, s32 arg1) {
+    obj113BlendMotion4_StructInner *sp2C;
+    obj113BlendMotion4_StructInner **pp = &sp2C;
 
     sp2C = arg0->unk5C;
     arg0->unk2C |= 0x80;
@@ -608,48 +608,48 @@ void func_80242E5C(func_80242E5C_Struct *arg0, s32 arg1) {
         if (func_8012A564(arg0, 234.0f) == 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80242FE0);
+            gobjSetMidProc(arg0, obj113BlendMotion5);
             return;
         }
         if (func_8012A564(arg0, 54.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_802437C4);
+            gobjSetMidProc(arg0, obj113BlendMotion9);
             return;
         }
         if (func_8012A564(arg0, 162.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80242FE0);
+            gobjSetMidProc(arg0, obj113BlendMotion5);
             return;
         }
         func_8012A94C(arg0, 0x16);
     }
 }
 #undef D_80242620
-#undef func_80242FE0
-#undef func_802437C4
+#undef obj113BlendMotion5
+#undef obj113BlendMotion9
 
-#define func_80242620 func_80242620__func_80242FE0
-#define func_80242714 func_80242714__func_80242FE0
-#define func_8024312C func_8024312C__func_80242FE0
-typedef struct func_8024312C_StructInner {
+#define func_80242620 func_80242620__obj113BlendMotion5
+#define obj113Sound obj113Sound__obj113BlendMotion5
+#define obj113BlendMotion6 obj113BlendMotion6__obj113BlendMotion5
+typedef struct obj113BlendMotion6_StructInner {
     u8 pad0[0x78];
     s16 unk78;
-} func_8024312C_StructInner;
-typedef struct func_8024312C_Struct {
+} obj113BlendMotion6_StructInner;
+typedef struct obj113BlendMotion6_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x2C];
-    func_8024312C_StructInner *unk5C;
+    obj113BlendMotion6_StructInner *unk5C;
     u8 pad60[0x34];
     s16 unk94;
-} func_8024312C_Struct;
+} obj113BlendMotion6_Struct;
 extern s32 func_80242620();
-extern s32 func_80242714(void *);
-void func_8024312C(func_8024312C_Struct *arg0, s32 arg1);
+extern s32 obj113Sound(void *);
+void obj113BlendMotion6(obj113BlendMotion6_Struct *arg0, s32 arg1);
 
-struct func_80242FE0_Leaf {
+struct obj113BlendMotion5_Leaf {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -657,53 +657,53 @@ struct func_80242FE0_Leaf {
     s16 unk10;
     s16 unk12;
 };
-struct func_80242FE0_Mid {
+struct obj113BlendMotion5_Mid {
     u8 pad0[0x2C];
-    struct func_80242FE0_Leaf *unk2C;
+    struct obj113BlendMotion5_Leaf *unk2C;
 };
-struct func_80242FE0_Struct {
+struct obj113BlendMotion5_Struct {
     u8 pad0[0x24];
-    struct func_80242FE0_Mid *unk24;
+    struct obj113BlendMotion5_Mid *unk24;
     u8 pad28[0x34];
-    func_8024312C_StructInner *unk5C;
+    obj113BlendMotion6_StructInner *unk5C;
 };
-struct func_80242FE0_Glob {
+struct obj113BlendMotion5_Glob {
     u8 pad0[0x2C];
-    struct func_80242FE0_Leaf *unk2C;
+    struct obj113BlendMotion5_Leaf *unk2C;
 };
-extern struct func_80242FE0_Glob *D_801BBCD0;
+extern struct obj113BlendMotion5_Glob *D_801BBCD0;
 
 
 #undef func_80242620
-#undef func_80242714
-#undef func_8024312C
-#define D_801BBCD0 D_801BBCD0__func_80242FE0_578a8c4f
-#define func_80242620 func_80242620__func_80242FE0_578a8c4f
-#define func_80242714 func_80242714__func_80242FE0_578a8c4f
-#define func_80242FE0_Glob func_80242FE0_Glob__func_80242FE0_578a8c4f
-#define func_80242FE0_Leaf func_80242FE0_Leaf__func_80242FE0_578a8c4f
-#define func_80242FE0_Mid func_80242FE0_Mid__func_80242FE0_578a8c4f
-#define func_80242FE0_Struct func_80242FE0_Struct__func_80242FE0_578a8c4f
-#define func_8024312C func_8024312C__func_80242FE0_578a8c4f
-#define func_8024312C_Struct func_8024312C_Struct__func_80242FE0_578a8c4f
-#define func_8024312C_StructInner func_8024312C_StructInner__func_80242FE0_578a8c4f
-typedef struct func_8024312C_StructInner {
+#undef obj113Sound
+#undef obj113BlendMotion6
+#define D_801BBCD0 D_801BBCD0__obj113BlendMotion5_578a8c4f
+#define func_80242620 func_80242620__obj113BlendMotion5_578a8c4f
+#define obj113Sound obj113Sound__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion5_Glob obj113BlendMotion5_Glob__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion5_Leaf obj113BlendMotion5_Leaf__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion5_Mid obj113BlendMotion5_Mid__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion5_Struct obj113BlendMotion5_Struct__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion6 obj113BlendMotion6__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion6_Struct obj113BlendMotion6_Struct__obj113BlendMotion5_578a8c4f
+#define obj113BlendMotion6_StructInner obj113BlendMotion6_StructInner__obj113BlendMotion5_578a8c4f
+typedef struct obj113BlendMotion6_StructInner {
     u8 pad0[0x78];
     s16 unk78;
-} func_8024312C_StructInner;
-typedef struct func_8024312C_Struct {
+} obj113BlendMotion6_StructInner;
+typedef struct obj113BlendMotion6_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x2C];
-    func_8024312C_StructInner *unk5C;
+    obj113BlendMotion6_StructInner *unk5C;
     u8 pad60[0x34];
     s16 unk94;
-} func_8024312C_Struct;
+} obj113BlendMotion6_Struct;
 extern s32 func_80242620();
-extern s32 func_80242714(void *);
-void func_8024312C(func_8024312C_Struct *arg0, s32 arg1);
+extern s32 obj113Sound(void *);
+void obj113BlendMotion6(obj113BlendMotion6_Struct *arg0, s32 arg1);
 
-struct func_80242FE0_Leaf {
+struct obj113BlendMotion5_Leaf {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -711,30 +711,30 @@ struct func_80242FE0_Leaf {
     s16 unk10;
     s16 unk12;
 };
-struct func_80242FE0_Mid {
+struct obj113BlendMotion5_Mid {
     u8 pad0[0x2C];
-    struct func_80242FE0_Leaf *unk2C;
+    struct obj113BlendMotion5_Leaf *unk2C;
 };
-struct func_80242FE0_Struct {
+struct obj113BlendMotion5_Struct {
     u8 pad0[0x24];
-    struct func_80242FE0_Mid *unk24;
+    struct obj113BlendMotion5_Mid *unk24;
     u8 pad28[0x34];
-    func_8024312C_StructInner *unk5C;
+    obj113BlendMotion6_StructInner *unk5C;
 };
-struct func_80242FE0_Glob {
+struct obj113BlendMotion5_Glob {
     u8 pad0[0x2C];
-    struct func_80242FE0_Leaf *unk2C;
+    struct obj113BlendMotion5_Leaf *unk2C;
 };
-extern struct func_80242FE0_Glob *D_801BBCD0;
+extern struct obj113BlendMotion5_Glob *D_801BBCD0;
 
-void func_80242FE0(struct func_80242FE0_Struct *arg0, s32 arg1)
+void obj113BlendMotion5(struct obj113BlendMotion5_Struct *arg0, s32 arg1)
 {
-  struct func_80242FE0_Leaf *a;
-  func_8024312C_StructInner *sp28;
-  struct func_80242FE0_Leaf *b;
+  struct obj113BlendMotion5_Leaf *a;
+  obj113BlendMotion6_StructInner *sp28;
+  struct obj113BlendMotion5_Leaf *b;
   s32 v;
   sp28 = arg0->unk5C;
-  if (((func_80242620() == 0) && (func_80242714(arg0) == 0)) && (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0))
+  if (((func_80242620() == 0) && (obj113Sound(arg0) == 0)) && (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0))
   {
     func_80010550(arg1, sp28);
     a = D_801BBCD0->unk2C;
@@ -747,7 +747,7 @@ void func_80242FE0(struct func_80242FE0_Struct *arg0, s32 arg1)
       sp28->unk78 = 1;
       b = arg0->unk24->unk2C;
       func_80127430(b->unk4, b->unk8, b->unkC, 0x66A, 1.79999995f, 1.0f);
-      gobjSetMidProc(arg0, func_8024312C);
+      gobjSetMidProc(arg0, obj113BlendMotion6);
     }
 
     func_8012A94C(arg0, 0x40);
@@ -755,72 +755,72 @@ void func_80242FE0(struct func_80242FE0_Struct *arg0, s32 arg1)
 }
 #undef D_801BBCD0
 #undef func_80242620
-#undef func_80242714
-#undef func_80242FE0_Glob
-#undef func_80242FE0_Leaf
-#undef func_80242FE0_Mid
-#undef func_80242FE0_Struct
-#undef func_8024312C
-#undef func_8024312C_Struct
-#undef func_8024312C_StructInner
-#define func_80242620 func_80242620__func_80242FE0
-#define func_80242714 func_80242714__func_80242FE0
-#define func_8024312C func_8024312C__func_80242FE0
+#undef obj113Sound
+#undef obj113BlendMotion5_Glob
+#undef obj113BlendMotion5_Leaf
+#undef obj113BlendMotion5_Mid
+#undef obj113BlendMotion5_Struct
+#undef obj113BlendMotion6
+#undef obj113BlendMotion6_Struct
+#undef obj113BlendMotion6_StructInner
+#define func_80242620 func_80242620__obj113BlendMotion5
+#define obj113Sound obj113Sound__obj113BlendMotion5
+#define obj113BlendMotion6 obj113BlendMotion6__obj113BlendMotion5
 #undef func_80242620
-#undef func_80242714
-#undef func_8024312C
+#undef obj113Sound
+#undef obj113BlendMotion6
 
-#define func_80242620 func_80242620__func_8024312C
-#define func_80242714 func_80242714__func_8024312C
-#define func_802431FC func_802431FC__func_8024312C
+#define func_80242620 func_80242620__obj113BlendMotion6
+#define obj113Sound obj113Sound__obj113BlendMotion6
+#define obj113BlendMotion7 obj113BlendMotion7__obj113BlendMotion6
 
 
 
 extern s32 func_80242620();
-extern s32 func_80242714(void *);
-extern void func_802431FC();
-extern struct func_80242C60_Cfg D_80258D98;
+extern s32 obj113Sound(void *);
+extern void obj113BlendMotion7();
+extern struct obj113WaitFlag140_Cfg D_80258D98;
 
-void func_8024312C(func_8024312C_Struct *arg0, s32 arg1) {
-    func_8024312C_StructInner *sp2C;
+void obj113BlendMotion6(obj113BlendMotion6_Struct *arg0, s32 arg1) {
+    obj113BlendMotion6_StructInner *sp2C;
 
     sp2C = arg0->unk5C;
-    if ((func_80242620() == 0) && (func_80242714(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258D98, 0xA) == 0) && (func_80010550(arg1, sp2C) != 0)) {
+    if ((func_80242620() == 0) && (obj113Sound(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258D98, 0xA) == 0) && (func_80010550(arg1, sp2C) != 0)) {
         arg0->unk2C = arg0->unk2C | 0x80;
         sp2C->unk78 = 1;
         arg0->unk94 = (s16) (randInt(0x80) + 0x80);
-        gobjSetMidProc(arg0, func_802431FC);
+        gobjSetMidProc(arg0, obj113BlendMotion7);
     }
 }
 #undef func_80242620
-#undef func_80242714
-#undef func_802431FC
+#undef obj113Sound
+#undef obj113BlendMotion7
 
-#define func_8024339C func_8024339C__func_802431FC
-#define func_80243C54 func_80243C54__func_802431FC
+#define obj113Motion obj113Motion__obj113BlendMotion7
+#define obj113BlendMotion12 obj113BlendMotion12__obj113BlendMotion7
 
-struct func_802431FC_Inner { u8 pad0[0x78]; u16 unk78; };
-struct func_802431FC_Cam { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; };
-struct func_802431FC_Obj2 { u8 pad0[0x2C]; struct func_802431FC_Cam *unk2C; };
-struct func_802431FC_Struct {
+struct obj113BlendMotion7_Inner { u8 pad0[0x78]; u16 unk78; };
+struct obj113BlendMotion7_Cam { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; };
+struct obj113BlendMotion7_Obj2 { u8 pad0[0x2C]; struct obj113BlendMotion7_Cam *unk2C; };
+struct obj113BlendMotion7_Struct {
     u8 pad0[0x24];
-    struct func_802431FC_Obj2 *unk24;
+    struct obj113BlendMotion7_Obj2 *unk24;
     u8 pad28[0x30 - 0x28];
     s32 unk30;
     u8 pad34[0x5C - 0x34];
-    struct func_802431FC_Inner *unk5C;
+    struct obj113BlendMotion7_Inner *unk5C;
     u8 pad60[0x94 - 0x60];
     s16 unk94;
 };
 
-extern struct func_80242C60_Cfg D_80258DB0;
-extern void func_80243C54();
-extern void func_8024339C();
+extern struct obj113WaitFlag140_Cfg D_80258DB0;
+extern void obj113BlendMotion12();
+extern void obj113Motion();
 
-void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
-    struct func_802431FC_Inner *sp2C = arg0->unk5C;
-    struct func_802431FC_Inner **pp = &sp2C;
-    struct func_802431FC_Cam *c;
+void obj113BlendMotion7(struct obj113BlendMotion7_Struct *arg0, s32 arg1) {
+    struct obj113BlendMotion7_Inner *sp2C = arg0->unk5C;
+    struct obj113BlendMotion7_Inner **pp = &sp2C;
+    struct obj113BlendMotion7_Cam *c;
     s32 flags;
     s32 done;
 
@@ -829,7 +829,7 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
         done = arg0->unk94-- == 0;
         if (done) {
             (*pp)->unk78 = 1;
-            gobjSetMidProc(arg0, func_80243C54);
+            gobjSetMidProc(arg0, obj113BlendMotion12);
             return;
         }
         flags = arg0->unk30;
@@ -848,47 +848,47 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
             arg0->unk94 = 1;
             c = arg0->unk24->unk2C;
             func_80127430(c->unk4, c->unk8, c->unkC, 0x66D, 1.20000005f, 1.0f);
-            gobjSetMidProc(arg0, func_8024339C);
+            gobjSetMidProc(arg0, obj113Motion);
             return;
         }
         func_8012A94C(arg0, 0x40);
     }
 }
-#undef func_8024339C
-#undef func_80243C54
+#undef obj113Motion
+#undef obj113BlendMotion12
 
-#define func_8024368C func_8024368C__func_8024339C
-#define func_80243C54 func_80243C54__func_8024339C
+#define obj113BlendMotion8 obj113BlendMotion8__obj113Motion
+#define obj113BlendMotion12 obj113BlendMotion12__obj113Motion
 
-extern void *D_801BBCD0__func_8024339C;
-struct func_8024339C_Inner { u8 pad0[0x78]; s16 unk78; };
-struct func_8024339C_Leaf { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_8024339C_Mid { u8 pad0[0x2C]; struct func_8024339C_Leaf *unk2C; };
-struct func_8024339C_Struct {
+extern void *D_801BBCD0__obj113Motion;
+struct obj113Motion_Inner { u8 pad0[0x78]; s16 unk78; };
+struct obj113Motion_Leaf { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct obj113Motion_Mid { u8 pad0[0x2C]; struct obj113Motion_Leaf *unk2C; };
+struct obj113Motion_Struct {
     u8 pad0[0x24];
-    struct func_8024339C_Mid *unk24;
+    struct obj113Motion_Mid *unk24;
     u8 pad28[8];
     s32 unk30;
     u8 pad34[0x5C - 0x34];
-    struct func_8024339C_Inner *unk5C;
+    struct obj113Motion_Inner *unk5C;
     u8 pad60[0x94 - 0x60];
     s16 unk94;
     u8 pad96[6];
     s32 unk9C;
 };
-struct func_8024339C_Cfg { s32 a; s32 b; s32 c; };
-struct func_8024339C_Node { u8 pad0[0x18]; struct { u8 pad0[0x2C]; struct { u8 pad0[0x6A]; u8 unk6A; } *unk2C; } *unk18; };
-extern s32 func_8012CF10(void *, void *, struct func_8024339C_Cfg, s32, s32);
-extern struct func_8024339C_Cfg D_80258DC8;
+struct obj113Motion_Cfg { s32 a; s32 b; s32 c; };
+struct obj113Motion_Node { u8 pad0[0x18]; struct { u8 pad0[0x2C]; struct { u8 pad0[0x6A]; u8 unk6A; } *unk2C; } *unk18; };
+extern s32 func_8012CF10(void *, void *, struct obj113Motion_Cfg, s32, s32);
+extern struct obj113Motion_Cfg D_80258DC8;
 
-extern void func_8024368C();
-extern void func_80243C54();
+extern void obj113BlendMotion8();
+extern void obj113BlendMotion12();
 
-void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
-    struct func_8024339C_Inner *sp54;
+void obj113Motion(struct obj113Motion_Struct *arg0, void *arg1) {
+    struct obj113Motion_Inner *sp54;
     f32 v[3];
-    struct func_8024339C_Leaf *l;
-    struct func_8024339C_Leaf *q;
+    struct obj113Motion_Leaf *l;
+    struct obj113Motion_Leaf *q;
     f32 dy, dx, dz;
 
     sp54 = arg0->unk5C;
@@ -899,7 +899,7 @@ void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
             sp54->unk78 = 1;
             l = arg0->unk24->unk2C;
             func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x337, 1.20000005f, 1.0f);
-            gobjSetMidProc(arg0, func_80243C54);
+            gobjSetMidProc(arg0, obj113BlendMotion12);
             arg0->unk9C = arg0->unk30;
             return;
         }
@@ -913,7 +913,7 @@ void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
     arg0->unk9C = arg0->unk30;
     func_8013A334(v, arg1, sp54, 0xC);
     if (arg0->unk94 != 0) {
-        q = (*(struct func_8024339C_Mid **)&D_801BBCD0__func_8024339C)->unk2C;
+        q = (*(struct obj113Motion_Mid **)&D_801BBCD0__obj113Motion)->unk2C;
         if (q->unk8 < v[1]) dy = -(q->unk8 - v[1]); else dy = q->unk8 - v[1];
         if (q->unk4 < v[0]) dx = -(q->unk4 - v[0]); else dx = q->unk4 - v[0];
         if (q->unkC < v[2]) dz = -(q->unkC - v[2]); else dz = q->unkC - v[2];
@@ -921,71 +921,71 @@ void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
             arg0->unk94 = 0;
             l = arg0->unk24->unk2C;
             func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x6BD, 1.20000005f, 1.0f);
-            func_8037BB4C(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
+            playerDamageRequestAngle(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
         }
     }
     func_80010454(arg1, sp54, 0xE3F001);
     if (func_8012CF10(arg1, sp54, D_80258DC8, 0xA, 0x1C0FFE) == 0) {
         func_80010454(arg1, sp54, 0x1C0FFE);
         func_80010550(arg1, sp54);
-        if (((struct func_8024339C_Node *)arg1)->unk18->unk2C->unk6A != 0) {
+        if (((struct obj113Motion_Node *)arg1)->unk18->unk2C->unk6A != 0) {
             sp54->unk78 = 1;
             arg0->unk94 = randInt(0x40) + 0x10;
-            gobjSetMidProc(arg0, func_8024368C);
+            gobjSetMidProc(arg0, obj113BlendMotion8);
         }
     }
 }
-#undef func_8024368C
-#undef func_80243C54
+#undef obj113BlendMotion8
+#undef obj113BlendMotion12
 
 
-struct func_8024368C_Inner {
+struct obj113BlendMotion8_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_8024368C_Struct {
+struct obj113BlendMotion8_Struct {
     u8 pad0[0x30];
     s32 unk30;
     u8 pad1[0x5C - 0x34];
-    struct func_8024368C_Inner *unk5C;
+    struct obj113BlendMotion8_Inner *unk5C;
     u8 pad2[0x94 - 0x60];
     s16 unk94;
 };
 
-#define D_80258DB0 D_80258DB0__func_8024368C
-#define func_8012CE9C func_8012CE9C__func_8024368C
-#define func_80242620 func_80242620__func_8024368C
-#define func_80242C60_Cfg func_80242C60_Cfg__func_8024368C
-#define func_80242E5C func_80242E5C__func_8024368C
-#define func_8024368C_Inner func_8024368C_Inner__func_8024368C
-#define func_8024368C_Struct func_8024368C_Struct__func_8024368C
-struct func_80242C60_Cfg {
+#define D_80258DB0 D_80258DB0__obj113BlendMotion8
+#define func_8012CE9C func_8012CE9C__obj113BlendMotion8
+#define func_80242620 func_80242620__obj113BlendMotion8
+#define obj113WaitFlag140_Cfg obj113WaitFlag140_Cfg__obj113BlendMotion8
+#define obj113BlendMotion4 obj113BlendMotion4__obj113BlendMotion8
+#define obj113BlendMotion8_Inner obj113BlendMotion8_Inner__obj113BlendMotion8
+#define obj113BlendMotion8_Struct obj113BlendMotion8_Struct__obj113BlendMotion8
+struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-s32 func_8012CE9C(s32, void *, struct func_80242C60_Cfg, s32);
+s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
 extern s32 func_80242620();
 
 
-struct func_8024368C_Inner {
+struct obj113BlendMotion8_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_8024368C_Struct {
+struct obj113BlendMotion8_Struct {
     u8 pad0[0x30];
     s32 unk30;
     u8 pad1[0x5C - 0x34];
-    struct func_8024368C_Inner *unk5C;
+    struct obj113BlendMotion8_Inner *unk5C;
     u8 pad2[0x94 - 0x60];
     s16 unk94;
 };
-extern struct func_80242C60_Cfg D_80258DB0;
-extern void func_80242E5C();
+extern struct obj113WaitFlag140_Cfg D_80258DB0;
+extern void obj113BlendMotion4();
 
-void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
-    struct func_8024368C_Inner *p = arg0->unk5C;
-    struct func_8024368C_Inner **pp = &p;
+void obj113BlendMotion8(struct obj113BlendMotion8_Struct *arg0, s32 arg1) {
+    struct obj113BlendMotion8_Inner *p = arg0->unk5C;
+    struct obj113BlendMotion8_Inner **pp = &p;
 
     if (func_80242620() == 0 && D_80242714(arg0) == 0) {
         if ((arg0->unk30 & 8) || (arg0->unk30 & 0x80)) {
@@ -998,12 +998,12 @@ void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
             func_80010550(arg1, *pp);
             if (arg0->unk94-- == 0) {
                 (*pp)->unk78 = 1;
-                gobjSetMidProc(arg0, func_80242E5C);
+                gobjSetMidProc(arg0, obj113BlendMotion4);
                 return;
             }
             if (func_8012A564(arg0, 1.8e+02f) == 0) {
                 (*pp)->unk78 = 1;
-                gobjSetMidProc(arg0, func_80242E5C);
+                gobjSetMidProc(arg0, obj113BlendMotion4);
             }
         }
     }
@@ -1011,97 +1011,97 @@ void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
 #undef D_80258DB0
 #undef func_8012CE9C
 #undef func_80242620
-#undef func_80242C60_Cfg
-#undef func_80242E5C
-#undef func_8024368C_Inner
-#undef func_8024368C_Struct
+#undef obj113WaitFlag140_Cfg
+#undef obj113BlendMotion4
+#undef obj113BlendMotion8_Inner
+#undef obj113BlendMotion8_Struct
 
-#define func_802438BC func_802438BC__func_802437C4
+#define obj113Motion2 obj113Motion2__obj113BlendMotion9
 
 
-extern void func_802438BC();
+extern void obj113Motion2();
 
-struct func_802437C4_Inner {
+struct obj113BlendMotion9_Inner {
     u8 pad0[0x78];
     u16 unk78;
 };
-struct func_802437C4_Leaf {
+struct obj113BlendMotion9_Leaf {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
 };
-struct func_802437C4_Mid {
+struct obj113BlendMotion9_Mid {
     u8 pad0[0x2C];
-    struct func_802437C4_Leaf *unk2C;
+    struct obj113BlendMotion9_Leaf *unk2C;
 };
-struct func_802437C4_Struct {
+struct obj113BlendMotion9_Struct {
     u8 pad0[0x24];
-    struct func_802437C4_Mid *unk24;
+    struct obj113BlendMotion9_Mid *unk24;
     u8 pad1[0x5C - 0x28];
-    struct func_802437C4_Inner *unk5C;
+    struct obj113BlendMotion9_Inner *unk5C;
     u8 pad2[0x94 - 0x60];
     s16 unk94;
 };
 
-void func_802437C4(struct func_802437C4_Struct *arg0, s32 arg1) {
-    struct func_802437C4_Inner *sp2C;
-    struct func_802437C4_Leaf *temp_v0;
+void obj113BlendMotion9(struct obj113BlendMotion9_Struct *arg0, s32 arg1) {
+    struct obj113BlendMotion9_Inner *sp2C;
+    struct obj113BlendMotion9_Leaf *temp_v0;
 
     sp2C = arg0->unk5C;
-    if ((func_80242620() == 0) && (func_80242714(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258DA4, 5) == 0)) {
+    if ((func_80242620() == 0) && (obj113Sound(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258DA4, 5) == 0)) {
         func_80010550(arg1, sp2C);
         if (func_8012A94C(arg0, 0x40) == 0) {
             temp_v0 = arg0->unk24->unk2C;
             func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, 1.20000005f, 1.0f);
             sp2C->unk78 = 1;
             arg0->unk94 = 1;
-            gobjSetMidProc(arg0, func_802438BC);
+            gobjSetMidProc(arg0, obj113Motion2);
         }
     }
 }
-#undef func_802438BC
+#undef obj113Motion2
 
-#define D_80258DC8 D_80258DC8__func_802438BC
-#define func_8012CF10 func_8012CF10__func_802438BC
+#define D_80258DC8 D_80258DC8__obj113Motion2
+#define func_8012CF10 func_8012CF10__obj113Motion2
 
-extern void *D_801BBCD0__func_802438BC;
-struct func_802438BC_StructB {
+extern void *D_801BBCD0__obj113Motion2;
+struct obj113Motion2_StructB {
     u8 pad0[0x6A];
     u8 unk6A;
 };
-struct func_802438BC_StructA {
+struct obj113Motion2_StructA {
     u8 pad0[0x2C];
-    struct func_802438BC_StructB *unk2C;
+    struct obj113Motion2_StructB *unk2C;
 };
-struct func_802438BC_Arg1 {
+struct obj113Motion2_Arg1 {
     u8 pad0[0x18];
-    struct func_802438BC_StructA *unk18;
+    struct obj113Motion2_StructA *unk18;
 };
-struct func_802438BC_Body {
+struct obj113Motion2_Body {
     u8 pad0[0x12];
     s16 unk12;
 };
-struct func_802438BC_Node {
+struct obj113Motion2_Node {
     u8 pad0[0x2C];
-    struct func_802438BC_Body *unk2C;
+    struct obj113Motion2_Body *unk2C;
 };
-struct func_802438BC_Cam {
+struct obj113Motion2_Cam {
     u8 pad0[0x2C];
-    struct func_802437C4_Leaf *unk2C;
+    struct obj113BlendMotion9_Leaf *unk2C;
 };
 
-extern s32 func_8012CF10(void *, void *, struct func_80242C60_Cfg, s32, s32);
-extern struct func_80242C60_Cfg D_80258DC8;
+extern s32 func_8012CF10(void *, void *, struct obj113WaitFlag140_Cfg, s32, s32);
+extern struct obj113WaitFlag140_Cfg D_80258DC8;
 
 
-void func_802438BC(arg0, arg1)
-struct func_802437C4_Struct *arg0;
-struct func_802438BC_Arg1 *arg1;
+void obj113Motion2(arg0, arg1)
+struct obj113BlendMotion9_Struct *arg0;
+struct obj113Motion2_Arg1 *arg1;
 {
-    struct func_802437C4_Inner *sp54;
+    struct obj113BlendMotion9_Inner *sp54;
     f32 sp48[3];
-    struct func_802437C4_Leaf *v;
+    struct obj113BlendMotion9_Leaf *v;
     f32 a;
     f32 b;
     f32 c;
@@ -1111,7 +1111,7 @@ struct func_802438BC_Arg1 *arg1;
     if (func_80242620() == 0 && D_80242714(arg0) == 0) {
         func_8013A334(sp48, arg1, sp54, 0xC);
         if (arg0->unk94 != 0) {
-            v = (*(struct func_802438BC_Cam **)&D_801BBCD0__func_802438BC)->unk2C;
+            v = (*(struct obj113Motion2_Cam **)&D_801BBCD0__obj113Motion2)->unk2C;
             t = v->unk8;
             if (t < sp48[1]) {
                 a = -(t - sp48[1]);
@@ -1132,7 +1132,7 @@ struct func_802438BC_Arg1 *arg1;
             }
             if (c * 1.0f + (b + a) < 30.0f) {
                 arg0->unk94 = 0;
-                func_8037BB4C(((struct func_802438BC_Node *)arg0->unk24)->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
+                playerDamageRequestAngle(((struct obj113Motion2_Node *)arg0->unk24)->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
             }
         }
         func_80010454(arg1, sp54, 0xE3F001);
@@ -1152,101 +1152,101 @@ struct func_802438BC_Arg1 *arg1;
 #undef D_80258DC8
 #undef func_8012CF10
 
-struct func_80243AF0_Struct {
+struct obj113BlendMotion10_Struct {
     u8 pad0[0x5C];
-    struct func_80242B30_Inner *unk5C;
+    struct obj113BlendMotion2_Inner *unk5C;
     u8 pad1[0x94 - 0x60];
     s16 unk94;
 };
-void func_80243AF0(arg0, arg1)
-struct func_80243AF0_Struct *arg0;
+void obj113BlendMotion10(arg0, arg1)
+struct obj113BlendMotion10_Struct *arg0;
 s32 arg1;
 {
-    struct func_80242B30_Inner *p = arg0->unk5C;
-    struct func_80242B30_Inner **pp = &p;
+    struct obj113BlendMotion2_Inner *p = arg0->unk5C;
+    struct obj113BlendMotion2_Inner **pp = &p;
     if (func_8012CE9C(arg1, p, D_80258D80, 10) == 0) {
         func_80010550(arg1, *pp);
         if (arg0->unk94-- == 0) {
             (*pp)->unk78 = 1;
-            gobjSetMidProc(arg0, func_80242E5C);
+            gobjSetMidProc(arg0, obj113BlendMotion4);
         }
     }
 }
 
-#define func_80243C54 func_80243C54__func_80243B94
-extern void func_80243C54();
-void func_80243B94(arg0, arg1)
-func_8024312C_Struct *arg0;
+#define obj113BlendMotion12 obj113BlendMotion12__obj113BlendMotion11
+extern void obj113BlendMotion12();
+void obj113BlendMotion11(arg0, arg1)
+obj113BlendMotion6_Struct *arg0;
 s32 arg1;
 {
-    func_8024312C_StructInner *s0 = arg0->unk5C;
-    struct func_80242C60_Cfg sp28;
+    obj113BlendMotion6_StructInner *s0 = arg0->unk5C;
+    struct obj113WaitFlag140_Cfg sp28;
     if (func_80242620(arg0) == 0) {
         func_8013A334(&sp28, arg1, s0, 0xC);
         if (func_8012CE9C(arg1, s0, (&D_80258DA4)[4], 0xA) == 0 && func_80010550(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80243C54);
+            gobjSetMidProc(arg0, obj113BlendMotion12);
         }
     }
 }
-#undef func_80243C54
+#undef obj113BlendMotion12
 
-#define func_80243D20 func_80243D20__func_80243C54
-/* starting point: func_80243B94 (file018), whose assembly is 95% the same as this function's */
-extern void func_80243D20();
-void func_80243C54(arg0, arg1)
-func_8024312C_Struct *arg0;
+#define obj113BlendMotion13 obj113BlendMotion13__obj113BlendMotion12
+/* starting point: obj113BlendMotion11 (file018), whose assembly is 95% the same as this function's */
+extern void obj113BlendMotion13();
+void obj113BlendMotion12(arg0, arg1)
+obj113BlendMotion6_Struct *arg0;
 s32 arg1;
 {
-    func_8024312C_StructInner *s0 = arg0->unk5C;
-    struct func_80242C60_Cfg sp28;
+    obj113BlendMotion6_StructInner *s0 = arg0->unk5C;
+    struct obj113WaitFlag140_Cfg sp28;
     arg0->unk2C |= 0x80;
     if (func_80242620(arg0) == 0) {
         func_8013A334(&sp28, arg1, s0, 0xC);
         if (func_8012CE9C(arg1, s0, D_80258D98, 0xA) == 0 && func_80010550(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80243D20);
+            gobjSetMidProc(arg0, obj113BlendMotion13);
         }
     }
 }
-#undef func_80243D20
+#undef obj113BlendMotion13
 
-#define func_80243E0C func_80243E0C__func_80243D20
+#define obj113Motion3 obj113Motion3__obj113BlendMotion13
 
-struct func_80243D20_Inner {
+struct obj113BlendMotion13_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80243D20_Struct {
+struct obj113BlendMotion13_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0x5C - 0x30];
-    struct func_80243D20_Inner *unk5C;
+    struct obj113BlendMotion13_Inner *unk5C;
     u8 pad2[0x94 - 0x60];
     s16 unk94;
 };
-struct func_80243D20_Leaf {
+struct obj113BlendMotion13_Leaf {
     u8 pad0[0x4];
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_80243D20_Mid {
+struct obj113BlendMotion13_Mid {
     u8 pad0[0x2C];
-    struct func_80243D20_Leaf *unk2C;
+    struct obj113BlendMotion13_Leaf *unk2C;
 };
-struct func_80243D20_Top {
+struct obj113BlendMotion13_Top {
     u8 pad0[0x24];
-    struct func_80243D20_Mid *unk24;
+    struct obj113BlendMotion13_Mid *unk24;
 };
 
-extern void func_80243E0C();
+extern void obj113Motion3();
 
-void func_80243D20(struct func_80243D20_Struct *arg0, s32 arg1) {
-    struct func_80243D20_Inner *sp2C;
-    struct func_80243D20_Leaf *temp_v1;
+void obj113BlendMotion13(struct obj113BlendMotion13_Struct *arg0, s32 arg1) {
+    struct obj113BlendMotion13_Inner *sp2C;
+    struct obj113BlendMotion13_Leaf *temp_v1;
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
@@ -1256,13 +1256,13 @@ void func_80243D20(struct func_80243D20_Struct *arg0, s32 arg1) {
         if (func_8012A988(arg0, temp_v1->unk4, temp_v1->unkC, 0x30, 0x1000) == 0) {
             arg0->unk94 = (s16) (randInt(0x40) + 0x80);
             sp2C->unk78 = 1;
-            gobjSetMidProc(arg0, func_80243E0C);
+            gobjSetMidProc(arg0, obj113Motion3);
         }
     }
 }
-#undef func_80243E0C
+#undef obj113Motion3
 
-#define D_801BBCD0 D_801BBCD0__func_80243E0C
+#define D_801BBCD0 D_801BBCD0__obj113Motion3
 typedef struct {
     u8 pad0[0x4];
     f32 unk4;
@@ -1275,7 +1275,7 @@ typedef struct {
 } func_802455D8_Mid;
 extern func_802455D8_Mid *D_801BBCD0;
 
-struct func_80243E0C_StructSub {
+struct obj113Motion3_StructSub {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1283,38 +1283,38 @@ struct func_80243E0C_StructSub {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_80243E0C_StructMid {
+struct obj113Motion3_StructMid {
     u8 pad0[0x2C];
-    struct func_80243E0C_StructSub *unk2C;
+    struct obj113Motion3_StructSub *unk2C;
 };
-struct func_80243E0C_StructObj {
+struct obj113Motion3_StructObj {
     u8 pad0[0x24];
-    struct func_80243E0C_StructMid *unk24;
+    struct obj113Motion3_StructMid *unk24;
     u8 pad28[8];
     u32 unk30;
     u8 pad34[0x28];
-    struct func_80242714_Inner *unk5C;
+    struct obj113Sound_Inner *unk5C;
     u8 pad60[0x34];
     s16 unk94;
 };
 
 #undef D_801BBCD0
-#define D_801BBCD0 D_801BBCD0__func_80243E0C_d4bf2fb4
-#define D_80258D8C D_80258D8C__func_80243E0C_d4bf2fb4
-#define func_80242620 func_80242620__func_80243E0C_d4bf2fb4
-#define func_80242714_Inner func_80242714_Inner__func_80243E0C_d4bf2fb4
-#define func_80242C60_Cfg func_80242C60_Cfg__func_80243E0C_d4bf2fb4
-#define func_80242E5C func_80242E5C__func_80243E0C_d4bf2fb4
-#define func_80242FE0_Glob func_80242FE0_Glob__func_80243E0C_d4bf2fb4
-#define func_80242FE0_Leaf func_80242FE0_Leaf__func_80243E0C_d4bf2fb4
-#define func_80243E0C_StructMid func_80243E0C_StructMid__func_80243E0C_d4bf2fb4
-#define func_80243E0C_StructObj func_80243E0C_StructObj__func_80243E0C_d4bf2fb4
-#define func_80243E0C_StructSub func_80243E0C_StructSub__func_80243E0C_d4bf2fb4
+#define D_801BBCD0 D_801BBCD0__obj113Motion3_d4bf2fb4
+#define D_80258D8C D_80258D8C__obj113Motion3_d4bf2fb4
+#define func_80242620 func_80242620__obj113Motion3_d4bf2fb4
+#define obj113Sound_Inner obj113Sound_Inner__obj113Motion3_d4bf2fb4
+#define obj113WaitFlag140_Cfg obj113WaitFlag140_Cfg__obj113Motion3_d4bf2fb4
+#define obj113BlendMotion4 obj113BlendMotion4__obj113Motion3_d4bf2fb4
+#define obj113BlendMotion5_Glob obj113BlendMotion5_Glob__obj113Motion3_d4bf2fb4
+#define obj113BlendMotion5_Leaf obj113BlendMotion5_Leaf__obj113Motion3_d4bf2fb4
+#define obj113Motion3_StructMid obj113Motion3_StructMid__obj113Motion3_d4bf2fb4
+#define obj113Motion3_StructObj obj113Motion3_StructObj__obj113Motion3_d4bf2fb4
+#define obj113Motion3_StructSub obj113Motion3_StructSub__obj113Motion3_d4bf2fb4
 #define ZPX(a, b) a##b
 #define ZP(a, b) ZPX(a, b)
 #define zD_216 D_80258DA4_unused
 #define zD_631 D_80258D8C
-struct func_80242FE0_Leaf {
+struct obj113BlendMotion5_Leaf {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1322,25 +1322,25 @@ struct func_80242FE0_Leaf {
     s16 unk10;
     s16 unk12;
 };
-struct func_80242FE0_Glob {
+struct obj113BlendMotion5_Glob {
     u8 pad0[0x2C];
-    struct func_80242FE0_Leaf *unk2C;
+    struct obj113BlendMotion5_Leaf *unk2C;
 };
-extern struct func_80242FE0_Glob *D_801BBCD0;
-struct func_80242C60_Cfg {
+extern struct obj113BlendMotion5_Glob *D_801BBCD0;
+struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_80242C60_Cfg D_80258D8C;
+extern struct obj113WaitFlag140_Cfg D_80258D8C;
 extern s32 func_80242620();
-struct func_80242714_Inner {
+struct obj113Sound_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
-extern void func_80242E5C();
+extern void obj113BlendMotion4();
 
-struct func_80243E0C_StructSub {
+struct obj113Motion3_StructSub {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1348,26 +1348,26 @@ struct func_80243E0C_StructSub {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_80243E0C_StructMid {
+struct obj113Motion3_StructMid {
     u8 pad0[0x2C];
-    struct func_80243E0C_StructSub *unk2C;
+    struct obj113Motion3_StructSub *unk2C;
 };
-struct func_80243E0C_StructObj {
+struct obj113Motion3_StructObj {
     u8 pad0[0x24];
-    struct func_80243E0C_StructMid *unk24;
+    struct obj113Motion3_StructMid *unk24;
     u8 pad28[8];
     u32 unk30;
     u8 pad34[0x28];
-    struct func_80242714_Inner *unk5C;
+    struct obj113Sound_Inner *unk5C;
     u8 pad60[0x34];
     s16 unk94;
 };
 
-void func_80243E0C(struct func_80243E0C_StructObj *arg0, s32 arg1) {
+void obj113Motion3(struct obj113Motion3_StructObj *arg0, s32 arg1) {
     s32 angle;
-    struct func_80242714_Inner *sp20;
-    struct func_80243E0C_StructSub *pos0;
-    struct func_80243E0C_StructSub *pos1;
+    struct obj113Sound_Inner *sp20;
+    struct obj113Motion3_StructSub *pos0;
+    struct obj113Motion3_StructSub *pos1;
 
     sp20 = arg0->unk5C;
     if (arg0->unk30 & 0x88) {
@@ -1380,12 +1380,12 @@ void func_80243E0C(struct func_80243E0C_StructObj *arg0, s32 arg1) {
             arg0->unk94 = angle - 1;
             return;
         }
-        pos0 = (struct func_80243E0C_StructSub *)D_801BBCD0->unk2C;
+        pos0 = (struct obj113Motion3_StructSub *)D_801BBCD0->unk2C;
         pos1 = arg0->unk24->unk2C;
         angle = (arg0->unk24->unk2C->unk12 - func_8001EF38(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC)) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
-            gobjSetMidProc(arg0, func_80242E5C);
+            gobjSetMidProc(arg0, obj113BlendMotion4);
         }
         func_8012A94C(arg0, 0x40);
     }
@@ -1397,15 +1397,15 @@ void func_80243E0C(struct func_80243E0C_StructObj *arg0, s32 arg1) {
 #undef D_801BBCD0
 #undef D_80258D8C
 #undef func_80242620
-#undef func_80242714_Inner
-#undef func_80242C60_Cfg
-#undef func_80242E5C
-#undef func_80242FE0_Glob
-#undef func_80242FE0_Leaf
-#undef func_80243E0C_StructMid
-#undef func_80243E0C_StructObj
-#undef func_80243E0C_StructSub
-#define D_801BBCD0 D_801BBCD0__func_80243E0C
+#undef obj113Sound_Inner
+#undef obj113WaitFlag140_Cfg
+#undef obj113BlendMotion4
+#undef obj113BlendMotion5_Glob
+#undef obj113BlendMotion5_Leaf
+#undef obj113Motion3_StructMid
+#undef obj113Motion3_StructObj
+#undef obj113Motion3_StructSub
+#define D_801BBCD0 D_801BBCD0__obj113Motion3
 #undef D_801BBCD0
 
 
@@ -1431,7 +1431,7 @@ void func_80243F08(struct func_80243F08_Struct *arg0, s32 *arg1) {
     gobjSetMidProc(arg0, func_80127014);
 }
 
-/* Readonly diagnostics, formerly _ro_func_80243F68.s. */
+/* Readonly diagnostics, formerly _ro_obj113CamLine35D.s. */
 const u8 D_8025BECC[0x8C] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/e_n40.c\000"
     "N da8\015\000\000"
@@ -1441,56 +1441,56 @@ const u8 D_8025BECC[0x8C] =
     "Nbro_monster_door1_init\015\000\000\000\000"
     "Nbro_fall_door1_init\015\000\000";
 
-#define D_801BBC20 D_801BBC20__func_80243F68
-#define D_801BC3D8 D_801BC3D8__func_80243F68
-#define D_80258DE0 D_80258DE0__func_80243F68
-#define D_80258DEC D_80258DEC__func_80243F68
-#define D_8025BECC D_8025BECC__func_80243F68
-#define gobjSetMidProc gobjSetMidProc__func_80243F68
-#define func_80010550 func_80010550__func_80243F68
-#define func_8002FC20 func_8002FC20__func_80243F68
-#define func_8011AAF4 func_8011AAF4__func_80243F68
-#define func_8012CE9C func_8012CE9C__func_80243F68
-#define func_8013A334 func_8013A334__func_80243F68
-#define func_80242C60_Cfg func_80242C60_Cfg__func_80243F68
-#define func_80242C60_Sub func_80242C60_Sub__func_80243F68
-#define func_802442FC func_802442FC__func_80243F68
-#define func_80244418 func_80244418__func_80243F68
-struct func_80242C60_Cfg {
+#define D_801BBC20 D_801BBC20__obj113CamLine35D
+#define D_801BC3D8 D_801BC3D8__obj113CamLine35D
+#define D_80258DE0 D_80258DE0__obj113CamLine35D
+#define D_80258DEC D_80258DEC__obj113CamLine35D
+#define D_8025BECC D_8025BECC__obj113CamLine35D
+#define gobjSetMidProc gobjSetMidProc__obj113CamLine35D
+#define func_80010550 func_80010550__obj113CamLine35D
+#define func_8002FC20 func_8002FC20__obj113CamLine35D
+#define func_8011AAF4 func_8011AAF4__obj113CamLine35D
+#define func_8012CE9C func_8012CE9C__obj113CamLine35D
+#define func_8013A334 func_8013A334__obj113CamLine35D
+#define obj113WaitFlag140_Cfg obj113WaitFlag140_Cfg__obj113CamLine35D
+#define obj113WaitFlag140_Sub obj113WaitFlag140_Sub__obj113CamLine35D
+#define obj113BlendMotion14 obj113BlendMotion14__obj113CamLine35D
+#define func_80244418 func_80244418__obj113CamLine35D
+struct obj113WaitFlag140_Cfg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_80242C60_Sub {
+struct obj113WaitFlag140_Sub {
     u8 pad0[0xC];
     u16 unkC;
 };
 
-struct func_80243F68_Leaf {
+struct obj113CamLine35D_Leaf {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
 };
-struct func_80243F68_Mid {
+struct obj113CamLine35D_Mid {
     u8 pad0[0x2C];
-    struct func_80243F68_Leaf *unk2C;
+    struct obj113CamLine35D_Leaf *unk2C;
 };
-struct func_80243F68_Obj {
+struct obj113CamLine35D_Obj {
     u8 pad0[0x24];
-    struct func_80243F68_Mid *unk24;
+    struct obj113CamLine35D_Mid *unk24;
     u8 pad28[4];
     s32 unk2C;
     u8 pad30[0x5C - 0x30];
-    struct func_80242C60_Sub *unk5C;
+    struct obj113WaitFlag140_Sub *unk5C;
 };
-struct func_80243F68_Inner {
+struct obj113CamLine35D_Inner {
     u8 pad0[0xC];
     u16 unkC;
     u8 pad0E[0x78 - 0xE];
     s16 unk78;
 };
-struct func_80243F68_Ent {
+struct obj113CamLine35D_Ent {
     u8 pad0[0x2C];
     u8 *unk2C;
 };
@@ -1499,43 +1499,43 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern u16 D_801BBC20;
 extern u8 D_801BC3D8[];
 extern const u8 D_8025BECC[];
-extern struct func_80242C60_Cfg D_80258DE0;
-extern struct func_80242C60_Cfg D_80258DEC;
-extern void func_802442FC();
+extern struct obj113WaitFlag140_Cfg D_80258DE0;
+extern struct obj113WaitFlag140_Cfg D_80258DEC;
+extern void obj113BlendMotion14();
 extern void func_80244418();
 
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8012CE9C();
 extern u16 func_80010550(u32 **, void *);
 extern void gobjSetMidProc(void *, s32);
-void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
+void obj113CamLine35D(struct obj113CamLine35D_Obj *arg0, s32 arg1)
 {
-    struct func_80243F68_Inner *s0;
+    struct obj113CamLine35D_Inner *s0;
     f32 sp68[3];
     f32 sp64;
     s32 i;
     extern f32 func_8002FC20(f32);
-#define v ((struct func_80243F68_Leaf *)i)
+#define v ((struct obj113CamLine35D_Leaf *)i)
 
     s0 = arg0->unk5C;
     i = (s32)arg0->unk24->unk2C;
     sp64 = func_8002FC20(v->unk4 * v->unk4 + v->unkC * v->unkC);
     func_8013A334(sp68, arg1, s0, 6);
     func_8011AAF4(D_8025BECC, 0x35D, arg0, 0, 1, 4.0f,
-                  ((struct func_80243F68_Leaf *)(i = (s32)arg0->unk24->unk2C))->unk4 / sp64 * -100.0f + v->unk4, 230.0f,
+                  ((struct obj113CamLine35D_Leaf *)(i = (s32)arg0->unk24->unk2C))->unk4 / sp64 * -100.0f + v->unk4, 230.0f,
                   v->unkC / sp64 * -100.0f + v->unkC, 4294967296.0f,
                   sp68[0], sp68[1], sp68[2], 0.0f, 35.0f, -1, -1);
     D_8025C704 = 0;
     D_8025C6FA = 1;
     if (D_801BBC20 & 2) {
         for (i = 1; i < s0->unkC; i++) {
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
         }
     } else {
         for (i = 1; i < s0->unkC; i++) {
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x49] = 0xB4;
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0x64;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x49] = 0xB4;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x4A] = 0x64;
         }
     }
     if (D_8025C6E4 < (u8)D_8025C6FC) {
@@ -1545,8 +1545,8 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
         arg0->unk2C &= ~0x80;
         *(s16 *)(D_801BC3D8 + 0x3B2) = 0;
         for (i = 1; i < s0->unkC; i++) {
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
-            ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
+            ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
         }
         gobjSetMidProc(arg0, func_80244418);
         goto end;
@@ -1556,10 +1556,10 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
     s0->unk78 = 1;
     arg0->unk2C &= ~0x80;
     for (i = 1; i < s0->unkC; i++) {
-        ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
-        ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
+        ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
+        ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
     }
-    gobjSetMidProc(arg0, func_802442FC);
+    gobjSetMidProc(arg0, obj113BlendMotion14);
 end:
     return;
 }
@@ -1575,25 +1575,25 @@ end:
 #undef func_8011AAF4
 #undef func_8012CE9C
 #undef func_8013A334
-#undef func_80242C60_Cfg
-#undef func_80242C60_Sub
-#undef func_802442FC
+#undef obj113WaitFlag140_Cfg
+#undef obj113WaitFlag140_Sub
+#undef obj113BlendMotion14
 #undef func_80244418
 
 
-struct func_802442FC_Struct {
+struct obj113BlendMotion14_Struct {
     u8 pad0[0x24];
-    struct func_80243E0C_StructMid *unk24;
+    struct obj113Motion3_StructMid *unk24;
     u8 pad28[0x34];
     struct obj113Main_Inner *unk5C;
 };
 
-void func_802442FC(struct func_802442FC_Struct *arg0, s32 arg1) {
+void obj113BlendMotion14(struct obj113BlendMotion14_Struct *arg0, s32 arg1) {
     s32 diff;
     struct obj113Main_Inner *sp28;
     struct obj113Main_Inner **pp = &sp28;
     func_802455D8_Sub *other;
-    struct func_80243E0C_StructSub *self;
+    struct obj113Motion3_StructSub *self;
 
     sp28 = arg0->unk5C;
     if (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0) {
@@ -1606,7 +1606,7 @@ void func_802442FC(struct func_802442FC_Struct *arg0, s32 arg1) {
             D_8025C704 = 1;
             D_8025C6FA = 0;
             D_8025C6FD = 0;
-            gobjSetMidProc(arg0, func_80242E5C);
+            gobjSetMidProc(arg0, obj113BlendMotion4);
         }
         func_8012A94C(arg0, 0x40);
     }

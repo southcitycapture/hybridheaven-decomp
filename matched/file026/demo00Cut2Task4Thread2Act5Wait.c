@@ -21,7 +21,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
 };
 extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
 s32 demoTimeElapsed(u64 time);
-extern void func_801CFD34(s32 arg0);
+extern void demoActor11CSetChildVisible(s32 arg0);
 
 
 extern f32 D_801FC8CC;
@@ -57,7 +57,7 @@ s32 demo00Cut2Task4Thread2Act5Wait(s32 arg0, s32 arg1)
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unkC = (-5.5999999f);
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x800;
-    func_801CFD34(0);
+    demoActor11CSetChildVisible(0);
     return 6;
   }
   return 5;

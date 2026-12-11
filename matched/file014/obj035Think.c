@@ -17,9 +17,9 @@ extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern void gobjSetMidProc(void *, void (*)());
 extern void func_80010550(s32, void *);
-extern void func_802445F8();
-extern void func_80244248();
-extern void func_80243A4C();
+extern void obj035BlendMotion6();
+extern void obj035BlendMotion4();
+extern void obj035BlendMotion();
 extern struct obj035Think_Table D_802484DC;
 
 void obj035Think(struct obj035Think_Obj *arg0, s32 arg1) {
@@ -33,19 +33,19 @@ void obj035Think(struct obj035Think_Obj *arg0, s32 arg1) {
         if (func_8012A564(arg0, 234.0f) == 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_802445F8);
+            gobjSetMidProc(arg0, obj035BlendMotion6);
             return;
         }
         if (func_8012A564(arg0, 54.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80244248);
+            gobjSetMidProc(arg0, obj035BlendMotion4);
             return;
         }
         if (func_8012A564(arg0, 162.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc(arg0, func_80243A4C);
+            gobjSetMidProc(arg0, obj035BlendMotion);
             return;
         }
         func_8012A94C(arg0, 0x16);

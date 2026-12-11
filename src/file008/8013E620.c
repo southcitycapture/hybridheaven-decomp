@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_801415C4(arg0, arg1);
+extern s32 pakLoadSlotByPort(arg0, arg1);
 extern u16 D_80089474[];
 extern u16 D_801BBF42;
 extern void joyResetRepeat(s32);
@@ -1289,11 +1289,11 @@ s32 pakLoadSelectedSlot(void)
   s32 y = *((u8 *) (&gPakSelected));
   if (((*((u8 *) (&gPakSelected))) == 1) && (D_801BEB84[(*((u8 *) (&gPakCursorLeft))) * 8] == 1))
   {
-    return func_801415C4(*((u8 *) (&gPakSelected)), *((u8 *) (&gPakCursorLeft)));
+    return pakLoadSlotByPort(*((u8 *) (&gPakSelected)), *((u8 *) (&gPakCursorLeft)));
   }
   if ((y == 2) && (D_801BEBAC[(*((u8 *) (&gPakCursorLeft))) * 8] == 1))
   {
-    return func_801415C4(*((u8 *) (&gPakSelected)), *((u8 *) (&gPakCursorLeft)));
+    return pakLoadSlotByPort(*((u8 *) (&gPakSelected)), *((u8 *) (&gPakCursorLeft)));
   }
   return 1;
 }
@@ -1427,10 +1427,10 @@ d:
 #undef pakCreateFile
 
 #define pakReadDir pakReadDir__pakReadDirByPort
-#define func_80142350 func_80142350__pakReadDirByPort
+#define pakWriteDir pakWriteDir__pakReadDirByPort
 u8 pakReadDir(u8 arg0, s32 arg1);
 
-extern u8 func_80142350();
+extern u8 pakWriteDir();
 
 s32 pakReadDirByPort(u8 arg0, u8 *arg1) {
     if (arg0 == 1) goto a;
@@ -1444,29 +1444,29 @@ d:
     return 0;
 }
 #undef pakReadDir
-#undef func_80142350
+#undef pakWriteDir
 
-#define func_80142350 func_80142350__pakWriteDirByPort
+#define pakWriteDir pakWriteDir__pakWriteDirByPort
 
-extern u8 func_80142350();
+extern u8 pakWriteDir();
 
 u8 pakWriteDirByPort(u8 arg0) {
     if (arg0 == 1) goto a;
     if (arg0 != 2) goto d;
     goto b;
 a:
-    return func_80142350(0);
+    return pakWriteDir(0);
 b:
-    return func_80142350(1);
+    return pakWriteDir(1);
 d:
     return 0;
 }
-#undef func_80142350
+#undef pakWriteDir
 
-#define pakLoadSlot pakLoadSlot__func_801415C4
+#define pakLoadSlot pakLoadSlot__pakLoadSlotByPort
 u8 pakLoadSlot(u8 arg0, u8 arg1);
 
-s32 func_801415C4(arg0, arg1)
+s32 pakLoadSlotByPort(arg0, arg1)
 u8 arg0;
 u8 arg1;
 {
@@ -1482,10 +1482,10 @@ l3:
 }
 #undef pakLoadSlot
 
-#define pakSaveSlot pakSaveSlot__func_80141628
+#define pakSaveSlot pakSaveSlot__pakSaveSlotByPort
 u8 pakSaveSlot(u8 arg0, u8 arg1);
 
-s32 func_80141628(arg0, arg1)
+s32 pakSaveSlotByPort(arg0, arg1)
 u8 arg0;
 u8 arg1;
 {
@@ -1501,15 +1501,15 @@ l3:
 }
 #undef pakSaveSlot
 
-#define D_801422E4 D_801422E4__func_8014168C
-#define D_80142350 D_80142350__func_8014168C
-#define D_801BEC10 D_801BEC10__func_8014168C
-#define D_801BEC30 D_801BEC30__func_8014168C
-#define contPakReadSave contPakReadSave__func_8014168C
-#define contPakWriteSave contPakWriteSave__func_8014168C
-#define func_8001F430 func_8001F430__func_8014168C
-#define heapFree heapFree__func_8014168C
-#define pakReadDir pakReadDir__func_8014168C
+#define D_801422E4 D_801422E4__pakCopySlot
+#define D_80142350 D_80142350__pakCopySlot
+#define D_801BEC10 D_801BEC10__pakCopySlot
+#define D_801BEC30 D_801BEC30__pakCopySlot
+#define contPakReadSave contPakReadSave__pakCopySlot
+#define contPakWriteSave contPakWriteSave__pakCopySlot
+#define func_8001F430 func_8001F430__pakCopySlot
+#define heapFree heapFree__pakCopySlot
+#define pakReadDir pakReadDir__pakCopySlot
 extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 contPakWriteSave(u8, s32, s32, s32, s32);
 s32 func_8001F430(s32);
@@ -1517,13 +1517,13 @@ extern s32 heapFree(s32);
 u8 pakReadDir(u8 arg0, s32 arg1);
 
 
-typedef struct func_8014168C_Struct { u8 b[8]; } func_8014168C_Struct;
-extern func_8014168C_Struct D_801BEC10[];
-extern func_8014168C_Struct D_801BEC30[];
-extern u8 D_80142350(u8, func_8014168C_Struct *);
-extern u8 D_801422E4(u8, func_8014168C_Struct *);
+typedef struct pakCopySlot_Struct { u8 b[8]; } pakCopySlot_Struct;
+extern pakCopySlot_Struct D_801BEC10[];
+extern pakCopySlot_Struct D_801BEC30[];
+extern u8 D_80142350(u8, pakCopySlot_Struct *);
+extern u8 D_801422E4(u8, pakCopySlot_Struct *);
 
-u8 func_8014168C(arg0, arg1, arg2, arg3)
+u8 pakCopySlot(arg0, arg1, arg2, arg3)
     u8 arg0;
     u8 arg1;
     u8 arg2;
@@ -1531,7 +1531,7 @@ u8 func_8014168C(arg0, arg1, arg2, arg3)
 {
     u8 r;
     s32 sp20;
-    func_8014168C_Struct *p;
+    pakCopySlot_Struct *p;
 
     r = 0;
     sp20 = func_8001F430(0xD00);
@@ -2078,12 +2078,12 @@ u8 pakReadDir(u8 arg0, s32 arg1) {
 #undef heapFree
 #undef pakHeaderParse
 
-#define pakHeaderBuild pakHeaderBuild__func_80142350
+#define pakHeaderBuild pakHeaderBuild__pakWriteDir
 
 extern s32 contPakProbe(u8);
 extern void pakHeaderBuild(s32, s32);
 
-u8 func_80142350(arg0, arg1)
+u8 pakWriteDir(arg0, arg1)
     u8 arg0;
     s32 arg1;
 {

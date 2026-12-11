@@ -34,7 +34,7 @@ extern u8 D_801E8248[];
 extern u8 D_801D9040[];
 extern u8 D_801DA198[];
 extern void **D_8038D8D0;
-extern void func_8038D28C(s32 a0);
+extern void demoSoundPlay(s32 a0);
 
 #define OBJ ((demo14Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
 
@@ -115,6 +115,6 @@ s32 demo14Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[6]->unk30->unk49 = 0;
     OBJ[6]->unk30->unk4A = 0;
     OBJ[6]->unk30->unk4B = 0xFF;
-    func_8038D28C(0x6B7);
+    demoSoundPlay(0x6B7);
     return 2;
 }

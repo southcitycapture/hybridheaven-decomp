@@ -5,11 +5,11 @@ struct demo02Cut1Task4Thread0Act1_StructNode {
     struct demo02Cut1Task4Thread0Act1_StructNode *next;
 };
 
-extern void func_801CC530(void);
-extern void func_801CFD28(s32);
-extern void func_801CFD34(s32);
-extern void func_801D517C(s32);
-extern void func_801D5188(s32);
+extern void demoActorsStart(void);
+extern void demoActor11CSetChild(s32);
+extern void demoActor11CSetChildVisible(s32);
+extern void demo02Actor11BSetPropEnabled(s32);
+extern void demo02Actor11BSetPropVisible(s32);
 extern u8 D_801DB150[];
 extern u8 D_801DB300[];
 extern u8 D_801DB320[];
@@ -24,13 +24,13 @@ s32 demo02Cut1Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(FUNC_801EBB64_A, D_801DB300);
     gobjCreateChild(FUNC_801EBB64_B->next, D_801DB320);
     gobjCreateChild(FUNC_801EBB64_C->next->next, D_801DB340);
-    func_801CFD28(0);
-    func_801CFD34(0);
+    demoActor11CSetChild(0);
+    demoActor11CSetChildVisible(0);
     gobjCreateChild(FUNC_801EBB64_A->next->next->next, func_801DAE70 + 0x48);
     gobjCreateChild(FUNC_801EBB64_B->next->next->next->next, D_801DB150);
-    func_801D517C(0);
-    func_801D5188(0);
+    demo02Actor11BSetPropEnabled(0);
+    demo02Actor11BSetPropVisible(0);
     gobjCreateChild(FUNC_801EBB64_C->next->next->next->next->next, D_801DB64C);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }

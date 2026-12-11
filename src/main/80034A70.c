@@ -3,7 +3,7 @@
 
 extern s32 __osFaultedThread;
 
-s32 func_80034A70(void) {
+s32 __osGetCurrFaultedThread(void) {
     return __osFaultedThread;
 }
 

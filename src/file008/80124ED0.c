@@ -231,7 +231,7 @@ void roomPreloadStageFiles(s32 arg0)
 #define gRoomStageKind gRoomStageKind__roomLoadStageOverlays
 #define D_801BBBF0 D_801BBBF0__roomLoadStageOverlays
 #define D_801BBBF4 D_801BBBF4__roomLoadStageOverlays
-#define func_800044BC func_800044BC__roomLoadStageOverlays
+#define fileLoadOverlay fileLoadOverlay__roomLoadStageOverlays
 #define battleSetActive battleSetActive__roomLoadStageOverlays
 #define func_801BF1A0 func_801BF1A0__roomLoadStageOverlays
 extern u8 D_801BBBF0[];
@@ -241,7 +241,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 1 of 458 fields 
     /* 0x02E */ u8 pad2E[0x1126];
 } T_D_801BBBF0;
 s32 battleSetActive(s32 arg0);
-extern s32 func_800044BC(s32);
+extern s32 fileLoadOverlay(s32);
 extern void func_801BF1A0(void);
 extern void (*gOverlayLoadPtr)(void);
 extern u16 gRoomStageKind[];
@@ -254,73 +254,73 @@ void roomLoadStageOverlays(u16 arg0)
     ((T_D_801BBBF0 *)D_801BBBF0)->unk2C = gRoomStageKind[arg0];
     switch (((T_D_801BBBF0 *)D_801BBBF0)->unk2C) {
     case 1: case 2: case 3: case 7: case 8:
-        func_800044BC(9);
-        func_800044BC(10);
+        fileLoadOverlay(9);
+        fileLoadOverlay(10);
         break;
     case 9: case 16: case 17:
-        func_800044BC(24);
+        fileLoadOverlay(24);
         break;
     case 5: case 6: case 10: case 11: case 15:
-        func_800044BC(9);
-        func_800044BC(10);
-        func_800044BC(11);
+        fileLoadOverlay(9);
+        fileLoadOverlay(10);
+        fileLoadOverlay(11);
         switch (D_801BBBF4 / 10) {
         case 14: case 15: case 16: case 17: case 18: case 21:
-            func_800044BC(12);
+            fileLoadOverlay(12);
             break;
         }
         break;
-    case 100: func_800044BC(25); func_800044BC(26); break;
-    case 101: func_800044BC(25); func_800044BC(27); break;
-    case 102: func_800044BC(25); func_800044BC(28); break;
-    case 103: func_800044BC(25); func_800044BC(29); break;
-    case 104: func_800044BC(25); func_800044BC(30); break;
-    case 105: func_800044BC(25); func_800044BC(31); break;
-    case 106: func_800044BC(25); func_800044BC(32); break;
-    case 107: func_800044BC(25); func_800044BC(33); break;
-    case 108: func_800044BC(25); func_800044BC(34); break;
-    case 109: func_800044BC(25); func_800044BC(35); break;
-    case 110: func_800044BC(25); func_800044BC(36); break;
-    case 111: func_800044BC(25); func_800044BC(37); break;
-    case 112: func_800044BC(25); func_800044BC(38); break;
-    case 113: func_800044BC(25); func_800044BC(39); break;
-    case 114: func_800044BC(25); func_800044BC(40); break;
-    case 115: func_800044BC(25); func_800044BC(41); break;
-    case 116: func_800044BC(25); func_800044BC(42); break;
-    case 117: func_800044BC(25); func_800044BC(43); break;
-    case 118: func_800044BC(25); func_800044BC(44); break;
-    case 119: func_800044BC(25); func_800044BC(45); break;
-    case 120: func_800044BC(25); func_800044BC(46); break;
-    case 121: func_800044BC(25); func_800044BC(47); break;
-    case 122: func_800044BC(25); func_800044BC(48); break;
-    case 123: func_800044BC(25); func_800044BC(49); break;
-    case 124: func_800044BC(25); func_800044BC(50); break;
-    case 125: func_800044BC(25); func_800044BC(51); break;
-    case 126: func_800044BC(25); func_800044BC(52); break;
-    case 127: func_800044BC(25); func_800044BC(53); break;
+    case 100: fileLoadOverlay(25); fileLoadOverlay(26); break;
+    case 101: fileLoadOverlay(25); fileLoadOverlay(27); break;
+    case 102: fileLoadOverlay(25); fileLoadOverlay(28); break;
+    case 103: fileLoadOverlay(25); fileLoadOverlay(29); break;
+    case 104: fileLoadOverlay(25); fileLoadOverlay(30); break;
+    case 105: fileLoadOverlay(25); fileLoadOverlay(31); break;
+    case 106: fileLoadOverlay(25); fileLoadOverlay(32); break;
+    case 107: fileLoadOverlay(25); fileLoadOverlay(33); break;
+    case 108: fileLoadOverlay(25); fileLoadOverlay(34); break;
+    case 109: fileLoadOverlay(25); fileLoadOverlay(35); break;
+    case 110: fileLoadOverlay(25); fileLoadOverlay(36); break;
+    case 111: fileLoadOverlay(25); fileLoadOverlay(37); break;
+    case 112: fileLoadOverlay(25); fileLoadOverlay(38); break;
+    case 113: fileLoadOverlay(25); fileLoadOverlay(39); break;
+    case 114: fileLoadOverlay(25); fileLoadOverlay(40); break;
+    case 115: fileLoadOverlay(25); fileLoadOverlay(41); break;
+    case 116: fileLoadOverlay(25); fileLoadOverlay(42); break;
+    case 117: fileLoadOverlay(25); fileLoadOverlay(43); break;
+    case 118: fileLoadOverlay(25); fileLoadOverlay(44); break;
+    case 119: fileLoadOverlay(25); fileLoadOverlay(45); break;
+    case 120: fileLoadOverlay(25); fileLoadOverlay(46); break;
+    case 121: fileLoadOverlay(25); fileLoadOverlay(47); break;
+    case 122: fileLoadOverlay(25); fileLoadOverlay(48); break;
+    case 123: fileLoadOverlay(25); fileLoadOverlay(49); break;
+    case 124: fileLoadOverlay(25); fileLoadOverlay(50); break;
+    case 125: fileLoadOverlay(25); fileLoadOverlay(51); break;
+    case 126: fileLoadOverlay(25); fileLoadOverlay(52); break;
+    case 127: fileLoadOverlay(25); fileLoadOverlay(53); break;
     case 200:
-        func_800044BC(9);
-        func_800044BC(10);
-        func_800044BC(11);
-        func_800044BC(54);
+        fileLoadOverlay(9);
+        fileLoadOverlay(10);
+        fileLoadOverlay(11);
+        fileLoadOverlay(54);
         break;
     default:
         battleSetActive(0);
-        func_800044BC(9);
-        func_800044BC(10);
-        func_800044BC(11);
+        fileLoadOverlay(9);
+        fileLoadOverlay(10);
+        fileLoadOverlay(11);
         switch (D_801BBBF4 / 10U) {
-        case 0: func_800044BC(13); break;
-        case 1: func_800044BC(14); break;
-        case 2: func_800044BC(15); break;
-        case 3: func_800044BC(16); break;
-        case 4: func_800044BC(17); break;
-        case 5: func_800044BC(18); break;
-        case 6: func_800044BC(19); break;
-        case 7: func_800044BC(20); break;
-        case 8: func_800044BC(21); break;
-        case 9: func_800044BC(22); break;
-        case 10: func_800044BC(23); break;
+        case 0: fileLoadOverlay(13); break;
+        case 1: fileLoadOverlay(14); break;
+        case 2: fileLoadOverlay(15); break;
+        case 3: fileLoadOverlay(16); break;
+        case 4: fileLoadOverlay(17); break;
+        case 5: fileLoadOverlay(18); break;
+        case 6: fileLoadOverlay(19); break;
+        case 7: fileLoadOverlay(20); break;
+        case 8: fileLoadOverlay(21); break;
+        case 9: fileLoadOverlay(22); break;
+        case 10: fileLoadOverlay(23); break;
         }
         break;
     }
@@ -328,20 +328,20 @@ void roomLoadStageOverlays(u16 arg0)
 #undef gRoomStageKind
 #undef D_801BBBF0
 #undef D_801BBBF4
-#undef func_800044BC
+#undef fileLoadOverlay
 #undef battleSetActive
 #undef func_801BF1A0
 
 
 
 #define D_801BBC1C D_801BBC1C__roomLoadStageExtraFile
-#define func_80004484 func_80004484__roomLoadStageExtraFile
-#define func_80016E40 func_80016E40__roomLoadStageExtraFile
+#define fileLoadAtHeapTop fileLoadAtHeapTop__roomLoadStageExtraFile
+#define resAllocTop resAllocTop__roomLoadStageExtraFile
 
 
 extern u16 D_801BBC1C;
-extern s32 func_80016E40(s32);
-extern s32 func_80004484();
+extern s32 resAllocTop(s32);
+extern s32 fileLoadAtHeapTop();
 
 s32 roomLoadStageExtraFile(void) {
     switch (D_801BBC1C) {
@@ -349,12 +349,12 @@ s32 roomLoadStageExtraFile(void) {
     case 0x6B: case 0x6C: case 0x6D: case 0x6E: case 0x6F: case 0x70: case 0x71:
     case 0x72: case 0x73: case 0x74: case 0x75: case 0x76: case 0x77: case 0x78:
     case 0x79: case 0x7A: case 0x7B: case 0x7C: case 0x7D: case 0x7E: case 0x7F:
-        func_80016E40(0x4000);
-        func_80004484(0x64);
+        resAllocTop(0x4000);
+        fileLoadAtHeapTop(0x64);
         break;
     case 0x4: case 0x5: case 0xA: case 0xB: case 0xF: case 0x11:
-        func_80016E40(0x1A000);
-        func_80004484(0x38);
+        resAllocTop(0x1A000);
+        fileLoadAtHeapTop(0x38);
         break;
     default:
         return 0;
@@ -362,8 +362,8 @@ s32 roomLoadStageExtraFile(void) {
     return 1;
 }
 #undef D_801BBC1C
-#undef func_80004484
-#undef func_80016E40
+#undef fileLoadAtHeapTop
+#undef resAllocTop
 
 
 typedef struct fileStreamBegin_Struct {
@@ -424,8 +424,8 @@ void fileStreamEnd(void) {
 }
 
 
-extern s32 func_800044FC(u16);
-extern s32 func_80004560(u16);
+extern s32 fileLoadAtHeapTopStep(u16);
+extern s32 fileLoadAllocStep(u16);
 extern s32 func_800045E8(u16);
 extern s32 fileFillTextures(u16, s32);
 extern s32 fileFillTexturesStep(u16, s32);
@@ -451,9 +451,9 @@ u16 fileEnsureLoaded(u16 arg0)
         }
         if (D_800892B0.unk42C0 == 1) {
             if (*((u8 *) &D_800892B0 + 0x42FF) != 0) {
-                D_800892B0.unk42C4 = func_800044FC(*id);
+                D_800892B0.unk42C4 = fileLoadAtHeapTopStep(*id);
             } else {
-                D_800892B0.unk42C4 = func_80004560(*id);
+                D_800892B0.unk42C4 = fileLoadAllocStep(*id);
             }
             if (D_800892B0.unk42C4 == 0) {
                 return 0;
@@ -499,8 +499,8 @@ u16 fileEnsureLoaded(u16 arg0)
 #define demoGetIndex demoGetIndex__roomRunScript
 #define demoSetIndex demoSetIndex__roomRunScript
 #define paramInitKiosk paramInitKiosk__roomRunScript
-#define func_801BF610 func_801BF610__roomRunScript
-#define func_801BF61C func_801BF61C__roomRunScript
+#define demoSetTimelineMode demoSetTimelineMode__roomRunScript
+#define demoSetNumber demoSetNumber__roomRunScript
 extern u8 D_80037744[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
@@ -523,8 +523,8 @@ extern s32 demoSetIndex(u8);
 extern s32 demoGetIndex(void);
 extern void paramInitKiosk(void);
 extern s32 demoGetRecordFlag(void);
-extern void func_801BF610(s32);
-extern void func_801BF61C(s32);
+extern void demoSetTimelineMode(s32);
+extern void demoSetNumber(s32);
 extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
@@ -567,8 +567,8 @@ typedef struct roomRunScript_StructState {
 #undef demoGetIndex
 #undef demoSetIndex
 #undef paramInitKiosk
-#undef func_801BF610
-#undef func_801BF61C
+#undef demoSetTimelineMode
+#undef demoSetNumber
 #define D_80037744 D_80037744__roomRunScript_999dc27e
 #define D_8008D558 D_8008D558__roomRunScript_999dc27e
 #define gKindTable gKindTable__roomRunScript_999dc27e
@@ -590,8 +590,8 @@ typedef struct roomRunScript_StructState {
 #define demoGetIndex demoGetIndex__roomRunScript_999dc27e
 #define demoSetIndex demoSetIndex__roomRunScript_999dc27e
 #define paramInitKiosk paramInitKiosk__roomRunScript_999dc27e
-#define func_801BF610 func_801BF610__roomRunScript_999dc27e
-#define func_801BF61C func_801BF61C__roomRunScript_999dc27e
+#define demoSetTimelineMode demoSetTimelineMode__roomRunScript_999dc27e
+#define demoSetNumber demoSetNumber__roomRunScript_999dc27e
 typedef struct roomSpawnPlacements_Struct {
     s32 unk0;
     s32 unk4;
@@ -617,8 +617,8 @@ extern s32 demoSetIndex(u8);
 extern s32 demoGetIndex(void);
 extern void paramInitKiosk(void);
 extern s32 demoGetRecordFlag(void);
-extern void func_801BF610(s32);
-extern void func_801BF61C(s32);
+extern void demoSetTimelineMode(s32);
+extern void demoSetNumber(s32);
 extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
@@ -850,8 +850,8 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0x298) = 1;
             break;
         case 12:
-            func_801BF610(*++p);
-            func_801BF61C(*++p);
+            demoSetTimelineMode(*++p);
+            demoSetNumber(*++p);
             break;
         case 18:
             F(0x29C) = *++p;
@@ -904,8 +904,8 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef demoGetIndex
 #undef demoSetIndex
 #undef paramInitKiosk
-#undef func_801BF610
-#undef func_801BF61C
+#undef demoSetTimelineMode
+#undef demoSetNumber
 #define B(o) (*(s8 *)(D_801BBBF0 + (o)))
 #define CUR (*(s16 **)(D_8008D54C + 8))
 #define D_80037744 D_80037744__roomRunScript
@@ -931,8 +931,8 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #define demoGetIndex demoGetIndex__roomRunScript
 #define demoSetIndex demoSetIndex__roomRunScript
 #define paramInitKiosk paramInitKiosk__roomRunScript
-#define func_801BF610 func_801BF610__roomRunScript
-#define func_801BF61C func_801BF61C__roomRunScript
+#define demoSetTimelineMode demoSetTimelineMode__roomRunScript
+#define demoSetNumber demoSetNumber__roomRunScript
 #undef B
 #undef H
 #undef F
@@ -958,15 +958,15 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef demoGetIndex
 #undef demoSetIndex
 #undef paramInitKiosk
-#undef func_801BF610
-#undef func_801BF61C
+#undef demoSetTimelineMode
+#undef demoSetNumber
 
-#define D_80037744 D_80037744__func_80126198
-#define D_8012C4D0 D_8012C4D0__func_80126198
-#define D_801BBBF0 D_801BBBF0__func_80126198
-#define roomResetFrameFlags_Struct roomResetFrameFlags_Struct__func_80126198
-#define debugHalt debugHalt__func_80126198
-#define func_80126198 func_80126198_ctxdecl
+#define D_80037744 D_80037744__roomSpawnPlacementList
+#define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
+#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList
+#define roomResetFrameFlags_Struct roomResetFrameFlags_Struct__roomSpawnPlacementList
+#define debugHalt debugHalt__roomSpawnPlacementList
+#define roomSpawnPlacementList roomSpawnPlacementList_ctxdecl
 typedef struct roomResetFrameFlags_Struct {
     u8 pad[0x181];
     u8 unk181;
@@ -977,108 +977,108 @@ typedef struct roomResetFrameFlags_Struct {
     u32 unk188;
 } roomResetFrameFlags_Struct;
 extern struct roomResetFrameFlags_Struct D_801BBBF0;
-#undef func_80126198
+#undef roomSpawnPlacementList
 
-typedef struct func_80126198_Entry {
+typedef struct roomSpawnPlacementList_Entry {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     u8 pad0[0x16];
     u16 unk1C;
     u16 unk1E;
-} func_80126198_Entry;
+} roomSpawnPlacementList_Entry;
 
-typedef struct func_80126198_Args {
+typedef struct roomSpawnPlacementList_Args {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80126198_Args;
+} roomSpawnPlacementList_Args;
 
-typedef struct func_80126198_Obj {
+typedef struct roomSpawnPlacementList_Obj {
     u8 pad0[0x35];
     u8 unk35;
     u16 unk36;
-    func_80126198_Entry *unk38;
-} func_80126198_Obj;
+    roomSpawnPlacementList_Entry *unk38;
+} roomSpawnPlacementList_Obj;
 
-typedef struct func_80126198_G {
+typedef struct roomSpawnPlacementList_G {
     u8 pad0[2];
     u16 unk2;
     u8 pad1[0x3C - 4];
     void *unk3C;
     u8 pad2[0x104 - 0x40];
     u16 unk104;
-} func_80126198_G;
+} roomSpawnPlacementList_G;
 
 extern u8 D_80037744[];
-extern func_80126198_Args *B_801760C0[];
-extern func_80126198_Obj *D_8012C4D0(s32, func_80126198_Args, s32);
+extern roomSpawnPlacementList_Args *B_801760C0[];
+extern roomSpawnPlacementList_Obj *D_8012C4D0(s32, roomSpawnPlacementList_Args, s32);
 extern void debugHalt(s32);
 
 #undef D_80037744
 #undef D_8012C4D0
 #undef D_801BBBF0
 #undef debugHalt
-#define B_801760C0 B_801760C0__func_80126198_e1be8ed0
-#define D_80037744 D_80037744__func_80126198_e1be8ed0
-#define D_8012C4D0 D_8012C4D0__func_80126198_e1be8ed0
-#define D_801BBBF0 D_801BBBF0__func_80126198_e1be8ed0
-#define func_80126198_Args func_80126198_Args__func_80126198_e1be8ed0
-#define func_80126198_Entry func_80126198_Entry__func_80126198_e1be8ed0
-#define func_80126198_G func_80126198_G__func_80126198_e1be8ed0
-#define func_80126198_Obj func_80126198_Obj__func_80126198_e1be8ed0
-#define debugHalt debugHalt__func_80126198_e1be8ed0
+#define B_801760C0 B_801760C0__roomSpawnPlacementList_e1be8ed0
+#define D_80037744 D_80037744__roomSpawnPlacementList_e1be8ed0
+#define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList_e1be8ed0
+#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList_e1be8ed0
+#define roomSpawnPlacementList_Args roomSpawnPlacementList_Args__roomSpawnPlacementList_e1be8ed0
+#define roomSpawnPlacementList_Entry roomSpawnPlacementList_Entry__roomSpawnPlacementList_e1be8ed0
+#define roomSpawnPlacementList_G roomSpawnPlacementList_G__roomSpawnPlacementList_e1be8ed0
+#define roomSpawnPlacementList_Obj roomSpawnPlacementList_Obj__roomSpawnPlacementList_e1be8ed0
+#define debugHalt debugHalt__roomSpawnPlacementList_e1be8ed0
 extern u8 D_801BBBF0[];
 
 
 #define DPRINT(args) ((void)(args))
 
-typedef struct func_80126198_Entry {
+typedef struct roomSpawnPlacementList_Entry {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     u8 pad0[0x16];
     u16 unk1C;
     u16 unk1E;
-} func_80126198_Entry;
+} roomSpawnPlacementList_Entry;
 
-typedef struct func_80126198_Args {
+typedef struct roomSpawnPlacementList_Args {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80126198_Args;
+} roomSpawnPlacementList_Args;
 
-typedef struct func_80126198_Obj {
+typedef struct roomSpawnPlacementList_Obj {
     u8 pad0[0x35];
     u8 unk35;
     u16 unk36;
-    func_80126198_Entry *unk38;
-} func_80126198_Obj;
+    roomSpawnPlacementList_Entry *unk38;
+} roomSpawnPlacementList_Obj;
 
-typedef struct func_80126198_G {
+typedef struct roomSpawnPlacementList_G {
     u8 pad0[2];
     u16 unk2;
     u8 pad1[0x3C - 4];
     void *unk3C;
     u8 pad2[0x104 - 0x40];
     u16 unk104;
-} func_80126198_G;
+} roomSpawnPlacementList_G;
 
 extern u8 D_80037744[];
-extern func_80126198_Args *B_801760C0[];
-extern func_80126198_Obj *D_8012C4D0(void *arg0, func_80126198_Args arg1, s32 arg2);
+extern roomSpawnPlacementList_Args *B_801760C0[];
+extern roomSpawnPlacementList_Obj *D_8012C4D0(void *arg0, roomSpawnPlacementList_Args arg1, s32 arg2);
 extern void debugHalt(s32);
 
-void func_80126198(arg0, arg1)
-func_80126198_Entry *arg0;
+void roomSpawnPlacementList(arg0, arg1)
+roomSpawnPlacementList_Entry *arg0;
 u16 arg1;
 {
   u16 var_v0;
-  func_80126198_Obj *temp_v0;
+  roomSpawnPlacementList_Obj *temp_v0;
   var_v0 = arg0->unk0;
   if (var_v0 != 0)
   {
@@ -1095,13 +1095,13 @@ u16 arg1;
         }
         else
         {
-          temp_v0 = D_8012C4D0(((func_80126198_G *) (&D_801BBBF0))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
+          temp_v0 = D_8012C4D0(((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk3C, *B_801760C0[var_v0 - 1], arg0->unk4);
           if (temp_v0 != 0)
           {
             temp_v0->unk36 = arg0->unk2;
             temp_v0->unk38 = arg0;
-            temp_v0->unk35 = (s8) ((func_80126198_G *) (&D_801BBBF0))->unk104;
-            ((func_80126198_G *) (&D_801BBBF0))->unk104 = ((func_80126198_G *) (&D_801BBBF0))->unk104 + 1;
+            temp_v0->unk35 = (s8) ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104;
+            ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 = ((roomSpawnPlacementList_G *) (&D_801BBBF0))->unk104 + 1;
           }
           else
           {
@@ -1124,15 +1124,15 @@ u16 arg1;
 #undef D_80037744
 #undef D_8012C4D0
 #undef D_801BBBF0
-#undef func_80126198_Args
-#undef func_80126198_Entry
-#undef func_80126198_G
-#undef func_80126198_Obj
+#undef roomSpawnPlacementList_Args
+#undef roomSpawnPlacementList_Entry
+#undef roomSpawnPlacementList_G
+#undef roomSpawnPlacementList_Obj
 #undef debugHalt
-#define D_80037744 D_80037744__func_80126198
-#define D_8012C4D0 D_8012C4D0__func_80126198
-#define D_801BBBF0 D_801BBBF0__func_80126198
-#define debugHalt debugHalt__func_80126198
+#define D_80037744 D_80037744__roomSpawnPlacementList
+#define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
+#define D_801BBBF0 D_801BBBF0__roomSpawnPlacementList
+#define debugHalt debugHalt__roomSpawnPlacementList
 #undef D_80037744
 #undef D_8012C4D0
 #undef D_801BBBF0
@@ -1146,13 +1146,13 @@ typedef struct roomSpawnPlacements_Struct {
     u16 unk8;
 } roomSpawnPlacements_Struct;
 
-extern s32 func_80005204(u16);
-#define func_80126198 func_80126198__decl144
+extern s32 resFileAddr(u16);
+#define roomSpawnPlacementList roomSpawnPlacementList__decl144
 extern roomSpawnPlacements_Struct *gRoomTable[];
 
-#undef func_80126198
+#undef roomSpawnPlacementList
 #define gRoomTable gRoomTable__roomSpawnPlacements
-#define func_80126198 func_80126198__roomSpawnPlacements
+#define roomSpawnPlacementList roomSpawnPlacementList__roomSpawnPlacements
 #define roomSpawnPlacements_Struct roomSpawnPlacements_Struct__roomSpawnPlacements
 
 typedef struct roomSpawnPlacements_Struct {
@@ -1160,7 +1160,7 @@ typedef struct roomSpawnPlacements_Struct {
     s32 unk4;
     u16 unk8;
 } roomSpawnPlacements_Struct;
-extern void func_80126198(s32, u16, ...);
+extern void roomSpawnPlacementList(s32, u16, ...);
 extern roomSpawnPlacements_Struct *gRoomTable[];
 
 void roomSpawnPlacements(u16 arg0, u16 arg1) {
@@ -1171,20 +1171,20 @@ void roomSpawnPlacements(u16 arg0, u16 arg1) {
     temp_v0 = gRoomTable[arg0];
     if (temp_v0 != NULL) {
         if (temp_v0->unk0 != 0) {
-            func_80126198(temp_v0->unk0, arg1);
+            roomSpawnPlacementList(temp_v0->unk0, arg1);
         }
         if (temp_v0->unk8 != 0) {
             offset = temp_v0->unk4 & 0xFFFFFF;
-            base = func_80005204(temp_v0->unk8);
-            func_80126198(base + offset, arg1, offset);
+            base = resFileAddr(temp_v0->unk8);
+            roomSpawnPlacementList(base + offset, arg1, offset);
         }
     }
 }
 #undef gRoomTable
-#undef func_80126198
+#undef roomSpawnPlacementList
 #undef roomSpawnPlacements_Struct
-#define func_80126198 func_80126198__decl144
-#undef func_80126198
+#define roomSpawnPlacementList roomSpawnPlacementList__decl144
+#undef roomSpawnPlacementList
 
 
 typedef struct objClearFlags_Struct {
@@ -1467,7 +1467,7 @@ void roomSpawnPlacementGroup(u16 arg0, u16 arg1) {
         }
         if (temp_v0->unk8 != 0) {
             offset = temp_v0->unk4 & 0xFFFFFF;
-            addr = func_80005204(temp_v0->unk8) + offset;
+            addr = resFileAddr(temp_v0->unk8) + offset;
             roomSpawnPlacementGroupList(addr, arg1, offset);
         }
     }
@@ -1523,7 +1523,7 @@ void roomResetFrameFlags(void) {
 }
 
 
-extern s32 func_80017594(u16);
+extern s32 resRefRetain(u16);
 
 s32 func_801267B8(u16 arg0, s32 arg1) {
     u16 temp_v0;
@@ -1538,7 +1538,7 @@ s32 func_801267B8(u16 arg0, s32 arg1) {
         return 0;
     }
     if (temp_v1 == 2) {
-        func_80017594(arg0);
+        resRefRetain(arg0);
     }
     fileStreamEnd();
     return 1;
@@ -1665,17 +1665,17 @@ u8 roomGetSignalLatch(void) {
 }
 
 
-extern s16 func_80020EA0(s32);
+extern s16 sndGetSlotMusic(s32);
 extern s16 D_801BBBFE;
 extern s16 D_801BBC00;
 extern s16 D_801BBC02;
 extern s16 D_801BBC04;
 
 s32 func_80126968(void) {
-    D_801BBBFE = func_80020EA0(0);
-    D_801BBC00 = func_80020EA0(1);
-    D_801BBC02 = func_80020EA0(2);
-    D_801BBC04 = func_80020EA0(3);
+    D_801BBBFE = sndGetSlotMusic(0);
+    D_801BBC00 = sndGetSlotMusic(1);
+    D_801BBC02 = sndGetSlotMusic(2);
+    D_801BBC04 = sndGetSlotMusic(3);
     return 1;
 }
 
@@ -1858,11 +1858,11 @@ s32 func_80126CC0(func_80126CC0_Struct *arg0, s32 arg1) {
 }
 
 
-extern s32 func_8001769C(s32);
+extern s32 resRefRelease(s32);
 
 s32 func_80126E88(s32 arg0) {
     s32 *p = &arg0;
-    return func_8001769C(arg0 & 0xFFFF);
+    return resRefRelease(arg0 & 0xFFFF);
 }
 
 extern void gobjDestroy(void *);

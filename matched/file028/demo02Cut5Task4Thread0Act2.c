@@ -17,7 +17,7 @@ s32 demo02Cut5Task4Thread0Act2(s32 arg0, s32 arg1) {
         ((GObj *)D_801DAB14)->child->dobjs->ndata->y = 0.0f;
         ((GObj *)D_801DAB14)->child->dobjs->ndata->z = 51.2999992f;
         ((GObj *)D_801DAB14)->child->dobjs->ndata->rotY = 0x1F33;
-        func_801CC470(0, 0x0320001A, 0, 0, 1.0f);
+        demoMotionSet(0, 0x0320001A, 0, 0, 1.0f);
         return 3;
     }
     return 2;

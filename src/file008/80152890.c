@@ -169,12 +169,12 @@ u8 battleModeGetLevel(s32 arg0) {
 extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
 
-#define gBattleModeRecord gBattleModeRecord__func_80152C90
+#define gBattleModeRecord gBattleModeRecord__battleModeGetCounter
 extern u8 gBattleModeRecord[];
 
 
 
-u8 func_80152C90(u8 arg0) {
+u8 battleModeGetCounter(u8 arg0) {
     u8 var_v1;
 
     if (arg0 == 0) {

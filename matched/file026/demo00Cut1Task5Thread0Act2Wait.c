@@ -133,7 +133,7 @@ s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
     { demo00Cut1Task5Thread0Act2Wait_Gfx *_g = GP++; _g->w0 = 0xF2000000; _g->w1 = 0x0000C03C; }
     if (flag == 0) {
         i = 0;
-        d = func_80034C24(func_801C0B2C());
+        d = func_80034C24(demoTimeGetMicros());
         k = 1000000.0;
         if ((s32)(d / k + 5.0) > 0) {
             fx = (f32)x;
@@ -147,7 +147,7 @@ s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
                 goto lbl;
             lbl:
                 i++;
-            } while (i < (s32)(func_80034C24(func_801C0B2C()) / k + 5.0));
+            } while (i < (s32)(func_80034C24(demoTimeGetMicros()) / k + 5.0));
         }
     }
     { demo00Cut1Task5Thread0Act2Wait_Gfx *_g = GP++; _g->w0 = 0xDF000000; _g->w1 = 0; }

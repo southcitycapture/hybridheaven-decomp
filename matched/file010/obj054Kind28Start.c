@@ -56,5 +56,5 @@ void obj054Kind28Start(obj054Kind28Start_Struct0 *arg0, obj054Kind28Start_Struct
     (*arg1)->unk30->c[4] = 0x66;
     (*arg1)->unk30->c[5] = 0xCD;
     (*arg1)->unk30->c[6] = 0x4C;
-    func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x223);
+    sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x223);
 }

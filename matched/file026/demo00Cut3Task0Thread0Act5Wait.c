@@ -19,7 +19,7 @@ s32 demo00Cut3Task0Thread0Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0132B39F) != 0) {
         return 6;
     }
-    temp_fv1 = (f64)(f32)((func_80034C24(func_801C0B2C()) / 1000000.0) - 17.099999999999998) / 3.0;
+    temp_fv1 = (f64)(f32)((func_80034C24(demoTimeGetMicros()) / 1000000.0) - 17.099999999999998) / 3.0;
     DEST1994->unk30 = (f32)((temp_fv1 * (-0.8000000000000007)) + -17.0);
     DEST1994->unk34 = (f32)((temp_fv1 * 0.6999999999999993) + 8.8);
     temp_fa0 = temp_fv1 * 0.0f;

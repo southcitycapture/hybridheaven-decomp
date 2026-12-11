@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 extern s16 D_80089354;
 extern u8 D_801BBBF0[];

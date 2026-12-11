@@ -28,7 +28,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
     v.y = arg0->unk24->unk2C[2];
     v.z = arg0->unk24->unk2C[3];
     if (arg1 == 2) {
-        func_801DC9C4(v, 0x30F, 1.0f);
+        sndPlayPositionalScaled(v, 0x30F, 1.0f);
         return 0;
     }
     p = G801DFAA4->unkE0->unk2C;
@@ -42,7 +42,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
         } else {
             if (arg1 == 0) id = 0x309; else id = 0x30D;
         }
-        func_801DC9C4(v, id, 1.0f);
+        sndPlayPositionalScaled(v, id, 1.0f);
         return 1;
     }
     return 0;

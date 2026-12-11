@@ -2,7 +2,7 @@
 
 extern s32 D_801E9800;
 extern s32 demoTimeElapsed(u64 time);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 typedef struct demo17Cut0Task4Thread0Act6Wait_StructFl {
     u8 pad0[0x4];
     f32 unk4;
@@ -42,7 +42,7 @@ s32 demo17Cut0Task4Thread1Act5Wait(s32 arg0, s32 arg1)
     func_801DAAF0[new_var].unk0->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     func_801DAAF0[new_var].unk0->unk8->unk8->unk24->unk2C->unkC = 122.800003f;
     func_801DAAF0[new_var].unk0->unk8->unk8->unk24->unk2C->unk12 = 0xE38;
-    func_801CC470(new_var, 0x03480066, 0, new_var, 1.0f);
+    demoMotionSet(new_var, 0x03480066, 0, new_var, 1.0f);
     D_801E9800 = 0;
     return 6;
   }

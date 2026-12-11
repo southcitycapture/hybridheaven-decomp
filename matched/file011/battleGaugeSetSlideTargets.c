@@ -1,13 +1,13 @@
 #include "common.h"
-struct func_8022811C_Glob {
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
 };
-extern struct func_8022811C_Glob D_801BEC68;
+extern struct battleGaugeUpdate_Glob D_801BEC68;
 extern s16 D_80240760[];
 extern void gobjSetMidProc(void *, void *);
-void func_802281BC(s32 arg0, u8 arg1);
+void battleGaugeSetBarsVisible(s32 arg0, u8 arg1);
 struct battleGaugeSlideIn_Obj {
     u8 pad[0x2A];
     u16 unk2A;
@@ -56,6 +56,6 @@ void battleGaugeSetSlideTargets(void *arg0, struct battleGaugeSetSlideTargets_St
             D_80240760[i] = entry->unk30->unk0 + 300;
         }
     }
-    func_802281BC((s32)arg1, 0);
+    battleGaugeSetBarsVisible((s32)arg1, 0);
     gobjSetMidProc(arg0, (void *)battleGaugeSlideIn);
 }

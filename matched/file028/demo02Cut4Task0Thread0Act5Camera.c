@@ -1,7 +1,7 @@
 #include "context.h"
-extern void func_8038BED4(void);
+extern void demoCamMoveStart(void);
 
 s32 demo02Cut4Task0Thread0Act5Camera(s32 arg0, s32 arg1) {
-    func_8038BED4();
+    demoCamMoveStart();
     return 0x6;
 }

@@ -30,7 +30,7 @@ extern void obj160WaitClose(void *arg0, void *arg1);
 extern void obj160SlideClose();
 extern void obj149FireBurstDone(s32 arg0, s32 arg1);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 struct obj160Init_Struct3 {
@@ -516,7 +516,7 @@ void obj152Burn(obj152Burn_Struct *arg0, s32 arg1) {
     func_801FCA4C((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 500.0f, 0x5E7);
     if (func_801FD644((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, arg0->unk90,
             func_8001EF38((f32)arg0->unk38->unk6 / 10.0 - D_801BBCD0->unk2C->unk4, (f32)arg0->unk38->unkA / 10.0 - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, 0x14) != 0) {
-        func_80380F94((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 0.0f, 0.0f, 0.0f, 2);
+        fxPoolSpawn((f32)arg0->unk38->unk6 / 10.0, (f32)arg0->unk38->unk8 / 10.0, (f32)arg0->unk38->unkA / 10.0, 0.0f, 0.0f, 0.0f, 2);
     }
     if ((arg0->unk38->unk10 >> 24) != 2) {
         if (!(arg0->unk3C++ & 1)) {

@@ -16,10 +16,10 @@ struct demo27Cut0Task3Thread1Act2_Struct0 {
 s32 demo27Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
     f32 q;
 
-    q = (f32)(u32)func_801C1134(3, 1) / 240.0f;
+    q = (f32)(u32)demoFrameTimerGet(3, 1) / 240.0f;
     ((struct demo27Cut0Task3Thread1Act2_Struct0 *)D_8038D8D0)->unk20->unk30->unk4B = (u32)(255.0f * q);
-    if (func_801C1088(3, 1, 0xF0) != 0) {
-        func_801C10D8(3, 1);
+    if (demoFrameTimerElapsed(3, 1, 0xF0) != 0) {
+        demoFrameTimerStop(3, 1);
         return 3;
     }
     return 2;

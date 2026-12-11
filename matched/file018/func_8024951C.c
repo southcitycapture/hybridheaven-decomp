@@ -1,10 +1,10 @@
 #include "context.h"
-void func_80248D34(func_80248D34_Struct *arg0);
+void obj114Sound(obj114Sound_Struct *arg0);
 extern u8 D_80258FE0[];
 extern func_80249A58_StructTbl D_8025C728[];
 
 extern f32 D_8025C5E4;
-extern u8 func_80249704[];
+extern u8 obj114ChildAMoveToPoint[];
 
 void func_8024951C(func_8024951C_StructA *arg0, func_8024951C_Obj **arg1) {
     f32 k;
@@ -44,7 +44,7 @@ void func_8024951C(func_8024951C_StructA *arg0, func_8024951C_Obj **arg1) {
         D_8025C728[arg0->unk90].unk0 = 1;
         arg0->unk92 = 2;
         arg0->unk94 = 0;
-        func_80248D34((void *)arg0);
-        gobjSetMidProc(arg0, func_80249704);
+        obj114Sound((void *)arg0);
+        gobjSetMidProc(arg0, obj114ChildAMoveToPoint);
     }
 }

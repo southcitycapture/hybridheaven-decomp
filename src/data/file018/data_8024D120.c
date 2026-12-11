@@ -12,15 +12,12 @@ extern void func_802408F0();
 extern void func_80240904();
 extern void func_80240918();
 extern void func_80240928();
-extern void func_80241B70();
 extern void func_80241D84();
 extern void func_80241DA4();
 extern void func_80241DB8();
 extern void func_80241F48();
 extern void func_802450F8();
-extern void func_802492E8();
-extern void func_8024AAEC();
-extern void func_8024C58C();
+extern void obj069ChildAFade();
 extern void obj069Init();
 extern void obj070Main();
 extern void obj071BattleWaitStart();
@@ -32,6 +29,9 @@ extern void obj071Model9WaitLoad();
 extern void obj072Main();
 extern void obj073Main();
 extern void obj113Main();
+extern void obj114ChildAEnd();
+extern void obj114ChildBEnd();
+extern void obj114ChildCSound();
 extern void obj115Init();
 extern void obj116Init();
 extern void obj117Init();
@@ -2387,7 +2387,7 @@ u32 D_802545D0[0x68B] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000001, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x12340038, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (u32)func_80241B70, 0x00000000,
+    0x00000000, 0x00000000, (u32)obj069ChildAFade, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x12340024,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00059CB8, 0x00000000, 0x00000000, 0x00000000,
@@ -3564,17 +3564,17 @@ u32 D_80258E90[0x5] = {
 };
 
 u32 D_80258EA4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802492E8,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj114ChildAEnd,
     (u32)func_8012E654,
 };
 
 u32 D_80258EB8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8024AAEC,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj114ChildBEnd,
     (u32)func_8012E654,
 };
 
 u32 D_80258ECC[0xD] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8024C58C,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj114ChildCSound,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E5B0,
     (u32)func_802450F8, (u32)func_8012E6BC, 0x01910001, 0x00000000,
     0x40400000,

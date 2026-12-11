@@ -6,7 +6,7 @@ extern u8 D_802407DC[];
 
 
 
-s32 func_80226980(u8 arg0) {
+s32 battleGaugePowerLow(u8 arg0) {
     if (D_802407DC[arg0] != 0) {
         return 1;
     }
@@ -16,16 +16,16 @@ s32 func_80226980(u8 arg0) {
 
 extern s8 D_8023C920;
 
-void func_802269B0(s32 arg0) {
+void battleGaugeSetShown(s32 arg0) {
     s32 *p = &arg0;
     D_8023C920 = arg0;
 }
 
-#define D_8023C920 D_8023C920__func_802269C0
+#define D_8023C920 D_8023C920__battleGaugeIsShown
 
 extern u8 D_8023C920;
 
-u8 func_802269C0(void) {
+u8 battleGaugeIsShown(void) {
     return D_8023C920;
 }
 #undef D_8023C920
@@ -33,7 +33,7 @@ u8 func_802269C0(void) {
 
 extern u8 D_802407DA;
 
-u8 func_802269CC(void) {
+u8 battleGaugeOpponentVisible(void) {
     return D_802407DA;
 }
 
@@ -41,7 +41,7 @@ u8 func_802269CC(void) {
 s32 func_80126944();                                /* extern */
 extern u16 D_801BBC1C;
 
-void func_802269D8(void) {
+void battleGaugeUpdateOpponentVisible(void) {
     if (func_80126944() == 1) {
         D_802407DA = 0;
     }
@@ -51,26 +51,26 @@ void func_802269D8(void) {
 }
 
 
-struct func_80226A2C_StructState {
+struct battleGaugeSetOpponentPartsVisible_StructState {
     u8 pad[0x1E];
     u8 start;
     u8 end;
 };
 
-struct func_80226A2C_StructEntry {
+struct battleGaugeSetOpponentPartsVisible_StructEntry {
     u8 pad[0x22];
     u8 value;
 };
 
-extern struct func_8022811C_Glob D_801BEC68;
+extern struct battleGaugeUpdate_Glob D_801BEC68;
 
-#define STATE ((struct func_80226A2C_StructState *)&D_801BEC68)
+#define STATE ((struct battleGaugeSetOpponentPartsVisible_StructState *)&D_801BEC68)
 
-void func_80226A2C(s32 arg0) {
+void battleGaugeSetOpponentPartsVisible(s32 arg0) {
     u8 i;
 
     for (i = STATE->start; i < STATE->end; i++) {
-        ((struct func_80226A2C_StructEntry **)arg0)[i]->value = func_802269CC();
+        ((struct battleGaugeSetOpponentPartsVisible_StructEntry **)arg0)[i]->value = battleGaugeOpponentVisible();
     }
 }
 
@@ -89,20 +89,20 @@ extern s32 dobjCreateSprite(s32, u8 *, s32, s16, s32, s32, s32, s32, s32, s32, s
 extern void hudCreateNumber(s32, s32, u16, s32, s32);
 extern u8 hudGaugeCreateDial(void *, s32, u8 *, f32, f32, s8);
 
-struct func_80226AA4_Struct { u8 pad[0x28]; s16 unk28; };
+struct battleGaugeCreateParts_Struct { u8 pad[0x28]; s16 unk28; };
 
 
-#define D_8023F090 D_8023F090__func_80226AA4
-#define gameIsBattleMode gameIsBattleMode__func_80226AA4
-#define func_80226AA4_Struct func_80226AA4_Struct__func_80226AA4
+#define D_8023F090 D_8023F090__battleGaugeCreateParts
+#define gameIsBattleMode gameIsBattleMode__battleGaugeCreateParts
+#define battleGaugeCreateParts_Struct battleGaugeCreateParts_Struct__battleGaugeCreateParts
 extern s32 gameIsBattleMode();
 extern f32 D_8023F090;
 
-struct func_80226AA4_Struct { u8 pad[0x28]; s16 unk28; };
+struct battleGaugeCreateParts_Struct { u8 pad[0x28]; s16 unk28; };
 
 #define g ((u8 *)&D_801BEC68)
-#define O(x) ((struct func_80226AA4_Struct *)(x))
-u8 func_80226AA4(s32 arg0, s32 *arg1, u8 *arg2) {
+#define O(x) ((struct battleGaugeCreateParts_Struct *)(x))
+u8 battleGaugeCreateParts(s32 arg0, s32 *arg1, u8 *arg2) {
     u32 s1;
     u8 s2;
     s8 i;
@@ -209,24 +209,24 @@ u8 func_80226AA4(s32 arg0, s32 *arg1, u8 *arg2) {
 #undef O
 #undef D_8023F090
 #undef gameIsBattleMode
-#undef func_80226AA4_Struct
+#undef battleGaugeCreateParts_Struct
 
-#define dobjSetPaletteColor dobjSetPaletteColor__func_80227484
+#define dobjSetPaletteColor dobjSetPaletteColor__battleGaugeDrawStamina
 
-struct func_80227484_Struct2 {
+struct battleGaugeDrawStamina_Struct2 {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     u8 pad[0x2E];
     f32 unk34;
 };
-struct func_80227484_Struct1 {
+struct battleGaugeDrawStamina_Struct1 {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80227484_Struct2 *unk30;
+    struct battleGaugeDrawStamina_Struct2 *unk30;
 };
-struct func_80227484_Struct3 {
+struct battleGaugeDrawStamina_Struct3 {
     u8 pad[8];
     s16 unk8;
     s16 unkA;
@@ -235,23 +235,23 @@ struct func_80227484_Struct3 {
     u8 pad3[6];
     s16 unk4A;
 };
-struct func_80227484_List {
-    struct func_80227484_Struct1 *e[1];
+struct battleGaugeDrawStamina_List {
+    struct battleGaugeDrawStamina_Struct1 *e[1];
 };
 
 extern void dobjSetPaletteColor();
 extern s32 dobjPulseColors();
 extern u8 D_801BCC21;
 
-void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3 *arg1, s8 arg2) {
+void battleGaugeDrawStamina(struct battleGaugeDrawStamina_List *arg0, struct battleGaugeDrawStamina_Struct3 *arg1, s8 arg2) {
     u8 idx;
     u8 sp4E;
     s16 c;
     s16 a;
     s16 b;
     u8 r;
-    struct func_80227484_Struct1 **s0;
-    struct func_80227484_Struct1 **v1;
+    struct battleGaugeDrawStamina_Struct1 **s0;
+    struct battleGaugeDrawStamina_Struct1 **v1;
 
     a = arg1->unkA;
     b = arg1->unk4A;
@@ -281,7 +281,7 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
         (*v1)->unk22 = 1;
         (*s0)->unk22 = (*v1)->unk22;
     } else {
-        r = func_802269CC();
+        r = battleGaugeOpponentVisible();
         v1 = &arg0->e[sp4E];
         (*v1)->unk22 = r;
         (*s0)->unk22 = r;
@@ -300,22 +300,22 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
 #undef dobjSetPaletteColor
 
 
-struct func_80227750_Inner {
+struct battleGaugeRandomColor_Inner {
     u8 pad[8];
     u8 unk8;
     u8 unk9;
     u8 unkA;
 };
 
-struct func_80227750_Outer {
+struct battleGaugeRandomColor_Outer {
     u8 pad[0x30];
-    struct func_80227750_Inner *unk30;
+    struct battleGaugeRandomColor_Inner *unk30;
 };
 
 extern s8 randInt(s32 arg0);
 
-void func_80227750(struct func_80227750_Outer *arg0) {
-    struct func_80227750_Inner *sp1C;
+void battleGaugeRandomColor(struct battleGaugeRandomColor_Outer *arg0) {
+    struct battleGaugeRandomColor_Inner *sp1C;
 
     sp1C = arg0->unk30;
     sp1C->unk8 = randInt(0xFF);
@@ -326,23 +326,23 @@ void func_80227750(struct func_80227750_Outer *arg0) {
 extern f32 gHudGaugeEased[];
 extern u8 D_802407C8[];
 
-typedef struct func_802277A0_Struct {
+typedef struct battleGaugeUpdatePowerStocks_Struct {
     u8 pad0[4];
     s16 unk4;
     u8 pad6[0x46];
     s16 unk4C;
-} func_802277A0_Struct;
+} battleGaugeUpdatePowerStocks_Struct;
 
-typedef struct func_802277A0_Ent {
+typedef struct battleGaugeUpdatePowerStocks_Ent {
     u8 pad[0x22];
     u8 unk22;
-} func_802277A0_Ent;
+} battleGaugeUpdatePowerStocks_Ent;
 
 extern void func_80020744(s32);
 extern u8 D_802407D0[][5];
 #define T2 ((u8 (*)[4])D_802407C8)
 
-void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg2) {
+void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **arg1, battleGaugeUpdatePowerStocks_Struct *arg2) {
     s32 s7;
     u8 s5;
     u8 *sp54;
@@ -350,7 +350,7 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
     u16 *sp4C;
     s8 i;
 
-    if (arg2 == (func_802277A0_Struct *)(D_801BBBF0 + 0x44C)) {
+    if (arg2 == (battleGaugeUpdatePowerStocks_Struct *)(D_801BBBF0 + 0x44C)) {
         s7 = ((u8 *)&gHudGaugeEased)[0x22];
         sp54 = arg0 + 0x98;
         sp50 = arg0 + 0x9A;
@@ -389,7 +389,7 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
                 if (s5 == 0) {
                     (arg1 + s7)[i]->unk22 = 1;
                 } else {
-                    (arg1 + s7)[i]->unk22 = func_802269CC();
+                    (arg1 + s7)[i]->unk22 = battleGaugeOpponentVisible();
                 }
             }
         } else {
@@ -399,7 +399,7 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
     }
     if (*sp54 == 1) {
         if (*sp4C < 0x28) {
-            func_80227750((void *)(arg1 + *sp50)[s7]);
+            battleGaugeRandomColor((void *)(arg1 + *sp50)[s7]);
             return;
         }
         if (*sp4C >= 0x28) {
@@ -411,18 +411,18 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
 
 
 
-struct func_80227A80_Inner { s16 unk0; s16 unk2; s16 unk4; };
-struct func_80227A80_Outer { u8 pad[0x30]; struct func_80227A80_Inner *unk30; };
+struct battleGaugeDrawPower_Inner { s16 unk0; s16 unk2; s16 unk4; };
+struct battleGaugeDrawPower_Outer { u8 pad[0x30]; struct battleGaugeDrawPower_Inner *unk30; };
 #define MAXV (*(s16 *)(arg0 + 0x4C))
 #define CURV (*(s16 *)(arg0 + 6))
 
-void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227A80_Outer *arg2, u8 arg3) {
+void battleGaugeDrawPower(u8 *arg0, struct battleGaugeDrawPower_Outer *arg1, struct battleGaugeDrawPower_Outer *arg2, u8 arg3) {
     s16 a0;
     s16 v1;
     s16 d;
     s32 lo;
-    struct func_80227A80_Inner *i1;
-    struct func_80227A80_Inner *i2;
+    struct battleGaugeDrawPower_Inner *i1;
+    struct battleGaugeDrawPower_Inner *i2;
 
     i1 = arg1->unk30;
     i2 = arg2->unk30;
@@ -454,19 +454,19 @@ void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227
     D_802407DC[arg3] = 0;
 }
 
-#define func_802269CC func_802269CC__func_80227D44
-#define func_80227484 func_80227484__func_80227D44
-#define func_80227484_List func_80227484_List__func_80227D44
-#define func_80227484_Struct1 func_80227484_Struct1__func_80227D44
-#define func_80227484_Struct2 func_80227484_Struct2__func_80227D44
-#define func_80227484_Struct3 func_80227484_Struct3__func_80227D44
-#define func_802277A0 func_802277A0__func_80227D44
-#define func_802277A0_Ent func_802277A0_Ent__func_80227D44
-#define func_802277A0_Struct func_802277A0_Struct__func_80227D44
-#define func_80227A80 func_80227A80__func_80227D44
-#define func_80227A80_Inner func_80227A80_Inner__func_80227D44
-#define func_80227A80_Outer func_80227A80_Outer__func_80227D44
-struct func_8022811C_Glob {
+#define battleGaugeOpponentVisible battleGaugeOpponentVisible__battleGaugeUpdateFighter
+#define battleGaugeDrawStamina battleGaugeDrawStamina__battleGaugeUpdateFighter
+#define battleGaugeDrawStamina_List battleGaugeDrawStamina_List__battleGaugeUpdateFighter
+#define battleGaugeDrawStamina_Struct1 battleGaugeDrawStamina_Struct1__battleGaugeUpdateFighter
+#define battleGaugeDrawStamina_Struct2 battleGaugeDrawStamina_Struct2__battleGaugeUpdateFighter
+#define battleGaugeDrawStamina_Struct3 battleGaugeDrawStamina_Struct3__battleGaugeUpdateFighter
+#define battleGaugeUpdatePowerStocks battleGaugeUpdatePowerStocks__battleGaugeUpdateFighter
+#define battleGaugeUpdatePowerStocks_Ent battleGaugeUpdatePowerStocks_Ent__battleGaugeUpdateFighter
+#define battleGaugeUpdatePowerStocks_Struct battleGaugeUpdatePowerStocks_Struct__battleGaugeUpdateFighter
+#define battleGaugeDrawPower battleGaugeDrawPower__battleGaugeUpdateFighter
+#define battleGaugeDrawPower_Inner battleGaugeDrawPower_Inner__battleGaugeUpdateFighter
+#define battleGaugeDrawPower_Outer battleGaugeDrawPower_Outer__battleGaugeUpdateFighter
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
@@ -474,24 +474,24 @@ struct func_8022811C_Glob {
 extern void hudGaugeSetColor(s16, s32);
 extern void hudGaugeSetDial(s16, s32);
 extern s32 gameIsBattleMode();
-u8 func_802269CC(void);
-struct func_80227484_Struct2 {
+u8 battleGaugeOpponentVisible(void);
+struct battleGaugeDrawStamina_Struct2 {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     u8 pad[0x2E];
     f32 unk34;
 };
-struct func_80227484_Struct1 {
+struct battleGaugeDrawStamina_Struct1 {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80227484_Struct2 *unk30;
+    struct battleGaugeDrawStamina_Struct2 *unk30;
 };
-struct func_80227484_List {
-    struct func_80227484_Struct1 *e[1];
+struct battleGaugeDrawStamina_List {
+    struct battleGaugeDrawStamina_Struct1 *e[1];
 };
-struct func_80227484_Struct3 {
+struct battleGaugeDrawStamina_Struct3 {
     u8 pad[8];
     s16 unk8;
     s16 unkA;
@@ -500,26 +500,26 @@ struct func_80227484_Struct3 {
     u8 pad3[6];
     s16 unk4A;
 };
-void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3 *arg1, s8 arg2);
-typedef struct func_802277A0_Ent {
+void battleGaugeDrawStamina(struct battleGaugeDrawStamina_List *arg0, struct battleGaugeDrawStamina_Struct3 *arg1, s8 arg2);
+typedef struct battleGaugeUpdatePowerStocks_Ent {
     u8 pad[0x22];
     u8 unk22;
-} func_802277A0_Ent;
-typedef struct func_802277A0_Struct {
+} battleGaugeUpdatePowerStocks_Ent;
+typedef struct battleGaugeUpdatePowerStocks_Struct {
     u8 pad0[4];
     s16 unk4;
     u8 pad6[0x46];
     s16 unk4C;
-} func_802277A0_Struct;
-void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg2);
-struct func_80227A80_Inner { s16 unk0; s16 unk2; s16 unk4; };
-struct func_80227A80_Outer { u8 pad[0x30]; struct func_80227A80_Inner *unk30; };
-void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227A80_Outer *arg2, u8 arg3);
+} battleGaugeUpdatePowerStocks_Struct;
+void battleGaugeUpdatePowerStocks(u8 *arg0, battleGaugeUpdatePowerStocks_Ent **arg1, battleGaugeUpdatePowerStocks_Struct *arg2);
+struct battleGaugeDrawPower_Inner { s16 unk0; s16 unk2; s16 unk4; };
+struct battleGaugeDrawPower_Outer { u8 pad[0x30]; struct battleGaugeDrawPower_Inner *unk30; };
+void battleGaugeDrawPower(u8 *arg0, struct battleGaugeDrawPower_Outer *arg1, struct battleGaugeDrawPower_Outer *arg2, u8 arg3);
 
 extern void hudSetNumber(void *, u8, u16);
 extern f32 hudGaugeEase(void *, u8);
 
-struct func_80227D44_StructState {
+struct battleGaugeUpdateFighter_StructState {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -539,26 +539,26 @@ struct func_80227D44_StructState {
     u16 unk60;
 };
 
-struct func_80227D44_StructInner {
+struct battleGaugeUpdateFighter_StructInner {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 };
 
-struct func_80227D44_StructEntry {
+struct battleGaugeUpdateFighter_StructEntry {
     u8 pad[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_80227D44_StructInner *unk30;
+    struct battleGaugeUpdateFighter_StructInner *unk30;
 };
 
 #define TABLE_80227D44 ((u8 *) &D_801BEC68)
-#define state ((struct func_80227D44_StructState *) arg2)
-#define list ((struct func_80227D44_StructEntry **) arg1)
+#define state ((struct battleGaugeUpdateFighter_StructState *) arg2)
+#define list ((struct battleGaugeUpdateFighter_StructEntry **) arg1)
 
-void func_80227D44(void *arg0, void *arg1, void *arg2) {
-    struct func_80227D44_StructEntry *sp3C;
-    struct func_80227D44_StructEntry *sp38;
+void battleGaugeUpdateFighter(void *arg0, void *arg1, void *arg2) {
+    struct battleGaugeUpdateFighter_StructEntry *sp3C;
+    struct battleGaugeUpdateFighter_StructEntry *sp38;
     s32 sp34;
     s16 sp32;
     u16 sp30;
@@ -591,7 +591,7 @@ void func_80227D44(void *arg0, void *arg1, void *arg2) {
         state->unk2 = state->unk0;
     }
     state->unk40 = 0;
-    func_80227484((struct func_80227484_List *) arg1, (struct func_80227484_Struct3 *) state, sp2D);
+    battleGaugeDrawStamina((struct battleGaugeDrawStamina_List *) arg1, (struct battleGaugeDrawStamina_Struct3 *) state, sp2D);
 
     state->unkA -= state->unk42;
     if (state->unkA < 0) {
@@ -634,16 +634,16 @@ void func_80227D44(void *arg0, void *arg1, void *arg2) {
         if (sp2D == 0) {
             sp3C->unk22 = 1;
         } else {
-            sp3C->unk22 = func_802269CC();
+            sp3C->unk22 = battleGaugeOpponentVisible();
         }
         sp38->unk22 = 0;
     } else if (sp2D == 0) {
         sp3C->unk22 = sp38->unk22 = 1;
     } else {
-        sp3C->unk22 = sp38->unk22 = func_802269CC();
+        sp3C->unk22 = sp38->unk22 = battleGaugeOpponentVisible();
     }
-    func_80227A80((u8 *) state, (struct func_80227A80_Outer *) sp3C, (struct func_80227A80_Outer *) sp38, (u8) sp2D);
-    func_802277A0(arg0, (func_802277A0_Ent **) arg1, (func_802277A0_Struct *) state);
+    battleGaugeDrawPower((u8 *) state, (struct battleGaugeDrawPower_Outer *) sp3C, (struct battleGaugeDrawPower_Outer *) sp38, (u8) sp2D);
+    battleGaugeUpdatePowerStocks(arg0, (battleGaugeUpdatePowerStocks_Ent **) arg1, (battleGaugeUpdatePowerStocks_Struct *) state);
     if (gameIsBattleMode() != 0) {
         sp32 = (s16) ((hudGaugeEase(state, (u8) sp2D) / (f32) state->unk0) * 8192.0f);
         hudGaugeSetDial(sp32, sp2D);
@@ -654,61 +654,61 @@ void func_80227D44(void *arg0, void *arg1, void *arg2) {
         hudSetNumber(arg1, ((u8 *) &D_801BEC68)[sp2E], (u16) state->unk0);
     }
 }
-#undef func_802269CC
-#undef func_80227484
-#undef func_80227484_List
-#undef func_80227484_Struct1
-#undef func_80227484_Struct2
-#undef func_80227484_Struct3
-#undef func_802277A0
-#undef func_802277A0_Ent
-#undef func_802277A0_Struct
-#undef func_80227A80
-#undef func_80227A80_Inner
-#undef func_80227A80_Outer
+#undef battleGaugeOpponentVisible
+#undef battleGaugeDrawStamina
+#undef battleGaugeDrawStamina_List
+#undef battleGaugeDrawStamina_Struct1
+#undef battleGaugeDrawStamina_Struct2
+#undef battleGaugeDrawStamina_Struct3
+#undef battleGaugeUpdatePowerStocks
+#undef battleGaugeUpdatePowerStocks_Ent
+#undef battleGaugeUpdatePowerStocks_Struct
+#undef battleGaugeDrawPower
+#undef battleGaugeDrawPower_Inner
+#undef battleGaugeDrawPower_Outer
 
-#define func_80227D44 func_80227D44__func_8022811C
-#define func_8022811C_Glob func_8022811C_Glob__func_8022811C
+#define battleGaugeUpdateFighter battleGaugeUpdateFighter__battleGaugeUpdate
+#define battleGaugeUpdate_Glob battleGaugeUpdate_Glob__battleGaugeUpdate
 
-struct func_8022811C_Inner {
+struct battleGaugeUpdate_Inner {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 };
 
-struct func_8022811C_Outer {
+struct battleGaugeUpdate_Outer {
     u8 pad[0x30];
-    struct func_8022811C_Inner *unk30;
+    struct battleGaugeUpdate_Inner *unk30;
 };
 
-struct func_8022811C_Glob {
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
 };
 
-extern void func_80227D44(void *arg0, void *arg1, void *arg2);
+extern void battleGaugeUpdateFighter(void *arg0, void *arg1, void *arg2);
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-void func_8022811C(void *arg0, struct func_8022811C_Outer **arg1) {
-    struct func_8022811C_Inner *temp_v0;
-    struct func_8022811C_Inner *sp18;
+void battleGaugeUpdate(void *arg0, struct battleGaugeUpdate_Outer **arg1) {
+    struct battleGaugeUpdate_Inner *temp_v0;
+    struct battleGaugeUpdate_Inner *sp18;
 
     temp_v0 = arg1[D_801BEC68.unkE]->unk30;
     sp18 = arg1[D_801BEC68.unkF]->unk30;
-    func_80227D44(arg0, arg1, D_801BC03C);
-    func_80227D44(arg0, arg1, D_801BC3D8);
+    battleGaugeUpdateFighter(arg0, arg1, D_801BC03C);
+    battleGaugeUpdateFighter(arg0, arg1, D_801BC3D8);
     temp_v0->unk0 = 0x100 - temp_v0->unk4;
     sp18->unk0 = temp_v0->unk0 - sp18->unk4;
 }
-#undef func_80227D44
-#undef func_8022811C_Glob
+#undef battleGaugeUpdateFighter
+#undef battleGaugeUpdate_Glob
 
 extern void dobjArraySetVisible(s32 a, s32 b, s32 c, u8 d);
 extern u8 B_801BEC68[];
 
-void func_802281BC(s32 arg0, u8 arg1)
+void battleGaugeSetBarsVisible(s32 arg0, u8 arg1)
 {
     dobjArraySetVisible(arg0, B_801BEC68[5], 2, arg1);
     dobjArraySetVisible(arg0, B_801BEC68[1], 2, arg1);
@@ -722,7 +722,7 @@ void func_802281BC(s32 arg0, u8 arg1)
 
 
 
-void func_80228298(void *arg0) {
+void battleGaugeSyncPowerStocks(void *arg0) {
     u8 i;
     s32 k;
 
@@ -740,32 +740,32 @@ void func_80228298(void *arg0) {
     }
 }
 
-#define func_802269CC func_802269CC__func_80228320
-#define func_8022811C_Glob func_8022811C_Glob__func_80228320
-struct func_8022811C_Glob {
+#define battleGaugeOpponentVisible battleGaugeOpponentVisible__battleGaugeShowPowerStocks
+#define battleGaugeUpdate_Glob battleGaugeUpdate_Glob__battleGaugeShowPowerStocks
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
 };
-u8 func_802269CC(void);
+u8 battleGaugeOpponentVisible(void);
 
 
-#undef func_802269CC
-#undef func_8022811C_Glob
-#define D_801BEC68 D_801BEC68__func_80228320_8bcadb77
-#define func_802269CC func_802269CC__func_80228320_8bcadb77
-#define func_8022811C_Glob func_8022811C_Glob__func_80228320_8bcadb77
-struct func_8022811C_Glob {
+#undef battleGaugeOpponentVisible
+#undef battleGaugeUpdate_Glob
+#define D_801BEC68 D_801BEC68__battleGaugeShowPowerStocks_8bcadb77
+#define battleGaugeOpponentVisible battleGaugeOpponentVisible__battleGaugeShowPowerStocks_8bcadb77
+#define battleGaugeUpdate_Glob battleGaugeUpdate_Glob__battleGaugeShowPowerStocks_8bcadb77
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
 };
-extern struct func_8022811C_Glob D_801BEC68;
-u8 func_802269CC(void);
+extern struct battleGaugeUpdate_Glob D_801BEC68;
+u8 battleGaugeOpponentVisible(void);
 
 
 
-void func_80228320(u8 *arg0, u8 *arg1) {
+void battleGaugeShowPowerStocks(u8 *arg0, u8 *arg1) {
     u16 a2;
     u16 t0;
     u8 a1;
@@ -786,7 +786,7 @@ void func_80228320(u8 *arg0, u8 *arg1) {
     if (d == D_801BBBF0) {
         a1 = 1;
     } else {
-        a1 = func_802269CC();
+        a1 = battleGaugeOpponentVisible();
     }
     for (i = 0; i < 4; i++) {
         if (i * 100 + 100 < *(s16 *)(arg1 + 6)) {
@@ -804,17 +804,17 @@ void func_80228320(u8 *arg0, u8 *arg1) {
     }
 }
 #undef D_801BEC68
-#undef func_802269CC
-#undef func_8022811C_Glob
-#define func_802269CC func_802269CC__func_80228320
-#define func_8022811C_Glob func_8022811C_Glob__func_80228320
-#undef func_802269CC
-#undef func_8022811C_Glob
+#undef battleGaugeOpponentVisible
+#undef battleGaugeUpdate_Glob
+#define battleGaugeOpponentVisible battleGaugeOpponentVisible__battleGaugeShowPowerStocks
+#define battleGaugeUpdate_Glob battleGaugeUpdate_Glob__battleGaugeShowPowerStocks
+#undef battleGaugeOpponentVisible
+#undef battleGaugeUpdate_Glob
 
 #define gHudGaugeEased gHudGaugeEased__battleGaugeInit
-#define func_80226A2C func_80226A2C__battleGaugeInit
-#define func_80226AA4 func_80226AA4__battleGaugeInit
-#define func_80228298 func_80228298__battleGaugeInit
+#define battleGaugeSetOpponentPartsVisible battleGaugeSetOpponentPartsVisible__battleGaugeInit
+#define battleGaugeCreateParts battleGaugeCreateParts__battleGaugeInit
+#define battleGaugeSyncPowerStocks battleGaugeSyncPowerStocks__battleGaugeInit
 #define battleGaugeDelay battleGaugeDelay__battleGaugeInit
 
 struct battleGaugeInit_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC]; u8 u20; };
@@ -826,33 +826,33 @@ extern s32 camera_create(u16);
 extern s32 camera_delete(u16);
 extern void hudGaugeSetAlarmMute(s32);
 extern void hudGaugeSetAlarmOn(s32);
-extern void func_80226A2C(s32);
-extern u8 func_80226AA4(void *, s32, s8 *);
-extern void func_80228298(void *);
+extern void battleGaugeSetOpponentPartsVisible(s32);
+extern u8 battleGaugeCreateParts(void *, s32, s8 *);
+extern void battleGaugeSyncPowerStocks(void *);
 extern u8 battleGaugeDelay[];
 
 #define H(o) (*(s16 *)(D_801BBBF0 + (o)))
 
 #undef gHudGaugeEased
-#undef func_80226A2C
-#undef func_80226AA4
-#undef func_80228298
+#undef battleGaugeSetOpponentPartsVisible
+#undef battleGaugeCreateParts
+#undef battleGaugeSyncPowerStocks
 #undef battleGaugeDelay
 #define gHudGaugeEased gHudGaugeEased__battleGaugeInit_34561feb
-#define func_802269B0 func_802269B0__battleGaugeInit_34561feb
-#define func_802269D8 func_802269D8__battleGaugeInit_34561feb
-#define func_80226A2C func_80226A2C__battleGaugeInit_34561feb
-#define func_80226AA4 func_80226AA4__battleGaugeInit_34561feb
-#define func_80228298 func_80228298__battleGaugeInit_34561feb
+#define battleGaugeSetShown battleGaugeSetShown__battleGaugeInit_34561feb
+#define battleGaugeUpdateOpponentVisible battleGaugeUpdateOpponentVisible__battleGaugeInit_34561feb
+#define battleGaugeSetOpponentPartsVisible battleGaugeSetOpponentPartsVisible__battleGaugeInit_34561feb
+#define battleGaugeCreateParts battleGaugeCreateParts__battleGaugeInit_34561feb
+#define battleGaugeSyncPowerStocks battleGaugeSyncPowerStocks__battleGaugeInit_34561feb
 #define battleGaugeInit_Struct battleGaugeInit_Struct__battleGaugeInit_34561feb
 #define battleGaugeDelay battleGaugeDelay__battleGaugeInit_34561feb
 #define battleGaugeDelay_Struct battleGaugeDelay_Struct__battleGaugeInit_34561feb
 extern u8 gHudGaugeEased[];
-void func_802269B0(s32 arg0);
-void func_802269D8(void);
-void func_80226A2C(s32 arg0);
-u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p);
-void func_80228298(void *arg0);
+void battleGaugeSetShown(s32 arg0);
+void battleGaugeUpdateOpponentVisible(void);
+void battleGaugeSetOpponentPartsVisible(s32 arg0);
+u8 battleGaugeCreateParts(void *arg0p, s32 arg1p, s8 *arg2p);
+void battleGaugeSyncPowerStocks(void *arg0);
 struct battleGaugeDelay_Struct { u8 pad[0x3C]; u16 unk3C; };
 void battleGaugeDelay(struct battleGaugeDelay_Struct *arg0, s32 arg1);
 
@@ -892,20 +892,20 @@ void battleGaugeInit(u8 *arg0, s32 arg1)
   *((u16 *) (arg0 + 0x94)) = (*((u16 *) (arg0 + 0x96)) = 0);
   arg0[0x98] = (arg0[0x99] = 0);
   arg0[0x9A] = (arg0[0x9B] = 0);
-  func_80228298(D_801BC03C);
-  func_80228298(D_801BC3D8);
+  battleGaugeSyncPowerStocks(D_801BC03C);
+  battleGaugeSyncPowerStocks(D_801BC3D8);
   arg0[0x90] = 0;
   STR->f0 = (f32) BS->fighter[0].unk46;
   STR->f4 = (f32) BS->fighter[1].unk46;
-  func_802269B0(0);
-  func_802269D8();
+  battleGaugeSetShown(0);
+  battleGaugeUpdateOpponentVisible();
   hudGaugeSetAlarmOn(0);
   hudGaugeSetAlarmMute(0);
   camera_create(0x200);
   camera_create(0x400);
   camera_create(0x800);
-  sp2F = func_80226AA4(arg0, arg1, &sp2E);
-  func_80226A2C(arg1);
+  sp2F = battleGaugeCreateParts(arg0, arg1, &sp2E);
+  battleGaugeSetOpponentPartsVisible(arg1);
   if (gameIsBattleMode() != 0)
   {
     max0 = BS->fighter[0].max;
@@ -942,23 +942,23 @@ void battleGaugeInit(u8 *arg0, s32 arg1)
 #undef STR
 #undef BS
 #undef gHudGaugeEased
-#undef func_802269B0
-#undef func_802269D8
-#undef func_80226A2C
-#undef func_80226AA4
-#undef func_80228298
+#undef battleGaugeSetShown
+#undef battleGaugeUpdateOpponentVisible
+#undef battleGaugeSetOpponentPartsVisible
+#undef battleGaugeCreateParts
+#undef battleGaugeSyncPowerStocks
 #undef battleGaugeInit_Struct
 #undef battleGaugeDelay
 #undef battleGaugeDelay_Struct
 #define gHudGaugeEased gHudGaugeEased__battleGaugeInit
-#define func_80226A2C func_80226A2C__battleGaugeInit
-#define func_80226AA4 func_80226AA4__battleGaugeInit
-#define func_80228298 func_80228298__battleGaugeInit
+#define battleGaugeSetOpponentPartsVisible battleGaugeSetOpponentPartsVisible__battleGaugeInit
+#define battleGaugeCreateParts battleGaugeCreateParts__battleGaugeInit
+#define battleGaugeSyncPowerStocks battleGaugeSyncPowerStocks__battleGaugeInit
 #define battleGaugeDelay battleGaugeDelay__battleGaugeInit
 #undef gHudGaugeEased
-#undef func_80226A2C
-#undef func_80226AA4
-#undef func_80228298
+#undef battleGaugeSetOpponentPartsVisible
+#undef battleGaugeCreateParts
+#undef battleGaugeSyncPowerStocks
 #undef battleGaugeDelay
 
 #define battleGaugeSetSlideTargets battleGaugeSetSlideTargets__battleGaugeDelay
@@ -977,16 +977,16 @@ void battleGaugeDelay(struct battleGaugeDelay_Struct *arg0, s32 arg1) {
 }
 #undef battleGaugeSetSlideTargets
 
-#define func_8022811C_Glob func_8022811C_Glob__battleGaugeSetSlideTargets
-#define func_802281BC func_802281BC__battleGaugeSetSlideTargets
+#define battleGaugeUpdate_Glob battleGaugeUpdate_Glob__battleGaugeSetSlideTargets
+#define battleGaugeSetBarsVisible battleGaugeSetBarsVisible__battleGaugeSetSlideTargets
 #define battleGaugeSlideIn battleGaugeSlideIn__battleGaugeSetSlideTargets
-struct func_8022811C_Glob {
+struct battleGaugeUpdate_Glob {
     u8 pad[0xE];
     u8 unkE;
     u8 unkF;
 };
 extern s16 D_80240760[];
-void func_802281BC(s32 arg0, u8 arg1);
+void battleGaugeSetBarsVisible(s32 arg0, u8 arg1);
 struct battleGaugeSlideIn_Obj {
     u8 pad[0x2A];
     u16 unk2A;
@@ -1035,11 +1035,11 @@ void battleGaugeSetSlideTargets(void *arg0, struct battleGaugeSetSlideTargets_St
             D_80240760[i] = entry->unk30->unk0 + 300;
         }
     }
-    func_802281BC((s32)arg1, 0);
+    battleGaugeSetBarsVisible((s32)arg1, 0);
     gobjSetMidProc(arg0, (void *)battleGaugeSlideIn);
 }
-#undef func_8022811C_Glob
-#undef func_802281BC
+#undef battleGaugeUpdate_Glob
+#undef battleGaugeSetBarsVisible
 #undef battleGaugeSlideIn
 
 #define gobjSetMidProc gobjSetMidProc__battleGaugeSlideIn
@@ -1112,10 +1112,10 @@ void battleGaugeSlideIn(struct battleGaugeSlideIn_Struct *arg0, struct battleGau
 #undef battleGaugeMain
 
 #define gHudGaugeEased gHudGaugeEased__battleGaugeMain
-#define func_80228320 func_80228320__battleGaugeMain
+#define battleGaugeShowPowerStocks battleGaugeShowPowerStocks__battleGaugeMain
 extern s32 func_80236BA4();
 extern void dobjListSetVisible(s32, s32);
-extern void func_80228320(u8 *, u8 *);
+extern void battleGaugeShowPowerStocks(u8 *, u8 *);
 extern u8 gHudGaugeEased[];
 
 typedef struct battleGaugeMain_Struct { u8 pad0[0x24]; s32 u24; u8 pad[0x6C]; u16 u94; u16 u96; } battleGaugeMain_Struct;
@@ -1130,19 +1130,19 @@ void battleGaugeMain(battleGaugeMain_Struct *arg0, u8 *arg1)
   new_var = gHudGaugeEased;
   arg0->u94 = arg0->u94 + 1;
   arg0->u96 = arg0->u96 + 1;
-  func_8022811C(arg0, (void *) arg1);
+  battleGaugeUpdate(arg0, (void *) arg1);
   if (func_80236BA4() == 0)
   {
     dobjListSetVisible(arg0->u24, 0);
-    func_802269B0(0);
+    battleGaugeSetShown(0);
     return;
   }
-  if (func_802269C0() == 0)
+  if (battleGaugeIsShown() == 0)
   {
-    func_80228320(arg1, D_801BC03C);
-    func_80228320(arg1, D_801BC3D8);
+    battleGaugeShowPowerStocks(arg1, D_801BC03C);
+    battleGaugeShowPowerStocks(arg1, D_801BC3D8);
     p = new_var + 8;
- i = 0; one = 1; do { off = i << 2; (*((u8 **) ((arg1 + (p[0] << 2)) + off)))[0x22] = one; (*((u8 **) ((arg1 + (p[0xD] << 2)) + off)))[0x22] = func_802269CC(); (*((u8 **) ((arg1 + (p[0x17] << 2)) + off)))[0x22] = func_802269CC();
+ i = 0; one = 1; do { off = i << 2; (*((u8 **) ((arg1 + (p[0] << 2)) + off)))[0x22] = one; (*((u8 **) ((arg1 + (p[0xD] << 2)) + off)))[0x22] = battleGaugeOpponentVisible(); (*((u8 **) ((arg1 + (p[0x17] << 2)) + off)))[0x22] = battleGaugeOpponentVisible();
       if (gameIsBattleMode() != 0)
       {
         (*((u8 **) ((arg1 + (p[0xA] << 2)) + off)))[0x22] = one;
@@ -1150,11 +1150,11 @@ void battleGaugeMain(battleGaugeMain_Struct *arg0, u8 *arg1)
       i++;
     }
     while (i < 3);
-    func_802269B0(1);
+    battleGaugeSetShown(1);
   }
 }
 #undef gHudGaugeEased
-#undef func_80228320
+#undef battleGaugeShowPowerStocks
 
 /* Readonly constants retained after the last ASM donor became C. */
 static const f32 D_8023F090__rodata[] = {203.5f};

@@ -19,7 +19,7 @@ extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -50,19 +50,19 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern void obj054DropItem(obj054Kind24Step_Struct *);
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);
-extern s16 func_801FD3EC(s16, s16, s16);
+extern s16 mathAngleStep(s16, s16, s16);
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s32 func_801FDB3C(s32);
-struct func_80212A28_Struct {
+struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
 };
-void func_80212A28(struct func_80212A28_Struct *arg0);
-u8 func_80212A48(struct func_80212A28_Struct *arg0);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+void obj054NextSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+u8 obj054GetSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 struct obj054Kind15Step_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
@@ -84,7 +84,7 @@ extern f64 D_8021AAA0;
 extern f64 D_8021AAA8;
 extern f64 D_8021AAB0;
 extern f64 D_8021AAB8;
-extern s32 func_801FD4F4(s16, s16, s32);
+extern s32 mathAngleWithin(s16, s16, s32);
 
 s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step_StructO **b)
 {
@@ -119,8 +119,8 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
                         a->timer = 0;
                         divisor1 = 10;
                         a->duration = roomGetStartRoom() / divisor1 * divisor1 + 20;
-                        func_80212A28((void *)a);
-                        sndPlay(D_80217C78[func_80212A48((void *)a) % 3]);
+                        obj054NextSoundIndex((void *)a);
+                        sndPlay(D_80217C78[obj054GetSoundIndex((void *)a) % 3]);
                     }
                 }
             } else {
@@ -133,16 +133,16 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
                     a->timer = 0;
                     divisor2 = 10;
                     a->duration = roomGetStartRoom() / divisor2 * divisor2 + 20;
-                    func_80212A28((void *)a);
-                    sndPlay(D_80217C78[func_80212A48((void *)a) % 3]);
+                    obj054NextSoundIndex((void *)a);
+                    sndPlay(D_80217C78[obj054GetSoundIndex((void *)a) % 3]);
                 }
             }
         }
         break;
     case 4:
         angle = func_8001EF38(D_801BBCD0->inner->x - a->x, D_801BBCD0->inner->z - a->z);
-        a->ay = func_801FD3EC(a->ay, (s16)angle, 0x44);
-        if ((time >= 30 && func_801FD4F4(a->ay, (s16)angle, 0x44)) || time >= 90) {
+        a->ay = mathAngleStep(a->ay, (s16)angle, 0x44);
+        if ((time >= 30 && mathAngleWithin(a->ay, (s16)angle, 0x44)) || time >= 90) {
             a->state = 9;
             a->timer = 15;
         }
@@ -152,7 +152,7 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
             a->state = 15;
             a->timer = 0;
             a->duration = 0;
-            sndPlay(D_80217C80[func_80212A48((void *)a) % 3]);
+            sndPlay(D_80217C80[obj054GetSoundIndex((void *)a) % 3]);
         }
         break;
     case 15:
@@ -164,13 +164,13 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
         break;
     case 7:
         if (time == 0) {
-            func_801FC830(a->x, a->y, a->z, 400.0f, 0x116);
-            func_80380F94(a->x, a->y, a->z, 0.0f, 0.0f, 0.0f, 0x12);
+            sndPlayAtRange(a->x, a->y, a->z, 400.0f, 0x116);
+            fxPoolSpawn(a->x, a->y, a->z, 0.0f, 0.0f, 0.0f, 0x12);
         }
         if (time >= 4) {
             (*b)->active = 0;
             a->state = 0;
-            func_801FCF98((void *)a);
+            obj054DropItem((void *)a);
         }
         break;
     default:
@@ -196,8 +196,8 @@ s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step
         if (hit) {
             a->vx = 0.0f;
             a->vz = 0.0f;
-            func_801FC830(a->x, a->y, a->z, 400.0f, 0x3AA);
-            func_80380F94(a->x, a->y + 2.0f, a->z, 0.0f, 0.0f, 0.0f, 0x21);
+            sndPlayAtRange(a->x, a->y, a->z, 400.0f, 0x3AA);
+            fxPoolSpawn(a->x, a->y + 2.0f, a->z, 0.0f, 0.0f, 0.0f, 0x21);
             func_801FDB3C(hit);
         }
     }

@@ -1,8 +1,8 @@
 #include "context.h"
 extern u8 *D_801DAB14;
 extern s32 D_801E7144;
-extern void func_801C1000(s32, s32);
-extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern void demoFrameTimerStart(s32, s32);
+extern s32 demoMotionSet(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
 
 typedef struct demo23Cut0Task4Thread0Act2_Struct4 {
     u8 pad0[0x4];
@@ -39,8 +39,8 @@ s32 demo23Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         ((demo23Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((demo23Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unkC = 50.0f;
         ((demo23Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x01B8001B, 0, 0x1100, 1.0f);
-        func_801C1000(4, 0);
+        demoMotionSet(0, 0x01B8001B, 0, 0x1100, 1.0f);
+        demoFrameTimerStart(4, 0);
         D_801E7144 = 0;
         return 3;
     }

@@ -89,7 +89,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_batched_relocations_retain_scalar_hi_lo_addends(self):
         text = Path('src/file025/801CC210.c').read_text()
-        names = ['obj041Init', 'func_801CCAB0']
+        names = ['obj041Init', 'demoBlinkReset']
         with tempfile.TemporaryDirectory(dir='build') as td:
             obj, err = F.S.compile_file(text, td)
             self.assertIsNotNone(obj, err)
@@ -107,11 +107,11 @@ class LayoutTests(unittest.TestCase):
                          (0x801EB8AC, 0x801EB8B4))
 
     def test_saved_wrong_values_are_recovered_from_original_scalar_relocations(self):
-        source = 'queue/symfixS1/work/func_803807D8/attempt.c'
+        source = 'queue/symfixS1/work/battleRobotExplodeSparks/attempt.c'
         if not os.path.exists(source):   # a worker's scratch file; housekeeping removes old work dirs
             self.skipTest('saved attempt %s is gone' % source)
-        snippet = F.U.read_saved('file057', 'func_803807D8', source)
-        fixed, changes = symfix_literals.corrected(F.S, 'file057', 'func_803807D8', source, snippet)
+        snippet = F.U.read_saved('file057', 'battleRobotExplodeSparks', source)
+        fixed, changes = symfix_literals.corrected(F.S, 'file057', 'battleRobotExplodeSparks', source, snippet)
         self.assertEqual(changes, [('0.3f', '0.10000000149011612f'), ('0.1', '0.03')])
         self.assertIn('0.10000000149011612f', fixed)
         cf = '8037FFF0'

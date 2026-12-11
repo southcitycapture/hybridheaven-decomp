@@ -10,9 +10,9 @@ struct demo09Cut0Task3Thread3Act2Wait_Struct1 {
 };
 extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 
 
 typedef struct demo09Cut0Task3Thread5Act2_S3 {
@@ -44,11 +44,11 @@ extern f32 D_801E8CCC;
 s32 demo09Cut0Task3Thread5Act2(s32 arg0, s32 arg1) {
     f32 t;
 
-    if (func_801C0DE4(3, 5, 4.5f) != 0) {
-        func_801C0EB0(3, 5);
+    if (demoTimerElapsed(3, 5, 4.5f) != 0) {
+        demoTimerStop(3, 5);
         return 3;
     }
-    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / (1000000.0)) / 4.5f;
+    t = (f32)(func_80034C24(demoTimerGetMicros(3, 5)) / (1000000.0)) / 4.5f;
     GP4D5C->unk14->unk30->unk4 = LERP(373.0f, 373.0f, t);
     GP4D5C->unk14->unk30->unk8 = t * (49.599998474121094f) + (81.4000015258789f);
     GP4D5C->unk14->unk30->unkC = t * 16.5f + (495.29998779296875f);

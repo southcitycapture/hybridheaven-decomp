@@ -75,7 +75,7 @@ struct mapViewUpdate_StructPair {
     s16 y;
 };
 extern s32 func_80126944();
-extern s32 func_8001F718();
+extern s32 gobjIsPaused();
 extern s16 roomGetAreaRoomCode(void);
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
@@ -97,7 +97,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     for (i = 0; i < 3; i++) {
         arg1[i + 2]->f22 = 0;
     }
-    if (func_80126944() != 0 || func_8001F718() != 0) {
+    if (func_80126944() != 0 || gobjIsPaused() != 0) {
         return;
     }
     if (G(u16, 0xEF0) & 0x40) {

@@ -11,7 +11,7 @@ s32 demo00Cut3Task1Thread0Act6Wait(s32 arg0, s32 arg1) {
     D_801FD43C += -4.25f * h;
     D_801FD440 += (-1.66666663f) * h;
     D_801FD444 += 1.33333337f * h;
-    func_801CCE88(0, (u32) D_801FD43C & 0xFF, (u32) D_801FD440 & 0xFF, (u32) D_801FD444 & 0xFF);
+    demoLightSetColor(0, (u32) D_801FD43C & 0xFF, (u32) D_801FD440 & 0xFF, (u32) D_801FD444 & 0xFF);
     if (demoTimeElapsed(0x01DA8C5F) != 0) {
         D_801FD43C = 76.5f;
         D_801FD440 = 30.0000019f;

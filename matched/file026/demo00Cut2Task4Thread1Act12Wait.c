@@ -1,13 +1,13 @@
 #include "context.h"
 
-extern void func_801D1258(s32 a0);
+extern void demoActor141TalkAnim(s32 a0);
 extern f32 D_801FC898;
 extern f32 D_801FD478;
 
 s32 demo00Cut2Task4Thread1Act12Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x035B11E0) != 0) {
-        func_801D1258(0);
-        func_801CC470(1, 0x01B8000E, 2, 0x1100, 2.0f);
+        demoActor141TalkAnim(0);
+        demoMotionSet(1, 0x01B8000E, 2, 0x1100, 2.0f);
         return 0xD;
     }
     D_801FD478 += 2.33333325f;

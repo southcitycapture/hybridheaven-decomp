@@ -22,17 +22,17 @@ typedef struct demo04Cut0Task4Thread0Act2_StructP1 {
 } demo04Cut0Task4Thread0Act2_StructP1;
 extern demo04Cut0Task4Thread0Act2_StructP1 *D_801DAB14;
 extern s32 D_801EB924;
-extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern s32 func_801CE274();
-extern s32 func_801CE284(void);
+extern s32 demoMotionSet(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending();
+extern s32 demoActor29MotionDone(void);
 typedef struct demo04Cut0Task4Thread0Act7_Struct {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
 } demo04Cut0Task4Thread0Act7_Struct;
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 s32 demo04Cut0Task4Thread0Act7(s32 arg0, s32 arg1) {
     demo04Cut0Task4Thread0Act7_Struct *p;
     s32 v = D_801EB924;
@@ -43,27 +43,27 @@ s32 demo04Cut0Task4Thread0Act7(s32 arg0, s32 arg1) {
     if (v == 3) goto c3;
     return 7;
 c0:
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         p = (demo04Cut0Task4Thread0Act7_Struct *)D_801DAB14->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67A, 1.20000005f, 1.0f);
-        func_801CC470(0, 0x03480019, 0, 0, 2.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67A, 1.20000005f, 1.0f);
+        demoMotionSet(0, 0x03480019, 0, 0, 2.0f);
         D_801EB924 = 1;
     }
     goto end;
 c1:
-    if (func_801CE284() != 0) {
-        func_801CC4D8(0, 0x04100026, 0, 0, 15.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoMotionBlend(0, 0x04100026, 0, 0, 15.0f);
         D_801EB924 = 2;
     }
     goto end;
 c2:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x04100026, 0, 0, 3.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x04100026, 0, 0, 3.0f);
         D_801EB924 = 3;
     }
     goto end;
 c3:
-    if (func_801CE284() != 0) {
+    if (demoActor29MotionDone() != 0) {
         return 8;
     }
 end:

@@ -21,19 +21,19 @@ typedef struct demo08Cut0Task4Thread0Act34_StructG {
     demo08Cut0Task4Thread0Act34_StructA *unk24;
 } demo08Cut0Task4Thread0Act34_StructG;
 
-extern f32 *func_801CE2C4();
+extern f32 *demoActor29GetMotionVec();
 extern f32 D_801E965C;
 
-extern s32 func_801CE2D0();
+extern s32 demoActor29IsMotion();
 s32 demo08Cut0Task4Thread0Act34(s32 arg0, s32 arg1) {
     f32 *v;
     f32 f;
     demo08Cut0Task4Thread0Act34_StructC *c;
 
-    if (func_801CE284() != 0) {
+    if (demoActor29MotionDone() != 0) {
         return 0x23;
     }
-    v = func_801CE2C4();
+    v = demoActor29GetMotionVec();
     f = v[0];
     if ((f < 0.0f ? -f : f) < 1.0f) {
         c = ((demo08Cut0Task4Thread0Act34_StructG *)func_801DAAF0)->unk24->unk8->unk24->unk2C;
@@ -44,9 +44,9 @@ s32 demo08Cut0Task4Thread0Act34(s32 arg0, s32 arg1) {
         c = ((demo08Cut0Task4Thread0Act34_StructG *)func_801DAAF0)->unk24->unk8->unk24->unk2C;
         c->unkC = c->unkC + f;
     }
-    if (func_801CE2D0(0x1900035, 9) != 0) {
+    if (demoActor29IsMotion(0x1900035, 9) != 0) {
         c = ((demo08Cut0Task4Thread0Act34_StructG *)func_801DAAF0)->unk24->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x680, 1.2f, 1.0f);
+        demoSoundPlayAt(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x680, 1.2f, 1.0f);
     }
     return 0x22;
 }

@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern s32 func_801D2034(s32 arg0);
-s32 func_801D20BC(void);
+extern s32 demo01Actor31SetFaceAnim(s32 arg0);
+s32 demo01Actor31IsMotionEnded(void);
 
 s32 demo01Cut0Task4Thread1Act21(s32 arg0, s32 arg1) {
-    if (func_801D20BC() != 0) {
-        func_801D2034(0);
+    if (demo01Actor31IsMotionEnded() != 0) {
+        demo01Actor31SetFaceAnim(0);
         return 22;
     }
     return 21;

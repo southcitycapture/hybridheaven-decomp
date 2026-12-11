@@ -1,192 +1,192 @@
 #include "common.h"
 
 extern void gobjSetMidProc(s32, void *);
-void func_801BF9B0(s32 arg0);
-void func_801BF9B0(s32 arg0);
-typedef struct func_801BFF20_Struct {
+void demoCreateTaskObjects(s32 arg0);
+void demoCreateTaskObjects(s32 arg0);
+typedef struct demoEndCut_Struct {
     u8 pad[8];
     s32 unk8;
-} func_801BFF20_Struct;
-extern func_801BFF20_Struct *D_801D8D60;
+} demoEndCut_Struct;
+extern demoEndCut_Struct *gDemoObj;
 
-extern s32 D_801D8CEC;
-extern s32 D_801D8CF8;
-extern s32 D_801D8CFC;
+extern s32 gDemoRunning;
+extern s32 gDemoFinished;
+extern s32 gDemoSkipped;
 extern s32 D_801D8D64;
 void obj036Main(s32 arg0, s32 arg1);
 
 void func_801BF1A0(s32 arg0, s32 arg1) {
-    D_801D8D60 = arg0;
+    gDemoObj = arg0;
     D_801D8D64 = arg1;
-    D_801D8CEC = 0;
-    D_801D8CF8 = 0;
-    D_801D8CFC = 0;
-    func_801BF9B0(arg0);
+    gDemoRunning = 0;
+    gDemoFinished = 0;
+    gDemoSkipped = 0;
+    demoCreateTaskObjects(arg0);
     gobjSetMidProc(arg0, obj036Main);
 }
 
 
-extern void func_801BF9A4(s32 arg0);
-#define func_801C00B8 func_801C00B8__decl29
-extern s32 func_801C00B8(void);
-extern void func_801C0C7C();
-extern void func_801C0FA8();
-extern void func_801C117C();
-extern void func_801C13C0();
-extern void func_801C1520();
+extern void demoSetCut(s32 arg0);
+#define demoTaskInitAll demoTaskInitAll__decl29
+extern s32 demoTaskInitAll(void);
+extern void demoTimersReset();
+extern void demoFrameTimersReset();
+extern void demoTimerWaitReset();
+extern void demoTaskSignalsReset();
+extern void demoStepArrivalsReset();
 extern void demoSyncReset();
-extern void func_801C1D60();
-extern void func_801C1FD0();
-extern void func_8038BC00();
-extern void func_8038C8D0();
-extern void func_8038CA40();
-extern void func_8038D1E0();
-extern s32 D_801D8CF0;
+extern void demoTalkWaitReset();
+extern void demoStepReset();
+extern void demoCamInit();
+extern void demoFadeInit();
+extern void demoTalkInit();
+extern void demoSoundInit();
+extern s32 gDemoTimelinePos;
 extern s32 D_801D8CF4;
 extern s32 D_801D8D00;
-extern void func_801BF2AC(s32 arg0, s32 arg1);
+extern void obj036WaitTasksReady(s32 arg0, s32 arg1);
 
 void obj036Main(s32 arg0, s32 arg1) {
-    func_801BF9A4(0);
-    D_801D8CF0 = 0;
+    demoSetCut(0);
+    gDemoTimelinePos = 0;
     D_801D8D00 = 0;
-    func_8038BC00();
-    func_8038C8D0();
-    func_8038CA40();
-    func_8038D1E0();
-    func_801C00B8();
-    func_801C13C0();
-    func_801C1520();
+    demoCamInit();
+    demoFadeInit();
+    demoTalkInit();
+    demoSoundInit();
+    demoTaskInitAll();
+    demoTaskSignalsReset();
+    demoStepArrivalsReset();
     demoSyncReset();
-    func_801C1FD0();
-    func_801C117C();
-    func_801C1D60();
-    func_801C0C7C();
-    func_801C0FA8();
+    demoStepReset();
+    demoTimerWaitReset();
+    demoTalkWaitReset();
+    demoTimersReset();
+    demoFrameTimersReset();
     D_801D8CF4 = 0;
-    gobjSetMidProc(arg0, &func_801BF2AC);
+    gobjSetMidProc(arg0, &obj036WaitTasksReady);
 }
-#undef func_801C00B8
+#undef demoTaskInitAll
 
 extern s32 D_8038BD3C();
 extern s32 D_8038CAE0();
-extern s32 func_8038B8C0();
-extern s32 func_8038BA64();
-extern s32 func_8038C968();
-extern s32 func_8038D278();
-extern s32 func_801CCE00();
-extern s32 func_801CDD14();
-extern void func_801C0A30();
-extern void func_801C0C44();
-extern void func_801BF388();
+extern s32 demoGroundReady();
+extern s32 demoMeshReady();
+extern s32 demoFadeReady();
+extern s32 demoSoundReady();
+extern s32 obj037IsReady();
+extern s32 obj038IsReady();
+extern void demoClockStart();
+extern void demoFrameCountReset();
+extern void obj036Play();
 
-void func_801BF2AC(s32 arg0, s32 arg1) {
+void obj036WaitTasksReady(s32 arg0, s32 arg1) {
     s32 ok;
 
-    ok = D_8038BD3C() && func_8038B8C0() && func_8038BA64() && func_801CCE00() && func_801CDD14() && func_8038C968() && D_8038CAE0() && func_8038D278();
+    ok = D_8038BD3C() && demoGroundReady() && demoMeshReady() && obj037IsReady() && obj038IsReady() && demoFadeReady() && D_8038CAE0() && demoSoundReady();
     if (ok) {
-        func_801C0A30();
-        func_801C0C44();
-        gobjSetMidProc(arg0, func_801BF388);
+        demoClockStart();
+        demoFrameCountReset();
+        gobjSetMidProc(arg0, obj036Play);
     }
 }
 
 
-extern void func_801BF54C(s32 arg0, s32 arg1);
-extern void func_801BF4A4(s32 arg0, s32 arg1);
-extern void func_801C0A68();
-extern void func_801C0C50();
-extern s32 func_801C012C();
-extern s32 func_801C0C68();
-extern void func_8038BCE0();
+extern void obj036CutEnd(s32 arg0, s32 arg1);
+extern void obj036SkipFadeOut(s32 arg0, s32 arg1);
+extern void demoClockHoldPause();
+extern void demoFrameCountStep();
+extern s32 demoSkipPressed();
+extern s32 demoFramesElapsed();
+extern void demoCamRun();
 extern void D_8038C914();
 extern void D_8038CA8C();
-extern void func_8038D224();
+extern void demoSoundRun();
 
-extern s32 func_801BFA58(void);
-extern s32 func_801C02FC(void);
-extern s32 func_801C0190(void);
-void func_801BF388(s32 arg0, s32 arg1) {
-    D_801D8CEC = 1;
-    D_801D8D60 = (func_801BFF20_Struct *)arg0;
+extern s32 demoUpdateCut(void);
+extern s32 demoIsEntryKind1(void);
+extern s32 demoCanSkip(void);
+void obj036Play(s32 arg0, s32 arg1) {
+    gDemoRunning = 1;
+    gDemoObj = (demoEndCut_Struct *)arg0;
     D_801D8D64 = arg1;
-    func_801C0A68();
-    func_801C0C50();
-    if (func_801BFA58() != 0) {
-        func_8038BCE0();
+    demoClockHoldPause();
+    demoFrameCountStep();
+    if (demoUpdateCut() != 0) {
+        demoCamRun();
         D_8038C914();
         D_8038CA8C();
-        func_8038D224();
+        demoSoundRun();
     } else {
-        gobjSetMidProc(arg0, (void *)func_801BF54C);
+        gobjSetMidProc(arg0, (void *)obj036CutEnd);
         return;
     }
-    if (func_801C02FC() != 0) {
-        if ((func_801C012C() != 0) && (func_801C0190() != 0)) {
-            gobjSetMidProc(arg0, (void *)func_801BF4A4);
+    if (demoIsEntryKind1() != 0) {
+        if ((demoSkipPressed() != 0) && (demoCanSkip() != 0)) {
+            gobjSetMidProc(arg0, (void *)obj036SkipFadeOut);
         }
-    } else if ((func_801C0C68(0x3C) != 0) && (func_801C012C() != 0) && (func_801C0190() != 0)) {
-        D_801D8CFC = 1;
-        gobjSetMidProc(arg0, (void *)func_801BF4A4);
+    } else if ((demoFramesElapsed(0x3C) != 0) && (demoSkipPressed() != 0) && (demoCanSkip() != 0)) {
+        gDemoSkipped = 1;
+        gobjSetMidProc(arg0, (void *)obj036SkipFadeOut);
     }
 }
 
-void func_801BF500(s32 arg0, s32 arg1);
+void obj036SkipWaitFade(s32 arg0, s32 arg1);
 
 extern s16 D_80089354;
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 
-void func_801BF4A4(s32 arg0, s32 arg1) {
+void obj036SkipFadeOut(s32 arg0, s32 arg1) {
     D_80089354 = 0;
     D_8038C97C(arg0, 0, 0, 0, 0xF, 0, 1);
-    gobjSetMidProc(arg0, func_801BF500);
+    gobjSetMidProc(arg0, obj036SkipWaitFade);
 }
 
 
 extern u8 D_801BBD54;
 extern void func_80142570();
-extern void func_801C0254(void);
+extern void demoSkipToEnd(void);
 
-void func_801BF500(s32 arg0, s32 arg1) {
+void obj036SkipWaitFade(s32 arg0, s32 arg1) {
     if (D_801BBD54 == 0) {
         func_80142570();
-        func_801C0254();
-        gobjSetMidProc(arg0, func_801BF54C);
+        demoSkipToEnd();
+        gobjSetMidProc(arg0, obj036CutEnd);
     }
 }
 
 
-#define func_801BFFCC func_801BFFCC__decl153
-extern s32 func_801BFFCC(void);
-extern void func_801BF598(s32 arg0, s32 arg1);
+#define demoRunTaskEndProcs demoRunTaskEndProcs__decl153
+extern s32 demoRunTaskEndProcs(void);
+extern void obj036NextCut(s32 arg0, s32 arg1);
 
-void func_801BF54C(s32 arg0, s32 arg1) {
-    if (D_801D8CF8 == 0) {
-        func_801BFFCC();
+void obj036CutEnd(s32 arg0, s32 arg1) {
+    if (gDemoFinished == 0) {
+        demoRunTaskEndProcs();
     }
     D_801D8CF4 = 0;
-    gobjSetMidProc(arg0, func_801BF598);
+    gobjSetMidProc(arg0, obj036NextCut);
 }
-#undef func_801BFFCC
+#undef demoRunTaskEndProcs
 
 
 
-void func_801C0058(void);
-extern void func_801BF604(s32 arg0, s32 arg1);
+void demoExit(void);
+extern void obj036Done(s32 arg0, s32 arg1);
 
-void func_801BF598(s32 arg0, s32 arg1) {
-    if (D_801D8CF8 != 0) {
-        func_801C0058();
-        gobjSetMidProc(arg0, (void *) func_801BF604);
+void obj036NextCut(s32 arg0, s32 arg1) {
+    if (gDemoFinished != 0) {
+        demoExit();
+        gobjSetMidProc(arg0, (void *) obj036Done);
         return;
     }
-    func_801BF9B0(arg0);
+    demoCreateTaskObjects(arg0);
     D_801D8D00 = 0;
-    gobjSetMidProc(arg0, (void *) func_801BF388);
+    gobjSetMidProc(arg0, (void *) obj036Play);
 }
 
 
-void func_801BF604(s32 arg0, s32 arg1) {
+void obj036Done(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -194,30 +194,30 @@ void func_801BF604(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 D_801DE828;
+extern s32 gDemoTimelineMode;
 
-void func_801BF610(s32 arg0) {
-    D_801DE828 = arg0;
+void demoSetTimelineMode(s32 arg0) {
+    gDemoTimelineMode = arg0;
 }
 
 
-extern s32 D_801D8CE4;
+extern s32 gDemoNumber;
 
-void func_801BF61C(s32 arg0) {
-    D_801D8CE4 = arg0;
+void demoSetNumber(s32 arg0) {
+    gDemoNumber = arg0;
 }
 
 extern s32 gDemoTasks[];
 
-typedef struct func_801BF628_Struct {
+typedef struct demoCopyTask_Struct {
     s32 data[126];
-} func_801BF628_Struct;
+} demoCopyTask_Struct;
 
-s32 func_801BF628(s32 arg0, func_801BF628_Struct *arg1) {
+s32 demoCopyTask(s32 arg0, demoCopyTask_Struct *arg1) {
     if (arg0 >= 9) {
         return 0;
     }
-    *arg1 = *(func_801BF628_Struct *)gDemoTasks[arg0];
+    *arg1 = *(demoCopyTask_Struct *)gDemoTasks[arg0];
     return 1;
 }
 
@@ -276,32 +276,32 @@ s32 demoTaskInit(s32 arg0) {
 }
 
 
-typedef struct func_801BF7A0_StructValue {
+typedef struct demoTaskPostEvent_StructValue {
     u32 flags;
     s32 value;
     s32 extra;
-} func_801BF7A0_StructValue;
+} demoTaskPostEvent_StructValue;
 
-typedef struct func_801BF7A0_StructObject {
+typedef struct demoTaskPostEvent_StructObject {
     u8 pad[0x1E8];
-    func_801BF7A0_StructValue data;
-} func_801BF7A0_StructObject;
+    demoTaskPostEvent_StructValue data;
+} demoTaskPostEvent_StructObject;
 
-s32 func_801BF7A0(arg0, arg1)
+s32 demoTaskPostEvent(arg0, arg1)
     s32 arg0;
-    func_801BF7A0_StructValue arg1;
+    demoTaskPostEvent_StructValue arg1;
 {
-    func_801BF7A0_StructObject **entry;
-    func_801BF7A0_StructObject *object;
+    demoTaskPostEvent_StructObject **entry;
+    demoTaskPostEvent_StructObject *object;
 
     if (arg1.flags & 0x80000000) {
-        entry = (func_801BF7A0_StructObject **) &gDemoTasks[arg0];
+        entry = (demoTaskPostEvent_StructObject **) &gDemoTasks[arg0];
         (*entry)->data = arg1;
         object = *entry;
         object->data.flags &= 0x7FFF0000;
         return 1;
     }
-    object = (func_801BF7A0_StructObject *) gDemoTasks[arg0];
+    object = (demoTaskPostEvent_StructObject *) gDemoTasks[arg0];
     if (object->data.flags < arg1.flags) {
         object->data = arg1;
         return 1;
@@ -310,26 +310,26 @@ s32 func_801BF7A0(arg0, arg1)
 }
 
 
-typedef struct func_801BF850_Struct {
+typedef struct demoTaskDispatch_Struct {
     u32 unk0;
     u16 unk4;
     u16 pad6;
     s32 unk8;
-} func_801BF850_Struct;
+} demoTaskDispatch_Struct;
 
-extern s32 func_801C00FC(s32, void *);
+extern s32 demoTaskGetEvent(s32, void *);
 #define demoRunTaskActs demoRunTaskActs__decl317
 extern s32 demoRunTaskActs(s32, void *);
 
-extern s32 func_801C0640(s32, u8 *);
-extern s32 func_801C06C0(s32, u8 *);
-extern s32 func_801C0740(s32, s32);
-extern s32 func_801C0750(s32, s32);
-s32 func_801BF850(void (**arg0)(), s32 arg1, func_801BF850_Struct *arg2) {
+extern s32 demoTaskPause(s32, u8 *);
+extern s32 demoTaskResume(s32, u8 *);
+extern s32 demoTaskIdle(s32, s32);
+extern s32 demoTaskEvent5Nop(s32, s32);
+s32 demoTaskDispatch(void (**arg0)(), s32 arg1, demoTaskDispatch_Struct *arg2) {
     s32 ret;
     u32 v;
 
-    ret = func_801C00FC(arg1, arg2);
+    ret = demoTaskGetEvent(arg1, arg2);
     v = arg2->unk0;
     if (v >= 0x50000) {
         arg0[(v - 0x50000) >> 16](arg2->unk4, arg2->unk8);
@@ -345,16 +345,16 @@ l1:
     demoRunTaskActs(arg1, arg2);
     goto out;
 l2:
-    func_801C0640(arg1, (u8 *)arg2);
+    demoTaskPause(arg1, (u8 *)arg2);
     goto out;
 l3:
-    func_801C06C0(arg1, (u8 *)arg2);
+    demoTaskResume(arg1, (u8 *)arg2);
     goto out;
 l4:
-    func_801C0740(arg1, (s32)arg2);
+    demoTaskIdle(arg1, (s32)arg2);
     goto out;
 l5:
-    func_801C0750(arg1, (s32)arg2);
+    demoTaskEvent5Nop(arg1, (s32)arg2);
     goto out;
 ldef:
     return 0;
@@ -366,12 +366,12 @@ out:
 
 
 
-s32 func_801BF968(void) {
-    return D_801D8CEC;
+s32 demoIsRunning(void) {
+    return gDemoRunning;
 }
 
 
-s32 func_801BF974(s32 arg0) {
+s32 demoTaskBit(s32 arg0) {
     s32 var_v1;
 
     if (arg0 == -1) {
@@ -387,15 +387,15 @@ s32 func_801BF974(s32 arg0) {
 
 extern s32 gDemoCut;
 
-void func_801BF9A4(s32 arg0) {
+void demoSetCut(s32 arg0) {
     gDemoCut = arg0;
 }
 
 
-typedef struct func_801BF9B0_Struct {
+typedef struct demoCreateTaskObjects_Struct {
     u8 pad[8];
-    struct func_801BF9B0_Struct *unk8;
-} func_801BF9B0_Struct;
+    struct demoCreateTaskObjects_Struct *unk8;
+} demoCreateTaskObjects_Struct;
 
 extern void *gobjCreateChild(void *, s32 *);
 extern u8 D_80044090[];
@@ -405,8 +405,8 @@ extern u8 D_801DABD4[];
 extern u8 D_8038D81C[];
 extern u8 func_8038D830[];
 
-void func_801BF9B0(s32 arg0) {
-    func_801BF9B0_Struct *p = (func_801BF9B0_Struct *)arg0;
+void demoCreateTaskObjects(s32 arg0) {
+    demoCreateTaskObjects_Struct *p = (demoCreateTaskObjects_Struct *)arg0;
 
     gobjCreateChild((void *)p, D_80044090);
     gobjCreateChild((void *)p->unk8, D_801DAB94);
@@ -417,85 +417,85 @@ void func_801BF9B0(s32 arg0) {
 }
 
 
-s32 func_801BFAA0();
-extern s32 func_801BFD00(void);
+s32 demoUpdateTimeline();
+extern s32 demoUpdateSteps(void);
 
-s32 func_801BFA58(void) {
+s32 demoUpdateCut(void) {
     s32 var_v0;
 
-    if (D_801DE828 != 0) {
-        var_v0 = func_801BFAA0();
+    if (gDemoTimelineMode != 0) {
+        var_v0 = demoUpdateTimeline();
     } else {
-        var_v0 = func_801BFD00();
+        var_v0 = demoUpdateSteps();
     }
     return var_v0;
 }
 
-#define D_801BF7A0 D_801BF7A0__func_801BFAA0
-#define D_801D8C00 D_801D8C00__func_801BFAA0
-#define func_801BFF20 func_801BFF20__func_801BFAA0
-#define func_801BFFAC func_801BFFAC__func_801BFAA0
-extern s32 D_801D8C00[];
-extern void (*D_801D8D28[])(void);
-void func_801BFF20(void);
-void func_801BFFAC(void);
+#define D_801BF7A0 D_801BF7A0__demoUpdateTimeline
+#define gDemoTimelines gDemoTimelines__demoUpdateTimeline
+#define demoEndCut demoEndCut__demoUpdateTimeline
+#define demoAdvanceCut demoAdvanceCut__demoUpdateTimeline
+extern s32 gDemoTimelines[];
+extern void (*gDemoTaskEndProcs[])(void);
+void demoEndCut(void);
+void demoAdvanceCut(void);
 
 
-typedef struct func_801BFAA0_Args {
+typedef struct demoUpdateTimeline_Args {
     s32 a;
     s32 b;
     s32 c;
-} func_801BFAA0_Args;
+} demoUpdateTimeline_Args;
 
-typedef struct func_801BFAA0_Struct {
+typedef struct demoUpdateTimeline_Struct {
     u64 time;
     u32 flags;
-    func_801BFAA0_Args args;
-} func_801BFAA0_Struct;
+    demoUpdateTimeline_Args args;
+} demoUpdateTimeline_Struct;
 
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
+#define TBL ((demoUpdateTimeline_Struct **)((s32 *)gDemoTimelines[gDemoNumber] + gDemoCut))
 
 extern s32 D_801BF7A0();
 
 #undef D_801BF7A0
-#undef D_801D8C00
+#undef gDemoTimelines
 #undef TBL
-#undef func_801BFF20
-#undef func_801BFFAC
-#define D_801BF7A0 D_801BF7A0__func_801BFAA0_6756c3f1
-#define D_801D8C00 D_801D8C00__func_801BFAA0_6756c3f1
-#define func_801BFAA0_Args func_801BFAA0_Args__func_801BFAA0_6756c3f1
-#define func_801BFAA0_Struct func_801BFAA0_Struct__func_801BFAA0_6756c3f1
-#define func_801BFF20 func_801BFF20__func_801BFAA0_6756c3f1
-#define func_801BFFAC func_801BFFAC__func_801BFAA0_6756c3f1
+#undef demoEndCut
+#undef demoAdvanceCut
+#define D_801BF7A0 D_801BF7A0__demoUpdateTimeline_6756c3f1
+#define gDemoTimelines gDemoTimelines__demoUpdateTimeline_6756c3f1
+#define demoUpdateTimeline_Args demoUpdateTimeline_Args__demoUpdateTimeline_6756c3f1
+#define demoUpdateTimeline_Struct demoUpdateTimeline_Struct__demoUpdateTimeline_6756c3f1
+#define demoEndCut demoEndCut__demoUpdateTimeline_6756c3f1
+#define demoAdvanceCut demoAdvanceCut__demoUpdateTimeline_6756c3f1
 
-extern s32 D_801D8C00[];
-void func_801BFF20(void);
-void func_801BFFAC(void);
+extern s32 gDemoTimelines[];
+void demoEndCut(void);
+void demoAdvanceCut(void);
 
 #ifndef DPRINT
 #define DPRINT(args)
 #endif
 
-typedef struct func_801BFAA0_Args {
+typedef struct demoUpdateTimeline_Args {
     s32 a;
     s32 b;
     s32 c;
-} func_801BFAA0_Args;
+} demoUpdateTimeline_Args;
 
-typedef struct func_801BFAA0_Struct {
+typedef struct demoUpdateTimeline_Struct {
     u64 time;
     u32 flags;
-    func_801BFAA0_Args args;
-} func_801BFAA0_Struct;
+    demoUpdateTimeline_Args args;
+} demoUpdateTimeline_Struct;
 
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
+#define TBL ((demoUpdateTimeline_Struct **)((s32 *)gDemoTimelines[gDemoNumber] + gDemoCut))
 
 extern s32 D_801BF7A0();
 
-s32 func_801BFAA0(void) {
-    func_801BFAA0_Struct *e;
-    func_801BFAA0_Struct cur;
+s32 demoUpdateTimeline(void) {
+    demoUpdateTimeline_Struct *e;
+    demoUpdateTimeline_Struct cur;
     u64 t;
     s32 v;
     s32 i;
@@ -503,29 +503,29 @@ s32 func_801BFAA0(void) {
 
     v = (s32)*TBL;
     if (v) {
-        t = (*TBL + D_801D8CF0)->time;
+        t = (*TBL + gDemoTimelinePos)->time;
         v = (t & 0x80000000) ? 1 : 0;
         if (v == 0) {
             if (demoTimeElapsed(t) != 0) {
                 do {
                     m = 1;
                     for (i = 0; i != 9; i++) {
-                        e = *TBL + D_801D8CF0;
+                        e = *TBL + gDemoTimelinePos;
                         if (e->flags & m) {
                             D_801BF7A0(i, e->args);
                             DPRINT((i, cur.flags));
                         }
                         m <<= 1;
                     }
-                    D_801D8CF0 = D_801D8CF0 + 1;
-                } while (demoTimeElapsed((*TBL + D_801D8CF0)->time) != 0);
+                    gDemoTimelinePos = gDemoTimelinePos + 1;
+                } while (demoTimeElapsed((*TBL + gDemoTimelinePos)->time) != 0);
                 return 1;
             }
         } else if (demoTimeElapsed(t & 0x7FFFFFFF) != 0) {
-            func_801BFF20();
-            D_801D8CF4 = (*TBL + D_801D8CF0)->flags;
-            func_801BFFAC();
-            D_801D8CF8 = *TBL == 0;
+            demoEndCut();
+            D_801D8CF4 = (*TBL + gDemoTimelinePos)->flags;
+            demoAdvanceCut();
+            gDemoFinished = *TBL == 0;
             return 0;
         }
     }
@@ -534,92 +534,92 @@ s32 func_801BFAA0(void) {
 #undef DPRINT
 #undef TBL
 #undef D_801BF7A0
-#undef D_801D8C00
-#undef func_801BFAA0_Args
-#undef func_801BFAA0_Struct
-#undef func_801BFF20
-#undef func_801BFFAC
-#define D_801BF7A0 D_801BF7A0__func_801BFAA0
-#define D_801D8C00 D_801D8C00__func_801BFAA0
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
-#define func_801BFF20 func_801BFF20__func_801BFAA0
-#define func_801BFFAC func_801BFFAC__func_801BFAA0
+#undef gDemoTimelines
+#undef demoUpdateTimeline_Args
+#undef demoUpdateTimeline_Struct
+#undef demoEndCut
+#undef demoAdvanceCut
+#define D_801BF7A0 D_801BF7A0__demoUpdateTimeline
+#define gDemoTimelines gDemoTimelines__demoUpdateTimeline
+#define TBL ((demoUpdateTimeline_Struct **)((s32 *)gDemoTimelines[gDemoNumber] + gDemoCut))
+#define demoEndCut demoEndCut__demoUpdateTimeline
+#define demoAdvanceCut demoAdvanceCut__demoUpdateTimeline
 #undef TBL
 #undef D_801BF7A0
-#undef D_801D8C00
-#undef func_801BFF20
-#undef func_801BFFAC
+#undef gDemoTimelines
+#undef demoEndCut
+#undef demoAdvanceCut
 
-extern s32 func_801C2024(s32, s32);
-extern s32 func_801C218C(s32, s32);
-extern s32 func_801C2000(s32, s32);
-extern s64 func_801C2058(s32, s32);
-extern void func_801C233C(s32, s32, s32 *);
-extern void func_801C1FE8();
-extern void func_801BFE60(void);
-extern void func_801BFF20(void);
-extern void func_801BFFAC(void);
+extern s32 demoStepGetMode(s32, s32);
+extern s32 demoStepAllArrived(s32, s32);
+extern s32 demoCutHasSteps(s32, s32);
+extern s64 demoStepGetTime(s32, s32);
+extern void demoStepSetActs(s32, s32, s32 *);
+extern void demoStepAdvance();
+extern void demoStepRunTasks(void);
+extern void demoEndCut(void);
+extern void demoAdvanceCut(void);
 
-extern s32 func_801C2090(s32, s32);
-s32 func_801BFD00(void) {
+extern s32 demoStepGetTaskMask(s32, s32);
+s32 demoUpdateSteps(void) {
     s32 r;
     s64 t;
 
-    r = func_801C2024(D_801D8CE4, gDemoCut);
+    r = demoStepGetMode(gDemoNumber, gDemoCut);
     if (r != -1) {
-        if (func_801C218C(D_801D8CE4, gDemoCut) != 0) {
-            func_801C233C(D_801D8CE4, gDemoCut, gDemoTasks);
-            func_801C1FE8();
-            func_801C1520();
-            if (func_801C2024(D_801D8CE4, gDemoCut) == 0) {
-                func_801C0A30();
-                func_801C0C44();
+        if (demoStepAllArrived(gDemoNumber, gDemoCut) != 0) {
+            demoStepSetActs(gDemoNumber, gDemoCut, gDemoTasks);
+            demoStepAdvance();
+            demoStepArrivalsReset();
+            if (demoStepGetMode(gDemoNumber, gDemoCut) == 0) {
+                demoClockStart();
+                demoFrameCountReset();
             }
             return 1;
         }
         if (r == 0) {
-            t = func_801C2058(D_801D8CE4, gDemoCut);
+            t = demoStepGetTime(gDemoNumber, gDemoCut);
             if (t != 0 && demoTimeElapsed(t) != 0) {
-                func_801C1FE8();
+                demoStepAdvance();
                 return 1;
             }
         }
-        func_801BFE60();
+        demoStepRunTasks();
         return 1;
     }
-    func_801BFF20();
-    D_801D8CF4 = func_801C2090(D_801D8CE4, gDemoCut);
-    func_801BFFAC();
-    D_801D8CF8 = func_801C2000(D_801D8CE4, gDemoCut) == 0;
+    demoEndCut();
+    D_801D8CF4 = demoStepGetTaskMask(gDemoNumber, gDemoCut);
+    demoAdvanceCut();
+    gDemoFinished = demoCutHasSteps(gDemoNumber, gDemoCut) == 0;
     return 0;
 }
 
-typedef struct func_801C0640_Struct {
+typedef struct demoTaskPause_Struct {
     s32 unk0;
     s16 unk4;
     s32 unk8;
-} func_801C0640_Struct;
+} demoTaskPause_Struct;
 
-extern s32 func_801C2090(s32, s32);
-extern struct func_801C0640_Struct D_801D8D68;
+extern s32 demoStepGetTaskMask(s32, s32);
+extern struct demoTaskPause_Struct gDemoRunEvent;
 
-void func_801BFE60(void)
+void demoStepRunTasks(void)
 {
   s32 temp_s3;
   s32 var_s0;
-  struct func_801C0640_Struct sp34;
+  struct demoTaskPause_Struct sp34;
   s32 var_s1;
-  sp34 = D_801D8D68;
+  sp34 = gDemoRunEvent;
   var_s1 = 1;
   var_s0 = 0;
-  temp_s3 = func_801C2090(D_801D8CE4, gDemoCut);
+  temp_s3 = demoStepGetTaskMask(gDemoNumber, gDemoCut);
   do
   {
     if (temp_s3 & var_s1)
     {
       if (1)
       {
-        func_801BF7A0(var_s0, sp34);
+        demoTaskPostEvent(var_s0, sp34);
       }
     }
     var_s0 += 1;
@@ -632,34 +632,34 @@ void func_801BFE60(void)
 
 extern void gobjDestroy(void *);
 
-extern s32 func_801C00B8(void);
-void func_801BFF20(void) {
-    func_801C00B8();
-    func_801C13C0();
-    func_801C1520();
+extern s32 demoTaskInitAll(void);
+void demoEndCut(void) {
+    demoTaskInitAll();
+    demoTaskSignalsReset();
+    demoStepArrivalsReset();
     demoSyncReset();
-    func_801C1FD0();
-    func_801C117C();
-    func_801C1D60();
-    func_801C0C7C();
-    func_801C0FA8();
-    func_801C0A30();
-    func_801C0C44();
-    gobjDestroy(D_801D8D60->unk8);
-    D_801D8D60->unk8 = 0;
+    demoStepReset();
+    demoTimerWaitReset();
+    demoTalkWaitReset();
+    demoTimersReset();
+    demoFrameTimersReset();
+    demoClockStart();
+    demoFrameCountReset();
+    gobjDestroy(gDemoObj->unk8);
+    gDemoObj->unk8 = 0;
 }
 
 
 
-void func_801BFFAC(void) {
+void demoAdvanceCut(void) {
     gDemoCut += 1;
-    D_801D8CF0 = 0;
+    gDemoTimelinePos = 0;
 }
 
 
-extern void (*D_801D8D28[])(void);
+extern void (*gDemoTaskEndProcs[])(void);
 
-s32 func_801BFFCC(void) {
+s32 demoRunTaskEndProcs(void) {
     s32 flags;
     s32 i;
     s32 bit;
@@ -669,8 +669,8 @@ s32 func_801BFFCC(void) {
     flags = D_801D8CF4;
 loop:
     if (flags & bit) {
-        if (D_801D8D28[i] != NULL) {
-            D_801D8D28[i]();
+        if (gDemoTaskEndProcs[i] != NULL) {
+            gDemoTaskEndProcs[i]();
         }
     }
     i++;
@@ -680,26 +680,26 @@ loop:
 }
 
 
-extern void func_801C0760();
-extern void func_801C07A8(void);
-extern void func_801C0834(void);
+extern void demoExitToRoom73();
+extern void demoExitGw34D(void);
+extern void demoExitToNextRoom(void);
 
-extern s32 func_801C02FC(void);
-extern s32 func_801C0320(void);
-void func_801C0058(void) {
-    if (func_801C02FC() != 0) {
-        func_801C0760();
+extern s32 demoIsEntryKind1(void);
+extern s32 demoIsGw34DSet(void);
+void demoExit(void) {
+    if (demoIsEntryKind1() != 0) {
+        demoExitToRoom73();
         return;
     }
-    if (func_801C0320() != 0) {
-        func_801C07A8();
+    if (demoIsGw34DSet() != 0) {
+        demoExitGw34D();
         return;
     }
-    func_801C0834();
+    demoExitToNextRoom();
 }
 
 
-s32 func_801C00B8(void) {
+s32 demoTaskInitAll(void) {
     s32 i;
 
     i = 0;
@@ -711,29 +711,29 @@ s32 func_801C00B8(void) {
 }
 
 
-typedef struct func_801C00FC_StructValue {
+typedef struct demoTaskGetEvent_StructValue {
     s32 a;
     s32 b;
     s32 c;
-} func_801C00FC_StructValue;
+} demoTaskGetEvent_StructValue;
 
-typedef struct func_801C00FC_StructObject {
+typedef struct demoTaskGetEvent_StructObject {
     u8 pad[0x1E8];
-    func_801C00FC_StructValue value;
-} func_801C00FC_StructObject;
+    demoTaskGetEvent_StructValue value;
+} demoTaskGetEvent_StructObject;
 
-s32 func_801C00FC(s32 arg0, void *arg1) {
-    *(func_801C00FC_StructValue *) arg1 =
-        ((func_801C00FC_StructObject *) gDemoTasks[arg0])->value;
+s32 demoTaskGetEvent(s32 arg0, void *arg1) {
+    *(demoTaskGetEvent_StructValue *) arg1 =
+        ((demoTaskGetEvent_StructObject *) gDemoTasks[arg0])->value;
     return 1;
 }
 
 
-extern s32 D_801D8D00__func_801C012C;
+extern s32 D_801D8D00__demoSkipPressed;
 extern u8 D_801BBD4D;
 extern u8 D_80089474[];
 
-s32 func_801C012C(void) {
+s32 demoSkipPressed(void) {
     s32 v;
 
     v = (D_801BBD4D & 0x80) == 0;
@@ -743,82 +743,82 @@ s32 func_801C012C(void) {
     if (D_801D8D00 != 0 && v != 0 && (*(u16 *)(D_80089474 + 4) & 0x1000)) {
         return 1;
     }
-    D_801D8D00__func_801C012C = v;
+    D_801D8D00__demoSkipPressed = v;
     return 0;
 }
 
 
-extern s32 func_801C01F0(void);
+extern s32 demoIsSkipBlocked(void);
 
-s32 func_801C0190(void) {
-    if (D_801D8CE4 == 9) {
+s32 demoCanSkip(void) {
+    if (gDemoNumber == 9) {
         return 0;
     }
-    if (D_801D8CE4 == 0xA) {
+    if (gDemoNumber == 0xA) {
         return 0;
     }
-    if (func_801C01F0() != 0) {
+    if (demoIsSkipBlocked() != 0) {
         return 0;
     }
     return 1;
 }
 
 
-s32 func_801D0AF8();                                /* extern */
-s32 func_801D1B04();                                /* extern */
-s32 func_801D6A1C();                                /* extern */
+s32 demoActor57BIsDissolving();                                /* extern */
+s32 demo00Actor2BIsDissolving();                                /* extern */
+s32 demo10Actor2CIsDissolving();                                /* extern */
 
-s32 func_801C01F0(void) {
-    if (func_801D1B04() != 0) {
+s32 demoIsSkipBlocked(void) {
+    if (demo00Actor2BIsDissolving() != 0) {
         return 1;
     }
-    if (func_801D0AF8() != 0) {
+    if (demoActor57BIsDissolving() != 0) {
         return 1;
     }
-    if (func_801D6A1C() != 0) {
+    if (demo10Actor2CIsDissolving() != 0) {
         return 1;
     }
     return 0;
 }
 
 
-extern s32 D_801D8C00[];
+extern s32 gDemoTimelines[];
 
-typedef struct func_801C0254_Struct {
+typedef struct demoSkipToEnd_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unk12;
     s32 unk16;
     s32 unk20;
-} func_801C0254_Struct;
+} demoSkipToEnd_Struct;
 
-void func_801C0254(void) {
-    func_801BFF20();
-    D_801D8CF8 = 1;
-    if (D_801DE828 != 0) {
-        D_801D8CF4 = ((func_801C0254_Struct *)((s32 *)D_801D8C00[D_801D8CE4])[gDemoCut])[D_801D8CF0].unk8;
+void demoSkipToEnd(void) {
+    demoEndCut();
+    gDemoFinished = 1;
+    if (gDemoTimelineMode != 0) {
+        D_801D8CF4 = ((demoSkipToEnd_Struct *)((s32 *)gDemoTimelines[gDemoNumber])[gDemoCut])[gDemoTimelinePos].unk8;
         return;
     }
-    D_801D8CF4 = func_801C2090(D_801D8CE4, gDemoCut);
+    D_801D8CF4 = demoStepGetTaskMask(gDemoNumber, gDemoCut);
 }
 
 
 extern s32 func_8012FF4C();
 
-s32 func_801C02FC(void) {
+s32 demoIsEntryKind1(void) {
     return func_8012FF4C() == 1;
 }
 
 
 extern u8 D_801BBF0A[];
 
-s32 func_801C0320(void) {
+s32 demoIsGw34DSet(void) {
     return D_801BBF0A[0x33] == 1;
 }
 
 
-s32 func_801C0334(s32 arg0) {
+s32 demoChainsToNext(s32 arg0) {
     s32 var_v1;
 
     var_v1 = arg0 == 4;
@@ -848,7 +848,7 @@ s32 func_801C0334(s32 arg0) {
 
 
 
-void func_801C039C(s32 *arg0)
+void demoSkipChainedNumber(s32 *arg0)
 {
 loop:
     switch (*arg0) {
@@ -887,7 +887,7 @@ extern void joyResetRepeatAll(void);
 extern void func_80020744(s32 arg0);
 extern s16 D_80089356;
 
-void func_801C0438(void) {
+void demoExitPrepare(void) {
     func_80020744(1);
     D_80089356 = 0;
     joyResetRepeatAll();
@@ -895,17 +895,17 @@ void func_801C0438(void) {
 
 
 
-#define D_801D8C74 D_801D8C74__demoRunTaskActs
-#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs
-#define func_801C157C func_801C157C__demoRunTaskActs
-#define func_801C1780 func_801C1780__demoRunTaskActs
-#define func_801C20C4 func_801C20C4__demoRunTaskActs
-typedef struct func_801BF850_Struct {
+#define gDemoActTables gDemoActTables__demoRunTaskActs
+#define demoTaskDispatch_Struct demoTaskDispatch_Struct__demoRunTaskActs
+#define demoStepArrive demoStepArrive__demoRunTaskActs
+#define demoStepHasArrived demoStepHasArrived__demoRunTaskActs
+#define demoStepIsTargetAct demoStepIsTargetAct__demoRunTaskActs
+typedef struct demoTaskDispatch_Struct {
     u32 unk0;
     u16 unk4;
     u16 pad6;
     s32 unk8;
-} func_801BF850_Struct;
+} demoTaskDispatch_Struct;
 
 
 typedef s32 (*demoRunTaskActs_Fn)(s32, s32);
@@ -914,57 +914,57 @@ typedef struct demoRunTaskActs_Struct {
     s32 unkC;
     u8 pad2[8];
 } demoRunTaskActs_Struct;
-extern void func_801C157C(s32, s32);
-extern s32 func_801C1780(s32, s32);
-extern s32 func_801C20C4(void *, s32, s32, s32, s32, s32);
-extern demoRunTaskActs_Fn ****D_801D8C74[];
+extern void demoStepArrive(s32, s32);
+extern s32 demoStepHasArrived(s32, s32);
+extern s32 demoStepIsTargetAct(void *, s32, s32, s32, s32, s32);
+extern demoRunTaskActs_Fn ****gDemoActTables[];
 
-#undef D_801D8C74
-#undef func_801BF850_Struct
-#undef func_801C157C
-#undef func_801C1780
-#undef func_801C20C4
-#define D_801D8C74 D_801D8C74__demoRunTaskActs_c3b5be82
-#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs_c3b5be82
+#undef gDemoActTables
+#undef demoTaskDispatch_Struct
+#undef demoStepArrive
+#undef demoStepHasArrived
+#undef demoStepIsTargetAct
+#define gDemoActTables gDemoActTables__demoRunTaskActs_c3b5be82
+#define demoTaskDispatch_Struct demoTaskDispatch_Struct__demoRunTaskActs_c3b5be82
 #define demoRunTaskActs_Struct demoRunTaskActs_Struct__demoRunTaskActs_c3b5be82
-#define func_801C157C func_801C157C__demoRunTaskActs_c3b5be82
-#define func_801C1780 func_801C1780__demoRunTaskActs_c3b5be82
-#define func_801C20C4 func_801C20C4__demoRunTaskActs_c3b5be82
-typedef struct func_801BF850_Struct {
+#define demoStepArrive demoStepArrive__demoRunTaskActs_c3b5be82
+#define demoStepHasArrived demoStepHasArrived__demoRunTaskActs_c3b5be82
+#define demoStepIsTargetAct demoStepIsTargetAct__demoRunTaskActs_c3b5be82
+typedef struct demoTaskDispatch_Struct {
     u32 unk0;
     u16 unk4;
     u16 pad6;
     s32 unk8;
-} func_801BF850_Struct;
+} demoTaskDispatch_Struct;
 
 typedef struct demoRunTaskActs_Struct {
     u8 pad[0xC];
     s32 unkC;
     u8 pad2[8];
 } demoRunTaskActs_Struct;
-extern void func_801C157C(s32, s32);
-extern s32 func_801C1780(s32, s32);
-extern s32 func_801C20C4(void *, s32, s32, s32, s32, s32);
-extern demoRunTaskActs_Fn ****D_801D8C74[];
+extern void demoStepArrive(s32, s32);
+extern s32 demoStepHasArrived(s32, s32);
+extern s32 demoStepIsTargetAct(void *, s32, s32, s32, s32, s32);
+extern demoRunTaskActs_Fn ****gDemoActTables[];
 
-s32 demoRunTaskActs(s32 arg0, func_801BF850_Struct *arg1) {
+s32 demoRunTaskActs(s32 arg0, demoTaskDispatch_Struct *arg1) {
     demoRunTaskActs_Fn **tbl;
     s32 r;
     s32 ok;
     s32 sp68;
     s32 i;
 
-    tbl = D_801D8C74[D_801D8CE4][gDemoCut][arg0];
+    tbl = gDemoActTables[gDemoNumber][gDemoCut][arg0];
     if (tbl != NULL) {
-        for (i = 0; (tbl = (demoRunTaskActs_Fn **)D_801D8C74[D_801D8CE4][gDemoCut][arg0][i]) != NULL; i++) {
-            r = D_801D8C74[D_801D8CE4][gDemoCut][arg0][i][((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC](arg1->unk4, arg1->unk8);
-            if (D_801DE828 != 0) {
+        for (i = 0; (tbl = (demoRunTaskActs_Fn **)gDemoActTables[gDemoNumber][gDemoCut][arg0][i]) != NULL; i++) {
+            r = gDemoActTables[gDemoNumber][gDemoCut][arg0][i][((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC](arg1->unk4, arg1->unk8);
+            if (gDemoTimelineMode != 0) {
                 ((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC = r;
-            } else if (func_801C2024(D_801D8CE4, gDemoCut) != -1) {
-                ok = func_801C20C4(&sp68, D_801D8CE4, gDemoCut, arg0, i, r);
+            } else if (demoStepGetMode(gDemoNumber, gDemoCut) != -1) {
+                ok = demoStepIsTargetAct(&sp68, gDemoNumber, gDemoCut, arg0, i, r);
                 if (ok != 0) {
-                    if (func_801C1780(arg0, i) == 0) {
-                        func_801C157C(arg0, i);
+                    if (demoStepHasArrived(arg0, i) == 0) {
+                        demoStepArrive(arg0, i);
                     }
                 } else {
                     ((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC = r;
@@ -975,29 +975,29 @@ s32 demoRunTaskActs(s32 arg0, func_801BF850_Struct *arg1) {
     }
     return 0;
 }
-#undef D_801D8C74
-#undef func_801BF850_Struct
+#undef gDemoActTables
+#undef demoTaskDispatch_Struct
 #undef demoRunTaskActs_Struct
-#undef func_801C157C
-#undef func_801C1780
-#undef func_801C20C4
-#define D_801D8C74 D_801D8C74__demoRunTaskActs
-#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs
-#define func_801C157C func_801C157C__demoRunTaskActs
-#define func_801C1780 func_801C1780__demoRunTaskActs
-#define func_801C20C4 func_801C20C4__demoRunTaskActs
-#undef D_801D8C74
-#undef func_801BF850_Struct
-#undef func_801C157C
-#undef func_801C1780
-#undef func_801C20C4
+#undef demoStepArrive
+#undef demoStepHasArrived
+#undef demoStepIsTargetAct
+#define gDemoActTables gDemoActTables__demoRunTaskActs
+#define demoTaskDispatch_Struct demoTaskDispatch_Struct__demoRunTaskActs
+#define demoStepArrive demoStepArrive__demoRunTaskActs
+#define demoStepHasArrived demoStepHasArrived__demoRunTaskActs
+#define demoStepIsTargetAct demoStepIsTargetAct__demoRunTaskActs
+#undef gDemoActTables
+#undef demoTaskDispatch_Struct
+#undef demoStepArrive
+#undef demoStepHasArrived
+#undef demoStepIsTargetAct
 
 
 
 
-s32 func_801C0640(s32 arg0, u8 *arg1) {
+s32 demoTaskPause(s32 arg0, u8 *arg1) {
     s32 temp_v1;
-    func_801C0640_Struct sp20;
+    demoTaskPause_Struct sp20;
     u8 *temp_v0;
 
     temp_v1 = *(u16 *)(arg1 + 4);
@@ -1006,20 +1006,20 @@ s32 func_801C0640(s32 arg0, u8 *arg1) {
     sp20.unk0 = 0x80040000;
     sp20.unk4 = 0;
     sp20.unk8 = 0;
-    func_801BF7A0(arg0, sp20);
+    demoTaskPostEvent(arg0, sp20);
     return 1;
 }
 
 
-typedef struct func_801C06C0_Struct {
+typedef struct demoTaskResume_Struct {
     s32 unk0;
     s16 unk4;
     s32 unk8;
-} func_801C06C0_Struct;
+} demoTaskResume_Struct;
 
-s32 func_801C06C0(s32 arg0, u8 *arg1) {
+s32 demoTaskResume(s32 arg0, u8 *arg1) {
     s32 temp_v1;
-    func_801C06C0_Struct sp20;
+    demoTaskResume_Struct sp20;
     u8 *temp_v0;
 
     temp_v1 = *(u16 *)(arg1 + 4);
@@ -1028,98 +1028,98 @@ s32 func_801C06C0(s32 arg0, u8 *arg1) {
     sp20.unk0 = 0x80010000;
     sp20.unk4 = 0;
     sp20.unk8 = 0;
-    func_801BF7A0(arg0, sp20);
+    demoTaskPostEvent(arg0, sp20);
     return 1;
 }
 
 
-s32 func_801C0740(s32 arg0, s32 arg1) {
+s32 demoTaskIdle(s32 arg0, s32 arg1) {
     return 1;
 }
 
 
-s32 func_801C0750(s32 arg0, s32 arg1) {
+s32 demoTaskEvent5Nop(s32 arg0, s32 arg1) {
     return 1;
 }
 
-typedef struct func_801C07A8_Struct {
+typedef struct demoExitGw34D_Struct {
     u8 pad[4];
     u16 unk4;
-} func_801C07A8_Struct;
+} demoExitGw34D_Struct;
 extern s32 func_8012FE50(s32, u16, s32, s32, s32);
-extern func_801C07A8_Struct D_801BBBF0;
+extern demoExitGw34D_Struct D_801BBBF0;
 
-void func_801C0760(void) {
-    func_801C0438();
+void demoExitToRoom73(void) {
+    demoExitPrepare();
     D_801BBBF0.unk4 = 0x73;
     func_8012FE50(2, D_801BBBF0.unk4, 1, 6, 0);
 }
 
 
 
-extern void func_801C088C(void);
-extern void func_801C08F0(void);
-extern void func_801C0914(void);
+extern void demoSetExitRoom(void);
+extern void demoSetExitParam(void);
+extern void demoRequestExitRoom(void);
 
 
-void func_801C07A8(void) {
-    func_801C07A8_Struct *p;
+void demoExitGw34D(void) {
+    demoExitGw34D_Struct *p;
 
-    if ((D_801D8CFC == 0) && (func_801C0334(D_801D8CE4) != 0)) {
-        func_801C088C();
-        func_801C08F0();
-        func_801C0914();
+    if ((gDemoSkipped == 0) && (demoChainsToNext(gDemoNumber) != 0)) {
+        demoSetExitRoom();
+        demoSetExitParam();
+        demoRequestExitRoom();
         return;
     }
-    func_801C0438();
+    demoExitPrepare();
     p = &D_801BBBF0;
     p->unk4 = 0xC2;
     func_8012FE50(0xF, (u16)p->unk4, 1, 6, 2);
 }
 
 
-extern void func_801C08B0(void);
+extern void demoSetExitRoomAfterChain(void);
 
-void func_801C0834(void) {
-    if (D_801D8CFC != 0) {
-        func_801C0438();
-        func_801C08B0();
+void demoExitToNextRoom(void) {
+    if (gDemoSkipped != 0) {
+        demoExitPrepare();
+        demoSetExitRoomAfterChain();
     } else {
-        func_801C088C();
+        demoSetExitRoom();
     }
-    func_801C08F0();
-    func_801C0914();
+    demoSetExitParam();
+    demoRequestExitRoom();
 }
 
 
 extern s16 D_801BBBF4;
-extern s32 D_801DC930[];
+extern s32 gDemoExitRooms[];
 
-void func_801C088C(void) {
-    D_801BBBF4 = (s16) D_801DC930[D_801D8CE4];
+void demoSetExitRoom(void) {
+    D_801BBBF4 = (s16) gDemoExitRooms[gDemoNumber];
 }
 
 
-void func_801C039C(s32 *);
+void demoSkipChainedNumber(s32 *);
 
-void func_801C08B0(void) {
-    func_801C039C(&D_801D8CE4);
-    D_801BBBF4 = (s16) D_801DC930[D_801D8CE4];
+void demoSetExitRoomAfterChain(void) {
+    demoSkipChainedNumber(&gDemoNumber);
+    D_801BBBF4 = (s16) gDemoExitRooms[gDemoNumber];
 }
 
 
 extern s16 D_801BBBF6;
 extern s32 D_801DCD54[];
 
-void func_801C08F0(void) {
-    D_801BBBF6 = (s16) D_801DCD54[D_801D8CE4];
+void demoSetExitParam(void) {
+    D_801BBBF6 = (s16) D_801DCD54[gDemoNumber];
 }
 
 
 
 
-void func_801C0914(void) {
-    switch (D_801D8CE4) {
+void demoRequestExitRoom(void) {
+    switch (gDemoNumber) {
     case 13:
     case 18:
     case 20:
@@ -1162,5 +1162,5 @@ void func_801C0914(void) {
 /* Readonly diagnostics, formerly frozen rodata_801BF1A0. */
 const u8 D_801DCDC0[0x4] =
     "\000\000\000";
-/* hh-owned-pool func_801C039C 801DCDC4 801DCE10 */
-/* hh-owned-pool func_801C0914 801DCE10 801DCE70 */
+/* hh-owned-pool demoSkipChainedNumber 801DCDC4 801DCE10 */
+/* hh-owned-pool demoRequestExitRoom 801DCE10 801DCE70 */

@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_80001BC0_Struct {
+typedef struct mainInitGfxTasks_Struct {
     s32 f0, f4, f8;
     void *fC;
     s32 f10, f14;
@@ -19,7 +19,7 @@ typedef struct func_80001BC0_Struct {
     s32 f4C;
     void *f50;
     void *f54;
-} func_80001BC0_Struct;
+} mainInitGfxTasks_Struct;
 
 extern s32 mainIsHiRes();
 extern u8 func_800350D0[];
@@ -27,12 +27,12 @@ extern u8 D_800351A0[], D_8004D4F0[], D_8005C288[], D_80063EB0[], D_800642B0[], 
 extern u8 D_80400000[];
 extern u16 D_8038F800[][0x12C00];
 extern s16 D_8005C3A0[];
-extern func_80001BC0_Struct D_8005C3A8[];
+extern mainInitGfxTasks_Struct D_8005C3A8[];
 
-void func_80001BC0(void) {
+void mainInitGfxTasks(void) {
     u8 i;
-    func_80001BC0_Struct *p;
-    func_80001BC0_Struct *q;
+    mainInitGfxTasks_Struct *p;
+    mainInitGfxTasks_Struct *q;
 
     for (i = 0; i < 3; i++) {
         D_8005C3A0[i] = 2;
@@ -79,7 +79,7 @@ extern dmaSubmitFrame_Gfx *D_8008D5BC;
 
 /* GGA: dmaSubmitFrame */
 void dmaSubmitFrame(void) {
-    func_80001BC0_Struct *a2;
+    mainInitGfxTasks_Struct *a2;
     dmaSubmitFrame_Gfx *g;
     g = D_8008D5BC;
     D_8008D5BC = g + 1;

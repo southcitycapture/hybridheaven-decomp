@@ -13,20 +13,20 @@ extern void gobjDestroy(void *);
 extern s32 itemLoadModel(u8);
 extern u8 D_8038A90A;
 
-void func_80378340(s32 arg0, s32 arg1) {
+void playerItemLoadModel(s32 arg0, s32 arg1) {
     if (itemLoadModel(D_8038A90A) != 0) {
         gobjDestroy(arg0);
     }
 }
 
-#define func_803784C0 func_803784C0__func_8037837C
+#define itemGetWindowIdle itemGetWindowIdle__itemGetWindowInit
 extern void gobjSetMidProc(s32, void *);
 
 extern void func_802169AC(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void gobjSetLastDobjColors(void *, s32, s32);
-extern void func_803784C0(s32 arg0, s32 arg1);
+extern void itemGetWindowIdle(s32 arg0, s32 arg1);
 
-void func_8037837C(void *arg0, s32 arg1) {
+void itemGetWindowInit(void *arg0, s32 arg1) {
     u8 sp47[4];
 
     func_802169AC(arg0, &sp47[3], 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
@@ -35,19 +35,19 @@ void func_8037837C(void *arg0, s32 arg1) {
     gobjSetLastDobjColors(arg0, 2, 0);
     func_802169AC(arg0, &sp47[3], 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
     gobjSetLastDobjColors(arg0, 2, 0);
-    gobjSetMidProc(arg0, func_803784C0);
+    gobjSetMidProc(arg0, itemGetWindowIdle);
 }
-#undef func_803784C0
+#undef itemGetWindowIdle
 
 
-void func_803784C0(s32 arg0, s32 arg1) {
+void itemGetWindowIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_803787F0 func_803787F0__func_803784CC
+#define playerItemReach playerItemReach__playerItemStart
 extern void func_8001F75C(s32);
 extern void func_8001F6E4();
 extern s32 func_800113D0(s32 *, u16 *);
@@ -59,19 +59,19 @@ extern s32 itemObjIsBox(u16);
 extern s32 itemObjBoxGetStyle(u16);
 extern s32 itemObjGetKind(s32);
 extern s32 gobjCreateChild(s32, void *);
-extern void func_80376B80();
-extern void func_803787F0();
+extern void savePointStart();
+extern void playerItemReach();
 extern u8 D_80388954[];
-extern struct func_80379190_Globals D_801BBBF0;
-extern struct func_803790F0_Struct2 D_80216B90;
-extern struct func_803790F0_Struct2 D_8038897C;
-extern struct func_803790F0_Struct2 D_80388994;
-extern struct func_803790F0_Struct2 *D_8038A904;
+extern struct playerItemEnd_Globals D_801BBBF0;
+extern struct playerItemWaitMotion_Struct2 D_80216B90;
+extern struct playerItemWaitMotion_Struct2 D_8038897C;
+extern struct playerItemWaitMotion_Struct2 D_80388994;
+extern struct playerItemWaitMotion_Struct2 *D_8038A904;
 extern s16 D_803889AC;
 extern s32 D_8038A900;
 extern s16 D_8038A908;
 
-typedef struct func_803784CC_Struct {
+typedef struct playerItemStart_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0x10];
@@ -80,20 +80,20 @@ typedef struct func_803784CC_Struct {
     f32 unk48;
     u8 pad4C[0x10];
     s32 unk5C;
-} func_803784CC_Struct;
+} playerItemStart_Struct;
 
-typedef struct func_803784CC_Vec {
+typedef struct playerItemStart_Vec {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_803784CC_Vec;
+} playerItemStart_Vec;
 
 #define G ((u8 *)&D_801BBBF0)
-extern u16 D_80011140(s32, s32, func_803784CC_Vec, s32);
+extern u16 D_80011140(s32, s32, playerItemStart_Vec, s32);
 #define CALL_80011140 D_80011140
-#define VEC(p) (*(func_803784CC_Vec *)(p))
+#define VEC(p) (*(playerItemStart_Vec *)(p))
 
-void func_803784CC(func_803784CC_Struct *arg0, s32 arg1) {
+void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
     s32 sp;
     u8 v;
 
@@ -121,7 +121,7 @@ void func_803784CC(func_803784CC_Struct *arg0, s32 arg1) {
                         if (v == 2) {
                             *(u16 *)(G + 8) = *(u16 *)(G + 0x244);
                             CALL_80011140(arg1, sp, VEC(&D_80216B90), 0xA);
-                            gobjSetMidProc((s32)arg0, func_80376B80);
+                            gobjSetMidProc((s32)arg0, savePointStart);
                             return;
                         }
                         goto def;
@@ -130,7 +130,7 @@ void func_803784CC(func_803784CC_Struct *arg0, s32 arg1) {
                     D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
                     gobjCreateChild((s32)arg0, D_80388954);
                     arg0->unk2C &= ~0x80;
-                    gobjSetMidProc((s32)arg0, func_803787F0);
+                    gobjSetMidProc((s32)arg0, playerItemReach);
                     return;
                 }
 def:
@@ -138,58 +138,58 @@ def:
                 D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
                 gobjCreateChild((s32)arg0, D_80388954);
                 arg0->unk2C &= ~0x80;
-                gobjSetMidProc((s32)arg0, func_803787F0);
+                gobjSetMidProc((s32)arg0, playerItemReach);
                 return;
             }
             CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_8038897C), 5);
             arg0->unk2C &= ~0x80;
-            gobjSetMidProc((s32)arg0, func_803787F0);
+            gobjSetMidProc((s32)arg0, playerItemReach);
         }
     }
 }
-#undef func_803787F0
+#undef playerItemReach
 
 
-extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxIsMoving(u16);
 extern u8 D_801BBE22[];
-extern void func_8037890C(s32 arg0, s32 arg1);
+extern void playerItemTake(s32 arg0, s32 arg1);
 
-void func_803787B0(s32 arg0, s32 arg1) {
-    if (itemObjBoxIsOpened(*(u16 *)&D_801BBE22[0x12]) == 0) {
-        gobjSetMidProc(arg0, func_8037890C);
+void playerItemWaitBox(s32 arg0, s32 arg1) {
+    if (itemObjBoxIsMoving(*(u16 *)&D_801BBE22[0x12]) == 0) {
+        gobjSetMidProc(arg0, playerItemTake);
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__func_803787F0
-#define func_80011140 func_80011140__func_803787F0
-#define func_803787B0 func_803787B0__func_803787F0
-void func_803787B0(s32 arg0, s32 arg1);
-typedef struct func_803790F0_Struct2 {
+#define D_801BBBF0 D_801BBBF0__playerItemReach
+#define func_80011140 func_80011140__playerItemReach
+#define playerItemWaitBox playerItemWaitBox__playerItemReach
+void playerItemWaitBox(s32 arg0, s32 arg1);
+typedef struct playerItemWaitMotion_Struct2 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_803790F0_Struct2;
+} playerItemWaitMotion_Struct2;
 extern s32 func_80010550(s32, s32);
-extern u16 func_80011140(s32, s32, func_803790F0_Struct2, s32);
-typedef struct func_80379190_Globals {
+extern u16 func_80011140(s32, s32, playerItemWaitMotion_Struct2, s32);
+typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80379190_Globals;
-extern func_80379190_Globals D_801BBBF0;
+} playerItemEnd_Globals;
+extern playerItemEnd_Globals D_801BBBF0;
 
-typedef struct func_803787F0_S1 {
+typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_803787F0_S1;
-typedef struct func_803787F0_S0 {
+} playerItemReach_S1;
+typedef struct playerItemReach_S0 {
     u8 pad0[0x5C];
-    func_803787F0_S1 *unk5C;
-} func_803787F0_S0;
+    playerItemReach_S1 *unk5C;
+} playerItemReach_S0;
 
 extern s32 itemObjBoxOpen(u16);
 
-void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
-    func_803787F0_S1 *s = arg0->unk5C;
+void playerItemReach(playerItemReach_S0 *arg0, s32 arg1) {
+    playerItemReach_S1 *s = arg0->unk5C;
     s32 *p = &s->unk1C;
     u32 a;
 
@@ -203,16 +203,16 @@ void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
         if (a != 0) {
             if (itemObjIsBox(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
                 itemObjBoxOpen(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
-                gobjSetMidProc((s32)arg0, func_803787B0);
+                gobjSetMidProc((s32)arg0, playerItemWaitBox);
             } else {
-                gobjSetMidProc((s32)arg0, func_8037890C);
+                gobjSetMidProc((s32)arg0, playerItemTake);
             }
         }
     }
 }
 #undef D_801BBBF0
 #undef func_80011140
-#undef func_803787B0
+#undef playerItemWaitBox
 
 /* Readonly diagnostics, formerly frozen rodata_80378340_803893C0. */
 const u8 D_80389454[0x28] =
@@ -235,43 +235,43 @@ const u8 D_803894C8[0x8] =
     "%m%p%s\000";
 
 
-#define D_8001B204 D_8001B204__func_8037890C
-#define D_80130E34 D_80130E34__func_8037890C
-#define D_8013A28C D_8013A28C__func_8037890C
-#define D_801494A4 D_801494A4__func_8037890C
-#define D_80388968 D_80388968__func_8037890C
-#define D_80388988 D_80388988__func_8037890C
-#define D_803889A0 D_803889A0__func_8037890C
-#define D_803889B0 D_803889B0__func_8037890C
-#define D_80389454 D_80389454__func_8037890C
-#define D_8038947C D_8038947C__func_8037890C
-#define D_80389484 D_80389484__func_8037890C
-#define D_803894A0 D_803894A0__func_8037890C
-#define D_803894C8 D_803894C8__func_8037890C
-#define D_803894FC D_803894FC__func_8037890C
-#define D_8038A90C D_8038A90C__func_8037890C
-#define func_80133980 func_80133980__func_8037890C
-#define itemAddCount itemAddCount__func_8037890C
-#define itemGetName itemGetName__func_8037890C
-#define itemHighlightCreate itemHighlightCreate__func_8037890C
-#define itemObjRemove itemObjRemove__func_8037890C
-#define itemObjSetKind itemObjSetKind__func_8037890C
-#define func_8014B4A0 func_8014B4A0__func_8037890C
-#define func_803787F0_S0 func_803787F0_S0__func_8037890C
-#define func_803787F0_S1 func_803787F0_S1__func_8037890C
-#define func_80378CD8 func_80378CD8__func_8037890C
+#define D_8001B204 D_8001B204__playerItemTake
+#define D_80130E34 D_80130E34__playerItemTake
+#define D_8013A28C D_8013A28C__playerItemTake
+#define D_801494A4 D_801494A4__playerItemTake
+#define D_80388968 D_80388968__playerItemTake
+#define D_80388988 D_80388988__playerItemTake
+#define D_803889A0 D_803889A0__playerItemTake
+#define D_803889B0 D_803889B0__playerItemTake
+#define D_80389454 D_80389454__playerItemTake
+#define D_8038947C D_8038947C__playerItemTake
+#define D_80389484 D_80389484__playerItemTake
+#define D_803894A0 D_803894A0__playerItemTake
+#define D_803894C8 D_803894C8__playerItemTake
+#define D_803894FC D_803894FC__playerItemTake
+#define D_8038A90C D_8038A90C__playerItemTake
+#define func_80133980 func_80133980__playerItemTake
+#define itemAddCount itemAddCount__playerItemTake
+#define itemGetName itemGetName__playerItemTake
+#define itemHighlightCreate itemHighlightCreate__playerItemTake
+#define itemObjRemove itemObjRemove__playerItemTake
+#define itemObjSetKind itemObjSetKind__playerItemTake
+#define func_8014B4A0 func_8014B4A0__playerItemTake
+#define playerItemReach_S0 playerItemReach_S0__playerItemTake
+#define playerItemReach_S1 playerItemReach_S1__playerItemTake
+#define playerItemShowIcon playerItemShowIcon__playerItemTake
 extern s32 D_8038A90C;
-typedef struct func_803787F0_S1 {
+typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_803787F0_S1;
-typedef struct func_803787F0_S0 {
+} playerItemReach_S1;
+typedef struct playerItemReach_S0 {
     u8 pad0[0x5C];
-    func_803787F0_S1 *unk5C;
-} func_803787F0_S0;
+    playerItemReach_S1 *unk5C;
+} playerItemReach_S0;
 
 
-typedef struct func_8037890C_StructB {
+typedef struct playerItemTake_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -279,20 +279,20 @@ typedef struct func_8037890C_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_8037890C_StructB;
-typedef struct func_8037890C_StructA {
+} playerItemTake_StructB;
+typedef struct playerItemTake_StructA {
     u8 pad0[0x30];
-    func_8037890C_StructB *unk30;
-} func_8037890C_StructA;
-typedef struct func_8037890C_StructG {
+    playerItemTake_StructB *unk30;
+} playerItemTake_StructA;
+typedef struct playerItemTake_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_8037890C_StructG;
-typedef struct func_8037890C_Vec {
+} playerItemTake_StructG;
+typedef struct playerItemTake_Vec {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037890C_Vec;
+} playerItemTake_Vec;
 
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
@@ -305,10 +305,10 @@ extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
 extern s32 func_8014B4A0(u16, void *);
-extern func_8037890C_StructG *B_801BBCD8;
+extern playerItemTake_StructG *B_801BBCD8;
 extern u8 D_80388968[];
-extern func_8037890C_Vec D_80388988;
-extern func_8037890C_Vec D_803889A0;
+extern playerItemTake_Vec D_80388988;
+extern playerItemTake_Vec D_803889A0;
 extern u8 D_803889B0;
 extern const u8 D_80389454[];
 extern const u8 D_8038947C[];
@@ -316,7 +316,7 @@ extern const u8 D_80389484[];
 extern const u8 D_803894A0[];
 extern const u8 D_803894C8[];
 extern f32 D_803894FC;
-extern u8 func_80378CD8[];
+extern u8 playerItemShowIcon[];
 
 #undef D_8001B204
 #undef D_80130E34
@@ -339,50 +339,50 @@ extern u8 func_80378CD8[];
 #undef itemObjRemove
 #undef itemObjSetKind
 #undef func_8014B4A0
-#undef func_803787F0_S0
-#undef func_803787F0_S1
-#undef func_80378CD8
-#define B_801BBCD8 B_801BBCD8__func_8037890C_920f32c5
-#define D_8001B204 D_8001B204__func_8037890C_920f32c5
-#define D_80130E34 D_80130E34__func_8037890C_920f32c5
-#define D_8013A28C D_8013A28C__func_8037890C_920f32c5
-#define D_801494A4 D_801494A4__func_8037890C_920f32c5
-#define D_80388968 D_80388968__func_8037890C_920f32c5
-#define D_80388988 D_80388988__func_8037890C_920f32c5
-#define D_803889A0 D_803889A0__func_8037890C_920f32c5
-#define D_803889B0 D_803889B0__func_8037890C_920f32c5
-#define D_80389454 D_80389454__func_8037890C_920f32c5
-#define D_8038947C D_8038947C__func_8037890C_920f32c5
-#define D_80389484 D_80389484__func_8037890C_920f32c5
-#define D_803894A0 D_803894A0__func_8037890C_920f32c5
-#define D_803894C8 D_803894C8__func_8037890C_920f32c5
-#define D_8038A90C D_8038A90C__func_8037890C_920f32c5
-#define func_80133980 func_80133980__func_8037890C_920f32c5
-#define itemAddCount itemAddCount__func_8037890C_920f32c5
-#define itemGetName itemGetName__func_8037890C_920f32c5
-#define itemHighlightCreate itemHighlightCreate__func_8037890C_920f32c5
-#define itemObjRemove itemObjRemove__func_8037890C_920f32c5
-#define itemObjSetKind itemObjSetKind__func_8037890C_920f32c5
-#define func_8014B4A0 func_8014B4A0__func_8037890C_920f32c5
-#define func_803787F0_S0 func_803787F0_S0__func_8037890C_920f32c5
-#define func_803787F0_S1 func_803787F0_S1__func_8037890C_920f32c5
-#define func_8037890C_StructA func_8037890C_StructA__func_8037890C_920f32c5
-#define func_8037890C_StructB func_8037890C_StructB__func_8037890C_920f32c5
-#define func_8037890C_StructG func_8037890C_StructG__func_8037890C_920f32c5
-#define func_8037890C_Vec func_8037890C_Vec__func_8037890C_920f32c5
-#define func_80378CD8 func_80378CD8__func_8037890C_920f32c5
+#undef playerItemReach_S0
+#undef playerItemReach_S1
+#undef playerItemShowIcon
+#define B_801BBCD8 B_801BBCD8__playerItemTake_920f32c5
+#define D_8001B204 D_8001B204__playerItemTake_920f32c5
+#define D_80130E34 D_80130E34__playerItemTake_920f32c5
+#define D_8013A28C D_8013A28C__playerItemTake_920f32c5
+#define D_801494A4 D_801494A4__playerItemTake_920f32c5
+#define D_80388968 D_80388968__playerItemTake_920f32c5
+#define D_80388988 D_80388988__playerItemTake_920f32c5
+#define D_803889A0 D_803889A0__playerItemTake_920f32c5
+#define D_803889B0 D_803889B0__playerItemTake_920f32c5
+#define D_80389454 D_80389454__playerItemTake_920f32c5
+#define D_8038947C D_8038947C__playerItemTake_920f32c5
+#define D_80389484 D_80389484__playerItemTake_920f32c5
+#define D_803894A0 D_803894A0__playerItemTake_920f32c5
+#define D_803894C8 D_803894C8__playerItemTake_920f32c5
+#define D_8038A90C D_8038A90C__playerItemTake_920f32c5
+#define func_80133980 func_80133980__playerItemTake_920f32c5
+#define itemAddCount itemAddCount__playerItemTake_920f32c5
+#define itemGetName itemGetName__playerItemTake_920f32c5
+#define itemHighlightCreate itemHighlightCreate__playerItemTake_920f32c5
+#define itemObjRemove itemObjRemove__playerItemTake_920f32c5
+#define itemObjSetKind itemObjSetKind__playerItemTake_920f32c5
+#define func_8014B4A0 func_8014B4A0__playerItemTake_920f32c5
+#define playerItemReach_S0 playerItemReach_S0__playerItemTake_920f32c5
+#define playerItemReach_S1 playerItemReach_S1__playerItemTake_920f32c5
+#define playerItemTake_StructA playerItemTake_StructA__playerItemTake_920f32c5
+#define playerItemTake_StructB playerItemTake_StructB__playerItemTake_920f32c5
+#define playerItemTake_StructG playerItemTake_StructG__playerItemTake_920f32c5
+#define playerItemTake_Vec playerItemTake_Vec__playerItemTake_920f32c5
+#define playerItemShowIcon playerItemShowIcon__playerItemTake_920f32c5
 extern s32 D_8038A90C;
-typedef struct func_803787F0_S1 {
+typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_803787F0_S1;
-typedef struct func_803787F0_S0 {
+} playerItemReach_S1;
+typedef struct playerItemReach_S0 {
     u8 pad0[0x5C];
-    func_803787F0_S1 *unk5C;
-} func_803787F0_S0;
+    playerItemReach_S1 *unk5C;
+} playerItemReach_S0;
 
 
-typedef struct func_8037890C_StructB {
+typedef struct playerItemTake_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -390,20 +390,20 @@ typedef struct func_8037890C_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_8037890C_StructB;
-typedef struct func_8037890C_StructA {
+} playerItemTake_StructB;
+typedef struct playerItemTake_StructA {
     u8 pad0[0x30];
-    func_8037890C_StructB *unk30;
-} func_8037890C_StructA;
-typedef struct func_8037890C_StructG {
+    playerItemTake_StructB *unk30;
+} playerItemTake_StructA;
+typedef struct playerItemTake_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_8037890C_StructG;
-typedef struct func_8037890C_Vec {
+} playerItemTake_StructG;
+typedef struct playerItemTake_Vec {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037890C_Vec;
+} playerItemTake_Vec;
 
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
@@ -415,17 +415,17 @@ extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
 extern s32 func_8014B4A0(u16, void *);
-extern func_8037890C_StructG *B_801BBCD8;
+extern playerItemTake_StructG *B_801BBCD8;
 extern u8 D_80388968[];
-extern func_8037890C_Vec D_80388988;
-extern func_8037890C_Vec D_803889A0;
+extern playerItemTake_Vec D_80388988;
+extern playerItemTake_Vec D_803889A0;
 extern u8 D_803889B0;
 extern const u8 D_80389454[];
 extern const u8 D_8038947C[];
 extern const u8 D_80389484[];
 extern const u8 D_803894A0[];
 extern const u8 D_803894C8[];
-extern u8 func_80378CD8[];
+extern u8 playerItemShowIcon[];
 
 #undef D_8001B204
 #undef D_80130E34
@@ -446,52 +446,52 @@ extern u8 func_80378CD8[];
 #undef itemObjRemove
 #undef itemObjSetKind
 #undef func_8014B4A0
-#undef func_803787F0_S0
-#undef func_803787F0_S1
-#undef func_8037890C_StructA
-#undef func_8037890C_StructB
-#undef func_80378CD8
-#define D_8001B204 D_8001B204__func_8037890C_cf134261
-#define D_80130E34 D_80130E34__func_8037890C_cf134261
-#define D_801BBCD8 D_801BBCD8__func_8037890C_cf134261
-#define D_80388968 D_80388968__func_8037890C_cf134261
-#define D_80388988 D_80388988__func_8037890C_cf134261
-#define D_803889A0 D_803889A0__func_8037890C_cf134261
-#define D_803889B0 D_803889B0__func_8037890C_cf134261
-#define D_80389454 D_80389454__func_8037890C_cf134261
-#define D_8038947C D_8038947C__func_8037890C_cf134261
-#define D_80389484 D_80389484__func_8037890C_cf134261
-#define D_803894A0 D_803894A0__func_8037890C_cf134261
-#define D_803894C8 D_803894C8__func_8037890C_cf134261
-#define D_8038A90C D_8038A90C__func_8037890C_cf134261
-#define func_80133980 func_80133980__func_8037890C_cf134261
-#define func_8013A28C func_8013A28C__func_8037890C_cf134261
-#define itemAddCount itemAddCount__func_8037890C_cf134261
-#define itemGetName itemGetName__func_8037890C_cf134261
-#define itemCreateModelById itemCreateModelById__func_8037890C_cf134261
-#define itemHighlightCreate itemHighlightCreate__func_8037890C_cf134261
-#define itemObjRemove itemObjRemove__func_8037890C_cf134261
-#define itemObjSetKind itemObjSetKind__func_8037890C_cf134261
-#define func_8014B4A0 func_8014B4A0__func_8037890C_cf134261
-#define func_803787F0_S0 func_803787F0_S0__func_8037890C_cf134261
-#define func_803787F0_S1 func_803787F0_S1__func_8037890C_cf134261
-#define func_8037890C_StructA func_8037890C_StructA__func_8037890C_cf134261
-#define func_8037890C_StructB func_8037890C_StructB__func_8037890C_cf134261
-#define func_80378CD8 func_80378CD8__func_8037890C_cf134261
-#define func_803794DC_StructA func_803794DC_StructA__func_8037890C_cf134261
-#define func_803794DC_StructB func_803794DC_StructB__func_8037890C_cf134261
-#define func_803794DC_StructG func_803794DC_StructG__func_8037890C_cf134261
+#undef playerItemReach_S0
+#undef playerItemReach_S1
+#undef playerItemTake_StructA
+#undef playerItemTake_StructB
+#undef playerItemShowIcon
+#define D_8001B204 D_8001B204__playerItemTake_cf134261
+#define D_80130E34 D_80130E34__playerItemTake_cf134261
+#define D_801BBCD8 D_801BBCD8__playerItemTake_cf134261
+#define D_80388968 D_80388968__playerItemTake_cf134261
+#define D_80388988 D_80388988__playerItemTake_cf134261
+#define D_803889A0 D_803889A0__playerItemTake_cf134261
+#define D_803889B0 D_803889B0__playerItemTake_cf134261
+#define D_80389454 D_80389454__playerItemTake_cf134261
+#define D_8038947C D_8038947C__playerItemTake_cf134261
+#define D_80389484 D_80389484__playerItemTake_cf134261
+#define D_803894A0 D_803894A0__playerItemTake_cf134261
+#define D_803894C8 D_803894C8__playerItemTake_cf134261
+#define D_8038A90C D_8038A90C__playerItemTake_cf134261
+#define func_80133980 func_80133980__playerItemTake_cf134261
+#define func_8013A28C func_8013A28C__playerItemTake_cf134261
+#define itemAddCount itemAddCount__playerItemTake_cf134261
+#define itemGetName itemGetName__playerItemTake_cf134261
+#define itemCreateModelById itemCreateModelById__playerItemTake_cf134261
+#define itemHighlightCreate itemHighlightCreate__playerItemTake_cf134261
+#define itemObjRemove itemObjRemove__playerItemTake_cf134261
+#define itemObjSetKind itemObjSetKind__playerItemTake_cf134261
+#define func_8014B4A0 func_8014B4A0__playerItemTake_cf134261
+#define playerItemReach_S0 playerItemReach_S0__playerItemTake_cf134261
+#define playerItemReach_S1 playerItemReach_S1__playerItemTake_cf134261
+#define playerItemTake_StructA playerItemTake_StructA__playerItemTake_cf134261
+#define playerItemTake_StructB playerItemTake_StructB__playerItemTake_cf134261
+#define playerItemShowIcon playerItemShowIcon__playerItemTake_cf134261
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__playerItemTake_cf134261
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__playerItemTake_cf134261
+#define itemGetPopupInit_StructG itemGetPopupInit_StructG__playerItemTake_cf134261
 extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
-typedef struct func_803794DC_StructG {
+typedef struct itemGetPopupInit_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_803794DC_StructG;
-extern func_803794DC_StructG *D_801BBCD8;
+} itemGetPopupInit_StructG;
+extern itemGetPopupInit_StructG *D_801BBCD8;
 extern u8 D_80388968[];
 extern u8 D_803889B0;
 extern s32 D_8038A90C;
 extern s32 itemGetName(u8);
-typedef struct func_803794DC_StructB {
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -501,26 +501,26 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
 extern s32 func_8014B4A0(u16, void *);
-typedef struct func_803787F0_S1 {
+typedef struct playerItemReach_S1 {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_803787F0_S1;
-typedef struct func_803787F0_S0 {
+} playerItemReach_S1;
+typedef struct playerItemReach_S0 {
     u8 pad0[0x5C];
-    func_803787F0_S1 *unk5C;
-} func_803787F0_S0;
-void func_80378CD8(s32 arg0, s32 arg1);
+    playerItemReach_S1 *unk5C;
+} playerItemReach_S0;
+void playerItemShowIcon(s32 arg0, s32 arg1);
 
 
-typedef struct func_8037890C_StructB {
+typedef struct playerItemTake_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -528,34 +528,34 @@ typedef struct func_8037890C_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_8037890C_StructB;
+} playerItemTake_StructB;
 
-typedef struct func_8037890C_StructA {
+typedef struct playerItemTake_StructA {
     u8 pad0[0x30];
-    func_8037890C_StructB *unk30;
-} func_8037890C_StructA;
+    playerItemTake_StructB *unk30;
+} playerItemTake_StructA;
 
-typedef struct func_8037890C_StructVec {
+typedef struct playerItemTake_StructVec {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_8037890C_StructVec;
+} playerItemTake_StructVec;
 extern void func_80133980(s32);
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_8013A28C(s32, func_8037890C_StructVec);
+extern void func_8013A28C(s32, playerItemTake_StructVec);
 extern s32 itemAddCount(u8, s32, s32);
 extern s32 itemObjRemove(volatile u16, u16);
 extern s32 itemObjSetKind(u16, u8);
-extern func_8037890C_StructVec D_80388988;
-extern func_8037890C_StructVec D_803889A0;
+extern playerItemTake_StructVec D_80388988;
+extern playerItemTake_StructVec D_803889A0;
 extern const u8 D_80389454[];
 extern const u8 D_8038947C[];
 extern const u8 D_80389484[];
 extern const u8 D_803894A0[];
 extern const u8 D_803894C8[];
 
-void func_8037890C(s32 arg0, s32 arg1) {
-    func_803787F0_S1 *sp6C;
+void playerItemTake(s32 arg0, s32 arg1) {
+    playerItemReach_S1 *sp6C;
     s32 storage_id;
     u8 sp67;
     s32 transfer_failed;
@@ -571,7 +571,7 @@ void func_8037890C(s32 arg0, s32 arg1) {
     s32 container_mode;
     s32 icon;
 
-    sp6C = ((func_803787F0_S0 *)arg0)->unk5C;
+    sp6C = ((playerItemReach_S0 *)arg0)->unk5C;
     sp58 = 160.0f;
     sp54 = 120.0f;
     storage_id = *(u16 *)(D_801BBE22 + 0x12);
@@ -597,12 +597,12 @@ void func_8037890C(s32 arg0, s32 arg1) {
             if (sp54 < 0.0f) {
                 sp54 = 0.0f;
             }
-            ((func_8037890C_StructA *)D_8038A900)->unk30->unk4 = sp58;
-            ((func_8037890C_StructA *)D_8038A900)->unk30->unk8 = sp54;
-            ((func_8037890C_StructA *)D_8038A900)->unk30->unk20 = 0.01313f;
-            scale = ((func_8037890C_StructA *)D_8038A900)->unk30->unk20;
-            ((func_8037890C_StructA *)D_8038A900)->unk30->unk1C = scale;
-            ((func_8037890C_StructA *)D_8038A900)->unk30->unk18 = scale;
+            ((playerItemTake_StructA *)D_8038A900)->unk30->unk4 = sp58;
+            ((playerItemTake_StructA *)D_8038A900)->unk30->unk8 = sp54;
+            ((playerItemTake_StructA *)D_8038A900)->unk30->unk20 = 0.01313f;
+            scale = ((playerItemTake_StructA *)D_8038A900)->unk30->unk20;
+            ((playerItemTake_StructA *)D_8038A900)->unk30->unk1C = scale;
+            ((playerItemTake_StructA *)D_8038A900)->unk30->unk18 = scale;
             transfer_failed = itemAddCount(sp67, 1, 0);
             if (transfer_failed != 0) {
                 D_8001B204(0xF, 0x7D0, 0xB0, D_80389454, 4, 0);
@@ -634,7 +634,7 @@ void func_8037890C(s32 arg0, s32 arg1) {
     } else {
         func_8013A28C(arg1, D_803889A0);
     }
-    gobjSetMidProc(arg0, func_80378CD8);
+    gobjSetMidProc(arg0, playerItemShowIcon);
 }
 #undef D_8001B204
 #undef D_80130E34
@@ -658,38 +658,38 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef itemObjRemove
 #undef itemObjSetKind
 #undef func_8014B4A0
-#undef func_803787F0_S0
-#undef func_803787F0_S1
-#undef func_8037890C_StructA
-#undef func_8037890C_StructB
-#undef func_80378CD8
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_803794DC_StructG
-#define D_8001B204 D_8001B204__func_8037890C_920f32c5
-#define D_80130E34 D_80130E34__func_8037890C_920f32c5
-#define D_80388968 D_80388968__func_8037890C_920f32c5
-#define D_80388988 D_80388988__func_8037890C_920f32c5
-#define D_803889A0 D_803889A0__func_8037890C_920f32c5
-#define D_803889B0 D_803889B0__func_8037890C_920f32c5
-#define D_80389454 D_80389454__func_8037890C_920f32c5
-#define D_8038947C D_8038947C__func_8037890C_920f32c5
-#define D_80389484 D_80389484__func_8037890C_920f32c5
-#define D_803894A0 D_803894A0__func_8037890C_920f32c5
-#define D_803894C8 D_803894C8__func_8037890C_920f32c5
-#define D_8038A90C D_8038A90C__func_8037890C_920f32c5
-#define func_80133980 func_80133980__func_8037890C_920f32c5
-#define itemAddCount itemAddCount__func_8037890C_920f32c5
-#define itemGetName itemGetName__func_8037890C_920f32c5
-#define itemHighlightCreate itemHighlightCreate__func_8037890C_920f32c5
-#define itemObjRemove itemObjRemove__func_8037890C_920f32c5
-#define itemObjSetKind itemObjSetKind__func_8037890C_920f32c5
-#define func_8014B4A0 func_8014B4A0__func_8037890C_920f32c5
-#define func_803787F0_S0 func_803787F0_S0__func_8037890C_920f32c5
-#define func_803787F0_S1 func_803787F0_S1__func_8037890C_920f32c5
-#define func_8037890C_StructA func_8037890C_StructA__func_8037890C_920f32c5
-#define func_8037890C_StructB func_8037890C_StructB__func_8037890C_920f32c5
-#define func_80378CD8 func_80378CD8__func_8037890C_920f32c5
+#undef playerItemReach_S0
+#undef playerItemReach_S1
+#undef playerItemTake_StructA
+#undef playerItemTake_StructB
+#undef playerItemShowIcon
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupInit_StructG
+#define D_8001B204 D_8001B204__playerItemTake_920f32c5
+#define D_80130E34 D_80130E34__playerItemTake_920f32c5
+#define D_80388968 D_80388968__playerItemTake_920f32c5
+#define D_80388988 D_80388988__playerItemTake_920f32c5
+#define D_803889A0 D_803889A0__playerItemTake_920f32c5
+#define D_803889B0 D_803889B0__playerItemTake_920f32c5
+#define D_80389454 D_80389454__playerItemTake_920f32c5
+#define D_8038947C D_8038947C__playerItemTake_920f32c5
+#define D_80389484 D_80389484__playerItemTake_920f32c5
+#define D_803894A0 D_803894A0__playerItemTake_920f32c5
+#define D_803894C8 D_803894C8__playerItemTake_920f32c5
+#define D_8038A90C D_8038A90C__playerItemTake_920f32c5
+#define func_80133980 func_80133980__playerItemTake_920f32c5
+#define itemAddCount itemAddCount__playerItemTake_920f32c5
+#define itemGetName itemGetName__playerItemTake_920f32c5
+#define itemHighlightCreate itemHighlightCreate__playerItemTake_920f32c5
+#define itemObjRemove itemObjRemove__playerItemTake_920f32c5
+#define itemObjSetKind itemObjSetKind__playerItemTake_920f32c5
+#define func_8014B4A0 func_8014B4A0__playerItemTake_920f32c5
+#define playerItemReach_S0 playerItemReach_S0__playerItemTake_920f32c5
+#define playerItemReach_S1 playerItemReach_S1__playerItemTake_920f32c5
+#define playerItemTake_StructA playerItemTake_StructA__playerItemTake_920f32c5
+#define playerItemTake_StructB playerItemTake_StructB__playerItemTake_920f32c5
+#define playerItemShowIcon playerItemShowIcon__playerItemTake_920f32c5
 #undef B_801BBCD8
 #undef D_8001B204
 #undef D_80130E34
@@ -712,37 +712,37 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef itemObjRemove
 #undef itemObjSetKind
 #undef func_8014B4A0
-#undef func_803787F0_S0
-#undef func_803787F0_S1
-#undef func_8037890C_StructA
-#undef func_8037890C_StructB
-#undef func_8037890C_StructG
-#undef func_8037890C_Vec
-#undef func_80378CD8
-#define D_8001B204 D_8001B204__func_8037890C
-#define D_80130E34 D_80130E34__func_8037890C
-#define D_8013A28C D_8013A28C__func_8037890C
-#define D_801494A4 D_801494A4__func_8037890C
-#define D_80388968 D_80388968__func_8037890C
-#define D_80388988 D_80388988__func_8037890C
-#define D_803889A0 D_803889A0__func_8037890C
-#define D_803889B0 D_803889B0__func_8037890C
-#define D_80389454 D_80389454__func_8037890C
-#define D_8038947C D_8038947C__func_8037890C
-#define D_80389484 D_80389484__func_8037890C
-#define D_803894A0 D_803894A0__func_8037890C
-#define D_803894C8 D_803894C8__func_8037890C
-#define D_8038A90C D_8038A90C__func_8037890C
-#define func_80133980 func_80133980__func_8037890C
-#define itemAddCount itemAddCount__func_8037890C
-#define itemGetName itemGetName__func_8037890C
-#define itemHighlightCreate itemHighlightCreate__func_8037890C
-#define itemObjRemove itemObjRemove__func_8037890C
-#define itemObjSetKind itemObjSetKind__func_8037890C
-#define func_8014B4A0 func_8014B4A0__func_8037890C
-#define func_803787F0_S0 func_803787F0_S0__func_8037890C
-#define func_803787F0_S1 func_803787F0_S1__func_8037890C
-#define func_80378CD8 func_80378CD8__func_8037890C
+#undef playerItemReach_S0
+#undef playerItemReach_S1
+#undef playerItemTake_StructA
+#undef playerItemTake_StructB
+#undef playerItemTake_StructG
+#undef playerItemTake_Vec
+#undef playerItemShowIcon
+#define D_8001B204 D_8001B204__playerItemTake
+#define D_80130E34 D_80130E34__playerItemTake
+#define D_8013A28C D_8013A28C__playerItemTake
+#define D_801494A4 D_801494A4__playerItemTake
+#define D_80388968 D_80388968__playerItemTake
+#define D_80388988 D_80388988__playerItemTake
+#define D_803889A0 D_803889A0__playerItemTake
+#define D_803889B0 D_803889B0__playerItemTake
+#define D_80389454 D_80389454__playerItemTake
+#define D_8038947C D_8038947C__playerItemTake
+#define D_80389484 D_80389484__playerItemTake
+#define D_803894A0 D_803894A0__playerItemTake
+#define D_803894C8 D_803894C8__playerItemTake
+#define D_8038A90C D_8038A90C__playerItemTake
+#define func_80133980 func_80133980__playerItemTake
+#define itemAddCount itemAddCount__playerItemTake
+#define itemGetName itemGetName__playerItemTake
+#define itemHighlightCreate itemHighlightCreate__playerItemTake
+#define itemObjRemove itemObjRemove__playerItemTake
+#define itemObjSetKind itemObjSetKind__playerItemTake
+#define func_8014B4A0 func_8014B4A0__playerItemTake
+#define playerItemReach_S0 playerItemReach_S0__playerItemTake
+#define playerItemReach_S1 playerItemReach_S1__playerItemTake
+#define playerItemShowIcon playerItemShowIcon__playerItemTake
 #undef D_8001B204
 #undef D_80130E34
 #undef D_8013A28C
@@ -765,47 +765,47 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef itemObjRemove
 #undef itemObjSetKind
 #undef func_8014B4A0
-#undef func_803787F0_S0
-#undef func_803787F0_S1
-#undef func_80378CD8
+#undef playerItemReach_S0
+#undef playerItemReach_S1
+#undef playerItemShowIcon
 
-#define D_80130E34 D_80130E34__func_80378CD8
-#define D_8014C1F0 D_8014C1F0__func_80378CD8
-#define D_801BBCD0 D_801BBCD0__func_80378CD8
-#define D_801BBCD8 D_801BBCD8__func_80378CD8
-#define D_803889B0 D_803889B0__func_80378CD8
-#define dobjDestroy dobjDestroy__func_80378CD8
-#define camera_delete camera_delete__func_80378CD8
-#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8
-#define func_8014B4A0 func_8014B4A0__func_80378CD8
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8
-#define func_803790F0 func_803790F0__func_80378CD8
-#define func_80379244_StructB func_80379244_StructB__func_80378CD8
-#define func_80379244_StructG func_80379244_StructG__func_80378CD8
-#define func_803794DC_StructA func_803794DC_StructA__func_80378CD8
-#define func_803794DC_StructB func_803794DC_StructB__func_80378CD8
-#define func_803794DC_StructG func_803794DC_StructG__func_80378CD8
-typedef struct func_80379244_StructB {
+#define D_80130E34 D_80130E34__playerItemShowIcon
+#define D_8014C1F0 D_8014C1F0__playerItemShowIcon
+#define D_801BBCD0 D_801BBCD0__playerItemShowIcon
+#define D_801BBCD8 D_801BBCD8__playerItemShowIcon
+#define D_803889B0 D_803889B0__playerItemShowIcon
+#define dobjDestroy dobjDestroy__playerItemShowIcon
+#define camera_delete camera_delete__playerItemShowIcon
+#define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon
+#define func_8014B4A0 func_8014B4A0__playerItemShowIcon
+#define itemObjBoxClose itemObjBoxClose__playerItemShowIcon
+#define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon
+#define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon
+#define playerItemCheck_StructG playerItemCheck_StructG__playerItemShowIcon
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__playerItemShowIcon
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__playerItemShowIcon
+#define itemGetPopupInit_StructG itemGetPopupInit_StructG__playerItemShowIcon
+typedef struct playerItemCheck_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80379244_StructB;
-typedef struct func_80379244_StructG {
+} playerItemCheck_StructB;
+typedef struct playerItemCheck_StructG {
     u8 pad0[0x2C];
-    func_80379244_StructB *unk2C;
-} func_80379244_StructG;
-extern func_80379244_StructG *D_801BBCD0;
-typedef struct func_803794DC_StructG {
+    playerItemCheck_StructB *unk2C;
+} playerItemCheck_StructG;
+extern playerItemCheck_StructG *D_801BBCD0;
+typedef struct itemGetPopupInit_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_803794DC_StructG;
-extern func_803794DC_StructG *D_801BBCD8;
+} itemGetPopupInit_StructG;
+extern itemGetPopupInit_StructG *D_801BBCD8;
 extern s32 func_8014B4A0(u16, void *);
-void func_803790F0(s32 arg0, s32 arg1);
-typedef struct func_803794DC_StructB {
+void playerItemWaitMotion(s32 arg0, s32 arg1);
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -815,23 +815,23 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
 
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern s32 D_8014C1F0(s32);
-extern s32 itemObjBoxFinishOpen(unsigned int);
+extern s32 itemObjBoxClose(unsigned int);
 extern void dobjDestroy(s32);
 extern void itemHighlightDestroy();
 extern s32 camera_delete(u16);
 
 extern u8 D_803889B0;
 
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 
 #undef D_80130E34
 #undef D_8014C1F0
@@ -843,54 +843,54 @@ extern u8 D_803889B0;
 #undef camera_delete
 #undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef itemObjBoxFinishOpen
-#undef func_803790F0
-#undef func_80379244_StructB
-#undef func_80379244_StructG
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_803794DC_StructG
-#define D_80130E34 D_80130E34__func_80378CD8_5f85621d
-#define D_8014C1F0 D_8014C1F0__func_80378CD8_5f85621d
-#define D_801BBCD0 D_801BBCD0__func_80378CD8_5f85621d
-#define D_801BBCD8 D_801BBCD8__func_80378CD8_5f85621d
-#define D_803889B0 D_803889B0__func_80378CD8_5f85621d
-#define D_8038A910 D_8038A910__func_80378CD8_5f85621d
-#define dobjDestroy dobjDestroy__func_80378CD8_5f85621d
-#define camera_delete camera_delete__func_80378CD8_5f85621d
-#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8_5f85621d
-#define func_8014B4A0 func_8014B4A0__func_80378CD8_5f85621d
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8_5f85621d
-#define func_803790F0 func_803790F0__func_80378CD8_5f85621d
-#define func_80379244_StructB func_80379244_StructB__func_80378CD8_5f85621d
-#define func_80379244_StructG func_80379244_StructG__func_80378CD8_5f85621d
-#define func_803794DC_StructA func_803794DC_StructA__func_80378CD8_5f85621d
-#define func_803794DC_StructB func_803794DC_StructB__func_80378CD8_5f85621d
-#define func_803794DC_StructG func_803794DC_StructG__func_80378CD8_5f85621d
-#define func_80379690_StructA func_80379690_StructA__func_80378CD8_5f85621d
-#define func_80379690_StructB func_80379690_StructB__func_80378CD8_5f85621d
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+#undef itemObjBoxClose
+#undef playerItemWaitMotion
+#undef playerItemCheck_StructB
+#undef playerItemCheck_StructG
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupInit_StructG
+#define D_80130E34 D_80130E34__playerItemShowIcon_5f85621d
+#define D_8014C1F0 D_8014C1F0__playerItemShowIcon_5f85621d
+#define D_801BBCD0 D_801BBCD0__playerItemShowIcon_5f85621d
+#define D_801BBCD8 D_801BBCD8__playerItemShowIcon_5f85621d
+#define D_803889B0 D_803889B0__playerItemShowIcon_5f85621d
+#define D_8038A910 D_8038A910__playerItemShowIcon_5f85621d
+#define dobjDestroy dobjDestroy__playerItemShowIcon_5f85621d
+#define camera_delete camera_delete__playerItemShowIcon_5f85621d
+#define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon_5f85621d
+#define func_8014B4A0 func_8014B4A0__playerItemShowIcon_5f85621d
+#define itemObjBoxClose itemObjBoxClose__playerItemShowIcon_5f85621d
+#define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon_5f85621d
+#define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon_5f85621d
+#define playerItemCheck_StructG playerItemCheck_StructG__playerItemShowIcon_5f85621d
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__playerItemShowIcon_5f85621d
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__playerItemShowIcon_5f85621d
+#define itemGetPopupInit_StructG itemGetPopupInit_StructG__playerItemShowIcon_5f85621d
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__playerItemShowIcon_5f85621d
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__playerItemShowIcon_5f85621d
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
-typedef struct func_80379244_StructB {
+typedef struct playerItemCheck_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80379244_StructB;
-typedef struct func_80379244_StructG {
+} playerItemCheck_StructB;
+typedef struct playerItemCheck_StructG {
     u8 pad0[0x2C];
-    func_80379244_StructB *unk2C;
-} func_80379244_StructG;
-extern func_80379244_StructG *D_801BBCD0;
-typedef struct func_803794DC_StructG {
+    playerItemCheck_StructB *unk2C;
+} playerItemCheck_StructG;
+extern playerItemCheck_StructG *D_801BBCD0;
+typedef struct itemGetPopupInit_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_803794DC_StructG;
-extern func_803794DC_StructG *D_801BBCD8;
+} itemGetPopupInit_StructG;
+extern itemGetPopupInit_StructG *D_801BBCD8;
 extern u8 D_803889B0;
-typedef struct func_803794DC_StructB {
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -900,13 +900,13 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *D_8038A910;
-typedef struct func_80379690_StructB {
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *D_8038A910;
+typedef struct itemGetPopupMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -916,25 +916,25 @@ typedef struct func_80379690_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80379690_StructB;
-typedef struct func_80379690_StructA {
+} itemGetPopupMain_StructB;
+typedef struct itemGetPopupMain_StructA {
     u8 pad0[0x30];
-    func_80379690_StructB *unk30;
-} func_80379690_StructA;
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+    itemGetPopupMain_StructB *unk30;
+} itemGetPopupMain_StructA;
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
 extern s32 func_8014B4A0(u16, void *);
-void func_803790F0(s32 arg0, s32 arg1);
+void playerItemWaitMotion(s32 arg0, s32 arg1);
 
 extern s32 D_8014C1F0(s32);
-extern s32 itemObjBoxFinishOpen(unsigned int);
+extern s32 itemObjBoxClose(unsigned int);
 
 #undef OBJ
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 
-void func_80378CD8(s32 arg0, s32 arg1) {
+void playerItemShowIcon(s32 arg0, s32 arg1) {
     f32 sp48[4];
     f32 sp44;
     f32 sp40;
@@ -986,15 +986,15 @@ void func_80378CD8(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 * k;
         }
     } else {
-        gobjSetMidProc(arg0, func_803790F0);
+        gobjSetMidProc(arg0, playerItemWaitMotion);
     }
     if (D_803889AC++ >= 0x47) {
-        sp28 = func_803790F0;
+        sp28 = playerItemWaitMotion;
         dobjDestroy(D_8038A900);
         itemHighlightDestroy();
         camera_delete(0x10);
         if (D_803889B0 != 0) {
-            itemObjBoxFinishOpen(*(u16 *)(D_801BBE22 + 0x12));
+            itemObjBoxClose(*(u16 *)(D_801BBE22 + 0x12));
         }
         gobjSetMidProc(arg0, sp28);
     }
@@ -1009,32 +1009,32 @@ void func_80378CD8(s32 arg0, s32 arg1) {
 #undef camera_delete
 #undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef itemObjBoxFinishOpen
-#undef func_803790F0
-#undef func_80379244_StructB
-#undef func_80379244_StructG
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_803794DC_StructG
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define D_80130E34 D_80130E34__func_80378CD8
-#define D_8014C1F0 D_8014C1F0__func_80378CD8
-#define D_801BBCD0 D_801BBCD0__func_80378CD8
-#define D_801BBCD8 D_801BBCD8__func_80378CD8
-#define D_803889B0 D_803889B0__func_80378CD8
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
-#define dobjDestroy dobjDestroy__func_80378CD8
-#define camera_delete camera_delete__func_80378CD8
-#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8
-#define func_8014B4A0 func_8014B4A0__func_80378CD8
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8
-#define func_803790F0 func_803790F0__func_80378CD8
-#define func_80379244_StructB func_80379244_StructB__func_80378CD8
-#define func_80379244_StructG func_80379244_StructG__func_80378CD8
-#define func_803794DC_StructA func_803794DC_StructA__func_80378CD8
-#define func_803794DC_StructB func_803794DC_StructB__func_80378CD8
-#define func_803794DC_StructG func_803794DC_StructG__func_80378CD8
+#undef itemObjBoxClose
+#undef playerItemWaitMotion
+#undef playerItemCheck_StructB
+#undef playerItemCheck_StructG
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupInit_StructG
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define D_80130E34 D_80130E34__playerItemShowIcon
+#define D_8014C1F0 D_8014C1F0__playerItemShowIcon
+#define D_801BBCD0 D_801BBCD0__playerItemShowIcon
+#define D_801BBCD8 D_801BBCD8__playerItemShowIcon
+#define D_803889B0 D_803889B0__playerItemShowIcon
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
+#define dobjDestroy dobjDestroy__playerItemShowIcon
+#define camera_delete camera_delete__playerItemShowIcon
+#define itemHighlightDestroy itemHighlightDestroy__playerItemShowIcon
+#define func_8014B4A0 func_8014B4A0__playerItemShowIcon
+#define itemObjBoxClose itemObjBoxClose__playerItemShowIcon
+#define playerItemWaitMotion playerItemWaitMotion__playerItemShowIcon
+#define playerItemCheck_StructB playerItemCheck_StructB__playerItemShowIcon
+#define playerItemCheck_StructG playerItemCheck_StructG__playerItemShowIcon
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__playerItemShowIcon
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__playerItemShowIcon
+#define itemGetPopupInit_StructG itemGetPopupInit_StructG__playerItemShowIcon
 #undef OBJ
 #undef D_80130E34
 #undef D_8014C1F0
@@ -1045,26 +1045,26 @@ void func_80378CD8(s32 arg0, s32 arg1) {
 #undef camera_delete
 #undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef itemObjBoxFinishOpen
-#undef func_803790F0
-#undef func_80379244_StructB
-#undef func_80379244_StructG
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_803794DC_StructG
+#undef itemObjBoxClose
+#undef playerItemWaitMotion
+#undef playerItemCheck_StructB
+#undef playerItemCheck_StructG
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupInit_StructG
 
-#define D_80216B90 D_80216B90__func_803790F0
-#define func_80011140 func_80011140__func_803790F0
-#define func_80379190 func_80379190__func_803790F0
+#define D_80216B90 D_80216B90__playerItemWaitMotion
+#define func_80011140 func_80011140__playerItemWaitMotion
+#define playerItemEnd playerItemEnd__playerItemWaitMotion
 
 
 extern void func_8001B204(s32, s32, s32, void *);
-extern u16 func_80011140(s32, s32, func_803790F0_Struct2, s32);
-extern func_803790F0_Struct2 D_80216B90;
+extern u16 func_80011140(s32, s32, playerItemWaitMotion_Struct2, s32);
+extern playerItemWaitMotion_Struct2 D_80216B90;
 extern s32 D_8038A90C;
-extern void func_80379190();
+extern void playerItemEnd();
 
-void func_803790F0(s32 arg0, s32 arg1) {
+void playerItemWaitMotion(s32 arg0, s32 arg1) {
     s32 temp_a1;
 
     temp_a1 = *(s32 *)(arg0 + 0x5C);
@@ -1072,7 +1072,7 @@ void func_803790F0(s32 arg0, s32 arg1) {
         func_8001B204(0xF, 0, 0, "");
         gobjDestroy(D_8038A90C);
         func_80011140(arg1, temp_a1, D_80216B90, 5);
-        gobjSetMidProc(arg0, func_80379190);
+        gobjSetMidProc(arg0, playerItemEnd);
     }
 }
 
@@ -1081,30 +1081,30 @@ const u8 D_803894D4[0x1C] =
     "\245\306\245\257\245\271\245\301\245\343\245\307\241\274\245\277\305\270\263\253\264\260\316\273\241\252";
 #undef D_80216B90
 #undef func_80011140
-#undef func_80379190
+#undef playerItemEnd
 
-#define D_801BBBF0 D_801BBBF0__func_80379190
+#define D_801BBBF0 D_801BBBF0__playerItemEnd
 
-typedef struct func_80379190_Struct {
+typedef struct playerItemEnd_Struct {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_80379190_Struct;
+} playerItemEnd_Struct;
 
-typedef struct func_80379190_Arg {
+typedef struct playerItemEnd_Arg {
     u8 pad0[0x5C];
-    func_80379190_Struct *unk5C;
-} func_80379190_Arg;
+    playerItemEnd_Struct *unk5C;
+} playerItemEnd_Arg;
 
 
-extern func_80379190_Globals D_801BBBF0;
+extern playerItemEnd_Globals D_801BBBF0;
 extern void func_8001F6FC();
 extern void func_8001F74C(s32);
 extern s32 func_80126E88(s32);
 extern u8 func_801E5010[];
 extern s32 D_801BBCCC;
 
-void func_80379190(func_80379190_Arg *arg0, s32 arg1) {
-    func_80379190_Struct *temp_a1;
+void playerItemEnd(playerItemEnd_Arg *arg0, s32 arg1) {
+    playerItemEnd_Struct *temp_a1;
 
     temp_a1 = arg0->unk5C;
     D_801BBBF0.unkEF0 = (u16) (D_801BBBF0.unkEF0 & 0xFFAF);
@@ -1119,24 +1119,24 @@ void func_80379190(func_80379190_Arg *arg0, s32 arg1) {
 #undef D_801BBBF0
 
 
-typedef struct func_80379244_StructB {
+typedef struct playerItemCheck_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80379244_StructB;
-typedef struct func_80379244_StructG {
+} playerItemCheck_StructB;
+typedef struct playerItemCheck_StructG {
     u8 pad0[0x2C];
-    func_80379244_StructB *unk2C;
-} func_80379244_StructG;
-typedef struct func_80379244_StructA {
+    playerItemCheck_StructB *unk2C;
+} playerItemCheck_StructG;
+typedef struct playerItemCheck_StructA {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80379244_StructA;
+} playerItemCheck_StructA;
 
-extern func_80379244_StructG *D_801BBCD0;
+extern playerItemCheck_StructG *D_801BBCD0;
 extern u16 itemObjFindNear(f32, f32, f32, f32);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8001EF38(f32, f32);
@@ -1147,28 +1147,28 @@ extern s32 func_801ED72C(void *, s32, void *, u16);
 
 #undef ABS
 #undef WRAP
-#define D_801BBCD0 D_801BBCD0__func_80379244
-#define func_803784CC func_803784CC__func_80379244
-#define func_803784CC_Struct func_803784CC_Struct__func_80379244
-#define func_80379244_StructA func_80379244_StructA__func_80379244
-#define func_80379244_StructB func_80379244_StructB__func_80379244
-#define func_80379244_StructG func_80379244_StructG__func_80379244
+#define D_801BBCD0 D_801BBCD0__playerItemCheck
+#define playerItemStart playerItemStart__playerItemCheck
+#define playerItemStart_Struct playerItemStart_Struct__playerItemCheck
+#define playerItemCheck_StructA playerItemCheck_StructA__playerItemCheck
+#define playerItemCheck_StructB playerItemCheck_StructB__playerItemCheck
+#define playerItemCheck_StructG playerItemCheck_StructG__playerItemCheck
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
-typedef struct func_80379244_StructB {
+typedef struct playerItemCheck_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80379244_StructB;
-typedef struct func_80379244_StructG {
+} playerItemCheck_StructB;
+typedef struct playerItemCheck_StructG {
     u8 pad0[0x2C];
-    func_80379244_StructB *unk2C;
-} func_80379244_StructG;
-extern func_80379244_StructG *D_801BBCD0;
-typedef struct func_803784CC_Struct {
+    playerItemCheck_StructB *unk2C;
+} playerItemCheck_StructG;
+extern playerItemCheck_StructG *D_801BBCD0;
+typedef struct playerItemStart_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0x10];
@@ -1177,19 +1177,19 @@ typedef struct func_803784CC_Struct {
     f32 unk48;
     u8 pad4C[0x10];
     s32 unk5C;
-} func_803784CC_Struct;
-void func_803784CC(func_803784CC_Struct *arg0, s32 arg1);
+} playerItemStart_Struct;
+void playerItemStart(playerItemStart_Struct *arg0, s32 arg1);
 
 
-typedef struct func_80379244_StructA {
+typedef struct playerItemCheck_StructA {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80379244_StructA;
+} playerItemCheck_StructA;
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
+void playerItemCheck(playerItemCheck_StructA *arg0, s32 arg1) {
     f64 limit;
     f32 sp44[3];
     s32 sp40;
@@ -1199,7 +1199,7 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
     s16 d;
     s16 r;
     s16 t1;
-    func_80379244_StructB *p;
+    playerItemCheck_StructB *p;
 
     sp40 = arg0->unk5C;
     p = D_801BBCD0->unk2C;
@@ -1220,7 +1220,7 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
             d = ABS(WRAP(a));
             if (d < 0x401) {
                 p->unk12 = t1;
-                gobjSetMidProc((s32)arg0, func_803784CC);
+                gobjSetMidProc((s32)arg0, playerItemStart);
                 return;
             }
             func_801ED72C(arg0, arg1, sp40, 0);
@@ -1237,16 +1237,16 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
 #undef ABS
 #undef WRAP
 #undef D_801BBCD0
-#undef func_803784CC
-#undef func_803784CC_Struct
-#undef func_80379244_StructA
-#undef func_80379244_StructB
-#undef func_80379244_StructG
+#undef playerItemStart
+#undef playerItemStart_Struct
+#undef playerItemCheck_StructA
+#undef playerItemCheck_StructB
+#undef playerItemCheck_StructG
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 
 
-struct func_80379498_Struct {
+struct itemGetPopupSet_Struct {
     s16 unk0;
     f32 unk4;
     f32 unk8;
@@ -1255,13 +1255,13 @@ struct func_80379498_Struct {
     f32 unk14;
 };
 
-extern struct func_80379498_Struct D_8038A918;
+extern struct itemGetPopupSet_Struct D_8038A918;
 
-#define D_8038A918 D_8038A918__func_80379498
-#define func_80379498_Struct func_80379498_Struct__func_80379498
+#define D_8038A918 D_8038A918__itemGetPopupSet
+#define itemGetPopupSet_Struct itemGetPopupSet_Struct__itemGetPopupSet
 
 
-struct func_80379498_Struct {
+struct itemGetPopupSet_Struct {
     s16 unk0;
     f32 unk4;
     f32 unk8;
@@ -1270,9 +1270,9 @@ struct func_80379498_Struct {
     f32 unk14;
 };
 
-extern struct func_80379498_Struct D_8038A918;
+extern struct itemGetPopupSet_Struct D_8038A918;
 
-void func_80379498(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+void itemGetPopupSet(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_8038A918.unk0 = arg0;
     D_8038A918.unk4 = arg1;
     D_8038A918.unk8 = arg2;
@@ -1281,14 +1281,14 @@ void func_80379498(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_8038A918.unk14 = arg5;
 }
 #undef D_8038A918
-#undef func_80379498_Struct
+#undef itemGetPopupSet_Struct
 
 
 /* Readonly diagnostics, formerly frozen rodata_80378340_803893C0. */
 const u8 D_803894F0[0x8] =
     "%m%p%s\000";
 
-typedef struct func_803794DC_StructB {
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1298,30 +1298,30 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-typedef struct func_803794DC_StructG {
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+typedef struct itemGetPopupInit_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_803794DC_StructG;
+} itemGetPopupInit_StructG;
 
-extern func_803794DC_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
+extern itemGetPopupInit_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
 extern void itemHighlightCreate(s32, void *, u8);
 extern s32 itemGetName(u8);
 extern void camProjectScreen(s32, s32, s32, s32, f32 *, f32 *);
-extern func_803794DC_StructG *D_801BBCD8;
+extern itemGetPopupInit_StructG *D_801BBCD8;
 extern u8 D_80388968[];
 extern s16 D_803889B4;
 extern const u8 D_803894F0[];
 extern f32 D_80389510;
-extern func_803794DC_StructA *D_8038A910;
-#define func_80379690 func_80379690__decl714
-extern u8 func_80379690[];
+extern itemGetPopupInit_StructA *D_8038A910;
+#define itemGetPopupMain itemGetPopupMain__decl714
+extern u8 itemGetPopupMain[];
 
-void func_803794DC(s32 arg0, s32 arg1) {
+void itemGetPopupInit(s32 arg0, s32 arg1) {
     f32 sp44;
     f32 sp40;
     u8 sp3F;
@@ -1348,38 +1348,38 @@ void func_803794DC(s32 arg0, s32 arg1) {
             extern void func_8001B204();
             func_8001B204(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
         }
-        gobjSetMidProc(arg0, func_80379690);
+        gobjSetMidProc(arg0, itemGetPopupMain);
     }
 }
-#undef func_80379690
+#undef itemGetPopupMain
 
 
-#define D_80130E34 D_80130E34__func_80379690
-#define D_801BBBF0 D_801BBBF0__func_80379690
-#define D_80379690 D_80379690__func_80379690
-#define D_80388994 D_80388994__func_80379690
-#define D_803894F8 D_803894F8__func_80379690
-#define D_8038A910 D_8038A910__func_80379690
-#define dobjDestroy dobjDestroy__func_80379690
-#define camera_delete camera_delete__func_80379690
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690
-#define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690
-#define func_80379190_Globals func_80379190_Globals__func_80379690
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
-typedef struct func_80379190_Globals {
+#define D_80130E34 D_80130E34__itemGetPopupMain
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain
+#define D_80379690 D_80379690__itemGetPopupMain
+#define D_80388994 D_80388994__itemGetPopupMain
+#define D_803894F8 D_803894F8__itemGetPopupMain
+#define D_8038A910 D_8038A910__itemGetPopupMain
+#define dobjDestroy dobjDestroy__itemGetPopupMain
+#define camera_delete camera_delete__itemGetPopupMain
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain
+#define playerItemWaitMotion_Struct2 playerItemWaitMotion_Struct2__itemGetPopupMain
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
+typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80379190_Globals;
-extern struct func_80379190_Globals D_801BBBF0;
-typedef struct func_803790F0_Struct2 {
+} playerItemEnd_Globals;
+extern struct playerItemEnd_Globals D_801BBBF0;
+typedef struct playerItemWaitMotion_Struct2 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_803790F0_Struct2;
-extern struct func_803790F0_Struct2 D_80388994;
-typedef struct func_803794DC_StructB {
+} playerItemWaitMotion_Struct2;
+extern struct playerItemWaitMotion_Struct2 D_80388994;
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1389,19 +1389,19 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *D_8038A910;
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *D_8038A910;
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
 
 
-typedef struct func_80379690_StructB {
+typedef struct itemGetPopupMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1411,37 +1411,37 @@ typedef struct func_80379690_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80379690_StructB;
+} itemGetPopupMain_StructB;
 
-typedef struct func_80379690_StructA {
+typedef struct itemGetPopupMain_StructA {
     u8 pad0[0x30];
-    func_80379690_StructB *unk30;
-} func_80379690_StructA;
+    itemGetPopupMain_StructB *unk30;
+} itemGetPopupMain_StructA;
 
-typedef struct func_80379690_Pos {
+typedef struct itemGetPopupMain_Pos {
     u8 pad0[4];
     s32 unk4;
     f32 unk8;
     s32 unkC;
-} func_80379690_Pos;
+} itemGetPopupMain_Pos;
 
-typedef struct func_80379690_Cam {
+typedef struct itemGetPopupMain_Cam {
     u8 pad0[0x2C];
-    func_80379690_Pos *unk2C;
-} func_80379690_Cam;
+    itemGetPopupMain_Pos *unk2C;
+} itemGetPopupMain_Cam;
 
-typedef struct func_80379690_CamB {
+typedef struct itemGetPopupMain_CamB {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_80379690_CamB;
+} itemGetPopupMain_CamB;
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define GB ((u8 *)&D_801BBBF0)
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
@@ -1456,41 +1456,41 @@ extern u8 D_80379690[];
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_803790F0_Struct2
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#define D_80130E34 D_80130E34__func_80379690_2fa4672d
-#define D_801BBBF0 D_801BBBF0__func_80379690_2fa4672d
-#define D_80379690 D_80379690__func_80379690_2fa4672d
-#define D_80388994 D_80388994__func_80379690_2fa4672d
-#define D_803894F8 D_803894F8__func_80379690_2fa4672d
-#define D_8038A910 D_8038A910__func_80379690_2fa4672d
-#define dobjDestroy dobjDestroy__func_80379690_2fa4672d
-#define camera_delete camera_delete__func_80379690_2fa4672d
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690_2fa4672d
-#define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690_2fa4672d
-#define func_80379190_Globals func_80379190_Globals__func_80379690_2fa4672d
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690_2fa4672d
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690_2fa4672d
-#define func_80379690_Cam func_80379690_Cam__func_80379690_2fa4672d
-#define func_80379690_CamB func_80379690_CamB__func_80379690_2fa4672d
-#define func_80379690_Pos func_80379690_Pos__func_80379690_2fa4672d
-#define func_80379690_StructA func_80379690_StructA__func_80379690_2fa4672d
-#define func_80379690_StructB func_80379690_StructB__func_80379690_2fa4672d
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
-typedef struct func_80379190_Globals {
+#undef playerItemWaitMotion_Struct2
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#define D_80130E34 D_80130E34__itemGetPopupMain_2fa4672d
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_2fa4672d
+#define D_80379690 D_80379690__itemGetPopupMain_2fa4672d
+#define D_80388994 D_80388994__itemGetPopupMain_2fa4672d
+#define D_803894F8 D_803894F8__itemGetPopupMain_2fa4672d
+#define D_8038A910 D_8038A910__itemGetPopupMain_2fa4672d
+#define dobjDestroy dobjDestroy__itemGetPopupMain_2fa4672d
+#define camera_delete camera_delete__itemGetPopupMain_2fa4672d
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain_2fa4672d
+#define playerItemWaitMotion_Struct2 playerItemWaitMotion_Struct2__itemGetPopupMain_2fa4672d
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain_2fa4672d
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain_2fa4672d
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_Cam itemGetPopupMain_Cam__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_CamB itemGetPopupMain_CamB__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_Pos itemGetPopupMain_Pos__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__itemGetPopupMain_2fa4672d
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
+typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80379190_Globals;
-extern struct func_80379190_Globals D_801BBBF0;
-typedef struct func_803790F0_Struct2 {
+} playerItemEnd_Globals;
+extern struct playerItemEnd_Globals D_801BBBF0;
+typedef struct playerItemWaitMotion_Struct2 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_803790F0_Struct2;
-extern struct func_803790F0_Struct2 D_80388994;
-typedef struct func_803794DC_StructB {
+} playerItemWaitMotion_Struct2;
+extern struct playerItemWaitMotion_Struct2 D_80388994;
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1500,19 +1500,19 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *D_8038A910;
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *D_8038A910;
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
 
 
-typedef struct func_80379690_StructB {
+typedef struct itemGetPopupMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1522,37 +1522,37 @@ typedef struct func_80379690_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80379690_StructB;
+} itemGetPopupMain_StructB;
 
-typedef struct func_80379690_StructA {
+typedef struct itemGetPopupMain_StructA {
     u8 pad0[0x30];
-    func_80379690_StructB *unk30;
-} func_80379690_StructA;
+    itemGetPopupMain_StructB *unk30;
+} itemGetPopupMain_StructA;
 
-typedef struct func_80379690_Pos {
+typedef struct itemGetPopupMain_Pos {
     u8 pad0[4];
     s32 unk4;
     f32 unk8;
     s32 unkC;
-} func_80379690_Pos;
+} itemGetPopupMain_Pos;
 
-typedef struct func_80379690_Cam {
+typedef struct itemGetPopupMain_Cam {
     u8 pad0[0x2C];
-    func_80379690_Pos *unk2C;
-} func_80379690_Cam;
+    itemGetPopupMain_Pos *unk2C;
+} itemGetPopupMain_Cam;
 
-typedef struct func_80379690_CamB {
+typedef struct itemGetPopupMain_CamB {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_80379690_CamB;
+} itemGetPopupMain_CamB;
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define GB ((u8 *)&D_801BBBF0)
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
@@ -1566,37 +1566,37 @@ extern u8 D_80379690[];
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_80379690_Cam
-#undef func_80379690_CamB
-#undef func_80379690_Pos
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define D_80130E34 D_80130E34__func_80379690_7ab87276
-#define D_801BBBF0 D_801BBBF0__func_80379690_7ab87276
-#define D_80379690 D_80379690__func_80379690_7ab87276
-#define D_803894F8 D_803894F8__func_80379690_7ab87276
-#define D_8038A910 D_8038A910__func_80379690_7ab87276
-#define dobjDestroy dobjDestroy__func_80379690_7ab87276
-#define camera_delete camera_delete__func_80379690_7ab87276
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690_7ab87276
-#define func_80379190_Globals func_80379190_Globals__func_80379690_7ab87276
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690_7ab87276
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690_7ab87276
-#define func_80379690_Cam func_80379690_Cam__func_80379690_7ab87276
-#define func_80379690_CamB func_80379690_CamB__func_80379690_7ab87276
-#define func_80379690_Pos func_80379690_Pos__func_80379690_7ab87276
-#define func_80379690_StructA func_80379690_StructA__func_80379690_7ab87276
-#define func_80379690_StructB func_80379690_StructB__func_80379690_7ab87276
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
-typedef struct func_80379190_Globals {
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupMain_Cam
+#undef itemGetPopupMain_CamB
+#undef itemGetPopupMain_Pos
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define D_80130E34 D_80130E34__itemGetPopupMain_7ab87276
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_7ab87276
+#define D_80379690 D_80379690__itemGetPopupMain_7ab87276
+#define D_803894F8 D_803894F8__itemGetPopupMain_7ab87276
+#define D_8038A910 D_8038A910__itemGetPopupMain_7ab87276
+#define dobjDestroy dobjDestroy__itemGetPopupMain_7ab87276
+#define camera_delete camera_delete__itemGetPopupMain_7ab87276
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain_7ab87276
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain_7ab87276
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain_7ab87276
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_Cam itemGetPopupMain_Cam__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_CamB itemGetPopupMain_CamB__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_Pos itemGetPopupMain_Pos__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__itemGetPopupMain_7ab87276
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
+typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80379190_Globals;
-extern struct func_80379190_Globals D_801BBBF0;
-typedef struct func_803794DC_StructB {
+} playerItemEnd_Globals;
+extern struct playerItemEnd_Globals D_801BBBF0;
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1606,19 +1606,19 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *D_8038A910;
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *D_8038A910;
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
 
 
-typedef struct func_80379690_StructB {
+typedef struct itemGetPopupMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1628,37 +1628,37 @@ typedef struct func_80379690_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80379690_StructB;
+} itemGetPopupMain_StructB;
 
-typedef struct func_80379690_StructA {
+typedef struct itemGetPopupMain_StructA {
     u8 pad0[0x30];
-    func_80379690_StructB *unk30;
-} func_80379690_StructA;
+    itemGetPopupMain_StructB *unk30;
+} itemGetPopupMain_StructA;
 
-typedef struct func_80379690_Pos {
+typedef struct itemGetPopupMain_Pos {
     u8 pad0[4];
     s32 unk4;
     f32 unk8;
     s32 unkC;
-} func_80379690_Pos;
+} itemGetPopupMain_Pos;
 
-typedef struct func_80379690_Cam {
+typedef struct itemGetPopupMain_Cam {
     u8 pad0[0x2C];
-    func_80379690_Pos *unk2C;
-} func_80379690_Cam;
+    itemGetPopupMain_Pos *unk2C;
+} itemGetPopupMain_Cam;
 
-typedef struct func_80379690_CamB {
+typedef struct itemGetPopupMain_CamB {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_80379690_CamB;
+} itemGetPopupMain_CamB;
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_803894F8[];
 extern u8 D_80379690[];
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define GB ((u8 *)&D_801BBBF0)
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
 #undef CAMA
 #undef CAMB
@@ -1671,36 +1671,36 @@ extern u8 D_80379690[];
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_80379690_Cam
-#undef func_80379690_CamB
-#undef func_80379690_Pos
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define D_80130E34 D_80130E34__func_80379690_626b9c11
-#define D_801BBBF0 D_801BBBF0__func_80379690_626b9c11
-#define D_80379690 D_80379690__func_80379690_626b9c11
-#define D_8038A910 D_8038A910__func_80379690_626b9c11
-#define dobjDestroy dobjDestroy__func_80379690_626b9c11
-#define camera_delete camera_delete__func_80379690_626b9c11
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690_626b9c11
-#define func_80379190_Globals func_80379190_Globals__func_80379690_626b9c11
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690_626b9c11
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690_626b9c11
-#define func_80379690_Cam func_80379690_Cam__func_80379690_626b9c11
-#define func_80379690_CamB func_80379690_CamB__func_80379690_626b9c11
-#define func_80379690_Pos func_80379690_Pos__func_80379690_626b9c11
-#define func_80379690_StructA func_80379690_StructA__func_80379690_626b9c11
-#define func_80379690_StructB func_80379690_StructB__func_80379690_626b9c11
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
-typedef struct func_80379190_Globals {
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupMain_Cam
+#undef itemGetPopupMain_CamB
+#undef itemGetPopupMain_Pos
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define D_80130E34 D_80130E34__itemGetPopupMain_626b9c11
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_626b9c11
+#define D_80379690 D_80379690__itemGetPopupMain_626b9c11
+#define D_8038A910 D_8038A910__itemGetPopupMain_626b9c11
+#define dobjDestroy dobjDestroy__itemGetPopupMain_626b9c11
+#define camera_delete camera_delete__itemGetPopupMain_626b9c11
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain_626b9c11
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain_626b9c11
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain_626b9c11
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain_626b9c11
+#define itemGetPopupMain_Cam itemGetPopupMain_Cam__itemGetPopupMain_626b9c11
+#define itemGetPopupMain_CamB itemGetPopupMain_CamB__itemGetPopupMain_626b9c11
+#define itemGetPopupMain_Pos itemGetPopupMain_Pos__itemGetPopupMain_626b9c11
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__itemGetPopupMain_626b9c11
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__itemGetPopupMain_626b9c11
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
+typedef struct playerItemEnd_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
-} func_80379190_Globals;
-extern struct func_80379190_Globals D_801BBBF0;
-typedef struct func_803794DC_StructB {
+} playerItemEnd_Globals;
+extern struct playerItemEnd_Globals D_801BBBF0;
+typedef struct itemGetPopupInit_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1710,19 +1710,19 @@ typedef struct func_803794DC_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_803794DC_StructB;
-typedef struct func_803794DC_StructA {
+} itemGetPopupInit_StructB;
+typedef struct itemGetPopupInit_StructA {
     u8 pad0[0x30];
-    func_803794DC_StructB *unk30;
-} func_803794DC_StructA;
-extern func_803794DC_StructA *D_8038A910;
-#define OBJ ((func_803794DC_StructA *)D_8038A900)
+    itemGetPopupInit_StructB *unk30;
+} itemGetPopupInit_StructA;
+extern itemGetPopupInit_StructA *D_8038A910;
+#define OBJ ((itemGetPopupInit_StructA *)D_8038A900)
 extern void dobjDestroy(s32);
 extern s32 camera_delete(u16);
 extern void itemHighlightDestroy();
 
 
-typedef struct func_80379690_StructB {
+typedef struct itemGetPopupMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1732,38 +1732,38 @@ typedef struct func_80379690_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_80379690_StructB;
+} itemGetPopupMain_StructB;
 
-typedef struct func_80379690_StructA {
+typedef struct itemGetPopupMain_StructA {
     u8 pad0[0x30];
-    func_80379690_StructB *unk30;
-} func_80379690_StructA;
+    itemGetPopupMain_StructB *unk30;
+} itemGetPopupMain_StructA;
 
-typedef struct func_80379690_Pos {
+typedef struct itemGetPopupMain_Pos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_80379690_Pos;
+} itemGetPopupMain_Pos;
 
-typedef struct func_80379690_Cam {
+typedef struct itemGetPopupMain_Cam {
     u8 pad0[0x2C];
-    func_80379690_Pos *unk2C;
-} func_80379690_Cam;
+    itemGetPopupMain_Pos *unk2C;
+} itemGetPopupMain_Cam;
 
-typedef struct func_80379690_CamB {
+typedef struct itemGetPopupMain_CamB {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_80379690_CamB;
+} itemGetPopupMain_CamB;
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_80379690[];
-#define OBJ ((func_80379690_StructA *)D_8038A910)
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
 #define GB ((u8 *)&D_801BBBF0)
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
 
-void func_80379690(s32 arg0, s32 arg1) {
+void itemGetPopupMain(s32 arg0, s32 arg1) {
     f32 sp44;
     f32 sp40;
     f32 t;
@@ -1821,33 +1821,33 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_80379690_Cam
-#undef func_80379690_CamB
-#undef func_80379690_Pos
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
-#define D_80130E34 D_80130E34__func_80379690_7ab87276
-#define D_801BBBF0 D_801BBBF0__func_80379690_7ab87276
-#define D_80379690 D_80379690__func_80379690_7ab87276
-#define D_8038A910 D_8038A910__func_80379690_7ab87276
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupMain_Cam
+#undef itemGetPopupMain_CamB
+#undef itemGetPopupMain_Pos
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
+#define D_80130E34 D_80130E34__itemGetPopupMain_7ab87276
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_7ab87276
+#define D_80379690 D_80379690__itemGetPopupMain_7ab87276
+#define D_8038A910 D_8038A910__itemGetPopupMain_7ab87276
 #define GB ((u8 *)&D_801BBBF0)
-#define OBJ ((func_80379690_StructA *)D_8038A910)
-#define dobjDestroy dobjDestroy__func_80379690_7ab87276
-#define camera_delete camera_delete__func_80379690_7ab87276
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690_7ab87276
-#define func_80379190_Globals func_80379190_Globals__func_80379690_7ab87276
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690_7ab87276
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690_7ab87276
-#define func_80379690_Cam func_80379690_Cam__func_80379690_7ab87276
-#define func_80379690_CamB func_80379690_CamB__func_80379690_7ab87276
-#define func_80379690_Pos func_80379690_Pos__func_80379690_7ab87276
-#define func_80379690_StructA func_80379690_StructA__func_80379690_7ab87276
-#define func_80379690_StructB func_80379690_StructB__func_80379690_7ab87276
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
+#define dobjDestroy dobjDestroy__itemGetPopupMain_7ab87276
+#define camera_delete camera_delete__itemGetPopupMain_7ab87276
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain_7ab87276
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain_7ab87276
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain_7ab87276
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_Cam itemGetPopupMain_Cam__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_CamB itemGetPopupMain_CamB__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_Pos itemGetPopupMain_Pos__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__itemGetPopupMain_7ab87276
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__itemGetPopupMain_7ab87276
 #undef OBJ
 #undef GB
 #undef CAMA
@@ -1860,73 +1860,34 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_80379690_Cam
-#undef func_80379690_CamB
-#undef func_80379690_Pos
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
-#define D_80130E34 D_80130E34__func_80379690_2fa4672d
-#define D_801BBBF0 D_801BBBF0__func_80379690_2fa4672d
-#define D_80379690 D_80379690__func_80379690_2fa4672d
-#define D_803894F8 D_803894F8__func_80379690_2fa4672d
-#define D_8038A910 D_8038A910__func_80379690_2fa4672d
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupMain_Cam
+#undef itemGetPopupMain_CamB
+#undef itemGetPopupMain_Pos
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
+#define D_80130E34 D_80130E34__itemGetPopupMain_2fa4672d
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain_2fa4672d
+#define D_80379690 D_80379690__itemGetPopupMain_2fa4672d
+#define D_803894F8 D_803894F8__itemGetPopupMain_2fa4672d
+#define D_8038A910 D_8038A910__itemGetPopupMain_2fa4672d
 #define GB ((u8 *)&D_801BBBF0)
-#define OBJ ((func_80379690_StructA *)D_8038A910)
-#define dobjDestroy dobjDestroy__func_80379690_2fa4672d
-#define camera_delete camera_delete__func_80379690_2fa4672d
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690_2fa4672d
-#define func_80379190_Globals func_80379190_Globals__func_80379690_2fa4672d
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690_2fa4672d
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690_2fa4672d
-#define func_80379690_Cam func_80379690_Cam__func_80379690_2fa4672d
-#define func_80379690_CamB func_80379690_CamB__func_80379690_2fa4672d
-#define func_80379690_Pos func_80379690_Pos__func_80379690_2fa4672d
-#define func_80379690_StructA func_80379690_StructA__func_80379690_2fa4672d
-#define func_80379690_StructB func_80379690_StructB__func_80379690_2fa4672d
-#undef OBJ
-#undef GB
-#undef CAMA
-#undef CAMB
-#undef D_80130E34
-#undef D_801BBBF0
-#undef D_80379690
-#undef D_80388994
-#undef D_803894F8
-#undef D_8038A910
-#undef dobjDestroy
-#undef camera_delete
-#undef itemHighlightDestroy
-#undef func_803790F0_Struct2
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
-#undef func_80379690_Cam
-#undef func_80379690_CamB
-#undef func_80379690_Pos
-#undef func_80379690_StructA
-#undef func_80379690_StructB
-#define CAMA (*(func_80379690_Cam **)(GB + 0xE0))
-#define CAMB (*(func_80379690_CamB **)(GB + 0xE8))
-#define D_80130E34 D_80130E34__func_80379690
-#define D_801BBBF0 D_801BBBF0__func_80379690
-#define D_80379690 D_80379690__func_80379690
-#define D_80388994 D_80388994__func_80379690
-#define D_803894F8 D_803894F8__func_80379690
-#define D_8038A910 D_8038A910__func_80379690
-#define GB ((u8 *)&D_801BBBF0)
-#define OBJ ((func_80379690_StructA *)D_8038A910)
-#define dobjDestroy dobjDestroy__func_80379690
-#define camera_delete camera_delete__func_80379690
-#define itemHighlightDestroy itemHighlightDestroy__func_80379690
-#define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690
-#define func_80379190_Globals func_80379190_Globals__func_80379690
-#define func_803794DC_StructA func_803794DC_StructA__func_80379690
-#define func_803794DC_StructB func_803794DC_StructB__func_80379690
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
+#define dobjDestroy dobjDestroy__itemGetPopupMain_2fa4672d
+#define camera_delete camera_delete__itemGetPopupMain_2fa4672d
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain_2fa4672d
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain_2fa4672d
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain_2fa4672d
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_Cam itemGetPopupMain_Cam__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_CamB itemGetPopupMain_CamB__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_Pos itemGetPopupMain_Pos__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_StructA itemGetPopupMain_StructA__itemGetPopupMain_2fa4672d
+#define itemGetPopupMain_StructB itemGetPopupMain_StructB__itemGetPopupMain_2fa4672d
 #undef OBJ
 #undef GB
 #undef CAMA
@@ -1940,10 +1901,49 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef dobjDestroy
 #undef camera_delete
 #undef itemHighlightDestroy
-#undef func_803790F0_Struct2
-#undef func_80379190_Globals
-#undef func_803794DC_StructA
-#undef func_803794DC_StructB
+#undef playerItemWaitMotion_Struct2
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
+#undef itemGetPopupMain_Cam
+#undef itemGetPopupMain_CamB
+#undef itemGetPopupMain_Pos
+#undef itemGetPopupMain_StructA
+#undef itemGetPopupMain_StructB
+#define CAMA (*(itemGetPopupMain_Cam **)(GB + 0xE0))
+#define CAMB (*(itemGetPopupMain_CamB **)(GB + 0xE8))
+#define D_80130E34 D_80130E34__itemGetPopupMain
+#define D_801BBBF0 D_801BBBF0__itemGetPopupMain
+#define D_80379690 D_80379690__itemGetPopupMain
+#define D_80388994 D_80388994__itemGetPopupMain
+#define D_803894F8 D_803894F8__itemGetPopupMain
+#define D_8038A910 D_8038A910__itemGetPopupMain
+#define GB ((u8 *)&D_801BBBF0)
+#define OBJ ((itemGetPopupMain_StructA *)D_8038A910)
+#define dobjDestroy dobjDestroy__itemGetPopupMain
+#define camera_delete camera_delete__itemGetPopupMain
+#define itemHighlightDestroy itemHighlightDestroy__itemGetPopupMain
+#define playerItemWaitMotion_Struct2 playerItemWaitMotion_Struct2__itemGetPopupMain
+#define playerItemEnd_Globals playerItemEnd_Globals__itemGetPopupMain
+#define itemGetPopupInit_StructA itemGetPopupInit_StructA__itemGetPopupMain
+#define itemGetPopupInit_StructB itemGetPopupInit_StructB__itemGetPopupMain
+#undef OBJ
+#undef GB
+#undef CAMA
+#undef CAMB
+#undef D_80130E34
+#undef D_801BBBF0
+#undef D_80379690
+#undef D_80388994
+#undef D_803894F8
+#undef D_8038A910
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
+#undef playerItemWaitMotion_Struct2
+#undef playerItemEnd_Globals
+#undef itemGetPopupInit_StructA
+#undef itemGetPopupInit_StructB
 
 
 
@@ -1953,10 +1953,10 @@ void func_80379690(s32 arg0, s32 arg1) {
 
 
 
-/* hh-owned-pool func_8037890C 803894FC 80389500 */
-/* hh-owned-pool func_80378CD8 80389500 80389510 */
-/* hh-owned-pool func_803794DC 80389510 80389514 */
-/* hh-owned-pool func_80379690 80389518 80389528 */
+/* hh-owned-pool playerItemTake 803894FC 80389500 */
+/* hh-owned-pool playerItemShowIcon 80389500 80389510 */
+/* hh-owned-pool itemGetPopupInit 80389510 80389514 */
+/* hh-owned-pool itemGetPopupMain 80389518 80389528 */
 
 /* hh-layout-unit file056/80378340 */
-/* hh-placed-function func_80379690 */
+/* hh-placed-function itemGetPopupMain */

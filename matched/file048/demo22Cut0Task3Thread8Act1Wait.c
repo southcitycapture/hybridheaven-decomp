@@ -27,7 +27,7 @@ s32 demo22Cut0Task3Thread8Act1Wait(s32 arg0, s32 arg1) {
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk30->unk4 = 0.0f;
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk30->unk8 = 13.0f;
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk30->unkC = 46.7000008f;
-        func_801C1000(3, 8);
+        demoFrameTimerStart(3, 8);
         func_801E67BC();
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk22 = 1;
         return 2;

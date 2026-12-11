@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_80376D10(void);
+extern s32 battleLevelCapByDifficulty(void);
 extern u8 D_8017DC44[];
 extern u8 D_8017DC4A[];
 extern u8 D_8017DC92[];
@@ -53,7 +53,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
                     val = val - *(u16 *)var_sp34;
                 }
             } else {
-                if (func_80376D10() > (end + count)) {
+                if (battleLevelCapByDifficulty() > (end + count)) {
                     val += *(u16 *)var_sp34;
                     var_sp34 += 2;
                 }

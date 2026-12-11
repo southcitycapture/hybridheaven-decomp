@@ -155,7 +155,7 @@ struct battleFighterDefenceFace_Struct {
     u8 pad3[0x392 - 0x2FA];
     u8 unk392;
 };
-void func_80221CA0(s32 arg0);
+void battleFighterPickGuard(s32 arg0);
 void battleFighterGuard(s32 arg0, s32 arg1);
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
 extern void *func_802256E4(s32, s32, s32);
@@ -188,7 +188,7 @@ void battleFighterStartGuard(s32 arg0, s32 arg1) {
         func_802256E4(&sp2C, arg0, 0);
         result = func_80011140(arg1, sp3C, sp2C, 3);
         if (result != 0) {
-            func_80221CA0(arg0);
+            battleFighterPickGuard(arg0);
             gobjSetMidProc(arg0, battleFighterGuard);
         }
     }

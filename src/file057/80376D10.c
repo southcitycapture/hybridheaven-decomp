@@ -3,7 +3,7 @@
 
 extern u8 D_801BBC0D;
 
-s32 func_80376D10(void) {
+s32 battleLevelCapByDifficulty(void) {
     if (D_801BBC0D == 0) {
         return 0x4F;
     }
@@ -13,19 +13,19 @@ s32 func_80376D10(void) {
     return 0x63;
 }
 
-#define gPlayerParams gPlayerParams__func_80376D48
-#define D_801BBBF0 D_801BBBF0__func_80376D48
-#define D_801BC3D8 D_801BC3D8__func_80376D48
-#define D_801BC3E0 D_801BC3E0__func_80376D48
-#define D_801BC42A D_801BC42A__func_80376D48
-#define D_801BC430 D_801BC430__func_80376D48
-#define D_801BC432 D_801BC432__func_80376D48
-#define D_801BC434 D_801BC434__func_80376D48
-#define D_801BC70C D_801BC70C__func_80376D48
-#define D_80388410 D_80388410__func_80376D48
-#define func_80376D10 func_80376D10__func_80376D48
-#define func_8037865C_Struct func_8037865C_Struct__func_80376D48
-struct func_8037865C_Struct {
+#define gPlayerParams gPlayerParams__battleAwardWinStatExp
+#define D_801BBBF0 D_801BBBF0__battleAwardWinStatExp
+#define D_801BC3D8 D_801BC3D8__battleAwardWinStatExp
+#define D_801BC3E0 D_801BC3E0__battleAwardWinStatExp
+#define D_801BC42A D_801BC42A__battleAwardWinStatExp
+#define D_801BC430 D_801BC430__battleAwardWinStatExp
+#define D_801BC432 D_801BC432__battleAwardWinStatExp
+#define D_801BC434 D_801BC434__battleAwardWinStatExp
+#define D_801BC70C D_801BC70C__battleAwardWinStatExp
+#define D_80388410 D_80388410__battleAwardWinStatExp
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__battleAwardWinStatExp
+#define battleRaisePlayerLevel_Struct battleRaisePlayerLevel_Struct__battleAwardWinStatExp
+struct battleRaisePlayerLevel_Struct {
     u8 pad4[4];
     u8 unk4;
     u8 pad5[5];
@@ -38,14 +38,14 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct gPlayerParams;
+extern struct battleRaisePlayerLevel_Struct gPlayerParams;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC3D8[];
 extern u8 D_80388410[];
-s32 func_80376D10(void);
+s32 battleLevelCapByDifficulty(void);
 
 
-struct func_80376D48_Player {
+struct battleAwardWinStatExp_Player {
     u16 unk0;
     u16 unk2;
     u8 unk4;
@@ -71,7 +71,7 @@ struct func_80376D48_Player {
     u8 unk55;
 };
 
-struct func_80376D48_Stats {
+struct battleAwardWinStatExp_Stats {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -80,24 +80,24 @@ struct func_80376D48_Stats {
     u16 unkA;
 };
 
-extern struct func_80376D48_Stats *D_801BC70C;
+extern struct battleAwardWinStatExp_Stats *D_801BC70C;
 extern s16 D_801BC3E0;
 extern u16 D_801BC42A;
 extern u16 D_801BC430;
 extern u16 D_801BC432;
 extern u16 D_801BC434;
 
-struct func_80376D48_Global {
+struct battleAwardWinStatExp_Global {
     u8 pad0[0x44C];
     s16 unk44C;
     s16 unk44E;
     u8 pad450[0x398];
     s16 unk7E8;
     u8 pad7EA[0x332];
-    struct func_80376D48_Stats *unkB1C;
+    struct battleAwardWinStatExp_Stats *unkB1C;
 };
 
-struct func_80376D48_Battle {
+struct battleAwardWinStatExp_Battle {
     u8 pad0[8];
     s16 unk8;
     u8 padA[0x48];
@@ -107,10 +107,10 @@ struct func_80376D48_Battle {
     u16 unk5A;
     u16 unk5C;
     u8 pad5E[0x2D6];
-    struct func_80376D48_Stats *unk334;
+    struct battleAwardWinStatExp_Stats *unk334;
 };
 
-struct func_80376D48_Tables {
+struct battleAwardWinStatExp_Tables {
     u16 unk0[99];
     u16 unkC6[99];
     u16 unk18C[99];
@@ -125,12 +125,12 @@ struct func_80376D48_Tables {
     u16 unk882[99];
 };
 
-#define P (*(struct func_80376D48_Player *)&gPlayerParams)
-#define G (*(struct func_80376D48_Global *)D_801BBBF0)
-#define B (*(struct func_80376D48_Battle *)D_801BC3D8)
-#define T (*(struct func_80376D48_Tables *)D_80388410)
+#define P (*(struct battleAwardWinStatExp_Player *)&gPlayerParams)
+#define G (*(struct battleAwardWinStatExp_Global *)D_801BBBF0)
+#define B (*(struct battleAwardWinStatExp_Battle *)D_801BC3D8)
+#define T (*(struct battleAwardWinStatExp_Tables *)D_80388410)
 
-u8 func_80376D48(void) {
+u8 battleAwardWinStatExp(void) {
     u8 result;
     u16 gain;
     s32 initialGain;
@@ -148,7 +148,7 @@ u8 func_80376D48(void) {
     }
     sum = initialGain + P.unk6;
     P.unk6 = sum;
-    while (P.unk6 >= T.unk630[P.unk4] && P.unk4 < func_80376D10()) {
+    while (P.unk6 >= T.unk630[P.unk4] && P.unk4 < battleLevelCapByDifficulty()) {
         result = 1;
         if (T.unk6F6[P.unk4] == 0) {
             gain = 1;
@@ -175,7 +175,7 @@ u8 func_80376D48(void) {
     }
     sum = P.unkC + experienceGain;
     P.unkC = sum;
-    while (P.unkC >= T.unk7BC[P.unkA] && P.unkA < func_80376D10()) {
+    while (P.unkC >= T.unk7BC[P.unkA] && P.unkA < battleLevelCapByDifficulty()) {
         if (T.unk7BC[P.unkA] == 0) {
             gain = 1;
         } else {
@@ -198,7 +198,7 @@ u8 func_80376D48(void) {
     }
     sum = P.unk4A + experienceGain;
     P.unk4A = sum;
-    while (P.unk4A >= T.unk0[P.unk52] && P.unk52 < func_80376D10()) {
+    while (P.unk4A >= T.unk0[P.unk52] && P.unk52 < battleLevelCapByDifficulty()) {
         if (T.unkC6[P.unk52] == 0) {
             gain = 1;
         } else {
@@ -221,7 +221,7 @@ u8 func_80376D48(void) {
     }
     sum = P.unk4C + experienceGain;
     P.unk4C = sum;
-    while (P.unk4C >= T.unk18C[P.unk53] && P.unk53 < func_80376D10()) {
+    while (P.unk4C >= T.unk18C[P.unk53] && P.unk53 < battleLevelCapByDifficulty()) {
         if (T.unk252[P.unk53] == 0) {
             gain = 1;
         } else {
@@ -244,7 +244,7 @@ u8 func_80376D48(void) {
     }
     sum = P.unk50 + experienceGain;
     P.unk50 = sum;
-    while (P.unk50 >= T.unk4A4[P.unk55] && P.unk55 < func_80376D10()) {
+    while (P.unk50 >= T.unk4A4[P.unk55] && P.unk55 < battleLevelCapByDifficulty()) {
         if (T.unk56A[P.unk55] == 0) {
             gain = 1;
         } else {
@@ -267,7 +267,7 @@ u8 func_80376D48(void) {
     }
     sum = P.unk4E + experienceGain;
     P.unk4E = sum;
-    while (P.unk4E >= T.unk318[P.unk54] && P.unk54 < func_80376D10()) {
+    while (P.unk4E >= T.unk318[P.unk54] && P.unk54 < battleLevelCapByDifficulty()) {
         if (T.unk3DE[P.unk54] == 0) {
             gain = 1;
         } else {
@@ -296,8 +296,8 @@ u8 func_80376D48(void) {
 #undef D_801BC434
 #undef D_801BC70C
 #undef D_80388410
-#undef func_80376D10
-#undef func_8037865C_Struct
+#undef battleLevelCapByDifficulty
+#undef battleRaisePlayerLevel_Struct
 
 #define D_801BBBF0 D_801BBBF0__func_8037797C
 #define D_801BC03C D_801BC03C__func_8037797C
@@ -309,12 +309,12 @@ u8 func_80376D48(void) {
 #define D_80388FA8 D_80388FA8__func_8037797C
 #define D_8038906E D_8038906E__func_8037797C
 #define D_80389134 D_80389134__func_8037797C
-#define func_80376D10 func_80376D10__func_8037797C
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_8037797C
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-u16 func_80376D10();
+u16 battleLevelCapByDifficulty();
 
 extern u8 D_80240730[];
 extern u16 D_80388D56[];
@@ -376,7 +376,7 @@ struct func_8037797C_StructStats {
 #undef D_80389134
 #undef HALF
 #undef STATS
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 #define D_801BBBF0 D_801BBBF0__func_8037797C_83c0ae83
 #define D_801BC03C D_801BC03C__func_8037797C_83c0ae83
 #define D_801BC3D8 D_801BC3D8__func_8037797C_83c0ae83
@@ -387,7 +387,7 @@ struct func_8037797C_StructStats {
 #define D_80388FA8 D_80388FA8__func_8037797C_83c0ae83
 #define D_8038906E D_8038906E__func_8037797C_83c0ae83
 #define D_80389134 D_80389134__func_8037797C_83c0ae83
-#define func_80376D10 func_80376D10__func_8037797C_83c0ae83
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_8037797C_83c0ae83
 #define func_8037797C_StructActor func_8037797C_StructActor__func_8037797C_83c0ae83
 #define func_8037797C_StructItem func_8037797C_StructItem__func_8037797C_83c0ae83
 #define func_8037797C_StructResult func_8037797C_StructResult__func_8037797C_83c0ae83
@@ -397,7 +397,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-u16 func_80376D10();
+u16 battleLevelCapByDifficulty();
 
 extern u8 D_80240730[];
 extern u16 D_80388D56[];
@@ -492,7 +492,7 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
         }
     }
     level = (*argp)->level;
-    if (exp[0] >= D_80388D56[level[0]] && level[0] < func_80376D10() + 1) {
+    if (exp[0] >= D_80388D56[level[0]] && level[0] < battleLevelCapByDifficulty() + 1) {
         result.value = 1;
         level[0]++;
         if (base == D_801BBBF0) {
@@ -502,7 +502,7 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
         goto check1;
     }
 check1:
-    if (exp[1] >= D_80388E1C[level[1]] && !((*argp)->locked & 0x2) && level[1] < func_80376D10() + 1) {
+    if (exp[1] >= D_80388E1C[level[1]] && !((*argp)->locked & 0x2) && level[1] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x2;
         level[1]++;
         if (base == D_801BBBF0) {
@@ -512,7 +512,7 @@ check1:
         goto check2;
     }
 check2:
-    if (exp[2] >= D_80388EE2[level[2]] && !((*argp)->locked & 0x4) && level[2] < func_80376D10() + 1) {
+    if (exp[2] >= D_80388EE2[level[2]] && !((*argp)->locked & 0x4) && level[2] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x4;
         level[2]++;
         if (base == D_801BBBF0) {
@@ -522,7 +522,7 @@ check2:
         goto check3;
     }
 check3:
-    if (exp[3] >= D_80388FA8[level[3]] && !((*argp)->locked & 0x8) && level[3] < func_80376D10() + 1) {
+    if (exp[3] >= D_80388FA8[level[3]] && !((*argp)->locked & 0x8) && level[3] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x8;
         level[3]++;
         if (base == D_801BBBF0) {
@@ -532,7 +532,7 @@ check3:
         goto check4;
     }
 check4:
-    if (exp[4] >= D_8038906E[level[4]] && !((*argp)->locked & 0x10) && level[4] < func_80376D10() + 1) {
+    if (exp[4] >= D_8038906E[level[4]] && !((*argp)->locked & 0x10) && level[4] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x10;
         level[4]++;
         if (base == D_801BBBF0) {
@@ -543,7 +543,7 @@ check4:
     }
 check5:
     if (exp[5] >= D_80389134[level[5]] && !((*argp)->locked & 0x20)) {
-        s32 maximum = func_80376D10() + 1;
+        s32 maximum = battleLevelCapByDifficulty() + 1;
         if (level[5] < maximum) {
             result.value |= 0x20;
             level[5]++;
@@ -568,7 +568,7 @@ check5:
 #undef D_80388FA8
 #undef D_8038906E
 #undef D_80389134
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 #undef func_8037797C_StructActor
 #undef func_8037797C_StructItem
 #undef func_8037797C_StructResult
@@ -586,7 +586,7 @@ check5:
 #define D_80389134 D_80389134__func_8037797C
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define STATS ((struct func_8037797C_StructStats *)D_80240730)
-#define func_80376D10 func_80376D10__func_8037797C
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_8037797C
 #undef STATS
 #undef BYTE
 #undef HALF
@@ -601,25 +601,25 @@ check5:
 #undef D_80388FA8
 #undef D_8038906E
 #undef D_80389134
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 
-#define D_801BBBF0 D_801BBBF0__func_80378020
-#define D_801BC03C D_801BC03C__func_80378020
-#define D_801BC3D8 D_801BC3D8__func_80378020
-#define D_80240730 D_80240730__func_80378020
-#define D_803891FA D_803891FA__func_80378020
-#define D_803892C0 D_803892C0__func_80378020
-#define D_80389386 D_80389386__func_80378020
-#define D_8038944C D_8038944C__func_80378020
-#define D_80389512 D_80389512__func_80378020
-#define D_803895D8 D_803895D8__func_80378020
-#define func_80376D10 func_80376D10__func_80378020
+#define D_801BBBF0 D_801BBBF0__battleGainDefensePartExp
+#define D_801BC03C D_801BC03C__battleGainDefensePartExp
+#define D_801BC3D8 D_801BC3D8__battleGainDefensePartExp
+#define D_80240730 D_80240730__battleGainDefensePartExp
+#define D_803891FA D_803891FA__battleGainDefensePartExp
+#define D_803892C0 D_803892C0__battleGainDefensePartExp
+#define D_80389386 D_80389386__battleGainDefensePartExp
+#define D_8038944C D_8038944C__battleGainDefensePartExp
+#define D_80389512 D_80389512__battleGainDefensePartExp
+#define D_803895D8 D_803895D8__battleGainDefensePartExp
+#define battleLevelCapByDifficulty battleLevelCapByDifficulty__battleGainDefensePartExp
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_80378020_Struct {
+struct battleGainDefensePartExp_Struct {
     u8 pad0[0x76];
     u16 unk76;
     u16 unk78;
@@ -652,11 +652,11 @@ extern u16 D_80389386[];
 extern u16 D_8038944C[];
 extern u16 D_80389512[];
 extern u16 D_803895D8[];
-u16 func_80376D10();
+u16 battleLevelCapByDifficulty();
 
-u8 func_80378020(void) {
-    struct func_80378020_Struct *self;
-    struct func_80378020_Struct *other;
+u8 battleGainDefensePartExp(void) {
+    struct battleGainDefensePartExp_Struct *self;
+    struct battleGainDefensePartExp_Struct *other;
     s32 limit;
     u8 result;
     u8 flag;
@@ -679,14 +679,14 @@ u8 func_80378020(void) {
     t4 = 0;
     result = 0;
     if (D_801BBBF0[0x1030] == 0) {
-        self = (struct func_80378020_Struct *)&D_801BC03C;
+        self = (struct battleGainDefensePartExp_Struct *)&D_801BC03C;
     } else {
-        self = (struct func_80378020_Struct *)&D_801BC3D8;
+        self = (struct battleGainDefensePartExp_Struct *)&D_801BC3D8;
     }
     if (D_801BBBF0[0x1030] == 0) {
-        other = (struct func_80378020_Struct *)&D_801BC3D8;
+        other = (struct battleGainDefensePartExp_Struct *)&D_801BC3D8;
     } else {
-        other = (struct func_80378020_Struct *)&D_801BC03C;
+        other = (struct battleGainDefensePartExp_Struct *)&D_801BC03C;
     }
     if (*(u16 *)&D_801BBBF0[0x2C] == 10) {
         return 0;
@@ -762,7 +762,7 @@ u8 func_80378020(void) {
     if (points[3] < 0xFFFD) { points[3] = points[3] + t2; }
     if (points[4] < 0xFFFD) { points[4] = points[4] + t3; }
     if (points[5] < 0xFFFD) { points[5] = points[5] + t4; }
-    if (points[0] >= D_803891FA[levels[0]] && levels[0] < func_80376D10() + 1) {
+    if (points[0] >= D_803891FA[levels[0]] && levels[0] < battleLevelCapByDifficulty() + 1) {
         {
             result = 1;
             levels[0]++;
@@ -770,7 +770,7 @@ u8 func_80378020(void) {
             D_80240730[0x22]++;
         }
     } else { skip0:; }
-    if (points[1]>= D_803892C0[levels[1]] && levels[1] < func_80376D10() + 1) {
+    if (points[1]>= D_803892C0[levels[1]] && levels[1] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 2;
             levels[1]++;
@@ -778,7 +778,7 @@ u8 func_80378020(void) {
             D_80240730[0x22]++;
         }
     } else { skip1:; }
-    if (points[2]>= D_80389386[levels[2]] && levels[2] < func_80376D10() + 1) {
+    if (points[2]>= D_80389386[levels[2]] && levels[2] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 4;
             levels[2]++;
@@ -786,7 +786,7 @@ u8 func_80378020(void) {
             D_80240730[0x22]++;
         }
     } else { skip2:; }
-    if (points[3]>= D_8038944C[levels[3]] && levels[3] < func_80376D10() + 1) {
+    if (points[3]>= D_8038944C[levels[3]] && levels[3] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 8;
             levels[3]++;
@@ -794,7 +794,7 @@ u8 func_80378020(void) {
             D_80240730[0x22]++;
         }
     } else { skip3:; }
-    if (points[4]>= D_80389512[levels[4]] && levels[4] < func_80376D10() + 1) {
+    if (points[4]>= D_80389512[levels[4]] && levels[4] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 0x10;
             levels[4]++;
@@ -803,7 +803,7 @@ u8 func_80378020(void) {
         }
     } else { skip4:; }
     if (points[5]>= D_803895D8[levels[5]]) {
-        limit = func_80376D10(points, levels) + 1;
+        limit = battleLevelCapByDifficulty(points, levels) + 1;
         if (levels[5] < limit) {
             result |= 0x20;
             levels[5]++;
@@ -823,10 +823,10 @@ u8 func_80378020(void) {
 #undef D_8038944C
 #undef D_80389512
 #undef D_803895D8
-#undef func_80376D10
+#undef battleLevelCapByDifficulty
 
 
-struct func_8037865C_Struct {
+struct battleRaisePlayerLevel_Struct {
     u8 pad4[4];
     u8 unk4;
     u8 pad5[5];
@@ -839,9 +839,9 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct gPlayerParams;
+extern struct battleRaisePlayerLevel_Struct gPlayerParams;
 
-void func_8037865C(void) {
+void battleRaisePlayerLevel(void) {
     u8 v;
 
     v = (u32) ((f64) ((f32) (gPlayerParams.unkA + gPlayerParams.unk52 + gPlayerParams.unk53 + gPlayerParams.unk54 + gPlayerParams.unk55 + gPlayerParams.unk4 + 6) / 6.0f) + 0.5);
@@ -850,23 +850,23 @@ void func_8037865C(void) {
     }
 }
 
-#define D_801BBBF0 D_801BBBF0__func_80378764
-#define D_801BC03C D_801BC03C__func_80378764
-#define D_80240730 D_80240730__func_80378764
+#define D_801BBBF0 D_801BBBF0__battleLearnOpponentTechnique
+#define D_801BC03C D_801BC03C__battleLearnOpponentTechnique
+#define D_80240730 D_80240730__battleLearnOpponentTechnique
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 
 
 extern u8 D_80240730[];
 
-typedef struct func_80378764_StructEnt {
+typedef struct battleLearnOpponentTechnique_StructEnt {
     u8 unk0;
     u8 pad1;
     s16 unk2;
     u8 pad4[2];
-} func_80378764_StructEnt;
+} battleLearnOpponentTechnique_StructEnt;
 
-typedef struct func_80378764_StructObj {
+typedef struct battleLearnOpponentTechnique_StructObj {
     u8 pad0[0xA];
     u8 unkA;
     u8 pad1[3];
@@ -874,9 +874,9 @@ typedef struct func_80378764_StructObj {
     u8 pad2[5];
     u8 unk14;
     u8 pad3[7];
-} func_80378764_StructObj;
+} battleLearnOpponentTechnique_StructObj;
 
-typedef struct func_80378764_Struct {
+typedef struct battleLearnOpponentTechnique_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0x26];
@@ -890,19 +890,19 @@ typedef struct func_80378764_Struct {
     u8 pad7D5[2];
     u8 unk7D7;
     u8 pad7D8[0x2E4];
-    func_80378764_StructObj *unkABC;
+    battleLearnOpponentTechnique_StructObj *unkABC;
     u8 padAC0[0x570];
     u8 unk1030;
-} func_80378764_Struct;
+} battleLearnOpponentTechnique_Struct;
 
-#define g ((func_80378764_Struct *)D_801BBBF0)
-#define ENT(i) ((func_80378764_StructEnt *)((u8 *)tab + (i) * sizeof(func_80378764_StructEnt)))
+#define g ((battleLearnOpponentTechnique_Struct *)D_801BBBF0)
+#define ENT(i) ((battleLearnOpponentTechnique_StructEnt *)((u8 *)tab + (i) * sizeof(battleLearnOpponentTechnique_StructEnt)))
 
-s32 func_80378764(void) {
-    func_80378764_StructEnt *tab = (func_80378764_StructEnt *)((u8 *)&D_801BC03C + 0xA8);
-    func_80378764_StructObj *p = g->unkABC;
+s32 battleLearnOpponentTechnique(void) {
+    battleLearnOpponentTechnique_StructEnt *tab = (battleLearnOpponentTechnique_StructEnt *)((u8 *)&D_801BC03C + 0xA8);
+    battleLearnOpponentTechnique_StructObj *p = g->unkABC;
     s32 a0;
-    func_80378764_StructEnt *e;
+    battleLearnOpponentTechnique_StructEnt *e;
     s32 lo;
     u32 lv;
     s32 sum;
@@ -978,19 +978,19 @@ s32 func_80378764(void) {
 typedef struct {
     u8 pad[0xAA];
     Vec3s e[77];
-} func_803789B0_Struct;
+} battleTechSkillGrowthAllowed_Struct;
 
-#define func_803789B0_Struct func_803789B0_Struct__func_803789B0
+#define battleTechSkillGrowthAllowed_Struct battleTechSkillGrowthAllowed_Struct__battleTechSkillGrowthAllowed
 
 
 
 typedef struct {
     u8 pad[0xAA];
     Vec3s e[77];
-} func_803789B0_Struct;
+} battleTechSkillGrowthAllowed_Struct;
 
-s32 func_803789B0(void *arg0, u8 arg1) {
-    func_803789B0_Struct *p = arg0;
+s32 battleTechSkillGrowthAllowed(void *arg0, u8 arg1) {
+    battleTechSkillGrowthAllowed_Struct *p = arg0;
     u16 s0, s1, s2;
     u16 i;
 
@@ -1014,40 +1014,40 @@ s32 func_803789B0(void *arg0, u8 arg1) {
     }
     return 1;
 }
-#undef func_803789B0_Struct
+#undef battleTechSkillGrowthAllowed_Struct
 
 extern u8 D_801840E8[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-struct func_80378B48_Ent {
+struct battleGrowTechSkillOnUse_Ent {
     s16 a;
     u8 b;
     u8 c;
     u8 d;
     u8 e;
 };
-struct func_80378B48_Struct {
+struct battleGrowTechSkillOnUse_Struct {
     u8 pad0[0xAA];
-    struct func_80378B48_Ent ent[1];
+    struct battleGrowTechSkillOnUse_Ent ent[1];
 };
 
-void func_80378B48(void) {
-    struct func_80378B48_Struct *p;
+void battleGrowTechSkillOnUse(void) {
+    struct battleGrowTechSkillOnUse_Struct *p;
     u8 *P;
     u8 i;
 
     if (D_801BBBF0[0x1030] == 0) {
-        p = (struct func_80378B48_Struct *)&D_801BC03C;
+        p = (struct battleGrowTechSkillOnUse_Struct *)&D_801BC03C;
     } else {
-        p = (struct func_80378B48_Struct *)&D_801BC3D8;
+        p = (struct battleGrowTechSkillOnUse_Struct *)&D_801BC3D8;
     }
     P = (u8 *)p;
     if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB && *(u16 *)(D_801BBBF0 + 0x2C) != 0xF) {
         i = P[0x2D9];
         if (p->ent[i].a < 0xFF) {
-            if (func_803789B0(p, i)) {
+            if (battleTechSkillGrowthAllowed(p, i)) {
                 if (P == D_801BBBF0 + 0x7E8) {
                     p->ent[P[0x2D9]].a++;
                 } else if (P[0x2D9] >= 0x52) {
@@ -1071,30 +1071,30 @@ void func_80378B48(void) {
     }
 }
 
-#define D_801BC03C D_801BC03C__func_80378CF0
-#define D_801BC3D8 D_801BC3D8__func_80378CF0
+#define D_801BC03C D_801BC03C__battleSavedTechSkillAddHalf
+#define D_801BC3D8 D_801BC3D8__battleSavedTechSkillAddHalf
 
-struct func_80378CF0_Struct {
+struct battleSavedTechSkillAddHalf_Struct {
     u8 pad[0x2D9];
     u8 unk2D9;
 };
 
-struct func_80378CF0_Entry {
+struct battleSavedTechSkillAddHalf_Entry {
     s16 unk0;
     s16 unk2;
     s16 unk4;
 };
 
-extern struct func_80378CF0_Struct D_801BC03C;
-extern struct func_80378CF0_Struct D_801BC3D8;
+extern struct battleSavedTechSkillAddHalf_Struct D_801BC03C;
+extern struct battleSavedTechSkillAddHalf_Struct D_801BC3D8;
 extern u8 D_801BCC20;
-extern struct func_80378CF0_Entry D_80183CE0[];
+extern struct battleSavedTechSkillAddHalf_Entry D_80183CE0[];
 
-void func_80378CF0(void) {
-    struct func_80378CF0_Struct *var_v0;
+void battleSavedTechSkillAddHalf(void) {
+    struct battleSavedTechSkillAddHalf_Struct *var_v0;
     u8 *temp_v1;
     s32 temp_a0;
-    struct func_80378CF0_Entry *temp_a1;
+    struct battleSavedTechSkillAddHalf_Entry *temp_a1;
     s16 temp_a2;
 
     if (D_801BCC20 == 0) {
@@ -1118,12 +1118,12 @@ void func_80378CF0(void) {
 #undef D_801BC03C
 #undef D_801BC3D8
 
-#define D_8017DC44 D_8017DC44__func_80378D84
-#define D_8017DC4A D_8017DC4A__func_80378D84
-#define D_8017DC92 D_8017DC92__func_80378D84
-#define D_8017DC93 D_8017DC93__func_80378D84
-#define D_8017DC94 D_8017DC94__func_80378D84
-#define D_8017DC95 D_8017DC95__func_80378D84
+#define D_8017DC44 D_8017DC44__battleGetStatLevelShown
+#define D_8017DC4A D_8017DC4A__battleGetStatLevelShown
+#define D_8017DC92 D_8017DC92__battleGetStatLevelShown
+#define D_8017DC93 D_8017DC93__battleGetStatLevelShown
+#define D_8017DC94 D_8017DC94__battleGetStatLevelShown
+#define D_8017DC95 D_8017DC95__battleGetStatLevelShown
 
 
 extern u8 D_8017DC44;
@@ -1133,7 +1133,7 @@ extern u8 D_8017DC93;
 extern u8 D_8017DC94;
 extern u8 D_8017DC95;
 
-u8 func_80378D84(u8 arg0) {
+u8 battleGetStatLevelShown(u8 arg0) {
     switch (arg0) {
     case 0:
         return D_8017DC44 + 1;
@@ -1158,11 +1158,11 @@ u8 func_80378D84(u8 arg0) {
 #undef D_8017DC94
 #undef D_8017DC95
 
-#define gPlayerParams gPlayerParams__func_80378E3C
-#define func_80376D48_Player func_80376D48_Player__func_80378E3C
-#define func_8037865C_Struct func_8037865C_Struct__func_80378E3C
-#define P (*(struct func_80376D48_Player *)&gPlayerParams)
-struct func_8037865C_Struct {
+#define gPlayerParams gPlayerParams__battleGetStatValue
+#define battleAwardWinStatExp_Player battleAwardWinStatExp_Player__battleGetStatValue
+#define battleRaisePlayerLevel_Struct battleRaisePlayerLevel_Struct__battleGetStatValue
+#define P (*(struct battleAwardWinStatExp_Player *)&gPlayerParams)
+struct battleRaisePlayerLevel_Struct {
     u8 pad4[4];
     u8 unk4;
     u8 pad5[5];
@@ -1175,8 +1175,8 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct gPlayerParams;
-struct func_80376D48_Player {
+extern struct battleRaisePlayerLevel_Struct gPlayerParams;
+struct battleAwardWinStatExp_Player {
     u16 unk0;
     u16 unk2;
     u8 unk4;
@@ -1201,10 +1201,10 @@ struct func_80376D48_Player {
     u8 unk54;
     u8 unk55;
 };
-#define P (*(struct func_80376D48_Player *)&gPlayerParams)
+#define P (*(struct battleAwardWinStatExp_Player *)&gPlayerParams)
 
 
-u16 func_80378E3C(s32 arg0) {
+u16 battleGetStatValue(s32 arg0) {
     s32 *p = &arg0;
     arg0 &= 0xFF;
     switch (arg0) {
@@ -1226,17 +1226,17 @@ u16 func_80378E3C(s32 arg0) {
 }
 #undef P
 #undef gPlayerParams
-#undef func_80376D48_Player
-#undef func_8037865C_Struct
+#undef battleAwardWinStatExp_Player
+#undef battleRaisePlayerLevel_Struct
 
 extern u8 D_80388410[];
 
-struct func_80378EBC_Struct {
+struct battleLevelFromStat52_Struct {
     u8 pad[0x52];
     u16 unk52;
 };
 
-s32 func_80378EBC(struct func_80378EBC_Struct *arg0) {
+s32 battleLevelFromStat52(struct battleLevelFromStat52_Struct *arg0) {
     struct {
         u16 value;
         u16 pad;
@@ -1246,7 +1246,7 @@ s32 func_80378EBC(struct func_80378EBC_Struct *arg0) {
     i = 0;
     total.value = 100;
     if (arg0->unk52 > 100) {
-        while (i < func_80376D10()) {
+        while (i < battleLevelCapByDifficulty()) {
             total.value += ((u16 *)(D_80388410 + 0x3DE))[i];
             i++;
             if (total.value >= arg0->unk52) {
@@ -1259,7 +1259,7 @@ s32 func_80378EBC(struct func_80378EBC_Struct *arg0) {
 
 
 
-void func_80378F64(u8 *arg0) {
+void battleSetAttackPartExpForLevel(u8 *arg0) {
     s32 temp_v0;
 
     temp_v0 = *(u16 *)(arg0 + 0x82);
@@ -1302,7 +1302,7 @@ void func_80378F64(u8 *arg0) {
 
 
 
-void func_80379054(u8 *arg0) {
+void battleLowerItemVulnerability(u8 *arg0) {
     u8 *var_v0;
     u8 temp_a1;
     u8 temp_v1;
@@ -1371,8 +1371,8 @@ void func_80379054(u8 *arg0) {
 
 
 
-/* hh-owned-pool func_80378D84 8038B96C 8038B984 */
-/* hh-owned-pool func_80378E3C 8038B984 8038B9A0 */
+/* hh-owned-pool battleGetStatLevelShown 8038B96C 8038B984 */
+/* hh-owned-pool battleGetStatValue 8038B984 8038B9A0 */
 
 
 /* Readonly diagnostics, formerly D_8038B850.s. */

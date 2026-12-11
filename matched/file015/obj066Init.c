@@ -28,8 +28,8 @@ typedef struct obj066Init_Arg0 {
 } obj066Init_Arg0;
 
 extern void gobjSetMidProc(void *, void *);
-void func_8024C2F4(s32 arg0, s32 arg1);
-void func_8024BDE8(void *arg0, void **arg1);
+void obj066Idle(s32 arg0, s32 arg1);
+void obj066WaitFlag7C(void *arg0, void **arg1);
 extern s32 func_80126CC0(void *, void *);
 extern u8 func_80126EAC[];
 typedef struct obj066Init_Struct4 {
@@ -49,7 +49,7 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x7D) != 0) {
-            gobjSetMidProc(arg0, func_8024C2F4);
+            gobjSetMidProc(arg0, obj066Idle);
             return;
         }
         sp = D_80164F40;
@@ -70,6 +70,6 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
         (*arg1)->unk22 = 0;
         arg0->unk3C = 0;
         D_801BC3D8[0x3BA] = 1;
-        gobjSetMidProc(arg0, func_8024BDE8);
+        gobjSetMidProc(arg0, obj066WaitFlag7C);
     }
 }

@@ -11,7 +11,7 @@ typedef struct camOperationClaim_Struct {
     u16 unk1DC;
 } camOperationClaim_Struct;
 extern camOperationClaim_Struct D_801BBBF0;
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32, s32, s32);
+extern void dbgPrintf(s32, s32, s32, void *, s32, s32, s32, s32);
 
 
 typedef struct cam_operation1_selfview_init_Struct {
@@ -30,11 +30,11 @@ extern f64 D_80189B40;
 #define A0 (*(s16 *)p0)
 #define A1 (*(s16 *)p1)
 void cam_operation1_selfview_init(void *p0, void *p1) {
-extern void func_8001DFFC();
+extern void dbgPrintf();
     f32 x, y;
     s16 t;
 
-    func_8001DFFC(8, 0x14, 0x6E, D_801895E0, H->unkA2, H->unkA4);
+    dbgPrintf(8, 0x14, 0x6E, D_801895E0, H->unkA2, H->unkA4);
     x = (ABS(H->unkA2) > 10) ? H->unkA2 : 0.0;
     y = (ABS(H->unkA4) > 10) ? (s32)(H->unkA4 * (u32)H->unk18) : 0.0;
     if (ABS(x) > ABS(y)) {

@@ -10,37 +10,37 @@ extern u32 *D_8008D5BC;
 typedef struct {
     u32 w0;
     u32 w1;
-} func_80007750_Gfx;
+} gfxSetColorImage_Gfx;
 
-void func_80007750(void) {
+void gfxSetColorImage(void) {
     extern s32 mainIsHiRes();
 
     {
-        func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC;
+        gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC;
         D_8008D5BC += 2;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }
     if (mainIsHiRes() != 0) {
         {
-            func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC;
+            gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC;
             D_8008D5BC += 2;
             _g->w0 = 0xED000000, _g->w1 = 0xA00780;
         }
         {
-            func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC;
+            gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC;
             D_8008D5BC += 2;
             _g->w0 = ((D_8008934A & 3) << 0x13) | 0xFF000000 | 0x27F;
             _g->w1 = (mainSchedGetBufferIndex(gMainSched) << 0x14) + 0x80000000 + (u32)D_80400000;
         }
     } else {
         {
-            func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC;
+            gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC;
             D_8008D5BC += 2;
             _g->w0 = 0xED000000, _g->w1 = 0x5003C0;
         }
         {
-            func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC;
+            gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC;
             D_8008D5BC += 2;
             _g->w0 = ((D_8008934A & 3) << 0x13) | 0xFF000000 | 0x13F;
             _g->w1 = (mainSchedGetBufferIndex(gMainSched) * 0x25800) + 0x80000000 + (u32)D_8038F800;
@@ -49,7 +49,7 @@ void func_80007750(void) {
 }
 
 
-struct func_800078AC_Struct {
+struct gfxFillScreen_Struct {
     u8 pad[0x92];
     u16 unk92;
     u16 unk94;
@@ -57,13 +57,13 @@ struct func_800078AC_Struct {
     u16 unk98;
 };
 
-extern struct func_800078AC_Struct D_800892B0;
+extern struct gfxFillScreen_Struct D_800892B0;
 
-void func_800078AC(s32 arg0, s32 arg1)
+void gfxFillScreen(s32 arg0, s32 arg1)
 {
   u32 *temp_v0;
   s32 temp_a2;
-  struct func_800078AC_Struct *src;
+  struct gfxFillScreen_Struct *src;
   temp_v0 = D_8008D5BC;
   D_8008D5BC = temp_v0 + 2;
  temp_v0[0] = 0xE3000A01; temp_v0[1] = 0x300000;
@@ -97,9 +97,9 @@ void func_800078AC(s32 arg0, s32 arg1)
 extern u8 D_700000[];
 extern u8 D_CE9C0[];
 
-#define CMD(a, b) { func_80007750_Gfx *_g = (func_80007750_Gfx *)D_8008D5BC; D_8008D5BC += 2; _g->w0 = (a); _g->w1 = (u32)(b); }
+#define CMD(a, b) { gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC; D_8008D5BC += 2; _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_800079B0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+void gfxClearZBuffer(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     CMD(0xE7000000, 0);
     CMD(0xE3000A01, 0x00300000);
     if (mainIsHiRes(arg0, arg1, arg2, arg3) != 0) {

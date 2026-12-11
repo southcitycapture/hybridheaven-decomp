@@ -24,14 +24,14 @@ struct demo22Cut0Task4Thread1Act1_Struct0 {
     struct demo22Cut0Task4Thread1Act1_Struct1 *unk8;
 };
 extern struct demo22Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
-extern void func_801C0D04(s32 a0, s32 a1);
-extern void func_8038D33C(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
+extern void demoTimerStart(s32 a0, s32 a1);
+extern void demoSoundPlayAt(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 
-extern u64 func_801C0F18(s32 a0, s32 a1);
+extern u64 demoTimerGetMicros(s32 a0, s32 a1);
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a0, s32 a1, f32 a2);
-extern void func_801C0EB0(s32 a0, s32 a1);
-extern s32 func_801D2C5C(s32 a0, s32 a1);
+extern s32 demoTimerElapsed(s32 a0, s32 a1, f32 a2);
+extern void demoTimerStop(s32 a0, s32 a1);
+extern s32 demo02Actor2FIsAtMotionFrame(s32 a0, s32 a1);
 extern f32 D_801EA0D0;
 extern f64 D_801EA5C0;
 extern f32 D_801EA5C8;
@@ -44,19 +44,19 @@ s32 demo22Cut0Task4Thread1Act4(s32 arg0, s32 arg1) {
     f32 k;
     f64 d;
 
-    d = func_80034C24(func_801C0F18(4, 1));
+    d = func_80034C24(demoTimerGetMicros(4, 1));
     t = (f32)(d / 1000000.0) / D_801EA0D0;
     k = D_801EA0D0;
     D_801DAB14->unk8->unk8->unk24->unk2C->unk4 = (-5.4000001f) + t * 1.60000014f;
     D_801DAB14->unk8->unk8->unk24->unk2C->unkC = t * -44.5f + 125.900002f;
-    if (func_801C0DE4(4, 1, k) != 0) {
-        func_801C0EB0(4, 1);
-        func_801C0D04(4, 1);
+    if (demoTimerElapsed(4, 1, k) != 0) {
+        demoTimerStop(4, 1);
+        demoTimerStart(4, 1);
         return 5;
     }
-    if (func_801D2C5C(0x0320001B, 0) != 0 || func_801D2C5C(0x0320001B, 0) != 0) {
+    if (demo02Actor2FIsAtMotionFrame(0x0320001B, 0) != 0 || demo02Actor2FIsAtMotionFrame(0x0320001B, 0) != 0) {
         struct demo22Cut0Task4Thread1Act1_Struct4 *p = D_801DAB14->unk8->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, *(s32 *)&p->unkC, 0x4A1, 1.20000005f, 1.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, *(s32 *)&p->unkC, 0x4A1, 1.20000005f, 1.0f);
     }
     return 4;
 }

@@ -27,23 +27,23 @@ struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
 };
 void demoCamSetEye(f32, f32, f32);
 
-extern void func_8038BEC8(f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetNear(f32);
+extern void demoCamSetFov(f32);
 extern f64 func_80034C24();
-extern u64 func_801C0B2C();
+extern u64 demoTimeGetMicros();
 
 #define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
 
 s32 demo00Cut3Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
     f64 t;
 
-    func_8038BEC8(5.0f);
-    func_8038BE98(33.2999992f);
+    demoCamSetNear(5.0f);
+    demoCamSetFov(33.2999992f);
     if (demoTimeElapsed(0x5D1420) != 0) {
         return 1;
     }
     if (demoTimeElapsed(0x2F4D60) != 0) {
-        t = (f64)(f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 3.1) / (6.1 - 3.1);
+        t = (f64)(f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 3.1) / (6.1 - 3.1);
         ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = LERP(t, 19.7, 16.1);
         ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = LERP(t, 4.2, 5.0);
         ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, 8.2, -6.5);

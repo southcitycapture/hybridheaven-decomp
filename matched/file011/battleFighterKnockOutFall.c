@@ -1,6 +1,6 @@
 #include "context.h"
 extern u16 func_80011590(s32);
-extern void func_803697AC(s32, s32, s32);
+extern void battleLandingThud(s32, s32, s32);
 extern void battleFighterDownWaitEnd();
 struct battleFighterKnockOutFall_Struct {
     u8 pad0[0x20];
@@ -25,9 +25,9 @@ void battleFighterKnockOutFall(s32 arg0, s32 arg1) {
     }
     if (((struct battleFighterStartCommand11_Struct *)&D_801BBBF0)->unk1031 != 0xF) {
         if (func_80011590((u16)(u32)(s0->unk24 * 6.0f)) == s0->unk20) {
-            func_803697AC(arg0, arg1, 0);
+            battleLandingThud(arg0, arg1, 0);
         } else if (func_80011590((u16)(u32)(s0->unk24 * 18.0f)) == s0->unk20) {
-            func_803697AC(arg0, arg1, 1);
+            battleLandingThud(arg0, arg1, 1);
         }
         if (func_80010550(arg1, (s32)s0) != 0) {
             ((struct battleFighterKnockOutFall_Flags *)s2)->unk30 = (u8)(((struct battleFighterKnockOutFall_Flags *)s2)->unk30 & 0xFFFE);

@@ -185,7 +185,7 @@ found:
 
 
 
-void func_8001F400(void) {
+void heapMallocTopPage(void) {
     D_80047940 = 0xFFF;
     heapMallocTop();
     D_80047940 = 7;
@@ -203,7 +203,7 @@ s32 func_8001F430(s32 arg0) {
 
 
 
-s32 func_8001F464(s32 arg0) {
+s32 heapMallocTopClear(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = heapMallocTop();
@@ -284,13 +284,13 @@ found:
 }
 
 
-extern s32 func_8001703C(s32 arg0);
+extern s32 resGetAddr(s32 arg0);
 
-s32 func_8001F5D0(s32 arg0) {
+s32 heapResFindAddr(s32 arg0) {
     s32 i;
 
     for (i = 0; i != 0x100; i++) {
-        if (func_8001703C(i) == arg0) {
+        if (resGetAddr(i) == arg0) {
             return i;
         }
     }
@@ -298,10 +298,10 @@ s32 func_8001F5D0(s32 arg0) {
 }
 
 
-#define gHeap gHeap__func_8001F630
-#define heapRepair heapRepair__func_8001F630
-#define heapRepair_Struct heapRepair_Struct__func_8001F630
-#define func_8001F5D0 func_8001F5D0__func_8001F630
+#define gHeap gHeap__heapCheckBlocks
+#define heapRepair heapRepair__heapCheckBlocks
+#define heapRepair_Struct heapRepair_Struct__heapCheckBlocks
+#define heapResFindAddr heapResFindAddr__heapCheckBlocks
 typedef struct heapRepair_Struct {
     s32 unk0;
     s32 unk4;
@@ -310,10 +310,10 @@ typedef struct heapRepair_Struct {
 } heapRepair_Struct;
 extern heapRepair_Struct gHeap;
 void heapRepair(heapRepair_Struct *arg0);
-s32 func_8001F5D0(s32 arg0);
+s32 heapResFindAddr(s32 arg0);
 
 
-void func_8001F630(heapRepair_Struct *head) {
+void heapCheckBlocks(heapRepair_Struct *head) {
     heapRepair_Struct *var_s0;
     heapRepair_Struct *temp_v0;
     s32 temp_a1;
@@ -331,7 +331,7 @@ void func_8001F630(heapRepair_Struct *head) {
                 head = gHeap.unk8;
                 temp_a1 = var_s0->unk0;
                 if ((var_s0 != head) && (var_s0 != gHeap.unkC)) {
-                    func_8001F5D0(temp_a1);
+                    heapResFindAddr(temp_a1);
                 }
             }
             var_s0 = var_s0->unkC;
@@ -341,5 +341,5 @@ void func_8001F630(heapRepair_Struct *head) {
 #undef gHeap
 #undef heapRepair
 #undef heapRepair_Struct
-#undef func_8001F5D0
+#undef heapResFindAddr
 

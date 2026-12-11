@@ -15,12 +15,12 @@ struct demo01Cut0Task3Thread6Act11_StructOuter {
     struct demo01Cut0Task3Thread6Act11_StructMid *unk18;
 };
 
-extern s32 func_801C2F4C(void);
+extern s32 demo01FallIsActive(void);
 s32 demo01Cut0Task3Thread6Act11(s32 arg0, s32 arg1) {
     f32 sp1C;
 
-    if (func_801C2F4C() != 0) {
-        func_801C2F60(&sp1C);
+    if (demo01FallIsActive() != 0) {
+        demo01FallGetOffset(&sp1C);
         ((struct demo01Cut0Task3Thread6Act11_StructOuter *)D_8038D8D0)->unk18->unk30->unk8 = sp1C + D_801F3CD4;
         return 0xB;
     }

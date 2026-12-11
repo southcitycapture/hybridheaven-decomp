@@ -3,7 +3,7 @@ s32 demoTimeElapsed(u64 time);
 
 s32 demo11Cut0Task3Thread1Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0) != 0) {
-        func_801C0D04(3, 1);
+        demoTimerStart(3, 1);
         return 2;
     }
     return 1;

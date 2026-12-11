@@ -1,11 +1,11 @@
 #include "context.h"
 
-void obj035FightStart(struct func_80246478_Obj *arg0, s32 arg1);
+void obj035FightStart(struct obj035Motion3_Obj *arg0, s32 arg1);
 extern u8 D_801BBF7C[];
 extern const u8 D_8024A618[];
 extern struct obj035Think_Table D_802484DC;
 
-void obj035IntroCamEnd(struct func_80246478_Obj *arg0, s32 arg1) {
+void obj035IntroCamEnd(struct obj035Motion3_Obj *arg0, s32 arg1) {
     void *sp5C;
     f32 sp50[3];
 

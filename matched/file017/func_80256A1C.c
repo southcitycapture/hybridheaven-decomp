@@ -7,11 +7,11 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D814(s32, s32, s32, f32, s32);
-struct func_80256BC4_StructArg0 {
+struct obj078ChildDWaitFlag139_StructArg0 {
     u8 pad0[0x90];
     u16 unk90;
 };
-struct func_80256BC4_StructInner {
+struct obj078ChildDWaitFlag139_StructInner {
     u8 pad0[0x1C];
     f32 unk1C;
     u8 pad1[0x2B];
@@ -20,11 +20,11 @@ struct func_80256BC4_StructInner {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_80256BC4_StructOuter {
+struct obj078ChildDWaitFlag139_StructOuter {
     u8 pad0[0x30];
-    struct func_80256BC4_StructInner *unk30;
+    struct obj078ChildDWaitFlag139_StructInner *unk30;
 };
-void func_80256BC4(struct func_80256BC4_StructArg0 *arg0, struct func_80256BC4_StructOuter **arg1);
+void obj078ChildDWaitFlag139(struct obj078ChildDWaitFlag139_StructArg0 *arg0, struct obj078ChildDWaitFlag139_StructOuter **arg1);
 
 typedef struct func_80256A1C_In {
     u8 pad0[4];
@@ -81,5 +81,5 @@ void func_80256A1C(func_80256A1C_A0 *arg0, func_80256A1C_Out **arg1) {
     (*arg1)->unk30->unk4D = 0x2C;
     (*arg1)->unk30->unk4E = 0xFF;
     arg0->unk90 = 0;
-    gobjSetMidProc(arg0, func_80256BC4);
+    gobjSetMidProc(arg0, obj078ChildDWaitFlag139);
 }

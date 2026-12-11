@@ -9,11 +9,11 @@ extern s32 func_80126CC0();
 extern s32 func_80133A24(u16);
 extern s32 func_801C3044();
 extern s32 func_801C3D20(f32, f32, f32);
-extern void *func_80241790(f32, f32, f32, u16, u16, u16, u16, u16);
+extern void *a05DemoCreateChild(f32, f32, f32, u16, u16, u16, u16, u16);
 extern u8 D_8017AF38[];
 extern const u8 D_8025CAF0[];
-#define func_80248E64 func_80248E64__decl
-extern u8 func_80248E64[];
+#define a05S08DemoPlayerAct4 a05S08DemoPlayerAct4__decl
+extern u8 a05S08DemoPlayerAct4[];
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -26,16 +26,16 @@ extern void func_801339D0();
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
-extern void func_80248CAC();
-extern void func_802490EC();
-extern void func_8024915C(s32 arg0, s32 arg1);
+extern void a05S08DemoCamLine14E();
+extern void a05S08DemoWaitBattle();
+extern void a05S08DemoIdle(s32 arg0, s32 arg1);
 
-#define func_80248CAC func_80248CAC__obj092Init
-#define func_8024915C func_8024915C__obj092Init
+#define a05S08DemoCamLine14E a05S08DemoCamLine14E__obj092Init
+#define a05S08DemoIdle a05S08DemoIdle__obj092Init
 
-struct func_802490EC_StructGlobal;
-extern struct func_802490EC_StructGlobal *D_8025DDD0;
-extern void func_8024915C(s32 arg0, s32 arg1);
+struct a05S08DemoWaitBattle_StructGlobal;
+extern struct a05S08DemoWaitBattle_StructGlobal *D_8025DDD0;
+extern void a05S08DemoIdle(s32 arg0, s32 arg1);
 
 typedef struct obj092Init_StructB {
     u8 pad0[0x30];
@@ -100,7 +100,7 @@ typedef struct obj092Init_StructG {
 extern obj092Init_StructG D_801BBBF0;
 typedef struct obj092Init_StructV { s32 w[4]; } obj092Init_StructV;
 extern obj092Init_StructV D_80164F40;
-extern void func_80248CAC();
+extern void a05S08DemoCamLine14E();
 
 void obj092Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
     obj092Init_StructV sp38;
@@ -155,16 +155,16 @@ void obj092Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = 20.0f;
         arg0->unkA8 = 470.0f;
-        *(s32 *)&D_8025DDD0 = func_80241790(-60.0f, -200.0f, 609.0f, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
+        *(s32 *)&D_8025DDD0 = a05DemoCreateChild(-60.0f, -200.0f, 609.0f, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
         if (func_80133A24(0x126) == 0) {
-            gobjSetMidProc(arg0, func_80248CAC);
+            gobjSetMidProc(arg0, a05S08DemoCamLine14E);
             return;
         }
-        gobjSetMidProc(arg0, func_8024915C);
+        gobjSetMidProc(arg0, a05S08DemoIdle);
     }
 }
-#undef func_80248CAC
-#undef func_8024915C
+#undef a05S08DemoCamLine14E
+#undef a05S08DemoIdle
 
 /* Readonly diagnostics, formerly D_8025CAD0.s. */
 const u8 D_8025CAD0[0x20] =
@@ -224,26 +224,26 @@ void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = -20.0f;
         arg0->unkA8 = -470.0f;
-        D_8025DDD0 = (struct func_802490EC_StructGlobal *)func_80241790(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
+        D_8025DDD0 = (struct a05S08DemoWaitBattle_StructGlobal *)a05DemoCreateChild(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
         if (func_80133A24(0x127) == 0) {
-            gobjSetMidProc(arg0, func_80248CAC);
+            gobjSetMidProc(arg0, a05S08DemoCamLine14E);
             return;
         }
-        gobjSetMidProc(arg0, func_8024915C);
+        gobjSetMidProc(arg0, a05S08DemoIdle);
     }
 }
 
-/* hh-block asm/nonmatchings/file017/80248620/_ro_func_80248CAC.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80248620/func_80248CAC.s","D_8025CAF0"]]} */
-/* Readonly diagnostics, formerly _ro_func_80248CAC.s. */
+/* hh-block asm/nonmatchings/file017/80248620/_ro_a05S08DemoCamLine14E.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80248620/a05S08DemoCamLine14E.s","D_8025CAF0"]]} */
+/* Readonly diagnostics, formerly _ro_a05S08DemoCamLine14E.s. */
 const u8 D_8025CAF0[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s08demo.c";
 
-typedef struct func_80248CAC_StructB { u8 pad[4]; f32 unk4; u8 pad2[4]; f32 unkC; } func_80248CAC_StructB;
-typedef struct func_80248CAC_StructA { u8 pad[0x2C]; func_80248CAC_StructB *unk2C; } func_80248CAC_StructA;
-extern func_80248CAC_StructA *D_801BBCD0;
-typedef struct func_80248CAC_Struct { u8 pad[0x9C]; s16 unk9C; u8 pad2[2]; f32 unkA0; f32 unkA4; f32 unkA8; } func_80248CAC_Struct;
+typedef struct a05S08DemoCamLine14E_StructB { u8 pad[4]; f32 unk4; u8 pad2[4]; f32 unkC; } a05S08DemoCamLine14E_StructB;
+typedef struct a05S08DemoCamLine14E_StructA { u8 pad[0x2C]; a05S08DemoCamLine14E_StructB *unk2C; } a05S08DemoCamLine14E_StructA;
+extern a05S08DemoCamLine14E_StructA *D_801BBCD0;
+typedef struct a05S08DemoCamLine14E_Struct { u8 pad[0x9C]; s16 unk9C; u8 pad2[2]; f32 unkA0; f32 unkA4; f32 unkA8; } a05S08DemoCamLine14E_Struct;
 
-void func_80248CAC(func_80248CAC_Struct *arg0, s32 arg1)
+void a05S08DemoCamLine14E(a05S08DemoCamLine14E_Struct *arg0, s32 arg1)
 {
   s32 i;
   s16 a;
@@ -259,26 +259,26 @@ void func_80248CAC(func_80248CAC_Struct *arg0, s32 arg1)
       func_801C3B10(1);
  t = ((s16) (((u16) arg0->unk9C) - 0xE3)) & 0x1FFF; a = t; s = func_8001EAD0(a); func_8011AAF4(D_8025CAF0, 0x14E, arg0, 0, 1, f = 0.0f, (s * 30.0f) + D_801BBCD0->unk2C->unk4, -185.0f, (func_8001EB64((s16) t) * 30.0f) + D_801BBCD0->unk2C->unkC, f, D_801BBCD0->unk2C->unk4, -185.0f, D_801BBCD0->unk2C->unkC, f, 35.0f, -1, -1); arg0->unkA0 = f; func_800208C4(0x44); sndPlay(0x12F);
       D_80258C18 = 0;
-      gobjSetMidProc(arg0, func_80248E64);
+      gobjSetMidProc(arg0, a05S08DemoPlayerAct4);
       return;
     }
   }
 
 }
 
-#undef func_80248E64
-/* hh-block asm/nonmatchings/file017/80248620/_ro_func_80248E64.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80248620/func_80248E64.s","D_8025CB28"]]} */
-/* Readonly diagnostics, formerly _ro_func_80248E64.s. */
+#undef a05S08DemoPlayerAct4
+/* hh-block asm/nonmatchings/file017/80248620/_ro_a05S08DemoPlayerAct4.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80248620/a05S08DemoPlayerAct4.s","D_8025CB28"]]} */
+/* Readonly diagnostics, formerly _ro_a05S08DemoPlayerAct4.s. */
 const u8 D_8025CB28[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s08demo.c";
 
-#define D_801BBCD8 D_801BBCD8__func_80248E64
-#define D_8025CB28 D_8025CB28__func_80248E64
-#define func_8012C97C func_8012C97C__func_80248E64
-#define func_801C2FF8 func_801C2FF8__func_80248E64
-#define func_802490A4 func_802490A4__func_80248E64
+#define D_801BBCD8 D_801BBCD8__a05S08DemoPlayerAct4
+#define D_8025CB28 D_8025CB28__a05S08DemoPlayerAct4
+#define func_8012C97C func_8012C97C__a05S08DemoPlayerAct4
+#define func_801C2FF8 func_801C2FF8__a05S08DemoPlayerAct4
+#define a05S08DemoPlayerAct1 a05S08DemoPlayerAct1__a05S08DemoPlayerAct4
 
-typedef struct func_80248E64_StructObj {
+typedef struct a05S08DemoPlayerAct4_StructObj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -290,27 +290,27 @@ typedef struct func_80248E64_StructObj {
     s16 unk9C;
     u8 pad9E[2];
     f32 unkA0;
-} func_80248E64_StructObj;
-typedef struct func_80248E64_StructVec {
+} a05S08DemoPlayerAct4_StructObj;
+typedef struct a05S08DemoPlayerAct4_StructVec {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u8 pad10[0x20];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_80248E64_StructVec;
-typedef struct func_80248E64_StructHold {
+} a05S08DemoPlayerAct4_StructVec;
+typedef struct a05S08DemoPlayerAct4_StructHold {
     u8 pad0[0x2C];
-    func_80248E64_StructVec *unk2C;
-    func_80248E64_StructVec *unk30;
-} func_80248E64_StructHold;
-extern func_80248E64_StructHold *D_801BBCD8;
+    a05S08DemoPlayerAct4_StructVec *unk2C;
+    a05S08DemoPlayerAct4_StructVec *unk30;
+} a05S08DemoPlayerAct4_StructHold;
+extern a05S08DemoPlayerAct4_StructHold *D_801BBCD8;
 extern const u8 D_8025CB28[];
 extern s32 func_801C2FF8(void);
 extern s32 func_8012C97C(s32, s32);
-extern void func_802490A4();
+extern void a05S08DemoPlayerAct1();
 
-void func_80248E64(func_80248E64_StructObj *arg0, func_80248E64_StructHold **arg1) {
+void a05S08DemoPlayerAct4(a05S08DemoPlayerAct4_StructObj *arg0, a05S08DemoPlayerAct4_StructHold **arg1) {
     f32 temp_fv0;
-    func_80248E64_StructVec *temp_v0;
+    a05S08DemoPlayerAct4_StructVec *temp_v0;
     struct {
         s16 unk0;
         s32 unk4;
@@ -318,7 +318,7 @@ void func_80248E64(func_80248E64_StructObj *arg0, func_80248E64_StructHold **arg
         s16 unkC;
         u8 pad[8];
     } sp60;
-    func_80248E64_StructVec *temp_v0_2;
+    a05S08DemoPlayerAct4_StructVec *temp_v0_2;
 
     if (D_80258C18 == 0 && func_801C2FF8() != 0) {
         sp60.unk0 = 0x1000;
@@ -355,7 +355,7 @@ void func_80248E64(func_80248E64_StructObj *arg0, func_80248E64_StructHold **arg
         sp60.unkC = 0x14;
         sp60.unk8 = 1.0f;
         func_801C2F0C(3, &sp60);
-        gobjSetMidProc(arg0, func_802490A4);
+        gobjSetMidProc(arg0, a05S08DemoPlayerAct1);
     }
 }
 #undef temp_v0_3
@@ -363,44 +363,44 @@ void func_80248E64(func_80248E64_StructObj *arg0, func_80248E64_StructHold **arg
 #undef D_8025CB28
 #undef func_8012C97C
 #undef func_801C2FF8
-#undef func_802490A4
-#define func_80248E64 func_80248E64__decl
+#undef a05S08DemoPlayerAct1
+#define a05S08DemoPlayerAct4 a05S08DemoPlayerAct4__decl
 
-#define func_802490EC func_802490EC__func_802490A4
+#define a05S08DemoWaitBattle a05S08DemoWaitBattle__a05S08DemoPlayerAct1
 
-struct func_802490A4_Struct {
+struct a05S08DemoPlayerAct1_Struct {
     u8 pad[0x3C];
     s16 unk3C;
 };
 
-extern void func_802490EC();
+extern void a05S08DemoWaitBattle();
 
-void func_802490A4(struct func_802490A4_Struct *arg0, s32 arg1) {
+void a05S08DemoPlayerAct1(struct a05S08DemoPlayerAct1_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_801C2F0C(1, 0);
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, func_802490EC);
+        gobjSetMidProc(arg0, a05S08DemoWaitBattle);
     }
 }
-#undef func_802490EC
+#undef a05S08DemoWaitBattle
 
-#define D_8025DDD0 D_8025DDD0__func_802490EC
-#define func_8024915C func_8024915C__func_802490EC
+#define D_8025DDD0 D_8025DDD0__a05S08DemoWaitBattle
+#define a05S08DemoIdle a05S08DemoIdle__a05S08DemoWaitBattle
 
-typedef struct func_802490EC_StructGlobal {
+typedef struct a05S08DemoWaitBattle_StructGlobal {
     u8 pad[0xA2];
     u16 unkA2;
-} func_802490EC_StructGlobal;
+} a05S08DemoWaitBattle_StructGlobal;
 
-typedef struct func_802490EC_StructObj {
+typedef struct a05S08DemoWaitBattle_StructObj {
     u8 pad[0x3C];
     u16 unk3C;
-} func_802490EC_StructObj;
+} a05S08DemoWaitBattle_StructObj;
 
-extern func_802490EC_StructGlobal *D_8025DDD0;
-extern void func_8024915C(s32 arg0, s32 arg1);
+extern a05S08DemoWaitBattle_StructGlobal *D_8025DDD0;
+extern void a05S08DemoIdle(s32 arg0, s32 arg1);
 
-void func_802490EC(func_802490EC_StructObj *arg0, s32 arg1)
+void a05S08DemoWaitBattle(a05S08DemoWaitBattle_StructObj *arg0, s32 arg1)
 {
   if (func_80133A24(D_8025DDD0->unkA2) == 0)
   {
@@ -412,14 +412,14 @@ void func_802490EC(func_802490EC_StructObj *arg0, s32 arg1)
   }
   if (arg0->unk3C++ >= 0x1E)
   {
-    gobjSetMidProc(arg0, func_8024915C);
+    gobjSetMidProc(arg0, a05S08DemoIdle);
   }
 }
 #undef D_8025DDD0
-#undef func_8024915C
+#undef a05S08DemoIdle
 
 
-void func_8024915C(s32 arg0, s32 arg1) {
+void a05S08DemoIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

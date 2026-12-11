@@ -3,7 +3,7 @@
 struct itemObjSpawnBox_Struct { u8 a; u8 b; u16 c; s32 d; u8 e; u8 f; };
 extern u16 itemObjNewId();
 extern u8 *itemObjAlloc(void);
-extern s32 func_801FF260(f32, f32, s32, s16, void *, u8, u16);
+extern s32 itemObjCreateBox(f32, f32, s32, s16, void *, u8, u16);
 
 u16 itemObjSpawnBox(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, u16 arg6)
 {
@@ -44,7 +44,7 @@ u16 itemObjSpawnBox(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned c
     }
     p->e = arg5;
     p->f = arg6;
-    sp2C = func_801FF260(arg0, arg1, arg2, arg3, p, arg5, arg6);
+    sp2C = itemObjCreateBox(arg0, arg1, arg2, arg3, p, arg5, arg6);
     p->d = sp2C;
     if (p->d == 0)
     {

@@ -40,7 +40,7 @@ s32 demo22Cut0Task3Thread11Act3Wait(s32 arg0, s32 arg1) {
         G->unk50->unk30->unk1C = 1.0f;
         G->unk50->unk30->unk20 = 1.0f;
         G->unk50->unk22 = 1;
-        func_801C1000(3, 0xB);
+        demoFrameTimerStart(3, 0xB);
         return 4;
     }
     return 3;

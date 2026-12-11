@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8038D28C(s32);
+extern void demoSoundPlay(s32);
 extern s32 D_801F45A4;
 
 s32 demo01Cut0Task8Thread0Act5Wait(s32 arg0, s32 arg1) {
@@ -21,18 +21,18 @@ s32 demo01Cut0Task8Thread0Act5Wait(s32 arg0, s32 arg1) {
     }
     return 5;
 case0:
-    func_8038D28C(0x66);
+    demoSoundPlay(0x66);
     D_801F45A4 = 1;
     goto ret5;
 case1:
     if (demoTimeElapsed(0xAAE5F) != 0) {
-        func_8038D28C(0x15A);
+        demoSoundPlay(0x15A);
         D_801F45A4 = 2;
     }
     goto ret5;
 case2:
     if (demoTimeElapsed(0x2191C0) != 0) {
-        func_8038D28C(0x159);
+        demoSoundPlay(0x159);
         D_801F45A4 = 3;
     }
     goto ret5;

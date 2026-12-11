@@ -13,23 +13,23 @@ extern u8 D_8038CBD8[];
 extern u8 D_8038CBE8[];
 extern u8 D_8038CC00[];
 extern u8 D_8038CC20[];
-extern void func_80358820();
-extern void func_8035A070();
-extern void func_8035AA44();
-extern void func_8035B0E0();
-extern void func_803675F8();
-extern void func_8037073C();
-extern void func_80370AB4();
-extern void func_803714B4();
-extern void func_80371994();
-extern void func_80371AF8();
-extern void func_80371E84();
-extern void func_803724C4();
-extern void func_80372784();
-extern void func_80372CB0();
-extern void func_80374960();
-extern void func_8037532C();
-extern void func_803757B0();
+extern void battleBlinkLightInit();
+extern void battleBreathInit();
+extern void battleEspGlowInit();
+extern void battleEspSoundWait();
+extern void battleGrabEffectEmit();
+extern void battleHitPatternInit();
+extern void battleItemFxStart();
+extern void battleMotionCamInit();
+extern void battleMotionCamWaitChain();
+extern void battleNoticeFlashEmit();
+extern void battleShockwaveEffectEmit();
+extern void battleShotHitFxWait();
+extern void battleShotInit();
+extern void battleSlamImpactInit();
+extern void battleStatusLightInit();
+extern void battleStrikeHitInit();
+extern void battleSunglassesInit();
 extern u32 D_803856A0[];
 extern u32 D_803856B0[];
 extern u32 D_803856C0[];
@@ -348,18 +348,18 @@ u32 D_80385508[0xE] = {
 };
 
 u32 D_80385540[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80358820,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleItemFxStart,
     0x00000000,
 };
 
 u32 D_80385554[0xA] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8035AA44,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleShotInit,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)func_8035A070, 0x00000000,
+    (u32)battleBlinkLightInit, 0x00000000,
 };
 
 u32 D_8038557C[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8035B0E0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleShotHitFxWait,
     0x00000000,
 };
 
@@ -1342,7 +1342,7 @@ u32 D_803868D8[0x4] = {
 };
 
 u32 D_803868E8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803675F8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleSunglassesInit,
     0x00000000,
 };
 
@@ -2308,57 +2308,57 @@ u32 D_80387B88[0x3] = {
 };
 
 u32 D_80387B94[0x7] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037073C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleEspSoundWait,
     0x00000000, 0x00000000, 0x00000000,
 };
 
 u32 D_80387BB0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80370AB4,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleHitPatternInit,
     0x00000000,
 };
 
 u32 D_80387BC4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803714B4,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleGrabEffectEmit,
     0x00000000,
 };
 
 u32 D_80387BD8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80371994,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleNoticeFlashEmit,
     0x00000000,
 };
 
 u32 D_80387BEC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80371AF8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStrikeHitInit,
     0x00000000,
 };
 
 u32 D_80387C00[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80371E84,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleSlamImpactInit,
     0x00000000,
 };
 
 u32 D_80387C14[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803724C4,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleShockwaveEffectEmit,
     0x00000000,
 };
 
 u32 D_80387C28[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80372784,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleEspGlowInit,
     0x00000000,
 };
 
 u32 D_80387C3C[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80372CB0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleBreathInit,
     0x00000000,
 };
 
 u32 D_80387C50[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80374960,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleMotionCamInit,
     0x00000000,
 };
 
 u32 D_80387C64[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037532C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleMotionCamWaitChain,
     0x00000000,
 };
 
@@ -2771,7 +2771,7 @@ u8 D_80388098[0x348] = {
 };
 
 u32 D_803883E0[0x8] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803757B0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStatusLightInit,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 

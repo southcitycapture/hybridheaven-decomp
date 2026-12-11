@@ -2,7 +2,7 @@
 
 extern f32 D_8025CB60;
 
-extern void *func_80241790(f32, f32, f32, u16, u16, u16, u16, u16);
+extern void *a05DemoCreateChild(f32, f32, f32, u16, u16, u16, u16, u16);
 void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
     obj092Init_StructV sp38;
 
@@ -56,11 +56,11 @@ void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = -20.0f;
         arg0->unkA8 = -470.0f;
-        D_8025DDD0 = (struct func_802490EC_StructGlobal *)func_80241790(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
+        D_8025DDD0 = (struct a05S08DemoWaitBattle_StructGlobal *)a05DemoCreateChild(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
         if (func_80133A24(0x127) == 0) {
-            gobjSetMidProc(arg0, func_80248CAC);
+            gobjSetMidProc(arg0, a05S08DemoCamLine14E);
             return;
         }
-        gobjSetMidProc(arg0, func_8024915C);
+        gobjSetMidProc(arg0, a05S08DemoIdle);
     }
 }

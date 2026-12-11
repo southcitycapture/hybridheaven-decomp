@@ -1,25 +1,25 @@
 #include "common.h"
 
-#define D_801BBBF0 D_801BBBF0__func_80376300
+#define D_801BBBF0 D_801BBBF0__battleOpponentYawNearLine
 extern u8 D_801BBBF0[];
 
-struct func_80376300_Struct2 { u8 pad[0x12]; s16 unk12; };
-struct func_80376300_Struct1 { u8 pad[0x2C]; struct func_80376300_Struct2 *unk2C; };
-struct func_80376300_Struct0 { u8 pad[0x24]; struct func_80376300_Struct1 *unk24; };
-struct func_80376300_Struct {
+struct battleOpponentYawNearLine_Struct2 { u8 pad[0x12]; s16 unk12; };
+struct battleOpponentYawNearLine_Struct1 { u8 pad[0x2C]; struct battleOpponentYawNearLine_Struct2 *unk2C; };
+struct battleOpponentYawNearLine_Struct0 { u8 pad[0x24]; struct battleOpponentYawNearLine_Struct1 *unk24; };
+struct battleOpponentYawNearLine_Struct {
     u8 pad[0xDC];
-    struct func_80376300_Struct0 *unkDC;
+    struct battleOpponentYawNearLine_Struct0 *unkDC;
     u8 pad2[0xEC - 0xE0];
-    struct func_80376300_Struct0 *unkEC;
+    struct battleOpponentYawNearLine_Struct0 *unkEC;
     u8 pad3[0xB98 - 0xF0];
     s16 unkB98;
 };
 
-#define G ((struct func_80376300_Struct *)base)
+#define G ((struct battleOpponentYawNearLine_Struct *)base)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-s32 func_80376300(s32 arg0) {
+s32 battleOpponentYawNearLine(s32 arg0) {
     u32 p;
     u32 base;
     s16 b, a, d;
@@ -38,33 +38,33 @@ s32 func_80376300(s32 arg0) {
 
 extern u8 gTechTable[];
 
-typedef struct func_803763D4_StructEntry {
+typedef struct battleListPunchTechs_StructEntry {
     u8 pad[9];
     u8 kind;
     u8 padA[0x12];
-} func_803763D4_StructEntry;
+} battleListPunchTechs_StructEntry;
 
-typedef struct func_803763D4_StructOutput {
+typedef struct battleListPunchTechs_StructOutput {
     u8 enabled;
     u8 pad[3];
-    func_803763D4_StructEntry *entry;
-} func_803763D4_StructOutput;
+    battleListPunchTechs_StructEntry *entry;
+} battleListPunchTechs_StructOutput;
 
-typedef struct func_803763D4_StructArg {
+typedef struct battleListPunchTechs_StructArg {
     u8 pad[0xA8];
     u8 flags[0x214];
     s16 value0;
     s16 value1;
-} func_803763D4_StructArg;
+} battleListPunchTechs_StructArg;
 
 extern u8 D_8038CD70;
-extern func_803763D4_StructOutput D_8038CD74[];
+extern battleListPunchTechs_StructOutput D_8038CD74[];
 
-void func_803763D4(arg0)
-    func_803763D4_StructArg *arg0;
+void battleListPunchTechs(arg0)
+    battleListPunchTechs_StructArg *arg0;
 {
-    func_803763D4_StructOutput *out;
-    func_803763D4_StructEntry *entries[13];
+    battleListPunchTechs_StructOutput *out;
+    battleListPunchTechs_StructEntry *entries[13];
     s32 i;
     s32 count;
     s32 n;
@@ -72,7 +72,7 @@ void func_803763D4(arg0)
     count = 0;
     for (i = 0; i < 14; i = (i + 1) & 0xFF) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = &(*(func_803763D4_StructEntry (*)[14])gTechTable)[i];
+            entries[count] = &(*(battleListPunchTechs_StructEntry (*)[14])gTechTable)[i];
             count = (count + 1) & 0xFF;
         }
     }
@@ -91,39 +91,39 @@ void func_803763D4(arg0)
 }
 
 
-typedef struct func_803764CC_StructEntry {
+typedef struct battleListKickTechs_StructEntry {
     u8 pad[9];
     u8 type;
-} func_803764CC_StructEntry;
+} battleListKickTechs_StructEntry;
 
-typedef struct func_803764CC_StructOutput {
+typedef struct battleListKickTechs_StructOutput {
     u8 enabled;
     u8 pad[3];
-    func_803764CC_StructEntry *entry;
-} func_803764CC_StructOutput;
+    battleListKickTechs_StructEntry *entry;
+} battleListKickTechs_StructOutput;
 
 extern u8 D_8038CE18;
-extern struct func_803767F4_StructOutput D_8038CE1C[];
+extern struct battleListDownAttackTechs_StructOutput D_8038CE1C[];
 
-typedef struct func_803764CC_Arg0 {
+typedef struct battleListKickTechs_Arg0 {
     u8 pad0[0x2C0];
     s16 unk2C0;
     s16 unk2C2;
-} func_803764CC_Arg0;
-void func_803764CC(func_803764CC_Arg0 *arg0) {
-    func_803764CC_StructEntry *entries[20];
-    func_803764CC_StructOutput *out;
+} battleListKickTechs_Arg0;
+void battleListKickTechs(battleListKickTechs_Arg0 *arg0) {
+    battleListKickTechs_StructEntry *entries[20];
+    battleListKickTechs_StructOutput *out;
     u8 i;
     u8 count;
 
     count = 0;
     for (i = 0; i < 20; i++) {
         if (*((u8 *)arg0 + i * 6 + 0xFC) == 1) {
-            entries[count++] = (func_803764CC_StructEntry *)(gTechTable + i * 0x1C + 0x188);
+            entries[count++] = (battleListKickTechs_StructEntry *)(gTechTable + i * 0x1C + 0x188);
         }
     }
     D_8038CE18 = count;
-    out = (func_803764CC_StructOutput *)D_8038CE1C;
+    out = (battleListKickTechs_StructOutput *)D_8038CE1C;
     for (i = 0; i < count; i++) {
         out->entry = entries[i];
         if ((entries[i]->type == 2 && arg0->unk2C0 >= 0) ||
@@ -136,13 +136,13 @@ void func_803764CC(func_803764CC_Arg0 *arg0) {
     }
 }
 
-#define D_80388400 D_80388400__func_803765D4
-#define D_8038CEC0 D_8038CEC0__func_803765D4
-#define D_8038CEC4 D_8038CEC4__func_803765D4
+#define D_80388400 D_80388400__battleListThrowTechs
+#define D_8038CEC0 D_8038CEC0__battleListThrowTechs
+#define D_8038CEC4 D_8038CEC4__battleListThrowTechs
 
 
-typedef struct { s32 a; s32 b; } func_803765D4_S8;
-typedef struct { u8 flag; u8 pad[3]; u8 *p; } func_803765D4_E;
+typedef struct { s32 a; s32 b; } battleListThrowTechs_S8;
+typedef struct { u8 flag; u8 pad[3]; u8 *p; } battleListThrowTechs_E;
 typedef struct {
     u8 pad0[0xA];
     s16 value;
@@ -152,22 +152,22 @@ typedef struct {
     u32 : 28;
     u8 pad3C[0x14A];
     u8 flags[20 * 6];
-} func_803765D4_A;
+} battleListThrowTechs_A;
 
-extern func_803765D4_S8 D_80388400;
+extern battleListThrowTechs_S8 D_80388400;
 extern u8 D_8038CEC0;
-extern func_803765D4_E D_8038CEC4[];
+extern battleListThrowTechs_E D_8038CEC4[];
 
-#define OUT ((func_803765D4_E *)p)
+#define OUT ((battleListThrowTechs_E *)p)
 
-void func_803765D4(func_803765D4_A *arg0) {
+void battleListThrowTechs(battleListThrowTechs_A *arg0) {
     s32 count;
     s32 n;
     u8 *entries[18];
     u8 *p;
     u8 i;
     u8 want;
-    func_803765D4_S8 sp10;
+    battleListThrowTechs_S8 sp10;
 
     sp10 = D_80388400;
     count = 0;
@@ -193,7 +193,7 @@ void func_803765D4(func_803765D4_A *arg0) {
             } else {
                 OUT->flag = 0;
             }
-            p += sizeof(func_803765D4_E);
+            p += sizeof(battleListThrowTechs_E);
         }
     }
 }
@@ -202,39 +202,39 @@ void func_803765D4(func_803765D4_A *arg0) {
 #undef D_8038CEC0
 #undef D_8038CEC4
 
-#define D_8038CEC0 D_8038CEC0__func_80376708
-#define D_8038CEC4 D_8038CEC4__func_80376708
-#define func_803765D4_E func_803765D4_E__func_80376708
+#define D_8038CEC0 D_8038CEC0__battleListReversalTechs
+#define D_8038CEC4 D_8038CEC4__battleListReversalTechs
+#define battleListThrowTechs_E battleListThrowTechs_E__battleListReversalTechs
 extern u8 D_8038CEC0;
-typedef struct { u8 flag; u8 pad[3]; u8 *p; } func_803765D4_E;
-extern func_803765D4_E D_8038CEC4[];
+typedef struct { u8 flag; u8 pad[3]; u8 *p; } battleListThrowTechs_E;
+extern battleListThrowTechs_E D_8038CEC4[];
 
 
-typedef struct func_80376708_StructEntry {
+typedef struct battleListReversalTechs_StructEntry {
     u8 pad[6];
     u8 unk6;
-} func_80376708_StructEntry;
+} battleListReversalTechs_StructEntry;
 
-typedef struct func_80376708_StructArg {
+typedef struct battleListReversalTechs_StructArg {
     u8 pad[0xA];
     s16 value;
     u8 padC[0x1FE - 0xC];
     u8 flags[30];
-} func_80376708_StructArg;
+} battleListReversalTechs_StructArg;
 
-void func_80376708(arg0)
-    func_80376708_StructArg *arg0;
+void battleListReversalTechs(arg0)
+    battleListReversalTechs_StructArg *arg0;
 {
     s32 count;
-    func_80376708_StructEntry *entries[19];
-    func_803765D4_E *out;
+    battleListReversalTechs_StructEntry *entries[19];
+    battleListThrowTechs_E *out;
     u8 i;
     s32 n;
 
     count = 0;
     for (i = 0; i < 5; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = (func_80376708_StructEntry *)(gTechTable + i * 0x1C + 0x63C);
+            entries[count] = (battleListReversalTechs_StructEntry *)(gTechTable + i * 0x1C + 0x63C);
             count = (count + 1) & 0xFF;
         }
     }
@@ -252,41 +252,41 @@ void func_80376708(arg0)
 }
 #undef D_8038CEC0
 #undef D_8038CEC4
-#undef func_803765D4_E
+#undef battleListThrowTechs_E
 
 extern u8 D_801BBBF0[];
 
-typedef struct func_803767F4_StructEntry {
+typedef struct battleListDownAttackTechs_StructEntry {
     u8 pad[6];
     u8 value;
-} func_803767F4_StructEntry;
+} battleListDownAttackTechs_StructEntry;
 
-typedef struct func_803767F4_StructOutput {
+typedef struct battleListDownAttackTechs_StructOutput {
     u8 enabled;
     u8 pad[3];
-    func_803767F4_StructEntry *entry;
-} func_803767F4_StructOutput;
+    battleListDownAttackTechs_StructEntry *entry;
+} battleListDownAttackTechs_StructOutput;
 
-typedef struct func_803767F4_StructArg {
+typedef struct battleListDownAttackTechs_StructArg {
     u8 pad[0xA];
     s16 value;
     u8 padC[0x210];
     u8 flags[18];
-} func_803767F4_StructArg;
+} battleListDownAttackTechs_StructArg;
 
 
-void func_803767F4(arg0)
-    func_803767F4_StructArg *arg0;
+void battleListDownAttackTechs(arg0)
+    battleListDownAttackTechs_StructArg *arg0;
 {
-    func_803767F4_StructEntry *entries[3];
-    func_803767F4_StructOutput *out;
+    battleListDownAttackTechs_StructEntry *entries[3];
+    battleListDownAttackTechs_StructOutput *out;
     u8 i;
     u8 count;
 
     count = 0;
     for (i = 0; i < 3; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count++] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x6C8);
+            entries[count++] = (battleListDownAttackTechs_StructEntry *)(gTechTable + i * 0x1C + 0x6C8);
         }
     }
     D_8038CE18 = count;
@@ -302,69 +302,69 @@ void func_803767F4(arg0)
     }
 }
 
-#define D_801BC03C D_801BC03C__func_80376900
-#define D_801BC3D8 D_801BC3D8__func_80376900
-#define D_8038CEC0 D_8038CEC0__func_80376900
-#define D_8038CEC4 D_8038CEC4__func_80376900
-#define func_80376300 func_80376300__func_80376900
-#define func_80376300_Struct func_80376300_Struct__func_80376900
-#define func_80376300_Struct0 func_80376300_Struct0__func_80376900
-#define func_80376300_Struct1 func_80376300_Struct1__func_80376900
-#define func_80376300_Struct2 func_80376300_Struct2__func_80376900
-#define func_803767F4_StructEntry func_803767F4_StructEntry__func_80376900
-#define func_803767F4_StructOutput func_803767F4_StructOutput__func_80376900
+#define D_801BC03C D_801BC03C__battleListHoldTechs
+#define D_801BC3D8 D_801BC3D8__battleListHoldTechs
+#define D_8038CEC0 D_8038CEC0__battleListHoldTechs
+#define D_8038CEC4 D_8038CEC4__battleListHoldTechs
+#define battleOpponentYawNearLine battleOpponentYawNearLine__battleListHoldTechs
+#define battleOpponentYawNearLine_Struct battleOpponentYawNearLine_Struct__battleListHoldTechs
+#define battleOpponentYawNearLine_Struct0 battleOpponentYawNearLine_Struct0__battleListHoldTechs
+#define battleOpponentYawNearLine_Struct1 battleOpponentYawNearLine_Struct1__battleListHoldTechs
+#define battleOpponentYawNearLine_Struct2 battleOpponentYawNearLine_Struct2__battleListHoldTechs
+#define battleListDownAttackTechs_StructEntry battleListDownAttackTechs_StructEntry__battleListHoldTechs
+#define battleListDownAttackTechs_StructOutput battleListDownAttackTechs_StructOutput__battleListHoldTechs
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-s32 func_80376300(s32 arg0);
-struct func_80376300_Struct2 { u8 pad[0x12]; s16 unk12; };
-struct func_80376300_Struct1 { u8 pad[0x2C]; struct func_80376300_Struct2 *unk2C; };
-struct func_80376300_Struct0 { u8 pad[0x24]; struct func_80376300_Struct1 *unk24; };
-struct func_80376300_Struct {
+s32 battleOpponentYawNearLine(s32 arg0);
+struct battleOpponentYawNearLine_Struct2 { u8 pad[0x12]; s16 unk12; };
+struct battleOpponentYawNearLine_Struct1 { u8 pad[0x2C]; struct battleOpponentYawNearLine_Struct2 *unk2C; };
+struct battleOpponentYawNearLine_Struct0 { u8 pad[0x24]; struct battleOpponentYawNearLine_Struct1 *unk24; };
+struct battleOpponentYawNearLine_Struct {
     u8 pad[0xDC];
-    struct func_80376300_Struct0 *unkDC;
+    struct battleOpponentYawNearLine_Struct0 *unkDC;
     u8 pad2[0xEC - 0xE0];
-    struct func_80376300_Struct0 *unkEC;
+    struct battleOpponentYawNearLine_Struct0 *unkEC;
     u8 pad3[0xB98 - 0xF0];
     s16 unkB98;
 };
-typedef struct func_803767F4_StructEntry {
+typedef struct battleListDownAttackTechs_StructEntry {
     u8 pad[6];
     u8 value;
-} func_803767F4_StructEntry;
-typedef struct func_803767F4_StructOutput {
+} battleListDownAttackTechs_StructEntry;
+typedef struct battleListDownAttackTechs_StructOutput {
     u8 enabled;
     u8 pad[3];
-    func_803767F4_StructEntry *entry;
-} func_803767F4_StructOutput;
+    battleListDownAttackTechs_StructEntry *entry;
+} battleListDownAttackTechs_StructOutput;
 
 extern u8 D_8038CEC0;
-extern func_803767F4_StructOutput D_8038CEC4[];
+extern battleListDownAttackTechs_StructOutput D_8038CEC4[];
 
-typedef struct func_80376900_StructArg {
+typedef struct battleListHoldTechs_StructArg {
     u8 pad[0xA];
     s16 value;
     u8 padC[0x222];
     u8 flags[0xAA];
     u8 unk2D8;
-} func_80376900_StructArg;
+} battleListHoldTechs_StructArg;
 
-typedef struct func_80376900_StructBf {     /* a fighter (D_801BC03C / D_801BC3D8): the stance bits of its flag word */
+typedef struct battleListHoldTechs_StructBf {     /* a fighter (D_801BC03C / D_801BC3D8): the stance bits of its flag word */
     u8 pad0[0x30];
     u32 pad : 11;
     u32 mode : 2;
     u32 rest : 19;
-} func_80376900_StructBf;
+} battleListHoldTechs_StructBf;
 
-typedef struct func_80376900_StructArray {
-    func_803767F4_StructEntry *items[12];
-} func_80376900_StructArray;
+typedef struct battleListHoldTechs_StructArray {
+    battleListDownAttackTechs_StructEntry *items[12];
+} battleListHoldTechs_StructArray;
 
-void func_80376900(void *a0) {
-    func_80376900_StructArray entries;
-    func_80376900_StructArg *arg0 = a0;
+void battleListHoldTechs(void *a0) {
+    battleListHoldTechs_StructArray entries;
+    battleListHoldTechs_StructArg *arg0 = a0;
     u8 i;
     u8 count;
-    func_803767F4_StructOutput *out;
+    battleListDownAttackTechs_StructOutput *out;
     u8 *self;
     u8 *ra;
     u8 type;
@@ -373,13 +373,13 @@ void func_80376900(void *a0) {
     count = 0;
     self = (u8 *)arg0 - 0x44C;
     if (self == D_801BBBF0) {
-        ra = (u8 *)((struct func_80376300_Struct *)D_801BBBF0)->unkEC;
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkEC;
     } else {
-        ra = (u8 *)((struct func_80376300_Struct *)D_801BBBF0)->unkDC;
+        ra = (u8 *)((struct battleOpponentYawNearLine_Struct *)D_801BBBF0)->unkDC;
     }
-    out = (func_803767F4_StructOutput *)((self == D_801BBBF0) ? &D_801BC3D8 : &D_801BC03C);
-    if (((func_80376900_StructBf *)out)->mode == 1) {
-        if (func_80376300((s32)arg0) != 0) {
+    out = (battleListDownAttackTechs_StructOutput *)((self == D_801BBBF0) ? &D_801BC3D8 : &D_801BC03C);
+    if (((battleListHoldTechs_StructBf *)out)->mode == 1) {
+        if (battleOpponentYawNearLine((s32)arg0) != 0) {
             type = 9;
             arg0->unk2D8 = 5;
         } else {
@@ -387,7 +387,7 @@ void func_80376900(void *a0) {
             arg0->unk2D8 = 4;
         }
     } else {
-        if (func_80376300((s32)arg0) != 0) {
+        if (battleOpponentYawNearLine((s32)arg0) != 0) {
             type = 8;
             arg0->unk2D8 = 6;
         } else {
@@ -399,7 +399,7 @@ void func_80376900(void *a0) {
         if ((gTechTable + i * 0x1C)[0x72C] == type) {
             if (1 != arg0->flags[6 * i]) continue;
             n = count;
-            entries.items[n] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x71C);
+            entries.items[n] = (battleListDownAttackTechs_StructEntry *)(gTechTable + i * 0x1C + 0x71C);
             count = n + 1;
         }
     }
@@ -420,27 +420,27 @@ void func_80376900(void *a0) {
 #undef D_801BC3D8
 #undef D_8038CEC0
 #undef D_8038CEC4
-#undef func_80376300
-#undef func_80376300_Struct
-#undef func_80376300_Struct0
-#undef func_80376300_Struct1
-#undef func_80376300_Struct2
-#undef func_803767F4_StructEntry
-#undef func_803767F4_StructOutput
+#undef battleOpponentYawNearLine
+#undef battleOpponentYawNearLine_Struct
+#undef battleOpponentYawNearLine_Struct0
+#undef battleOpponentYawNearLine_Struct1
+#undef battleOpponentYawNearLine_Struct2
+#undef battleListDownAttackTechs_StructEntry
+#undef battleListDownAttackTechs_StructOutput
 
 
-#define func_803765D4 func_803765D4__decl188
-extern void func_803765D4();
-extern void func_80376708();
-extern void func_80376900(void *);
+#define battleListThrowTechs battleListThrowTechs__decl188
+extern void battleListThrowTechs();
+extern void battleListReversalTechs();
+extern void battleListHoldTechs(void *);
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
-typedef struct func_80376B2C_Arg0 {
+typedef struct battleBuildTechList_Arg0 {
     u8 pad0[0x38];
     u32 unk38;
-} func_80376B2C_Arg0;
-void func_80376B2C(func_80376B2C_Arg0 *arg0) {
+} battleBuildTechList_Arg0;
+void battleBuildTechList(battleBuildTechList_Arg0 *arg0) {
     u8 *var_v0;
     u32 temp_v1;
 
@@ -452,31 +452,31 @@ void func_80376B2C(func_80376B2C_Arg0 *arg0) {
     temp_v1 = arg0->unk38;
     if ((temp_v1 >> 0x1F) == 0) {
         if (((u32) (*(u32 *) (var_v0 + 0x30) << 0xB) >> 0x1E) != 0) {
-            func_803767F4();
-            func_80376900(arg0);
+            battleListDownAttackTechs();
+            battleListHoldTechs(arg0);
             return;
         }
-        func_803763D4();
-        func_803764CC(arg0);
+        battleListPunchTechs();
+        battleListKickTechs(arg0);
         return;
     }
     if (((u32) (temp_v1 * 8) >> 0x1F) == 1) {
-        func_80376708();
+        battleListReversalTechs();
         return;
     }
-    func_803765D4();
+    battleListThrowTechs();
 }
-#undef func_803765D4
+#undef battleListThrowTechs
 
 
-struct func_80376BE4_Struct {
+struct battleSetCommandFromTech_Struct {
     u8 pad[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
 extern u8 D_801842B0[];
 
-void func_80376BE4(struct func_80376BE4_Struct *arg0)
+void battleSetCommandFromTech(struct battleSetCommandFromTech_Struct *arg0)
 {
   u8 temp_v1;
   if (arg0->unk2D9 < 0xE)
@@ -544,13 +544,13 @@ void func_80376BE4(struct func_80376BE4_Struct *arg0)
 }
 
 
-struct func_80376CCC_Struct {
+struct battleSetItemCommand_Struct {
     u8 pad[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
 
-void func_80376CCC(struct func_80376CCC_Struct *arg0) {
+void battleSetItemCommand(struct battleSetItemCommand_Struct *arg0) {
     if (arg0->unk2D9 < 0x14) {
         arg0->unk2D8 = 0xB;
         return;

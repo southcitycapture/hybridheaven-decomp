@@ -1,31 +1,31 @@
 #include "common.h"
 
-typedef struct func_80375560_StructData {
+typedef struct battleModelBuildDrawOrder_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375560_StructData;
-typedef struct func_80375560_StructNode {
-    struct func_80375560_StructNode *left;
+} battleModelBuildDrawOrder_StructData;
+typedef struct battleModelBuildDrawOrder_StructNode {
+    struct battleModelBuildDrawOrder_StructNode *left;
     u8 pad[4];
-    struct func_80375560_StructNode *right;
-} func_80375560_StructNode;
-typedef struct func_80375560_Struct {
+    struct battleModelBuildDrawOrder_StructNode *right;
+} battleModelBuildDrawOrder_StructNode;
+typedef struct battleModelBuildDrawOrder_Struct {
     u8 pad[0x24];
-    func_80375560_StructNode *root;
+    battleModelBuildDrawOrder_StructNode *root;
     u8 pad2[0x34];
-    func_80375560_StructData *data;
-} func_80375560_Struct;
+    battleModelBuildDrawOrder_StructData *data;
+} battleModelBuildDrawOrder_Struct;
 
 extern u8 D_8038CCE0[];
-extern func_80375560_StructNode *D_8038CD00[];
+extern battleModelBuildDrawOrder_StructNode *D_8038CD00[];
 
-void func_80375560(func_80375560_Struct *arg0, func_80375560_StructNode **arg1) {
+void battleModelBuildDrawOrder(battleModelBuildDrawOrder_Struct *arg0, battleModelBuildDrawOrder_StructNode **arg1) {
     s32 i;
     u8 depth;
     s32 j;
-    func_80375560_StructNode *left;
-    func_80375560_StructData *data;
-    func_80375560_StructNode *node;
+    battleModelBuildDrawOrder_StructNode *left;
+    battleModelBuildDrawOrder_StructData *data;
+    battleModelBuildDrawOrder_StructNode *node;
 
     data = arg0->data;
     depth = 0;
@@ -56,25 +56,25 @@ void func_80375560(func_80375560_Struct *arg0, func_80375560_StructNode **arg1) 
 }
 
 
-typedef struct func_80375634_StructInner {
+typedef struct battleModelFindDrawSlot_StructInner {
     u8 pad[0xC];
     u16 count;
-} func_80375634_StructInner;
+} battleModelFindDrawSlot_StructInner;
 
-typedef struct func_80375634_Struct {
+typedef struct battleModelFindDrawSlot_Struct {
     u8 pad[0x5C];
-    func_80375634_StructInner *data;
-} func_80375634_Struct;
+    battleModelFindDrawSlot_StructInner *data;
+} battleModelFindDrawSlot_Struct;
 
 
-s32 func_80375634(arg0, arg1)
+s32 battleModelFindDrawSlot(arg0, arg1)
     u8 *arg0;
     u8 arg1;
 {
     s32 i;
-    func_80375634_StructInner *inner;
+    battleModelFindDrawSlot_StructInner *inner;
 
-    inner = ((func_80375634_Struct *)arg0)->data;
+    inner = ((battleModelFindDrawSlot_Struct *)arg0)->data;
     for (i = 0, arg0 = D_8038CCE0; i < inner->count; i++) {
         if (arg1 == *arg0) {
             return i & 0xFF;
@@ -84,25 +84,25 @@ s32 func_80375634(arg0, arg1)
     return 0xFF;
 }
 
-#define func_80375634 func_80375634__func_80375688
+#define battleModelFindDrawSlot battleModelFindDrawSlot__battleModelSetLightRange
 
-typedef struct func_80375688_StructData {
+typedef struct battleModelSetLightRange_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375688_StructData;
+} battleModelSetLightRange_StructData;
 
-typedef struct func_80375688_Struct {
+typedef struct battleModelSetLightRange_Struct {
     u8 pad[0x5C];
-    func_80375688_StructData *data;
-} func_80375688_Struct;
+    battleModelSetLightRange_StructData *data;
+} battleModelSetLightRange_Struct;
 
-extern s32 func_80375634(void *, s32);
+extern s32 battleModelFindDrawSlot(void *, s32);
 extern u8 D_8038CCC0[];
 
-void func_80375688(func_80375688_Struct *arg0, u8 arg1, u16 arg2, u16 arg3)
+void battleModelSetLightRange(battleModelSetLightRange_Struct *arg0, u8 arg1, u16 arg2, u16 arg3)
 {
   s32 limit;
-  func_80375688_StructData *new_var;
+  battleModelSetLightRange_StructData *new_var;
   s32 i;
   new_var = arg0->data;
   limit = new_var->count - 1;
@@ -117,49 +117,49 @@ void func_80375688(func_80375688_Struct *arg0, u8 arg1, u16 arg2, u16 arg3)
   }
   for (i = arg2; i <= arg3; i++)
   {
-    D_8038CCC0[func_80375634(arg0, i & 0xFF)] = arg1;
+    D_8038CCC0[battleModelFindDrawSlot(arg0, i & 0xFF)] = arg1;
   }
 
 }
-#undef func_80375634
+#undef battleModelFindDrawSlot
 
 
-typedef struct func_8037573C_Struct {
+typedef struct battleStatusLightCreate_Struct {
     u8 pad[0x2C];
     void *unk2C;
     u8 unk30;
     u8 unk31;
-} func_8037573C_Struct;
-extern func_8037573C_Struct *gobjCreateChild(void *, void *);
+} battleStatusLightCreate_Struct;
+extern battleStatusLightCreate_Struct *gobjCreateChild(void *, void *);
 extern void *D_801BBCCC;
 extern u8 D_803883E0[];
 extern s32 gobjClearDobjLights(void *);
 
-#define gobjCreateChild gobjCreateChild__func_8037573C
-#define func_80375688_Struct func_80375688_Struct__func_8037573C
-#define func_80375688_StructData func_80375688_StructData__func_8037573C
-#define func_8037573C_Struct func_8037573C_Struct__func_8037573C
-typedef struct func_80375688_StructData {
+#define gobjCreateChild gobjCreateChild__battleStatusLightCreate
+#define battleModelSetLightRange_Struct battleModelSetLightRange_Struct__battleStatusLightCreate
+#define battleModelSetLightRange_StructData battleModelSetLightRange_StructData__battleStatusLightCreate
+#define battleStatusLightCreate_Struct battleStatusLightCreate_Struct__battleStatusLightCreate
+typedef struct battleModelSetLightRange_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375688_StructData;
-typedef struct func_80375688_Struct {
+} battleModelSetLightRange_StructData;
+typedef struct battleModelSetLightRange_Struct {
     u8 pad[0x5C];
-    func_80375688_StructData *data;
-} func_80375688_Struct;
+    battleModelSetLightRange_StructData *data;
+} battleModelSetLightRange_Struct;
 
 
-typedef struct func_8037573C_Struct {
+typedef struct battleStatusLightCreate_Struct {
     u8 pad[0x2C];
     void *unk2C;
     u8 unk30;
     u8 unk31;
-} func_8037573C_Struct;
-extern func_8037573C_Struct *gobjCreateChild(void *, void *);
+} battleStatusLightCreate_Struct;
+extern battleStatusLightCreate_Struct *gobjCreateChild(void *, void *);
 
-void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
-    func_8037573C_Struct *t;
-    func_80375688_StructData *data;
+void battleStatusLightCreate(battleModelSetLightRange_Struct *arg0, s32 arg1) {
+    battleStatusLightCreate_Struct *t;
+    battleModelSetLightRange_StructData *data;
     u8 *def;
     u8 visible;
 
@@ -177,33 +177,33 @@ void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
     t->unk31 = data->count;
 }
 #undef gobjCreateChild
-#undef func_80375688_Struct
-#undef func_80375688_StructData
-#undef func_8037573C_Struct
+#undef battleModelSetLightRange_Struct
+#undef battleModelSetLightRange_StructData
+#undef battleStatusLightCreate_Struct
 
-#define func_803758FC func_803758FC__func_803757B0
+#define battleStatusLightMain battleStatusLightMain__battleStatusLightInit
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_803758FC();
+extern void battleStatusLightMain();
 
-typedef struct func_803757B0_Struct {
+typedef struct battleStatusLightInit_Struct {
     u8 pad[0x33];
     u8 unk33;
     u8 unk34;
     u8 pad2[0x3];
     u8 unk38;
-} func_803757B0_Struct;
+} battleStatusLightInit_Struct;
 
-void func_803757B0(func_803757B0_Struct *arg0, s32 arg1) {
+void battleStatusLightInit(battleStatusLightInit_Struct *arg0, s32 arg1) {
     arg0->unk34 = 0;
     arg0->unk33 = 0;
     arg0->unk38 = 0;
-    gobjSetMidProc(arg0, func_803758FC);
+    gobjSetMidProc(arg0, battleStatusLightMain);
 }
-#undef func_803758FC
+#undef battleStatusLightMain
 
 
-u8 func_803757E4(u8 arg0, u8 arg1, f32 arg2) {
+u8 battleStatusLightBlend(u8 arg0, u8 arg1, f32 arg2) {
     return (f32)(u8)((arg0 + arg1) / 2) + (f32)(s8)((arg0 - arg1) / 2) * arg2;
 }
 
@@ -246,79 +246,79 @@ const u8 D_8038B604[0x234] =
     "colkind[%d][0] = %d, [1] = %d\n\000\000"
     "pt_end = %d\n\000\000\000";
 
-#define func_80375560 func_80375560__func_803758FC
-#define func_80375560_Struct func_80375560_Struct__func_803758FC
-#define func_80375560_StructData func_80375560_StructData__func_803758FC
-#define func_80375560_StructNode func_80375560_StructNode__func_803758FC
-#define func_80375688 func_80375688__func_803758FC
-#define func_80375688_Struct func_80375688_Struct__func_803758FC
-#define func_80375688_StructData func_80375688_StructData__func_803758FC
-#define func_803757E4 func_803757E4__func_803758FC
-#define func_803762CC func_803762CC__func_803758FC
-typedef struct func_80375560_StructData {
+#define battleModelBuildDrawOrder battleModelBuildDrawOrder__battleStatusLightMain
+#define battleModelBuildDrawOrder_Struct battleModelBuildDrawOrder_Struct__battleStatusLightMain
+#define battleModelBuildDrawOrder_StructData battleModelBuildDrawOrder_StructData__battleStatusLightMain
+#define battleModelBuildDrawOrder_StructNode battleModelBuildDrawOrder_StructNode__battleStatusLightMain
+#define battleModelSetLightRange battleModelSetLightRange__battleStatusLightMain
+#define battleModelSetLightRange_Struct battleModelSetLightRange_Struct__battleStatusLightMain
+#define battleModelSetLightRange_StructData battleModelSetLightRange_StructData__battleStatusLightMain
+#define battleStatusLightBlend battleStatusLightBlend__battleStatusLightMain
+#define battleStatusLightDestroy battleStatusLightDestroy__battleStatusLightMain
+typedef struct battleModelBuildDrawOrder_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375560_StructData;
-typedef struct func_80375560_StructNode {
-    struct func_80375560_StructNode *left;
+} battleModelBuildDrawOrder_StructData;
+typedef struct battleModelBuildDrawOrder_StructNode {
+    struct battleModelBuildDrawOrder_StructNode *left;
     u8 pad[4];
-    struct func_80375560_StructNode *right;
-} func_80375560_StructNode;
-typedef struct func_80375560_Struct {
+    struct battleModelBuildDrawOrder_StructNode *right;
+} battleModelBuildDrawOrder_StructNode;
+typedef struct battleModelBuildDrawOrder_Struct {
     u8 pad[0x24];
-    func_80375560_StructNode *root;
+    battleModelBuildDrawOrder_StructNode *root;
     u8 pad2[0x34];
-    func_80375560_StructData *data;
-} func_80375560_Struct;
-void func_80375560(func_80375560_Struct *arg0, func_80375560_StructNode **arg1);
-typedef struct func_80375688_StructData {
+    battleModelBuildDrawOrder_StructData *data;
+} battleModelBuildDrawOrder_Struct;
+void battleModelBuildDrawOrder(battleModelBuildDrawOrder_Struct *arg0, battleModelBuildDrawOrder_StructNode **arg1);
+typedef struct battleModelSetLightRange_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375688_StructData;
-typedef struct func_80375688_Struct {
+} battleModelSetLightRange_StructData;
+typedef struct battleModelSetLightRange_Struct {
     u8 pad[0x5C];
-    func_80375688_StructData *data;
-} func_80375688_Struct;
-void func_80375688(func_80375688_Struct *arg0, u8 arg1, u16 arg2, u16 arg3);
-u8 func_803757E4(u8 arg0, u8 arg1, f32 arg2);
-typedef struct func_803762CC_Struct {
+    battleModelSetLightRange_StructData *data;
+} battleModelSetLightRange_Struct;
+void battleModelSetLightRange(battleModelSetLightRange_Struct *arg0, u8 arg1, u16 arg2, u16 arg3);
+u8 battleStatusLightBlend(u8 arg0, u8 arg1, f32 arg2);
+typedef struct battleStatusLightDestroy_Struct {
     u8 pad[0x2C];
     s32 unk2C;
-} func_803762CC_Struct;
-void func_803762CC(func_803762CC_Struct *arg0, s32 arg1);
+} battleStatusLightDestroy_Struct;
+void battleStatusLightDestroy(battleStatusLightDestroy_Struct *arg0, s32 arg1);
 
 
-typedef struct func_803758FC_StructMaterial { u8 pad[0x34]; s32 unk34; } func_803758FC_StructMaterial;
-typedef struct func_803758FC_StructNode { u8 pad[0x2C]; func_803758FC_StructMaterial *unk2C; } func_803758FC_StructNode;
-typedef struct func_803758FC_StructActor {
-    u8 pad[0x24]; func_803758FC_StructNode *unk24; u8 pad28[0xE]; u16 unk36;
-    u8 pad38[0x24]; func_80375560_StructData *unk5C;
-} func_803758FC_StructActor;
-typedef struct func_803758FC_Struct {
-    u8 pad[0x2C]; func_803758FC_StructActor *unk2C;
+typedef struct battleStatusLightMain_StructMaterial { u8 pad[0x34]; s32 unk34; } battleStatusLightMain_StructMaterial;
+typedef struct battleStatusLightMain_StructNode { u8 pad[0x2C]; battleStatusLightMain_StructMaterial *unk2C; } battleStatusLightMain_StructNode;
+typedef struct battleStatusLightMain_StructActor {
+    u8 pad[0x24]; battleStatusLightMain_StructNode *unk24; u8 pad28[0xE]; u16 unk36;
+    u8 pad38[0x24]; battleModelBuildDrawOrder_StructData *unk5C;
+} battleStatusLightMain_StructActor;
+typedef struct battleStatusLightMain_Struct {
+    u8 pad[0x2C]; battleStatusLightMain_StructActor *unk2C;
     u8 unk30, unk31, unk32, unk33, unk34, unk35, unk36, unk37;
     u8 unk38, unk39, unk3A, unk3B, unk3C, unk3D, unk3E, unk3F;
-} func_803758FC_Struct;
-typedef struct func_803758FC_StructState {
+} battleStatusLightMain_Struct;
+typedef struct battleStatusLightMain_StructState {
     u8 pad[0x30]; u32 unk30; u8 pad34[0x6A]; u16 unk9E;
     u8 padA0[6]; u8 unkA6; u8 padA7[0x211];
     s16 unk2B8, unk2BA, unk2BC, unk2BE, unk2C0, unk2C2;
     u8 pad2C4[0xD2]; u8 unk396;
-} func_803758FC_StructState;
-typedef struct func_803758FC_StructGlobal {
+} battleStatusLightMain_StructState;
+typedef struct battleStatusLightMain_StructGlobal {
     u8 pad[0x1C]; u8 unk1C; u8 pad1D[0x13]; u16 unk30;
-    u8 pad32[0xAA]; func_803758FC_StructActor *unkDC;
+    u8 pad32[0xAA]; battleStatusLightMain_StructActor *unkDC;
     u8 padE0[0xE40]; u8 unkF20, unkF21, unkF22, unkF23, unkF24, unkF25;
     s8 unkF26, unkF27, unkF28; u8 padF29[0x108]; u8 unk1031;
-} func_803758FC_StructGlobal;
-typedef struct func_803758FC_StructRun { u8 color; u8 start; } func_803758FC_StructRun;
-extern func_803758FC_StructGlobal D_801BBBF0;
-extern func_803758FC_StructGlobal D_801BBBF0__a;
-extern func_803758FC_StructGlobal D_801BBBF0__b;
-extern func_803758FC_StructGlobal D_801BBBF0__c;
-extern func_803758FC_StructState D_801BC03C;
-extern func_803758FC_StructState D_801BC3D8;
-extern func_803758FC_StructNode *D_8008DA88[];
+} battleStatusLightMain_StructGlobal;
+typedef struct battleStatusLightMain_StructRun { u8 color; u8 start; } battleStatusLightMain_StructRun;
+extern battleStatusLightMain_StructGlobal D_801BBBF0;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__a;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__b;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__c;
+extern battleStatusLightMain_StructState D_801BC03C;
+extern battleStatusLightMain_StructState D_801BC3D8;
+extern battleStatusLightMain_StructNode *D_8008DA88[];
 extern u8 D_8017B768[];
 extern u8 D_801E0CB8[];
 extern u8 D_803854D0[];
@@ -336,116 +336,116 @@ extern void lightSetAmbient(u8, u8, u8, s32);
 extern void lightSetColor(u8, u8, u8, u8);
 extern void lightSetDir(u8, s8, s8, s8);
 
-#undef func_80375560
-#undef func_80375560_Struct
-#undef func_80375560_StructData
-#undef func_80375560_StructNode
-#undef func_80375688
-#undef func_80375688_Struct
-#undef func_80375688_StructData
-#undef func_803757E4
-#undef func_803762CC
-#define D_8008DA88 D_8008DA88__func_803758FC_877eba0b
-#define D_801BBBF0 D_801BBBF0__func_803758FC_877eba0b
-#define D_801BBBF0__a D_801BBBF0__a__func_803758FC_877eba0b
-#define D_801BBBF0__b D_801BBBF0__b__func_803758FC_877eba0b
-#define D_801BBBF0__c D_801BBBF0__c__func_803758FC_877eba0b
-#define D_801BC03C D_801BC03C__func_803758FC_877eba0b
-#define D_801BC3D8 D_801BC3D8__func_803758FC_877eba0b
-#define func_80375560 func_80375560__func_803758FC_877eba0b
-#define func_80375560_Struct func_80375560_Struct__func_803758FC_877eba0b
-#define func_80375560_StructData func_80375560_StructData__func_803758FC_877eba0b
-#define func_80375560_StructNode func_80375560_StructNode__func_803758FC_877eba0b
-#define func_80375688 func_80375688__func_803758FC_877eba0b
-#define func_80375688_Struct func_80375688_Struct__func_803758FC_877eba0b
-#define func_80375688_StructData func_80375688_StructData__func_803758FC_877eba0b
-#define func_803757E4 func_803757E4__func_803758FC_877eba0b
-#define func_803758FC_Struct func_803758FC_Struct__func_803758FC_877eba0b
-#define func_803758FC_StructActor func_803758FC_StructActor__func_803758FC_877eba0b
-#define func_803758FC_StructGlobal func_803758FC_StructGlobal__func_803758FC_877eba0b
-#define func_803758FC_StructMaterial func_803758FC_StructMaterial__func_803758FC_877eba0b
-#define func_803758FC_StructNode func_803758FC_StructNode__func_803758FC_877eba0b
-#define func_803758FC_StructRun func_803758FC_StructRun__func_803758FC_877eba0b
-#define func_803758FC_StructState func_803758FC_StructState__func_803758FC_877eba0b
-#define func_803762CC func_803762CC__func_803758FC_877eba0b
-#define func_803762CC_Struct func_803762CC_Struct__func_803758FC_877eba0b
-typedef struct func_80375560_StructData {
+#undef battleModelBuildDrawOrder
+#undef battleModelBuildDrawOrder_Struct
+#undef battleModelBuildDrawOrder_StructData
+#undef battleModelBuildDrawOrder_StructNode
+#undef battleModelSetLightRange
+#undef battleModelSetLightRange_Struct
+#undef battleModelSetLightRange_StructData
+#undef battleStatusLightBlend
+#undef battleStatusLightDestroy
+#define D_8008DA88 D_8008DA88__battleStatusLightMain_877eba0b
+#define D_801BBBF0 D_801BBBF0__battleStatusLightMain_877eba0b
+#define D_801BBBF0__a D_801BBBF0__a__battleStatusLightMain_877eba0b
+#define D_801BBBF0__b D_801BBBF0__b__battleStatusLightMain_877eba0b
+#define D_801BBBF0__c D_801BBBF0__c__battleStatusLightMain_877eba0b
+#define D_801BC03C D_801BC03C__battleStatusLightMain_877eba0b
+#define D_801BC3D8 D_801BC3D8__battleStatusLightMain_877eba0b
+#define battleModelBuildDrawOrder battleModelBuildDrawOrder__battleStatusLightMain_877eba0b
+#define battleModelBuildDrawOrder_Struct battleModelBuildDrawOrder_Struct__battleStatusLightMain_877eba0b
+#define battleModelBuildDrawOrder_StructData battleModelBuildDrawOrder_StructData__battleStatusLightMain_877eba0b
+#define battleModelBuildDrawOrder_StructNode battleModelBuildDrawOrder_StructNode__battleStatusLightMain_877eba0b
+#define battleModelSetLightRange battleModelSetLightRange__battleStatusLightMain_877eba0b
+#define battleModelSetLightRange_Struct battleModelSetLightRange_Struct__battleStatusLightMain_877eba0b
+#define battleModelSetLightRange_StructData battleModelSetLightRange_StructData__battleStatusLightMain_877eba0b
+#define battleStatusLightBlend battleStatusLightBlend__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_Struct battleStatusLightMain_Struct__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructActor battleStatusLightMain_StructActor__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructGlobal battleStatusLightMain_StructGlobal__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructMaterial battleStatusLightMain_StructMaterial__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructNode battleStatusLightMain_StructNode__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructRun battleStatusLightMain_StructRun__battleStatusLightMain_877eba0b
+#define battleStatusLightMain_StructState battleStatusLightMain_StructState__battleStatusLightMain_877eba0b
+#define battleStatusLightDestroy battleStatusLightDestroy__battleStatusLightMain_877eba0b
+#define battleStatusLightDestroy_Struct battleStatusLightDestroy_Struct__battleStatusLightMain_877eba0b
+typedef struct battleModelBuildDrawOrder_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375560_StructData;
-typedef struct func_80375560_StructNode {
-    struct func_80375560_StructNode *left;
+} battleModelBuildDrawOrder_StructData;
+typedef struct battleModelBuildDrawOrder_StructNode {
+    struct battleModelBuildDrawOrder_StructNode *left;
     u8 pad[4];
-    struct func_80375560_StructNode *right;
-} func_80375560_StructNode;
-typedef struct func_80375560_Struct {
+    struct battleModelBuildDrawOrder_StructNode *right;
+} battleModelBuildDrawOrder_StructNode;
+typedef struct battleModelBuildDrawOrder_Struct {
     u8 pad[0x24];
-    func_80375560_StructNode *root;
+    battleModelBuildDrawOrder_StructNode *root;
     u8 pad2[0x34];
-    func_80375560_StructData *data;
-} func_80375560_Struct;
-void func_80375560(func_80375560_Struct *arg0, func_80375560_StructNode **arg1);
-typedef struct func_80375688_StructData {
+    battleModelBuildDrawOrder_StructData *data;
+} battleModelBuildDrawOrder_Struct;
+void battleModelBuildDrawOrder(battleModelBuildDrawOrder_Struct *arg0, battleModelBuildDrawOrder_StructNode **arg1);
+typedef struct battleModelSetLightRange_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80375688_StructData;
-typedef struct func_80375688_Struct {
+} battleModelSetLightRange_StructData;
+typedef struct battleModelSetLightRange_Struct {
     u8 pad[0x5C];
-    func_80375688_StructData *data;
-} func_80375688_Struct;
-void func_80375688(func_80375688_Struct *arg0, u8 arg1, u16 arg2, u16 arg3);
-u8 func_803757E4(u8 arg0, u8 arg1, f32 arg2);
-typedef struct func_803762CC_Struct {
+    battleModelSetLightRange_StructData *data;
+} battleModelSetLightRange_Struct;
+void battleModelSetLightRange(battleModelSetLightRange_Struct *arg0, u8 arg1, u16 arg2, u16 arg3);
+u8 battleStatusLightBlend(u8 arg0, u8 arg1, f32 arg2);
+typedef struct battleStatusLightDestroy_Struct {
     u8 pad[0x2C];
     s32 unk2C;
-} func_803762CC_Struct;
-void func_803762CC(func_803762CC_Struct *arg0, s32 arg1);
+} battleStatusLightDestroy_Struct;
+void battleStatusLightDestroy(battleStatusLightDestroy_Struct *arg0, s32 arg1);
 
 #define DPRINT(args)
 
 
-typedef struct func_803758FC_StructMaterial { u8 pad[0x34]; s32 unk34; } func_803758FC_StructMaterial;
-typedef struct func_803758FC_StructNode { u8 pad[0x2C]; func_803758FC_StructMaterial *unk2C; } func_803758FC_StructNode;
-typedef struct func_803758FC_StructActor {
-    u8 pad[0x24]; func_803758FC_StructNode *unk24; u8 pad28[0xE]; u16 unk36;
-    u8 pad38[0x24]; func_80375560_StructData *unk5C;
-} func_803758FC_StructActor;
-typedef struct func_803758FC_Struct {
-    u8 pad[0x2C]; func_803758FC_StructActor *unk2C;
+typedef struct battleStatusLightMain_StructMaterial { u8 pad[0x34]; s32 unk34; } battleStatusLightMain_StructMaterial;
+typedef struct battleStatusLightMain_StructNode { u8 pad[0x2C]; battleStatusLightMain_StructMaterial *unk2C; } battleStatusLightMain_StructNode;
+typedef struct battleStatusLightMain_StructActor {
+    u8 pad[0x24]; battleStatusLightMain_StructNode *unk24; u8 pad28[0xE]; u16 unk36;
+    u8 pad38[0x24]; battleModelBuildDrawOrder_StructData *unk5C;
+} battleStatusLightMain_StructActor;
+typedef struct battleStatusLightMain_Struct {
+    u8 pad[0x2C]; battleStatusLightMain_StructActor *unk2C;
     u8 unk30, unk31, unk32, unk33, unk34, unk35, unk36, unk37;
     u8 unk38, unk39, unk3A, unk3B, unk3C, unk3D, unk3E, unk3F;
-} func_803758FC_Struct;
-typedef struct func_803758FC_StructState {
+} battleStatusLightMain_Struct;
+typedef struct battleStatusLightMain_StructState {
     u8 pad[0x30]; u32 unk30; u8 pad34[0x6A]; u16 unk9E;
     u8 padA0[6]; u8 unkA6; u8 padA7[0x211];
     s16 unk2B8, unk2BA, unk2BC, unk2BE, unk2C0, unk2C2;
     u8 pad2C4[0xD2]; u8 unk396;
-} func_803758FC_StructState;
-typedef struct func_803758FC_StructGlobal {
+} battleStatusLightMain_StructState;
+typedef struct battleStatusLightMain_StructGlobal {
     u8 pad[0x1C]; u8 unk1C; u8 pad1D[0x13]; u16 unk30;
-    u8 pad32[0xAA]; func_803758FC_StructActor *unkDC;
+    u8 pad32[0xAA]; battleStatusLightMain_StructActor *unkDC;
     u8 padE0[0xE40]; u8 unkF20, unkF21, unkF22, unkF23, unkF24, unkF25;
     s8 unkF26, unkF27, unkF28; u8 padF29[0x108]; u8 unk1031;
-} func_803758FC_StructGlobal;
-typedef struct func_803758FC_StructRun { u8 color; u8 start; } func_803758FC_StructRun;
-extern func_803758FC_StructGlobal D_801BBBF0;
-extern func_803758FC_StructGlobal D_801BBBF0__a;
-extern func_803758FC_StructGlobal D_801BBBF0__b;
-extern func_803758FC_StructGlobal D_801BBBF0__c;
-extern func_803758FC_StructState D_801BC03C;
-extern func_803758FC_StructState D_801BC3D8;
-extern func_803758FC_StructNode *D_8008DA88[];
+} battleStatusLightMain_StructGlobal;
+typedef struct battleStatusLightMain_StructRun { u8 color; u8 start; } battleStatusLightMain_StructRun;
+extern battleStatusLightMain_StructGlobal D_801BBBF0;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__a;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__b;
+extern battleStatusLightMain_StructGlobal D_801BBBF0__c;
+extern battleStatusLightMain_StructState D_801BC03C;
+extern battleStatusLightMain_StructState D_801BC3D8;
+extern battleStatusLightMain_StructNode *D_8008DA88[];
 
-void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
-    func_803758FC_StructState *v;
+void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
+    battleStatusLightMain_StructState *v;
     s32 i;
     u8 r, g, b, r2, g2, b2;
     u16 sp78;
     s16 angle;
     u16 sp74;
     f32 f;
-    func_80375560_StructData *data;
-    func_803758FC_StructRun runs[25];
+    battleModelBuildDrawOrder_StructData *data;
+    battleStatusLightMain_StructRun runs[25];
     u8 index;
     u8 flags;
     u8 count;
@@ -457,7 +457,7 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
     if (D_801BBBF0.unk1031 == 0xF) return;
     arg0->unk31 = data->count;
     gobjCollectDobjs(arg0->unk2C);
-    func_80375560((func_80375560_Struct *)arg0->unk2C, (func_80375560_StructNode **)D_8008DA88);
+    battleModelBuildDrawOrder((battleModelBuildDrawOrder_Struct *)arg0->unk2C, (battleModelBuildDrawOrder_StructNode **)D_8008DA88);
     if (arg0->unk2C->unk24->unk2C->unk34 == (s32)D_801E0CB8 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_803854D0 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_80385508) {
         flags = D_8038CCE0[arg0->unk31 - 1];
         for (i = 1; i < arg0->unk31; i++) {
@@ -511,9 +511,9 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
         } else if (flags & 0x10) {
             arg0->unk33 = 0x10; r = 0x30; g = 0x20; b = 0xFF;
         }
-        arg0->unk39 = func_803757E4(r, r2, f);
-        arg0->unk3A = func_803757E4(g, g2, f);
-        arg0->unk3B = func_803757E4(b, b2, f);
+        arg0->unk39 = battleStatusLightBlend(r, r2, f);
+        arg0->unk3A = battleStatusLightBlend(g, g2, f);
+        arg0->unk3B = battleStatusLightBlend(b, b2, f);
         lightSetAmbient(arg0->unk30, arg0->unk39, arg0->unk3A, arg0->unk3B);
         lightSetColor(arg0->unk30, D_801BBBF0.unkF23, D_801BBBF0.unkF24, D_801BBBF0.unkF25);
         if (D_801BBBF0.unkDC) { DPRINT((D_801BBBF0.unkDC)); }
@@ -528,9 +528,9 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
         angle = (s16)(s32)(((f64)(u32)D_801BBBF0.unk30 / 47.0) * 8192.0) & 0x1FFF;
         if (D_801BBBF0.unkDC == arg0->unk2C) angle += 0xAAA;
         f = func_8001EAD0(angle);
-        arg0->unk3D = func_803757E4(0xFF, r2, f);
-        arg0->unk3E = func_803757E4(0x40, g2, f);
-        arg0->unk3F = func_803757E4(0x40, b2, f);
+        arg0->unk3D = battleStatusLightBlend(0xFF, r2, f);
+        arg0->unk3E = battleStatusLightBlend(0x40, g2, f);
+        arg0->unk3F = battleStatusLightBlend(0x40, b2, f);
         lightSetAmbient(arg0->unk30 + 2, arg0->unk3D, arg0->unk3E, arg0->unk3F);
         if (D_801BBBF0.unkF23) { DPRINT((D_801BBBF0.unkF23)); }
         lightSetColor(arg0->unk30 + 2, D_801BBBF0__b.unkF23, D_801BBBF0__b.unkF24, D_801BBBF0__b.unkF25);
@@ -538,19 +538,19 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
         if (arg0->unk3C & 1) {
             if (sp78 == 0x56 || sp78 == 0xF6 || sp78 == 0x5A || sp78 == 0x5B) sp74 = 3;
             else sp74 = 6;
-            func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, sp74, sp74);
-            if (arg0->unk31 == 0x14) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x13, 0x13);
-            else if (arg0->unk31 >= 0x15) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x13, 0x15);
+            battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, sp74, sp74);
+            if (arg0->unk31 == 0x14) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x13, 0x13);
+            else if (arg0->unk31 >= 0x15) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x13, 0x15);
         }
         if (arg0->unk3C & 2) {
             if (sp78 == 0x56 || sp78 == 0xF6 || sp78 == 0x5A || sp78 == 0x5B) sp74 = 2;
             else sp74 = 3;
-            func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 1, sp74);
+            battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 1, sp74);
         }
-        if (arg0->unk3C & 4) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 0xA, 0xC);
-        if (arg0->unk3C & 8) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 7, 9);
-        if (arg0->unk3C & 0x10) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x10, 0x12);
-        if (arg0->unk3C & 0x20) func_80375688((func_80375688_Struct *)arg0->unk2C, arg0->unk30 + 2, 0xD, 0xF);
+        if (arg0->unk3C & 4) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 0xA, 0xC);
+        if (arg0->unk3C & 8) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 7, 9);
+        if (arg0->unk3C & 0x10) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 0x10, 0x12);
+        if (arg0->unk3C & 0x20) battleModelSetLightRange((battleModelSetLightRange_Struct *)arg0->unk2C, arg0->unk30 + 2, 0xD, 0xF);
     }
     for (i = 0; i < 25; i++) {
         runs[i].color = 0xFF;
@@ -582,7 +582,7 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
     arg0->unk36 = arg0->unk3A;
     arg0->unk37 = arg0->unk3B;
     flags = D_801BCC21;
-    if (flags >= 0xA && flags != 0xF) gobjSetMidProc(arg0, func_803762CC);
+    if (flags >= 0xA && flags != 0xF) gobjSetMidProc(arg0, battleStatusLightDestroy);
 }
 #undef DPRINT
 #undef D_8008DA88
@@ -592,54 +592,54 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
 #undef D_801BBBF0__c
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_80375560
-#undef func_80375560_Struct
-#undef func_80375560_StructData
-#undef func_80375560_StructNode
-#undef func_80375688
-#undef func_80375688_Struct
-#undef func_80375688_StructData
-#undef func_803757E4
-#undef func_803758FC_Struct
-#undef func_803758FC_StructActor
-#undef func_803758FC_StructGlobal
-#undef func_803758FC_StructMaterial
-#undef func_803758FC_StructNode
-#undef func_803758FC_StructRun
-#undef func_803758FC_StructState
-#undef func_803762CC
-#undef func_803762CC_Struct
-#define func_80375560 func_80375560__func_803758FC
-#define func_80375560_Struct func_80375560_Struct__func_803758FC
-#define func_80375560_StructData func_80375560_StructData__func_803758FC
-#define func_80375560_StructNode func_80375560_StructNode__func_803758FC
-#define func_80375688 func_80375688__func_803758FC
-#define func_80375688_Struct func_80375688_Struct__func_803758FC
-#define func_80375688_StructData func_80375688_StructData__func_803758FC
-#define func_803757E4 func_803757E4__func_803758FC
-#define func_803762CC func_803762CC__func_803758FC
-#undef func_80375560
-#undef func_80375560_Struct
-#undef func_80375560_StructData
-#undef func_80375560_StructNode
-#undef func_80375688
-#undef func_80375688_Struct
-#undef func_80375688_StructData
-#undef func_803757E4
-#undef func_803762CC
+#undef battleModelBuildDrawOrder
+#undef battleModelBuildDrawOrder_Struct
+#undef battleModelBuildDrawOrder_StructData
+#undef battleModelBuildDrawOrder_StructNode
+#undef battleModelSetLightRange
+#undef battleModelSetLightRange_Struct
+#undef battleModelSetLightRange_StructData
+#undef battleStatusLightBlend
+#undef battleStatusLightMain_Struct
+#undef battleStatusLightMain_StructActor
+#undef battleStatusLightMain_StructGlobal
+#undef battleStatusLightMain_StructMaterial
+#undef battleStatusLightMain_StructNode
+#undef battleStatusLightMain_StructRun
+#undef battleStatusLightMain_StructState
+#undef battleStatusLightDestroy
+#undef battleStatusLightDestroy_Struct
+#define battleModelBuildDrawOrder battleModelBuildDrawOrder__battleStatusLightMain
+#define battleModelBuildDrawOrder_Struct battleModelBuildDrawOrder_Struct__battleStatusLightMain
+#define battleModelBuildDrawOrder_StructData battleModelBuildDrawOrder_StructData__battleStatusLightMain
+#define battleModelBuildDrawOrder_StructNode battleModelBuildDrawOrder_StructNode__battleStatusLightMain
+#define battleModelSetLightRange battleModelSetLightRange__battleStatusLightMain
+#define battleModelSetLightRange_Struct battleModelSetLightRange_Struct__battleStatusLightMain
+#define battleModelSetLightRange_StructData battleModelSetLightRange_StructData__battleStatusLightMain
+#define battleStatusLightBlend battleStatusLightBlend__battleStatusLightMain
+#define battleStatusLightDestroy battleStatusLightDestroy__battleStatusLightMain
+#undef battleModelBuildDrawOrder
+#undef battleModelBuildDrawOrder_Struct
+#undef battleModelBuildDrawOrder_StructData
+#undef battleModelBuildDrawOrder_StructNode
+#undef battleModelSetLightRange
+#undef battleModelSetLightRange_Struct
+#undef battleModelSetLightRange_StructData
+#undef battleStatusLightBlend
+#undef battleStatusLightDestroy
 
-#define func_803762CC_Struct func_803762CC_Struct__func_803762CC
+#define battleStatusLightDestroy_Struct battleStatusLightDestroy_Struct__battleStatusLightDestroy
 
 extern void gobjDestroy(void *);
 
-typedef struct func_803762CC_Struct {
+typedef struct battleStatusLightDestroy_Struct {
     u8 pad[0x2C];
     s32 unk2C;
-} func_803762CC_Struct;
+} battleStatusLightDestroy_Struct;
 
-void func_803762CC(func_803762CC_Struct *arg0, s32 arg1) {
+void battleStatusLightDestroy(battleStatusLightDestroy_Struct *arg0, s32 arg1) {
     gobjClearDobjLights(arg0->unk2C);
     gobjDestroy(arg0);
 }
-#undef func_803762CC_Struct
+#undef battleStatusLightDestroy_Struct
 

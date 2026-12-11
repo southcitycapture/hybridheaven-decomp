@@ -95,11 +95,11 @@ typedef struct {
     u8 pad391[0x3A8 - 0x391];
     f32 unk3A8;
 } battleFighterControl_Player;
-extern void func_8021ECD4(void *, s32);
+extern void battleFighterControlIdle(void *, s32);
 extern void func_802237B0(s32, s32);
 
-extern void func_8022038C(s32, s32, s16);
-extern void func_8021FF78(s32, s32);
+extern void battleFighterZMoveSteer(s32, s32, s16);
+extern void battleFighterZMoveIdle(s32, s32);
 
 void battleFighterZMove(s32 arg0, s32 arg1) {
     struct battleFighterQuickStep_Struct *v;
@@ -122,14 +122,14 @@ void battleFighterZMove(s32 arg0, s32 arg1) {
     if ((f64)(x * x + y * y) > 1.0) {
         func_802237B0(arg0, 1);
         ang = func_8001EF38(x, y) + a;
-        func_8022038C(arg0, arg1, ang);
+        battleFighterZMoveSteer(arg0, arg1, ang);
         return;
     }
     func_802237B0(arg0, 0);
     if (((battleFighterControl_Player *)v)->unk390 == 4) {
-        func_8021FF78(arg0, arg1);
+        battleFighterZMoveIdle(arg0, arg1);
         return;
     }
-    func_8021ECD4(arg0, arg1);
+    battleFighterControlIdle(arg0, arg1);
     gobjSetMidProc(arg0, battleFighterControl);
 }

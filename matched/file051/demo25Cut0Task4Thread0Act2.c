@@ -1,6 +1,6 @@
 #include "context.h"
 extern u8 D_801DAB14[];
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 extern f32 D_801E7904;
 extern f32 D_801E7908;
@@ -18,7 +18,7 @@ s32 demo25Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         *(f32 *)(FUNC_801E46A4_SUB + 8) = 0.0f;
         *(f32 *)(FUNC_801E46A4_SUB + 0xC) = 0.200000003f;
         *(s16 *)(FUNC_801E46A4_SUB + 0x12) = 0x400;
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 3;
     }
     return 2;

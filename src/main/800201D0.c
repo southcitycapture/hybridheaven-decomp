@@ -3,7 +3,7 @@
 #define sndSetPan sndSetPan__merge_frozen
 #include "common.h"
 extern void trkSetPitch(void);
-extern s32 func_80023D04();
+extern s32 trkSetVolume();
 extern void trkEnvAttack(void);
 extern void trkEnvTick(void);
 extern void sndCmdDrumInstrument(u8);
@@ -119,8 +119,8 @@ extern u8 D_800CBAB8;
 extern s8 D_800CBB21;
 extern u8 D_800CBAB0;
 extern u8 D_800CBB22;
-#define func_80020460 func_80020460__decl81
-extern s32 func_80020460(s32);
+#define sndPlayerHandler sndPlayerHandler__decl81
+extern s32 sndPlayerHandler(s32);
 extern void alSynAddPlayer(s32, void *, u8 *, u8 *);
 typedef struct sndInitPlayer_Struct { s32 unk0; void *unk4; void *unk8; } sndInitPlayer_Struct;
 
@@ -130,25 +130,25 @@ void sndInitPlayer(sndInitPlayer_Struct *arg0) {
     gSndTicks = D_800CBB22 = D_800CBAB5 = D_800CBAB8 = *(u8 *)&D_800CBB21 = 0;
     D_800CBAB7 = D_800CBAB6 = 0;
     arg0->unk0 = 0;
-    arg0->unk8 = (void *)func_80020460;
+    arg0->unk8 = (void *)sndPlayerHandler;
     arg0->unk4 = arg0;
     alSynAddPlayer(alGlobals, arg0, &D_800CBAB5, &D_800CBB22);
 }
-#undef func_80020460
+#undef sndPlayerHandler
 
-#define D_800CBAB1 D_800CBAB1__func_80020460
-#define D_800CBB48 D_800CBB48__func_80020460
-#define D_800CBB4C D_800CBB4C__func_80020460
-#define D_800CBDB0 D_800CBDB0__func_80020460
-#define D_800CBDB3 D_800CBDB3__func_80020460
-#define D_800CBDD0 D_800CBDD0__func_80020460
-#define sndInitVoices sndInitVoices__func_80020460
-#define func_800211B4 func_800211B4__func_80020460
-#define func_800213DC func_800213DC__func_80020460
-#define func_80021EB8 func_80021EB8__func_80020460
-#define func_80022044 func_80022044__func_80020460
-#define func_80022778 func_80022778__func_80020460
-#define func_80022DC0 func_80022DC0__func_80020460
+#define D_800CBAB1 D_800CBAB1__sndPlayerHandler
+#define D_800CBB48 D_800CBB48__sndPlayerHandler
+#define D_800CBB4C D_800CBB4C__sndPlayerHandler
+#define D_800CBDB0 D_800CBDB0__sndPlayerHandler
+#define D_800CBDB3 D_800CBDB3__sndPlayerHandler
+#define D_800CBDD0 D_800CBDD0__sndPlayerHandler
+#define sndInitVoices sndInitVoices__sndPlayerHandler
+#define sndServeVariations sndServeVariations__sndPlayerHandler
+#define sndServeCmds sndServeCmds__sndPlayerHandler
+#define sndStartMusic sndStartMusic__sndPlayerHandler
+#define sndLoadMusicStep sndLoadMusicStep__sndPlayerHandler
+#define sndFadeOutMusicSlot sndFadeOutMusicSlot__sndPlayerHandler
+#define sndUpdateTracks sndUpdateTracks__sndPlayerHandler
 extern u8 D_800CBAB1;
 extern s32 D_800CBB48;
 extern u16 D_800CBB4C;
@@ -157,16 +157,16 @@ extern u8 D_800CBDB3;
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
 void sndInitVoices(void);
-void func_800211B4(void);
-void func_800213DC(void);
-extern void func_80021EB8();
-void func_80022044(void);
-void func_80022778(u8 arg0);
-void func_80022DC0(void);
+void sndServeVariations(void);
+void sndServeCmds(void);
+extern void sndStartMusic();
+void sndLoadMusicStep(void);
+void sndFadeOutMusicSlot(u8 arg0);
+void sndUpdateTracks(void);
 
 
 extern void sndServeRequests(void);
-s32 func_80020460(s32 arg0) {
+s32 sndPlayerHandler(s32 arg0) {
     u32 w;
     u8 *end;
     u8 *p;
@@ -179,16 +179,16 @@ s32 func_80020460(s32 arg0) {
     } else {
         p = D_800CBDB0;
         if (D_800CBB4C != 0) {
-            func_80022044();
+            sndLoadMusicStep();
         } else {
             end = D_800CBDB0 + 3;
 loop:
             if (*p != 0) {
                 if ((s32)(w = *p) < 0xF0) {
                     D_800CBB48 = *p;
-                    func_80021EB8(end, w);
+                    sndStartMusic(end, w);
                 } else {
-                    func_80022778(w & 0xF);
+                    sndFadeOutMusicSlot(w & 0xF);
                 }
                 *p = 0;
             } else {
@@ -199,15 +199,15 @@ loop:
             }
         }
         if (D_800CBDB3 != 0) {
-            func_800211B4();
+            sndServeVariations();
         }
         if (D_800CBDD0 != 0) {
-            func_800213DC();
+            sndServeCmds();
         }
         if (D_800CBAB1 == 0) {
             sndServeRequests();
         }
-        func_80022DC0();
+        sndUpdateTracks();
         gSndTicks++;
     }
     return 0x1388;
@@ -219,12 +219,12 @@ loop:
 #undef D_800CBDB3
 #undef D_800CBDD0
 #undef sndInitVoices
-#undef func_800211B4
-#undef func_800213DC
-#undef func_80021EB8
-#undef func_80022044
-#undef func_80022778
-#undef func_80022DC0
+#undef sndServeVariations
+#undef sndServeCmds
+#undef sndStartMusic
+#undef sndLoadMusicStep
+#undef sndFadeOutMusicSlot
+#undef sndUpdateTracks
 
 #define D_80096A98 D_80096A98__sndInitVoices
 
@@ -250,7 +250,7 @@ typedef struct sndInitVoices_L { s16 a; s16 b; s8 c; } sndInitVoices_L;
 extern u32 D_801B5520;
 extern void *D_800CBDA4;
 extern u8 D_800CBBE0[];
-extern void func_80022528(void);
+extern void sndStopAll(void);
 extern sndInitVoices_T *D_80096A98[];
 extern s32 D_800CBE08;
 extern u8 D_801B62A0[];
@@ -337,7 +337,7 @@ void sndInitVoices(void) {
         P->unkE = 1;
         alSynStartVoiceParams(alGlobals, voice, P->unk14, 1.0f, 0, 0x40, 0, 0);
     }
-    func_80022528();
+    sndStopAll();
     D_800CBE08 = alSynGetFXRef(alGlobals, 0, 0);
 }
 #undef P
@@ -366,7 +366,7 @@ void func_80020744(s32 arg0) {
 
 extern void D_800207D0(u16, u8, u8);
 
-void func_80020770(u16 arg0, u8 arg1) {
+void sndPlayPan(u16 arg0, u8 arg1) {
     D_800207D0(arg0, arg1, 0);
 }
 
@@ -565,7 +565,7 @@ void sndApplyParam(s32 arg0) {
 
 extern u8 D_800CBAD0[];
 
-void func_80020B98(u8 arg0, u8 arg1) {
+void sndSetFxMix(u8 arg0, u8 arg1) {
     if (arg1 >= 0x15) {
         arg1 = 0x14;
     }
@@ -579,49 +579,49 @@ void func_80020B98(u8 arg0, u8 arg1) {
 
 
 
-void func_80020BE4(void) {
+void sndClearFxMix(void) {
     D_800CBAD0[1] = 0;
     D_800CBAD0[0] = 0;
 }
 
 
-extern void func_80020C20(s32, u16);
+extern void sndPlayQueuedDelay(s32, u16);
 
 void func_80020BF8(s32 arg0) {
     s32 *p = &arg0;
-    func_80020C20(arg0 & 0xFFFF, 0);
+    sndPlayQueuedDelay(arg0 & 0xFFFF, 0);
 }
 
-#define D_800CBB90 D_800CBB90__func_80020C20
-#define D_800CBB91 D_800CBB91__func_80020C20
-#define D_800CBB98 D_800CBB98__func_80020C20
-#define func_80021094_Struct func_80021094_Struct__func_80020C20
+#define D_800CBB90 D_800CBB90__sndPlayQueuedDelay
+#define D_800CBB91 D_800CBB91__sndPlayQueuedDelay
+#define D_800CBB98 D_800CBB98__sndPlayQueuedDelay
+#define sndServeQueue_Struct sndServeQueue_Struct__sndPlayQueuedDelay
 extern u8 D_800CBB90[];
 extern u8 D_800CBB91[];
-typedef struct func_80021094_Struct {
+typedef struct sndServeQueue_Struct {
     u16 unk0;
     u16 unk2;
-} func_80021094_Struct;
-extern func_80021094_Struct D_800CBB98[][16];
+} sndServeQueue_Struct;
+extern sndServeQueue_Struct D_800CBB98[][16];
 
 
-typedef struct { unsigned value : 32; } func_80020C20_StructWord;
+typedef struct { unsigned value : 32; } sndPlayQueuedDelay_StructWord;
 
-void func_80020C20(s32 arg0, u16 arg1)
+void sndPlayQueuedDelay(s32 arg0, u16 arg1)
 {
     s32 bank;
     s32 index;
     s32 i;
 
     arg0 = (u16)*(s32 *)&arg0;
-    if ((s32)((func_80020C20_StructWord *)&arg0)->value >= 0x300) {
+    if ((s32)((sndPlayQueuedDelay_StructWord *)&arg0)->value >= 0x300) {
         D_800CBAB1 = 0xFF;
         bank = 0;
         if (D_800CBB90[bank] < 16) {
             if (D_800CBB90[bank] >= 4) {
                 index = D_800CBB91[bank];
                 for (i = 0; i < D_800CBB90[bank]; i++) {
-                    if ((s32)((func_80020C20_StructWord *)&arg0)->value == D_800CBB98[bank][index].unk0) {
+                    if ((s32)((sndPlayQueuedDelay_StructWord *)&arg0)->value == D_800CBB98[bank][index].unk0) {
                         D_800CBB98[bank][index].unk0 = 0;
                         D_800CBB98[bank][index].unk2 = 0;
                         break;
@@ -646,12 +646,12 @@ void func_80020C20(s32 arg0, u16 arg1)
 #undef D_800CBB90
 #undef D_800CBB91
 #undef D_800CBB98
-#undef func_80021094_Struct
+#undef sndServeQueue_Struct
 
 
 extern u8 D_800CBB90[];
 
-void func_80020D2C(s32 arg0) {
+void sndQueueClear(s32 arg0) {
     D_800CBB90[arg0] = 0;
 }
 
@@ -664,7 +664,7 @@ u8 func_80020D3C(s32 arg0) {
 
 extern u8 D_800CBBD8[];
 
-s32 func_80020D4C(s32 arg0) {
+s32 sndQueueBusy(s32 arg0) {
     return D_800CBBD8[arg0] + D_800CBB90[arg0];
 }
 
@@ -673,7 +673,7 @@ extern u16 D_800CBABE;
 extern u16 D_800CBAC2;
 extern u32 D_801B5520;
 
-s32 func_80020D6C(void) {
+s32 sndMusicState(void) {
     s32 var_v1;
 
     var_v1 = D_800CBABE + D_800CBAC2;
@@ -709,20 +709,20 @@ s32 func_80020DAC(u16 arg0) {
 }
 
 
-typedef struct func_80020EA0_Struct {
+typedef struct sndGetSlotMusic_Struct {
     u32 value;
     u8 pad[0xD4];
-} func_80020EA0_Struct;
+} sndGetSlotMusic_Struct;
 
-#define func_80020EA0_Struct func_80020EA0_Struct__func_80020EA0
+#define sndGetSlotMusic_Struct sndGetSlotMusic_Struct__sndGetSlotMusic
 
 
-typedef struct func_80020EA0_Struct {
+typedef struct sndGetSlotMusic_Struct {
     u32 value;
     u8 pad[0xD4];
-} func_80020EA0_Struct;
+} sndGetSlotMusic_Struct;
 
-s32 func_80020EA0(s32 arg0) {
+s32 sndGetSlotMusic(s32 arg0) {
     s32 i;
 
     if (arg0 == 0) {
@@ -733,30 +733,30 @@ s32 func_80020EA0(s32 arg0) {
         return 0;
     }
     for (i = 0; i < 16; i++) {
-        if ((((func_80020EA0_Struct *)&D_801B5520)[i].value & 0x7FFF) == D_800CBDAC[arg0]) {
+        if ((((sndGetSlotMusic_Struct *)&D_801B5520)[i].value & 0x7FFF) == D_800CBDAC[arg0]) {
             return D_800CBDAC[arg0];
         }
     }
     return 0;
 }
-#undef func_80020EA0_Struct
+#undef sndGetSlotMusic_Struct
 
 #undef sndServeRequests
 #undef sndAddSlot
 #define D_800CBB28 D_800CBB28__sndServeRequests
 #define D_800CBB48 D_800CBB48__sndServeRequests
 #define sndApplyParam sndApplyParam__sndServeRequests
-#define func_80021094 func_80021094__sndServeRequests
-#define func_80021968 func_80021968__sndServeRequests
-#define func_80021EB8 func_80021EB8__sndServeRequests
+#define sndServeQueue sndServeQueue__sndServeRequests
+#define sndStartSound sndStartSound__sndServeRequests
+#define sndStartMusic sndStartMusic__sndServeRequests
 #define sndAddSlot sndAddSlot__sndServeRequests
 extern s32 D_800CBB48;
-void func_80021EB8(void);
+void sndStartMusic(void);
 
 
 extern u32 D_800CBB28[];
-void func_80021094(void);
-void func_80021968(s32);
+void sndServeQueue(void);
+void sndStartSound(s32);
 void sndAddSlot(void);
 void sndApplyParam(s32);
 
@@ -773,16 +773,16 @@ void sndServeRequests(void) {
             if (id < 0x10) {
                 D_80047E0C[id - 1]();
             } else {
-                func_80021EB8();
+                sndStartMusic();
             }
         } else if (id < 0x8000) {
-            func_80021968(0);
+            sndStartSound(0);
         } else {
             sndAddSlot();
         }
     }
     i = 0;
-    func_80021094();
+    sndServeQueue();
     while (D_800CBB20 != 0) {
         sndApplyParam(i);
         i++;
@@ -792,38 +792,38 @@ void sndServeRequests(void) {
 #undef D_800CBB28
 #undef D_800CBB48
 #undef sndApplyParam
-#undef func_80021094
-#undef func_80021968
-#undef func_80021EB8
+#undef sndServeQueue
+#undef sndStartSound
+#undef sndStartMusic
 #undef sndAddSlot
 #define sndServeRequests sndServeRequests__merge_frozen
 #define sndAddSlot sndAddSlot__merge_frozen
 
 
-typedef struct func_80021094_Struct {
+typedef struct sndServeQueue_Struct {
     u16 unk0;
     u16 unk2;
-} func_80021094_Struct;
+} sndServeQueue_Struct;
 
 extern u8 D_800CBB91[];
 extern s32 D_800CBB48;
-void func_80021968(s32);
-extern func_80021094_Struct D_800CBB98[][16];
+void sndStartSound(s32);
+extern sndServeQueue_Struct D_800CBB98[][16];
 
-#define D_800CBB98 D_800CBB98__func_80021094
-#define func_80021094_Struct func_80021094_Struct__func_80021094
-#define func_80021968 func_80021968__func_80021094
-typedef struct func_80021094_Struct {
+#define D_800CBB98 D_800CBB98__sndServeQueue
+#define sndServeQueue_Struct sndServeQueue_Struct__sndServeQueue
+#define sndStartSound sndStartSound__sndServeQueue
+typedef struct sndServeQueue_Struct {
     u16 unk0;
     u16 unk2;
-} func_80021094_Struct;
-extern func_80021094_Struct D_800CBB98[][16];
-extern void func_80021968(s32);
+} sndServeQueue_Struct;
+extern sndServeQueue_Struct D_800CBB98[][16];
+extern void sndStartSound(s32);
 
-void func_80021094(void) {
+void sndServeQueue(void) {
     s32 i;
     u16 t;
-    func_80021094_Struct *p;
+    sndServeQueue_Struct *p;
 
     for (i = 0; i != 1; i++) {
         if (D_800CBBD8[i] == 0) {
@@ -835,7 +835,7 @@ void func_80021094(void) {
                 } else {
                     if (p->unk0 != 0) {
                         D_800CBB48 = p->unk0;
-                        func_80021968(0);
+                        sndStartSound(0);
                     }
                     D_800CBB90[i]--;
                     D_800CBB91[i]++;
@@ -848,8 +848,8 @@ void func_80021094(void) {
     }
 }
 #undef D_800CBB98
-#undef func_80021094_Struct
-#undef func_80021968
+#undef sndServeQueue_Struct
+#undef sndStartSound
 
 typedef struct { u16 w; u8 pad; u8 a; u8 b; u8 c; } Lim;
 typedef struct { u16 flags; u16 pad; Lim *lim; u16 hi; u16 pad2; } Ent;
@@ -857,9 +857,9 @@ extern u8 D_800CBDB3;
 extern Ent D_800CBDB8[];
 extern s16 D_800CBAD8[];
 extern s32 D_800CBB48;
-void func_80021968(s32);
+void sndStartSound(s32);
 
-void func_800211B4(void) {
+void sndServeVariations(void) {
     Ent *e;
     Lim *l;
     s16 x, y, z, t, u;
@@ -896,7 +896,7 @@ void func_800211B4(void) {
         D_800CBAD8[6] = x;
         D_800CBAD8[7] = y;
         D_800CBAD8[8] = z;
-        if ((u32)(D_800CBB48 & 0x7FFF) >= 0x100) func_80021968(1);
+        if ((u32)(D_800CBB48 & 0x7FFF) >= 0x100) sndStartSound(1);
     }
 }
 
@@ -919,17 +919,17 @@ const u8 D_8004D040[0x1C0] =
     "\000\000\000\000"
     "\000\000\000";
 
-typedef struct { u16 a; u8 t; u8 p[3]; } func_800213DC_Struct;
-extern func_800213DC_Struct D_800CBDD8[];
+typedef struct { u16 a; u8 t; u8 p[3]; } sndServeCmds_Struct;
+extern sndServeCmds_Struct D_800CBDD8[];
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
-extern void func_80021518();
+extern void sndStopSound();
 extern void sndStartSlide();
-extern void func_80021EB8(void);
+extern void sndStartMusic(void);
 
-void func_800213DC(void)
+void sndServeCmds(void)
 {
-  func_800213DC_Struct *e;
+  sndServeCmds_Struct *e;
   u16 v;
   while (D_800CBDD0 != 0)
   {
@@ -948,17 +948,17 @@ void func_800213DC(void)
         }
         else
         {
-          func_80021EB8();
+          sndStartMusic();
         }
       }
       else
       {
-        func_80021968(0);
+        sndStartSound(0);
       }
         break;
 
       case 1:
-        func_80021518(v, (unsigned long) v);
+        sndStopSound(v, (unsigned long) v);
         break;
 
       case 2:
@@ -979,24 +979,24 @@ void func_800213DC(void)
 
 }
 
-#define D_800CBDD8 D_800CBDD8__func_80021518
-#define func_800213DC_Struct func_800213DC_Struct__func_80021518
-#define func_80021EB8_StructState func_80021EB8_StructState__func_80021518
-#define func_80022694 func_80022694__func_80021518
-#define sndStopTrack sndStopTrack__func_80021518
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-typedef struct { u16 a; u8 t; u8 p[3]; } func_800213DC_Struct;
-extern func_800213DC_Struct D_800CBDD8[];
-typedef struct func_80021EB8_StructState {
+#define D_800CBDD8 D_800CBDD8__sndStopSound
+#define sndServeCmds_Struct sndServeCmds_Struct__sndStopSound
+#define sndStartMusic_StructState sndStartMusic_StructState__sndStopSound
+#define sndStopMusic sndStopMusic__sndStopSound
+#define sndStopTrack sndStopTrack__sndStopSound
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+typedef struct { u16 a; u8 t; u8 p[3]; } sndServeCmds_Struct;
+extern sndServeCmds_Struct D_800CBDD8[];
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-extern void func_80022694(void);
+} sndStartMusic_StructState;
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+extern void sndStopMusic(void);
 extern void sndStopTrack(s32);
 
-void func_80021518(u32 arg0)
+void sndStopSound(u32 arg0)
 {
     s32 i;
 
@@ -1038,7 +1038,7 @@ void func_80021518(u32 arg0)
         }
     } else if (arg0 < 0x100) {
         if ((D_801B5520 & 0x7FFF) == arg0) {
-            func_80022694();
+            sndStopMusic();
         }
     } else {
         for (i = 0; i < 20; i++) {
@@ -1050,29 +1050,29 @@ void func_80021518(u32 arg0)
 }
 #undef state
 #undef D_800CBDD8
-#undef func_800213DC_Struct
-#undef func_80021EB8_StructState
-#undef func_80022694
+#undef sndServeCmds_Struct
+#undef sndStartMusic_StructState
+#undef sndStopMusic
 #undef sndStopTrack
 
 #define D_800CBDD8 D_800CBDD8__sndStartSlide
 #define D_801B5520 D_801B5520__sndStartSlide
-#define func_80021EB8_StructEvent func_80021EB8_StructEvent__sndStartSlide
-#define func_80021EB8_StructState func_80021EB8_StructState__sndStartSlide
-#define event ((func_80021EB8_StructEvent *) entry)
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-typedef struct func_80021EB8_StructEvent {
+#define sndStartMusic_StructEvent sndStartMusic_StructEvent__sndStartSlide
+#define sndStartMusic_StructState sndStartMusic_StructState__sndStartSlide
+#define event ((sndStartMusic_StructEvent *) entry)
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+typedef struct sndStartMusic_StructEvent {
     u8 a, b;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructEvent;
-#define event ((func_80021EB8_StructEvent *) entry)
-typedef struct func_80021EB8_StructState {
+} sndStartMusic_StructEvent;
+#define event ((sndStartMusic_StructEvent *) entry)
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
+} sndStartMusic_StructState;
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
 
 
 
@@ -1117,54 +1117,54 @@ void sndStartSlide(s32 kind, u32 id) {
 #undef state
 #undef D_800CBDD8
 #undef D_801B5520
-#undef func_80021EB8_StructEvent
-#undef func_80021EB8_StructState
+#undef sndStartMusic_StructEvent
+#undef sndStartMusic_StructState
 
-#define D_800479A4 D_800479A4__func_80021968
-#define D_800CBB50 D_800CBB50__func_80021968
-#define func_80021C10 func_80021C10__func_80021968
-#define func_80021D50 func_80021D50__func_80021968
-#define func_80022214 func_80022214__func_80021968
+#define D_800479A4 D_800479A4__sndStartSound
+#define D_800CBB50 D_800CBB50__sndStartSound
+#define sndStartSe sndStartSe__sndStartSound
+#define sndPickTrack sndPickTrack__sndStartSound
+#define sndStartTracks sndStartTracks__sndStartSound
 extern u8 *D_800CBB50[];
-void func_80021C10(void);
-extern s32 func_80021D50(s32);
-extern void func_80022214();
+void sndStartSe(void);
+extern s32 sndPickTrack(s32);
+extern void sndStartTracks();
 
 
-typedef struct func_80021968_Se {
+typedef struct sndStartSound_Se {
     u8 prio;
     u8 flags;
     u8 pad2[2];
     u8 *data;
-} func_80021968_Se;
+} sndStartSound_Se;
 
-typedef struct func_80021968_State {
+typedef struct sndStartSound_State {
     u8 kind, track, prio, bank, delay, f;
     u8 pad6[2];
     u8 **data;
-} func_80021968_State;
+} sndStartSound_State;
 
-typedef struct func_80021968_Track {
+typedef struct sndStartSound_Track {
     u32 id;
     u8 prio;
     u8 pad5[0xD8 - 5];
-} func_80021968_Track;
+} sndStartSound_Track;
 
-extern func_80021968_Se *D_800479A4[];
+extern sndStartSound_Se *D_800479A4[];
 
-#define S ((func_80021968_State *)D_800CBAD8)
-#define T ((func_80021968_Track *)&D_801B5520)
+#define S ((sndStartSound_State *)D_800CBAD8)
+#define T ((sndStartSound_Track *)&D_801B5520)
 
-void func_80021968(s32 arg0) {
+void sndStartSound(s32 arg0) {
     s32 i;
     u8 selected;
     s32 found;
     u16 id;
-    func_80021968_Se *row;
+    sndStartSound_Se *row;
 
     id = D_800CBB48 & 0x7FFF;
     if (id >= 0x634) {
-        func_80021C10();
+        sndStartSe();
         return;
     }
     if (id >= 0x607) {
@@ -1187,7 +1187,7 @@ void func_80021968(s32 arg0) {
                 }
                 found = selected;
                 if (found == 0) {
-                    selected = func_80021D50(1);
+                    selected = sndPickTrack(1);
                 }
             }
             if (S->prio >= T[selected].prio) {
@@ -1216,7 +1216,7 @@ void func_80021968(s32 arg0) {
                 }
                 found = selected;
                 if (found == 0) {
-                    selected = func_80021D50(2);
+                    selected = sndPickTrack(2);
                 }
             }
             if (S->prio < T[selected].prio) {
@@ -1231,46 +1231,46 @@ void func_80021968(s32 arg0) {
     common:
         S->delay = 6;
         S->f = 0;
-        func_80022214(arg0);
+        sndStartTracks(arg0);
     }
 }
 #undef S
 #undef T
 #undef D_800479A4
 #undef D_800CBB50
-#undef func_80021C10
-#undef func_80021D50
-#undef func_80022214
+#undef sndStartSe
+#undef sndPickTrack
+#undef sndStartTracks
 
-#define D_800CBB50 D_800CBB50__func_80021C10
-#define D_801628F8 D_801628F8__func_80021C10
-#define func_80021D50 func_80021D50__func_80021C10
-#define func_80021EB8_StructState func_80021EB8_StructState__func_80021C10
-#define func_80022214 func_80022214__func_80021C10
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-typedef struct func_80021EB8_StructState {
+#define D_800CBB50 D_800CBB50__sndStartSe
+#define D_801628F8 D_801628F8__sndStartSe
+#define sndPickTrack sndPickTrack__sndStartSe
+#define sndStartMusic_StructState sndStartMusic_StructState__sndStartSe
+#define sndStartTracks sndStartTracks__sndStartSe
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
+} sndStartMusic_StructState;
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
 
 
-typedef struct func_80021C10_StructSeq {
+typedef struct sndStartSe_StructSeq {
     u8 unk0, unk1, unk2, unk3, unk4, unk5;
     u8 pad6[2];
     u8 **unk8;
-} func_80021C10_StructSeq;
+} sndStartSe_StructSeq;
 
 extern SndSe D_801628F8[];
 extern u8 *D_800CBB50[];
-extern s32 func_80021D50(s32);
-extern void func_80022214();
+extern s32 sndPickTrack(s32);
+extern void sndStartTracks();
 
-#define SEQ ((func_80021C10_StructSeq *)D_800CBAD8)
+#define SEQ ((sndStartSe_StructSeq *)D_800CBAD8)
 #define TRACKS ((SndTrack *)&D_801B5520)
 
-void func_80021C10(void) {
+void sndStartSe(void) {
     u16 id = D_800CBB48 & 0x7FFF;
     SndSe *se;
     s32 i;
@@ -1290,7 +1290,7 @@ void func_80021C10(void) {
                 }
             }
             if (track == 15) {
-                track = func_80021D50(0);
+                track = sndPickTrack(0);
             }
         }
         if (SEQ->unk2 >= TRACKS[track].prio) {
@@ -1301,7 +1301,7 @@ void func_80021C10(void) {
             SEQ->unk3 = 0;
             SEQ->unk4 = 0;
             SEQ->unk5 = 0;
-            func_80022214(0);
+            sndStartTracks(0);
         }
     }
 }
@@ -1310,23 +1310,23 @@ void func_80021C10(void) {
 #undef TRACKS
 #undef D_800CBB50
 #undef D_801628F8
-#undef func_80021D50
-#undef func_80021EB8_StructState
-#undef func_80022214
+#undef sndPickTrack
+#undef sndStartMusic_StructState
+#undef sndStartTracks
 
-void func_80021D48(void) {
+void audioUnusedStub2(void) {
 }
 
 
 extern u8 D_801B595C;
 extern u8 D_801B62A4;
-typedef struct func_80021D50_Struct {
+typedef struct sndPickTrack_Struct {
     u8 pad0[4];
     u8 value;
     u8 pad5[0xD8 - 5];
-} func_80021D50_Struct;
+} sndPickTrack_Struct;
 
-s32 func_80021D50(s32 arg0) {
+s32 sndPickTrack(s32 arg0) {
     u8 i;
     u8 sel;
     u8 result;
@@ -1337,9 +1337,9 @@ s32 func_80021D50(s32 arg0) {
     if (arg0 == 1) {
         min = D_801B595C;
         for (i = 6; i < 16; i++) {
-            if (((func_80021D50_Struct *)&D_801B5520)[i].value <= min) {
+            if (((sndPickTrack_Struct *)&D_801B5520)[i].value <= min) {
                 result = i;
-                min = ((func_80021D50_Struct *)&D_801B5520)[i].value;
+                min = ((sndPickTrack_Struct *)&D_801B5520)[i].value;
             }
         }
     } else {
@@ -1348,21 +1348,21 @@ s32 func_80021D50(s32 arg0) {
             result = 16;
             min = D_801B62A4;
             for (i = 17; i < 20; i++) {
-                if (((func_80021D50_Struct *)&D_801B5520)[i].value <= min) {
+                if (((sndPickTrack_Struct *)&D_801B5520)[i].value <= min) {
                     result = i;
-                    min = ((func_80021D50_Struct *)&D_801B5520)[i].value;
+                    min = ((sndPickTrack_Struct *)&D_801B5520)[i].value;
                 }
             }
         } else {
             min = 0xFF;
             for (i = 14; i >= 5; i -= 2) {
                 sel = i;
-                if (((func_80021D50_Struct *)&D_801B5520)[i].value < ((func_80021D50_Struct *)&D_801B5520)[i + 1].value) {
+                if (((sndPickTrack_Struct *)&D_801B5520)[i].value < ((sndPickTrack_Struct *)&D_801B5520)[i + 1].value) {
                     sel++;
                 }
-                if (((func_80021D50_Struct *)&D_801B5520)[sel].value <= min) {
+                if (((sndPickTrack_Struct *)&D_801B5520)[sel].value <= min) {
                     result = i;
-                    min = ((func_80021D50_Struct *)&D_801B5520)[sel].value;
+                    min = ((sndPickTrack_Struct *)&D_801B5520)[sel].value;
                 }
             }
         }
@@ -1370,60 +1370,60 @@ s32 func_80021D50(s32 arg0) {
     return result;
 }
 
-#define D_800CBB4C D_800CBB4C__func_80021EB8
-#define D_800CBB4E D_800CBB4E__func_80021EB8
-#define D_80153070 D_80153070__func_80021EB8
-#define D_8015327C D_8015327C__func_80021EB8
-#define func_80022128 func_80022128__func_80021EB8
-#define func_80022214 func_80022214__func_80021EB8
-#define func_80022694 func_80022694__func_80021EB8
-#define func_800227EC func_800227EC__func_80021EB8
+#define D_800CBB4C D_800CBB4C__sndStartMusic
+#define D_800CBB4E D_800CBB4E__sndStartMusic
+#define D_80153070 D_80153070__sndStartMusic
+#define D_8015327C D_8015327C__sndStartMusic
+#define sndStartMusicSeq sndStartMusicSeq__sndStartMusic
+#define sndStartTracks sndStartTracks__sndStartMusic
+#define sndStopMusic sndStopMusic__sndStartMusic
+#define sndStopMusicSlot sndStopMusicSlot__sndStartMusic
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 extern u16 D_800CBB4C;
 extern u8 D_800CBB4E;
 extern u8 D_80153070[];
-extern void func_80022128(u16, u8);
-extern void func_80022214();
-void func_80022694(void);
-void func_800227EC(u8 arg0);
+extern void sndStartMusicSeq(u16, u8);
+extern void sndStartTracks();
+void sndStopMusic(void);
+void sndStopMusicSlot(u8 arg0);
 
 
-typedef struct func_80021EB8_StructEntry {
+typedef struct sndStartMusic_StructEntry {
     u8 a, b, c, d;
-} func_80021EB8_StructEntry;
-typedef struct func_80021EB8_StructEvent {
+} sndStartMusic_StructEntry;
+typedef struct sndStartMusic_StructEvent {
     u8 a, b;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructEvent;
-typedef struct func_80021EB8_StructState {
+} sndStartMusic_StructEvent;
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-extern func_80021EB8_StructEvent D_8015327C[];
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-#define event ((func_80021EB8_StructEvent *) entry)
+} sndStartMusic_StructState;
+extern sndStartMusic_StructEvent D_8015327C[];
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+#define event ((sndStartMusic_StructEvent *) entry)
 
-void func_80021EB8(void) {
+void sndStartMusic(void) {
     u16 id;
-    func_80021EB8_StructEntry *entry;
+    sndStartMusic_StructEntry *entry;
 
     id = D_800CBB48 & 0x7FFF;
     if (id < 0xC0) {
         if (id < 0x93) {
-            entry = (func_80021EB8_StructEntry *) D_80153070 + id - 0x10;
+            entry = (sndStartMusic_StructEntry *) D_80153070 + id - 0x10;
             if (entry->d == 0) {
                 if (D_800CBAC2 != 0) {
-                    func_80022528();
+                    sndStopAll();
                 } else {
-                    func_80022694();
+                    sndStopMusic();
                 }
                 goto loaded;
             }
             if (id != (*(u32 *)((u8 *)&D_801B5520 + entry->d * 0xD8) & 0x7FFF)) {
-                func_800227EC(entry->c);
+                sndStopMusicSlot(entry->c);
                 D_800CBB4E = 4;
                 D_800CBB4C = id;
             }
@@ -1434,12 +1434,12 @@ loaded:
                 D_800CBB4E = 4;
                 return;
             }
-            func_80022128(id, 6);
+            sndStartMusicSeq(id, 6);
             return;
         }
     } else if (id < 0xC1) {
         id = id - 0xC0;
-        entry = (func_80021EB8_StructEntry *) &D_8015327C[id];
+        entry = (sndStartMusic_StructEntry *) &D_8015327C[id];
         state->a = event->a;
         state->d = event->b;
         state->value = event->value;
@@ -1447,7 +1447,7 @@ loaded:
         state->c = 0x1E;
         state->e = 6;
         state->f = 0;
-        func_80022214(0);
+        sndStartTracks(0);
     }
 }
 #undef CAT2
@@ -1458,39 +1458,39 @@ loaded:
 #undef D_800CBB4E
 #undef D_80153070
 #undef D_8015327C
-#undef func_80022128
-#undef func_80022214
-#undef func_80022694
-#undef func_800227EC
+#undef sndStartMusicSeq
+#undef sndStartTracks
+#undef sndStopMusic
+#undef sndStopMusicSlot
 
 
 extern u8 *romDecode(u32, u8 *, s32);
-extern void func_80022128(u16, u8);
+extern void sndStartMusicSeq(u16, u8);
 extern u8 *D_800479E8[];
 extern u8 *D_80047BF4[];
 extern u8 gFileLoaderBusy;
 extern s8 D_800CBB21;
 extern u16 D_800CBB4C;
 extern u8 D_800CBB4E;
-typedef struct func_80022044_StructBank {
+typedef struct sndLoadMusicStep_StructBank {
     u8 bank;
     u8 pad[3];
-} func_80022044_StructBank;
-extern func_80022044_StructBank D_80153072[];
+} sndLoadMusicStep_StructBank;
+extern sndLoadMusicStep_StructBank D_80153072[];
 extern u8 D_801B6600[];
 extern u8 D_801B8600[];
 
-#define D_80153072 D_80153072__func_80022044
-#define func_80022044_StructBank func_80022044_StructBank__func_80022044
-#define func_80022128 func_80022128__func_80022044
-extern void func_80022128(u16, u8);
-typedef struct func_80022044_StructBank {
+#define D_80153072 D_80153072__sndLoadMusicStep
+#define sndLoadMusicStep_StructBank sndLoadMusicStep_StructBank__sndLoadMusicStep
+#define sndStartMusicSeq sndStartMusicSeq__sndLoadMusicStep
+extern void sndStartMusicSeq(u16, u8);
+typedef struct sndLoadMusicStep_StructBank {
     u8 bank;
     u8 pad[3];
-} func_80022044_StructBank;
-extern func_80022044_StructBank D_80153072[];
+} sndLoadMusicStep_StructBank;
+extern sndLoadMusicStep_StructBank D_80153072[];
 
-void func_80022044(void) {
+void sndLoadMusicStep(void) {
     s32 size;
     s32 index;
     s32 bank;
@@ -1509,16 +1509,16 @@ void func_80022044(void) {
         } else {
             romDecode(D_800479E8[index], D_801B6600, size);
         }
-        func_80022128(D_800CBB4C, 5);
+        sndStartMusicSeq(D_800CBB4C, 5);
         D_800CBB4C = 0;
     }
 }
 #undef D_80153072
-#undef func_80022044_StructBank
-#undef func_80022128
+#undef sndLoadMusicStep_StructBank
+#undef sndStartMusicSeq
 
 
-typedef struct func_80022128_Struct {
+typedef struct sndStartMusicSeq_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -1527,20 +1527,20 @@ typedef struct func_80022128_Struct {
     u8 unk5;
     u8 pad6[2];
     u8 **unk8;
-} func_80022128_Struct;
-typedef struct func_80022128_StructEntry {
+} sndStartMusicSeq_Struct;
+typedef struct sndStartMusicSeq_StructEntry {
     u8 unk0, unk1, unk2, unk3;
-} func_80022128_StructEntry;
+} sndStartMusicSeq_StructEntry;
 
-extern void func_80022214();
+extern void sndStartTracks();
 extern u8 *D_800CBB50[];
 extern u8 D_80153070[];
 
-#define func_80022128_Struct func_80022128_Struct__func_80022128
-#define func_80022128_StructEntry func_80022128_StructEntry__func_80022128
+#define sndStartMusicSeq_Struct sndStartMusicSeq_Struct__sndStartMusicSeq
+#define sndStartMusicSeq_StructEntry sndStartMusicSeq_StructEntry__sndStartMusicSeq
 
 
-typedef struct func_80022128_Struct {
+typedef struct sndStartMusicSeq_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -1549,44 +1549,44 @@ typedef struct func_80022128_Struct {
     u8 unk5;
     u8 pad6[2];
     u8 **unk8;
-} func_80022128_Struct;
-typedef struct func_80022128_StructEntry {
+} sndStartMusicSeq_Struct;
+typedef struct sndStartMusicSeq_StructEntry {
     u8 unk0, unk1, unk2, unk3;
-} func_80022128_StructEntry;
+} sndStartMusicSeq_StructEntry;
 
-void func_80022128(u16 arg0, u8 arg1)
+void sndStartMusicSeq(u16 arg0, u8 arg1)
 {
-    func_80022128_StructEntry *temp_v0;
+    sndStartMusicSeq_StructEntry *temp_v0;
     u8 *base;
     s32 i;
-    func_80022128_StructEntry *e;
+    sndStartMusicSeq_StructEntry *e;
     u8 temp_v1;
 
-    temp_v0 = (func_80022128_StructEntry *)D_80153070 + arg0;
+    temp_v0 = (sndStartMusicSeq_StructEntry *)D_80153070 + arg0;
     e = temp_v0 - 16;
     temp_v1 = temp_v0[-16].unk2;
-    ((func_80022128_Struct *)D_800CBAD8)->unk5 = temp_v1;
-    ((func_80022128_Struct *)D_800CBAD8)->unk0 = temp_v0[-16].unk0;
-    ((func_80022128_Struct *)D_800CBAD8)->unk3 = temp_v0[-16].unk1;
-    ((func_80022128_Struct *)D_800CBAD8)->unk1 = temp_v0[-16].unk3;
-    ((func_80022128_Struct *)D_800CBAD8)->unk8 = D_800CBB50;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk5 = temp_v1;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk0 = temp_v0[-16].unk0;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk3 = temp_v0[-16].unk1;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk1 = temp_v0[-16].unk3;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk8 = D_800CBB50;
     base = temp_v1 ? D_801B8600 + (e->unk2 << 12) - 0x1000 : D_801B6600;
-    for (i = 0; i < ((func_80022128_Struct *)D_800CBAD8)->unk0; i++) {
+    for (i = 0; i < ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk0; i++) {
         D_800CBB50[i] = base + ((u16 *)base)[i];
     }
     D_800CBB48 = arg0;
-    ((func_80022128_Struct *)D_800CBAD8)->unk2 = 0x1E;
-    ((func_80022128_Struct *)D_800CBAD8)->unk4 = arg1;
-    func_80022214(0);
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk2 = 0x1E;
+    ((sndStartMusicSeq_Struct *)D_800CBAD8)->unk4 = arg1;
+    sndStartTracks(0);
 }
-#undef func_80022128_Struct
-#undef func_80022128_StructEntry
+#undef sndStartMusicSeq_Struct
+#undef sndStartMusicSeq_StructEntry
 
-#define D_800CBAC4 D_800CBAC4__func_80022214
-#define D_800CBAC8 D_800CBAC8__func_80022214
-#define sndStartRamp_Struct sndStartRamp_Struct__func_80022214
-#define alSynSetVol alSynSetVol__func_80022214
-#define alSynSetFXMix alSynSetFXMix__func_80022214
+#define D_800CBAC4 D_800CBAC4__sndStartTracks
+#define D_800CBAC8 D_800CBAC8__sndStartTracks
+#define sndStartRamp_Struct sndStartRamp_Struct__sndStartTracks
+#define alSynSetVol alSynSetVol__sndStartTracks
+#define alSynSetFXMix alSynSetFXMix__sndStartTracks
 typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
@@ -1596,7 +1596,7 @@ extern u16 D_800CBAC8[];
 void alSynSetVol(s32, void *, s32, s32);
 
 
-typedef struct func_80022214_Track {
+typedef struct sndStartTracks_Track {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ u8 unk4;
     /* 0x05 */ u8 unk5;
@@ -1654,20 +1654,20 @@ typedef struct func_80022214_Track {
     /* 0xD2 */ u8 unkD2[3];
     /* 0xD5 */ u8 unkD5;
     /* 0xD6 */ u8 padD6[2];
-} func_80022214_Track;
+} sndStartTracks_Track;
 
-typedef struct func_80022214_Seq {
+typedef struct sndStartTracks_Seq {
     u8 unk0, unk1, unk2, unk3, unk4, unk5;
     u8 pad6[2];
     u8 **unk8;
     s16 unkC[3];
-} func_80022214_Seq;
+} sndStartTracks_Seq;
 extern void alSynSetFXMix(s32, void *, u8);
-#define seq ((func_80022214_Seq *)D_800CBAD8)
+#define seq ((sndStartTracks_Seq *)D_800CBAD8)
 
-void func_80022214(s32 arg0) {
-    func_80022214_Track *t;
-    func_80022214_Track *t2;
+void sndStartTracks(s32 arg0) {
+    sndStartTracks_Track *t;
+    sndStartTracks_Track *t2;
     u8 **ch;
     s32 n;
     s32 flag;
@@ -1688,7 +1688,7 @@ void func_80022214(s32 arg0) {
     ch = seq->unk8;
     for (n = 0; n < seq->unk0; n++) {
         idx = seq->unk1 + n;
-        t = &((func_80022214_Track *)&D_801B5520)[idx];
+        t = &((sndStartTracks_Track *)&D_801B5520)[idx];
         t2 = t;
         if (idx < 16) {
             if (t->unk10 != D_800CBAD0[flag]) {
@@ -1751,18 +1751,18 @@ void func_80022214(s32 arg0) {
 #undef alSynSetVol
 #undef alSynSetFXMix
 
-#define D_800CBAC4 D_800CBAC4__func_80022528
-#define func_80022694 func_80022694__func_80022528
-#define sndStartRamp_Struct sndStartRamp_Struct__func_80022528
+#define D_800CBAC4 D_800CBAC4__sndStopAll
+#define sndStopMusic sndStopMusic__sndStopAll
+#define sndStartRamp_Struct sndStartRamp_Struct__sndStopAll
 typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
 } sndStartRamp_Struct;
-extern void func_80022694(void);
+extern void sndStopMusic(void);
 extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 
-void func_80022528(void) {
+void sndStopAll(void) {
     s32 value;
     s32 i;
 
@@ -1786,14 +1786,14 @@ void func_80022528(void) {
             *(u32 *)((u8 *)&D_801B5520 + i * 0xD8) = 0x10;
         }
     }
-    func_80022694();
+    sndStopMusic();
     for (i = 0; i < 1; i++) {
         D_800CBAC8[i] = D_800CBAC4[i].unk2 = 0;
     }
     D_800CBAC2 = 0;
 }
 #undef D_800CBAC4
-#undef func_80022694
+#undef sndStopMusic
 #undef sndStartRamp_Struct
 
 void sndStopTrack(s32 arg0);
@@ -1806,7 +1806,7 @@ extern u8 D_800CBACE;
 
 extern u8 D_800CBDB0[];
 
-void func_80022694(void) {
+void sndStopMusic(void) {
     s32 j;
     u32 *entry;
     s32 i;
@@ -1839,10 +1839,10 @@ void func_80022694(void) {
 extern void sndAddSlot(void);
 
 #undef sndAddSlot
-#define sndAddSlot sndAddSlot__func_80022778
+#define sndAddSlot sndAddSlot__sndFadeOutMusicSlot
 extern void sndAddSlot(u8, u8 *);
 
-void func_80022778(u8 arg0)
+void sndFadeOutMusicSlot(u8 arg0)
 {
   u32 *p;
   u32 v;
@@ -1861,13 +1861,13 @@ void func_80022778(u8 arg0)
 #undef sndAddSlot
 #define sndAddSlot sndAddSlot__merge_frozen
 
-#define D_801B5520 D_801B5520__func_800227EC
-#define sndStopTrack sndStopTrack__func_800227EC
+#define D_801B5520 D_801B5520__sndStopMusicSlot
+#define sndStopTrack sndStopTrack__sndStopMusicSlot
 
 extern void sndStopTrack(s32);
 extern u8 D_801B5520[];
 
-void func_800227EC(u8 arg0)
+void sndStopMusicSlot(u8 arg0)
 {
   s32 var_s0;
   u8 *var_s1;
@@ -1922,7 +1922,7 @@ void sndStopTrack(s32 arg0) {
 
 
 
-void func_80022930(void) {
+void sndDuckOn(void) {
     if (D_800CBAB7 != 0x7F) {
         D_800CBAB6 = -4;
     }
@@ -1930,7 +1930,7 @@ void func_80022930(void) {
 
 
 
-void func_80022954(void) {
+void sndDuckOff(void) {
     if (D_800CBAB7 != 0) {
         D_800CBAB6 = 4;
     }
@@ -2086,13 +2086,13 @@ void sndStartRamp(void) {
 }
 
 
-struct func_80022BE0_Struct {
+struct sndFadeOutAll_Struct {
     u16 unk0;
     u16 unk2;
 };
 
 
-void func_80022BE0(void) {
+void sndFadeOutAll(void) {
     if (D_800CBAC0.unk2 == 0) {
         D_800CBAC0.unk2 = 0xFFFF;
     }
@@ -2101,7 +2101,7 @@ void func_80022BE0(void) {
 
 
 
-void func_80022C08(void) {
+void sndMusicTempoUp(void) {
     if ((s32) D_800CBACA < 0x100) {
         D_800CBACC = 0x10;
     }
@@ -2111,7 +2111,7 @@ void func_80022C08(void) {
 
 
 
-void func_80022C2C(void)
+void sndMusicTempoReset(void)
 {
     u16 *slot = &D_800CBACA;
 
@@ -2120,7 +2120,7 @@ void func_80022C2C(void)
 
 
 
-void func_80022C44(void) {
+void sndMusicDuckOn(void) {
     if (D_800CBACE == 0) {
         D_800CBACD = -4;
     }
@@ -2128,7 +2128,7 @@ void func_80022C44(void) {
 
 
 
-void func_80022C68(void) {
+void sndMusicDuckOff(void) {
     if (D_800CBACE != 0) {
         D_800CBACD = 4;
     }
@@ -2251,7 +2251,7 @@ void sndFreeSlot(u16 arg0) {
 #undef trkScaleTicks
 
 
-typedef struct func_80022DC0_Struct {
+typedef struct sndUpdateTracks_Struct {
     u32 unk0;
     u8 pad4;
     u8 unk5;
@@ -2261,9 +2261,9 @@ typedef struct func_80022DC0_Struct {
     u8 pad10[0x1A - 0x10];
     u16 unk1A;
     u8 pad1C[0xD8 - 0x1C];
-} func_80022DC0_Struct;
+} sndUpdateTracks_Struct;
 
-extern void func_80022528(void);
+extern void sndStopAll(void);
 extern void sndFreeSlot(u16);
 extern void trkUpdate(void);
 extern void alSynStopVoice(s32, void *);
@@ -2274,9 +2274,9 @@ extern u8 D_800CBAB5;
 extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 
-#define CUR ((func_80022DC0_Struct *)D_800CBDA4)
+#define CUR ((sndUpdateTracks_Struct *)D_800CBDA4)
 
-void func_80022DC0(void) {
+void sndUpdateTracks(void) {
     s32 i;
     u16 *p;
 
@@ -2297,13 +2297,13 @@ void func_80022DC0(void) {
     if (D_800CBAC0.unk2 != 0 && D_800CBAB5 == 0 && !(gSndTicks & 3)) {
         D_800CBAC0.unk2 -= D_800CBAC0.unk0;
         if (D_800CBAC0.unk2 < 0x1000) {
-            func_80022528();
+            sndStopAll();
         }
     }
     if (D_800CBABC.unk2 != 0 && D_800CBAB5 == 0 && !(gSndTicks & 3)) {
         D_800CBABC.unk2 -= D_800CBABC.unk0;
         if (D_800CBABC.unk2 < 0x1000) {
-            func_80022694();
+            sndStopMusic();
         }
     }
     if (D_800CBAB5 == 0 && !(gSndTicks & 3)) {
@@ -2336,7 +2336,7 @@ void func_80022DC0(void) {
         }
     }
     for (gSndCurTrackIndex = 0; gSndCurTrackIndex < 20; gSndCurTrackIndex++) {
-        D_800CBDA4 = &((func_80022DC0_Struct *)&D_801B5520)[gSndCurTrackIndex];
+        D_800CBDA4 = &((sndUpdateTracks_Struct *)&D_801B5520)[gSndCurTrackIndex];
         if (CUR->unkF != 0) {
             CUR->unkF--;
             if (CUR->unkF == 0 && CUR->unkE != 0) {
@@ -2361,30 +2361,30 @@ void func_80022DC0(void) {
 
 #undef sndSetPan
 #define D_80047FD0 D_80047FD0__trkUpdate
-#define func_80021EB8_StructEvent func_80021EB8_StructEvent__trkUpdate
-#define func_80021EB8_StructState func_80021EB8_StructState__trkUpdate
+#define sndStartMusic_StructEvent sndStartMusic_StructEvent__trkUpdate
+#define sndStartMusic_StructState sndStartMusic_StructState__trkUpdate
 #define sndSetPan sndSetPan__trkUpdate
 #define trkNextNote trkNextNote__trkUpdate
 #define trkMusicTick trkMusicTick__trkUpdate
 #define trkSeTick trkSeTick__trkUpdate
-#define event ((func_80021EB8_StructEvent *) entry)
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
-typedef struct func_80021EB8_StructEvent {
+#define event ((sndStartMusic_StructEvent *) entry)
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
+typedef struct sndStartMusic_StructEvent {
     u8 a, b;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructEvent;
-#define event ((func_80021EB8_StructEvent *) entry)
+} sndStartMusic_StructEvent;
+#define event ((sndStartMusic_StructEvent *) entry)
 void sndSetPan(u8 arg0);
 void trkNextNote(void);
 void trkMusicTick(void);
 void trkSeTick(void);
-typedef struct func_80021EB8_StructState {
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
+} sndStartMusic_StructState;
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
 
 
 
@@ -2507,8 +2507,8 @@ void trkUpdate(void) {
 #undef event
 #undef state
 #undef D_80047FD0
-#undef func_80021EB8_StructEvent
-#undef func_80021EB8_StructState
+#undef sndStartMusic_StructEvent
+#undef sndStartMusic_StructState
 #undef sndSetPan
 #undef trkNextNote
 #undef trkMusicTick
@@ -2654,7 +2654,7 @@ void trkNextNote(void) {
             trkEnvTick();
         }
         if (PZ->unk6 & 1) {
-            func_80023D04();
+            trkSetVolume();
         }
     }
 }
@@ -2667,8 +2667,8 @@ extern void trkSetPitch(void);
 extern void trkEnvReleaseNow(void);
 extern void trkEnvRelease(void);
 extern void trkEnvTick(void);
-extern s32 func_80023D04();
-extern void func_80023A74(void);
+extern s32 trkSetVolume();
+extern void trkFadeVolume(void);
 
 typedef struct trkMusicTick_Struct {
     u8 pad0[6];
@@ -2715,33 +2715,33 @@ void trkMusicTick(void) {
         trkEnvTick();
     }
     if (((trkMusicTick_Struct *) D_800CBDA4)->unk6 & 1) {
-        func_80023D04();
+        trkSetVolume();
         return;
     }
-    func_80023A74();
+    trkFadeVolume();
 }
 
 
-void func_80023A74(void) {
+void trkFadeVolume(void) {
     s32 i;
     u32 cmd;
 
     if (D_800CBAB6 != 0) {
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     if (D_800CBAC2 != 0) {
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     cmd = *(s32 *)D_800CBDA4 & 0x7FFF;
     if ((cmd < 0x100U) && ((D_800CBABE != 0) || (D_800CBACD != 0))) {
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     for (i = 0; i < 1; i++) {
         if (cmd == D_800CBAC8[i]) {
-            func_80023D04();
+            trkSetVolume();
             return;
         }
     }
@@ -2785,7 +2785,7 @@ void trkSeTick(void) {
         temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk6 & 1) {
-        func_80023D04();
+        trkSetVolume();
     }
 }
 
@@ -2814,8 +2814,8 @@ extern void alSynSetPitch(s32, void *, f32);
 /* GGA: trkSetPitch */
 #undef Q
 #define trkSetPitch_Struct trkSetPitch_Struct__trkSetPitch
-#define func_80023D04_Struct func_80023D04_Struct__trkSetPitch
-typedef struct func_80023D04_Struct {
+#define trkSetVolume_Struct trkSetVolume_Struct__trkSetPitch
+typedef struct trkSetVolume_Struct {
     u32 unk0;
     u8 pad4[2];
     u8 unk6;
@@ -2838,8 +2838,8 @@ typedef struct func_80023D04_Struct {
     u8 unkBE;
     u8 padBF[9];
     s16 unkC8;
-} func_80023D04_Struct;
-#define Q ((func_80023D04_Struct *) D_800CBDA4)
+} trkSetVolume_Struct;
+#define Q ((trkSetVolume_Struct *) D_800CBDA4)
 
 typedef struct trkSetPitch_Struct {
     u8 pad0[6];
@@ -2888,14 +2888,14 @@ void trkSetPitch(void) {
 }
 #undef Q
 #undef trkSetPitch_Struct
-#undef func_80023D04_Struct
+#undef trkSetVolume_Struct
 #define Q ((trkSetPitch_Struct *) D_800CBDA4)
 #undef Q
 
 
 #define trkScaleTicks trkScaleTicks__decl1044
 extern s32 trkScaleTicks(s32, u8, s8);
-typedef struct func_80023D04_Struct {
+typedef struct trkSetVolume_Struct {
     u32 unk0;
     u8 pad4[2];
     u8 unk6;
@@ -2918,18 +2918,18 @@ typedef struct func_80023D04_Struct {
     u8 unkBE;
     u8 padBF[9];
     s16 unkC8;
-} func_80023D04_Struct;
-#define Q ((func_80023D04_Struct *) D_800CBDA4)
+} trkSetVolume_Struct;
+#define Q ((trkSetVolume_Struct *) D_800CBDA4)
 
 #undef Q
 #undef trkScaleTicks
-#define D_800CBABC D_800CBABC__func_80023D04
-#define D_800CBAC0 D_800CBAC0__func_80023D04
-#define D_800CBAC4 D_800CBAC4__func_80023D04
-#define sndStartRamp_Struct sndStartRamp_Struct__func_80023D04
-#define trkSetPitch_Struct trkSetPitch_Struct__func_80023D04
-#define func_80023D04_Struct func_80023D04_Struct__func_80023D04
-#define trkScaleTicks trkScaleTicks__func_80023D04
+#define D_800CBABC D_800CBABC__trkSetVolume
+#define D_800CBAC0 D_800CBAC0__trkSetVolume
+#define D_800CBAC4 D_800CBAC4__trkSetVolume
+#define sndStartRamp_Struct sndStartRamp_Struct__trkSetVolume
+#define trkSetPitch_Struct trkSetPitch_Struct__trkSetVolume
+#define trkSetVolume_Struct trkSetVolume_Struct__trkSetVolume
+#define trkScaleTicks trkScaleTicks__trkSetVolume
 #define Q ((trkSetPitch_Struct *) D_800CBDA4)
 typedef struct sndStartRamp_Struct {
     u16 unk0;
@@ -2957,7 +2957,7 @@ typedef struct trkSetPitch_Struct {
 extern s32 trkScaleTicks(s32, u8, s8);
 
 
-typedef struct func_80023D04_Struct {
+typedef struct trkSetVolume_Struct {
     u32 unk0;
     u8 pad4[2];
     u8 unk6;
@@ -2980,10 +2980,10 @@ typedef struct func_80023D04_Struct {
     u8 unkBE;
     u8 padBF[9];
     s16 unkC8;
-} func_80023D04_Struct;
-#define Q ((func_80023D04_Struct *) D_800CBDA4)
+} trkSetVolume_Struct;
+#define Q ((trkSetVolume_Struct *) D_800CBDA4)
 
-s32 func_80023D04(void) {
+s32 trkSetVolume(void) {
     s32 value;
     s16 modifier;
     s16 factor;
@@ -3086,9 +3086,9 @@ s32 func_80023D04(void) {
 #undef D_800CBAC4
 #undef sndStartRamp_Struct
 #undef trkSetPitch_Struct
-#undef func_80023D04_Struct
+#undef trkSetVolume_Struct
 #undef trkScaleTicks
-#define Q ((func_80023D04_Struct *) D_800CBDA4)
+#define Q ((trkSetVolume_Struct *) D_800CBDA4)
 #define trkScaleTicks trkScaleTicks__decl1044
 #undef trkScaleTicks
 #undef Q
@@ -3130,15 +3130,15 @@ void trkEnvAttack(void) {
     ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4C = 0;
     if (((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4E != 0) {
         ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x20;
-        func_80023D04();
+        trkSetVolume();
         ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk49 = 0;
         ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x100;
         ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4E;
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x100;
-    func_80023D04();
+    trkSetVolume();
     trkEnvDecay();
 }
 
@@ -3162,7 +3162,7 @@ void trkEnvDecay(void) {
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk49 = 1;
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A - ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk54;
         ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk50;
-        func_80023D04();
+        trkSetVolume();
         return;
     }
     trkEnvSustain();
@@ -3184,7 +3184,7 @@ void trkEnvSustain(void) {
     if (((trkEnvSustain_Struct *) D_800CBDA4)->unk52 != 0) {
         ((trkEnvSustain_Struct *) D_800CBDA4)->unk4A = 0;
         ((trkEnvSustain_Struct *) D_800CBDA4)->unk4C = ((trkEnvSustain_Struct *) D_800CBDA4)->unk52;
-        func_80023D04();
+        trkSetVolume();
     }
 }
 
@@ -3203,7 +3203,7 @@ void trkEnvRelease(void) {
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk49 = 3;
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4A = 0;
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk56;
-    func_80023D04();
+    trkSetVolume();
 }
 
 
@@ -3223,7 +3223,7 @@ void trkEnvReleaseNow(void) {
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk49 = 3;
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4A = 0;
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4C = 1;
-    func_80023D04();
+    trkSetVolume();
 }
 
 

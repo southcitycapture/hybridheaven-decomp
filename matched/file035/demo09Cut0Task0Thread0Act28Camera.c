@@ -15,7 +15,7 @@ s32 demo09Cut0Task0Thread0Act28Camera(s32 arg0, s32 arg1) {
                    (-1.600000023841858f), 14.0f, temp1, (-1.399999976158142f),
                    13.5f, temp1, 35.0f, 41.0f) != 0) {
         D_8038C158();
-        func_801C7B30(0);
+        demo09ScreenTintSetVisible(0);
         return 0x1D;
     }
     return 0x1C;

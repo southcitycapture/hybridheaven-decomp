@@ -1,31 +1,31 @@
 #include "common.h"
 extern s32 D_80011258(s32, void *);
 extern u8 D_801BBBF0[];
-typedef struct func_801EFD14_Table {
+typedef struct playerResumeEnd_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_801EFD14_Table;
-extern func_801EFD14_Table D_80216B90;
+} playerResumeEnd_Table;
+extern playerResumeEnd_Table D_80216B90;
 extern void func_800112B0(s32, u16 *);
-extern s32 func_80011328(s32 *, u16 *);
+extern s32 motionClearReverse(s32 *, u16 *);
 extern void func_80011380(s32, u16 *);
 extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-typedef struct func_801E74DC_Sub {
+typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
-} func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+} playerMoveJog_Sub;
+extern void func_8013A28C(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern void func_801C4A5C();
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
 void func_801E4F60(u16 arg0);
-u8 func_801F1114(void);
+u8 playerGetFloorType(void);
 
 typedef struct func_801E95D4_StructPos {
     u8 pad[4];
@@ -71,7 +71,7 @@ typedef struct func_801E95D4_StructArg2 {
 } func_801E95D4_StructArg2;
 
 #define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
-#define SEND(p) func_8013A28C(arg1, *(func_801E74DC_Sub *)(p))
+#define SEND(p) func_8013A28C(arg1, *(playerMoveJog_Sub *)(p))
 #define PP (GL->obj->pos)
 #define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
 #define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
@@ -177,7 +177,7 @@ extern void func_801C4A5C();
             } else {
                 if (!PROBEPLUS(5.0)) {
                     if (!UP()) {
-                        if (func_801F1114()!=20) {
+                        if (playerGetFloorType()!=20) {
                             if (GL->mode) {
                                 func_801BF1A0(12);
                             } else {
@@ -210,7 +210,7 @@ extern void func_801C4A5C();
                     SEND(sub);
                 } else {
                     func_800113D0(arg1,&sub->flags);
-                    func_80011328(arg1,&sub->flags);
+                    motionClearReverse(arg1,&sub->flags);
                 }
             }
             break;
@@ -235,7 +235,7 @@ extern void func_801C4A5C();
             } else {
                 if (!PROBEMINUS(5.0)) {
                     if (!UP()) {
-                        if (func_801F1114()!=20) {
+                        if (playerGetFloorType()!=20) {
                             if (GL->mode) {
                                 func_801BF1A0(12);
                             } else {

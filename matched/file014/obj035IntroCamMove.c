@@ -7,8 +7,8 @@ extern u8 D_802436F0[];
 
 
 extern u16 D_80010550(u32 **, void *);
-void obj035IntroCamMove(struct func_80246478_Obj *arg0, s32 arg1) {
-    struct func_80246478_Child *s0;
+void obj035IntroCamMove(struct obj035Motion3_Obj *arg0, s32 arg1) {
+    struct obj035Motion3_Child *s0;
     Vec3f sp58;
 
     s0 = arg0->unk5C;

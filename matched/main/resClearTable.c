@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_80017384(s32 arg0, u16 arg1);
-extern s32 func_800173B8(s32, s32);
+extern s32 resSetFile(s32 arg0, u16 arg1);
+extern s32 resSetAddr(s32, s32);
 
 /* GGA: resClearTable */
 void resClearTable(void) {
@@ -9,8 +9,8 @@ void resClearTable(void) {
 
     var_s0 = 0;
     do {
-        func_80017384(var_s0, 0);
-        func_800173B8(var_s0, 0);
+        resSetFile(var_s0, 0);
+        resSetAddr(var_s0, 0);
         var_s0 += 1;
     } while (var_s0 != 0x100);
 }

@@ -103,14 +103,14 @@ extern s32 mainSchedGetGfxQ(void *);
 extern void mainSchedAddClient(void *, void *, void *);
 extern void mainGameFrame(void);
 extern void mainPreNmiFrame(void);
-extern void func_80001BC0(void);
+extern void mainInitGfxTasks(void);
 extern void dmaInitHandles(void);
 extern void joyInitControllers(void);
 extern void contPakRumbleUpdate(void);
 extern s32 fileLoad(s32, s32);
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(s32);
-extern void func_80007B70(void);
+extern void mainInitWork(void);
 extern void resClearTable(void);
 extern void heapInit(void *, s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
@@ -141,8 +141,8 @@ void mainBootThread(s32 arg0) {
 
     sp30 = NULL;
     dmaInitHandles();
-    func_80007B70();
-    func_80001BC0();
+    mainInitWork();
+    mainInitGfxTasks();
     osCreateMesgQueue(D_8005C268, D_8005C280, 1);
     osCreateMesgQueue(D_8005C288, D_8005C2A0, 0x40);
     mainIsHiRes();
@@ -206,10 +206,10 @@ void mainBootThread(s32 arg0) {
 extern s32 D_80037730;
 extern u16 gHiRes;
 extern u8 D_800892B0[];
-void func_80001B30(void);
+void mainSelectFrameBuffers(void);
 extern u32 mainSchedGetPending(u8 *);
-extern void dmaSubmitFrame(void), joyReadControllers(void), func_8000433C(void), gobjRunAll(void), func_80006790(void), func_80006AF0(void);
-extern void func_8001E978(s32,s32,s32,s32,s32,s32,s32,s32), func_8001EAA4(void);
+extern void dmaSubmitFrame(void), joyReadControllers(void), fileLoadQueuedLists(void), gobjRunAll(void), dobjDrawAll(void), hitCheckAll(void);
+extern void func_8001E978(s32,s32,s32,s32,s32,s32,s32,s32), fadeReset(void);
 extern u64 func_80026E58(u64,u64), func_80026F58(u64,u64);
 extern void func_80029FA0(void *);
 extern u64 func_80031190(void), func_80034AB8(f64);
@@ -261,7 +261,7 @@ void mainGameFrame(void) {
     if (D_80037730 != 0 || D_80037750 == 1) {
         switch ((u32)D_80037730) {
         case 0:
-            func_8001EAA4();
+            fadeReset();
             GLOBALS->flagA4 = 0;
             D_801BBBF0[0x164] = 0;
             D_801BBBF0[0x15D] = 0;
@@ -282,7 +282,7 @@ void mainGameFrame(void) {
             else func_80029FA0(D_80049A30);
             osViSetSpecialFeatures(0x4A);
             gHiRes = 0;
-            func_80001BC0();
+            mainInitGfxTasks();
             D_80037730++;
             break;
         case 3:
@@ -296,7 +296,7 @@ void mainGameFrame(void) {
     if (D_80037738 != 0 || D_80037750 == 2) {
         switch ((u32)D_80037738) {
         case 0:
-            func_8001EAA4();
+            fadeReset();
             GLOBALS->flagA4 = 0;
             D_801BBBF0[0x164] = 0;
             D_801BBBF0[0x15D] = 0;
@@ -317,7 +317,7 @@ void mainGameFrame(void) {
             else func_80029FA0(D_80049C60);
             osViSetSpecialFeatures(0xAA);
             gHiRes = 1;
-            func_80001BC0();
+            mainInitGfxTasks();
             D_80037738++;
             break;
         case 3:
@@ -354,7 +354,7 @@ void mainGameFrame(void) {
         }
         TIMER_PREV = func_80031190();
         joyReadControllers();
-        if (GLOBALS->flag4295 == 1) func_80001B30();
+        if (GLOBALS->flag4295 == 1) mainSelectFrameBuffers();
         roomLatchFrameFlags();
         gobjRunAll();
         if (GLOBALS->flagA4 != 2) {
@@ -362,17 +362,17 @@ void mainGameFrame(void) {
                 if (mainSchedGetPending(gMainSched) < 2U) goto b53;
             } else {
 b53:
-                if (GLOBALS->flag4295 != 1) func_80001B30();
+                if (GLOBALS->flag4295 != 1) mainSelectFrameBuffers();
                 GLOBALS->unk4290 = GLOBALS->unk4280[GLOBALS->unk9C * 2];
-                func_80006790();
-                if (func_80126944() == 1) func_80006AF0();
+                dobjDrawAll();
+                if (func_80126944() == 1) hitCheckAll();
                 if (GLOBALS->flag4295 != 1 || mainSchedGetPending(gMainSched) == 0) {
                     dmaSubmitFrame();
                     GLOBALS->unk9C ^= 1;
                 }
             }
         }
-        func_8000433C();
+        fileLoadQueuedLists();
         GLOBALS->unkA8 += 1;
         state.count = gameGetFrameInterval();
         if (state.count > 0) {
@@ -390,24 +390,24 @@ b53:
 #undef GLOBALS
 #undef CLOCK
 
-typedef struct func_80001B30_Struct {
+typedef struct mainSelectFrameBuffers_Struct {
     u8 pad[0x40];
     s32 unk40;
-} func_80001B30_Struct;
-typedef struct func_80001B30_Struct2 {
+} mainSelectFrameBuffers_Struct;
+typedef struct mainSelectFrameBuffers_Struct2 {
     u8 pad[0x10000];
-    func_80001B30_Struct sub;
+    mainSelectFrameBuffers_Struct sub;
     u8 pad2[0x10048 - 0x10044];
-} func_80001B30_Struct2;
-extern func_80001B30_Struct2 D_800692B0[];
+} mainSelectFrameBuffers_Struct2;
+extern mainSelectFrameBuffers_Struct2 D_800692B0[];
 extern u8 D_800892B0[];
-extern func_80001B30_Struct2 *D_8008D5BC;
-extern func_80001B30_Struct *D_8008D5C0;
+extern mainSelectFrameBuffers_Struct2 *D_8008D5BC;
+extern mainSelectFrameBuffers_Struct *D_8008D5C0;
 extern s32 *D_8008D5C4;
 extern s32 D_8008D5C8;
 extern s32 D_8008D5CC;
 
-void func_80001B30(void) {
+void mainSelectFrameBuffers(void) {
     D_8008D5BC = &D_800692B0[*(s16 *)(D_800892B0 + 0x9C)];
     D_8008D5C0 = &D_800692B0[*(s16 *)(D_800892B0 + 0x9C)].sub;
     D_8008D5C8 = D_800692B0[*(s16 *)(D_800892B0 + 0x9C)].sub.unk40;

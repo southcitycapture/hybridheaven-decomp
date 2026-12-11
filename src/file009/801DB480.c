@@ -141,7 +141,7 @@ s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
 }
 
 
-void func_801DB74C(f32 arg0, f32 *arg1, f32 *arg2) {
+void boundsExtend(f32 arg0, f32 *arg1, f32 *arg2) {
     if (*arg1 < arg0) {
         *arg1 = arg0;
         return;
@@ -151,8 +151,8 @@ void func_801DB74C(f32 arg0, f32 *arg1, f32 *arg2) {
     }
 }
 
-#define func_801DB868_StructObj func_801DB868_StructObj__func_801DB788
-typedef struct func_801DB868_StructObj {
+#define humanoidCalcBounds_StructObj humanoidCalcBounds_StructObj__humanoidBoundsAddPoint
+typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
@@ -162,9 +162,9 @@ typedef struct func_801DB868_StructObj {
     Vec3f unkBC;
     Vec3f unkC8;
     Vec3f unkD4;
-} func_801DB868_StructObj;
+} humanoidCalcBounds_StructObj;
 
-void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4)
+void humanoidBoundsAddPoint(Vec3f arg0, humanoidCalcBounds_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4)
 {
   f32 sp2C;
   f32 sp28;
@@ -174,39 +174,39 @@ void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3
   sp2C = arg0.x - (*((f32 *) (p + 0xA4)));
   sp28 = arg0.z - (*((f32 *) (p + 0xAC)));
   sp24 = (sp2C * arg3) + (sp28 * arg2);
-  func_801DB74C(sp24, (f32 *) (p + 0xB0), (f32 *) (p + 0xBC));
+  boundsExtend(sp24, (f32 *) (p + 0xB0), (f32 *) (p + 0xBC));
   sp20 = ((-sp2C) * arg2) + (sp28 * arg3);
   sp2C = sp24;
-  func_801DB74C(sp20, (f32 *) (p + 0xB8), (f32 *) (p + 0xC4));
+  boundsExtend(sp20, (f32 *) (p + 0xB8), (f32 *) (p + 0xC4));
   if (((u8) arg4) != 0)
   {
-    func_801DB74C(arg0.y, (f32 *) (p + 0xCC), (f32 *) (p + 0xD8));
-    func_801DB74C(sp2C, (f32 *) (p + 0xC8), (f32 *) (p + 0xD4));
-    func_801DB74C(sp20, (f32 *) (p + 0xD0), (f32 *) (p + 0xDC));
+    boundsExtend(arg0.y, (f32 *) (p + 0xCC), (f32 *) (p + 0xD8));
+    boundsExtend(sp2C, (f32 *) (p + 0xC8), (f32 *) (p + 0xD4));
+    boundsExtend(sp20, (f32 *) (p + 0xD0), (f32 *) (p + 0xDC));
   }
 }
-#undef func_801DB868_StructObj
+#undef humanoidCalcBounds_StructObj
 
 
 
-typedef struct func_801DB868_StructModel {
+typedef struct humanoidCalcBounds_StructModel {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0xA4 - 0x14];
     Vec3f unkA4;
-} func_801DB868_StructModel;
+} humanoidCalcBounds_StructModel;
 
-typedef struct func_801DB868_StructElem {
+typedef struct humanoidCalcBounds_StructElem {
     u8 pad[0x18];
     s32 unk18;
     s32 unk1C;
     u8 pad2[2];
     u8 unk22;
     u8 pad3[0x2C - 0x23];
-    func_801DB868_StructModel *unk2C;
-} func_801DB868_StructElem;
+    humanoidCalcBounds_StructModel *unk2C;
+} humanoidCalcBounds_StructElem;
 
-typedef struct func_801DB868_StructObj {
+typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
@@ -216,43 +216,43 @@ typedef struct func_801DB868_StructObj {
     Vec3f unkBC;
     Vec3f unkC8;
     Vec3f unkD4;
-} func_801DB868_StructObj;
+} humanoidCalcBounds_StructObj;
 
-typedef struct func_801DB868_StructGlobal {
+typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
-} func_801DB868_StructGlobal;
+} humanoidCalcBounds_StructGlobal;
 
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 s32 func_80126944(void);
 extern void *func_8013A334(void *, void *, void *, u16);
-#define func_801DB788 func_801DB788__decl102
-void func_801DB788(Vec3f, func_801DB868_StructObj *, f32, f32, s32);
-extern s32 func_802261CC(void *, void *);
-extern func_801DB868_StructGlobal D_801BBBF0;
+#define humanoidBoundsAddPoint humanoidBoundsAddPoint__decl102
+void humanoidBoundsAddPoint(Vec3f, humanoidCalcBounds_StructObj *, f32, f32, s32);
+extern s32 battleFighterFitHitWidths(void *, void *);
+extern humanoidCalcBounds_StructGlobal D_801BBBF0;
 
-#undef func_801DB788
-#define D_801BBBF0 D_801BBBF0__func_801DB868
-#define D_801BC03C D_801BC03C__func_801DB868
-#define D_801BC3D8 D_801BC3D8__func_801DB868
-#define func_8013A334 func_8013A334__func_801DB868
-#define func_801DB6B8_StructA func_801DB6B8_StructA__func_801DB868
-#define func_801DB788 func_801DB788__func_801DB868
-#define func_801DB868_StructElem func_801DB868_StructElem__func_801DB868
-#define func_801DB868_StructGlobal func_801DB868_StructGlobal__func_801DB868
-#define func_801DB868_StructModel func_801DB868_StructModel__func_801DB868
-#define func_801DB868_StructObj func_801DB868_StructObj__func_801DB868
-#define func_802261CC func_802261CC__func_801DB868
-typedef struct func_801DB868_StructGlobal {
+#undef humanoidBoundsAddPoint
+#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds
+#define D_801BC03C D_801BC03C__humanoidCalcBounds
+#define D_801BC3D8 D_801BC3D8__humanoidCalcBounds
+#define func_8013A334 func_8013A334__humanoidCalcBounds
+#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds
+#define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds
+#define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds
+#define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds
+#define humanoidCalcBounds_StructModel humanoidCalcBounds_StructModel__humanoidCalcBounds
+#define humanoidCalcBounds_StructObj humanoidCalcBounds_StructObj__humanoidCalcBounds
+#define battleFighterFitHitWidths battleFighterFitHitWidths__humanoidCalcBounds
+typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
-} func_801DB868_StructGlobal;
-extern func_801DB868_StructGlobal D_801BBBF0;
+} humanoidCalcBounds_StructGlobal;
+extern humanoidCalcBounds_StructGlobal D_801BBBF0;
 typedef struct func_801DB6B8_StructA {
     u8 pad[0x10];
     f32 unk10;
@@ -261,7 +261,7 @@ typedef struct func_801DB6B8_StructA {
 } func_801DB6B8_StructA;
 extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;
-typedef struct func_801DB868_StructObj {
+typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
@@ -271,59 +271,59 @@ typedef struct func_801DB868_StructObj {
     Vec3f unkBC;
     Vec3f unkC8;
     Vec3f unkD4;
-} func_801DB868_StructObj;
-void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
+} humanoidCalcBounds_StructObj;
+void humanoidBoundsAddPoint(Vec3f arg0, humanoidCalcBounds_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
 
 
-typedef struct func_801DB868_StructModel {
+typedef struct humanoidCalcBounds_StructModel {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0xA4 - 0x14];
     Vec3f unkA4;
-} func_801DB868_StructModel;
+} humanoidCalcBounds_StructModel;
 
-typedef struct func_801DB868_StructElem {
+typedef struct humanoidCalcBounds_StructElem {
     u8 pad[0x18];
     s32 unk18;
     s32 unk1C;
     u8 pad2[2];
     u8 unk22;
     u8 pad3[0x2C - 0x23];
-    func_801DB868_StructModel *unk2C;
-} func_801DB868_StructElem;
+    humanoidCalcBounds_StructModel *unk2C;
+} humanoidCalcBounds_StructElem;
 
 extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_802261CC(void *, void *);
+extern s32 battleFighterFitHitWidths(void *, void *);
 
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef func_8013A334
 #undef func_801DB6B8_StructA
-#undef func_801DB788
-#undef func_801DB868_StructElem
-#undef func_801DB868_StructGlobal
-#undef func_801DB868_StructModel
-#undef func_801DB868_StructObj
-#undef func_802261CC
-#define D_801BBBF0 D_801BBBF0__func_801DB868_43f99332
-#define D_801BC03C D_801BC03C__func_801DB868_43f99332
-#define D_801BC3D8 D_801BC3D8__func_801DB868_43f99332
-#define func_8013A334 func_8013A334__func_801DB868_43f99332
-#define func_801DB6B8_StructA func_801DB6B8_StructA__func_801DB868_43f99332
-#define func_801DB788 func_801DB788__func_801DB868_43f99332
-#define func_801DB868_StructElem func_801DB868_StructElem__func_801DB868_43f99332
-#define func_801DB868_StructGlobal func_801DB868_StructGlobal__func_801DB868_43f99332
-#define func_801DB868_StructModel func_801DB868_StructModel__func_801DB868_43f99332
-#define func_801DB868_StructObj func_801DB868_StructObj__func_801DB868_43f99332
-#define func_802261CC func_802261CC__func_801DB868_43f99332
-typedef struct func_801DB868_StructGlobal {
+#undef humanoidBoundsAddPoint
+#undef humanoidCalcBounds_StructElem
+#undef humanoidCalcBounds_StructGlobal
+#undef humanoidCalcBounds_StructModel
+#undef humanoidCalcBounds_StructObj
+#undef battleFighterFitHitWidths
+#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds_43f99332
+#define D_801BC03C D_801BC03C__humanoidCalcBounds_43f99332
+#define D_801BC3D8 D_801BC3D8__humanoidCalcBounds_43f99332
+#define func_8013A334 func_8013A334__humanoidCalcBounds_43f99332
+#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds_43f99332
+#define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds_43f99332
+#define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds_43f99332
+#define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds_43f99332
+#define humanoidCalcBounds_StructModel humanoidCalcBounds_StructModel__humanoidCalcBounds_43f99332
+#define humanoidCalcBounds_StructObj humanoidCalcBounds_StructObj__humanoidCalcBounds_43f99332
+#define battleFighterFitHitWidths battleFighterFitHitWidths__humanoidCalcBounds_43f99332
+typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
-} func_801DB868_StructGlobal;
-extern func_801DB868_StructGlobal D_801BBBF0;
+} humanoidCalcBounds_StructGlobal;
+extern humanoidCalcBounds_StructGlobal D_801BBBF0;
 typedef struct func_801DB6B8_StructA {
     u8 pad[0x10];
     f32 unk10;
@@ -332,7 +332,7 @@ typedef struct func_801DB6B8_StructA {
 } func_801DB6B8_StructA;
 extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;
-typedef struct func_801DB868_StructObj {
+typedef struct humanoidCalcBounds_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
@@ -342,43 +342,43 @@ typedef struct func_801DB868_StructObj {
     Vec3f unkBC;
     Vec3f unkC8;
     Vec3f unkD4;
-} func_801DB868_StructObj;
-void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
+} humanoidCalcBounds_StructObj;
+void humanoidBoundsAddPoint(Vec3f arg0, humanoidCalcBounds_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
 
 
-typedef struct func_801DB868_StructModel {
+typedef struct humanoidCalcBounds_StructModel {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0xA4 - 0x14];
     Vec3f unkA4;
-} func_801DB868_StructModel;
+} humanoidCalcBounds_StructModel;
 
-typedef struct func_801DB868_StructElem {
+typedef struct humanoidCalcBounds_StructElem {
     u8 pad[0x18];
     s32 unk18;
     s32 unk1C;
     u8 pad2[2];
     u8 unk22;
     u8 pad3[0x2C - 0x23];
-    func_801DB868_StructModel *unk2C;
-} func_801DB868_StructElem;
+    humanoidCalcBounds_StructModel *unk2C;
+} humanoidCalcBounds_StructElem;
 
-typedef struct func_801DB868_StructUnit {
+typedef struct humanoidCalcBounds_StructUnit {
     u8 pad[0x392];
     u8 unk392;
-} func_801DB868_StructUnit;
+} humanoidCalcBounds_StructUnit;
 
 extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_802261CC(void *, void *);
+extern s32 battleFighterFitHitWidths(void *, void *);
 
-void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg1) {
+void humanoidCalcBounds(humanoidCalcBounds_StructElem **arg0, humanoidCalcBounds_StructObj *arg1) {
     Vec3f v;
     f32 c;
     f32 s;
     s16 angle;
     s32 i;
     s32 flag;
-    func_801DB868_StructUnit *unit;
+    humanoidCalcBounds_StructUnit *unit;
     s32 id;
     s16 raw;
     s32 state;
@@ -402,39 +402,39 @@ void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg
             } else {
                 flag = 1;
             }
-            func_801DB788(v, arg1, c, s, flag);
+            humanoidBoundsAddPoint(v, arg1, c, s, flag);
         }
     }
     func_8013A334(&v, arg0, arg1, 26);
-    func_801DB788(v, arg1, c, s, 1);
+    humanoidBoundsAddPoint(v, arg1, c, s, 1);
     func_8013A334(&v, arg0, arg1, 27);
-    func_801DB788(v, arg1, c, s, 1);
+    humanoidBoundsAddPoint(v, arg1, c, s, 1);
     v = arg0[9]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 0);
+    humanoidBoundsAddPoint(v, arg1, c, s, 0);
     v = arg0[12]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 0);
+    humanoidBoundsAddPoint(v, arg1, c, s, 0);
     v = arg0[15]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 0);
+    humanoidBoundsAddPoint(v, arg1, c, s, 0);
     v = arg0[18]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 0);
+    humanoidBoundsAddPoint(v, arg1, c, s, 0);
     v = arg0[6]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 1);
+    humanoidBoundsAddPoint(v, arg1, c, s, 1);
     v = arg0[1]->unk2C->unkA4;
-    func_801DB788(v, arg1, c, s, 1);
+    humanoidBoundsAddPoint(v, arg1, c, s, 1);
     if (arg1->unkC >= 24) {
         v = arg0[24]->unk2C->unkA4;
-        func_801DB788(v, arg1, c, s, 0);
+        humanoidBoundsAddPoint(v, arg1, c, s, 0);
     }
     state = func_80126944();
     if (state == 1 && arg1->unk74 != 4 && D_801BBBF0.unk1031 > 0 && D_801BBBF0.unk1031 < 14) {
         id = arg0[0]->unk18;
         if (id == D_801BBBF0.unkDC) {
-            unit = (func_801DB868_StructUnit *)&D_801BC03C;
+            unit = (humanoidCalcBounds_StructUnit *)&D_801BC03C;
         } else {
-            unit = (func_801DB868_StructUnit *)&D_801BC3D8;
+            unit = (humanoidCalcBounds_StructUnit *)&D_801BC3D8;
         }
         unit->unk392 = 6;
-        func_802261CC(id, arg0);
+        battleFighterFitHitWidths(id, arg0);
     }
 }
 #undef D_801BBBF0
@@ -442,52 +442,52 @@ void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg
 #undef D_801BC3D8
 #undef func_8013A334
 #undef func_801DB6B8_StructA
-#undef func_801DB788
-#undef func_801DB868_StructElem
-#undef func_801DB868_StructGlobal
-#undef func_801DB868_StructModel
-#undef func_801DB868_StructObj
-#undef func_802261CC
-#define D_801BBBF0 D_801BBBF0__func_801DB868
-#define D_801BC03C D_801BC03C__func_801DB868
-#define D_801BC3D8 D_801BC3D8__func_801DB868
-#define func_8013A334 func_8013A334__func_801DB868
-#define func_801DB6B8_StructA func_801DB6B8_StructA__func_801DB868
-#define func_801DB788 func_801DB788__func_801DB868
-#define func_801DB868_StructElem func_801DB868_StructElem__func_801DB868
-#define func_801DB868_StructGlobal func_801DB868_StructGlobal__func_801DB868
-#define func_801DB868_StructModel func_801DB868_StructModel__func_801DB868
-#define func_801DB868_StructObj func_801DB868_StructObj__func_801DB868
-#define func_802261CC func_802261CC__func_801DB868
+#undef humanoidBoundsAddPoint
+#undef humanoidCalcBounds_StructElem
+#undef humanoidCalcBounds_StructGlobal
+#undef humanoidCalcBounds_StructModel
+#undef humanoidCalcBounds_StructObj
+#undef battleFighterFitHitWidths
+#define D_801BBBF0 D_801BBBF0__humanoidCalcBounds
+#define D_801BC03C D_801BC03C__humanoidCalcBounds
+#define D_801BC3D8 D_801BC3D8__humanoidCalcBounds
+#define func_8013A334 func_8013A334__humanoidCalcBounds
+#define func_801DB6B8_StructA func_801DB6B8_StructA__humanoidCalcBounds
+#define humanoidBoundsAddPoint humanoidBoundsAddPoint__humanoidCalcBounds
+#define humanoidCalcBounds_StructElem humanoidCalcBounds_StructElem__humanoidCalcBounds
+#define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidCalcBounds
+#define humanoidCalcBounds_StructModel humanoidCalcBounds_StructModel__humanoidCalcBounds
+#define humanoidCalcBounds_StructObj humanoidCalcBounds_StructObj__humanoidCalcBounds
+#define battleFighterFitHitWidths battleFighterFitHitWidths__humanoidCalcBounds
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef func_8013A334
 #undef func_801DB6B8_StructA
-#undef func_801DB788
-#undef func_801DB868_StructElem
-#undef func_801DB868_StructGlobal
-#undef func_801DB868_StructModel
-#undef func_801DB868_StructObj
-#undef func_802261CC
-#define func_801DB788 func_801DB788__decl102
-#undef func_801DB788
+#undef humanoidBoundsAddPoint
+#undef humanoidCalcBounds_StructElem
+#undef humanoidCalcBounds_StructGlobal
+#undef humanoidCalcBounds_StructModel
+#undef humanoidCalcBounds_StructObj
+#undef battleFighterFitHitWidths
+#define humanoidBoundsAddPoint humanoidBoundsAddPoint__decl102
+#undef humanoidBoundsAddPoint
 
 
 extern void *D_801E15B8[];
 
-struct func_801DBE94_Inner {
+struct humanoidMotionByStyle_Inner {
     u8 pad[0x75];
     u8 unk75;
 };
 
-struct func_801DBE94_Struct {
+struct humanoidMotionByStyle_Struct {
     u8 pad[0x5C];
-    struct func_801DBE94_Inner *unk5C;
+    struct humanoidMotionByStyle_Inner *unk5C;
 };
 
-s32 func_801DBE94(struct func_801DBE94_Struct *arg0, u8 arg1) {
-    struct func_801DBE94_Inner *temp_v0;
+s32 humanoidMotionByStyle(struct humanoidMotionByStyle_Struct *arg0, u8 arg1) {
+    struct humanoidMotionByStyle_Inner *temp_v0;
     u8 var_v1;
 
     arg1 &= 0xFF;
@@ -514,52 +514,52 @@ const u8 D_801E3BD0[0x140] =
     "kind = %d  Error  \263\272\305\366\244\271\244\353 kind \244\254\244\242\244\352\244\336\244\273\244\363\241\243\271\275\244\250\244\313\244\267\244\306\244\252\244\255\244\336\244\271\n\000\000\000"
     "mot_type = %d  Error  \263\272\305\366\244\271\244\353 type \244\254\244\242\244\352\244\336\244\273\244\363\241\243\245\316\241\274\245\336\245\353\245\277\245\244\245\327\244\313\244\267\244\306\244\252\244\255\244\336\244\271\n";
 
-#define D_801BBBF0 D_801BBBF0__func_801DBEE4
-#define D_801E3D10 D_801E3D10__func_801DBEE4
-#define D_801E3D18 D_801E3D18__func_801DBEE4
-#define func_8002FC20 func_8002FC20__func_801DBEE4
-#define colLineTestBattle colLineTestBattle__func_801DBEE4
-#define func_801DB868_StructGlobal func_801DB868_StructGlobal__func_801DBEE4
-typedef struct func_801DB868_StructGlobal {
+#define D_801BBBF0 D_801BBBF0__humanoidPushOutOfWalls
+#define D_801E3D10 D_801E3D10__humanoidPushOutOfWalls
+#define D_801E3D18 D_801E3D18__humanoidPushOutOfWalls
+#define func_8002FC20 func_8002FC20__humanoidPushOutOfWalls
+#define colLineTestBattle colLineTestBattle__humanoidPushOutOfWalls
+#define humanoidCalcBounds_StructGlobal humanoidCalcBounds_StructGlobal__humanoidPushOutOfWalls
+typedef struct humanoidCalcBounds_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 pad2[0x1031 - 0xE0];
     u8 unk1031;
-} func_801DB868_StructGlobal;
-extern func_801DB868_StructGlobal D_801BBBF0;
+} humanoidCalcBounds_StructGlobal;
+extern humanoidCalcBounds_StructGlobal D_801BBBF0;
 
 
-typedef struct func_801DBEE4_StructObj {
+typedef struct humanoidPushOutOfWalls_StructObj {
     u8 pad[0xA4];
     Vec3f pos;
     f32 b0, b4, b8, bc, c0, c4;
-} func_801DBEE4_StructObj;
-typedef struct func_801DBEE4_StructArg {
+} humanoidPushOutOfWalls_StructObj;
+typedef struct humanoidPushOutOfWalls_StructArg {
     u8 pad[0x5C];
-    func_801DBEE4_StructObj *obj;
-} func_801DBEE4_StructArg;
-typedef struct func_801DBEE4_StructModel {
+    humanoidPushOutOfWalls_StructObj *obj;
+} humanoidPushOutOfWalls_StructArg;
+typedef struct humanoidPushOutOfWalls_StructModel {
     u8 pad[4];
     f32 x, y, z;
     u8 pad2[2];
     s16 angle;
-} func_801DBEE4_StructModel;
-typedef struct func_801DBEE4_StructElem {
+} humanoidPushOutOfWalls_StructModel;
+typedef struct humanoidPushOutOfWalls_StructElem {
     u8 pad[0x2C];
-    func_801DBEE4_StructModel *model;
-} func_801DBEE4_StructElem;
+    humanoidPushOutOfWalls_StructModel *model;
+} humanoidPushOutOfWalls_StructElem;
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 extern f32 D_801E3D10;
 extern f64 D_801E3D18;
 
-s32 func_801DBEE4(func_801DBEE4_StructArg *arg0, func_801DBEE4_StructElem **arg1) {
+s32 humanoidPushOutOfWalls(humanoidPushOutOfWalls_StructArg *arg0, humanoidPushOutOfWalls_StructElem **arg1) {
     s32 i;
     u8 hit;
     Vec3f pos;
     s32 test;
-    func_801DBEE4_StructObj *obj;
-    func_801DBEE4_StructModel *model;
+    humanoidPushOutOfWalls_StructObj *obj;
+    humanoidPushOutOfWalls_StructModel *model;
     Vec3f best;
     Vec3f delta;
     f32 maxdist;
@@ -646,7 +646,7 @@ s32 func_801DBEE4(func_801DBEE4_StructArg *arg0, func_801DBEE4_StructElem **arg1
 #undef D_801E3D18
 #undef func_8002FC20
 #undef colLineTestBattle
-#undef func_801DB868_StructGlobal
+#undef humanoidCalcBounds_StructGlobal
 
 /* Readonly constants retained after the last ASM donor became C. */
 static const f32 D_801E3D10__rodata[] = {10000.0f};

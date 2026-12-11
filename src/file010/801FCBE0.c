@@ -207,15 +207,15 @@ void obj054EndWait(struct obj054EndWait_Struct *arg0, s32 arg1) {
 
 
 
-struct func_801FCF98_Inner {
+struct obj054DropItem_Inner {
     u8 pad0[0x10];
     u32 unk10;
     u8 pad14[4];
     u32 unk18;
 };
-struct func_801FCF98_Struct {
+struct obj054DropItem_Struct {
     u8 pad0[0x38];
-    struct func_801FCF98_Inner *unk38;
+    struct obj054DropItem_Inner *unk38;
     u8 pad3C[0x94 - 0x3C];
     f32 unk94;
     f32 unk98;
@@ -227,7 +227,7 @@ extern void func_80133980(s32);
 extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
 extern s32 itemObjMarkRemove(s32);
 
-void func_801FCF98(struct func_801FCF98_Struct *arg0) {
+void obj054DropItem(struct obj054DropItem_Struct *arg0) {
     u16 pad;
     u16 sp;
     u8 a3;
@@ -266,11 +266,11 @@ void func_801FCF98(struct func_801FCF98_Struct *arg0) {
     }
 }
 
-#define gobjDestroy gobjDestroy__func_801FD0F0
+#define gobjDestroy gobjDestroy__obj054ChildDestruct
 
 extern void gobjDestroy();
 
-void func_801FD0F0(s32 arg0, s32 arg1) {
+void obj054ChildDestruct(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     gobjDestroy(arg0, *p);
@@ -278,19 +278,19 @@ void func_801FD0F0(s32 arg0, s32 arg1) {
 #undef gobjDestroy
 
 
-struct func_801FD110_Inner {
+struct obj054Kind27Destruct_Inner {
     u8 pad0[0x30];
     s32 unk30;
 };
 
-struct func_801FD110_Struct {
+struct obj054Kind27Destruct_Struct {
     u8 pad0[0x24];
-    struct func_801FD110_Inner *unk24;
+    struct obj054Kind27Destruct_Inner *unk24;
 };
 
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
-void func_801FD110(struct func_801FD110_Struct *arg0, s32 *arg1) {
+void obj054Kind27Destruct(struct obj054Kind27Destruct_Struct *arg0, s32 *arg1) {
     s32 temp_a0;
     s32 temp_v0;
 
@@ -360,9 +360,9 @@ void *func_801FD168(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, 
     return NULL;
 }
 
-#define func_801FD0F0 func_801FD0F0__func_801FD260
+#define obj054ChildDestruct obj054ChildDestruct__func_801FD260
 
-extern void func_801FD0F0();
+extern void obj054ChildDestruct();
 
 struct func_801FD260_Struct {
     u8 pad0[0x2C];
@@ -376,12 +376,12 @@ struct func_801FD260_Struct {
 void func_801FD260(struct func_801FD260_Struct *arg0, struct func_801FD260_Struct *arg1) {
     void (*temp)(void);
 
-    temp = func_801FD0F0;
+    temp = obj054ChildDestruct;
     arg0->unk2C = arg0->unk2C | 0x8000;
     arg0->unk72 = arg1->unk72;
     arg0->unk8C = temp;
 }
-#undef func_801FD0F0
+#undef obj054ChildDestruct
 
 
 s16 func_801FD284(s16 arg0, s16 arg1, f32 arg2) {
@@ -404,7 +404,7 @@ s16 func_801FD284(s16 arg0, s16 arg1, f32 arg2) {
 }
 
 
-s16 func_801FD3EC(s16 arg0, s16 arg1, s16 arg2) {
+s16 mathAngleStep(s16 arg0, s16 arg1, s16 arg2) {
     s16 d;
     s16 r;
 
@@ -435,7 +435,7 @@ s16 func_801FD3EC(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 
-s32 func_801FD4F4(s16 arg0, s16 arg1, s16 arg2) {
+s32 mathAngleWithin(s16 arg0, s16 arg1, s16 arg2) {
     s32 temp_v0;
     s32 temp_a2;
 
@@ -480,21 +480,21 @@ s32 obj054OutOfRange(f32 arg0, f32 arg1, f32 arg2) {
 
 
 extern s32 func_801C80CC(f32, f32, f32, f32);
-extern void func_8037BB4C(s16, f32, f32, s16);
+extern void playerDamageRequestAngle(s16, f32, f32, s16);
 
 s32 func_801FD644(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, f32 arg5, f32 arg6, s16 arg7) {
     if (func_801C80CC(arg0, arg1, arg2, arg3) != 0) {
-        func_8037BB4C(arg4, arg5, arg6, arg7);
+        playerDamageRequestAngle(arg4, arg5, arg6, arg7);
         return 1;
     }
     return 0;
 }
 
-#define func_801FDB90 func_801FDB90__func_801FD68C
+#define playerShotFindHit playerShotFindHit__func_801FD68C
 
 extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
-void *func_801FDB90(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
 struct func_801FD68C_Struct {
     u8 pad0[0x4];
@@ -511,13 +511,13 @@ void *func_801FD68C(struct obj054Run_Struct *arg0) {
 
     t = arg0->unkA2;
     s1 = ((struct func_801FD68C_Struct **)D_80217434)[arg0->unk91];
-    r = func_801FDB90(s1->unkC * D_8001EAD0((s16)t) + func_8001EB64((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * func_8001EB64((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
+    r = playerShotFindHit(s1->unkC * D_8001EAD0((s16)t) + func_8001EB64((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * func_8001EB64((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
     if (r != 0) {
         return r;
     }
     return 0;
 }
-#undef func_801FDB90
+#undef playerShotFindHit
 
 
 extern u8 D_802174D4[];
@@ -545,9 +545,9 @@ const u8 D_80218F80[0x2AC] =
     "\300\256\270\371\n\000\000\000"
     "\274\272\307\324\n\000\000";
 
-#define func_801FD884 func_801FD884__func_801FD7B4
+#define playerShotMove playerShotMove__playerShotInit
 
-struct func_801FD7B4_Struct {
+struct playerShotInit_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad1[0x90 - 0x3E];
@@ -559,25 +559,25 @@ struct func_801FD7B4_Struct {
 };
 
 extern void func_80129FB8(f32, f32, s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern void func_801FC830(f32, f32, s32, f32, s32);
-extern void func_801FD884();
+extern void sndPlayAtRange(f32, f32, s32, f32, s32);
+extern void playerShotMove();
 
-void func_801FD7B4(struct func_801FD7B4_Struct *arg0, s32 arg1) {
+void playerShotInit(struct playerShotInit_Struct *arg0, s32 arg1) {
     f32 zero = 0.0f;
 
     func_80129FB8(arg0->unk90, arg0->unk94, arg0->unk98, zero, zero, zero, zero, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xB4, -4, (0.03f), 0x14, 0);
-    func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 150.0f, 0x3A8);
+    sndPlayAtRange(arg0->unk90, arg0->unk94, arg0->unk98, 150.0f, 0x3A8);
     arg0->unk3C = 0;
     arg0->unkA0 = 0.0f;
-    gobjSetMidProc(arg0, func_801FD884);
+    gobjSetMidProc(arg0, playerShotMove);
 }
-#undef func_801FD884
+#undef playerShotMove
 
-#define func_801FDB3C func_801FDB3C__func_801FD884
+#define func_801FDB3C func_801FDB3C__playerShotMove
 s32 func_801FDB3C(s32 arg0);
 
 
-struct func_801FD884_Struct {
+struct playerShotMove_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -591,7 +591,7 @@ struct func_801FD884_Struct {
 };
 s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 
-void func_801FD884(struct func_801FD884_Struct *arg0, s32 arg1) {
+void playerShotMove(struct playerShotMove_Struct *arg0, s32 arg1) {
     f32 d[6];
     f32 two;
     f32 temp_ft4;
@@ -612,9 +612,9 @@ void func_801FD884(struct func_801FD884_Struct *arg0, s32 arg1) {
 }
 #undef func_801FDB3C
 
-#define D_802172B8 D_802172B8__func_801FD97C
-#define func_8012C4D0 func_8012C4D0__func_801FD97C
-#define func_801FD168_Src func_801FD168_Src__func_801FD97C
+#define D_802172B8 D_802172B8__playerShotSpawn
+#define func_8012C4D0 func_8012C4D0__playerShotSpawn
+#define func_801FD168_Src func_801FD168_Src__playerShotSpawn
 extern u8 D_801BBBF0[];
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
@@ -630,7 +630,7 @@ void *func_8012C4D0(s32, struct func_801FD168_Src, s32);
 
 extern struct func_801FD168_Src D_802172B8;
 
-struct func_801FD97C_Struct {
+struct playerShotSpawn_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -646,8 +646,8 @@ struct func_801FD97C_Struct {
     f32 unkAC;
 };
 
-void *func_801FD97C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    struct func_801FD97C_Struct *o;
+void *playerShotSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    struct playerShotSpawn_Struct *o;
     u16 a;
     s32 i;
     f32 d;
@@ -698,7 +698,7 @@ s32 func_801FDB3C(s32 arg0)
   return 0;
 }
 
-struct func_801FDB90_Struct {
+struct playerShotFindHit_Struct {
     u8 pad0[0x40];
     f32 unk40;
     u8 pad1[4];
@@ -713,11 +713,11 @@ struct func_801FDB90_Struct {
     f32 unkAC;
 };
 
-void *func_801FDB90(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
+void *playerShotFindHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
 {
   u8 *e;
   u8 *p;
-  struct func_801FDB90_Struct *o;
+  struct playerShotFindHit_Struct *o;
   f32 dx;
   f32 dy;
   f32 dz;
@@ -725,7 +725,7 @@ void *func_801FDB90(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
  p = D_801BBBF0; e = D_801BBC00;
   do
   {
-    o = *((struct func_801FDB90_Struct **) (p + 0x20C));
+    o = *((struct playerShotFindHit_Struct **) (p + 0x20C));
     if (o != 0)
     {
       dx = o->unk90 - arg0;
@@ -734,7 +734,7 @@ void *func_801FDB90(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
       if (((f64) func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz))) <= (((f64) arg3) + 12.0))
       {
         a = func_8001EF38(o->unk40, o->unk48);
-        if (func_801FD4F4(a, func_8001EF38(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
+        if (mathAngleWithin(a, func_8001EF38(arg0 - o->unkA4, arg2 - o->unkAC), 0x555) != 0)
         {
           return *((void **) (p + 0x20C));
         }

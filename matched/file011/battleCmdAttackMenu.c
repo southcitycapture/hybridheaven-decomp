@@ -24,11 +24,11 @@ extern void gobjSetMidProc();
 extern void battleCmdTopMenu();
 extern void battleCmdComboMenu();
 extern void func_80020744(s32);
-extern void func_80236700(struct battleCmdComboSlotSelect_Struct *, s32);
-extern void func_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
-extern s32 func_80235D48();
+extern void battleCmdBuildComboMenu(struct battleCmdComboSlotSelect_Struct *, s32);
+extern void battleCmdUpdatePageArrows(struct battleCmdComboSlotSelect_Struct *, s32, s32);
+extern s32 battleCmdMoveCursor();
 extern s32 func_8023639C();
-extern void func_80236408();
+extern void battleCmdBuildTopRow();
 extern s8 D_8023E3A4;
 extern void battleCmdTechList();
 #define V ((void *)arg0)
@@ -38,58 +38,58 @@ void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
     s32 t;
 
     if (arg0->unkA2 == 0) {
-        if (func_80235D48() == 0) {
+        if (battleCmdMoveCursor() == 0) {
             if ((v->unkC & 0x200) || (v->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
-                func_80236408(V, arg1);
+                battleCmdBuildTopRow(V, arg1);
             } else if ((v->unkC & 0x100) || (v->unk4 & 0x8000)) {
                 func_80020744(0x300);
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 1;
                 D_8023E3A4 = 0;
                 if (func_80236374(V) != 0) {
-                    func_802366A0(V, arg1);
+                    battleCmdBuildOtherTechList(V, arg1);
                 } else if (func_8023639C(V) != 0) {
                     if ((t = arg0->unkA5) == 0) goto a0;
                     if (t != 1) goto join;
                     goto a1;
                 a0:
-                    func_80236640(V, arg1);
+                    battleCmdBuildKickList(V, arg1);
                     goto join;
                 a1:
-                    func_802366A0(V, arg1);
+                    battleCmdBuildOtherTechList(V, arg1);
                 } else {
                     if ((t = arg0->unkA5) == 0) goto b0;
                     if (t == 1) goto b1;
                     if (t != 2) goto join;
                     goto b2;
                 b0:
-                    func_802365E0(V, arg1);
+                    battleCmdBuildPunchList(V, arg1);
                     goto join;
                 b1:
-                    func_80236640(V, arg1);
+                    battleCmdBuildKickList(V, arg1);
                     goto join;
                 b2:
                     D_8023E3A4 = 1;
-                    func_80236700(V, arg1);
+                    battleCmdBuildComboMenu(V, arg1);
                 }
             join:
                 arg0->unkA0 = (arg0->unkA7 - 1) / 5 + 1;
             }
-            func_80234724(V, arg1, 0);
+            battleCmdUpdatePageArrows(V, arg1, 0);
         }
     }
     if (arg0->unkA2 == 1) {
-        func_80235394(V, arg1, 0);
+        battleCmdSlideWindow(V, arg1, 0);
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(V, battleCmdTopMenu);
         }
     } else if (arg0->unkA2 == -1) {
         if (arg0->unkA5 == 2) {
-            func_80235394(V, arg1, 0);
+            battleCmdSlideWindow(V, arg1, 0);
         } else {
-            func_80235394(V, arg1, 2);
+            battleCmdSlideWindow(V, arg1, 2);
         }
         if (arg0->unkA2 == 0) {
             arg0->unkA6 = arg0->unkA5;

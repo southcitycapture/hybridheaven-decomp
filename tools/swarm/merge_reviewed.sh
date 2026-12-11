@@ -9,6 +9,13 @@ cd "$(dirname "$0")/../.." || exit 1; . ./env.sh
 exec 9>queue/loop/cycle.lock; flock 9; echo "== lock $(date -u +%H:%M)"
 OLD=$(git rev-parse HEAD)
 regen() { make setup > build/merge_setup.log 2>&1; .venv/bin/python tools/hh/gen_libultra.py --stubs > /dev/null 2>&1; .venv/bin/python tools/hh/gen_blocks.py 2>&1 | tail -1; }
+# 12-11: a branch that tracks a path master keeps untracked (an engineer's worktree symlinks tools/ido, tools/bin,
+# tools/asm-processor were committed) makes git overwrite master's real, ignored directories: the merge deleted the
+# compiler. Refuse any commit that adds a symlink outside queue/, or adds a path that exists untracked here.
+bad=$(git diff --name-only --diff-filter=A "HEAD...$C" | while read -r f; do
+  case "$f" in queue/*) continue;; esac
+  if [ "$(git ls-tree "$C" -- "$f" | cut -c1-6)" = "120000" ] || [ -e "$f" -o -L "$f" ]; then echo "$f"; fi; done)
+[ -n "$bad" ] && { echo "MERGE REFUSED: the commit adds paths that are symlinks or already exist untracked here:"; echo "$bad" | head -10; exit 1; }
 .venv/bin/python tools/hh/progress.py 2>&1 | grep -E '^(code|data|fully)'
 if ! git merge --no-ff --no-commit "$C" > build/merge.out 2>&1; then
   c=$(git diff --name-only --diff-filter=U); echo "conflicts: $c"
@@ -38,6 +45,11 @@ done
 # unreviewed again, unnoticed): rule_check must report `stale review lines: 0` on the merged tree
 gate=$(.venv/bin/python tools/swarm/review_gate.py 2>&1) || leak="${leak:+$leak
 }$gate"
+# every registered snippet must be the function src/ builds (12-11: the names-c merge left 2 file017 snippets with
+# named constants where src has the literals; registry_bodies was in gates.sh but not here)
+bodies=$(.venv/bin/python tools/hh/registry_bodies.py 2>&1 | tail -1)
+echo "$bodies" | grep -q ' 0 differ' || leak="${leak:+$leak
+}registry_bodies: $bodies"
 [ -n "$leak" ] && echo "refused (disassembly in published paths, a reserved function in C, or stale review lines):
 $leak" >> build/merge_make.log
 # the shiftable link before the tests: tests that read build/shift (test_indexed_fixups) must see this tree's image;
@@ -53,5 +65,5 @@ else
   echo "ROM, tests, publish scan or review table FAILED: rolling back to $OLD"; grep -A4 "^refused" build/merge_make.log
   tail -2 build/merge_shift.log
   HH_GATE=1 .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | grep -E '^(FAIL|ERROR):' | head -5
-  git merge --abort 2>/dev/null; git reset -q --keep "$OLD"; regen; make -j8 2>&1 | tail -1
+  git merge --abort 2>/dev/null || git reset -q --merge; [ -e .git/MERGE_HEAD ] && { echo "ROLLBACK FAILED: still in a merge, stopping with the lock released"; exit 2; }; git reset -q --keep "$OLD" || { echo "ROLLBACK FAILED: reset --keep $OLD"; exit 2; }; regen; make -j8 2>&1 | tail -1
 fi

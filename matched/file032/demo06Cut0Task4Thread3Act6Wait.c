@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 demoTimeElapsed(u64 time);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 struct demo06Cut0Task4Thread3Act6Wait_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -35,7 +35,7 @@ s32 demo06Cut0Task4Thread3Act6Wait(s32 arg0, s32 arg1) {
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = (-6.099999904632568f);
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1800;
-        func_801CC470(3, 0x02A80002, 0, 1, 1.0f);
+        demoMotionSet(3, 0x02A80002, 0, 1, 1.0f);
         return 7;
     }
     return 6;

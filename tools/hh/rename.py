@@ -422,8 +422,32 @@ def sync_reviews(rows, path=REVIEWS):
     return sum(1 for a, b in zip(t.split("\n"), n.split("\n")) if a != b)
 
 
+QUALIFIED = re.compile(r"\b(main|file\d{3})[:\s/]+(func_[0-9A-F]{8}|D_[0-9A-F]{8})\b")
+
+
+def foreign_test_refs(rows, texts=None):
+    """test data that names ANOTHER segment's symbol by an address name an unscoped row renames: test_srcbuild
+    spelled file028's function at 0x801FC490 by its address name, which file010's musicTaskInit row renames
+    everywhere, so every --apply rewrote the fixture (names-a, 12-11). Such fixtures must use a name no row has
+    (a placeholder address), which keeps --apply idempotent; texts: {path: text}, default tools/hh/test_*.py"""
+    if texts is None:
+        texts = {f: open(f, encoding="utf-8", errors="replace").read()
+                 for f in sorted(glob.glob(os.path.join(HH, "tools/hh/test_*.py")))}
+    owner = {}
+    for r in rows:
+        if not scoped(r): owner.setdefault(r["old"], set()).add(r["seg"])
+    errs = []
+    for f, t in texts.items():
+        for m in QUALIFIED.finditer(t):
+            segs = owner.get(m.group(2))
+            if segs and m.group(1) not in segs:
+                errs.append("%s: %s %s is %s's symbol, but the %s row renames that token everywhere; use a placeholder"
+                            % (os.path.basename(f), m.group(1), m.group(2), m.group(1), "/".join(sorted(segs))))
+    return errs
+
+
 def check(rows):
-    errs = validate(rows)
+    errs = validate(rows) + foreign_test_refs(rows)
     applied = [r for r in rows if r["status"] == "applied"]
     for r in applied:
         if scoped(r):

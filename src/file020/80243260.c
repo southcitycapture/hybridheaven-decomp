@@ -92,7 +92,7 @@ extern void obj161ChangeRoom(s32 arg0, s32 arg1);
 extern void obj161Idle(s32 arg0, s32 arg1);
 extern void obj162MoveChangeRoom();
 extern void obj162Idle(s32 arg0, s32 arg1);
-extern void func_8037BB4C(s16, f32, f32, s16);
+extern void playerDamageRequestAngle(s16, f32, f32, s16);
 
 #define obj121WaitPlayer obj121WaitPlayer__obj121Init
 #define obj121Idle obj121Idle__obj121Init
@@ -162,7 +162,7 @@ void obj121SpawnEffects(struct obj121SpawnEffects_Struct *arg0, s32 arg1) {
     }
     if (t < 0x3C) {
         if (((struct obj121SpawnEffects_Glob *)&D_801BBBF0)->unkE0->unk2C->unk4 >= 320.0f && ((struct obj121SpawnEffects_Glob *)&D_801BBBF0)->unkE0->unk2C->unk4 < 360.0f) {
-            func_8037BB4C(0x1000, 0.3f, 0.8f, D_80244738[((struct obj121SpawnEffects_Glob *)&D_801BBBF0)->unk1D]);
+            playerDamageRequestAngle(0x1000, 0.3f, 0.8f, D_80244738[((struct obj121SpawnEffects_Glob *)&D_801BBBF0)->unk1D]);
         }
     }
     if (t >= 0x5A) {

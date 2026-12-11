@@ -29,7 +29,7 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } obj054Kind24Step_Struct;
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
 typedef struct {
@@ -71,7 +71,7 @@ s32 obj054Kind30Step(obj054Kind24Step_Struct *arg0, obj054Kind30Step_Outer **arg
         hit = func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, d, arg0->unkA2, 1.0f, 1.0f,
                             func_801FD780(arg0->unk91) * ((r / 10) * 15 + 5));
         if (hit != 0) {
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 2);
         }
     }
     if (arg1[0]->unk30->unk1C < (0.3)) {

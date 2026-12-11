@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void func_8012D814(s32, s32, s32, f32, s32);
-extern void func_8024CA74();
+extern void obj074ChildBWaitFlag132();
 extern u8 D_80175C58[];
 extern f32 D_8025D02C;
 
@@ -26,5 +26,5 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
     (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
-    gobjSetMidProc(arg0, func_8024CA74);
+    gobjSetMidProc(arg0, obj074ChildBWaitFlag132);
 }

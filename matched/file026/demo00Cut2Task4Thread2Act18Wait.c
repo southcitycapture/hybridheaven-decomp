@@ -27,7 +27,7 @@ s32 demo00Cut2Task4Thread2Act18Wait(s32 arg0, s32 arg1) {
         ((struct demo00Cut2Task4Thread2Act18Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = -15.5f;
         ((struct demo00Cut2Task4Thread2Act18Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (-47.4000015f);
         ((struct demo00Cut2Task4Thread2Act18Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x800;
-        func_801CC470(2, 0x02A8001F, 0, 0x100, 3.0f);
+        demoMotionSet(2, 0x02A8001F, 0, 0x100, 3.0f);
         return 0x13;
     }
     return 0x12;

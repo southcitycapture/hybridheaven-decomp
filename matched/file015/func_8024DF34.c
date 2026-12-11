@@ -6,7 +6,7 @@ struct func_8024DF34_Struct {
 };
 
 extern s32 func_8015115C(void *, void *);
-extern void func_8024DFA4();
+extern void obj067ChildAMessage2();
 extern u8 D_802545D4[];
 extern u8 D_8025422C[];
 
@@ -15,6 +15,6 @@ void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
         func_800179B0(D_802545D4);
         func_8015115C(D_8025A2E4, D_8025422C);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_8024DFA4);
+        gobjSetMidProc(arg0, obj067ChildAMessage2);
     }
 }

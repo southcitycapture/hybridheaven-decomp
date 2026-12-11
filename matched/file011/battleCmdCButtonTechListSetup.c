@@ -1,8 +1,8 @@
 #include "context.h"
 extern s8 func_8024402C(u8);
-extern void func_8023A790(s32);
-extern void func_8023B2E8(void);
-extern s8 func_8023A398(void *, s32);
+extern void battleCmdCButtonCreateCodeRows(s32);
+extern void battleCmdCButtonSetPageLabels(void);
+extern s8 battleCmdCButtonSetTechEntry(void *, s32);
 
 typedef struct battleCmdCButtonTechListSetup_Ent {
     u8 unk0;
@@ -32,13 +32,13 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
         data = ((battleCmdCButtonTechListSetup_List *)arg1)->ents;
         do {
             B[0x38 + i] = data[i].unk0;
-            B[0x51 + i] = func_8024402C(func_8023A398(arg0, i & 0xFF));
+            B[0x51 + i] = func_8024402C(battleCmdCButtonSetTechEntry(arg0, i & 0xFF));
             i = (i + 1) & 0xFF;
         } while (i < B[0x23]);
     }
-    func_8023AB40((s32)arg0);
-    func_8023AB94((s32)arg0);
-    func_8023AC94();
-    func_8023B2E8();
-    func_8023A790((s32)arg0);
+    battleCmdCButtonListBackdrop((s32)arg0);
+    battleCmdCButtonCreatePageArrows((s32)arg0);
+    battleCmdCButtonUpdatePageArrows();
+    battleCmdCButtonSetPageLabels();
+    battleCmdCButtonCreateCodeRows((s32)arg0);
 }

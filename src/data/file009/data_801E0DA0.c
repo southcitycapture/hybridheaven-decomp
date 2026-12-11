@@ -5,13 +5,13 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_80000300[];
+extern void efStartKindProc();
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_801CE73C();
-extern void func_801D5FE0();
-extern void func_801DAC30();
-extern void func_801E0040();
-extern void func_801E0198();
+extern void padWalkerInit();
+extern void playerFxGrowMain();
+extern void playerFxMain();
+extern void shadowWaitOwner();
 extern u32 D_801E0E68[];
 extern u32 D_801E0EA8[];
 extern u32 D_801E0F30[];
@@ -165,7 +165,7 @@ u8 D_801E1200[0x198] = {
 };
 
 u32 D_801E1398[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CE73C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)efStartKindProc,
     0x00000000,
 };
 
@@ -198,7 +198,7 @@ u32 D_801E1410[0xE] = {
 u32 D_801E1448[0xB] = {
     0x0020001C, 0x001D001E, 0x001F0000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    0x00000000, (u32)func_801D5FE0, 0x00000000,
+    0x00000000, (u32)shadowWaitOwner, 0x00000000,
 };
 
 u32 D_801E1474[0x10] = {
@@ -220,7 +220,7 @@ u32 D_801E14C8[0x1E] = {
     0xE2001E01, 0x00000001, 0xF9000000, 0x00000001,
     0xE3001201, 0x00002000, 0xE3001001, 0x00000000,
     0xDF000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_801DAC30, (u32)func_8012E654, 0x00000000,
+    (u32)func_8012E584, (u32)padWalkerInit, (u32)func_8012E654, 0x00000000,
     0x00000000, 0x00000000,
 };
 
@@ -483,12 +483,12 @@ u16 D_801E2048[0x14] = {
 };
 
 u32 D_801E2070[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_801E0040,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerFxGrowMain,
     (u32)func_8012E654,
 };
 
 u32 D_801E2084[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_801E0198,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)playerFxMain,
     (u32)func_8012E654,
 };
 

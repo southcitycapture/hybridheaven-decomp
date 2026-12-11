@@ -13,7 +13,7 @@ extern s32 func_800178E8();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80126CC0(s32, void *);
 extern s32 obj024PlayerInFront(void *, f32, s32, f32);
-extern s32 func_8013D4A0(s32, s32);
+extern s32 itemGetCount(s32, s32);
 extern s32 func_80150584();
 extern s8 D_801BBC06;
 extern u16 D_801BBD86;
@@ -585,7 +585,7 @@ void obj024PanelReady(obj024PanelReady_Struct *arg0, s32 arg1) {
         return;
     }
     if (D_801BBD86 == 1) {
-        if (func_8013D4A0(0x27, 0) == 0) {
+        if (itemGetCount(0x27, 0) == 0) {
             D_801BBD82 = 1;
             func_800179B0(&D_80217F5C);
             func_80020744(0x3DB);
@@ -910,7 +910,7 @@ void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1) {
         return;
     }
     if (D_801BBD86 == 1) {
-        if (func_8013D4A0(0x27, 0) == 0) {
+        if (itemGetCount(0x27, 0) == 0) {
             D_801BBD82 = 1;
             func_800179B0(&D_80217F5C);
             func_80020744(0x3DB);

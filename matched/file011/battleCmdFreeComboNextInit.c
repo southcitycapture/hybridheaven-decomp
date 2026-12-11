@@ -11,7 +11,7 @@ extern void gobjSetMidProc();
 u8 gobjCollectDobjs();
 extern void dobjSetPaletteColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
-void func_80234450(void);
+void battleCmdEnableAllEntries(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -21,14 +21,14 @@ typedef struct battleCmdTopMenuInit_Struct {
     u8 unkA8;
     u8 unkA9;
 } battleCmdTopMenuInit_Struct;
-extern s32 func_8023448C(void *, s32 *, u8, s16, s16, u8, u8);
-s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
-typedef struct func_80235B40_Struct {
+extern s32 battleCmdCreatePanelSprite(void *, s32 *, u8, s16, s16, u8, u8);
+s32 battleCmdCreateLabelSprite(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
+typedef struct battleCmdHighlightFreeCombo_Struct {
     u8 pad[0xA4];
     s8 unkA4;
     s8 unkA5;
-} func_80235B40_Struct;
-void func_80235B40(func_80235B40_Struct *arg0);
+} battleCmdHighlightFreeCombo_Struct;
+void battleCmdHighlightFreeCombo(battleCmdHighlightFreeCombo_Struct *arg0);
 typedef struct battleCmdFreeComboMenu_StructP {
     u8 pad0[4];
     u16 unk4;
@@ -89,7 +89,7 @@ typedef struct battleCmdFreeComboNextInit_Node {
 } battleCmdFreeComboNextInit_Node;
 extern void joySetRepeat(s32, s32, s32, u8);
 extern s32 camera_create(u16);
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern battleCmdFreeComboNextInit_Struct3 D_8023E518;
@@ -131,9 +131,9 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     }
     joySetRepeat(0x0F000000, 8, 2, D_801BBBF0[0x1030]);
     camera_create(0x10);
-    func_80376B2C(var_v0_2);
+    battleBuildTechList(var_v0_2);
     D_8023E3A4 = 2;
-    func_80234450();
+    battleCmdEnableAllEntries();
     dobjCreateSprite((s32)arg0, sp72, 0xE6, 0x40, 0x72, 0x20, 0x20, 0x20, 0, 0xFF, 0x220, 0x15);
     dobjCreateSprite((s32)arg0, sp72, 0x66, 0xE0, 0x72, 0x20, 0x20, 0, 0, 0xFF, 0x220, 0x15);
     dobjSetPaletteColors(arg1[0], 1, 3);
@@ -147,16 +147,16 @@ void battleCmdFreeComboNextInit(battleCmdFreeComboNextInit_Struct *arg0, s32 *ar
     temp_s4 = arg0->unkA4 * -9 + 9;
     sp71 = gobjCollectDobjs(arg0);
     for (var_s1 = 0; var_s1 < arg0->unkA4; var_s1++) {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, temp_s4 + var_s1 * 0x12, 8, 9);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, temp_s4 + var_s1 * 0x12, 8, 9);
     }
     D_8024086C = (s32)(arg1 + sp71);
     sp71 = gobjCollectDobjs(arg0);
     for (var_s1 = 0; var_s1 < arg0->unkA4; var_s1++) {
-        func_802345B0((s32)arg0, arg1, sp68.b[var_s1], 0, temp_s4 + var_s1 * 0x12, 1);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, sp68.b[var_s1], 0, temp_s4 + var_s1 * 0x12, 1);
     }
     D_80240870 = (s32)(arg1 + sp71);
     arg0->unkA2 = 0;
     arg0->unkA5 = arg0->unkA4 - 2;
-    func_80235B40((func_80235B40_Struct *)arg0);
+    battleCmdHighlightFreeCombo((battleCmdHighlightFreeCombo_Struct *)arg0);
     gobjSetMidProc(arg0, battleCmdFreeComboMenu);
 }

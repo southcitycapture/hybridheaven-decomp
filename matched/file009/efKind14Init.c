@@ -1,0 +1,60 @@
+#include "common.h"
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 randInt(s32);
+s32 efSetupDobjs(void *arg0, s8 *a1);
+extern void efKindGenericMain();
+
+
+typedef struct efKind14Init_StructData {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} efKind14Init_Data;
+typedef struct efKind14Init_StructObj {
+    u8 pad0[0x30];
+    efKind14Init_Data *unk30;
+} efKind14Init_Obj;
+typedef struct efKind14Init_StructArg {
+    u8 pad0[0x88];
+    f32 unk88;
+    u8 pad8C[8];
+    u8 unk94;
+} efKind14Init_Arg;
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s16 D_801BBE22;
+
+void efKind14Init(efKind14Init_Arg *arg0, efKind14Init_Obj **arg1) {
+    f32 fs0;
+    f32 fs1;
+    f32 fv;
+    s16 s0;
+    s16 s2;
+    s32 j;
+    s8 sp53;
+    u8 i;
+    efKind14Init_Data *d;
+
+    s0 = (s16)(D_801BBE22 - 0x800) & 0x1FFF;
+    fs0 = func_8001EB64(s0);
+    fs1 = func_8001EAD0(s0);
+    sp53 = 0;
+    if (efSetupDobjs(arg0, &sp53) == 0) {
+        i = 0;
+        if (arg0->unk94 > 0) {
+            do {
+                d = arg1[i]->unk30;
+                j = i;
+                s2 = randInt((0x2000 / arg0->unk94) / 2) + ((j << 13) / arg0->unk94);
+                fv = func_8001EB64(s2);
+                d->unk4 = d->unk4 + arg0->unk88 * fv * fs0;
+                d->unkC = d->unkC + arg0->unk88 * fv * fs1;
+                fv = func_8001EAD0(s2);
+                d->unk8 = d->unk8 + arg0->unk88 * fv;
+                i++;
+            } while (i < arg0->unk94);
+        }
+        gobjSetMidProc(arg0, (s32)efKindGenericMain);
+    }
+}

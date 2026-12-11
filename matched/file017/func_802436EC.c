@@ -2,7 +2,7 @@
 extern struct func_802441AC_Struct D_801BBBF0;
 
 extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_80243828();
+extern void obj082ChildAEffects();
 extern u8 D_8017AD28[];
 
 struct func_802436EC_Struct2 {
@@ -57,5 +57,5 @@ void func_802436EC(struct func_802436EC_Struct3 *arg0, struct func_802436EC_Stru
     (*arg1)->unk30->unk4D = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF33);
     (*arg1)->unk30->unk4E = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF34);
     (*arg1)->unk30->unk4F = *(u8 *) ((u8 *) &D_801BBBF0 + 0xF35);
-    gobjSetMidProc(arg0, (void *) func_80243828);
+    gobjSetMidProc(arg0, (void *) obj082ChildAEffects);
 }

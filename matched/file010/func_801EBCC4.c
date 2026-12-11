@@ -7,19 +7,19 @@ extern s32 func_80010550(s32, void *);
 extern void func_800111E0(s32, void *);
 extern void func_80011258(s32, s32, u16);
 extern void func_800112B0(s32, u16 *);
-extern s32 func_80011328(s32 *, u16 *);
+extern s32 motionClearReverse(s32 *, u16 *);
 extern void func_80011380(s32, u16 *);
 extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-typedef struct func_801E74DC_Sub {
+typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
-} func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+} playerMoveJog_Sub;
+extern void func_8013A28C(s32, playerMoveJog_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);
@@ -82,7 +82,7 @@ typedef struct func_801EBCC4_StructArg0 {
 
 #define HH_GLOBAL ((func_801EBCC4_StructGlobal *)D_801BBBF0)
 #define HH_POS (HH_GLOBAL->obj->pos)
-#define HH_ANIM (*(func_801E74DC_Sub *)anim)
+#define HH_ANIM (*(playerMoveJog_Sub *)anim)
 #define HH_BYTE (*(u8 *)&D_8021AFC8)
 
 void func_801EBCC4(arg0, arg1, charData, arg3)
@@ -193,7 +193,7 @@ s32 arg3;
         case 1:
             func_800113D0(arg1, &anim->flags);
             func_800111E0(arg1, &anim->flags);
-            func_80011328(arg1, &anim->flags);
+            motionClearReverse(arg1, &anim->flags);
             break;
         case 2:
             func_800113D0(arg1, &anim->flags);

@@ -35,7 +35,7 @@ typedef struct demo12Cut0Task3Thread0Act1_Struct0 {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8038D28C(s32);
+extern void demoSoundPlay(s32);
 extern s32 D_8038D8CC;
 extern u8 D_8038D88C[];
 extern u8 D_801D9040[];
@@ -102,6 +102,6 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         P->unk0[i + 4]->unk30->unkC = 0.0f;
         P->unk0[i + 4]->unk30->unk12 = 0;
     }
-    func_8038D28C(0x23D);
+    demoSoundPlay(0x23D);
     return 2;
 }

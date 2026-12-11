@@ -20,13 +20,13 @@ s32 demo22Cut0Task3Thread2Act17(s32 arg0, s32 arg1) {
     f32 temp_f;
     u32 temp_v0;
 
-    temp_v0 = func_801C1134(3, 2);
+    temp_v0 = demoFrameTimerGet(3, 2);
     var_ft1 = (f32) temp_v0;
     temp_f = var_ft1 / 10.0f;
     ((demo22Cut0Task3Thread2Act17_StructA *) D_8038D8D0)->unkC->unk30->unkC = (3.0f * temp_f) + 62.0f;
-    if (func_801C1088(3, 2, 0xA) != 0) {
-        func_801C10D8(3, 2);
-        func_801C1000(3, 2);
+    if (demoFrameTimerElapsed(3, 2, 0xA) != 0) {
+        demoFrameTimerStop(3, 2);
+        demoFrameTimerStart(3, 2);
         return 0x12;
     }
     return 0x11;

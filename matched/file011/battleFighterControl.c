@@ -105,13 +105,13 @@ extern s32 func_8022560C();
 extern void battleFighterOpenAttackCommand();
 extern s32 func_802242D0();
 extern s32 randInt(s32);
-extern void func_8036DD08(s32, s32);
-extern void func_8035C98C(s32, s32);
-extern void func_80362EC8(s32, s32);
-extern void func_8036E960(s32, s32);
+extern void battlePullUpCheck(s32, s32);
+extern void battleGrabStart(s32, s32);
+extern void battleLCActionStart(s32, s32);
+extern void battleSpecialModeDispatch(s32, s32);
 extern void battleFighterStartQuickStep(s32, s32);
 extern void battleFighterZMove(s32, s32);
-extern void func_8021EB88(s32, s32);
+extern void battleFighterControlMove(s32, s32);
 
 void battleFighterControl(s32 arg0, s32 arg1) {
     battleFighterControl_Struct3C *sp3C;
@@ -219,24 +219,24 @@ done:
                         }
                     }
                     if (ok) {
-                        func_8036DD08(arg0, arg1);
+                        battlePullUpCheck(arg0, arg1);
                     }
                 }
             } else {
-                func_8035C98C(arg0, arg1);
+                battleGrabStart(arg0, arg1);
                 return;
             }
         }
     }
     if (sp3C->unk74 == 2 || sp3C->unk74 == 3) {
         if ((t0->unk2 & 0x20) && (t0->unk2 & 0xF) && a2->unk30.f.c != 0) {
-            func_80362EC8(arg0, arg1);
+            battleLCActionStart(arg0, arg1);
             return;
         }
     }
     if (a2->unk390 != 0) {
         a2->unk328 = 0;
-        func_8036E960(arg0, arg1);
+        battleSpecialModeDispatch(arg0, arg1);
         return;
     }
     if (a2->unk328 == 3) {
@@ -247,5 +247,5 @@ done:
         battleFighterZMove(arg0, arg1);
         return;
     }
-    func_8021EB88(arg0, arg1);
+    battleFighterControlMove(arg0, arg1);
 }

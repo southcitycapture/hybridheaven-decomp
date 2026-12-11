@@ -1,13 +1,13 @@
-#define func_8001E768 func_8001E768__merge_frozen
-#define func_8001C0B0 func_8001C0B0__merge_frozen
+#define fadeHold fadeHold__merge_frozen
+#define msgBlitGlyph msgBlitGlyph__merge_frozen
 #include "common.h"
 
 
-typedef struct func_8001A490_StructTable {
+typedef struct winInit_StructTable {
     void *values[10];
-} func_8001A490_StructTable;
+} winInit_StructTable;
 
-typedef struct func_8001A490_StructEnt {
+typedef struct winInit_StructEnt {
     u8 flag;
     u8 pad1;
     s16 x;
@@ -16,30 +16,30 @@ typedef struct func_8001A490_StructEnt {
     u16 w0E;
     u16 w10;
     u16 w12;
-} func_8001A490_StructEnt;
+} winInit_StructEnt;
 
-extern func_8001A490_StructTable D_800442E8;
+extern winInit_StructTable D_800442E8;
 extern void dobjCreate(s32, void *);
 extern void gobjSetMidProc(s32, void (*)(void));
-struct func_8001A584_StructObj;
-struct func_8001A584_StructEnt;
-extern struct func_8001A584_StructEnt D_8008EEA0[];
-#define func_8001A584 func_8001A584__decl
-void func_8001A584(s32 arg0, struct func_8001A584_StructObj **a1);
+struct winUpdate_StructObj;
+struct winUpdate_StructEnt;
+extern struct winUpdate_StructEnt D_8008EEA0[];
+#define winUpdate winUpdate__decl
+void winUpdate(s32 arg0, struct winUpdate_StructObj **a1);
 
-#define E(i) ((func_8001A490_StructEnt *)D_8008EEA0)[i]
+#define E(i) ((winInit_StructEnt *)D_8008EEA0)[i]
 
 #undef E
-#define D_800442E8 D_800442E8__func_8001A490
-#define D_8008EEA0 D_8008EEA0__func_8001A490
-#define func_8001A490_StructEnt func_8001A490_StructEnt__func_8001A490
-#define func_8001A490_StructTable func_8001A490_StructTable__func_8001A490
-#define func_8001A584 func_8001A584__func_8001A490
-#define func_8001A584_StructEnt func_8001A584_StructEnt__func_8001A490
-#define func_8001A584_StructObj func_8001A584_StructObj__func_8001A490
-#define func_8001A584_StructOut func_8001A584_StructOut__func_8001A490
-#define E(i) ((func_8001A490_StructEnt *)D_8008EEA0)[i]
-typedef struct func_8001A584_StructEnt {
+#define D_800442E8 D_800442E8__winInit
+#define D_8008EEA0 D_8008EEA0__winInit
+#define winInit_StructEnt winInit_StructEnt__winInit
+#define winInit_StructTable winInit_StructTable__winInit
+#define winUpdate winUpdate__winInit
+#define winUpdate_StructEnt winUpdate_StructEnt__winInit
+#define winUpdate_StructObj winUpdate_StructObj__winInit
+#define winUpdate_StructOut winUpdate_StructOut__winInit
+#define E(i) ((winInit_StructEnt *)D_8008EEA0)[i]
+typedef struct winUpdate_StructEnt {
     u8 flag;
     u8 pad1;
     s16 x;
@@ -48,26 +48,26 @@ typedef struct func_8001A584_StructEnt {
     u16 w0E;
     u16 w10;
     u16 w12;
-} func_8001A584_StructEnt;
-typedef struct func_8001A584_StructOut {
+} winUpdate_StructEnt;
+typedef struct winUpdate_StructOut {
     s16 x;
     s16 y;
     u8 b4, b5, b6, b7, b8, b9, bA, bB;
     u16 w0C;
     u16 w0E;
     u16 w10;
-} func_8001A584_StructOut;
-typedef struct func_8001A584_StructObj {
+} winUpdate_StructOut;
+typedef struct winUpdate_StructObj {
     u8 pad[0x2C];
-    func_8001A584_StructOut *out;
-} func_8001A584_StructObj;
+    winUpdate_StructOut *out;
+} winUpdate_StructObj;
 
 
-typedef struct func_8001A490_StructTable {
+typedef struct winInit_StructTable {
     void *values[10];
-} func_8001A490_StructTable;
+} winInit_StructTable;
 
-typedef struct func_8001A490_StructEnt {
+typedef struct winInit_StructEnt {
     u8 flag;
     u8 pad1;
     s16 x;
@@ -76,19 +76,19 @@ typedef struct func_8001A490_StructEnt {
     u16 w0E;
     u16 w10;
     u16 w12;
-} func_8001A490_StructEnt;
+} winInit_StructEnt;
 
-extern func_8001A490_StructTable D_800442E8;
-struct func_8001A584_StructObj;
-struct func_8001A584_StructEnt;
-extern struct func_8001A584_StructEnt D_8008EEA0[];
-void func_8001A584(s32 arg0, struct func_8001A584_StructObj **a1);
+extern winInit_StructTable D_800442E8;
+struct winUpdate_StructObj;
+struct winUpdate_StructEnt;
+extern struct winUpdate_StructEnt D_8008EEA0[];
+void winUpdate(s32 arg0, struct winUpdate_StructObj **a1);
 
-#define E(i) ((func_8001A490_StructEnt *)D_8008EEA0)[i]
+#define E(i) ((winInit_StructEnt *)D_8008EEA0)[i]
 
-void func_8001A490(s32 arg0, s32 arg1) {
+void winInit(s32 arg0, s32 arg1) {
     void **values;
-    func_8001A490_StructTable table;
+    winInit_StructTable table;
     s32 i;
 
     table = D_800442E8;
@@ -111,35 +111,35 @@ void func_8001A490(s32 arg0, s32 arg1) {
         dobjCreate(arg0, values[i]);
     }
     dobjCreate(arg0, values[3]);
-    gobjSetMidProc(arg0, (void (*)(void))func_8001A584);
+    gobjSetMidProc(arg0, (void (*)(void))winUpdate);
 }
 #undef E
 #undef D_800442E8
 #undef D_8008EEA0
-#undef func_8001A490_StructEnt
-#undef func_8001A490_StructTable
-#undef func_8001A584
-#undef func_8001A584_StructEnt
-#undef func_8001A584_StructObj
-#undef func_8001A584_StructOut
-#define E(i) ((func_8001A490_StructEnt *)D_8008EEA0)[i]
+#undef winInit_StructEnt
+#undef winInit_StructTable
+#undef winUpdate
+#undef winUpdate_StructEnt
+#undef winUpdate_StructObj
+#undef winUpdate_StructOut
+#define E(i) ((winInit_StructEnt *)D_8008EEA0)[i]
 
 
-typedef struct func_8001A584_StructOut {
+typedef struct winUpdate_StructOut {
     s16 x;
     s16 y;
     u8 b4, b5, b6, b7, b8, b9, bA, bB;
     u16 w0C;
     u16 w0E;
     u16 w10;
-} func_8001A584_StructOut;
+} winUpdate_StructOut;
 
-typedef struct func_8001A584_StructObj {
+typedef struct winUpdate_StructObj {
     u8 pad[0x2C];
-    func_8001A584_StructOut *out;
-} func_8001A584_StructObj;
+    winUpdate_StructOut *out;
+} winUpdate_StructObj;
 
-typedef struct func_8001A584_StructEnt {
+typedef struct winUpdate_StructEnt {
     u8 flag;
     u8 pad1;
     s16 x;
@@ -148,33 +148,33 @@ typedef struct func_8001A584_StructEnt {
     u16 w0E;
     u16 w10;
     u16 w12;
-} func_8001A584_StructEnt;
+} winUpdate_StructEnt;
 
 extern u8 D_801BBF8E;
 extern s32 func_801302CC();
 
-#undef func_8001A584
-#define D_8008EEA0 D_8008EEA0__func_8001A584
-#define func_8001A584_StructEnt func_8001A584_StructEnt__func_8001A584
-#define func_8001A584_StructObj func_8001A584_StructObj__func_8001A584
-#define func_8001A584_StructOut func_8001A584_StructOut__func_8001A584
+#undef winUpdate
+#define D_8008EEA0 D_8008EEA0__winUpdate
+#define winUpdate_StructEnt winUpdate_StructEnt__winUpdate
+#define winUpdate_StructObj winUpdate_StructObj__winUpdate
+#define winUpdate_StructOut winUpdate_StructOut__winUpdate
 
 
-typedef struct func_8001A584_StructOut {
+typedef struct winUpdate_StructOut {
     s16 x;
     s16 y;
     u8 b4, b5, b6, b7, b8, b9, bA, bB;
     u16 w0C;
     u16 w0E;
     u16 w10;
-} func_8001A584_StructOut;
+} winUpdate_StructOut;
 
-typedef struct func_8001A584_StructObj {
+typedef struct winUpdate_StructObj {
     u8 pad[0x2C];
-    func_8001A584_StructOut *out;
-} func_8001A584_StructObj;
+    winUpdate_StructOut *out;
+} winUpdate_StructObj;
 
-typedef struct func_8001A584_StructEnt {
+typedef struct winUpdate_StructEnt {
     u8 flag;
     u8 pad1;
     s16 x;
@@ -183,19 +183,19 @@ typedef struct func_8001A584_StructEnt {
     u16 w0E;
     u16 w10;
     u16 w12;
-} func_8001A584_StructEnt;
+} winUpdate_StructEnt;
 
-extern func_8001A584_StructEnt D_8008EEA0[];
+extern winUpdate_StructEnt D_8008EEA0[];
 
-typedef struct func_8001A584_StructIter {
-    func_8001A584_StructObj **arg1;
-    func_8001A584_StructEnt *e;
+typedef struct winUpdate_StructIter {
+    winUpdate_StructObj **arg1;
+    winUpdate_StructEnt *e;
     s32 i;
     s32 end;
-} func_8001A584_StructIter;
+} winUpdate_StructIter;
 
-void func_8001A584(s32 arg0, func_8001A584_StructObj **a1) {
-    func_8001A584_StructIter iter;
+void winUpdate(s32 arg0, winUpdate_StructObj **a1) {
+    winUpdate_StructIter iter;
 
     for (iter.e = D_8008EEA0, iter.arg1 = a1, iter.i = 0, iter.end = 0x28;
          iter.i != iter.end; iter.i += 4) {
@@ -248,10 +248,10 @@ void func_8001A584(s32 arg0, func_8001A584_StructObj **a1) {
     D_801BBF8E = 0;
 }
 #undef D_8008EEA0
-#undef func_8001A584_StructEnt
-#undef func_8001A584_StructObj
-#undef func_8001A584_StructOut
-#define func_8001A584 func_8001A584__decl
+#undef winUpdate_StructEnt
+#undef winUpdate_StructObj
+#undef winUpdate_StructOut
+#define winUpdate winUpdate__decl
 
 #define va_arg(ap, type) (*(type *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))
 
@@ -298,48 +298,48 @@ void func_8001A804(u8 arg0, u8 *arg1, ...) {
     }
 }
 
-#define D_8004444C D_8004444C__func_8001AA50
-#define D_800444E0 D_800444E0__func_8001AA50
-#define D_800444EC D_800444EC__func_8001AA50
-#define D_800444F4 D_800444F4__func_8001AA50
-#define D_8008EF70 D_8008EF70__func_8001AA50
-#define D_800F51C0 D_800F51C0__func_8001AA50
-#define D_800FB3C0 D_800FB3C0__func_8001AA50
-#define D_801077C0 D_801077C0__func_8001AA50
-#define mainIsHiRes mainIsHiRes__func_8001AA50
-#define gobjCollectDobjs gobjCollectDobjs__func_8001AA50
-#define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001AA50
-#define func_8001ADD4_BlkE00 func_8001ADD4_BlkE00__func_8001AA50
-#define func_8001ADD4_StructA func_8001ADD4_StructA__func_8001AA50
-#define func_8001ADD4_StructB func_8001ADD4_StructB__func_8001AA50
-#define func_8001ADD4_StructEnt func_8001ADD4_StructEnt__func_8001AA50
-#define func_8001ADD4_StructObj func_8001ADD4_StructObj__func_8001AA50
-#define func_8001ADD4_StructOut func_8001ADD4_StructOut__func_8001AA50
-#define func_8001B0B0 func_8001B0B0__func_8001AA50
-#define func_8001B0B0_Struct func_8001B0B0_Struct__func_8001AA50
-#define func_8001B0B0_StructSub func_8001B0B0_StructSub__func_8001AA50
-#define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
-typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
-extern func_8001ADD4_Blk700 D_800F51C0[];
-typedef struct func_8001ADD4_BlkE00 { u8 d[0xE00]; } func_8001ADD4_BlkE00;
-extern func_8001ADD4_BlkE00 D_800FB3C0[];
+#define D_8004444C D_8004444C__msgLinesInit
+#define D_800444E0 D_800444E0__msgLinesInit
+#define D_800444EC D_800444EC__msgLinesInit
+#define D_800444F4 D_800444F4__msgLinesInit
+#define D_8008EF70 D_8008EF70__msgLinesInit
+#define D_800F51C0 D_800F51C0__msgLinesInit
+#define D_800FB3C0 D_800FB3C0__msgLinesInit
+#define D_801077C0 D_801077C0__msgLinesInit
+#define mainIsHiRes mainIsHiRes__msgLinesInit
+#define gobjCollectDobjs gobjCollectDobjs__msgLinesInit
+#define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgLinesInit
+#define msgLinesInitCam_BlkE00 msgLinesInitCam_BlkE00__msgLinesInit
+#define msgLinesInitCam_StructA msgLinesInitCam_StructA__msgLinesInit
+#define msgLinesInitCam_StructB msgLinesInitCam_StructB__msgLinesInit
+#define msgLinesInitCam_StructEnt msgLinesInitCam_StructEnt__msgLinesInit
+#define msgLinesInitCam_StructObj msgLinesInitCam_StructObj__msgLinesInit
+#define msgLinesInitCam_StructOut msgLinesInitCam_StructOut__msgLinesInit
+#define msgLinesUpdate msgLinesUpdate__msgLinesInit
+#define msgLinesUpdate_Struct msgLinesUpdate_Struct__msgLinesInit
+#define msgLinesUpdate_StructSub msgLinesUpdate_StructSub__msgLinesInit
+#define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
+typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
+extern msgLinesInitCam_Blk700 D_800F51C0[];
+typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
+extern msgLinesInitCam_BlkE00 D_800FB3C0[];
 extern s64 D_801077C0[];
 extern u8 D_8008EF70[];
-typedef struct func_8001ADD4_StructA { u16 b[5]; } func_8001ADD4_StructA;
-typedef struct func_8001ADD4_StructB { u8 b[8]; } func_8001ADD4_StructB;
-typedef struct func_8001ADD4_StructEnt {
+typedef struct msgLinesInitCam_StructA { u16 b[5]; } msgLinesInitCam_StructA;
+typedef struct msgLinesInitCam_StructB { u8 b[8]; } msgLinesInitCam_StructB;
+typedef struct msgLinesInitCam_StructEnt {
     u8 a;
     u8 b;
     s16 c;
     s16 d;
     s16 e;
-    func_8001ADD4_StructA f;
-    func_8001ADD4_StructB g;
+    msgLinesInitCam_StructA f;
+    msgLinesInitCam_StructB g;
     u8 pad[0x100];
-} func_8001ADD4_StructEnt;
-#define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
+} msgLinesInitCam_StructEnt;
+#define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
 extern s32 gobjCollectDobjs(void *);
-typedef struct func_8001ADD4_StructOut {
+typedef struct msgLinesInitCam_StructOut {
     s16 s0;
     s16 s2;
     u8 b4;
@@ -352,14 +352,14 @@ typedef struct func_8001ADD4_StructOut {
     void *p10;
     void *p14;
     void *p18;
-} func_8001ADD4_StructOut;
-typedef struct func_8001ADD4_StructObj {
+} msgLinesInitCam_StructOut;
+typedef struct msgLinesInitCam_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    struct func_8001ADD4_StructOut *unk2C;
-} func_8001ADD4_StructObj;
-typedef struct func_8001B0B0_StructSub {
+    struct msgLinesInitCam_StructOut *unk2C;
+} msgLinesInitCam_StructObj;
+typedef struct msgLinesUpdate_StructSub {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -367,37 +367,37 @@ typedef struct func_8001B0B0_StructSub {
     s16 unk6;
     u16 unk8;
     u8 unkA;
-} func_8001B0B0_StructSub;
-typedef struct func_8001B0B0_Struct {
+} msgLinesUpdate_StructSub;
+typedef struct msgLinesUpdate_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    func_8001B0B0_StructSub *unk2C;
-} func_8001B0B0_Struct;
-void func_8001B0B0(s32 arg0, func_8001B0B0_Struct **arg1);
+    msgLinesUpdate_StructSub *unk2C;
+} msgLinesUpdate_Struct;
+void msgLinesUpdate(s32 arg0, msgLinesUpdate_Struct **arg1);
 
 
-typedef struct func_8001AA50_StructTen {
+typedef struct msgLinesInit_StructTen {
     u16 values[5];
-} func_8001AA50_StructTen;
-extern func_8001AA50_StructTen D_800444E0;
-typedef struct func_8001AA50_StructHalfwords {
+} msgLinesInit_StructTen;
+extern msgLinesInit_StructTen D_800444E0;
+typedef struct msgLinesInit_StructHalfwords {
     u16 values[4];
-} func_8001AA50_StructHalfwords;
-extern func_8001AA50_StructHalfwords D_800444EC;
-typedef struct func_8001AA50_StructPointers {
+} msgLinesInit_StructHalfwords;
+extern msgLinesInit_StructHalfwords D_800444EC;
+typedef struct msgLinesInit_StructPointers {
     void *values[8];
-} func_8001AA50_StructPointers;
-extern func_8001AA50_StructPointers D_800444F4;
+} msgLinesInit_StructPointers;
+extern msgLinesInit_StructPointers D_800444F4;
 extern u8 D_8004444C[];
 extern s32 mainIsHiRes(void);
 
-void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
+void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
 {
     s32 i;
-    func_8001AA50_StructTen a;
-    func_8001AA50_StructHalfwords b;
-    func_8001AA50_StructPointers c;
+    msgLinesInit_StructTen a;
+    msgLinesInit_StructHalfwords b;
+    msgLinesInit_StructPointers c;
 
     a = D_800444E0;
     b = D_800444EC;
@@ -408,8 +408,8 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
         E8[i].c = 0;
         E8[i].d = 0;
         E8[i].e = 0;
-        *(func_8001AA50_StructTen *)&E8[i].f = a;
-        *(func_8001AA50_StructHalfwords *)&E8[i].g = b;
+        *(msgLinesInit_StructTen *)&E8[i].f = a;
+        *(msgLinesInit_StructHalfwords *)&E8[i].g = b;
         dobjCreate(arg0, c.values[i >> 2]);
     }
     dobjCreate(arg0, D_8004444C);
@@ -444,7 +444,7 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
     D_801077C0[1] = 0;
     D_801077C0[2] = 0;
     D_801077C0[3] = 0;
-    gobjSetMidProc(arg0, (void (*)(void))func_8001B0B0);
+    gobjSetMidProc(arg0, (void (*)(void))msgLinesUpdate);
 }
 #undef E8
 #undef D_8004444C
@@ -457,47 +457,47 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
 #undef D_801077C0
 #undef mainIsHiRes
 #undef gobjCollectDobjs
-#undef func_8001ADD4_Blk700
-#undef func_8001ADD4_BlkE00
-#undef func_8001ADD4_StructA
-#undef func_8001ADD4_StructB
-#undef func_8001ADD4_StructEnt
-#undef func_8001ADD4_StructObj
-#undef func_8001ADD4_StructOut
-#undef func_8001B0B0
-#undef func_8001B0B0_Struct
-#undef func_8001B0B0_StructSub
+#undef msgLinesInitCam_Blk700
+#undef msgLinesInitCam_BlkE00
+#undef msgLinesInitCam_StructA
+#undef msgLinesInitCam_StructB
+#undef msgLinesInitCam_StructEnt
+#undef msgLinesInitCam_StructObj
+#undef msgLinesInitCam_StructOut
+#undef msgLinesUpdate
+#undef msgLinesUpdate_Struct
+#undef msgLinesUpdate_StructSub
 
-#define D_80044514 D_80044514__func_8001ADD4
-#define D_80044520 D_80044520__func_8001ADD4
-#define D_80044528 D_80044528__func_8001ADD4
-#define D_8008EF70 D_8008EF70__func_8001ADD4
-#define D_8008EF70__e D_8008EF70__e__func_8001ADD4
-#define D_800F51C0 D_800F51C0__func_8001ADD4
-#define D_800FB3C0 D_800FB3C0__func_8001ADD4
-#define D_801077C0 D_801077C0__func_8001ADD4
-#define D_80116E80 D_80116E80__func_8001ADD4
-#define gobjCollectDobjs gobjCollectDobjs__func_8001ADD4
-#define func_8001B0B0 func_8001B0B0__func_8001ADD4
-#define func_8001B0B0_Struct func_8001B0B0_Struct__func_8001ADD4
-#define func_8001B0B0_StructSub func_8001B0B0_StructSub__func_8001ADD4
-#define func_8001B204_Ent func_8001B204_Ent__func_8001ADD4
-#define func_8001C670 func_8001C670__func_8001ADD4
-#define func_8001C6E8 func_8001C6E8__func_8001ADD4
-#define func_8001C734 func_8001C734__func_8001ADD4
-#define func_8001C7A4 func_8001C7A4__func_8001ADD4
-#define func_8001C824 func_8001C824__func_8001ADD4
+#define D_80044514 D_80044514__msgLinesInitCam
+#define D_80044520 D_80044520__msgLinesInitCam
+#define D_80044528 D_80044528__msgLinesInitCam
+#define D_8008EF70 D_8008EF70__msgLinesInitCam
+#define D_8008EF70__e D_8008EF70__e__msgLinesInitCam
+#define D_800F51C0 D_800F51C0__msgLinesInitCam
+#define D_800FB3C0 D_800FB3C0__msgLinesInitCam
+#define D_801077C0 D_801077C0__msgLinesInitCam
+#define D_80116E80 D_80116E80__msgLinesInitCam
+#define gobjCollectDobjs gobjCollectDobjs__msgLinesInitCam
+#define msgLinesUpdate msgLinesUpdate__msgLinesInitCam
+#define msgLinesUpdate_Struct msgLinesUpdate_Struct__msgLinesInitCam
+#define msgLinesUpdate_StructSub msgLinesUpdate_StructSub__msgLinesInitCam
+#define func_8001B204_Ent func_8001B204_Ent__msgLinesInitCam
+#define fontIndexRowA1 fontIndexRowA1__msgLinesInitCam
+#define fontIndexRowA2 fontIndexRowA2__msgLinesInitCam
+#define fontIndexRowA3 fontIndexRowA3__msgLinesInitCam
+#define fontIndexRowA4 fontIndexRowA4__msgLinesInitCam
+#define fontIndexRowA5 fontIndexRowA5__msgLinesInitCam
 #define ENT D_8008EF70__e
-extern u8 func_8001C670(u8 arg0);
-extern u8 func_8001C6E8(u8 arg0);
-extern u8 func_8001C734(u8 arg0);
-extern u8 func_8001C7A4(u8 arg0);
-extern u8 func_8001C824(u8 arg0);
-#define func_8001C670 func_8001C670_pre
-#define func_8001C6E8 func_8001C6E8_pre
-#define func_8001C734 func_8001C734_pre
-#define func_8001C7A4 func_8001C7A4_pre
-#define func_8001C824 func_8001C824_pre
+extern u8 fontIndexRowA1(u8 arg0);
+extern u8 fontIndexRowA2(u8 arg0);
+extern u8 fontIndexRowA3(u8 arg0);
+extern u8 fontIndexRowA4(u8 arg0);
+extern u8 fontIndexRowA5(u8 arg0);
+#define fontIndexRowA1 fontIndexRowA1_pre
+#define fontIndexRowA2 fontIndexRowA2_pre
+#define fontIndexRowA3 fontIndexRowA3_pre
+#define fontIndexRowA4 fontIndexRowA4_pre
+#define fontIndexRowA5 fontIndexRowA5_pre
 extern u8 D_8008EF70[];
 typedef struct func_8001B204_Ent {
     u8 f0;
@@ -510,7 +510,7 @@ typedef struct func_8001B204_Ent {
 } func_8001B204_Ent;
 extern func_8001B204_Ent D_8008EF70__e[];
 #define ENT D_8008EF70__e
-typedef struct func_8001B0B0_StructSub {
+typedef struct msgLinesUpdate_StructSub {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -518,31 +518,31 @@ typedef struct func_8001B0B0_StructSub {
     s16 unk6;
     u16 unk8;
     u8 unkA;
-} func_8001B0B0_StructSub;
-typedef struct func_8001B0B0_Struct {
+} msgLinesUpdate_StructSub;
+typedef struct msgLinesUpdate_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    func_8001B0B0_StructSub *unk2C;
-} func_8001B0B0_Struct;
-void func_8001B0B0(s32 arg0, func_8001B0B0_Struct **arg1);
-u8 func_8001C670(u8 arg0);
-u8 func_8001C6E8(u8 arg0);
-u8 func_8001C734(u8 arg0);
-u8 func_8001C7A4(u8 arg0);
-u8 func_8001C824(u8 arg0);
+    msgLinesUpdate_StructSub *unk2C;
+} msgLinesUpdate_Struct;
+void msgLinesUpdate(s32 arg0, msgLinesUpdate_Struct **arg1);
+u8 fontIndexRowA1(u8 arg0);
+u8 fontIndexRowA2(u8 arg0);
+u8 fontIndexRowA3(u8 arg0);
+u8 fontIndexRowA4(u8 arg0);
+u8 fontIndexRowA5(u8 arg0);
 
 
-typedef struct func_8001ADD4_StructA { u16 b[5]; } func_8001ADD4_StructA;
-typedef struct func_8001ADD4_StructB { u8 b[8]; } func_8001ADD4_StructB;
-typedef struct func_8001ADD4_StructC { s32 w[8]; } func_8001ADD4_StructC;
-typedef struct func_8001ADD4_StructObj {
+typedef struct msgLinesInitCam_StructA { u16 b[5]; } msgLinesInitCam_StructA;
+typedef struct msgLinesInitCam_StructB { u8 b[8]; } msgLinesInitCam_StructB;
+typedef struct msgLinesInitCam_StructC { s32 w[8]; } msgLinesInitCam_StructC;
+typedef struct msgLinesInitCam_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    struct func_8001ADD4_StructOut *unk2C;
-} func_8001ADD4_StructObj;
-typedef struct func_8001ADD4_StructOut {
+    struct msgLinesInitCam_StructOut *unk2C;
+} msgLinesInitCam_StructObj;
+typedef struct msgLinesInitCam_StructOut {
     s16 s0;
     s16 s2;
     u8 b4;
@@ -555,37 +555,37 @@ typedef struct func_8001ADD4_StructOut {
     void *p10;
     void *p14;
     void *p18;
-} func_8001ADD4_StructOut;
+} msgLinesInitCam_StructOut;
 
-extern func_8001ADD4_StructA D_80044514;
-extern func_8001ADD4_StructB D_80044520;
-extern func_8001ADD4_StructC D_80044528;
-typedef struct func_8001ADD4_StructEnt {
+extern msgLinesInitCam_StructA D_80044514;
+extern msgLinesInitCam_StructB D_80044520;
+extern msgLinesInitCam_StructC D_80044528;
+typedef struct msgLinesInitCam_StructEnt {
     u8 a;
     u8 b;
     s16 c;
     s16 d;
     s16 e;
-    func_8001ADD4_StructA f;
-    func_8001ADD4_StructB g;
+    msgLinesInitCam_StructA f;
+    msgLinesInitCam_StructB g;
     u8 pad[0x100];
-} func_8001ADD4_StructEnt;
-#define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
-typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
-typedef struct func_8001ADD4_BlkE00 { u8 d[0xE00]; } func_8001ADD4_BlkE00;
-extern func_8001ADD4_Blk700 D_800F51C0[];
-extern func_8001ADD4_BlkE00 D_800FB3C0[];
+} msgLinesInitCam_StructEnt;
+#define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
+typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
+typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
+extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_BlkE00 D_800FB3C0[];
 #define B700 D_800F51C0
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
 extern s32 D_80116E80(u16);
 extern s32 gobjCollectDobjs(void *);
 
-void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
+void msgLinesInitCam(s32 arg0, msgLinesInitCam_StructObj **arg1) {
     s32 i;
-    func_8001ADD4_StructA sp70;
-    func_8001ADD4_StructB sp68;
-    func_8001ADD4_StructC sp48;
+    msgLinesInitCam_StructA sp70;
+    msgLinesInitCam_StructB sp68;
+    msgLinesInitCam_StructC sp48;
 
     sp70 = D_80044514;
     sp68 = D_80044520;
@@ -597,8 +597,8 @@ void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
         ENT[i].s2 = 0;
         ENT[i].s4 = 0;
         ENT[i].s6 = 0;
-        *(func_8001ADD4_StructA *)((u8 *)&ENT[i] + 8) = sp70;
-        *(func_8001ADD4_StructB *)((u8 *)&ENT[i] + 0x12) = sp68;
+        *(msgLinesInitCam_StructA *)((u8 *)&ENT[i] + 8) = sp70;
+        *(msgLinesInitCam_StructB *)((u8 *)&ENT[i] + 0x12) = sp68;
         dobjCreate(arg0, (void *)sp48.w[i >> 2]);
     }
     gobjCollectDobjs(arg0);
@@ -620,7 +620,7 @@ void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
     D_801077C0[1] = 0;
     D_801077C0[2] = 0;
     D_801077C0[3] = 0;
-    gobjSetMidProc(arg0, (void (*)(void))func_8001B0B0);
+    gobjSetMidProc(arg0, (void (*)(void))msgLinesUpdate);
 }
 #undef ENT
 #undef E8
@@ -636,21 +636,21 @@ void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
 #undef D_801077C0
 #undef D_80116E80
 #undef gobjCollectDobjs
-#undef func_8001B0B0
-#undef func_8001B0B0_Struct
-#undef func_8001B0B0_StructSub
+#undef msgLinesUpdate
+#undef msgLinesUpdate_Struct
+#undef msgLinesUpdate_StructSub
 #undef func_8001B204_Ent
-#undef func_8001C670
-#undef func_8001C6E8
-#undef func_8001C734
-#undef func_8001C7A4
-#undef func_8001C824
+#undef fontIndexRowA1
+#undef fontIndexRowA2
+#undef fontIndexRowA3
+#undef fontIndexRowA4
+#undef fontIndexRowA5
 
-#define D_8008EF70 D_8008EF70__func_8001B0B0
+#define D_8008EF70 D_8008EF70__msgLinesUpdate
 extern u8 D_8008EF70[];
 
 
-typedef struct func_8001B0B0_StructSub {
+typedef struct msgLinesUpdate_StructSub {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -658,33 +658,33 @@ typedef struct func_8001B0B0_StructSub {
     s16 unk6;
     u16 unk8;
     u8 unkA;
-} func_8001B0B0_StructSub;
+} msgLinesUpdate_StructSub;
 
-typedef struct func_8001B0B0_Struct {
+typedef struct msgLinesUpdate_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    func_8001B0B0_StructSub *unk2C;
-} func_8001B0B0_Struct;
+    msgLinesUpdate_StructSub *unk2C;
+} msgLinesUpdate_Struct;
 
-typedef struct func_8001B0B0_StructRecord {
+typedef struct msgLinesUpdate_StructRecord {
     u8 flag;
     u8 value;
     s16 x;
     s16 y;
     u16 param;
     u8 pad[0x112];
-} func_8001B0B0_StructRecord;
+} msgLinesUpdate_StructRecord;
 
 #undef D_8008EF70
-#define D_8008EF70 D_8008EF70__func_8001B0B0_224fe490
-#define func_8001B0B0_Struct func_8001B0B0_Struct__func_8001B0B0_224fe490
-#define func_8001B0B0_StructRecord func_8001B0B0_StructRecord__func_8001B0B0_224fe490
-#define func_8001B0B0_StructSub func_8001B0B0_StructSub__func_8001B0B0_224fe490
+#define D_8008EF70 D_8008EF70__msgLinesUpdate_224fe490
+#define msgLinesUpdate_Struct msgLinesUpdate_Struct__msgLinesUpdate_224fe490
+#define msgLinesUpdate_StructRecord msgLinesUpdate_StructRecord__msgLinesUpdate_224fe490
+#define msgLinesUpdate_StructSub msgLinesUpdate_StructSub__msgLinesUpdate_224fe490
 extern u8 D_8008EF70[];
 
 
-typedef struct func_8001B0B0_StructSub {
+typedef struct msgLinesUpdate_StructSub {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -692,29 +692,29 @@ typedef struct func_8001B0B0_StructSub {
     s16 unk6;
     u16 unk8;
     u8 unkA;
-} func_8001B0B0_StructSub;
+} msgLinesUpdate_StructSub;
 
-typedef struct func_8001B0B0_Struct {
+typedef struct msgLinesUpdate_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[9];
-    func_8001B0B0_StructSub *unk2C;
-} func_8001B0B0_Struct;
+    msgLinesUpdate_StructSub *unk2C;
+} msgLinesUpdate_Struct;
 
-typedef struct func_8001B0B0_StructRecord {
+typedef struct msgLinesUpdate_StructRecord {
     u8 flag;
     u8 value;
     s16 x;
     s16 y;
     u16 param;
     u8 pad[0x112];
-} func_8001B0B0_StructRecord;
+} msgLinesUpdate_StructRecord;
 
-void func_8001B0B0(s32 arg0, func_8001B0B0_Struct **arg1) {
+void msgLinesUpdate(s32 arg0, msgLinesUpdate_Struct **arg1) {
     u32 i;
-    func_8001B0B0_StructRecord *src;
+    msgLinesUpdate_StructRecord *src;
 
-    i = 0, src = (func_8001B0B0_StructRecord *)D_8008EF70;
+    i = 0, src = (msgLinesUpdate_StructRecord *)D_8008EF70;
 loop:
     if (src->flag == 1) {
         src->flag = 0;
@@ -731,16 +731,16 @@ loop:
     if (i != 0x1C) goto loop;
 }
 #undef D_8008EF70
-#undef func_8001B0B0_Struct
-#undef func_8001B0B0_StructRecord
-#undef func_8001B0B0_StructSub
-#define D_8008EF70 D_8008EF70__func_8001B0B0
+#undef msgLinesUpdate_Struct
+#undef msgLinesUpdate_StructRecord
+#undef msgLinesUpdate_StructSub
+#define D_8008EF70 D_8008EF70__msgLinesUpdate
 #undef D_8008EF70
 
 
 extern u8 D_8008EF70[];
 
-void *func_8001B154(s32 arg0) {
+void *msgGetLine(s32 arg0) {
     if (arg0 < 0x1C) {
         return D_8008EF70 + arg0 * 0x11A;
     }
@@ -773,10 +773,10 @@ void func_8001B194(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
 #define D_80090E4D D_80090E4D__func_8001B204
 #define D_80090E4E D_80090E4E__func_8001B204
 #define D_80090E4F D_80090E4F__func_8001B204
-#define func_8001BC04 func_8001BC04__func_8001B204
-#define func_8001BC04_Struct func_8001BC04_Struct__func_8001B204
-#define func_8001D69C func_8001D69C__func_8001B204
-#define func_8001DBC8 func_8001DBC8__func_8001B204
+#define msgPutGlyph msgPutGlyph__func_8001B204
+#define msgPutGlyph_Struct msgPutGlyph_Struct__func_8001B204
+#define fmtDecimal fmtDecimal__func_8001B204
+#define fmtHex fmtHex__func_8001B204
 extern u8 D_80090E48;
 extern u8 D_80090E49;
 extern u8 D_80090E4A;
@@ -785,7 +785,7 @@ extern u8 D_80090E4C;
 extern u8 D_80090E4D;
 extern u8 D_80090E4E;
 extern u8 D_80090E4F;
-typedef struct func_8001BC04_Struct {
+typedef struct msgPutGlyph_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -795,10 +795,10 @@ typedef struct func_8001BC04_Struct {
     u8 unk6;
     u8 unk7;
     u8 unk8;
-} func_8001BC04_Struct;
-s32 func_8001BC04(u8 arg0, u16 arg1, func_8001BC04_Struct *arg2, u16 arg3);
-void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2);
-void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2);
+} msgPutGlyph_Struct;
+s32 msgPutGlyph(u8 arg0, u16 arg1, msgPutGlyph_Struct *arg2, u16 arg3);
+void fmtDecimal(s32 arg0, u8 arg1, s8 *arg2);
+void fmtHex(s32 arg0, u8 arg1, s8 *arg2);
 
 
 typedef struct func_8001B204_Tbl { u16 a[96]; } func_8001B204_Tbl;
@@ -811,7 +811,7 @@ typedef struct func_8001B204_Ent {
     s16 s4;
     u16 s6;
     func_8001B204_S10 hdr;          /* D_80044608's 10 bytes; its first byte is also stored alone */
-    func_8001B204_S8 cells[33];     /* 8 bytes per character: func_8001BC04's record */
+    func_8001B204_S8 cells[33];     /* 8 bytes per character: msgPutGlyph's record */
 } func_8001B204_Ent;
 
 extern func_8001B204_Tbl D_80044548;
@@ -831,7 +831,7 @@ extern func_8001B204_Ent D_8008EF70__e[];
             ch = (*s++ + (c << 8)) & 0xFFFF; \
         } \
         CASEEXTRA \
-        if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) { \
+        if (msgPutGlyph(arg0, x, (msgPutGlyph_Struct *)&ENT[arg0].cells[j], ch) != 0) { \
             r = (r + D_80090E4D) & 0xFFFF; \
         } \
         c = *s++; \
@@ -893,7 +893,7 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
                     } else {
                         i++; ch = (arg3[i] + (c << 8)) & 0xFFFF;
                     }
-                    if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) {
+                    if (msgPutGlyph(arg0, x, (msgPutGlyph_Struct *)&ENT[arg0].cells[j], ch) != 0) {
                         r = (r + D_80090E4D) & 0xFFFF;
                     }
                     j++;
@@ -928,20 +928,20 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
                         c = *p;
                     }
                     if (c == 'x') {
-                        func_8001DBC8(GETARG(s32), sp133, buf);
+                        fmtHex(GETARG(s32), sp133, buf);
                         c = buf[0];
                         s = (buf + 1);
                         CHLOOP(, i++;)
                         c = 'x';
                     }
                     if (c == 'd') {
-                        func_8001D69C(GETARG(s32), sp133, s);
+                        fmtDecimal(GETARG(s32), sp133, s);
                         c = *s++;
                         CHLOOP(, i++;)
                         c = 'd';
                     }
                     if (c == 'o') {
-                        func_8001D69C(GETARG(s32), sp133, s);
+                        fmtDecimal(GETARG(s32), sp133, s);
                         c = *s++;
                         CHLOOP(if (ch == 0xA1A1) ch = 0xA3B0;, i++;)
                         c = 'd';
@@ -996,13 +996,13 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
 #undef D_80090E4D
 #undef D_80090E4E
 #undef D_80090E4F
-#undef func_8001BC04
-#undef func_8001BC04_Struct
-#undef func_8001D69C
-#undef func_8001DBC8
+#undef msgPutGlyph
+#undef msgPutGlyph_Struct
+#undef fmtDecimal
+#undef fmtHex
 
 
-typedef struct func_8001BC04_Struct {
+typedef struct msgPutGlyph_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -1012,11 +1012,11 @@ typedef struct func_8001BC04_Struct {
     u8 unk6;
     u8 unk7;
     u8 unk8;
-} func_8001BC04_Struct;
+} msgPutGlyph_Struct;
 
-u8 func_8001BD20(u8, u16);
-void func_8001C0B0(u8, u16, u8, s32);
-s32 func_8001D394(u8, u16);
+u8 fontGlyphWidth(u8, u16);
+void msgBlitGlyph(u8, u16, u8, s32);
+s32 fontGlyphIndex(u8, u16);
 extern u8 D_80090E48;
 extern u8 D_80090E49;
 extern u8 D_80090E4A;
@@ -1026,12 +1026,12 @@ extern u8 D_80090E4D;
 extern u8 D_80090E4E;
 extern u8 D_80090E4F;
 
-s32 func_8001BC04(u8 arg0, u16 arg1, func_8001BC04_Struct *arg2, u16 arg3)
+s32 msgPutGlyph(u8 arg0, u16 arg1, msgPutGlyph_Struct *arg2, u16 arg3)
 {
-  D_80090E4C = func_8001BD20(D_80090E48, arg3);
+  D_80090E4C = fontGlyphWidth(D_80090E48, arg3);
   if ((arg1 + arg2->unk4) < 0x101)
   {
-    func_8001C0B0(arg0, arg1, D_80090E48, func_8001D394(D_80090E48, arg3) & 0xFFFF);
+    msgBlitGlyph(arg0, arg1, D_80090E48, fontGlyphIndex(D_80090E48, arg3) & 0xFFFF);
     arg2->unk0 = D_80090E48;
     arg2->unk1 = D_80090E49;
     arg2->unk2 = D_80090E4A;
@@ -1054,11 +1054,11 @@ s32 func_8001BC04(u8 arg0, u16 arg1, func_8001BC04_Struct *arg2, u16 arg3)
   return 0;
 }
 
-typedef struct func_8001BD20_Struct { u16 a; u16 b; u16 c; } func_8001BD20_Struct;
-extern func_8001BD20_Struct D_8004461C;
+typedef struct fontGlyphWidth_Struct { u16 a; u16 b; u16 c; } fontGlyphWidth_Struct;
+extern fontGlyphWidth_Struct D_8004461C;
 
-u8 func_8001BD20(u8 arg0, u16 arg1) {
-    func_8001BD20_Struct s;
+u8 fontGlyphWidth(u8 arg0, u16 arg1) {
+    fontGlyphWidth_Struct s;
     u8 v;
     s = D_8004461C;
     v = ((u8 *)&s)[arg0];
@@ -1101,29 +1101,29 @@ u8 func_8001BD20(u8 arg0, u16 arg1) {
     return v;
 }
 
-struct func_8001BFE4_StructA { u16 d[6]; };
-struct func_8001BFE4_StructB { u8 d[6]; };
-extern struct func_8001BFE4_StructB D_80044624;
-extern struct func_8001BFE4_StructA D_8004462C;
+struct fontLoadGlyph_StructA { u16 d[6]; };
+struct fontLoadGlyph_StructB { u8 d[6]; };
+extern struct fontLoadGlyph_StructB D_80044624;
+extern struct fontLoadGlyph_StructA D_8004462C;
 extern u8 gFileLoaderBusy;
 extern u8 D_801077E0[];
 void dmaReadRom(s32, u8 *, u8);
 s32 func_8000511C(u16);
 
-#define D_80044624 D_80044624__func_8001BFE4
-#define D_8004462C D_8004462C__func_8001BFE4
-#define func_8001BFE4_StructA func_8001BFE4_StructA__func_8001BFE4
-#define func_8001BFE4_StructB func_8001BFE4_StructB__func_8001BFE4
+#define D_80044624 D_80044624__fontLoadGlyph
+#define D_8004462C D_8004462C__fontLoadGlyph
+#define fontLoadGlyph_StructA fontLoadGlyph_StructA__fontLoadGlyph
+#define fontLoadGlyph_StructB fontLoadGlyph_StructB__fontLoadGlyph
 
-struct func_8001BFE4_StructA { u16 d[6]; };
-struct func_8001BFE4_StructB { u8 d[6]; };
-extern struct func_8001BFE4_StructB D_80044624;
-extern struct func_8001BFE4_StructA D_8004462C;
+struct fontLoadGlyph_StructA { u16 d[6]; };
+struct fontLoadGlyph_StructB { u8 d[6]; };
+extern struct fontLoadGlyph_StructB D_80044624;
+extern struct fontLoadGlyph_StructA D_8004462C;
 
-void func_8001BFE4(u8 arg0, u16 arg1) {
+void fontLoadGlyph(u8 arg0, u16 arg1) {
     u32 i;
-    struct func_8001BFE4_StructB sp2C;
-    struct func_8001BFE4_StructA sp20;
+    struct fontLoadGlyph_StructB sp2C;
+    struct fontLoadGlyph_StructA sp20;
 
     i = 0x10;
     sp2C = D_80044624;
@@ -1138,49 +1138,49 @@ void func_8001BFE4(u8 arg0, u16 arg1) {
 }
 #undef D_80044624
 #undef D_8004462C
-#undef func_8001BFE4_StructA
-#undef func_8001BFE4_StructB
+#undef fontLoadGlyph_StructA
+#undef fontLoadGlyph_StructB
 
-#undef func_8001C0B0
-#define D_800F51C0 D_800F51C0__func_8001C0B0
-#define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0
-typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
-extern func_8001ADD4_Blk700 D_800F51C0[];
+#undef msgBlitGlyph
+#define D_800F51C0 D_800F51C0__msgBlitGlyph
+#define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph
+typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
+extern msgLinesInitCam_Blk700 D_800F51C0[];
 extern s64 D_801077C0[];
 
 
-typedef struct func_8001C0B0_Struct { u8 d[6]; } func_8001C0B0_Struct;
-extern func_8001C0B0_Struct D_80044638;
-extern func_8001C0B0_Struct D_80044640;
+typedef struct msgBlitGlyph_Struct { u8 d[6]; } msgBlitGlyph_Struct;
+extern msgBlitGlyph_Struct D_80044638;
+extern msgBlitGlyph_Struct D_80044640;
 
 #undef D_800F51C0
-#undef func_8001ADD4_Blk700
-#define D_80044638 D_80044638__func_8001C0B0_2a5e689d
-#define D_80044640 D_80044640__func_8001C0B0_2a5e689d
-#define D_800F51C0 D_800F51C0__func_8001C0B0_2a5e689d
-#define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0_2a5e689d
-#define func_8001C0B0_Struct func_8001C0B0_Struct__func_8001C0B0_2a5e689d
-typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
-extern func_8001ADD4_Blk700 D_800F51C0[];
+#undef msgLinesInitCam_Blk700
+#define D_80044638 D_80044638__msgBlitGlyph_2a5e689d
+#define D_80044640 D_80044640__msgBlitGlyph_2a5e689d
+#define D_800F51C0 D_800F51C0__msgBlitGlyph_2a5e689d
+#define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph_2a5e689d
+#define msgBlitGlyph_Struct msgBlitGlyph_Struct__msgBlitGlyph_2a5e689d
+typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
+extern msgLinesInitCam_Blk700 D_800F51C0[];
 
 
-typedef struct func_8001C0B0_Struct { u8 d[6]; } func_8001C0B0_Struct;
-extern func_8001C0B0_Struct D_80044638;
-extern func_8001C0B0_Struct D_80044640;
+typedef struct msgBlitGlyph_Struct { u8 d[6]; } msgBlitGlyph_Struct;
+extern msgBlitGlyph_Struct D_80044638;
+extern msgBlitGlyph_Struct D_80044640;
 
-void func_8001C0B0(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
+void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
     s32 i;
     s32 j;
     s32 idx;
-    func_8001C0B0_Struct a = D_80044638;
-    func_8001C0B0_Struct b = D_80044640;
+    msgBlitGlyph_Struct a = D_80044638;
+    msgBlitGlyph_Struct b = D_80044640;
     s32 k;
     u8 *src;
     u8 n;
     u8 *dst;
 
     src = (u8 *)D_801077C0 + b.d[arg2];
-    func_8001BFE4(arg2, arg3);
+    fontLoadGlyph(arg2, arg3);
     n = a.d[arg2];
     k = 0;
     if (!(arg0 & 1)) {
@@ -1232,22 +1232,22 @@ void func_8001C0B0(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
 #undef D_80044638
 #undef D_80044640
 #undef D_800F51C0
-#undef func_8001ADD4_Blk700
-#undef func_8001C0B0_Struct
-#define D_800F51C0 D_800F51C0__func_8001C0B0
-#define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0
+#undef msgLinesInitCam_Blk700
+#undef msgBlitGlyph_Struct
+#define D_800F51C0 D_800F51C0__msgBlitGlyph
+#define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph
 #undef D_800F51C0
-#undef func_8001ADD4_Blk700
-#define func_8001C0B0 func_8001C0B0__merge_frozen
+#undef msgLinesInitCam_Blk700
+#define msgBlitGlyph msgBlitGlyph__merge_frozen
 
-struct func_8001C670_Struct {
+struct fontIndexRowA1_Struct {
     u8 data[0x5C];
 };
-extern struct func_8001C670_Struct D_80044648;
+extern struct fontIndexRowA1_Struct D_80044648;
 
-u8 func_8001C670(u8 arg0) {
+u8 fontIndexRowA1(u8 arg0) {
     u8 r;
-    struct func_8001C670_Struct buf;
+    struct fontIndexRowA1_Struct buf;
     buf = D_80044648;
     if (arg0 < 0x5C) {
         r = buf.data[arg0];
@@ -1258,25 +1258,25 @@ u8 func_8001C670(u8 arg0) {
 }
 
 
-struct func_8001C6E8_Struct {
+struct fontIndexRowA2_Struct {
     u8 data[8];
 };
 
-extern struct func_8001C6E8_Struct D_800446A4;
+extern struct fontIndexRowA2_Struct D_800446A4;
 
-#define D_800446A4 D_800446A4__func_8001C6E8
-#define func_8001C6E8_Struct func_8001C6E8_Struct__func_8001C6E8
+#define D_800446A4 D_800446A4__fontIndexRowA2
+#define fontIndexRowA2_Struct fontIndexRowA2_Struct__fontIndexRowA2
 
 
-struct func_8001C6E8_Struct {
+struct fontIndexRowA2_Struct {
     u8 data[8];
 };
 
-extern struct func_8001C6E8_Struct D_800446A4;
+extern struct fontIndexRowA2_Struct D_800446A4;
 
-u8 func_8001C6E8(u8 arg0) {
+u8 fontIndexRowA2(u8 arg0) {
     u8 var_v1;
-    struct func_8001C6E8_Struct sp4;
+    struct fontIndexRowA2_Struct sp4;
 
     sp4 = D_800446A4;
     if (arg0 < 8) {
@@ -1287,14 +1287,14 @@ u8 func_8001C6E8(u8 arg0) {
     return var_v1;
 }
 #undef D_800446A4
-#undef func_8001C6E8_Struct
+#undef fontIndexRowA2_Struct
 
-struct func_8001C734_Struct {
+struct fontIndexRowA3_Struct {
     u8 data[0x4B];
 };
-extern struct func_8001C734_Struct D_800446AC;
-u8 func_8001C734(u8 arg0) {
-    struct func_8001C734_Struct sp;
+extern struct fontIndexRowA3_Struct D_800446AC;
+u8 fontIndexRowA3(u8 arg0) {
+    struct fontIndexRowA3_Struct sp;
     u8 r;
     sp = D_800446AC;
     if (arg0 < 0x4B) {
@@ -1306,14 +1306,14 @@ u8 func_8001C734(u8 arg0) {
 }
 
 
-struct func_8001C7A4_Struct {
+struct fontIndexRowA4_Struct {
     u8 data[0x53];
 };
 
-extern struct func_8001C7A4_Struct D_800446F8;
+extern struct fontIndexRowA4_Struct D_800446F8;
 
-u8 func_8001C7A4(u8 arg0) {
-    struct func_8001C7A4_Struct table = D_800446F8;
+u8 fontIndexRowA4(u8 arg0) {
+    struct fontIndexRowA4_Struct table = D_800446F8;
     u8 result;
 
     if (arg0 < 0x53) {
@@ -1325,15 +1325,15 @@ u8 func_8001C7A4(u8 arg0) {
 }
 
 
-struct func_8001C824_Struct {
+struct fontIndexRowA5_Struct {
     u8 data[0x54];
 };
 
-extern struct func_8001C824_Struct D_8004474C;
+extern struct fontIndexRowA5_Struct D_8004474C;
 
-u8 func_8001C824(u8 arg0) {
+u8 fontIndexRowA5(u8 arg0) {
     u8 var_v1;
-    struct func_8001C824_Struct local;
+    struct fontIndexRowA5_Struct local;
 
     local = D_8004474C;
     if (arg0 < 0x54) {
@@ -1344,18 +1344,18 @@ u8 func_8001C824(u8 arg0) {
     return var_v1;
 }
 
-#define func_8001C670 func_8001C670__func_8001C88C
-#define func_8001C6E8 func_8001C6E8__func_8001C88C
-#define func_8001C734 func_8001C734__func_8001C88C
-#define func_8001C7A4 func_8001C7A4__func_8001C88C
-#define func_8001C824 func_8001C824__func_8001C88C
-extern u16 func_8001C670(u8);
-extern u16 func_8001C6E8(u8);
-extern u16 func_8001C734(u8);
-extern u16 func_8001C7A4(u8);
-extern u16 func_8001C824(u8);
+#define fontIndexRowA1 fontIndexRowA1__fontGlyphIndexKana
+#define fontIndexRowA2 fontIndexRowA2__fontGlyphIndexKana
+#define fontIndexRowA3 fontIndexRowA3__fontGlyphIndexKana
+#define fontIndexRowA4 fontIndexRowA4__fontGlyphIndexKana
+#define fontIndexRowA5 fontIndexRowA5__fontGlyphIndexKana
+extern u16 fontIndexRowA1(u8);
+extern u16 fontIndexRowA2(u8);
+extern u16 fontIndexRowA3(u8);
+extern u16 fontIndexRowA4(u8);
+extern u16 fontIndexRowA5(u8);
 
-u16 func_8001C88C(u16 arg0) {
+u16 fontGlyphIndexKana(u16 arg0) {
     u8 lo;
     u8 high;
     u16 result;
@@ -1364,40 +1364,40 @@ u16 func_8001C88C(u16 arg0) {
     high = arg0 >> 8;
     lo = arg0 & 0xFF;
     if (high == 0xA1) {
-        result = func_8001C670(lo - 0xA1);
+        result = fontIndexRowA1(lo - 0xA1);
     }
     if (high == 0xA2) {
-        result = func_8001C6E8(lo - 0xA1);
+        result = fontIndexRowA2(lo - 0xA1);
     }
     if (high == 0xA3) {
-        result = func_8001C734(lo - 0xB0);
+        result = fontIndexRowA3(lo - 0xB0);
     }
     if (high == 0xA4) {
-        result = func_8001C7A4(lo - 0xA1);
+        result = fontIndexRowA4(lo - 0xA1);
     }
     if (high == 0xA5) {
-        result = func_8001C824(lo - 0xA1);
+        result = fontIndexRowA5(lo - 0xA1);
     }
     return result;
 }
-#undef func_8001C670
-#undef func_8001C6E8
-#undef func_8001C734
-#undef func_8001C7A4
-#undef func_8001C824
+#undef fontIndexRowA1
+#undef fontIndexRowA2
+#undef fontIndexRowA3
+#undef fontIndexRowA4
+#undef fontIndexRowA5
 
 
-u16 func_8001C96C(u16 arg0) {
+u16 fontGlyphIndexMoveKanji(u16 arg0) {
     u8 high;
     u16 result;
 
     high = arg0 >> 8;
     result = 0;
-    if (high == 0xA1) result = func_8001C670((arg0 & 0xFFFF) - 0xA1);
-    if (high == 0xA2) result = func_8001C6E8((arg0 & 0xFFFF) - 0xA1);
-    if (high == 0xA3) result = func_8001C734((arg0 & 0xFFFF) - 0xB0);
-    if (high == 0xA4) result = func_8001C7A4((arg0 & 0xFFFF) - 0xA1);
-    if (high == 0xA5) result = func_8001C824((arg0 & 0xFFFF) - 0xA1);
+    if (high == 0xA1) result = fontIndexRowA1((arg0 & 0xFFFF) - 0xA1);
+    if (high == 0xA2) result = fontIndexRowA2((arg0 & 0xFFFF) - 0xA1);
+    if (high == 0xA3) result = fontIndexRowA3((arg0 & 0xFFFF) - 0xB0);
+    if (high == 0xA4) result = fontIndexRowA4((arg0 & 0xFFFF) - 0xA1);
+    if (high == 0xA5) result = fontIndexRowA5((arg0 & 0xFFFF) - 0xA1);
     if (high >= 0xB0) {
         if (arg0 == 0xBCF3) result = 0xFD;
         if (arg0 == 0xC5EA) result = 0xFE;
@@ -1470,52 +1470,52 @@ u16 func_8001C96C(u16 arg0) {
 }
 
 
-u16 func_8001CE9C(u16 arg0) {
+u16 fontGlyphIndexAlnum(u16 arg0) {
     u8 high;
     u16 result;
 
     high = (arg0 >> 8) & 0xFF;
     result = 0;
     if (high == 0xA1) {
-        result = func_8001C670((arg0 & 0xFF) - 0xA1);
+        result = fontIndexRowA1((arg0 & 0xFF) - 0xA1);
     }
     if (high == 0xA2) {
-        result = func_8001C6E8((arg0 & 0xFF) - 0xA1);
+        result = fontIndexRowA2((arg0 & 0xFF) - 0xA1);
     }
     if (high == 0xA3) {
-        result = func_8001C734((arg0 & 0xFF) - 0xB0);
+        result = fontIndexRowA3((arg0 & 0xFF) - 0xB0);
     }
     return result;
 }
 
-#define D_80044360 D_80044360__func_8001CF40
-#define D_800447A0 D_800447A0__func_8001CF40
-#define D_800447B0 D_800447B0__func_8001CF40
-#define D_800447D0 D_800447D0__func_8001CF40
+#define D_80044360 D_80044360__fontGlyphIndexKanji
+#define D_800447A0 D_800447A0__fontGlyphIndexKanji
+#define D_800447B0 D_800447B0__fontGlyphIndexKanji
+#define D_800447D0 D_800447D0__fontGlyphIndexKanji
 
 
-typedef struct func_8001CF40_StructBytes {
+typedef struct fontGlyphIndexKanji_StructBytes {
     u8 values[16];
-} func_8001CF40_StructBytes;
+} fontGlyphIndexKanji_StructBytes;
 
-typedef struct func_8001CF40_StructMasks {
+typedef struct fontGlyphIndexKanji_StructMasks {
     u16 values[16];
-} func_8001CF40_StructMasks;
+} fontGlyphIndexKanji_StructMasks;
 
-extern func_8001CF40_StructBytes D_800447A0;
-extern func_8001CF40_StructMasks D_800447B0;
-extern func_8001CF40_StructMasks D_800447D0;
+extern fontGlyphIndexKanji_StructBytes D_800447A0;
+extern fontGlyphIndexKanji_StructMasks D_800447B0;
+extern fontGlyphIndexKanji_StructMasks D_800447D0;
 extern u16 *D_80044360[];
 
-u16 func_8001CF40(u16 arg0) {
+u16 fontGlyphIndexKanji(u16 arg0) {
     u8 low;
     u8 high;
     u16 *data;
     u16 result;
     u16 bits;
-    func_8001CF40_StructBytes counts;
-    func_8001CF40_StructMasks masks;
-    func_8001CF40_StructMasks partial;
+    fontGlyphIndexKanji_StructBytes counts;
+    fontGlyphIndexKanji_StructMasks masks;
+    fontGlyphIndexKanji_StructMasks partial;
     s32 i;
 
     counts = D_800447A0;
@@ -1557,20 +1557,20 @@ u16 func_8001CF40(u16 arg0) {
 #undef D_800447D0
 
 
-s32 func_8001D2E0(u16 arg0) {
+s32 fontGlyphIndexAlnumMarks(u16 arg0) {
     u8 high;
     u16 result;
 
     high = arg0 >> 8;
     result = 0;
     if (high == 0xA1) {
-        result = func_8001C670((arg0 & 0xFF) - 0xA1);
+        result = fontIndexRowA1((arg0 & 0xFF) - 0xA1);
     }
     if (high == 0xA2) {
-        result = func_8001C6E8((arg0 & 0xFF) - 0xA1);
+        result = fontIndexRowA2((arg0 & 0xFF) - 0xA1);
     }
     if (high == 0xA3) {
-        result = func_8001C734((arg0 & 0xFF) - 0xB0);
+        result = fontIndexRowA3((arg0 & 0xFF) - 0xB0);
     }
     if (arg0 == 0xA2A7) {
         result = 0x55;
@@ -1582,10 +1582,10 @@ s32 func_8001D2E0(u16 arg0) {
 }
 
 
-extern u16 func_8001C88C(u16);
-extern u16 func_8001CF40(u16);
+extern u16 fontGlyphIndexKana(u16);
+extern u16 fontGlyphIndexKanji(u16);
 
-s32 func_8001D394(u8 arg0, u16 arg1) {
+s32 fontGlyphIndex(u8 arg0, u16 arg1) {
     u16 r;
     u16 a;
 
@@ -1593,17 +1593,17 @@ s32 func_8001D394(u8 arg0, u16 arg1) {
     if (arg0 == 0 && a == 0xA1B8) a = 0xA1A1;
     if (arg0 == 1 && a == 0xA1B8) a = 0xA1A1;
     if (arg0 == 2 && a == 0xA1B8) a = 0xA1A1;
-    if (arg0 == 0) r = func_8001C88C(a);
-    if (arg0 == 1) r = func_8001C96C(a);
-    if (arg0 == 2) r = func_8001CE9C(a);
-    if (arg0 == 4) r = func_8001D2E0(a);
+    if (arg0 == 0) r = fontGlyphIndexKana(a);
+    if (arg0 == 1) r = fontGlyphIndexMoveKanji(a);
+    if (arg0 == 2) r = fontGlyphIndexAlnum(a);
+    if (arg0 == 4) r = fontGlyphIndexAlnumMarks(a);
     if (a == 0xD4A2) a = 0xA6A0;
     if (a == 0xE7A7) a = 0xA6A1;
     if (a == 0xD1DB) a = 0xA6A2;
     if (a == 0xD9C7) a = 0xA6A3;
     if (a == 0xE6AB) a = 0xA6A4;
     if (a == 0xE0FA) a = 0xA6A5;
-    if (arg0 == 3) r = func_8001CF40(a);
+    if (arg0 == 3) r = fontGlyphIndexKanji(a);
     if (arg0 == 5) {
         if (a == 0xA1A1) r = 0;
         else r = a + 0xFFFF5C40;
@@ -1612,7 +1612,7 @@ s32 func_8001D394(u8 arg0, u16 arg1) {
 }
 
 
-u8 func_8001D588(u8 arg0) {
+u8 fmtHexDigit(u8 arg0) {
     u8 c;
 
     if (arg0 == 0) {
@@ -1668,7 +1668,7 @@ u8 func_8001D588(u8 arg0) {
 
 
 
-void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
+void fmtDecimal(s32 arg0, u8 arg1, s8 *arg2) {
     s32 value;
     s32 remaining;
     s32 divisor;
@@ -1686,13 +1686,13 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     }
     divisor = 100000000;
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 9) {
         *arg2++ = ' ';
     }
@@ -1700,7 +1700,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 8) {
         *arg2++ = ' ';
     }
@@ -1708,7 +1708,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 7) {
         *arg2++ = ' ';
     }
@@ -1716,7 +1716,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 6) {
         *arg2++ = ' ';
     }
@@ -1724,7 +1724,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 5) {
         *arg2++ = ' ';
     }
@@ -1732,7 +1732,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 4) {
         *arg2++ = ' ';
     }
@@ -1740,7 +1740,7 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 3) {
         *arg2++ = ' ';
     }
@@ -1748,16 +1748,16 @@ void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2) {
     if (value >= divisor) {
         digit = remaining / divisor;
         remaining -= digit * divisor;
-        *arg2++ = func_8001D588(digit);
+        *arg2++ = fmtHexDigit(digit);
     } else if (arg1 >= 2) {
         *arg2++ = ' ';
     }
-    *arg2++ = func_8001D588(remaining);
+    *arg2++ = fmtHexDigit(remaining);
     *arg2 = 0;
 }
 
 
-void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2) {
+void fmtHex(s32 arg0, u8 arg1, s8 *arg2) {
     s32 var_s0;
 
     if (arg0 < 0) {
@@ -1768,70 +1768,70 @@ void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2) {
         var_s0 = arg0;
     }
     if (var_s0 >= 0x10000000) {
-        *arg2 = func_8001D588((u8)(((u32)(var_s0 & 0xF0000000)) >> 28));
+        *arg2 = fmtHexDigit((u8)(((u32)(var_s0 & 0xF0000000)) >> 28));
         arg2++;
     } else if (arg1 >= 8) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x1000000) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x0F000000) >> 24));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x0F000000) >> 24));
         arg2++;
     } else if (arg1 >= 7) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x100000) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x00F00000) >> 20));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x00F00000) >> 20));
         arg2++;
     } else if (arg1 >= 6) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x10000) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x000F0000) >> 16));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x000F0000) >> 16));
         arg2++;
     } else if (arg1 >= 5) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x1000) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x0000F000) >> 12));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x0000F000) >> 12));
         arg2++;
     } else if (arg1 >= 4) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x100) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x00000F00) >> 8));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x00000F00) >> 8));
         arg2++;
     } else if (arg1 >= 3) {
         *arg2 = 0x20;
         arg2++;
     }
     if (var_s0 >= 0x10) {
-        *arg2 = func_8001D588((u8)((var_s0 & 0x000000F0) >> 4));
+        *arg2 = fmtHexDigit((u8)((var_s0 & 0x000000F0) >> 4));
         arg2++;
     } else if (arg1 >= 2) {
         *arg2 = 0x20;
         arg2++;
     }
-    *arg2 = func_8001D588((u8)(var_s0 & 0xF));
+    *arg2 = fmtHexDigit((u8)(var_s0 & 0xF));
     arg2++;
     *arg2 = 0;
 }
 
 
-typedef struct func_8001DE38_StructSub {
+typedef struct dbgTextInit_StructSub {
     u8 pad[4];
     u8 *unk4;
-} func_8001DE38_StructSub;
-typedef struct func_8001DE38_Struct {
+} dbgTextInit_StructSub;
+typedef struct dbgTextInit_Struct {
     u8 pad[0x2C];
-    func_8001DE38_StructSub *unk2C;
-} func_8001DE38_Struct;
+    dbgTextInit_StructSub *unk2C;
+} dbgTextInit_Struct;
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001DF40();
+extern void dbgTextUpdate();
 extern u8 D_8004480C[];
 extern u8 D_80090E50[];
 extern u8 D_80090E56[];
@@ -1840,39 +1840,39 @@ extern u8 D_80090F02[];
 extern u8 D_80090F58[];
 extern u8 D_80091CC8[];
 
-#define func_8001DE38_Struct func_8001DE38_Struct__func_8001DE38
-#define func_8001DE38_StructSub func_8001DE38_StructSub__func_8001DE38
-#define func_8001DF40 func_8001DF40__func_8001DE38
+#define dbgTextInit_Struct dbgTextInit_Struct__dbgTextInit
+#define dbgTextInit_StructSub dbgTextInit_StructSub__dbgTextInit
+#define dbgTextUpdate dbgTextUpdate__dbgTextInit
 
-typedef struct func_8001DE38_StructSub {
+typedef struct dbgTextInit_StructSub {
     u8 pad[4];
     u8 *unk4;
-} func_8001DE38_StructSub;
-typedef struct func_8001DE38_Struct {
+} dbgTextInit_StructSub;
+typedef struct dbgTextInit_Struct {
     u8 pad[0x2C];
-    func_8001DE38_StructSub *unk2C;
-} func_8001DE38_Struct;
-extern void func_8001DF40();
+    dbgTextInit_StructSub *unk2C;
+} dbgTextInit_Struct;
+extern void dbgTextUpdate();
 
-#undef func_8001DE38_Struct
-#undef func_8001DE38_StructSub
-#undef func_8001DF40
-#define func_8001DE38_Struct func_8001DE38_Struct__func_8001DE38_42389ad6
-#define func_8001DE38_StructSub func_8001DE38_StructSub__func_8001DE38_42389ad6
-#define func_8001DF40 func_8001DF40__func_8001DE38_42389ad6
+#undef dbgTextInit_Struct
+#undef dbgTextInit_StructSub
+#undef dbgTextUpdate
+#define dbgTextInit_Struct dbgTextInit_Struct__dbgTextInit_42389ad6
+#define dbgTextInit_StructSub dbgTextInit_StructSub__dbgTextInit_42389ad6
+#define dbgTextUpdate dbgTextUpdate__dbgTextInit_42389ad6
 
 
-typedef struct func_8001DE38_StructSub {
+typedef struct dbgTextInit_StructSub {
     u8 pad[4];
     u8 *unk4;
-} func_8001DE38_StructSub;
-typedef struct func_8001DE38_Struct {
+} dbgTextInit_StructSub;
+typedef struct dbgTextInit_Struct {
     u8 pad[0x2C];
-    func_8001DE38_StructSub *unk2C;
-} func_8001DE38_Struct;
-extern void func_8001DF40();
+    dbgTextInit_StructSub *unk2C;
+} dbgTextInit_Struct;
+extern void dbgTextUpdate();
 
-void func_8001DE38(s32 arg0, func_8001DE38_Struct **arg1) {
+void dbgTextInit(s32 arg0, dbgTextInit_Struct **arg1) {
     s32 i;
 
     for (i = 0; i < 40; i++) {
@@ -1883,79 +1883,79 @@ void func_8001DE38(s32 arg0, func_8001DE38_Struct **arg1) {
         D_80090E50[i * 0x56] = 0;
         arg1[i]->unk2C->unk4 = &D_80090E56[i * 0x56];
     }
-    gobjSetMidProc(arg0, func_8001DF40);
+    gobjSetMidProc(arg0, dbgTextUpdate);
 }
-#undef func_8001DE38_Struct
-#undef func_8001DE38_StructSub
-#undef func_8001DF40
-#define func_8001DE38_Struct func_8001DE38_Struct__func_8001DE38
-#define func_8001DE38_StructSub func_8001DE38_StructSub__func_8001DE38
-#define func_8001DF40 func_8001DF40__func_8001DE38
-#undef func_8001DE38_Struct
-#undef func_8001DE38_StructSub
-#undef func_8001DF40
+#undef dbgTextInit_Struct
+#undef dbgTextInit_StructSub
+#undef dbgTextUpdate
+#define dbgTextInit_Struct dbgTextInit_Struct__dbgTextInit
+#define dbgTextInit_StructSub dbgTextInit_StructSub__dbgTextInit
+#define dbgTextUpdate dbgTextUpdate__dbgTextInit
+#undef dbgTextInit_Struct
+#undef dbgTextInit_StructSub
+#undef dbgTextUpdate
 
-#define D_80037744 D_80037744__func_8001DF40
+#define D_80037744 D_80037744__dbgTextUpdate
 
-typedef struct func_8001DF40_StructRecord {
+typedef struct dbgTextUpdate_StructRecord {
     u8 flag;
     u8 pad1;
     s16 x;
     s16 y;
     u8 pad[0x50];
-} func_8001DF40_StructRecord;
+} dbgTextUpdate_StructRecord;
 
-typedef struct func_8001DF40_StructObject {
+typedef struct dbgTextUpdate_StructObject {
     u8 pad[0x22];
     u8 flag;
     u8 pad2[9];
     s16 *coords;
-} func_8001DF40_StructObject;
+} dbgTextUpdate_StructObject;
 
 extern u8 D_80037744;
 
-void func_8001DF40(s32 arg0, func_8001DF40_StructObject **arg1) {
+void dbgTextUpdate(s32 arg0, dbgTextUpdate_StructObject **arg1) {
     s32 i;
 
     for (i = 0; i < 40; i++) {
         if (D_80037744 != 0) {
-            arg1[i]->flag = ((func_8001DF40_StructRecord *)D_80090E50)[i].flag;
+            arg1[i]->flag = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].flag;
         } else {
             arg1[i]->flag = 0;
         }
-        arg1[i]->coords[0] = ((func_8001DF40_StructRecord *)D_80090E50)[i].x;
-        arg1[i]->coords[1] = ((func_8001DF40_StructRecord *)D_80090E50)[i].y;
+        arg1[i]->coords[0] = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].x;
+        arg1[i]->coords[1] = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].y;
     }
 }
 #undef D_80037744
 
 #undef va_arg
-#define D_8004481C D_8004481C__func_8001DFFC
-#define func_8001D69C func_8001D69C__func_8001DFFC
-#define func_8001DBC8 func_8001DBC8__func_8001DFFC
+#define D_8004481C D_8004481C__dbgPrintf
+#define fmtDecimal fmtDecimal__dbgPrintf
+#define fmtHex fmtHex__dbgPrintf
 #define va_arg(ap, type) (*(type *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))
-void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2);
-void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2);
+void fmtDecimal(s32 arg0, u8 arg1, s8 *arg2);
+void fmtHex(s32 arg0, u8 arg1, s8 *arg2);
 #define va_arg(ap, type) (*(type *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))
 
 
-typedef struct func_8001DFFC_StructTable {
+typedef struct dbgPrintf_StructTable {
     u16 chars[96];
-} func_8001DFFC_StructTable;
+} dbgPrintf_StructTable;
 
-typedef struct func_8001DFFC_StructRecord {
+typedef struct dbgPrintf_StructRecord {
     u8 flag;
     u8 pad1;
     s16 x;
     s16 y;
     u16 chars[40];
-} func_8001DFFC_StructRecord;
+} dbgPrintf_StructRecord;
 
-extern func_8001DFFC_StructTable D_8004481C;
+extern dbgPrintf_StructTable D_8004481C;
 
-#define RECORDS ((func_8001DFFC_StructRecord *)D_80090E50)
+#define RECORDS ((dbgPrintf_StructRecord *)D_80090E50)
 
-void func_8001DFFC(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
+void dbgPrintf(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
 {
     u8 low;
     const u8 *src;
@@ -1964,7 +1964,7 @@ void func_8001DFFC(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
     u8 c;
     u8 index;
     u8 out;
-    func_8001DFFC_StructTable table;
+    dbgPrintf_StructTable table;
     s32 width;
 
     table = D_8004481C;
@@ -2024,7 +2024,7 @@ void func_8001DFFC(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
                 c = arg3[index];
             }
             if (c == 'x') {
-                func_8001DBC8(va_arg(ap, s32), width, (s8 *)buf);
+                fmtHex(va_arg(ap, s32), width, (s8 *)buf);
                 c = buf[0];
                 src = buf;
                 if (c != 0 && (src++, 1)) {
@@ -2036,7 +2036,7 @@ void func_8001DFFC(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
                 }
             }
             if (c == 'd') {
-                func_8001D69C(va_arg(ap, s32), width, (s8 *)buf);
+                fmtDecimal(va_arg(ap, s32), width, (s8 *)buf);
                 c = buf[0];
                 src = buf;
                 if (c != 0 && (src++, 1)) {
@@ -2056,21 +2056,21 @@ void func_8001DFFC(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...)
 #undef va_arg
 #undef RECORDS
 #undef D_8004481C
-#undef func_8001D69C
-#undef func_8001DBC8
+#undef fmtDecimal
+#undef fmtHex
 #define va_arg(ap, type) (*(type *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))
 
 
-typedef struct func_8001E4C0_StructDraw {
+typedef struct fadeInit_StructDraw {
     u8 pad[8];
     u16 flags;
     u8 padA[2];
     void *data;
-} func_8001E4C0_StructDraw;
-extern func_8001E4C0_StructDraw D_800448F4;
+} fadeInit_StructDraw;
+extern fadeInit_StructDraw D_800448F4;
 extern s32 camera_create();
 
-typedef struct func_8001E4C0_StructState {
+typedef struct fadeInit_StructState {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2083,21 +2083,21 @@ typedef struct func_8001E4C0_StructState {
     u8 pad15F;
     s32 unk160;
     u8 unk164;
-} func_8001E4C0_StructState;
-struct func_8001E87C_Struct;
-extern struct func_8001EA48_Struct D_801BBBF0;
-void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
-#define func_8001E66C func_8001E66C__decl2369
-void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1);
-void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
-#define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
-typedef struct func_8001E4C0_StructRect {
+} fadeInit_StructState;
+struct fadeInStep_Struct;
+extern struct fadeEndHold_Struct D_801BBBF0;
+void fadeHold(void *arg0, struct fadeInStep_Struct **arg1);
+#define fadeOutStep fadeOutStep__decl2369
+void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1);
+void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
+#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+typedef struct fadeInit_StructRect {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 pad[4];
     s16 flags, end;
     u8 tail[0x28];
-} func_8001E4C0_StructRect;
+} fadeInit_StructRect;
 #define sp2C rect.x
 #define sp2E rect.y
 #define sp30 rect.w
@@ -2108,13 +2108,13 @@ typedef struct func_8001E4C0_StructRect {
 #define sp37 rect.a
 #define sp3C rect.flags
 #define sp3E rect.end
-typedef struct func_8001E4C0_Bits {
+typedef struct fadeInit_Bits {
     u8 flag : 1;
     u8 mid : 3;
     u8 lo : 4;
-} func_8001E4C0_Bits;
+} fadeInit_Bits;
 #undef S4C0
-#undef func_8001E768
+#undef fadeHold
 #undef sp2C
 #undef sp2E
 #undef sp30
@@ -2125,19 +2125,19 @@ typedef struct func_8001E4C0_Bits {
 #undef sp37
 #undef sp3C
 #undef sp3E
-#define D_800448F4 D_800448F4__func_8001E4C0
-#define D_801BBBF0 D_801BBBF0__func_8001E4C0
-#define func_8001E4C0_Bits func_8001E4C0_Bits__func_8001E4C0
-#define func_8001E4C0_StructDraw func_8001E4C0_StructDraw__func_8001E4C0
-#define func_8001E4C0_StructRect func_8001E4C0_StructRect__func_8001E4C0
-#define func_8001E4C0_StructState func_8001E4C0_StructState__func_8001E4C0
-#define func_8001E66C func_8001E66C__func_8001E4C0
-#define func_8001E768 func_8001E768__func_8001E4C0
-#define func_8001E87C func_8001E87C__func_8001E4C0
-#define func_8001E87C_Struct func_8001E87C_Struct__func_8001E4C0
-#define func_8001E87C_Sub func_8001E87C_Sub__func_8001E4C0
-#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E4C0
-typedef struct func_8001E4C0_StructState {
+#define D_800448F4 D_800448F4__fadeInit
+#define D_801BBBF0 D_801BBBF0__fadeInit
+#define fadeInit_Bits fadeInit_Bits__fadeInit
+#define fadeInit_StructDraw fadeInit_StructDraw__fadeInit
+#define fadeInit_StructRect fadeInit_StructRect__fadeInit
+#define fadeInit_StructState fadeInit_StructState__fadeInit
+#define fadeOutStep fadeOutStep__fadeInit
+#define fadeHold fadeHold__fadeInit
+#define fadeInStep fadeInStep__fadeInit
+#define fadeInStep_Struct fadeInStep_Struct__fadeInit
+#define fadeInStep_Sub fadeInStep_Sub__fadeInit
+#define fadeEndHold_Struct fadeEndHold_Struct__fadeInit
+typedef struct fadeInit_StructState {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2150,21 +2150,21 @@ typedef struct func_8001E4C0_StructState {
     u8 pad15F;
     s32 unk160;
     u8 unk164;
-} func_8001E4C0_StructState;
-struct func_8001E87C_Sub {
+} fadeInit_StructState;
+struct fadeInStep_Sub {
     u8 pad[0xB];
     s8 unkB;
     u8 pad2[4];
     s16 unk10;
 };
-struct func_8001E87C_Struct {
+struct fadeInStep_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_8001E87C_Sub *unk30;
+    struct fadeInStep_Sub *unk30;
 };
-extern void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
-struct func_8001EA48_Struct {
+extern void fadeHold(void *arg0, struct fadeInStep_Struct **arg1);
+struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
@@ -2172,26 +2172,26 @@ struct func_8001EA48_Struct {
 };
 
 
-typedef struct func_8001E4C0_StructDraw {
+typedef struct fadeInit_StructDraw {
     u8 pad[8];
     u16 flags;
     u8 padA[2];
     void *data;
-} func_8001E4C0_StructDraw;
-extern func_8001E4C0_StructDraw D_800448F4;
+} fadeInit_StructDraw;
+extern fadeInit_StructDraw D_800448F4;
 
-struct func_8001E87C_Struct;
-extern struct func_8001EA48_Struct D_801BBBF0;
-void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1);
-void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
-#define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
-typedef struct func_8001E4C0_StructRect {
+struct fadeInStep_Struct;
+extern struct fadeEndHold_Struct D_801BBBF0;
+void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1);
+void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
+#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+typedef struct fadeInit_StructRect {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 pad[4];
     s16 flags, end;
     u8 tail[0x28];
-} func_8001E4C0_StructRect;
+} fadeInit_StructRect;
 #define sp2C rect.x
 #define sp2E rect.y
 #define sp30 rect.w
@@ -2202,13 +2202,13 @@ typedef struct func_8001E4C0_StructRect {
 #define sp37 rect.a
 #define sp3C rect.flags
 #define sp3E rect.end
-typedef struct func_8001E4C0_Bits {
+typedef struct fadeInit_Bits {
     u8 flag : 1;
     u8 mid : 3;
     u8 lo : 4;
-} func_8001E4C0_Bits;
-void func_8001E4C0(s32 arg0, s32 arg1) {
-    func_8001E4C0_StructRect rect;
+} fadeInit_Bits;
+void fadeInit(s32 arg0, s32 arg1) {
+    fadeInit_StructRect rect;
     s32 var_v0;
     s32 state;
     s32 mode;
@@ -2245,19 +2245,19 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     else S4C0.unk158 = 0;
     state |= state << 4;
     S4C0.unk15D = state;
-    ((func_8001E4C0_Bits *)&S4C0.unk15D)->flag = 1;
+    ((fadeInit_Bits *)&S4C0.unk15D)->flag = 1;
     S4C0.unk164 = 1;
     if ((S4C0.unk15D & 0xF) == 0) {
-        gobjSetMidProc(arg0, (void (*)(void))func_8001E768);
+        gobjSetMidProc(arg0, (void (*)(void))fadeHold);
         return;
     }
     if ((S4C0.unk15D & 0xF) == 2) {
-        gobjSetMidProc(arg0, (void (*)(void))func_8001E87C);
+        gobjSetMidProc(arg0, (void (*)(void))fadeInStep);
         return;
     }
-    gobjSetMidProc(arg0, (void (*)(void))func_8001E66C);
+    gobjSetMidProc(arg0, (void (*)(void))fadeOutStep);
 }
-#undef func_8001E66C
+#undef fadeOutStep
 #undef S4C0
 #undef sp2C
 #undef sp2E
@@ -2271,18 +2271,18 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
 #undef sp3E
 #undef D_800448F4
 #undef D_801BBBF0
-#undef func_8001E4C0_Bits
-#undef func_8001E4C0_StructDraw
-#undef func_8001E4C0_StructRect
-#undef func_8001E4C0_StructState
-#undef func_8001E66C
-#undef func_8001E768
-#undef func_8001E87C
-#undef func_8001E87C_Struct
-#undef func_8001E87C_Sub
-#undef func_8001EA48_Struct
-#define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
-#define func_8001E768 func_8001E768__merge_frozen
+#undef fadeInit_Bits
+#undef fadeInit_StructDraw
+#undef fadeInit_StructRect
+#undef fadeInit_StructState
+#undef fadeOutStep
+#undef fadeHold
+#undef fadeInStep
+#undef fadeInStep_Struct
+#undef fadeInStep_Sub
+#undef fadeEndHold_Struct
+#define S4C0 (*(fadeInit_StructState *)&D_801BBBF0)
+#define fadeHold fadeHold__merge_frozen
 #define sp2C rect.x
 #define sp2E rect.y
 #define sp30 rect.w
@@ -2305,26 +2305,26 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
 #undef sp3C
 #undef sp3E
 
-struct func_8001E87C_Sub {
+struct fadeInStep_Sub {
     u8 pad[0xB];
     s8 unkB;
     u8 pad2[4];
     s16 unk10;
 };
-struct func_8001E87C_Struct {
+struct fadeInStep_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_8001E87C_Sub *unk30;
+    struct fadeInStep_Sub *unk30;
 };
-struct func_8001EA48_Struct {
+struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
 
-struct func_8001E66C_StructState {
+struct fadeOutStep_StructState {
     u8 pad[0x154];
     u16 unk154;
     u8 pad2[2];
@@ -2335,18 +2335,18 @@ struct func_8001E66C_StructState {
 
 extern u8 D_80044914;
 extern s16 D_8008934C;
-#define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
+#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
 
 #undef STATE
-#undef func_8001E768
-#define D_801BBBF0 D_801BBBF0__func_8001E66C
-#define func_8001E4C0_StructState func_8001E4C0_StructState__func_8001E66C
-#define func_8001E66C_StructState func_8001E66C_StructState__func_8001E66C
-#define func_8001E768 func_8001E768__func_8001E66C
-#define func_8001E87C_Struct func_8001E87C_Struct__func_8001E66C
-#define func_8001E87C_Sub func_8001E87C_Sub__func_8001E66C
-#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E66C
-struct func_8001E66C_StructState {
+#undef fadeHold
+#define D_801BBBF0 D_801BBBF0__fadeOutStep
+#define fadeInit_StructState fadeInit_StructState__fadeOutStep
+#define fadeOutStep_StructState fadeOutStep_StructState__fadeOutStep
+#define fadeHold fadeHold__fadeOutStep
+#define fadeInStep_Struct fadeInStep_Struct__fadeOutStep
+#define fadeInStep_Sub fadeInStep_Sub__fadeOutStep
+#define fadeEndHold_Struct fadeEndHold_Struct__fadeOutStep
+struct fadeOutStep_StructState {
     u8 pad[0x154];
     u16 unk154;
     u8 pad2[2];
@@ -2354,15 +2354,15 @@ struct func_8001E66C_StructState {
     u8 pad3[3];
     u8 unk15D;
 };
-#define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
-struct func_8001EA48_Struct {
+#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
+struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct func_8001EA48_Struct D_801BBBF0;
-typedef struct func_8001E4C0_StructState {
+extern struct fadeEndHold_Struct D_801BBBF0;
+typedef struct fadeInit_StructState {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2375,26 +2375,26 @@ typedef struct func_8001E4C0_StructState {
     u8 pad15F;
     s32 unk160;
     u8 unk164;
-} func_8001E4C0_StructState;
-struct func_8001E87C_Sub {
+} fadeInit_StructState;
+struct fadeInStep_Sub {
     u8 pad[0xB];
     s8 unkB;
     u8 pad2[4];
     s16 unk10;
 };
-struct func_8001E87C_Struct {
+struct fadeInStep_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_8001E87C_Sub *unk30;
+    struct fadeInStep_Sub *unk30;
 };
-extern void func_8001E768(void *, struct func_8001E87C_Struct **);
+extern void fadeHold(void *, struct fadeInStep_Struct **);
 
-#define STATE (*(func_8001E4C0_StructState *)&D_801BBBF0)
+#define STATE (*(fadeInit_StructState *)&D_801BBBF0)
 
-void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
+void fadeOutStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     s32 temp_a0;
-    struct func_8001E87C_Sub *temp_v1;
+    struct fadeInStep_Sub *temp_v1;
 
     gobjCollectDobjs(arg0);
     temp_v1 = (*arg1)->unk30;
@@ -2412,25 +2412,25 @@ void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
         STATE.unk158 = 0;
         STATE.unk15D &= 0xF;
         STATE.unk15D |= 0x80;
-        gobjSetMidProc(arg0, func_8001E768);
+        gobjSetMidProc(arg0, fadeHold);
     }
 }
 #undef STATE
 #undef D_801BBBF0
-#undef func_8001E4C0_StructState
-#undef func_8001E66C_StructState
-#undef func_8001E768
-#undef func_8001E87C_Struct
-#undef func_8001E87C_Sub
-#undef func_8001EA48_Struct
-#define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
-#define func_8001E768 func_8001E768__merge_frozen
+#undef fadeInit_StructState
+#undef fadeOutStep_StructState
+#undef fadeHold
+#undef fadeInStep_Struct
+#undef fadeInStep_Sub
+#undef fadeEndHold_Struct
+#define STATE (*(struct fadeOutStep_StructState *)&D_801BBBF0)
+#define fadeHold fadeHold__merge_frozen
 
 extern s16 D_80089354;
-void func_8001E830(s32 arg0, s32 arg1);
+void fadeOutFinish(s32 arg0, s32 arg1);
 
 
-struct func_8001E768_Struct {
+struct fadeHold_Struct {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2439,9 +2439,9 @@ struct func_8001E768_Struct {
     u8 unk15D;
 };
 
-#define func_8001E768_Struct func_8001E768_Struct__func_8001E768
+#define fadeHold_Struct fadeHold_Struct__fadeHold
 
-struct func_8001E768_Struct {
+struct fadeHold_Struct {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2450,37 +2450,37 @@ struct func_8001E768_Struct {
     u8 unk15D;
 };
 
-#undef func_8001E768
-#undef func_8001E768_Struct
-#define D_801BBBF0 D_801BBBF0__func_8001E768_80f59cb6
-#define func_8001E768_Struct func_8001E768_Struct__func_8001E768_80f59cb6
-#define func_8001E87C func_8001E87C__func_8001E768_80f59cb6
-#define func_8001E87C_Struct func_8001E87C_Struct__func_8001E768_80f59cb6
-#define func_8001E87C_Sub func_8001E87C_Sub__func_8001E768_80f59cb6
-#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E768_80f59cb6
-struct func_8001EA48_Struct {
+#undef fadeHold
+#undef fadeHold_Struct
+#define D_801BBBF0 D_801BBBF0__fadeHold_80f59cb6
+#define fadeHold_Struct fadeHold_Struct__fadeHold_80f59cb6
+#define fadeInStep fadeInStep__fadeHold_80f59cb6
+#define fadeInStep_Struct fadeInStep_Struct__fadeHold_80f59cb6
+#define fadeInStep_Sub fadeInStep_Sub__fadeHold_80f59cb6
+#define fadeEndHold_Struct fadeEndHold_Struct__fadeHold_80f59cb6
+struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
     u8 unk15D;
 };
-extern struct func_8001EA48_Struct D_801BBBF0;
-struct func_8001E87C_Sub {
+extern struct fadeEndHold_Struct D_801BBBF0;
+struct fadeInStep_Sub {
     u8 pad[0xB];
     s8 unkB;
     u8 pad2[4];
     s16 unk10;
 };
-struct func_8001E87C_Struct {
+struct fadeInStep_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_8001E87C_Sub *unk30;
+    struct fadeInStep_Sub *unk30;
 };
 
-void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
+void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1);
 
-struct func_8001E768_Struct {
+struct fadeHold_Struct {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2489,42 +2489,42 @@ struct func_8001E768_Struct {
     u8 unk15D;
 };
 
-void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1) {
-    if ((((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D & 0xF) == 1) {
+void fadeHold(void *arg0, struct fadeInStep_Struct **arg1) {
+    if ((((struct fadeHold_Struct *)&D_801BBBF0)->unk15D & 0xF) == 1) {
         D_80089354 = 2;
-        gobjSetMidProc(arg0, func_8001E830);
+        gobjSetMidProc(arg0, fadeOutFinish);
         return;
     }
-    if (((struct func_8001E768_Struct *)&D_801BBBF0)->unk156 != 0) {
-        if (++((struct func_8001E768_Struct *)&D_801BBBF0)->unk158 >= (s32)((struct func_8001E768_Struct *)&D_801BBBF0)->unk156) {
+    if (((struct fadeHold_Struct *)&D_801BBBF0)->unk156 != 0) {
+        if (++((struct fadeHold_Struct *)&D_801BBBF0)->unk158 >= (s32)((struct fadeHold_Struct *)&D_801BBBF0)->unk156) {
             gobjCollectDobjs((s32)arg0);
             (*arg1)->unk30->unk10 = 0x1002;
-            ((struct func_8001E768_Struct *)&D_801BBBF0)->unk158 = ((struct func_8001E768_Struct *)&D_801BBBF0)->unk154;
-            ((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D &= 0xF;
-            ((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D |= 0xA0;
-            gobjSetMidProc(arg0, func_8001E87C);
+            ((struct fadeHold_Struct *)&D_801BBBF0)->unk158 = ((struct fadeHold_Struct *)&D_801BBBF0)->unk154;
+            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D &= 0xF;
+            ((struct fadeHold_Struct *)&D_801BBBF0)->unk15D |= 0xA0;
+            gobjSetMidProc(arg0, fadeInStep);
         }
     }
 }
 #undef D_801BBBF0
-#undef func_8001E768_Struct
-#undef func_8001E87C
-#undef func_8001E87C_Struct
-#undef func_8001E87C_Sub
-#undef func_8001EA48_Struct
-#define func_8001E768 func_8001E768__merge_frozen
-#define func_8001E768_Struct func_8001E768_Struct__func_8001E768
-#undef func_8001E768_Struct
+#undef fadeHold_Struct
+#undef fadeInStep
+#undef fadeInStep_Struct
+#undef fadeInStep_Sub
+#undef fadeEndHold_Struct
+#define fadeHold fadeHold__merge_frozen
+#define fadeHold_Struct fadeHold_Struct__fadeHold
+#undef fadeHold_Struct
 
 
 extern void gobjDestroy();
 extern s32 camera_delete(s32);
 extern s32 D_801BBD50;
 
-#define D_801BBBF0 D_801BBBF0__func_8001E830
-#define func_8001E4C0_StructState func_8001E4C0_StructState__func_8001E830
-#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E830
-typedef struct func_8001E4C0_StructState {
+#define D_801BBBF0 D_801BBBF0__fadeOutFinish
+#define fadeInit_StructState fadeInit_StructState__fadeOutFinish
+#define fadeEndHold_Struct fadeEndHold_Struct__fadeOutFinish
+typedef struct fadeInit_StructState {
     u8 pad[0x154];
     u16 unk154;
     u16 unk156;
@@ -2537,8 +2537,8 @@ typedef struct func_8001E4C0_StructState {
     u8 pad15F;
     s32 unk160;
     u8 unk164;
-} func_8001E4C0_StructState;
-struct func_8001EA48_Struct {
+} fadeInit_StructState;
+struct fadeEndHold_Struct {
     u8 pad[0x156];
     s16 unk156;
     u8 pad2[0x15D - 0x158];
@@ -2546,25 +2546,25 @@ struct func_8001EA48_Struct {
 };
 
 
-extern struct func_8001EA48_Struct D_801BBBF0;
+extern struct fadeEndHold_Struct D_801BBBF0;
 
-void func_8001E830(s32 arg0, s32 arg1) {
+void fadeOutFinish(s32 arg0, s32 arg1) {
     D_80089354 = 2;
-    ((func_8001E4C0_StructState *)&D_801BBBF0)->unk15D = 0;
-    ((func_8001E4C0_StructState *)&D_801BBBF0)->unk164 = 0;
+    ((fadeInit_StructState *)&D_801BBBF0)->unk15D = 0;
+    ((fadeInit_StructState *)&D_801BBBF0)->unk164 = 0;
     gobjDestroy(arg0);
     D_801BBD50 = 0;
     camera_delete(4);
 }
 #undef D_801BBBF0
-#undef func_8001E4C0_StructState
-#undef func_8001EA48_Struct
+#undef fadeInit_StructState
+#undef fadeEndHold_Struct
 
 
 
 
 
-void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1) {
+void fadeInStep(s32 arg0, struct fadeInStep_Struct **arg1) {
     s32 var_v0;
 
     *(u16 *) ((u8 *) &D_801BBBF0 + 0x158) = (u16) (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) - 1);
@@ -2635,14 +2635,14 @@ void func_8001E978(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 a
 
 
 
-void func_8001EA48(void) {
+void fadeEndHold(void) {
     if ((D_801BBBF0.unk15D & 0x70) == 0x80) {
         D_801BBBF0.unk156 = 1;
     }
 }
 
 
-void func_8001EA74(void) {
+void fadeEndHoldNow(void) {
     if ((D_801BBBF0.unk15D & 0x70) == 0x80) {
         D_801BBBF0.unk156 = 1;
         *(s16 *)&D_801BBBF0.pad[0x154] = 1;
@@ -2650,7 +2650,7 @@ void func_8001EA74(void) {
 }
 
 
-struct func_8001EAA4_Struct {
+struct fadeReset_Struct {
     u8 pad[0x154];
     s16 unk154;
     s16 unk156;
@@ -2661,15 +2661,15 @@ struct func_8001EAA4_Struct {
     s32 unk160;
 };
 
-void func_8001EAA4(void) {
-    ((struct func_8001EAA4_Struct *)&D_801BBBF0)->unk160 = 0;
-    ((struct func_8001EAA4_Struct *)&D_801BBBF0)->unk15D = 0;
-    ((struct func_8001EAA4_Struct *)&D_801BBBF0)->unk156 = 0;
-    ((struct func_8001EAA4_Struct *)&D_801BBBF0)->unk154 = 0;
-    ((struct func_8001EAA4_Struct *)&D_801BBBF0)->unk158 = 0;
+void fadeReset(void) {
+    ((struct fadeReset_Struct *)&D_801BBBF0)->unk160 = 0;
+    ((struct fadeReset_Struct *)&D_801BBBF0)->unk15D = 0;
+    ((struct fadeReset_Struct *)&D_801BBBF0)->unk156 = 0;
+    ((struct fadeReset_Struct *)&D_801BBBF0)->unk154 = 0;
+    ((struct fadeReset_Struct *)&D_801BBBF0)->unk158 = 0;
 }
 
 
-#undef func_8001C0B0
+#undef msgBlitGlyph
 
-#undef func_8001E768
+#undef fadeHold

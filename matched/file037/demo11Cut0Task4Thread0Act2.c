@@ -1,7 +1,7 @@
 #include "context.h"
 extern u8 D_801DAB14[];
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern void func_801C0D04(s32 arg0, s32 arg1);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern void demoTimerStart(s32 arg0, s32 arg1);
 
 struct demo11Cut0Task4Thread0Act2_Node {
     u8 pad0[0x8];
@@ -36,8 +36,8 @@ s32 demo11Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         (*(struct demo11Cut0Task4Thread0Act2_Node **)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         (*(struct demo11Cut0Task4Thread0Act2_Node **)D_801DAB14)->unk8->unk24->unk2C->unkC = -60.0f;
         (*(struct demo11Cut0Task4Thread0Act2_Node **)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x01680040, 0, 0x1100, 1.0f);
-        func_801C0D04(4, 0);
+        demoMotionSet(0, 0x01680040, 0, 0x1100, 1.0f);
+        demoTimerStart(4, 0);
         return 3;
     }
     return 2;

@@ -17,13 +17,13 @@ extern u8 D_801E89C0;
 extern u8 D_801E89C4;
 extern u8 D_801E89C8;
 extern u8 D_801E89CC;
-extern s32 func_801C7DE8(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 demoScriptSpriteCreate(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 #define PLACE(id, x, y, z, rx, ry, rz, w, h, kind) do { \
-    func_801C7DE8(&(id), x, y, z, rx, ry, rz, w, h, 0, kind); \
+    demoScriptSpriteCreate(&(id), x, y, z, rx, ry, rz, w, h, 0, kind); \
 } while (0)
 
-#define PLACE_START(id) func_801C7DE8(&(id), -62.0f, 72.0f, -45.0f, 90.f, 26.f, 90.f, 4.f, 2.f, 0, 0)
+#define PLACE_START(id) demoScriptSpriteCreate(&(id), -62.0f, 72.0f, -45.0f, 90.f, 26.f, 90.f, 4.f, 2.f, 0, 0)
 s32 demo14Cut0Task3Thread8Act2(s32 arg0, s32 arg1)
 {
     PLACE_START(D_801E8990);

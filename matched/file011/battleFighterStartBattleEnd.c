@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 D_801BBCCC;
-extern u8 func_80386420[];
+extern u8 fxPoolType20Step[];
 extern void func_80011198(s32 arg0, void *arg1);
 extern void battleFighterBattleEndPose();
 void battleFighterBattleEndWait(s32 arg0, s32 arg1);
@@ -31,11 +31,11 @@ void battleFighterStartBattleEnd(s32 arg0, s32 arg1) {
     if (((u32) (var_v1->unk30 << 0xB) >> 0x1E) != 0) {
         func_802237B0(arg0, 1);
         if ((u32) (var_v1->unk30 << 0xB) >> 0x1E == 2) {
-            sp18->unk7C = (void *) (func_80386420 + 0x60);
+            sp18->unk7C = (void *) (fxPoolType20Step + 0x60);
         } else if ((u32) (var_v1->unk30 << 0xB) >> 0x1E == 3) {
-            sp18->unk7C = (void *) (func_80386420 + 0x50);
+            sp18->unk7C = (void *) (fxPoolType20Step + 0x50);
         } else {
-            sp18->unk7C = (void *) (func_80386420 + 0x30);
+            sp18->unk7C = (void *) (fxPoolType20Step + 0x30);
         }
         sp18->unk80 = 2;
         gobjSetMidProc(arg0, (void *) battleFighterBattleEndWait);

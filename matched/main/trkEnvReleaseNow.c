@@ -9,7 +9,7 @@ struct trkEnvReleaseNow_Struct {
     u16 unk4C;
 };
 
-extern s32 func_80023D04(void);
+extern s32 trkSetVolume(void);
 
 /* GGA: trkEnvReleaseNow */
 void trkEnvReleaseNow(void) {
@@ -17,5 +17,5 @@ void trkEnvReleaseNow(void) {
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk49 = 3;
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4A = 0;
     ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4C = 1;
-    func_80023D04();
+    trkSetVolume();
 }

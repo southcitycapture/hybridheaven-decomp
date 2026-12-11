@@ -15,20 +15,20 @@ s32 demo14Cut0Task4Thread0Act24(s32 arg0, s32 arg1) {
     }
     return 0x18;
 case0:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x0348007B, 0, 0, 3.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x0348007B, 0, 0, 3.0f);
         D_801E83B4 = 1;
     }
     goto done;
 case1:
-    if (func_801CE284() != 0) {
-        func_801CC4D8(0, 0x03480045, 0, 0, 5.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoMotionBlend(0, 0x03480045, 0, 0, 5.0f);
         D_801E83B4 = 2;
     }
     goto done;
 case2:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x03480045, 0, 0, 3.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x03480045, 0, 0, 3.0f);
         return 0x19;
     }
 done:

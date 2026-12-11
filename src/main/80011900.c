@@ -1,22 +1,22 @@
 #include "common.h"
 
 
-struct func_80011900_Inner {
+struct dobjScreenRectInit_Inner {
     u8 pad[0x34];
     f32 unk34;
     f32 unk38;
 };
 
-struct func_80011900_Struct {
+struct dobjScreenRectInit_Struct {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0x30 - 0x23];
-    struct func_80011900_Inner *unk30;
+    struct dobjScreenRectInit_Inner *unk30;
 };
 
 extern void func_800317D0(s32, void *, s32, void *);
 
-void func_80011900(struct func_80011900_Struct *arg0, s32 arg1) {
+void dobjScreenRectInit(struct dobjScreenRectInit_Struct *arg0, s32 arg1) {
     arg0->unk22 = 1;
     func_800317D0(arg1, arg0->unk30, 0x3C, arg0);
     arg0->unk30->unk34 = 1.0f;
@@ -27,25 +27,25 @@ void func_80011900(struct func_80011900_Struct *arg0, s32 arg1) {
 typedef struct {
     u32 w0;
     u32 w1;
-} func_80011958_Gfx;
+} dobjScreenRectDraw_Gfx;
 
 typedef struct {
     u32 r : 8;
     u32 g : 8;
     u32 b : 8;
     u32 a : 8;
-} func_80011958_Col;
+} dobjScreenRectDraw_Col;
 
 typedef struct {
     s16 x;          /* 0x00 */
     s16 y;          /* 0x02 */
     s16 w;          /* 0x04 */
     s16 h;          /* 0x06 */
-    func_80011958_Col prim; /* 0x08 */
-    func_80011958_Col env;  /* 0x0C */
+    dobjScreenRectDraw_Col prim; /* 0x08 */
+    dobjScreenRectDraw_Col env;  /* 0x0C */
     u16 flags;      /* 0x10 */
     u16 border;     /* 0x12 */
-    func_80011958_Col bcol; /* 0x14 */
+    dobjScreenRectDraw_Col bcol; /* 0x14 */
     u16 tex0a;      /* 0x18 */
     s32 tex0b;      /* 0x1C */
     u16 tex1a;      /* 0x20 */
@@ -57,18 +57,18 @@ typedef struct {
     s32 unk30;      /* 0x30 */
     f32 sx;         /* 0x34 */
     f32 sy;         /* 0x38 */
-} func_80011958_Sprite;
+} dobjScreenRectDraw_Sprite;
 
 typedef struct {
     u8 pad[0x30];
-    func_80011958_Sprite *unk30;
-} func_80011958_Arg;
+    dobjScreenRectDraw_Sprite *unk30;
+} dobjScreenRectDraw_Arg;
 
 extern s32 mainIsHiRes(void);
 extern s32 resSegToAddr(u16, s32);
 extern u8 D_80043790[];
 extern u8 D_800437E0[];
-extern func_80011958_Gfx *D_8008D5BC;
+extern dobjScreenRectDraw_Gfx *D_8008D5BC;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -76,14 +76,14 @@ extern func_80011958_Gfx *D_8008D5BC;
 
 #define GW(pkt, a, b) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (a); \
         _g->w1 = (b); \
     }
 
 #define FILLRECT(pkt, ulx, uly, lrx, lry) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (_SHIFTL(0xF6, 24, 8) | _SHIFTL(MAX(lrx, 0), 14, 10) | _SHIFTL(MAX(lry, 0), 2, 10)); \
         _g->w1 = (_SHIFTL(MAX(ulx, 0), 14, 10) | _SHIFTL(MAX(uly, 0), 2, 10)); \
     }
@@ -148,7 +148,7 @@ extern func_80011958_Gfx *D_8008D5BC;
 
 #define SCISTEXRECT(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); \
         _g->w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); \
         GW(pkt, _SHIFTL(0xE1, 24, 8), \
@@ -168,16 +168,16 @@ extern func_80011958_Gfx *D_8008D5BC;
 
 #define RGBA(c) (_SHIFTL((c).r, 24, 8) | _SHIFTL((c).g, 16, 8) | _SHIFTL((c).b, 8, 8) | _SHIFTL((c).a, 0, 8))
 
-#define D_8008D5BC D_8008D5BC__func_80011958
-#define func_80011958_Arg func_80011958_Arg__func_80011958
-#define func_80011958_Col func_80011958_Col__func_80011958
-#define func_80011958_Gfx func_80011958_Gfx__func_80011958
-#define func_80011958_Sprite func_80011958_Sprite__func_80011958
+#define D_8008D5BC D_8008D5BC__dobjScreenRectDraw
+#define dobjScreenRectDraw_Arg dobjScreenRectDraw_Arg__dobjScreenRectDraw
+#define dobjScreenRectDraw_Col dobjScreenRectDraw_Col__dobjScreenRectDraw
+#define dobjScreenRectDraw_Gfx dobjScreenRectDraw_Gfx__dobjScreenRectDraw
+#define dobjScreenRectDraw_Sprite dobjScreenRectDraw_Sprite__dobjScreenRectDraw
 typedef struct {
     u32 w0;
     u32 w1;
-} func_80011958_Gfx;
-extern func_80011958_Gfx *D_8008D5BC;
+} dobjScreenRectDraw_Gfx;
+extern dobjScreenRectDraw_Gfx *D_8008D5BC;
 
 
 typedef struct {
@@ -185,18 +185,18 @@ typedef struct {
     u32 g : 8;
     u32 b : 8;
     u32 a : 8;
-} func_80011958_Col;
+} dobjScreenRectDraw_Col;
 
 typedef struct {
     s16 x;          /* 0x00 */
     s16 y;          /* 0x02 */
     s16 w;          /* 0x04 */
     s16 h;          /* 0x06 */
-    func_80011958_Col prim; /* 0x08 */
-    func_80011958_Col env;  /* 0x0C */
+    dobjScreenRectDraw_Col prim; /* 0x08 */
+    dobjScreenRectDraw_Col env;  /* 0x0C */
     u16 flags;      /* 0x10 */
     u16 border;     /* 0x12 */
-    func_80011958_Col bcol; /* 0x14 */
+    dobjScreenRectDraw_Col bcol; /* 0x14 */
     u16 tex0a;      /* 0x18 */
     s32 tex0b;      /* 0x1C */
     u16 tex1a;      /* 0x20 */
@@ -208,12 +208,12 @@ typedef struct {
     s32 unk30;      /* 0x30 */
     f32 sx;         /* 0x34 */
     f32 sy;         /* 0x38 */
-} func_80011958_Sprite;
+} dobjScreenRectDraw_Sprite;
 
 typedef struct {
     u8 pad[0x30];
-    func_80011958_Sprite *unk30;
-} func_80011958_Arg;
+    dobjScreenRectDraw_Sprite *unk30;
+} dobjScreenRectDraw_Arg;
 
 
 #define F958__SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -222,14 +222,14 @@ typedef struct {
 
 #define F958_GW(pkt, a, b) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (a); \
         _g->w1 = (b); \
     }
 
 #define F958_FILLRECT(pkt, ulx, uly, lrx, lry) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (F958__SHIFTL(0xF6, 24, 8) | F958__SHIFTL(F958_MAX(lrx, 0), 14, 10) | F958__SHIFTL(F958_MAX(lry, 0), 2, 10)); \
         _g->w1 = (F958__SHIFTL(F958_MAX(ulx, 0), 14, 10) | F958__SHIFTL(F958_MAX(uly, 0), 2, 10)); \
     }
@@ -294,7 +294,7 @@ typedef struct {
 
 #define F958_SCISTEXRECT(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
     { \
-        func_80011958_Gfx *_g = (func_80011958_Gfx *)(pkt); \
+        dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(pkt); \
         _g->w0 = (F958__SHIFTL(0xE4, 24, 8) | F958__SHIFTL(F958_MAX((s16)(xh), 0), 12, 12) | F958__SHIFTL(F958_MAX((s16)(yh), 0), 0, 12)); \
         _g->w1 = (F958__SHIFTL((tile), 24, 3) | F958__SHIFTL(F958_MAX((s16)(xl), 0), 12, 12) | F958__SHIFTL(F958_MAX((s16)(yl), 0), 0, 12)); \
         F958_GW(pkt, F958__SHIFTL(0xE1, 24, 8), \
@@ -314,8 +314,8 @@ typedef struct {
 
 #define F958_RGBA(c) (F958__SHIFTL((c).r, 24, 8) | F958__SHIFTL((c).g, 16, 8) | F958__SHIFTL((c).b, 8, 8) | F958__SHIFTL((c).a, 0, 8))
 
-void func_80011958(func_80011958_Arg *arg0) {
-    func_80011958_Sprite spr;
+void dobjScreenRectDraw(dobjScreenRectDraw_Arg *arg0) {
+    dobjScreenRectDraw_Sprite spr;
     s16 x0;
     s16 y0;
     s16 x1;
@@ -497,13 +497,13 @@ void func_80011958(func_80011958_Arg *arg0) {
 #undef F958_MASKS
 #undef F958_RGBA
 #undef D_8008D5BC
-#undef func_80011958_Arg
-#undef func_80011958_Col
-#undef func_80011958_Gfx
-#undef func_80011958_Sprite
+#undef dobjScreenRectDraw_Arg
+#undef dobjScreenRectDraw_Col
+#undef dobjScreenRectDraw_Gfx
+#undef dobjScreenRectDraw_Sprite
 
 
-struct func_80013730_Struct1 {
+struct dobjTileMapInit_Struct1 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -526,14 +526,14 @@ struct func_80013730_Struct1 {
     s32 unk2C;
 };
 
-struct func_80013730_Struct0 {
+struct dobjTileMapInit_Struct0 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x9];
-    struct func_80013730_Struct1 *unk2C;
+    struct dobjTileMapInit_Struct1 *unk2C;
 };
 
-struct func_80013730_Struct2 {
+struct dobjTileMapInit_Struct2 {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -548,7 +548,7 @@ struct func_80013730_Struct2 {
     s32 unk18;
 };
 
-void func_80013730(struct func_80013730_Struct0 *arg0, struct func_80013730_Struct2 *arg1) {
+void dobjTileMapInit(struct dobjTileMapInit_Struct0 *arg0, struct dobjTileMapInit_Struct2 *arg1) {
     arg0->unk22 = 1;
     arg0->unk2C->unk0 = (f32) arg1->unk0;
     arg0->unk2C->unk4 = (f32) arg1->unk2;
@@ -572,14 +572,14 @@ void func_80013730(struct func_80013730_Struct0 *arg0, struct func_80013730_Stru
     arg0->unk2C->unk2C = arg1->unk18;
 }
 
-#define func_80011958_Gfx func_80011958_Gfx__func_80013828
-#define func_80013730_Struct0 func_80013730_Struct0__func_80013828
-#define func_80013730_Struct1 func_80013730_Struct1__func_80013828
+#define dobjScreenRectDraw_Gfx dobjScreenRectDraw_Gfx__dobjTileMapDraw
+#define dobjTileMapInit_Struct0 dobjTileMapInit_Struct0__dobjTileMapDraw
+#define dobjTileMapInit_Struct1 dobjTileMapInit_Struct1__dobjTileMapDraw
 typedef struct {
     u32 w0;
     u32 w1;
-} func_80011958_Gfx;
-struct func_80013730_Struct1 {
+} dobjScreenRectDraw_Gfx;
+struct dobjTileMapInit_Struct1 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -601,11 +601,11 @@ struct func_80013730_Struct1 {
     s32 unk28;
     s32 unk2C;
 };
-struct func_80013730_Struct0 {
+struct dobjTileMapInit_Struct0 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x9];
-    struct func_80013730_Struct1 *unk2C;
+    struct dobjTileMapInit_Struct1 *unk2C;
 };
 
 
@@ -615,16 +615,16 @@ typedef struct {
     s16 y0;
     s16 x1;
     s16 y1;
-} func_80013828_Clip;
+} dobjTileMapDraw_Clip;
 
-extern func_80013828_Clip D_800892B0;
+extern dobjTileMapDraw_Clip D_800892B0;
 extern u8 D_80043830[];
 extern u8 D_80043848[];
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 
 #define GP D_8008D5BC
 
-void func_80013828(struct func_80013730_Struct0 *arg0) {
+void dobjTileMapDraw(struct dobjTileMapInit_Struct0 *arg0) {
     s32 dsdx;
     s32 dtdy;
     s16 xoff;
@@ -648,21 +648,21 @@ void func_80013828(struct func_80013730_Struct0 *arg0) {
     s32 s;
     s32 t;
 
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xDB06000C); _g->w1 = (func_80005204(arg0->unk2C->unk1E) + 0x80000000); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xDB06000C); _g->w1 = (resFileAddr(arg0->unk2C->unk1E) + 0x80000000); };
     if (arg0->unk2C->unk1B == 0xFF) {
-        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xDE000000); _g->w1 = ((u32)D_80043830); };
+        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xDE000000); _g->w1 = ((u32)D_80043830); };
     } else {
-        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xDE000000); _g->w1 = ((u32)D_80043848); };
-        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xFA000000); _g->w1 = (((u32)(((u32)(arg0->unk2C->unk18) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(arg0->unk2C->unk19) & ((0x01 << (8)) - 1)) << (16))) |
+        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xDE000000); _g->w1 = ((u32)D_80043848); };
+        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xFA000000); _g->w1 = (((u32)(((u32)(arg0->unk2C->unk18) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(arg0->unk2C->unk19) & ((0x01 << (8)) - 1)) << (16))) |
                ((u32)(((u32)(arg0->unk2C->unk1A) & ((0x01 << (8)) - 1)) << (8))) | ((u32)(((u32)(arg0->unk2C->unk1B) & ((0x01 << (8)) - 1)) << (0)))); };
     }
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk2C)); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE8000000); _g->w1 = (0); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(256) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xF0000000); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(255) & ((0x01 << (10)) - 1)) << (14)))); };
-    { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk2C)); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE8000000); _g->w1 = (0); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(256) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xF0000000); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(255) & ((0x01 << (10)) - 1)) << (14)))); };
+    { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
 
     xs = arg0->unk2C->unk0;
     x = arg0->unk2C->unk4;
@@ -716,23 +716,23 @@ void func_80013828(struct func_80013730_Struct0 *arg0) {
                 switch (arg0->unk2C->unk1C & 3) {
                     case 1:
                         j = i;
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk28 + ((tile & 0x3FF) << 9))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF3) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(((255) < (0x7FF) ? (255) : (0x7FF))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0x400) & ((0x01 << (12)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(2) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(tile >> 12) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF2) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk28 + ((tile & 0x3FF) << 9))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF3) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(((255) < (0x7FF) ? (255) : (0x7FF))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0x400) & ((0x01 << (12)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(0) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(2) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(tile >> 12) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF2) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (0)))); };
                         break;
                     case 2:
                         j = i;
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk28 + ((tile & 0x3FF) << 10))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF3) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(((511) < (0x7FF) ? (511) : (0x7FF))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0x200) & ((0x01 << (12)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(4) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
-                        { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF2) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xFD) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)((1) - 1) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = ((u32)(arg0->unk2C->unk28 + ((tile & 0x3FF) << 10))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(2) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE6000000); _g->w1 = (0); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF3) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(7) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(((511) < (0x7FF) ? (511) : (0x7FF))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0x200) & ((0x01 << (12)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (0xE7000000); _g->w1 = (0); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF5) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(2) & ((0x01 << (3)) - 1)) << (21))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (19))) | ((u32)(((u32)(4) & ((0x01 << (9)) - 1)) << (9))) | ((u32)(((u32)(0) & ((0x01 << (9)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (20))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (18))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (14))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (10))) | ((u32)(((u32)(1) & ((0x01 << (2)) - 1)) << (8))) | ((u32)(((u32)(7) & ((0x01 << (4)) - 1)) << (4))) | ((u32)(((u32)(0) & ((0x01 << (4)) - 1)) << (0)))); };
+                        { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF2) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(0) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)(0) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)(31 << 2) & ((0x01 << (12)) - 1)) << (0)))); };
                         break;
                     default:
                         j = i;
@@ -759,9 +759,9 @@ void func_80013828(struct func_80013730_Struct0 *arg0) {
                                 t = 0;
                             }
                             if (mainIsHiRes()) {
-                                { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE4) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)((((s16)((x + 32) << 3)) > (0) ? ((s16)((x + 32) << 3)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)((y + 32) << 3)) > (0) ? ((s16)((y + 32) << 3)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)((0)) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)((((s16)(x << 3)) > (0) ? ((s16)(x << 3)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)(y << 3)) > (0) ? ((s16)(y << 3)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)(((s) - (((s16)(x << 3) < 0) ? (((s16)(dsdx / 2) < 0) ? ((((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) > (0) ? ((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) : (0))) : ((((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) < (0) ? ((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)(((t) - (((y << 3) < 0) ? (((s16)(dtdy / 2) < 0) ? ((((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) > (0) ? ((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) : (0))) : ((((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) < (0) ? ((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (0))))); }; { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)((dsdx / 2)) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)((dtdy / 2)) & ((0x01 << (16)) - 1)) << (0))))); }; };
+                                { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE4) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)((((s16)((x + 32) << 3)) > (0) ? ((s16)((x + 32) << 3)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)((y + 32) << 3)) > (0) ? ((s16)((y + 32) << 3)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)((0)) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)((((s16)(x << 3)) > (0) ? ((s16)(x << 3)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)(y << 3)) > (0) ? ((s16)(y << 3)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)(((s) - (((s16)(x << 3) < 0) ? (((s16)(dsdx / 2) < 0) ? ((((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) > (0) ? ((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) : (0))) : ((((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) < (0) ? ((((s16)(x << 3) * (s16)(dsdx / 2)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)(((t) - (((y << 3) < 0) ? (((s16)(dtdy / 2) < 0) ? ((((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) > (0) ? ((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) : (0))) : ((((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) < (0) ? ((((s16)(y << 3) * (s16)(dtdy / 2)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (0))))); }; { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)((dsdx / 2)) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)((dtdy / 2)) & ((0x01 << (16)) - 1)) << (0))))); }; };
                             } else {
-                                { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE4) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)((((s16)((x + 32) << 2)) > (0) ? ((s16)((x + 32) << 2)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)((y + 32) << 2)) > (0) ? ((s16)((y + 32) << 2)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)((0)) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)((((s16)(x << 2)) > (0) ? ((s16)(x << 2)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)(y << 2)) > (0) ? ((s16)(y << 2)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)(((s) - (((s16)(x << 2) < 0) ? (((s16)(dsdx) < 0) ? ((((((s16)(x << 2) * (s16)(dsdx)) >> 7)) > (0) ? ((((s16)(x << 2) * (s16)(dsdx)) >> 7)) : (0))) : ((((((s16)(x << 2) * (s16)(dsdx)) >> 7)) < (0) ? ((((s16)(x << 2) * (s16)(dsdx)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)(((t) - (((y << 2) < 0) ? (((s16)(dtdy) < 0) ? ((((((s16)(y << 2) * (s16)(dtdy)) >> 7)) > (0) ? ((((s16)(y << 2) * (s16)(dtdy)) >> 7)) : (0))) : ((((((s16)(y << 2) * (s16)(dtdy)) >> 7)) < (0) ? ((((s16)(y << 2) * (s16)(dtdy)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (0))))); }; { func_80011958_Gfx *_g = (func_80011958_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)((dsdx)) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)((dtdy)) & ((0x01 << (16)) - 1)) << (0))))); }; };
+                                { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE4) & ((0x01 << (8)) - 1)) << (24))) | ((u32)(((u32)((((s16)((x + 32) << 2)) > (0) ? ((s16)((x + 32) << 2)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)((y + 32) << 2)) > (0) ? ((s16)((y + 32) << 2)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); _g->w1 = (((u32)(((u32)((0)) & ((0x01 << (3)) - 1)) << (24))) | ((u32)(((u32)((((s16)(x << 2)) > (0) ? ((s16)(x << 2)) : (0))) & ((0x01 << (12)) - 1)) << (12))) | ((u32)(((u32)((((s16)(y << 2)) > (0) ? ((s16)(y << 2)) : (0))) & ((0x01 << (12)) - 1)) << (0)))); { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xE1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)(((s) - (((s16)(x << 2) < 0) ? (((s16)(dsdx) < 0) ? ((((((s16)(x << 2) * (s16)(dsdx)) >> 7)) > (0) ? ((((s16)(x << 2) * (s16)(dsdx)) >> 7)) : (0))) : ((((((s16)(x << 2) * (s16)(dsdx)) >> 7)) < (0) ? ((((s16)(x << 2) * (s16)(dsdx)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)(((t) - (((y << 2) < 0) ? (((s16)(dtdy) < 0) ? ((((((s16)(y << 2) * (s16)(dtdy)) >> 7)) > (0) ? ((((s16)(y << 2) * (s16)(dtdy)) >> 7)) : (0))) : ((((((s16)(y << 2) * (s16)(dtdy)) >> 7)) < (0) ? ((((s16)(y << 2) * (s16)(dtdy)) >> 7)) : (0)))) : 0))) & ((0x01 << (16)) - 1)) << (0))))); }; { dobjScreenRectDraw_Gfx *_g = (dobjScreenRectDraw_Gfx *)(GP++); _g->w0 = (((u32)(((u32)(0xF1) & ((0x01 << (8)) - 1)) << (24)))); _g->w1 = ((((u32)(((u32)((dsdx)) & ((0x01 << (16)) - 1)) << (16))) | ((u32)(((u32)((dtdy)) & ((0x01 << (16)) - 1)) << (0))))); }; };
                             }
                         }
                         x += 32;
@@ -777,7 +777,7 @@ void func_80013828(struct func_80013730_Struct0 *arg0) {
         }
     }
 }
-#undef func_80011958_Gfx
-#undef func_80013730_Struct0
-#undef func_80013730_Struct1
+#undef dobjScreenRectDraw_Gfx
+#undef dobjTileMapInit_Struct0
+#undef dobjTileMapInit_Struct1
 

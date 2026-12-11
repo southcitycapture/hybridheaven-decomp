@@ -35,7 +35,7 @@ void battleMgrWinWait(struct battleMgrWaitStepD_Struct *arg0, s32 arg1);
 void battleMgrWaitLoss(s32 arg0, s32 arg1);
 void battleSeriesLossStart(s32 arg0, s32 arg1);
 extern void hudGaugeStopAlarm();
-extern void func_802329F8();
+extern void battleAwardStatBonus();
 extern u8 D_802176D0[];
 extern u8 battleVsResultMenu[];
 
@@ -43,7 +43,7 @@ void battleMgrJudgeKo(battleMgrJudgeKo_Struct *arg0, s32 arg1) {
     if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB) {
         if (*(s16 *)(D_801BBBF0 + 0x44E) <= 0) {
             hudGaugeStopAlarm();
-            func_802329F8();
+            battleAwardStatBonus();
             D_801BBBF0[0x1031] = 0xB;
             if (((u8 *)&gBattleModeRecord)[0x16] == 2 && ((u8 *)&gBattleModeRecord)[0x17] != 0) {
                 gobjSetMidProc(arg0, battleSeriesLossStart);

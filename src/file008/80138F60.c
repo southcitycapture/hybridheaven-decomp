@@ -57,11 +57,11 @@ void obj042Main(struct obj042Init_Struct *arg0) {
 typedef struct obj042PlayBgm_Inner { u8 pad[0x14]; u32 unk14; u32 unk18; } obj042PlayBgm_Inner;
 typedef struct obj042PlayBgm_Struct { u8 pad[0x38]; obj042PlayBgm_Inner *unk38; } obj042PlayBgm_Struct;
 
-extern void func_801FC720(u16, u16, s32);
+extern void musicTaskSet(u16, u16, s32);
 
 void obj042PlayBgm(obj042PlayBgm_Struct *arg0, s32 arg1) {
     if (func_8012FF4C() != 0x18 || (arg0->unk38->unk14 & 0xFFFF) != 4) {
-        func_801FC720(arg0->unk38->unk14 >> 16, arg0->unk38->unk14 & 0xFFFF, arg0->unk38->unk18 >> 16);
+        musicTaskSet(arg0->unk38->unk14 >> 16, arg0->unk38->unk14 & 0xFFFF, arg0->unk38->unk18 >> 16);
     }
 }
 
@@ -153,7 +153,7 @@ void obj042PlayBgmAtDoor(obj042PlayBgmAtDoor_Struct *arg0, s32 arg1) {
 
     p = arg0->unk38;
     if ((p->unk10 & 0xFF) == gEntryDoor) {
-        func_801FC720(p->unk14 >> 16, p->unk14 & 0xFFFF, p->unk18 >> 16);
+        musicTaskSet(p->unk14 >> 16, p->unk14 & 0xFFFF, p->unk18 >> 16);
     }
 }
 #undef obj042PlayBgmAtDoor_Struct

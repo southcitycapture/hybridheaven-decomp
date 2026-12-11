@@ -7,7 +7,7 @@ s32 demo25Cut0Task0Thread0Act7CameraWait(s32 arg0, s32 arg1) {
     u8 **g;
 
     if (demoTimeElapsed(0x802C7F) != 0) {
-        func_8038BE98((33.29999923706055f));
+        demoCamSetFov((33.29999923706055f));
         demoCamSetEye(0.0f, (10.199999809265137f), 60.3f);
         D_8038BD88(0.0f, 12.5f, 113.7f);
         g = (u8 **)D_801DAB14;

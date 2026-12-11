@@ -41,14 +41,14 @@ extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_80249960();
-extern void func_80249EF8();
-extern void func_80249FF4();
-extern void func_8024A0D4();
-extern void func_8024A1B4(void *, s32);
-extern void func_8024A33C(void *arg0, s32 arg1);
-extern void func_8024A418();
-extern void func_8024A4FC(void *arg0, s32 arg1);
-extern void func_8024A54C(s32 arg0, s32 arg1);
+extern void obj047ChildACamLine25F();
+extern void obj047ChildACamLine272();
+extern void obj047ChildAPlayerAct1();
+extern void obj047ChildACamByPlayerX(void *, s32);
+extern void obj047ChildACamByPlayerX2(void *arg0, s32 arg1);
+extern void obj047ChildACamLine2B4();
+extern void obj047ChildAWaitPlayerY(void *arg0, s32 arg1);
+extern void obj047ChildACamLine2CA(s32 arg0, s32 arg1);
 
 #define func_80249960 func_80249960__func_80249170
 
@@ -307,187 +307,187 @@ void func_80249960(func_80249170_Ctx *arg0, func_80249960_Args *arg1) {
 }
 #undef func_80249170_Ctx
 
-#define func_80249EF8 func_80249EF8__func_80249EC4
+#define obj047ChildACamLine25F obj047ChildACamLine25F__func_80249EC4
 
-extern void func_80249EF8();
+extern void obj047ChildACamLine25F();
 
 void func_80249EC4(void *arg0, s32 arg1) {
     if (D_801BBCCC != 0) {
-        gobjSetMidProc(arg0, func_80249EF8);
+        gobjSetMidProc(arg0, obj047ChildACamLine25F);
     }
 }
-#undef func_80249EF8
+#undef obj047ChildACamLine25F
 
-/* Readonly diagnostics, formerly _ro_func_80249EF8.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamLine25F.s. */
 const u8 D_8025CB70[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_80249FF4 func_80249FF4__func_80249EF8
-typedef struct func_8024A4FC_Inner {
+#define obj047ChildACamLine272 obj047ChildACamLine272__obj047ChildACamLine25F
+typedef struct obj047ChildAWaitPlayerY_Inner {
     u8 pad[0x4];
     f32 unk4;
     f32 unk8;
-} func_8024A4FC_Inner;
-typedef struct func_8024A4FC_Outer {
+} obj047ChildAWaitPlayerY_Inner;
+typedef struct obj047ChildAWaitPlayerY_Outer {
     u8 pad[0x2C];
-    func_8024A4FC_Inner *unk2C;
-} func_8024A4FC_Outer;
-extern func_8024A4FC_Outer *D_801BBCD0;
+    obj047ChildAWaitPlayerY_Inner *unk2C;
+} obj047ChildAWaitPlayerY_Outer;
+extern obj047ChildAWaitPlayerY_Outer *D_801BBCD0;
 
 
-extern void func_80249FF4();
+extern void obj047ChildACamLine272();
 
-void func_80249EF8(void *arg0, s32 arg1) {
+void obj047ChildACamLine25F(void *arg0, s32 arg1) {
     if ((-610.0f) <= D_801BBCD0->unk2C->unk4) {
         func_8011AAF4(D_8025CB70, 0x25F, arg0, 0, 1, 0.0f, (-539.0f), -197.0f, -40.0f, 0.0f, (-610.0f), -179.0f, -5.0f, 0.0f, 55.0f, -1, -1);
         func_801C3B2C(2);
         func_801C3B10(1);
         sndPlay(0x65D);
         func_800208C4(0x49);
-        gobjSetMidProc(arg0, &func_80249FF4);
+        gobjSetMidProc(arg0, &obj047ChildACamLine272);
     }
 }
-#undef func_80249FF4
+#undef obj047ChildACamLine272
 
-/* Readonly diagnostics, formerly _ro_func_80249FF4.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamLine272.s. */
 const u8 D_8025CBA8[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_8024A0D4 func_8024A0D4__func_80249FF4
+#define obj047ChildAPlayerAct1 obj047ChildAPlayerAct1__obj047ChildACamLine272
 
 
-extern void func_8024A0D4();
+extern void obj047ChildAPlayerAct1();
 
-typedef struct func_80249FF4_Struct {
+typedef struct obj047ChildACamLine272_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_80249FF4_Struct;
+} obj047ChildACamLine272_Struct;
 
-void func_80249FF4(func_80249FF4_Struct *arg0, s32 arg1) {
+void obj047ChildACamLine272(obj047ChildACamLine272_Struct *arg0, s32 arg1) {
     if (func_8011AAF4(D_8025CBA8, 0x272, arg0, 0, 2,
         15.0f, 487.0f, -32.0f, (-441.0f), 4294967296.0f,
         13.0f, -292.0f, -5.0f, 0.0f, 55.0f, -1, -1) == 0) {
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, func_8024A0D4);
+        gobjSetMidProc(arg0, obj047ChildAPlayerAct1);
     }
 }
-#undef func_8024A0D4
+#undef obj047ChildAPlayerAct1
 
-/* Readonly diagnostics, formerly _ro_func_8024A0D4.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildAPlayerAct1.s. */
 const u8 D_8025CBE0[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_8024A418 func_8024A418__func_8024A0D4
+#define obj047ChildACamLine2B4 obj047ChildACamLine2B4__obj047ChildAPlayerAct1
 
-typedef struct func_8024A0D4_Struct {
+typedef struct obj047ChildAPlayerAct1_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_8024A0D4_Struct;
+} obj047ChildAPlayerAct1_Struct;
 
-extern void func_8024A418();
+extern void obj047ChildACamLine2B4();
 
-void func_8024A0D4(func_8024A0D4_Struct *arg0, s32 arg1) {
+void obj047ChildAPlayerAct1(obj047ChildAPlayerAct1_Struct *arg0, s32 arg1) {
     if ((s32) arg0->unk3C++ >= 0x78) {
         func_8011AAF4(D_8025CBE0, 0x280, arg0, 2, 1, 0.0f, (-550.0f), -180.0f, -30.0f, 0.0f, (-605.0f), -185.0f, 0.0f, 0.0f, 55.0f, -1, -1);
         func_801C2F0C(1, 0);
-        gobjSetMidProc(arg0, func_8024A418);
+        gobjSetMidProc(arg0, obj047ChildACamLine2B4);
     }
 }
-#undef func_8024A418
+#undef obj047ChildACamLine2B4
 
-/* Readonly diagnostics, formerly _ro_func_8024A1B4.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamByPlayerX.s. */
 const u8 D_8025CC18[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 const u8 D_8025CC50[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_8024A33C func_8024A33C__func_8024A1B4
+#define obj047ChildACamByPlayerX2 obj047ChildACamByPlayerX2__obj047ChildACamByPlayerX
 
 
-extern void func_8024A33C(void *arg0, s32 arg1);
+extern void obj047ChildACamByPlayerX2(void *arg0, s32 arg1);
 
-void func_8024A1B4(void *arg0, s32 arg1) {
+void obj047ChildACamByPlayerX(void *arg0, s32 arg1) {
     f32 v;
 
     v = D_801BBCD0->unk2C->unk4;
     if (v >= -560.0f) {
         func_8011AAF4(D_8025CC18, 0x291, arg0, 0, 1, 0.0f, (-549.0f), -184.0f, -29.0f, 0.0f, -300.0f, -500.0f, 0.0f, 0.0f, 55.0f, -1, -1);
-        gobjSetMidProc(arg0, func_8024A418);
+        gobjSetMidProc(arg0, obj047ChildACamLine2B4);
         return;
     }
     if (v <= -620.0f) {
         func_8011AAF4(D_8025CC50, 0x298, arg0, 0, 1, 0.0f, (-550.0f), -180.0f, 0.0f, 0.0f, (-605.0f), -185.0f, 0.0f, 0.0f, 55.0f, -1, -1);
-        gobjSetMidProc(arg0, func_8024A33C);
+        gobjSetMidProc(arg0, obj047ChildACamByPlayerX2);
     }
 }
-#undef func_8024A33C
+#undef obj047ChildACamByPlayerX2
 
-/* Readonly diagnostics, formerly _ro_func_8024A33C.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamByPlayerX2.s. */
 const u8 D_8025CC88[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_8024A1B4 func_8024A1B4__func_8024A33C
+#define obj047ChildACamByPlayerX obj047ChildACamByPlayerX__obj047ChildACamByPlayerX2
 
 
-extern void func_8024A1B4(void *, s32);
+extern void obj047ChildACamByPlayerX(void *, s32);
 
-void func_8024A33C(void *arg0, s32 arg1) {
+void obj047ChildACamByPlayerX2(void *arg0, s32 arg1) {
     if ((-610.0f) <= D_801BBCD0->unk2C->unk4) {
         func_8011AAF4(D_8025CC88, 0x2A6, arg0, 0, 1,
             0.0f, (-550.0f), -180.0f, -30.0f, 0.0f,
             (-605.0f), -185.0f, 0.0f, 0.0f, 55.0f, -1, -1);
-        gobjSetMidProc(arg0, func_8024A1B4);
+        gobjSetMidProc(arg0, obj047ChildACamByPlayerX);
     }
 }
-#undef func_8024A1B4
+#undef obj047ChildACamByPlayerX
 
-/* Readonly diagnostics, formerly _ro_func_8024A418.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamLine2B4.s. */
 const u8 D_8025CCC0[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-#define func_8024A4FC func_8024A4FC__func_8024A418
-void func_8024A4FC(void *arg0, s32 arg1);
+#define obj047ChildAWaitPlayerY obj047ChildAWaitPlayerY__obj047ChildACamLine2B4
+void obj047ChildAWaitPlayerY(void *arg0, s32 arg1);
 
 
-void func_8024A418(void *arg0, s32 arg1) {
+void obj047ChildACamLine2B4(void *arg0, s32 arg1) {
     if (D_801BBCD0->unk2C->unk8 <= -500.0f) {
         func_8011AAF4(D_8025CCC0, 0x2B4, arg0, 0, 1, 0.0f, -234.0f, (-630.0f), -64.0f, 0.0f, -240.0f, -532.0f, 30.0f, 0.0f, 55.0f, -1, -1);
-        gobjSetMidProc(arg0, func_8024A4FC);
+        gobjSetMidProc(arg0, obj047ChildAWaitPlayerY);
     }
 }
-#undef func_8024A4FC
+#undef obj047ChildAWaitPlayerY
 
-#define func_8024A54C func_8024A54C__func_8024A4FC
+#define obj047ChildACamLine2CA obj047ChildACamLine2CA__obj047ChildAWaitPlayerY
 
 
 
-extern void func_8024A54C(s32 arg0, s32 arg1);
+extern void obj047ChildACamLine2CA(s32 arg0, s32 arg1);
 
-void func_8024A4FC(void *arg0, s32 arg1) {
+void obj047ChildAWaitPlayerY(void *arg0, s32 arg1) {
     if (D_801BBCD0->unk2C->unk8 <= -600.0f) {
-        gobjSetMidProc(arg0, (void *) func_8024A54C);
+        gobjSetMidProc(arg0, (void *) obj047ChildACamLine2CA);
     }
 }
-#undef func_8024A54C
+#undef obj047ChildACamLine2CA
 
-/* Readonly diagnostics, formerly _ro_func_8024A54C.s. */
+/* Readonly diagnostics, formerly _ro_obj047ChildACamLine2CA.s. */
 const u8 D_8025CCF8[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s09demo.c";
 
-typedef struct func_8024A54C_Pos {
+typedef struct obj047ChildACamLine2CA_Pos {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8024A54C_Pos;
+} obj047ChildACamLine2CA_Pos;
 
-typedef struct func_8024A54C_Obj {
+typedef struct obj047ChildACamLine2CA_Obj {
     u8 pad[0x2C];
-    func_8024A54C_Pos *unk2C;
-} func_8024A54C_Obj;
+    obj047ChildACamLine2CA_Pos *unk2C;
+} obj047ChildACamLine2CA_Obj;
 
 
-void func_8024A54C(s32 arg0, s32 arg1) {
-    func_8011AAF4(D_8025CCF8, 0x2CA, arg0, 0, 1, 0.0f, -243.0f, (-630.0f), -64.0f, 0.0f, ((func_8024A54C_Obj *)D_801BBCD0)->unk2C->unk4, ((func_8024A54C_Obj *)D_801BBCD0)->unk2C->unk8 + 10.0f, ((func_8024A54C_Obj *)D_801BBCD0)->unk2C->unkC, 0.0f, 55.0f, -1, -1);
+void obj047ChildACamLine2CA(s32 arg0, s32 arg1) {
+    func_8011AAF4(D_8025CCF8, 0x2CA, arg0, 0, 1, 0.0f, -243.0f, (-630.0f), -64.0f, 0.0f, ((obj047ChildACamLine2CA_Obj *)D_801BBCD0)->unk2C->unk4, ((obj047ChildACamLine2CA_Obj *)D_801BBCD0)->unk2C->unk8 + 10.0f, ((obj047ChildACamLine2CA_Obj *)D_801BBCD0)->unk2C->unkC, 0.0f, 55.0f, -1, -1);
 }
 

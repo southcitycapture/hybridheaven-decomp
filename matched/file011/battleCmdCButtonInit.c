@@ -4,7 +4,7 @@ extern s8 func_802242D0(s32);
 extern s32 func_80236374(void *);
 extern void battleCmdCButtonSetLabels(u8);
 extern void D_80145310(void *, u8, u8);
-extern void func_8023B148(void *, s32);
+extern void battleCmdCButtonPrintLabels(void *, s32);
 extern void battleCmdCButtonTechListSetup(void *, void *);
 extern void gobjSetMidProc(void *, void *);
 extern void battleCmdCButtonTechList();
@@ -15,7 +15,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
     u8 sp4F;
     u8 sp4E;
 
-    func_8023A2BC();
+    battleCmdCButtonSetLayout();
     arg0[0xA8] = func_802242D0(D_801BBBF0[0x1030] == 0 ? *(s32 *)(D_801BBBF0 + 0xDC) : *(s32 *)(D_801BBBF0 + 0xEC));
     if (func_80236C9C() == 0) {
         sp4E = gobjCollectDobjs((s32)arg0);
@@ -31,8 +31,8 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
         return;
     }
     B[0x20] = 0;
-    func_8023A5D4((s32)arg0);
+    battleCmdCButtonCreateIcons((s32)arg0);
     battleCmdCButtonSetLabels(B[0x20]);
-    func_8023B148(arg0, 0xFF);
+    battleCmdCButtonPrintLabels(arg0, 0xFF);
     gobjSetMidProc(arg0, (void *)battleCmdCButtonMenu);
 }

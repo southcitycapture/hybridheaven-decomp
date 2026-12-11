@@ -133,26 +133,26 @@ extern u8 D_8038C824[];
 extern u8 D_8038C844[];
 extern u8 D_8038C858[];
 extern u8 D_8038CF70[];
+extern void battleItemGetLoad();
+extern void battleKeepComboMenuInit();
+extern void battleLearnedTechResultInit();
+extern void battlePartResultFlashAttack();
+extern void battlePartResultFlashDefense();
+extern void battlePartResultInit();
+extern void battlePauseHelpInit();
+extern void battleRobotExplodeInit();
+extern void battleRobotFragmentInit();
+extern void battleRobotSmokeMain();
+extern void battleRobotSmokeRise();
+extern void battleStatResultInit();
+extern void battleStatResultRowPulse();
+extern void battleVsRetryMenuDelay();
+extern void battleWinSummaryInit();
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_8037F5F0();
-extern void func_8038047C();
-extern void func_80380B30();
-extern void func_80381230();
-extern void func_803812C0();
-extern void func_803813C0();
-extern void func_803823D8();
-extern void func_80382DA0();
-extern void func_80383414();
-extern void func_80383A60();
-extern void func_803840A4();
-extern void func_803845BC();
-extern void func_80384718();
-extern void func_80384BB8();
-extern void func_80385018();
 
 u32 D_80389780[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037F5F0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleKeepComboMenuInit,
     0x00000000,
 };
 
@@ -163,21 +163,21 @@ u32 D_80389794[0xB] = {
 };
 
 u32 D_803897C0[0x3] = {
-    (u32)func_803812C0, 0x00000000, 0x00000000,
+    (u32)battleRobotSmokeRise, 0x00000000, 0x00000000,
 };
 
 u32 D_803897CC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8038047C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleRobotExplodeInit,
     0x00000000,
 };
 
 u32 D_803897E0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80380B30,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleRobotFragmentInit,
     0x00000000,
 };
 
 u32 D_803897F4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80381230,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)battleRobotSmokeMain,
     (u32)func_8012E654,
 };
 
@@ -244,45 +244,45 @@ u32 D_803898E0[0x7E] = {
 
 u32 D_80389AD8[0xF] = {
     0x00000000, 0x80000900, 0x0080000D, 0x00000000,
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803813C0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battlePauseHelpInit,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    0x00000000, (u32)func_803823D8, 0x00000000,
+    0x00000000, (u32)battleWinSummaryInit, 0x00000000,
 };
 
 u32 D_80389B14[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80382DA0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battlePartResultInit,
     0x00000000,
 };
 
 u32 D_80389B28[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80383414,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battlePartResultFlashAttack,
     0x00000000,
 };
 
 u32 D_80389B3C[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80383A60,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battlePartResultFlashDefense,
     0x00000000,
 };
 
 u32 D_80389B50[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803840A4,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStatResultInit,
     0x00000000,
 };
 
 u32 D_80389B64[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803845BC,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStatResultRowPulse,
     0x00000000,
 };
 
 u32 D_80389B78[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80384718,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleLearnedTechResultInit,
     0x00000000,
 };
 
 u32 D_80389B8C[0xA] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80384BB8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleItemGetLoad,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)func_80385018, 0x00000000,
+    (u32)battleVsRetryMenuDelay, 0x00000000,
 };
 
 u32 D_80389BB4[0x4] = {

@@ -68,7 +68,7 @@
       "0x90"
     ],
     "storage": "tools/hh/data_storage/file009/801CBC70.c",
-    "function": "func_801CCA44"
+    "function": "itemUsePlayerLoad"
   },
   "file025/801C0A30": {
     "span": [
@@ -82,7 +82,7 @@
       "0x801D8DE0",
       "0x10"
     ],
-    "function": "func_801C1D60"
+    "function": "demoTalkWaitReset"
   },
   "file027/801E1BE0": {
     "span": [

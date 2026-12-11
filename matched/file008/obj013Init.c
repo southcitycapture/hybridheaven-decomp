@@ -114,7 +114,7 @@ void doorWaitPlayerReady();
 void doorOpenMain();
 void doorDestruct();
 extern s32 func_80126CC0(void *, void *);
-extern void func_8001F7D4(void *);
+extern void gobjSetFlag4(void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *, s32);
@@ -137,7 +137,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
     s32 i;
 
     if (func_80126CC0(arg0, doorDestruct) != 0) {
-        func_8001F7D4(arg0);
+        gobjSetFlag4(arg0);
         arg0->unk90 = arg0->unk38->unk10 >> 24;
         arg0->unk91 = (arg0->unk38->unk10 >> 16) & 0xFF;
         arg0->unkA4 = arg0->unk38->unk14 >> 24;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80235FF8(void *, s32 *, s32);
+extern void battleCmdSlideCursorPanel(void *, s32 *, s32);
 extern s32 gobjDestroyDobjs(void *);
 extern void battleCmdDefenseDirChosen();
 
@@ -25,7 +25,7 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
 
     sp24 = arg0->unk94;
     sp22 = sp24->unkC;
-    func_80235FF8(arg0, arg1, 0xF);
+    battleCmdSlideCursorPanel(arg0, arg1, 0xF);
     if (sp22 & 0x100) {
         arg0->unkA5--;
         func_80020744(0x300);
@@ -37,7 +37,7 @@ void battleCmdDefenseDir2Select(struct battleCmdDefenseDir2Select_Struct *arg0, 
         arg0->unkA5++;
     }
     arg0->unkA5 = arg0->unkA5 % 2;
-    func_8023466C((struct func_8023466C_Struct *) arg0, arg1);
+    battleCmdDefenseDirHighlight((struct battleCmdDefenseDirHighlight_Struct *) arg0, arg1);
     var_v0 = sp24->unk4;
     if (var_v0 & 0x4000) {
         gobjDestroyDobjs(arg0);

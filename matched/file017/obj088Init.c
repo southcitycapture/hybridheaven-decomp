@@ -33,18 +33,18 @@ struct obj088Init_StructA {
 struct obj088Init_Sq { u32 a, b, c, d; };
 struct obj088Init_Glob { u8 pad[0xF32]; u8 unkF32, unkF33, unkF34, unkF35; };
 extern struct obj088Init_Glob D_801BBBF0;
-struct func_80246B40_StructObj;
-void func_80246B40(struct func_80246B40_StructObj *arg0, s32 arg1);
+struct obj088WaitFlag11E_StructObj;
+void obj088WaitFlag11E(struct obj088WaitFlag11E_StructObj *arg0, s32 arg1);
 extern void func_8012D918(s32, s32, s32, s32, s32);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern s32 func_8012C97C(s32, s32);
-extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
+extern void *a05DemoCreateChild2(f32, f32, f32, u16, u16, u16, u16);
 extern u8 D_80258918[];
 extern u8 D_802589B8[];
 extern u8 D_8017AF90[];
-extern u8 func_80246C0C[];
+extern u8 obj088ChangeRoom[];
 
 void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg1) {
     struct obj088Init_Sq sp;
@@ -149,8 +149,8 @@ void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg
     arg1[7]->unk30->unk4D = D_801BBBF0.unkF33;
     arg1[7]->unk30->unk4E = D_801BBBF0.unkF34;
     arg1[7]->unk30->unk4F = D_801BBBF0.unkF35;
-    func_80241854(390.0f, -100.0f, 20.0f, 0x1000, 0x2FD, 8, 0x11C);
-    func_80241854(390.0f, -100.0f, -20.0f, 0, 0x2FD, 9, 0x11D);
+    a05DemoCreateChild2(390.0f, -100.0f, 20.0f, 0x1000, 0x2FD, 8, 0x11C);
+    a05DemoCreateChild2(390.0f, -100.0f, -20.0f, 0, 0x2FD, 9, 0x11D);
     arg0->unk92 = !func_80133A24(0x120) + !func_80133A24(0x121);
     arg0->unk3C = 0;
     arg0->unk90 = 0;
@@ -179,8 +179,8 @@ void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg
     }
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0) {
         arg1[3 - arg0->unk92]->unk22 = 1;
-        gobjSetMidProc(arg0, func_80246C0C);
+        gobjSetMidProc(arg0, obj088ChangeRoom);
         return;
     }
-    gobjSetMidProc(arg0, (void *)func_80246B40);
+    gobjSetMidProc(arg0, (void *)obj088WaitFlag11E);
 }

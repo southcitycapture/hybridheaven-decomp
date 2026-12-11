@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct func_8021B150_Struct {
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -33,11 +33,11 @@ void battleMgrWaitLoss(s32 arg0, s32 arg1);
 extern u8 battleVsResultMenu[];
 extern void battleVsExitScene();
 void battleSeriesLossStart(s32 arg0, s32 arg1);
-void func_802322E8();
-extern void func_802329F8();
+void battleSaveResults();
+extern void battleAwardStatBonus();
 
-extern s32 func_8037C530();
-extern void func_80379904(void *, u8 *);
+extern s32 battleShowStatusMarks();
+extern void battleUseItem(void *, u8 *);
 extern void func_800208C4(s32);
 extern u8 gPlayerParams[];
 
@@ -63,10 +63,10 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
     a1 = (GLOBAL934->unk1030 == 0) ? D_801BC03C : D_801BC3D8;
     GLOBAL934->unk1032 = 0;
     if (a1[0x2D8] == 0xB) {
-        func_8037C530();
-        func_80379904(arg0, a1);
+        battleShowStatusMarks();
+        battleUseItem(arg0, a1);
         if ((a1[0x2D9] == 0x13) && (a1[0x2DA] != 0)) {
-            func_802322E8();
+            battleSaveResults();
             count = *(u16 *)&gPlayerParams[0x9A];
             if (count < 0xFFFF) {
                 *(u16 *)&gPlayerParams[0x9A] = count + 1;
@@ -89,7 +89,7 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
         }
         if (GLOBAL934->unk44E <= 0) {
             hudGaugeStopAlarm();
-            func_802329F8();
+            battleAwardStatBonus();
             GLOBAL934->unk1031 = 0xB;
             if (gBattleModeRecord.unk16 == 2 && ((u8 *)&gBattleModeRecord)[0x17] != 0) {
                 gobjSetMidProc(arg0, battleSeriesLossStart);

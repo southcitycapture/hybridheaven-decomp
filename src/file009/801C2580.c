@@ -37,9 +37,9 @@ const u8 D_801E2710[0x21C] =
 #define func_801C3B10 func_801C3B10__playerActDispatch
 #define func_801C3B2C func_801C3B2C__playerActDispatch
 #define func_801C3B5C func_801C3B5C__playerActDispatch
-#define func_801C3BAC func_801C3BAC__playerActDispatch
-#define func_801C3BBC func_801C3BBC__playerActDispatch
-#define func_801C3BF0 func_801C3BF0__playerActDispatch
+#define playerSetAct playerSetAct__playerActDispatch
+#define playerGetAct playerGetAct__playerActDispatch
+#define playerProbeMaskRestore playerProbeMaskRestore__playerActDispatch
 #define func_801E5010 func_801E5010__playerActDispatch
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
 extern struct playerAct6Turn_Struct10 D_801E0B10;
@@ -68,11 +68,11 @@ struct playerActDispatch_Config {
     f32 unk1E0;
 };
 extern struct playerActDispatch_Config D_801BBBF0;
-extern s32 func_801C3BBC(void);
+extern s32 playerGetAct(void);
 extern void func_801C3B10(s32);
-extern void func_801C3BAC(u16);
+extern void playerSetAct(u16);
 extern void func_801C3B2C(s32);
-extern void func_801C3BF0(void);
+extern void playerProbeMaskRestore(void);
 extern u16 func_801C3B5C(void);
 extern void gobjSetMidProc(void *, void *);
 extern void func_801E5010(void *, s32);
@@ -88,15 +88,15 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
     struct playerAct6Turn_Struct10 *param = &D_801E0B10;
 
     state = arg0->state;
-    switch (func_801C3BBC()) {
+    switch (playerGetAct()) {
     case 0:
         break;
     case 1:
         func_801C3B10(0);
-        func_801C3BAC(0);
+        playerSetAct(0);
         func_801C3B2C(0);
         param->unk8 = D_801BBBF0.unk1E0;
-        func_801C3BF0();
+        playerProbeMaskRestore();
         arg0->flags |= 0x40;
         func_801C3B5C();
         gobjSetMidProc(arg0, func_801E5010);
@@ -147,7 +147,7 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
         break;
     default:
         func_801C3B10(0);
-        func_801C3BAC(0);
+        playerSetAct(0);
         gobjSetMidProc(arg0, func_801E5010);
         break;
     }
@@ -163,9 +163,9 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
 #undef func_801C3B10
 #undef func_801C3B2C
 #undef func_801C3B5C
-#undef func_801C3BAC
-#undef func_801C3BBC
-#undef func_801C3BF0
+#undef playerSetAct
+#undef playerGetAct
+#undef playerProbeMaskRestore
 #undef func_801E5010
 
 struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
@@ -180,8 +180,8 @@ extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
 extern void func_801C3C3C(s32);
 extern void gobjSetMidProc(void *, void *);
 extern void playerActDispatch();
-extern void func_801C3BAC(u16);
-extern s32 func_801C3B48(s32);
+extern void playerSetAct(u16);
+extern s32 playerSetReport(s32);
 extern s32 func_80010550(s32, s32);
 extern struct playerAct6Turn_Struct10 D_801E0B10;
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
@@ -251,8 +251,8 @@ void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
-            func_801C3BAC(0);
-            func_801C3B48(4);
+            playerSetAct(0);
+            playerSetReport(4);
             gobjSetMidProc(arg0, playerActDispatch);
         }
     }
@@ -298,8 +298,8 @@ void playerAct3Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     }
     if (func_80011140(arg1, sp24, D_801E0B10,
             ((struct playerAct3Motion_StructBBBF0 *)&D_801BBBF0)->unk1C4) != 0) {
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
     }
 }
@@ -313,8 +313,8 @@ void playerAct4Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
         return;
     }
     if (func_80010550(arg1, temp) != 0) {
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
     }
 }
@@ -360,10 +360,10 @@ void playerAct5End(struct playerAct6Turn_Struct0 *arg0, s32 arg1)
         return;
     }
     if (func_80010550(arg1, temp_a2) != 0) {
-        func_801C3BAC(0);
+        playerSetAct(0);
         gobjSetMidProc(arg0, playerActDispatch);
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
     }
 }
@@ -478,8 +478,8 @@ void playerAct6Turn(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     }
     ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
     if (func_80011140(arg1, sp24, D_801E0B10, 0x19) != 0) {
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, &playerActDispatch);
     }
 }
@@ -498,7 +498,7 @@ struct func_801C2F0C_Struct20 {
 
 
 extern u16 func_801C3B5C(void);
-extern s32 func_801C3BBC();
+extern s32 playerGetAct();
 extern u8 D_801BBDA0[];
 
 extern s32 func_801C3B20();
@@ -512,13 +512,13 @@ s32 func_801C2F0C(u16 arg0, void *arg1) {
             *(struct func_801C2F0C_Struct20 *) (D_801BBDA0 + 8) = *src;
         }
         D_801BBBF0.unk1B4 = 0;
-        if (func_801C3BBC() != 0) {
+        if (playerGetAct() != 0) {
             D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 | 1;
         }
         D_801BBBF0.unk1E0 = D_801E0B10.unk8;
-        func_801C3BAC(arg0);
+        playerSetAct(arg0);
         func_801C3B5C();
-        func_801C3BBC();
+        playerGetAct();
         return 1;
     }
     return 0;
@@ -536,6 +536,6 @@ s32 func_801C2FF8(void) {
 }
 
 
-s32 func_801C3044(s32 arg0, struct func_801C3BBC_Struct *arg1) {
-    return func_801C3BBC(arg0, arg1);
+s32 func_801C3044(s32 arg0, struct playerGetAct_Struct *arg1) {
+    return playerGetAct(arg0, arg1);
 }

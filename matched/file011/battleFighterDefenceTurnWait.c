@@ -28,7 +28,7 @@ extern s32 D_801BBCCC;
 extern void battleFighterStartEvade();
 extern void battleFighterStartGuard();
 extern void battleFighterEndAction();
-extern void func_803628B8(void *, s32);
+extern void battleCounterStart(void *, s32);
 
 void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0, s32 arg1) {
     extern s32 func_80224F5C();
@@ -54,7 +54,7 @@ void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0,
             return;
         }
         if (t == 0xF) {
-            func_803628B8((s32) arg0, arg1);
+            battleCounterStart((s32) arg0, arg1);
             return;
         }
         if (t == 0xD) {

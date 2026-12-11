@@ -44,10 +44,10 @@ extern battleMgrStepSelect_StructGlobal B_801BBBF0;
 #define H (&B_801BBBF0)
 extern u8 gTechTable[];
 extern void battleMgrExecAction();
-extern void func_8037C50C();
-extern void func_802321FC();
+extern void battleHideStatusMarks();
+extern void battleSetTechSkillTier();
 extern void func_80231CEC();
-extern void func_80231B28();
+extern void battleResolveDefense();
 extern void func_8022C0A0();
 extern s32 func_80236788();
 extern void D_800058DC();
@@ -70,7 +70,7 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         if (a->unk2D4 == NULL) a->unk2D4 = gTechTable;
         if (b->unk2D4 == NULL) b->unk2D4 = gTechTable;
         if (a->unk2D8 == 11) {
-            func_8037C50C(a, b);
+            battleHideStatusMarks(a, b);
             b->unk2D9 = b->unk2D8;
             b->unk2D8 = 20;
         }
@@ -87,12 +87,12 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         a->unk304 = b->unk304 = 0;
         a->unk2FA = b->unk2FA = 0;
         a->unk375 = b->unk375 = 0;
-        func_802321FC(a, b);
+        battleSetTechSkillTier(a, b);
         for (i = 0; i < 8; i++) {
             a->unk2E0[i] = b->unk2E0[i] = 0;
         }
         func_80231CEC(a, b);
-        func_80231B28();
+        battleResolveDefense();
         func_8022C0A0();
         arg0->unkB3 = 0;
         arg0->unk9C = 0;

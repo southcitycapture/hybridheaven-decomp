@@ -3,8 +3,8 @@ struct demo02Cut1Task4Thread0Act7_StructC { u8 pad0[4]; f32 x; f32 y; f32 z; };
 struct demo02Cut1Task4Thread0Act7_StructB { u8 pad[0x2C]; struct demo02Cut1Task4Thread0Act7_StructC *c; };
 struct demo02Cut1Task4Thread0Act7_StructA { u8 pad[0x24]; struct demo02Cut1Task4Thread0Act7_StructB *b; };
 struct demo02Cut1Task4Thread0Act7_Struct { u8 pad[8]; struct demo02Cut1Task4Thread0Act7_StructA *a; };
-extern s32 func_801D2C5C(s32, s32);
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern s32 demo02Actor2FIsAtMotionFrame(s32, s32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 extern f32 D_802089D4;
 #define ROOT ((struct demo02Cut1Task4Thread0Act7_Struct *)D_801DAB14)
 
@@ -15,12 +15,12 @@ s32 demo02Cut1Task4Thread0Act7(s32 arg0, s32 arg1) {
     if (v == 2) goto c2;
     return 7;
 c0:
-    func_801CC4D8(0, 0x0320001B, 0, 0, 6.0f);
+    demoMotionBlend(0, 0x0320001B, 0, 0, 6.0f);
     D_80206298 = 1;
     goto end;
 c1:
-    if (func_801D2C00() == 0) {
-        func_801CC470(0, 0x0320001B, 0, 0x100, 3.0f);
+    if (demo02Actor2FIsBlending() == 0) {
+        demoMotionSet(0, 0x0320001B, 0, 0x100, 3.0f);
         D_80206298 = 2;
     }
     goto end;
@@ -28,8 +28,8 @@ c2:
     if ((f64)ROOT->a->b->c->z < -30.0) {
         return 8;
     }
-    if (func_801D2C5C(0x0320001B, 0) != 0 || func_801D2C5C(0x0320001B, 0x12) != 0) {
-        func_8038D33C(ROOT->a->b->c->x, ROOT->a->b->c->y, *(s32 *)&ROOT->a->b->c->z, 0x4A1, 1.20000005f, 1.0f);
+    if (demo02Actor2FIsAtMotionFrame(0x0320001B, 0) != 0 || demo02Actor2FIsAtMotionFrame(0x0320001B, 0x12) != 0) {
+        demoSoundPlayAt(ROOT->a->b->c->x, ROOT->a->b->c->y, *(s32 *)&ROOT->a->b->c->z, 0x4A1, 1.20000005f, 1.0f);
     }
 end:
     return 7;

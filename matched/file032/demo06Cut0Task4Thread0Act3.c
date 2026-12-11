@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern s32 D_801EAC80;
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern s32 func_801CE274(void);
-extern s32 func_801CE2D0(s32, s32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending(void);
+extern s32 demoActor29IsMotion(s32, s32);
 struct demo06Cut0Task4Thread3Act6Wait_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -27,7 +27,7 @@ struct demo06Cut0Task4Thread3Act6Wait_StructRoot {
     struct demo06Cut0Task4Thread3Act6Wait_StructA *unk24;
 };
 extern struct demo06Cut0Task4Thread3Act6Wait_StructRoot func_801DAAF0;
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 s32 demo06Cut0Task4Thread0Act3(s32 arg0, s32 arg1) {
     struct demo06Cut0Task4Thread3Act6Wait_StructC *c;
 
@@ -38,19 +38,19 @@ s32 demo06Cut0Task4Thread0Act3(s32 arg0, s32 arg1) {
         return 3;
     }
     if (func_801DAAF0.unk24->unk8->unk24->unk2C->unkC < -28.0f) {
-        func_801CC4D8(0, 0x01B8003C, 0, 0, 10.0f);
+        demoMotionBlend(0, 0x01B8003C, 0, 0, 10.0f);
         D_801EAC80 = 1;
     }
-    if (func_801CE2D0(0x01B8001B, 0xC) != 0 || func_801CE2D0(0x01B8001B, 0x1E) != 0) {
+    if (demoActor29IsMotion(0x01B8001B, 0xC) != 0 || demoActor29IsMotion(0x01B8001B, 0x1E) != 0) {
         c = func_801DAAF0.unk24->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x678, (1.2000000476837158f), 1.0f);
+        demoSoundPlayAt(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x678, (1.2000000476837158f), 1.0f);
         return 3;
     }
     goto end;
 l1:
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         c = func_801DAAF0.unk24->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x678, (1.2000000476837158f), 1.0f);
+        demoSoundPlayAt(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x678, (1.2000000476837158f), 1.0f);
         return 4;
     }
 end:

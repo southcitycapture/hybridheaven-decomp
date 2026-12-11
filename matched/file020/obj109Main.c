@@ -44,7 +44,7 @@ extern s32 func_80150584(void);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, s32);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 extern u8 D_801BBC0D;
 extern obj109Main_Struct_Holder *D_801BBCD0;
 extern obj109Main_Struct_Holder *D_801BBCD8;
@@ -89,7 +89,7 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
         sp74 = D_802443D8[D_801BBC0D];
         if (func_801FD644(POS(unk6), POS(unk8), POS(unkA), arg0->unk90,
                           func_8001EF38(POS(unk6) - D_801BBCD0->unk2C->unk4, POS(unkA) - D_801BBCD0->unk2C->unkC), 1.0f, 1.0f, sp74) != 0) {
-            func_80380F94(POS(unk6), POS(unk8), POS(unkA), 0.0f, 0.0f, 0.0f, 2);
+            fxPoolSpawn(POS(unk6), POS(unk8), POS(unkA), 0.0f, 0.0f, 0.0f, 2);
         }
     }
 }

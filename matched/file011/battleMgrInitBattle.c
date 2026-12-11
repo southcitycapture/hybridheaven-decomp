@@ -5,14 +5,14 @@ extern void gobjSetMidProc(void *obj, void *fn);
 extern s32 demoGetMode(void);
 typedef struct battleMgrSetupGauge_StructO { u8 pad[0x90]; u8 unk90; u8 pad2[0x9C-0x91]; s32 unk9C; } battleMgrSetupGauge_StructO;
 void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1);
-extern void func_8022C7A4(void *);
-typedef struct func_8021B150_Struct {
+extern void battleFighterInitFromSave(void *);
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 typedef struct battleMgrRequestNextRoom_Struct {
     u8 pad0[0x12];
     u16 unk12;
@@ -67,7 +67,7 @@ reset:
     arg0->unkAE = 0;
     arg0->unkB2 = 0;
     arg0->unk90 = 0;
-    func_8022C7A4(D_801BC03C);
+    battleFighterInitFromSave(D_801BC03C);
     if (s->unk22 == 0 && s->unk16 != 0) gg->unk44E = gg->unk44C;
     gg->unk47C.a = 0;
     gg->unk47C.b = 0;

@@ -32,11 +32,11 @@ struct playerActDispatch_Config {
     f32 unk1E0;
 };
 extern struct playerActDispatch_Config D_801BBBF0;
-extern s32 func_801C3BBC(void);
+extern s32 playerGetAct(void);
 extern void func_801C3B10(s32);
-extern void func_801C3BAC(u16);
+extern void playerSetAct(u16);
 extern void func_801C3B2C(s32);
-extern void func_801C3BF0(void);
+extern void playerProbeMaskRestore(void);
 extern u16 func_801C3B5C(void);
 extern void gobjSetMidProc(void *, void *);
 extern void func_801E5010(void *, s32);
@@ -52,15 +52,15 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
     struct playerAct6Turn_Struct10 *param = &D_801E0B10;
 
     state = arg0->state;
-    switch (func_801C3BBC()) {
+    switch (playerGetAct()) {
     case 0:
         break;
     case 1:
         func_801C3B10(0);
-        func_801C3BAC(0);
+        playerSetAct(0);
         func_801C3B2C(0);
         param->unk8 = D_801BBBF0.unk1E0;
-        func_801C3BF0();
+        playerProbeMaskRestore();
         arg0->flags |= 0x40;
         func_801C3B5C();
         gobjSetMidProc(arg0, func_801E5010);
@@ -111,7 +111,7 @@ void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
         break;
     default:
         func_801C3B10(0);
-        func_801C3BAC(0);
+        playerSetAct(0);
         gobjSetMidProc(arg0, func_801E5010);
         break;
     }

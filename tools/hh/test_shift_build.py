@@ -214,8 +214,8 @@ class Built(unittest.TestCase):
         self.assertEqual(SB.room_overlays(E, S, 261), {"file025", "file027", "file100"})
         self.assertEqual(SB.room_overlays(E, S, 115), {"file024"})              # the title
         # file025's cutscene tables share their addresses with other overlays: read them from file025 itself
-        # (D_801D8C00[10] points into cutscene 10, file036)
-        self.assertEqual(SB.word_at(E, S["D_801D8C00"] + 40, seg="file025"), 0x801E4C38)
+        # (gDemoTimelines[10] points into cutscene 10, file036)
+        self.assertEqual(SB.word_at(E, S["gDemoTimelines"] + 40, seg="file025"), 0x801E4C38)
 
     def test_indexed_fixups(self):
         fj = os.path.join(self.d, "fixups.json")
@@ -231,7 +231,7 @@ class Built(unittest.TestCase):
             if os.environ.get("HH_GATE"): self.fail(msg + " (HH_GATE: the gate relinks build/shift before the tests)")
             self.skipTest(msg)
         why = {f["why"] for f in json.load(open(fj))}
-        self.assertIn("table (D_801D8C00 index 10) file025->file036", why)       # cutscene k is file026 + k
+        self.assertIn("table (gDemoTimelines index 10) file025->file036", why)       # cutscene k is file026 + k
         self.assertIn("table (gPlacementTypeDescs index 164) file008->file054", why)      # a descriptor: room 64's objects
         self.assertIn("table (gPlacementTypeDescs index 6) file008->file024", why)        # data, not file009's function
         self.assertIn("table (gRoomTable index 0) file008->file013", why)        # room 0's script

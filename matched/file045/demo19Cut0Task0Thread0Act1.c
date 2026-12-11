@@ -2,7 +2,7 @@
 
 extern f32 D_801E8050;
 extern s32 D_801E8054;
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 
 
 struct demo19Cut0Task0Thread0Act1_StructInner {
@@ -17,9 +17,9 @@ struct demo19Cut0Task0Thread0Act1_StructOuter {
     u8 pad[0xE8];
     struct demo19Cut0Task0Thread0Act1_StructMid *unkE8;
 };
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern u32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern u32 demoFrameTimerGet(s32, s32);
 extern struct demo19Cut0Task0Thread0Act1_StructOuter D_801BBBF0;
 extern f32 D_801E8D10;
 extern f32 D_801E8D14;
@@ -36,11 +36,11 @@ s32 demo19Cut0Task0Thread0Act1(s32 arg0, s32 arg1) {
     f32 save38;
     f32 save3C;
     f32 start30, start38, start3C, start44;
-    if (func_801C1088(0, 0, 0x78) != 0) {
-        func_801C10D8(0, 0);
+    if (demoFrameTimerElapsed(0, 0, 0x78) != 0) {
+        demoFrameTimerStop(0, 0);
         return 2;
     }
-    v = func_801C1134(0, 0);
+    v = demoFrameTimerGet(0, 0);
     if (v < 0x32U) {
         b = (f32)v / 50.0f;
         a = (-66.05555725f * b) + -0.9f;
@@ -96,7 +96,7 @@ doneSaving:
         case 10:
         case 22:
             p = CAMERA;
-            func_8038D33C(p->unk30, p->unk34, *(s32 *)&p->unk38, 0x677, 1.5f, 1.0f);
+            demoSoundPlayAt(p->unk30, p->unk34, *(s32 *)&p->unk38, 0x677, 1.5f, 1.0f);
             break;
         }
     }

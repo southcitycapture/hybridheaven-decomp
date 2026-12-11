@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern u8 *func_80003D3C(u8 *);
-extern void func_80003DB4(void);
+extern u8 *romDecodeNextByte(u8 *);
+extern void romDecodeRefill(void);
 extern u32 D_8005D010;
 extern u32 D_8005D014;
 extern s32 D_8005D018;
@@ -27,26 +27,26 @@ u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
     D_8005D018 = D_8005D01C = arg2;
     D_8005D01C--;
     src = D_80089518;
-    func_80003DB4();
+    romDecodeRefill();
     while (D_8005D01C > 0) {
         size = *src << 24;
-        byte1 = func_80003D3C(src);
+        byte1 = romDecodeNextByte(src);
         size += *byte1 << 16;
-        byte2 = func_80003D3C(byte1);
+        byte2 = romDecodeNextByte(byte1);
         size += *byte2 << 8;
-        byte3 = func_80003D3C(byte2);
+        byte3 = romDecodeNextByte(byte2);
         size += *byte3;
-        payload = func_80003D3C(byte3);
+        payload = romDecodeNextByte(byte3);
         src = payload;
         end = D_8005D014 + size - 4;
         if (!(size & 0xF0000000)) {
             while (D_8005D014 < end) {
                 cmd = *src;
-                src = func_80003D3C(src);
+                src = romDecodeNextByte(src);
                 if (cmd < 0x80) {
                     off = (*src + (cmd << 8)) & 0x3FF;
                     n = (cmd >> 2) + 2;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     from = arg1 - off;
                     while (n--) {
                         *arg1++ = *from++;
@@ -55,20 +55,20 @@ u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
                     literal_count = cmd & 0x1F;
                     while (literal_count--) {
                         *arg1++ = *src;
-                        src = func_80003D3C(src);
+                        src = romDecodeNextByte(src);
                     }
                 } else {
                     if (cmd < 0xE0) {
                         n = (cmd & 0x1F) + 2;
                         val = *src;
-                        src = func_80003D3C(src);
+                        src = romDecodeNextByte(src);
                     } else {
                         val = 0;
                         if (cmd < 0xFF) {
                             n = (cmd & 0x1F) + 2;
                         } else {
                             n = *src + 2;
-                            src = func_80003D3C(src);
+                            src = romDecodeNextByte(src);
                         }
                     }
                     while (n--) {
@@ -83,24 +83,24 @@ u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
             while (D_8005D024 < D_8005D026) {
                 if (D_8005D024 != 0) {
                     size = *src << 24;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     size += *src << 16;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     size += *src << 8;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     size += *src;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     end = D_8005D014 + size - 4;
                     arg1 = base;
                 }
                 size &= 0x0FFFFFFF;
                 while (D_8005D014 < end) {
                     cmd = *src;
-                    src = func_80003D3C(src);
+                    src = romDecodeNextByte(src);
                     if (cmd < 0x80) {
                         off = (*src + (cmd << 8)) & 0x3FF;
                         n = (cmd >> 2) + 2;
-                        src = func_80003D3C(src);
+                        src = romDecodeNextByte(src);
                         from = arg1 - off * D_8005D026;
                         while (n--) {
                             *arg1 = *from;
@@ -112,20 +112,20 @@ u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
                         while (n--) {
                             *arg1 = *src;
                             arg1 += D_8005D026;
-                            src = func_80003D3C(src);
+                            src = romDecodeNextByte(src);
                         }
                     } else {
                         if (cmd < 0xE0) {
                             n = (cmd & 0x1F) + 2;
                             val = *src;
-                            src = func_80003D3C(src);
+                            src = romDecodeNextByte(src);
                         } else {
                             val = 0;
                             if (cmd < 0xFF) {
                                 n = (cmd & 0x1F) + 2;
                             } else {
                                 n = *src + 2;
-                                src = func_80003D3C(src);
+                                src = romDecodeNextByte(src);
                             }
                         }
                         while (n--) {
@@ -139,7 +139,7 @@ u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
             }
         }
         while (end++ & 0xF) {
-            src = func_80003D3C(src);
+            src = romDecodeNextByte(src);
         }
     }
     return arg1;

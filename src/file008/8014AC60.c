@@ -74,7 +74,7 @@ extern u16 itemObjNewId();
 extern u8 *itemObjAlloc(void);
 extern void *itemObjFind(u16 arg0);
 extern s32 itemObjFindSaved(u16);
-s32 func_801FF180(f32, f32, s32, s16, void *, u8, u16);
+s32 itemObjCreate(f32, f32, s32, s16, void *, u8, u16);
 
 struct func_8014ADB4_Struct {
     u8 unk0;
@@ -115,7 +115,7 @@ u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16
         }
         p->unk8 = arg5;
         p->unk9 = arg6;
-        p->unk4 = func_801FF180(arg0, arg1, arg2, arg3, p, arg5, arg6);
+        p->unk4 = itemObjCreate(arg0, arg1, arg2, arg3, p, arg5, arg6);
         if (p->unk4 == 0) {
             return 0;
         }
@@ -126,7 +126,7 @@ u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16
 
 
 struct itemObjSpawnBox_Struct { u8 a; u8 b; u16 c; s32 d; u8 e; u8 f; };
-extern s32 func_801FF260(f32, f32, s32, s16, void *, u8, u16);
+extern s32 itemObjCreateBox(f32, f32, s32, s16, void *, u8, u16);
 
 u16 itemObjSpawnBox(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, u16 arg6)
 {
@@ -167,7 +167,7 @@ u16 itemObjSpawnBox(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned c
     }
     p->e = arg5;
     p->f = arg6;
-    sp2C = func_801FF260(arg0, arg1, arg2, arg3, p, arg5, arg6);
+    sp2C = itemObjCreateBox(arg0, arg1, arg2, arg3, p, arg5, arg6);
     p->d = sp2C;
     if (p->d == 0)
     {
@@ -185,7 +185,7 @@ struct itemObjRemove_Struct {
     s32 unk4;
 };
 
-extern void func_801FF438(s32, u16);
+extern void itemObjDestroy(s32, u16);
 
 s32 itemObjRemove(u16 arg0, u16 arg1) {
     s8 *temp_v0_2;
@@ -196,7 +196,7 @@ s32 itemObjRemove(u16 arg0, u16 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk0 = 0;
         if (temp_v0->unk4 != 0) {
-            func_801FF438(temp_v0->unk4, arg1);
+            itemObjDestroy(temp_v0->unk4, arg1);
         }
     } else {
         return 0;
@@ -323,8 +323,8 @@ s32 itemObjGetParam(u16 arg0) {
     return 0xFF00;
 }
 
-#define itemObjSetPos_Struct itemObjSetPos_Struct__func_8014B2FC
-#define itemObjSetPos_StructInner itemObjSetPos_StructInner__func_8014B2FC
+#define itemObjSetPos_Struct itemObjSetPos_Struct__itemObjSetFlags
+#define itemObjSetPos_StructInner itemObjSetPos_StructInner__itemObjSetFlags
 struct itemObjSetPos_StructInner {
     u8 pad[0x90];
     f32 unk90;
@@ -339,7 +339,7 @@ struct itemObjSetPos_Struct {
 
 struct itemObjSetPos_Struct;
 
-s32 func_8014B2FC(arg0, arg1)
+s32 itemObjSetFlags(arg0, arg1)
     u16 arg0;
     u8 arg1;
 {
@@ -852,10 +852,10 @@ void itemObjRemoveMarked(void)
 #define itemObjGetKind itemObjGetKind__itemObjFindNear
 #define itemObjFind itemObjFind__itemObjFindNear
 #define itemObjIsBox itemObjIsBox__itemObjFindNear
-#define itemObjBoxIsOpened itemObjBoxIsOpened__itemObjFindNear
-#define itemObjBoxIsOpening itemObjBoxIsOpening__itemObjFindNear
+#define itemObjBoxIsMoving itemObjBoxIsMoving__itemObjFindNear
+#define itemObjBoxIsOpen itemObjBoxIsOpen__itemObjFindNear
 #define itemObjBoxOpen itemObjBoxOpen__itemObjFindNear
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__itemObjFindNear
+#define itemObjBoxClose itemObjBoxClose__itemObjFindNear
 #define itemObjBoxGetStyle itemObjBoxGetStyle__itemObjFindNear
 #define itemObjBoxGetStyle_Struct itemObjBoxGetStyle_Struct__itemObjFindNear
 #define itemObjBoxSetFalling itemObjBoxSetFalling__itemObjFindNear
@@ -893,8 +893,8 @@ s32 itemObjGetFlags(s32 arg0);
 s32 itemObjMarkRemove(s32 arg0);
 s32 itemObjGetKind(s32 arg0);
 s32 itemObjIsBox(s32 arg0);
-s32 itemObjBoxIsOpened(s32 arg0);
-s32 itemObjBoxIsOpening(s32 arg0);
+s32 itemObjBoxIsMoving(s32 arg0);
+s32 itemObjBoxIsOpen(s32 arg0);
 struct itemObjBoxGetStyle_Struct {
     u8 unk0;
     u8 pad1[3];
@@ -903,7 +903,7 @@ struct itemObjBoxGetStyle_Struct {
     u8 unk9;
 };
 s32 itemObjBoxOpen(unsigned int arg0);
-s32 itemObjBoxFinishOpen(unsigned int arg0);
+s32 itemObjBoxClose(unsigned int arg0);
 s32 itemObjBoxGetStyle(s32 arg0);
 struct itemObjBoxSetFalling_Inner {
     u8 pad0[0xA8];
@@ -963,10 +963,10 @@ extern f32 D_8019026C;
 #undef itemObjGetKind
 #undef itemObjFind
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
-#undef itemObjBoxIsOpening
+#undef itemObjBoxIsMoving
+#undef itemObjBoxIsOpen
 #undef itemObjBoxOpen
-#undef itemObjBoxFinishOpen
+#undef itemObjBoxClose
 #undef itemObjBoxGetStyle
 #undef itemObjBoxGetStyle_Struct
 #undef itemObjBoxSetFalling
@@ -989,10 +989,10 @@ extern f32 D_8019026C;
 #define itemObjFindNear_Entry itemObjFindNear_Entry__itemObjFindNear_72cbb827
 #define itemObjFindNear_Obj itemObjFindNear_Obj__itemObjFindNear_72cbb827
 #define itemObjIsBox itemObjIsBox__itemObjFindNear_72cbb827
-#define itemObjBoxIsOpened itemObjBoxIsOpened__itemObjFindNear_72cbb827
-#define itemObjBoxIsOpening itemObjBoxIsOpening__itemObjFindNear_72cbb827
+#define itemObjBoxIsMoving itemObjBoxIsMoving__itemObjFindNear_72cbb827
+#define itemObjBoxIsOpen itemObjBoxIsOpen__itemObjFindNear_72cbb827
 #define itemObjBoxOpen itemObjBoxOpen__itemObjFindNear_72cbb827
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__itemObjFindNear_72cbb827
+#define itemObjBoxClose itemObjBoxClose__itemObjFindNear_72cbb827
 #define itemObjBoxGetStyle itemObjBoxGetStyle__itemObjFindNear_72cbb827
 #define itemObjBoxGetStyle_Struct itemObjBoxGetStyle_Struct__itemObjFindNear_72cbb827
 #define itemObjBoxSetFalling itemObjBoxSetFalling__itemObjFindNear_72cbb827
@@ -1030,8 +1030,8 @@ s32 itemObjGetFlags(s32 arg0);
 s32 itemObjMarkRemove(s32 arg0);
 s32 itemObjGetKind(s32 arg0);
 s32 itemObjIsBox(s32 arg0);
-s32 itemObjBoxIsOpened(s32 arg0);
-s32 itemObjBoxIsOpening(s32 arg0);
+s32 itemObjBoxIsMoving(s32 arg0);
+s32 itemObjBoxIsOpen(s32 arg0);
 struct itemObjBoxGetStyle_Struct {
     u8 unk0;
     u8 pad1[3];
@@ -1040,7 +1040,7 @@ struct itemObjBoxGetStyle_Struct {
     u8 unk9;
 };
 s32 itemObjBoxOpen(unsigned int arg0);
-s32 itemObjBoxFinishOpen(unsigned int arg0);
+s32 itemObjBoxClose(unsigned int arg0);
 s32 itemObjBoxGetStyle(s32 arg0);
 struct itemObjBoxSetFalling_Inner {
     u8 pad0[0xA8];
@@ -1274,10 +1274,10 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 #undef itemObjFindNear_Entry
 #undef itemObjFindNear_Obj
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
-#undef itemObjBoxIsOpening
+#undef itemObjBoxIsMoving
+#undef itemObjBoxIsOpen
 #undef itemObjBoxOpen
-#undef itemObjBoxFinishOpen
+#undef itemObjBoxClose
 #undef itemObjBoxGetStyle
 #undef itemObjBoxGetStyle_Struct
 #undef itemObjBoxSetFalling
@@ -1297,10 +1297,10 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 #define itemObjGetKind itemObjGetKind__itemObjFindNear
 #define itemObjFind itemObjFind__itemObjFindNear
 #define itemObjIsBox itemObjIsBox__itemObjFindNear
-#define itemObjBoxIsOpened itemObjBoxIsOpened__itemObjFindNear
-#define itemObjBoxIsOpening itemObjBoxIsOpening__itemObjFindNear
+#define itemObjBoxIsMoving itemObjBoxIsMoving__itemObjFindNear
+#define itemObjBoxIsOpen itemObjBoxIsOpen__itemObjFindNear
 #define itemObjBoxOpen itemObjBoxOpen__itemObjFindNear
-#define itemObjBoxFinishOpen itemObjBoxFinishOpen__itemObjFindNear
+#define itemObjBoxClose itemObjBoxClose__itemObjFindNear
 #define itemObjBoxGetStyle itemObjBoxGetStyle__itemObjFindNear
 #define itemObjBoxGetStyle_Struct itemObjBoxGetStyle_Struct__itemObjFindNear
 #define itemObjBoxSetFalling itemObjBoxSetFalling__itemObjFindNear
@@ -1323,10 +1323,10 @@ u16 itemObjFindNear(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 #undef itemObjGetKind
 #undef itemObjFind
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
-#undef itemObjBoxIsOpening
+#undef itemObjBoxIsMoving
+#undef itemObjBoxIsOpen
 #undef itemObjBoxOpen
-#undef itemObjBoxFinishOpen
+#undef itemObjBoxClose
 #undef itemObjBoxGetStyle
 #undef itemObjBoxGetStyle_Struct
 #undef itemObjBoxSetFalling
@@ -1352,11 +1352,11 @@ s32 itemObjIsBox(u16 arg0) {
 
 
 
-#define itemObjFind itemObjFind__itemObjBoxIsOpened
+#define itemObjFind itemObjFind__itemObjBoxIsMoving
 extern void *itemObjFind(s32);
 
 
-s32 itemObjBoxIsOpened(s32 arg0) {
+s32 itemObjBoxIsMoving(s32 arg0) {
     u8 *temp_v0;
     u8 temp_v1;
     s32 *p;
@@ -1377,7 +1377,7 @@ s32 itemObjBoxIsOpened(s32 arg0) {
 
 
 
-s32 itemObjBoxIsOpening(u16 arg0) {
+s32 itemObjBoxIsOpen(u16 arg0) {
     u8 *temp_v0;
     u8 temp_v1;
 
@@ -1408,7 +1408,7 @@ struct itemObjBoxOpen_Struct {
     u8 unk8;
     u8 unk9;
 };
-extern s32 func_801FF348(s32);
+extern s32 itemObjBoxStartOpen(s32);
 
 s32 itemObjBoxOpen(u16 arg0)
 {
@@ -1416,14 +1416,14 @@ s32 itemObjBoxOpen(u16 arg0)
 
     temp_v0 = (struct itemObjBoxOpen_Struct *) itemObjFind(arg0);
     if (((temp_v0 != 0) && (temp_v0->unk0 & 2)) && (temp_v0->unk4 != 0)) {
-        return func_801FF348(temp_v0->unk4);
+        return itemObjBoxStartOpen(temp_v0->unk4);
     }
     return 0;
 }
 
 
-#define itemObjFind itemObjFind__itemObjBoxFinishOpen
-#define itemObjBoxGetStyle_Struct itemObjBoxGetStyle_Struct__itemObjBoxFinishOpen
+#define itemObjFind itemObjFind__itemObjBoxClose
+#define itemObjBoxGetStyle_Struct itemObjBoxGetStyle_Struct__itemObjBoxClose
 extern void *itemObjFind(s32);
 struct itemObjBoxGetStyle_Struct {
     u8 unk0;
@@ -1438,16 +1438,16 @@ struct itemObjBoxGetStyle_Struct {
 #define DPRINT(args)
 #endif
 
-s32 itemObjBoxFinishOpen(unsigned int arg0)
+s32 itemObjBoxClose(unsigned int arg0)
 {
     struct itemObjBoxGetStyle_Struct *temp_v0;
 
     temp_v0 = (struct itemObjBoxGetStyle_Struct *) itemObjFind(arg0 & 0xFFFF);
     if ((temp_v0 != NULL) && (temp_v0->unk0 & 2) && (temp_v0->unk4 != 0)) {
         if (arg0 == 0) {
-            DPRINT(("itemObjBoxFinishOpen: id %d\n", arg0));
+            DPRINT(("itemObjBoxClose: id %d\n", arg0));
         }
-        return func_801FF3D0(temp_v0->unk4);
+        return itemObjBoxStartClose(temp_v0->unk4);
     }
     return 0;
 }

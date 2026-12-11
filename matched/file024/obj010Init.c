@@ -36,9 +36,9 @@ extern u8 D_8017B1F8[];
 extern u8 D_8017B0A8[];
 extern f32 D_801CEAC4;
 extern f32 D_801CEAC8;
-extern u8 func_801C08D4[];
-extern u8 func_801C0A88[];
-void func_801C0B24(s32 arg0, s32 arg1);
+extern u8 obj010Kind0MoveIn[];
+extern u8 obj010Kind1MoveIn[];
+void obj010Kind2Idle(s32 arg0, s32 arg1);
 
 void obj010Init(obj010Init_Struct *arg0, obj010Init_Holder **arg1) {
     s32 t;
@@ -59,14 +59,14 @@ void obj010Init(obj010Init_Struct *arg0, obj010Init_Holder **arg1) {
 c0:
     (*arg1)->unk2C->unk30 = (u32)D_8017B1F8 | 0x40000000;
     (*arg1)->unk2C->unk24 |= 0x5000;
-    gobjSetMidProc((s32)arg0, func_801C08D4);
+    gobjSetMidProc((s32)arg0, obj010Kind0MoveIn);
     arg0->unk24->unk2C->unk4 = 0.0f;
     arg0->unk24->unk2C->unk8 = 13.0f;
     arg0->unk24->unk2C->unkC = -37.0f;
     arg0->unk24->unk2C->unk12 = 0x800;
     return;
 c1:
-    gobjSetMidProc((s32)arg0, func_801C0A88);
+    gobjSetMidProc((s32)arg0, obj010Kind1MoveIn);
     arg0->unk24->unk2C->unk4 = 0.0f;
     arg0->unk24->unk2C->unk8 = -13.0f;
     arg0->unk24->unk2C->unkC = -37.0f;
@@ -78,7 +78,7 @@ c2:
     (*arg1)->unk2C->unk1C = k;
     (*arg1)->unk2C->unk20 = k;
     (*arg1)->unk2C->unk30 = (u32)D_8017B0A8 | 0x40000000;
-    gobjSetMidProc((s32)arg0, func_801C0B24);
+    gobjSetMidProc((s32)arg0, obj010Kind2Idle);
     arg0->unk24->unk2C->unk4 = 10.0f;
     arg0->unk24->unk2C->unk8 = -30.0f;
     arg0->unk24->unk2C->unkC = 470.0f;

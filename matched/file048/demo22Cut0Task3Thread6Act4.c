@@ -18,14 +18,14 @@ typedef struct demo22Cut0Task3Thread6Act4_StructP {
 } demo22Cut0Task3Thread6Act4_StructP;
 
 s32 demo22Cut0Task3Thread6Act4(s32 arg0, s32 arg1) {
-    if (func_801C1088(3, 6, 0x40) != 0) {
-        func_801C10D8(3, 6);
-        func_801C1000(3, 6);
+    if (demoFrameTimerElapsed(3, 6, 0x40) != 0) {
+        demoFrameTimerStop(3, 6);
+        demoFrameTimerStart(3, 6);
         D_801EA5F8 = ((demo22Cut0Task3Thread6Act4_StructP *)D_8038D8D0)->unk24->unk30->unkC;
         return 5;
     }
     {
-        f32 q = func_801C1134(3, 6) / (f32)0x40;
+        f32 q = demoFrameTimerGet(3, 6) / (f32)0x40;
         ((demo22Cut0Task3Thread6Act4_StructP *)D_8038D8D0)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
     }
     func_801E5C00();

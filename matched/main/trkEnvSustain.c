@@ -15,6 +15,6 @@ void trkEnvSustain(void) {
     if (((trkEnvSustain_Struct *) D_800CBDA4)->unk52 != 0) {
         ((trkEnvSustain_Struct *) D_800CBDA4)->unk4A = 0;
         ((trkEnvSustain_Struct *) D_800CBDA4)->unk4C = ((trkEnvSustain_Struct *) D_800CBDA4)->unk52;
-        func_80023D04();
+        trkSetVolume();
     }
 }

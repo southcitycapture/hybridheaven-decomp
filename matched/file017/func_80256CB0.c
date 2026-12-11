@@ -1,5 +1,5 @@
 #include "context.h"
-void func_80256EA8(s32 arg0, void **arg1);
+void obj078ChildEWaitFlag13C(s32 arg0, void **arg1);
 
 typedef struct func_80256CB0_StructI {
     u8 pad0[4];
@@ -80,5 +80,5 @@ void func_80256CB0(func_80256CB0_StructA *arg0, func_80256CB0_StructM **arg1) {
     (*arg1)->unk30->unk4D = 0xB4;
     (*arg1)->unk30->unk4E = 0;
     arg0->unk90 = 0;
-    gobjSetMidProc(arg0, func_80256EA8);
+    gobjSetMidProc(arg0, obj078ChildEWaitFlag13C);
 }

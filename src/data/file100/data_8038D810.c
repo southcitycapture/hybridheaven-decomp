@@ -5,34 +5,34 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_80164EF0[];
-extern void func_8038B7E0();
-extern void func_8038B924();
-extern void func_8038B930();
-extern void func_8038B964();
-extern void func_8038B970();
-extern void func_8038BBB4();
-extern void func_8038BBC0();
-extern void func_8038BBF4();
-extern void func_8038C5DC();
-extern void func_8038C5E8();
-extern void func_8038C5F4();
-extern void func_8038CA14();
-extern void func_8038CA20();
-extern void func_8038CA2C();
-extern void func_8038D1B8();
-extern void func_8038D1C4();
-extern void func_8038D1D0();
-extern void func_8038D7EC();
-extern void func_8038D7F8();
-extern void func_8038D804();
+extern void demoCamState5();
+extern void demoCamState6();
+extern void demoCamState7();
+extern void demoFadeState5();
+extern void demoFadeState6();
+extern void demoFadeState7();
+extern void demoGroundObjInit();
+extern void demoGroundState5();
+extern void demoGroundState6Restart();
+extern void demoGroundState7();
+extern void demoMeshObjInit();
+extern void demoMeshState5();
+extern void demoMeshState6Restart();
+extern void demoMeshState7();
+extern void demoSoundState5();
+extern void demoSoundState6();
+extern void demoSoundState7();
+extern void demoTalkState5();
+extern void demoTalkState6();
+extern void demoTalkState7();
 extern u32 D_8038D8F4[];
 extern u32 D_8038D964[];
 extern u32 D_8038D9F4[];
 extern u32 D_8038DA94[];
 
 u32 D_8038D810[0x10] = {
-    (u32)func_8038B924, (u32)func_8038B930, (u32)func_8038B964, 0x00002123,
-    (u32)D_80000000, 0x00000000, (u32)func_8038B7E0, 0x00000000,
+    (u32)demoGroundState5, (u32)demoGroundState6Restart, (u32)demoGroundState7, 0x00002123,
+    (u32)D_80000000, 0x00000000, (u32)demoGroundObjInit, 0x00000000,
     0x00002124, 0x80000900, 0x10000006, (u32)D_80164EF0,
     0x00002125, 0x80000C00, 0x10000006, (u32)D_80164EF0,
 };
@@ -46,7 +46,7 @@ u32 D_8038D854[0x3] = {
 };
 
 u32 D_8038D860[0x3] = {
-    (u32)func_8038BBB4, (u32)func_8038BBC0, (u32)func_8038BBF4,
+    (u32)demoMeshState5, (u32)demoMeshState6Restart, (u32)demoMeshState7,
 };
 
 u32 D_8038D86C[0x1] = {
@@ -59,7 +59,7 @@ u32 D_8038D870[0x1] = {
 
 u32 D_8038D874[0x16] = {
     0x00000000, 0x00009090, (u32)D_80000000, 0x00000000,
-    (u32)func_8038B970, 0x00000000, 0x00001234, 0x80000900,
+    (u32)demoMeshObjInit, 0x00000000, 0x00001234, 0x80000900,
     0x1000000C, (u32)D_80164EF0, 0x00001235, 0x80000600,
     0x1000000C, (u32)D_80164EF0, 0x00001236, 0x80000500,
     0x1000000C, (u32)D_80164EF0, 0x00001237, 0x80000C00,
@@ -75,7 +75,7 @@ u32 D_8038D8D0[0x4] = {
 };
 
 u32 D_8038D8E0[0x3] = {
-    (u32)func_8038C5DC, (u32)func_8038C5E8, (u32)func_8038C5F4,
+    (u32)demoCamState5, (u32)demoCamState6, (u32)demoCamState7,
 };
 
 u32 D_8038D8EC[0x1] = {
@@ -156,7 +156,7 @@ u32 D_8038DB54[0x3] = {
 };
 
 u32 D_8038DB60[0x3] = {
-    (u32)func_8038CA14, (u32)func_8038CA20, (u32)func_8038CA2C,
+    (u32)demoFadeState5, (u32)demoFadeState6, (u32)demoFadeState7,
 };
 
 u32 D_8038DB6C[0x1] = {
@@ -172,7 +172,7 @@ u32 D_8038DB74[0x3] = {
 };
 
 u32 D_8038DB80[0x3] = {
-    (u32)func_8038D1B8, (u32)func_8038D1C4, (u32)func_8038D1D0,
+    (u32)demoTalkState5, (u32)demoTalkState6, (u32)demoTalkState7,
 };
 
 u32 D_8038DB8C[0x1] = {
@@ -252,7 +252,7 @@ u32 D_8038DBEC[0x1] = {
 };
 
 u32 D_8038DBF0[0x3] = {
-    (u32)func_8038D7EC, (u32)func_8038D7F8, (u32)func_8038D804,
+    (u32)demoSoundState5, (u32)demoSoundState6, (u32)demoSoundState7,
 };
 
 u32 D_8038DBFC[0x1] = {

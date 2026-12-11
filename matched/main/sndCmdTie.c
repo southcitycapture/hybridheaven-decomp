@@ -12,7 +12,7 @@ typedef struct sndCmdTie_Struct {
     u16 unk4C;
 } sndCmdTie_Struct;
 
-extern s32 func_80023D04(void);
+extern s32 trkSetVolume(void);
 extern void trkEnvTick(void *);
 
 /* GGA: sndCmdTie */
@@ -38,7 +38,7 @@ void sndCmdTie(void) {
             trkEnvTick(&D_800CBDA4);
         }
         if (((sndCmdTie_Struct *) D_800CBDA4)->unk6 & 1) {
-            func_80023D04();
+            trkSetVolume();
         }
     }
 }

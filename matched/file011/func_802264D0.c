@@ -1,12 +1,12 @@
 #include "common.h"
-struct func_802253B8_Struct {
+struct battleFighterRumblePort_Struct {
     u8 pad0[0x2C];
     u16 unk2C;
     u8 pad1[0xDC - 0x2E];
     s32 unkDC;
 };
-extern struct func_802253B8_Struct D_801BBBF0;
-struct func_80224B64_Globals {
+extern struct battleFighterRumblePort_Struct D_801BBBF0;
+struct battleFighterOpponentTurnClass_Globals {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xEC - 0xE0];
@@ -36,7 +36,7 @@ void func_802264D0(s32 arg0, u16 arg1)
 
     other.value = ((struct func_802264D0_StructActor *)
         (arg0 != D_801BBBF0.unkDC ? D_801BBBF0.unkDC :
-         ((struct func_80224B64_Globals *)&D_801BBBF0)->unkEC))->kind;
+         ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkEC))->kind;
     firstKind = ((struct func_802264D0_StructActor *)arg0)->kind;
     table = D_8023C90C;
     if ((firstKind == 0x29 || firstKind == 0x2D || firstKind == 0x2C || firstKind == 0x2B ||

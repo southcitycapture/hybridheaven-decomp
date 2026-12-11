@@ -9,9 +9,9 @@ struct demo09Cut0Task3Thread3Act2Wait_Struct1 {
 };
 extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 
 
 typedef struct demo09Cut0Task3Thread5Act4_StructB {
@@ -42,12 +42,12 @@ extern f32 D_801E8CE8;
 s32 demo09Cut0Task3Thread5Act4(s32 arg0, s32 arg1) {
     s32 sp1C;
     f32 t;
-    if (func_801C0DE4(3, 5, 4.5000038146972656f) != 0) {
-        func_801C0EB0(3, 5);
+    if (demoTimerElapsed(3, 5, 4.5000038146972656f) != 0) {
+        demoTimerStop(3, 5);
         return 5;
     }
-    sp1C = func_801C0DE4(3, 5, 2.2500019073486328f);
-    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / 1000000.0) / 4.50000381f;
+    sp1C = demoTimerElapsed(3, 5, 2.2500019073486328f);
+    t = (f32)(func_80034C24(demoTimerGetMicros(3, 5)) / 1000000.0) / 4.50000381f;
     G4F4C->unk14->unk30->unk4 = 0 * t + 373.0f;
     G4F4C->unk14->unk30->unk8 = 49.5999985f * t + 81.4000015f;
     G4F4C->unk14->unk30->unkC = 16.5f * t + 495.299988f;

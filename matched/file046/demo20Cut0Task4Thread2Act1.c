@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern f32 D_801EB3B4;
-extern void func_801D3750(s32);
+extern void demo02Actor2F148SetBob(s32);
 
 typedef struct demo20Cut0Task4Thread2Act1_Struct_Vals {
     u8 pad0[4];
@@ -30,8 +30,8 @@ s32 demo20Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
         ((demo20Cut0Task4Thread2Act1_Struct_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = 12.0f;
         ((demo20Cut0Task4Thread2Act1_Struct_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = 5120.0f;
         ((demo20Cut0Task4Thread2Act1_Struct_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
-        func_801CC470(2, 0x03200053, 0, 0x100, 15.0f);
-        func_801D3750(1);
+        demoMotionSet(2, 0x03200053, 0, 0x100, 15.0f);
+        demo02Actor2F148SetBob(1);
         return 2;
     }
     return 1;

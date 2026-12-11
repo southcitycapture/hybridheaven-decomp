@@ -1,0 +1,46 @@
+#include "common.h"
+extern u16 D_801BBBF8;
+extern void gobjSetMidProc(void *, void *);
+extern s32 func_80010550();
+extern void func_80011198(s32, s32);
+typedef struct savePointStepOff_Glob {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} savePointStepOff_Glob;
+
+extern s32 func_8014B4A0(u16, void *);
+extern savePointStepOff_Glob D_80388778;
+extern u16 func_80011140(s32, s32, savePointStepOff_Glob, s32);
+extern void func_801C4908(void *, s32, s32, s32);
+extern s32 func_8012AE54(void *, s32, s32, f32);
+extern void savePointCamSet();
+extern struct savePointStepOff_Glob D_80216B90;
+
+struct savePointWalkTo_Obj {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+struct savePointWalkTo_Struct {
+    u8 pad0[0x5C];
+    struct savePointWalkTo_Obj *unk5C;
+};
+
+void savePointWalkTo(struct savePointWalkTo_Struct *arg0, s32 arg1) {
+    f32 sp2C[7];
+    struct savePointWalkTo_Obj *temp_s0;
+
+    temp_s0 = arg0->unk5C;
+    func_8014B4A0(D_801BBBF8, sp2C);
+    func_801C4908(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 0x80);
+    if (func_8012AE54(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 3.0f) == 0) {
+        func_80011198(arg1, (s32)temp_s0);
+        func_80011140(arg1, temp_s0, D_80216B90, 5);
+        gobjSetMidProc(arg0, &savePointCamSet);
+    }
+    if (temp_s0->unk1C == 0x0168003E) {
+        func_80010550(arg1, temp_s0);
+        return;
+    }
+    func_80011140(arg1, temp_s0, D_80388778, 0xA);
+}

@@ -21,8 +21,8 @@ typedef struct demo04Cut0Task4Thread0Act2_StructP1 {
     demo04Cut0Task4Thread0Act2_StructP2 *unk8;
 } demo04Cut0Task4Thread0Act2_StructP1;
 extern demo04Cut0Task4Thread0Act2_StructP1 *D_801DAB14;
-extern void func_801CC550(s32);
-extern s32 func_801CE274();
+extern void demoMotionSeqReset(s32);
+extern s32 demoActor29IsBlending();
 typedef struct demo04Cut0Task4Thread0Act4_StructB {
     u8 pad0[0x8];
     void *unk8;
@@ -41,14 +41,14 @@ typedef struct demo04Cut0Task4Thread0Act4_StructE {
     f32 unk8;
     s32 unkC;
 } demo04Cut0Task4Thread0Act4_StructE;
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 s32 demo04Cut0Task4Thread0Act4(s32 arg0, s32 arg1) {
     demo04Cut0Task4Thread0Act4_StructE *temp_v0;
 
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         temp_v0 = ((demo04Cut0Task4Thread0Act4_StructD *)((demo04Cut0Task4Thread0Act4_StructC *)((demo04Cut0Task4Thread0Act4_StructB *)D_801DAB14)->unk8)->unk24)->unk2C;
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67A, 1.20000005f, 1.0f);
-        func_801CC550(0);
+        demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67A, 1.20000005f, 1.0f);
+        demoMotionSeqReset(0);
         return 5;
     }
     return 4;

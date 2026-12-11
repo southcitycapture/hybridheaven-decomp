@@ -17,7 +17,7 @@ s32 demo00Cut2Task0Thread0Act31Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0767655A) != 0) {
         return 0x20;
     }
-    t = func_801C0B2C();
+    t = demoTimeGetMicros();
     k = (f64)(f32)(func_80034C24(t) / 1000000.0 - 121.21666674613951) / 3.0;
     ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = k * -11.0 + (-182.3);
     fa0 = k * (-0.5999999999999996) + 14.5;

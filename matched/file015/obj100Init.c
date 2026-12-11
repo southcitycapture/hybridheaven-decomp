@@ -2,7 +2,7 @@
 
 extern struct obj066Init_Struct4 D_80164F40;
 extern u8 D_8017AF90[];
-extern struct func_8024C5B4_Struct D_801BBBF0;
+extern struct obj066ChildACamReturn_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);

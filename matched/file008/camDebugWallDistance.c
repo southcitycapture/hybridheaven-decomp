@@ -12,7 +12,7 @@ extern camOperationClaim_Struct D_801BBBF0;
 extern f32 func_8002FC20(f32);
 
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32, s32, s32);
+extern void dbgPrintf(s32, s32, s32, void *, s32, s32, s32, s32);
 extern const u8 D_80189540[];
 
 void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
@@ -51,5 +51,5 @@ void camDebugWallDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
         w = arg2 - *(f32 *)((u8 *)&D_801BBBF0 + 0x388);
         sp54 = func_8002FC20(x * x + y * y + w * w);
     }
-    func_8001DFFC(9, 0x14, 0x78, D_80189540, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
+    dbgPrintf(9, 0x14, 0x78, D_80189540, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
 }

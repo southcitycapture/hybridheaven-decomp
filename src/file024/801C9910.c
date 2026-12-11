@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-struct func_801C9910_Struct {
+struct creditsDrawLine_Struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1;
@@ -16,9 +16,9 @@ extern void func_8001B194(u8, s16, s16, s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_801CF3F0[];
 
-#define func_801C9910_Struct func_801C9910_Struct__func_801C9910
+#define creditsDrawLine_Struct creditsDrawLine_Struct__creditsDrawLine
 
-struct func_801C9910_Struct {
+struct creditsDrawLine_Struct {
     u8 pad0[0x4];
     u8 unk4[0x1E];      /* the text func_8001B204 prints (its format argument) */
     u8 unk22;
@@ -29,7 +29,7 @@ struct func_801C9910_Struct {
     u8 unk29;
     u8 unk2A;
 };
-void func_801C9910(struct func_801C9910_Struct *arg0, f32 arg1) {
+void creditsDrawLine(struct creditsDrawLine_Struct *arg0, f32 arg1) {
     s16 var_a3;
     s16 sp2C;
 
@@ -54,7 +54,7 @@ void func_801C9910(struct func_801C9910_Struct *arg0, f32 arg1) {
         func_8001B194(arg0->unk22, arg0->unk24, sp2C, var_a3);
     }
 }
-#undef func_801C9910_Struct
+#undef creditsDrawLine_Struct
 
 /* Readonly diagnostics, formerly frozen rodata_801C9910_801CF3F4. */
 const u8 D_801CF3F4[0x28] =
@@ -133,7 +133,7 @@ typedef struct func_801C9C44_Struct {
 } func_801C9C44_Struct;
 
 extern void gobjSetMidProc(s32, void (*)(void));
-extern void func_801C9D0C();
+extern void obj172FadeInSprites();
 extern func_801C9C44_Struct D_801CD238;
 extern func_801C9C44_Struct *D_801CFDD4;
 extern f32 D_801CF614;
@@ -143,14 +143,14 @@ extern f32 D_801CF614;
 #define D_801CFDD4 D_801CFDD4__func_801C9C44_ca48c59f
 #define gobjSetMidProc gobjSetMidProc__func_801C9C44_ca48c59f
 #define func_801C9C44_Struct func_801C9C44_Struct__func_801C9C44_ca48c59f
-#define func_801C9D0C func_801C9D0C__func_801C9C44_ca48c59f
+#define obj172FadeInSprites obj172FadeInSprites__func_801C9C44_ca48c59f
 
 typedef struct func_801C9C44_Struct {
     void (*fn)(struct func_801C9C44_Struct *, s32);
     u8 pad[0x28];
 } func_801C9C44_Struct;
 extern void gobjSetMidProc(s32, void (*)(void));
-extern void func_801C9D0C();
+extern void obj172FadeInSprites();
 extern func_801C9C44_Struct D_801CD238;
 extern func_801C9C44_Struct *D_801CFDD4;
 
@@ -167,44 +167,44 @@ void func_801C9C44(s32 arg0, s32 arg1)
   D_801CFDD0 += 1.0f;
   if ((6.63e+03f) <= D_801CFDD0)
   {
-    gobjSetMidProc(arg0, func_801C9D0C);
+    gobjSetMidProc(arg0, obj172FadeInSprites);
   }
 }
 #undef D_801CD238
 #undef D_801CFDD4
 #undef gobjSetMidProc
 #undef func_801C9C44_Struct
-#undef func_801C9D0C
+#undef obj172FadeInSprites
 #define gobjSetMidProc gobjSetMidProc__func_801C9C44
 #undef gobjSetMidProc
 
-#define D_801BBF0A D_801BBF0A__func_801C9D0C
-#define func_801C9DF8 func_801C9DF8__func_801C9D0C
-#define func_801C9F24 func_801C9F24__func_801C9D0C
+#define D_801BBF0A D_801BBF0A__obj172FadeInSprites
+#define obj172FadeOutLeave obj172FadeOutLeave__obj172FadeInSprites
+#define obj172ShowResults obj172ShowResults__obj172FadeInSprites
 
 extern u8 D_801BBF0A[];
-void func_801C9DF8();
-void func_801C9F24();
-typedef struct func_801C9D0C_Inner { u8 pad[0xB]; u8 unkB; } func_801C9D0C_Inner;
-typedef struct func_801C9D0C_Obj { u8 pad[0x30]; func_801C9D0C_Inner *unk30; } func_801C9D0C_Obj;
+void obj172FadeOutLeave();
+void obj172ShowResults();
+typedef struct obj172FadeInSprites_Inner { u8 pad[0xB]; u8 unkB; } obj172FadeInSprites_Inner;
+typedef struct obj172FadeInSprites_Obj { u8 pad[0x30]; obj172FadeInSprites_Inner *unk30; } obj172FadeInSprites_Obj;
 
 #undef D_801BBF0A
-#undef func_801C9DF8
-#undef func_801C9F24
-#define D_801BBF0A D_801BBF0A__func_801C9D0C_939fffc4
-#define func_801C9D0C_Inner func_801C9D0C_Inner__func_801C9D0C_939fffc4
-#define func_801C9D0C_Obj func_801C9D0C_Obj__func_801C9D0C_939fffc4
-#define func_801C9DF8 func_801C9DF8__func_801C9D0C_939fffc4
-#define func_801C9F24 func_801C9F24__func_801C9D0C_939fffc4
+#undef obj172FadeOutLeave
+#undef obj172ShowResults
+#define D_801BBF0A D_801BBF0A__obj172FadeInSprites_939fffc4
+#define obj172FadeInSprites_Inner obj172FadeInSprites_Inner__obj172FadeInSprites_939fffc4
+#define obj172FadeInSprites_Obj obj172FadeInSprites_Obj__obj172FadeInSprites_939fffc4
+#define obj172FadeOutLeave obj172FadeOutLeave__obj172FadeInSprites_939fffc4
+#define obj172ShowResults obj172ShowResults__obj172FadeInSprites_939fffc4
 
 
 extern u8 D_801BBF0A[];
-void func_801C9DF8();
-void func_801C9F24();
-typedef struct func_801C9D0C_Inner { u8 pad[0xB]; u8 unkB; } func_801C9D0C_Inner;
-typedef struct func_801C9D0C_Obj { u8 pad[0x30]; func_801C9D0C_Inner *unk30; } func_801C9D0C_Obj;
+void obj172FadeOutLeave();
+void obj172ShowResults();
+typedef struct obj172FadeInSprites_Inner { u8 pad[0xB]; u8 unkB; } obj172FadeInSprites_Inner;
+typedef struct obj172FadeInSprites_Obj { u8 pad[0x30]; obj172FadeInSprites_Inner *unk30; } obj172FadeInSprites_Obj;
 
-void func_801C9D0C(u8 *arg0, func_801C9D0C_Obj **arg1) {
+void obj172FadeInSprites(u8 *arg0, obj172FadeInSprites_Obj **arg1) {
     s32 i;
     s16 v;
 
@@ -213,9 +213,9 @@ void func_801C9D0C(u8 *arg0, func_801C9D0C_Obj **arg1) {
         *(u16 *)(arg0 + 0x3C) = 0x64;
         v = 0xFF;
         if (D_801BBF0A[0x33] == 0) {
-            gobjSetMidProc(arg0, func_801C9F24);
+            gobjSetMidProc(arg0, obj172ShowResults);
         } else {
-            gobjSetMidProc(arg0, func_801C9DF8);
+            gobjSetMidProc(arg0, obj172FadeOutLeave);
         }
     }
     for (i = 0; i < 5; i++) {
@@ -223,19 +223,19 @@ void func_801C9D0C(u8 *arg0, func_801C9D0C_Obj **arg1) {
     }
 }
 #undef D_801BBF0A
-#undef func_801C9D0C_Inner
-#undef func_801C9D0C_Obj
-#undef func_801C9DF8
-#undef func_801C9F24
-#define D_801BBF0A D_801BBF0A__func_801C9D0C
-#define func_801C9DF8 func_801C9DF8__func_801C9D0C
-#define func_801C9F24 func_801C9F24__func_801C9D0C
+#undef obj172FadeInSprites_Inner
+#undef obj172FadeInSprites_Obj
+#undef obj172FadeOutLeave
+#undef obj172ShowResults
+#define D_801BBF0A D_801BBF0A__obj172FadeInSprites
+#define obj172FadeOutLeave obj172FadeOutLeave__obj172FadeInSprites
+#define obj172ShowResults obj172ShowResults__obj172FadeInSprites
 #undef D_801BBF0A
-#undef func_801C9DF8
-#undef func_801C9F24
+#undef obj172FadeOutLeave
+#undef obj172ShowResults
 
 
-void func_801C9DEC(s32 arg0, s32 arg1) {
+void obj172LeaveIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -245,14 +245,14 @@ void func_801C9DEC(s32 arg0, s32 arg1) {
 extern u8 D_801CF41C[];
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
-typedef struct func_801C9DF8_Struct {
+typedef struct obj172FadeOutLeave_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_801C9DF8_Struct;
+} obj172FadeOutLeave_Struct;
 
-#define obj172Main_Struct obj172Main_Struct__func_801C9DF8
-#define obj172Main_StructChild obj172Main_StructChild__func_801C9DF8
-#define func_801C9DF8_Struct func_801C9DF8_Struct__func_801C9DF8
+#define obj172Main_Struct obj172Main_Struct__obj172FadeOutLeave
+#define obj172Main_StructChild obj172Main_StructChild__obj172FadeOutLeave
+#define obj172FadeOutLeave_Struct obj172FadeOutLeave_Struct__obj172FadeOutLeave
 struct obj172Main_StructChild {
     u8 pad[0xB];
     u8 unkB;
@@ -264,12 +264,12 @@ struct obj172Main_Struct {
     struct obj172Main_StructChild *unk30;
 };
 
-typedef struct func_801C9DF8_Struct {
+typedef struct obj172FadeOutLeave_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_801C9DF8_Struct;
+} obj172FadeOutLeave_Struct;
 
-void func_801C9DF8(func_801C9DF8_Struct *arg0, struct obj172Main_Struct **arg1) {
+void obj172FadeOutLeave(obj172FadeOutLeave_Struct *arg0, struct obj172Main_Struct **arg1) {
     s16 v;
     s32 i;
 
@@ -279,7 +279,7 @@ void func_801C9DF8(func_801C9DF8_Struct *arg0, struct obj172Main_Struct **arg1) 
         if (v < 0) {
             v = 0;
             func_8012FE50(0x20, 0xC2, 1, 1, 0);
-            gobjSetMidProc(arg0, func_801C9DEC);
+            gobjSetMidProc(arg0, obj172LeaveIdle);
         }
         func_8001A804(5, "px py sx sy sf wr wg wb wa fr fg fb fa", 8, 8, 0x130, 0xE0, 4, 0, 0, 0, 0xFF - v, 0, 0, 0, 0xFF - v);
         for (i = 0; i < 5; i++) {
@@ -291,7 +291,7 @@ void func_801C9DF8(func_801C9DF8_Struct *arg0, struct obj172Main_Struct **arg1) 
 }
 #undef obj172Main_Struct
 #undef obj172Main_StructChild
-#undef func_801C9DF8_Struct
+#undef obj172FadeOutLeave_Struct
 
 /* Readonly diagnostics, formerly frozen rodata_801C9910_801CF444. */
 const u8 D_801CF444[0x1C] =
@@ -349,46 +349,46 @@ const u8 D_801CF588[0x4] =
 const u8 D_801CF58C[0x28] =
     "px py sx sy sf wr wg wb wa fr fg fb fa\000";
 
-#define func_801CA284 func_801CA284__func_801C9F24
+#define obj172ResultsFadeIn obj172ResultsFadeIn__obj172ShowResults
 extern u8 D_80089474[];
 
-struct func_801C9F24_Struct2 { u8 pad[0xB]; u8 unkB; };
-struct func_801C9F24_Struct0 { u8 pad[0x30]; struct func_801C9F24_Struct2 *unk30; };
-extern s32 func_801CA530();
-extern s32 func_801CA590(s32);
-extern s32 func_801CA5AC();
-extern s32 func_801CA630();
+struct obj172ShowResults_Struct2 { u8 pad[0xB]; u8 unkB; };
+struct obj172ShowResults_Struct0 { u8 pad[0x30]; struct obj172ShowResults_Struct2 *unk30; };
+extern s32 resultTotalBattles();
+extern s32 resultRankCount(s32);
+extern s32 resultFavoriteFinisher();
+extern s32 resultOffenseRate();
 extern u16 D_801BBBFA;
 extern s32 D_8001B204();
-struct func_801C9F24_Struct3 { u8 pad[0x3C]; u16 unk3C; };
-void func_801CA284();
+struct obj172ShowResults_Struct3 { u8 pad[0x3C]; u16 unk3C; };
+void obj172ResultsFadeIn();
 extern const u8 D_801CF444[], D_801CF460[], D_801CF480[], D_801CF49C[], D_801CF4A4[], D_801CF4C4[], D_801CF4E0[], D_801CF4FC[], D_801CF518[], D_801CF534[], D_801CF550[], D_801CF56C[], D_801CF588[], D_801CF58C[];
 
-#undef func_801CA284
-#define D_801CF444 D_801CF444__func_801C9F24_1fc5d43f
-#define D_801CF460 D_801CF460__func_801C9F24_1fc5d43f
-#define D_801CF480 D_801CF480__func_801C9F24_1fc5d43f
-#define D_801CF49C D_801CF49C__func_801C9F24_1fc5d43f
-#define D_801CF4A4 D_801CF4A4__func_801C9F24_1fc5d43f
-#define D_801CF4C4 D_801CF4C4__func_801C9F24_1fc5d43f
-#define D_801CF4E0 D_801CF4E0__func_801C9F24_1fc5d43f
-#define D_801CF4FC D_801CF4FC__func_801C9F24_1fc5d43f
-#define D_801CF518 D_801CF518__func_801C9F24_1fc5d43f
-#define D_801CF534 D_801CF534__func_801C9F24_1fc5d43f
-#define D_801CF550 D_801CF550__func_801C9F24_1fc5d43f
-#define D_801CF56C D_801CF56C__func_801C9F24_1fc5d43f
-#define D_801CF588 D_801CF588__func_801C9F24_1fc5d43f
-#define D_801CF58C D_801CF58C__func_801C9F24_1fc5d43f
-#define func_801C9F24_Struct0 func_801C9F24_Struct0__func_801C9F24_1fc5d43f
-#define func_801C9F24_Struct2 func_801C9F24_Struct2__func_801C9F24_1fc5d43f
-#define func_801C9F24_Struct3 func_801C9F24_Struct3__func_801C9F24_1fc5d43f
-#define func_801CA284 func_801CA284__func_801C9F24_1fc5d43f
+#undef obj172ResultsFadeIn
+#define D_801CF444 D_801CF444__obj172ShowResults_1fc5d43f
+#define D_801CF460 D_801CF460__obj172ShowResults_1fc5d43f
+#define D_801CF480 D_801CF480__obj172ShowResults_1fc5d43f
+#define D_801CF49C D_801CF49C__obj172ShowResults_1fc5d43f
+#define D_801CF4A4 D_801CF4A4__obj172ShowResults_1fc5d43f
+#define D_801CF4C4 D_801CF4C4__obj172ShowResults_1fc5d43f
+#define D_801CF4E0 D_801CF4E0__obj172ShowResults_1fc5d43f
+#define D_801CF4FC D_801CF4FC__obj172ShowResults_1fc5d43f
+#define D_801CF518 D_801CF518__obj172ShowResults_1fc5d43f
+#define D_801CF534 D_801CF534__obj172ShowResults_1fc5d43f
+#define D_801CF550 D_801CF550__obj172ShowResults_1fc5d43f
+#define D_801CF56C D_801CF56C__obj172ShowResults_1fc5d43f
+#define D_801CF588 D_801CF588__obj172ShowResults_1fc5d43f
+#define D_801CF58C D_801CF58C__obj172ShowResults_1fc5d43f
+#define obj172ShowResults_Struct0 obj172ShowResults_Struct0__obj172ShowResults_1fc5d43f
+#define obj172ShowResults_Struct2 obj172ShowResults_Struct2__obj172ShowResults_1fc5d43f
+#define obj172ShowResults_Struct3 obj172ShowResults_Struct3__obj172ShowResults_1fc5d43f
+#define obj172ResultsFadeIn obj172ResultsFadeIn__obj172ShowResults_1fc5d43f
 
 
-struct func_801C9F24_Struct2 { u8 pad[0xB]; u8 unkB; };
-struct func_801C9F24_Struct0 { u8 pad[0x30]; struct func_801C9F24_Struct2 *unk30; };
-struct func_801C9F24_Struct3 { u8 pad[0x3C]; u16 unk3C; };
-void func_801CA284();
+struct obj172ShowResults_Struct2 { u8 pad[0xB]; u8 unkB; };
+struct obj172ShowResults_Struct0 { u8 pad[0x30]; struct obj172ShowResults_Struct2 *unk30; };
+struct obj172ShowResults_Struct3 { u8 pad[0x3C]; u16 unk3C; };
+void obj172ResultsFadeIn();
 extern const u8 D_801CF444[];
 extern const u8 D_801CF460[];
 extern const u8 D_801CF480[];
@@ -404,7 +404,7 @@ extern const u8 D_801CF56C[];
 extern const u8 D_801CF588[];
 extern const u8 D_801CF58C[];
 
-void func_801C9F24(struct func_801C9F24_Struct3 *arg0, struct func_801C9F24_Struct0 **arg1) {
+void obj172ShowResults(struct obj172ShowResults_Struct3 *arg0, struct obj172ShowResults_Struct0 **arg1) {
     s32 v;
     s16 sp52;
     s32 i;
@@ -414,21 +414,21 @@ void func_801C9F24(struct func_801C9F24_Struct3 *arg0, struct func_801C9F24_Stru
         sp52 = sp52 - 6;
         if (sp52 < 0) {
             sp52 = 0;
-            func_8001B204(0, 0x20, 0x1D, D_801CF444, 1, func_801CA530());
-            func_8001B204(2, 0x20, 0x39, D_801CF460, 1, func_801CA630());
+            func_8001B204(0, 0x20, 0x1D, D_801CF444, 1, resultTotalBattles());
+            func_8001B204(2, 0x20, 0x39, D_801CF460, 1, resultOffenseRate());
             func_8001B204(3, 0x20, 0x47, D_801CF480, 1);
-            D_8001B204(4, 0x7D0, 0x55, D_801CF49C, 1, func_801CA5AC());
+            D_8001B204(4, 0x7D0, 0x55, D_801CF49C, 1, resultFavoriteFinisher());
             func_8001B204(5, 0x20, 0x63, D_801CF4A4, 1, (s32)D_801BBBFA >> 6, D_801BBBFA & 0x3F);
-            func_8001B204(6, 0x20, 0x71, D_801CF4C4, 1, func_801CA590(0));
-            func_8001B204(7, 0x20, 0x7F, D_801CF4E0, 1, func_801CA590(1));
-            func_8001B204(8, 0x20, 0x8D, D_801CF4FC, 1, func_801CA590(2));
-            func_8001B204(9, 0x20, 0x9B, D_801CF518, 1, func_801CA590(3));
-            func_8001B204(0xA, 0x20, 0xA9, D_801CF534, 1, func_801CA590(4));
-            func_8001B204(0xB, 0x20, 0xB7, D_801CF550, 1, func_801CA590(5));
-            func_8001B204(0xC, 0x20, 0xC5, D_801CF56C, 1, func_801CA590(6));
+            func_8001B204(6, 0x20, 0x71, D_801CF4C4, 1, resultRankCount(0));
+            func_8001B204(7, 0x20, 0x7F, D_801CF4E0, 1, resultRankCount(1));
+            func_8001B204(8, 0x20, 0x8D, D_801CF4FC, 1, resultRankCount(2));
+            func_8001B204(9, 0x20, 0x9B, D_801CF518, 1, resultRankCount(3));
+            func_8001B204(0xA, 0x20, 0xA9, D_801CF534, 1, resultRankCount(4));
+            func_8001B204(0xB, 0x20, 0xB7, D_801CF550, 1, resultRankCount(5));
+            func_8001B204(0xC, 0x20, 0xC5, D_801CF56C, 1, resultRankCount(6));
             func_8001B204(0xF, 0, 0, D_801CF588);
             arg0->unk3C = 0xFF;
-            gobjSetMidProc(arg0, func_801CA284);
+            gobjSetMidProc(arg0, obj172ResultsFadeIn);
         }
         v = 0xFF - sp52;
         func_8001A804(5, D_801CF58C, 8, 8, 0x130, 0xE0, 4, 0, 0, 0, v, 0, 0, 0, v);
@@ -455,36 +455,36 @@ void func_801C9F24(struct func_801C9F24_Struct3 *arg0, struct func_801C9F24_Stru
 #undef D_801CF56C
 #undef D_801CF588
 #undef D_801CF58C
-#undef func_801C9F24_Struct0
-#undef func_801C9F24_Struct2
-#undef func_801C9F24_Struct3
-#undef func_801CA284
-#define func_801CA284 func_801CA284__func_801C9F24
-#undef func_801CA284
+#undef obj172ShowResults_Struct0
+#undef obj172ShowResults_Struct2
+#undef obj172ShowResults_Struct3
+#undef obj172ResultsFadeIn
+#define obj172ResultsFadeIn obj172ResultsFadeIn__obj172ShowResults
+#undef obj172ResultsFadeIn
 
-#define func_801CA358 func_801CA358__func_801CA284
+#define obj172ResultsWaitButton obj172ResultsWaitButton__obj172ResultsFadeIn
 
-struct func_801CA284_Struct {
+struct obj172ResultsFadeIn_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
 extern u8 D_801CF5B4[];
 extern u8 D_801CF5DC[];
-extern void func_801CA358();
+extern void obj172ResultsWaitButton();
 
-#undef func_801CA358
-#define func_801CA284_Struct func_801CA284_Struct__func_801CA284_ce6e56e2
-#define func_801CA358 func_801CA358__func_801CA284_ce6e56e2
+#undef obj172ResultsWaitButton
+#define obj172ResultsFadeIn_Struct obj172ResultsFadeIn_Struct__obj172ResultsFadeIn_ce6e56e2
+#define obj172ResultsWaitButton obj172ResultsWaitButton__obj172ResultsFadeIn_ce6e56e2
 
-struct func_801CA284_Struct {
+struct obj172ResultsFadeIn_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-extern void func_801CA358();
+extern void obj172ResultsWaitButton();
 
-void func_801CA284(struct func_801CA284_Struct *arg0, s32 arg1) {
+void obj172ResultsFadeIn(struct obj172ResultsFadeIn_Struct *arg0, s32 arg1) {
     if (arg0->unk3C < 6) {
         arg0->unk3C = 0;
     } else {
@@ -493,90 +493,90 @@ void func_801CA284(struct func_801CA284_Struct *arg0, s32 arg1) {
     func_8001A804(5, "px py sx sy sf wr wg wb wa fr fg fb fa", 8, 8, 0x130, 0xE0, 4, 0, 0, 0, arg0->unk3C, 0, 0, 0, arg0->unk3C);
     if (arg0->unk3C == 0) {
         func_8001A804(5, "sx sy sf wa fa", 0, 0, 0, 0, 0);
-        gobjSetMidProc(arg0, func_801CA358);
+        gobjSetMidProc(arg0, obj172ResultsWaitButton);
     }
 }
-#undef func_801CA284_Struct
-#undef func_801CA358
-#define func_801CA358 func_801CA358__func_801CA284
-#undef func_801CA358
+#undef obj172ResultsFadeIn_Struct
+#undef obj172ResultsWaitButton
+#define obj172ResultsWaitButton obj172ResultsWaitButton__obj172ResultsFadeIn
+#undef obj172ResultsWaitButton
 
-#define func_801CA398 func_801CA398__func_801CA358
+#define obj172ResultsFadeOut obj172ResultsFadeOut__obj172ResultsWaitButton
 extern u8 D_801BBBFC[];
-struct func_801CA398_Struct;
-void func_801CA398(struct func_801CA398_Struct *arg0, s32 arg1);
+struct obj172ResultsFadeOut_Struct;
+void obj172ResultsFadeOut(struct obj172ResultsFadeOut_Struct *arg0, s32 arg1);
 
-void func_801CA358(u8 *arg0, s32 arg1) {
+void obj172ResultsWaitButton(u8 *arg0, s32 arg1) {
     if (*(u16 *)(D_80089474 + 4) & 0xF000) {
         *(u16 *)(arg0 + 0x3C) = 0;
-        gobjSetMidProc(arg0, func_801CA398);
+        gobjSetMidProc(arg0, obj172ResultsFadeOut);
     }
     *(u16 *)D_801BBBFC = 0;
 }
-#undef func_801CA398
+#undef obj172ResultsFadeOut
 
-#define func_801CA45C func_801CA45C__func_801CA398
+#define obj172SaveInit obj172SaveInit__obj172ResultsFadeOut
 extern s32 D_801CD234;
-void func_801CA45C(s32 arg0, s32 arg1);
+void obj172SaveInit(s32 arg0, s32 arg1);
 
 extern s32 gobjCreateChild();
 extern u8 D_80044090[];
 extern u8 D_801CF5EC[];
 
-struct func_801CA398_Struct {
+struct obj172ResultsFadeOut_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-#undef func_801CA45C
-#define func_801CA398_Struct func_801CA398_Struct__func_801CA398_fc4fba24
-#define func_801CA45C func_801CA45C__func_801CA398_fc4fba24
-void func_801CA45C(s32 arg0, s32 arg1);
-struct func_801CA398_Struct {
+#undef obj172SaveInit
+#define obj172ResultsFadeOut_Struct obj172ResultsFadeOut_Struct__obj172ResultsFadeOut_fc4fba24
+#define obj172SaveInit obj172SaveInit__obj172ResultsFadeOut_fc4fba24
+void obj172SaveInit(s32 arg0, s32 arg1);
+struct obj172ResultsFadeOut_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-void func_801CA398(struct func_801CA398_Struct *arg0, s32 arg1) {
+void obj172ResultsFadeOut(struct obj172ResultsFadeOut_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk3C + 6;
     if (temp_v0 >= 0x100) {
         arg0->unk3C = 0xFF;
         D_801CD234 = gobjCreateChild(arg0, D_80044090);
-        gobjSetMidProc(arg0, func_801CA45C);
+        gobjSetMidProc(arg0, obj172SaveInit);
     } else {
         arg0->unk3C = (u16) temp_v0;
     }
     func_8001A804(5, "px py sx sy sf wr wg wb wa fr fg fb fa", 8, 8, 0x130, 0xE0, 4, 0, 0, 0, arg0->unk3C, 0, 0, 0, arg0->unk3C);
 }
-#undef func_801CA398_Struct
-#undef func_801CA45C
-#define func_801CA45C func_801CA45C__func_801CA398
-#undef func_801CA45C
+#undef obj172ResultsFadeOut_Struct
+#undef obj172SaveInit
+#define obj172SaveInit obj172SaveInit__obj172ResultsFadeOut
+#undef obj172SaveInit
 
-#define func_801CA4A4 func_801CA4A4__func_801CA45C
+#define obj172SaveMenu obj172SaveMenu__obj172SaveInit
 
 extern void func_80142570();
 extern void pakSaveMenuInit();
 extern s8 D_801BBBF0;
-extern void func_801CA4A4();
+extern void obj172SaveMenu();
 
-void func_801CA45C(s32 arg0, s32 arg1) {
+void obj172SaveInit(s32 arg0, s32 arg1) {
     func_80142570();
     pakSaveMenuInit();
     D_801BBBF0 = 1;
-    gobjSetMidProc((void *) arg0, func_801CA4A4);
+    gobjSetMidProc((void *) arg0, obj172SaveMenu);
 }
-#undef func_801CA4A4
+#undef obj172SaveMenu
 
-#define func_801CA520 func_801CA520__func_801CA4A4
+#define obj172SaveIdle obj172SaveIdle__obj172SaveMenu
 
 extern s32 pakSaveMenuUpdate();
 extern void gobjDestroy(s32);
-extern void func_801CA520();
+extern void obj172SaveIdle();
 
-void func_801CA4A4(s32 arg0, s32 arg1) {
+void obj172SaveMenu(s32 arg0, s32 arg1) {
     if (pakSaveMenuUpdate() != 0) {
         func_80142570();
         func_8012FE50(0x23, 0xC4, 1, 1, 0);
@@ -584,13 +584,13 @@ void func_801CA4A4(s32 arg0, s32 arg1) {
             gobjDestroy(D_801CD234);
             D_801CD234 = 0;
         }
-        gobjSetMidProc((void *)arg0, &func_801CA520);
+        gobjSetMidProc((void *)arg0, &obj172SaveIdle);
     }
 }
-#undef func_801CA520
+#undef obj172SaveIdle
 
 
-void func_801CA520(s32 arg0, s32 arg1) {
+void obj172SaveIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -605,7 +605,7 @@ void func_801CA520(s32 arg0, s32 arg1) {
 
 
 /* hh-layout-unit file024/801C9910 */
-/* hh-placed-function func_801C9910 */
-/* hh-placed-function func_801C9DF8 */
-/* hh-placed-function func_801CA284 */
-/* hh-placed-function func_801CA398 */
+/* hh-placed-function creditsDrawLine */
+/* hh-placed-function obj172FadeOutLeave */
+/* hh-placed-function obj172ResultsFadeIn */
+/* hh-placed-function obj172ResultsFadeOut */

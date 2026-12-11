@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_801CA530_Struct {
+typedef struct resultTotalBattles_Struct {
     u8 pad[0x8E];
     u16 unk8E;
     u16 unk90;
@@ -10,12 +10,12 @@ typedef struct func_801CA530_Struct {
     u16 unk96;
     u16 unk98;
     u16 unk9A;
-} func_801CA530_Struct;
+} resultTotalBattles_Struct;
 
-extern func_801CA530_Struct gPlayerParams;
+extern resultTotalBattles_Struct gPlayerParams;
 
-s32 func_801CA530(void) {
-    func_801CA530_Struct *p = &gPlayerParams;
+s32 resultTotalBattles(void) {
+    resultTotalBattles_Struct *p = &gPlayerParams;
     return (p->unk9A + p->unk8E + p->unk90 + p->unk92 + p->unk94 + p->unk96 + p->unk98) & 0xFFFF;
 }
 
@@ -30,23 +30,23 @@ s32 func_801CA574(void) {
 
 extern u16 D_8017DCCE[];
 
-u16 func_801CA590(s32 arg0) {
+u16 resultRankCount(s32 arg0) {
     s32 *p = &arg0;
     arg0 &= 0xFF;
     return D_8017DCCE[arg0];
 }
 
 
-typedef struct func_801CA5AC_Struct {
+typedef struct resultFavoriteFinisher_Struct {
     u8 pad[4];
     u8 value;
     u8 pad5;
-} func_801CA5AC_Struct;
+} resultFavoriteFinisher_Struct;
 
-extern func_801CA5AC_Struct D_80183CE0[];
+extern resultFavoriteFinisher_Struct D_80183CE0[];
 extern s32 gTechNames[];
 
-s32 func_801CA5AC(void) {
+s32 resultFavoriteFinisher(void) {
     u8 best;
     u8 selected;
     u8 i;
@@ -80,7 +80,7 @@ u16 func_801CA624(void) {
 
 extern u8 D_8017DCC6;
 
-u8 func_801CA630(void) {
+u8 resultOffenseRate(void) {
     return D_8017DCC6;
 }
 

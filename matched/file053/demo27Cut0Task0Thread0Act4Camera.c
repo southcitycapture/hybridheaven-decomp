@@ -36,13 +36,13 @@ typedef struct demo27Cut0Task4Thread0Act10_Struct {
     s32 unkC;
 } demo27Cut0Task4Thread0Act10_Struct;
 extern struct demo27Cut0Task4Thread0Act10_Struct *demoGetTask(s32 arg0);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 struct demo27Cut0Task0Thread0Act4Camera_R { u8 pad[0x24]; s32 unk24; };
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 s32 demo27Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task0Thread0Act4Camera_R *)demoGetTask(4))->unk24 >= 0xA) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye(1.89999998f, 13.8000002f, -435.4f);
         D_8038BD88((-2.0999999f), 13.6999998f, -464.8f);
         G->unk8->unk24->unk2C->unk4 = (-4.9000001f);
@@ -53,7 +53,7 @@ s32 demo27Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
         G->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         G->unk8->unk8->unk24->unk2C->unkC = (-472.799988f);
         G->unk8->unk8->unk24->unk2C->unk12 = 0x1E38;
-        func_801CC470(1, 0x02A80045, 0, 0, 3.0f);
+        demoMotionSet(1, 0x02A80045, 0, 0, 3.0f);
         return 5;
     }
     return 4;

@@ -9,7 +9,7 @@ typedef struct pakScrollLeftDownStep_StructWords {
 extern pakScrollLeftDownStep_StructWords D_801814EC;
 extern s16 gPakScrollOffset;
 void pakSlotBoxHide(s32 a0);
-void func_80144A4C(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
+void pakSlotBoxMove(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
 
 s32 pakScrollLeftDownStep(void) {
     union {
@@ -19,9 +19,9 @@ s32 pakScrollLeftDownStep(void) {
 
     sp.w = D_801814EC;
     gPakScrollOffset += 8;
-    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(1, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
-    func_80144A4C(2, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(1, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
+    pakSlotBoxMove(2, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
     if (gPakScrollOffset >= 0x2E) {
         pakSlotBoxHide(5);
         return 1;

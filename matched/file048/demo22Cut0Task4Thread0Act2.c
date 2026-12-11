@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct demo22Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 struct demo22Cut0Task4Thread0Act2_Struct1 {
     u8 pad0[0x8];
@@ -38,7 +38,7 @@ s32 demo22Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         ((struct demo22Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((struct demo22Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unkC = 128.5f;
         ((struct demo22Cut0Task4Thread0Act2_Struct1 *) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1000;
-        func_801CC470(0, 0x01B8001B, 0, 0x1100, 1.0f);
+        demoMotionSet(0, 0x01B8001B, 0, 0x1100, 1.0f);
         return 3;
     }
     return 2;

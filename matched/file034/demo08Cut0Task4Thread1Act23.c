@@ -19,17 +19,17 @@ struct demo08Cut0Task4Thread1Act5_StructA {
 extern struct demo08Cut0Task4Thread1Act5_StructA *D_801DAB14;
 extern s32 D_801E8DF8;
 extern f64 func_80034C24();
-void func_801C0D04(s32 arg0, s32 arg1);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
-extern void func_801CF450(s32 arg0);
+void demoTimerStart(s32 arg0, s32 arg1);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
+extern void demoActor30TalkAnim(s32 arg0);
 typedef struct demo08Cut0Task4Thread1Act31_S4 { u8 pad[0x12]; s16 unk12; } demo08Cut0Task4Thread1Act31_S4;
 typedef struct demo08Cut0Task4Thread1Act31_S3 { u8 pad[0x2C]; demo08Cut0Task4Thread1Act31_S4 *unk2C; } demo08Cut0Task4Thread1Act31_S3;
 typedef struct demo08Cut0Task4Thread1Act31_S2 { u8 pad[0x24]; demo08Cut0Task4Thread1Act31_S3 *unk24; } demo08Cut0Task4Thread1Act31_S2;
 typedef struct demo08Cut0Task4Thread1Act31_S1 { u8 pad[8]; demo08Cut0Task4Thread1Act31_S2 *unk8; } demo08Cut0Task4Thread1Act31_S1;
 typedef struct demo08Cut0Task4Thread1Act31_S0 { u8 pad[8]; demo08Cut0Task4Thread1Act31_S1 *unk8; } demo08Cut0Task4Thread1Act31_S0;
 
-extern s32 func_801C0DE4(s32, s32, f32);
+extern s32 demoTimerElapsed(s32, s32, f32);
 s32 demo08Cut0Task4Thread1Act23(s32 arg0, s32 arg1) {
     u64 t;
     f32 f;
@@ -40,16 +40,16 @@ s32 demo08Cut0Task4Thread1Act23(s32 arg0, s32 arg1) {
     return 0x17;
 c0:
     D_801E8DF8 = 1;
-    func_801C0D04(4, 1);
+    demoTimerStart(4, 1);
     return 0x17;
 c1:
-    if (func_801C0DE4(4, 1, 2.0f) != 0) {
-        func_801C0EB0(4, 1);
-        func_801CF450(0);
+    if (demoTimerElapsed(4, 1, 2.0f) != 0) {
+        demoTimerStop(4, 1);
+        demoActor30TalkAnim(0);
         D_801E8DF8 = 2;
         return 0x17;
     }
-    t = func_801C0F18(4, 1);
+    t = demoTimerGetMicros(4, 1);
     f = (func_80034C24(t) / 1000000.0) / 2;
     ((demo08Cut0Task4Thread1Act31_S0 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 =
         (s16)(s32)((((-90.0f * f) + 406.6f) * 2048.0f) / 90.0f);

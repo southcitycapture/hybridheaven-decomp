@@ -13,13 +13,13 @@ s32 demo00Cut3Task1Thread0Act10Wait(s32 arg0, s32 arg1) {
         return 0xB;
     }
     if (demoTimeElapsed(0x04ECE275) != 0) {
-        r = func_801C0B2C();
+        r = demoTimeGetMicros();
         t = (f32) ((((f64) (f32) ((func_80034C24(r) / 1000000.0) - 82.6333331823349) / 5.0) * (-155.0)) + 255.0);
         D_801FD448 = t;
         D_801FD44C = t;
         D_801FD450 = t;
-        func_801CCE88(1, (u32) D_801FD448 & 0xFF, (u32) D_801FD44C & 0xFF, (u32) D_801FD450 & 0xFF);
-        func_801CCEC8(1, 0, -0x50, 0);
+        demoLightSetColor(1, (u32) D_801FD448 & 0xFF, (u32) D_801FD44C & 0xFF, (u32) D_801FD450 & 0xFF);
+        demoLightSetDir(1, 0, -0x50, 0);
     }
     return 0xA;
 }

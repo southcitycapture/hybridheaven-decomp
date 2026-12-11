@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801F362C;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801D58DC(void);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demo07Actor34IsBlending(void);
 
 
 s32 demo07Cut1Task4Thread2Act23(s32 arg0, s32 arg1) {
@@ -16,8 +16,8 @@ s32 demo07Cut1Task4Thread2Act23(s32 arg0, s32 arg1) {
         D_801F362C = 3;
         break;
     case 3:
-        if (func_801D58DC() == 0) {
-            func_801CC470(2, 0x03200051, 0, 0x100, 6.0f);
+        if (demo07Actor34IsBlending() == 0) {
+            demoMotionSet(2, 0x03200051, 0, 0x100, 6.0f);
             return 0x18;
         }
         break;

@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_8038D28C(s32 a0);
+extern void demoSoundPlay(s32 a0);
 typedef struct demo16Cut0Task3Thread0Act3_Struct3 {
     u8 pad0[0x8];
     f32 unk8;
@@ -98,6 +98,6 @@ s32 demo16Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     S(3)->unk18 = 1.0f;
     S(3)->unk1C = 1.0f;
     S(3)->unk20 = 1.0f;
-    func_8038D28C(0x588);
+    demoSoundPlay(0x588);
     return 2;
 }

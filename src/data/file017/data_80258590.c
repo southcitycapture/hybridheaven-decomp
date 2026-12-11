@@ -12,7 +12,6 @@ extern void func_802436EC();
 extern void func_80249170();
 extern void func_80249EC4();
 extern void func_8024A610();
-extern void func_8024C5B4();
 extern void func_8024C8F4();
 extern void func_8024D030();
 extern void func_8024F4F0();
@@ -25,6 +24,7 @@ extern void func_80256CB0();
 extern void func_80256F0C();
 extern void func_802574C8();
 extern void func_80257B10();
+extern void obj074ChildADelay();
 extern void obj082Init();
 extern void obj083Init();
 extern void obj084Init();
@@ -243,7 +243,7 @@ u32 D_80258CE8[0x2F] = {
 };
 
 u32 D_80258DA4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8024C5B4,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj074ChildADelay,
     (u32)func_8012E654,
 };
 

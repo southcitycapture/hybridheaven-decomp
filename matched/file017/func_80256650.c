@@ -39,7 +39,7 @@ typedef struct func_80256650_StructC { u8 pad0[0x90]; u16 unk90; } func_80256650
 extern u8 D_802599D0[];
 extern f32 D_8025DC4C;
 extern f32 D_8025DC50;
-extern void func_802567F0();
+extern void obj078ChildCWaitFlag138();
 extern void func_8012D814(s32, s32, s32, f32, s32);
 
 void func_80256650(func_80256650_StructC *arg0, func_80256650_StructA *arg1)
@@ -69,5 +69,5 @@ void func_80256650(func_80256650_StructC *arg0, func_80256650_StructA *arg1)
   arg1->unk0->unk30->unk4D = 0xFF;
   arg1->unk0->unk30->unk4E = 0;
   arg0->unk90 = 0;
-  gobjSetMidProc(arg0, func_802567F0);
+  gobjSetMidProc(arg0, obj078ChildCWaitFlag138);
 }

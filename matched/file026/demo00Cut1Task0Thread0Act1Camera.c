@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_8038BE98(f32);
+void demoCamSetFov(f32);
 
 extern f32 D_801FBCD4, D_801FBCD8, D_801FBCDC, D_801FBCE0, D_801FBCE4, D_801FBCE8, D_801FBCEC, D_801FBCF0, D_801FBCF4, D_801FBCF8, D_801FBCFC, D_801FBD00, D_801FBD04, D_801FBD08, D_801FBD0C, D_801FBD10, D_801FBD14, D_801FBD18, D_801FBD1C, D_801FBD20;
 
@@ -43,8 +43,8 @@ c0:
 c1:
     a = (-18.1f);
     if (D_8038C17C(0.0f, 7.25f, -18.3f, 20.4f, 20.9f, (-19.4f), 19.3f, 21.2f, a, 17.0f, 14.0f, a, 17.0f, 14.0f, 30.0f, 30.0f) != 0) {
-        func_8038BE98(33.3f);
-        func_8038D28C(0x695);
+        demoCamSetFov(33.3f);
+        demoSoundPlay(0x695);
         demoCamSetEye(6.66f, 12.973f, 96.618f);
         D_8038BD88(0.679f, 15.494f, 77.525f);
         return 2;

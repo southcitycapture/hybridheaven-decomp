@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_801CC550(s32);
+extern void demoMotionSeqReset(s32);
 extern u8 func_801DAAF0[];
 
 typedef struct demo02Cut0Task4Thread1Act21_StructE {
@@ -31,6 +31,6 @@ typedef struct demo02Cut0Task4Thread1Act21_StructA {
 s32 demo02Cut0Task4Thread1Act21(s32 arg0, s32 arg1)
 {
     (*(demo02Cut0Task4Thread1Act21_StructA **)(func_801DAAF0 + 0x24))->unk8->unk8->unk24->unk2C->unk12 = 0;
-    func_801CC550(1);
+    demoMotionSeqReset(1);
     return 0x16;
 }

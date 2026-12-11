@@ -31,7 +31,7 @@ s32 demo00Cut2Task4Thread4Act3Wait(s32 arg0, s32 arg1) {
         FUNC_801EF144_FL->unk8 = 0.0f;
         FUNC_801EF144_FL->unkC = 3.0f;
         FUNC_801EF144_FL->unk12 = 0xC2D;
-        func_801CC470(4, 0x01B8000B, 0, 0x1000, 9.60000038f);
+        demoMotionSet(4, 0x01B8000B, 0, 0x1000, 9.60000038f);
         return 4;
     }
     return 3;

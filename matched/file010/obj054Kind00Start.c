@@ -55,7 +55,7 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8000C3B0(void *);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00Start_Arg1 *arg1) {
     struct obj054Kind00Start_Local sp30;
     f32 t;

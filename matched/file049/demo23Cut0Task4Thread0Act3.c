@@ -37,25 +37,25 @@ s32 demo23Cut0Task4Thread0Act3(s32 arg0, s32 arg1) {
     if (v != 2) goto r3;
     goto c2;
 c0:
-    if (func_801C1088(4, 0, 0x46) != 0) {
-        func_801C10D8(4, 0);
+    if (demoFrameTimerElapsed(4, 0, 0x46) != 0) {
+        demoFrameTimerStop(4, 0);
         D_801E7144 = 1;
-        func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
     } else {
-        t = (f32)(u32)func_801C1134(4, 0) / 70.0f;
+        t = (f32)(u32)demoFrameTimerGet(4, 0) / 70.0f;
         R3->unk8->unk24->unk2C->unk4 = (-0.899999976f) * t + 0.200000003f;
         *(f32 *)&R3->unk8->unk24->unk2C->unkC = 35.4000015f * t + 50.0f;
-        if (func_801CE2D0(0x01B8001B, 0xC) != 0 || func_801CE2D0(0x01B8001B, 0x1E) != 0) {
+        if (demoActor29IsMotion(0x01B8001B, 0xC) != 0 || demoActor29IsMotion(0x01B8001B, 0x1E) != 0) {
             p = R3->unk8->unk24->unk2C;
-            func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67D, 1.20000005f, 1.0f);
+            demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67D, 1.20000005f, 1.0f);
         }
     }
     goto r3;
 c1:
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         p = R3->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67D, 1.20000005f, 1.0f);
-        func_801CC470(0, 0x0348007A, 0, 0x100, 10.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67D, 1.20000005f, 1.0f);
+        demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         D_801E7144 = 2;
     }
     goto r3;

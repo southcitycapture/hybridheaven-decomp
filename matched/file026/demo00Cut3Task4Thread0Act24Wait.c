@@ -2,9 +2,9 @@
 extern s32 D_801CFD40();
 extern f32 D_801FB9CC;
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 struct demo00Cut2Task4Thread0Act4_StructE {
     u8 pad0[0x8];
     f32 unk8;
@@ -42,10 +42,10 @@ s32 demo00Cut3Task4Thread0Act24Wait(s32 arg0, s32 arg1)
         if (D_801CFD40() == 1) {
             return 0x18;
         }
-        func_801CC470(0, 0x02A80015, 0, 0, 3.0f);
+        demoMotionSet(0, 0x02A80015, 0, 0, 3.0f);
         return 0x19;
     }
-    t = func_801C0B2C();
+    t = demoTimeGetMicros();
     elapsed = func_80034C24(t);
     base = D_801FB9CC;
     func_801DAAF0.unk24->unk8->unk24->unk2C->unk8 = D_801FB9CC + ((0.0 - base) * (((f64) ((f32) ((elapsed / 1000000.0) - 82.6333331823349))) / 5.0));

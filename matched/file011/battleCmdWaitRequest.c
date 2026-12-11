@@ -9,7 +9,7 @@ extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
 void func_80020744(s32);
 extern s32 camera_create(u16);
-s32 func_802363D8(void);
+s32 battleCmdTryOpen(void);
 s32 func_80236C9C(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
@@ -66,7 +66,7 @@ typedef struct battleCmdClose_Struct {
     battleCmdClose_Inner *unk90;
 } battleCmdClose_Struct;
 void battleCmdClose(struct battleCmdClose_Struct *arg0, s32 arg1);
-extern void func_80376B2C(void *);
+extern void battleBuildTechList(void *);
 
 
 typedef struct battleCmdWaitRequest_StructR {
@@ -146,10 +146,10 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
     v = sp2C->u.h.low;
     a = v & 2;
     if (a != 0 && (sp24->unk74 == 0 || sp24->unk74 == 1U || sp24->unk74 == 2)) {
-        if (func_802363D8() != 0) {
+        if (battleCmdTryOpen() != 0) {
             joySetRepeat(0x0F000000, 8, 2, D_801BCC20);
             camera_create(0x10);
-            func_80376B2C(sp2C);
+            battleBuildTechList(sp2C);
             D_8023E3B8 = (s32)arg0;
             *(s32 *)(D_801BBBF0 + 0x720) = 0;
             *(s32 *)(D_801BBBF0 + 0xABC) = 0;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_801FD0F0();
+extern void obj054ChildDestruct();
 
 struct func_801FD260_Struct {
     u8 pad0[0x2C];
@@ -14,7 +14,7 @@ struct func_801FD260_Struct {
 void func_801FD260(struct func_801FD260_Struct *arg0, struct func_801FD260_Struct *arg1) {
     void (*temp)(void);
 
-    temp = func_801FD0F0;
+    temp = obj054ChildDestruct;
     arg0->unk2C = arg0->unk2C | 0x8000;
     arg0->unk72 = arg1->unk72;
     arg0->unk8C = temp;

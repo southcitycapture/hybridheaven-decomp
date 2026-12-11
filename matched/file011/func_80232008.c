@@ -1,14 +1,14 @@
 #include "common.h"
 #define DPRINT(args)
-typedef struct func_80232E94_Obj2 {
+typedef struct battleApplyHit_Obj2 {
     u8 pad0[0x9C];
     u8 unk9C;
-} func_80232E94_Obj2;
-typedef struct func_80232E94_Obj {
+} battleApplyHit_Obj2;
+typedef struct battleApplyHit_Obj {
     u8 pad0[0x5C];
-    func_80232E94_Obj2 *unk5C;
-} func_80232E94_Obj;
-typedef struct func_80232E94_Struct {
+    battleApplyHit_Obj2 *unk5C;
+} battleApplyHit_Obj;
+typedef struct battleApplyHit_Struct {
     u8 pad0[0x30];
     u8 unk30;
     u8 pad1[0x2D8 - 0x31];
@@ -17,18 +17,18 @@ typedef struct func_80232E94_Struct {
     u8 unk2DA;
     u8 pad3[0x396 - 0x2DB];
     u8 unk396;
-} func_80232E94_Struct;
-typedef struct func_80232E94_G {
+} battleApplyHit_Struct;
+typedef struct battleApplyHit_G {
     u8 pad0[0xDC];
-    func_80232E94_Obj *unkDC;
+    battleApplyHit_Obj *unkDC;
     u8 padE0[0xEC - 0xE0];
-    func_80232E94_Obj *unkEC;
+    battleApplyHit_Obj *unkEC;
     u8 padF0[0x44C - 0xF0];
-    func_80232E94_Struct unk44C;
-    u8 pad7E8[0x1030 - 0x44C - sizeof(func_80232E94_Struct)];
+    battleApplyHit_Struct unk44C;
+    u8 pad7E8[0x1030 - 0x44C - sizeof(battleApplyHit_Struct)];
     u8 unk1030;
-} func_80232E94_G;
-#define G ((func_80232E94_G *)D_801BBBF0)
+} battleApplyHit_G;
+#define G ((battleApplyHit_G *)D_801BBBF0)
 #include "common.h"
 
 typedef struct func_80232008_Inner {

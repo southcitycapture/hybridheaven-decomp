@@ -6,8 +6,8 @@ typedef struct func_801CD878_Struct {
     u16 unk92;
 } func_801CD878_Struct;
 
-extern void func_801CD668(void *, void **, f32);
-extern void func_801CD7B0(void *, void **, f32);
+extern void efLerpColorAll(void *, void **, f32);
+extern void efLerpColor2All(void *, void **, f32);
 
 void func_801CD878(void *arg0, void **arg1)
 {
@@ -15,6 +15,6 @@ void func_801CD878(void *arg0, void **arg1)
 
     ratio = (((func_801CD878_Struct *)arg0)->unk92 + 1.0) /
             (((func_801CD878_Struct *)arg0)->unk90 + 1.0);
-    func_801CD668(arg0, arg1, ratio);
-    func_801CD7B0(arg0, arg1, ratio);
+    efLerpColorAll(arg0, arg1, ratio);
+    efLerpColor2All(arg0, arg1, ratio);
 }

@@ -36,8 +36,8 @@ s32 demo18Cut0Task4Thread1Act44Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x1E3660) != 0) {
         a = (demo18Cut0Task4Thread1Act44Wait_StructA *)func_801DAAF0;
         a->unk24->unk8->unk8->unk24->unk2C->unk12 = 0x800;
-        func_801C1000(4, 1);
-        func_801C8794(10.0f, 0x19);
+        demoFrameTimerStart(4, 1);
+        demoArcSet(10.0f, 0x19);
         return 0x2D;
     }
     return 0x2C;

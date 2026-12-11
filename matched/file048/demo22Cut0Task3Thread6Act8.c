@@ -19,11 +19,11 @@ s32 demo22Cut0Task3Thread6Act8(s32 arg0, s32 arg1) {
     u32 temp_v1;
     f32 ratio;
 
-    if (func_801C1088(3, 6, 0x3C) != 0) {
-        func_801C10D8(3, 6);
+    if (demoFrameTimerElapsed(3, 6, 0x3C) != 0) {
+        demoFrameTimerStop(3, 6);
         return 9;
     }
-    ratio = (f32) func_801C1134(3, 6) / 60.0f;
+    ratio = (f32) demoFrameTimerGet(3, 6) / 60.0f;
     temp_v1 = (u32) (-127.0f * ratio + 127.0f);
     ((struct demo22Cut0Task3Thread6Act8_StructTop *) D_8038D8D0)->unk24->unk30->unk4B = (s8) temp_v1;
     ((struct demo22Cut0Task3Thread6Act8_StructTop *) D_8038D8D0)->unk24->unk30->unk4F = (s8) temp_v1;

@@ -36,7 +36,7 @@ s32 demo00Cut2Task4Thread0Act5Wait(s32 arg0, s32 arg1) {
         (*pp)->unk8->unk24->unk2C->unk8 = 0.0f;
         (*pp)->unk8->unk24->unk2C->unkC = (-14.2700005f);
         (*pp)->unk8->unk24->unk2C->unk12 = 0x1800;
-        func_801CC470(0, 0x01680003, 0, 0x100, 1.0f);
+        demoMotionSet(0, 0x01680003, 0, 0x100, 1.0f);
         return 6;
     }
     return 5;

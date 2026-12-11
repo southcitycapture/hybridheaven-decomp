@@ -26,7 +26,7 @@ struct func_80224F5C_Arg0;
 extern void func_8001EAD0(s16, s32);
 extern f32 func_8001EB64(s16);
 
-extern s32 func_802260C8();
+extern s32 battleFighterSwapHitWidths();
 void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
     func_80224E00_Struct *p;
     f32 b0, bc, c8, d4, b8, c4, d0, dc;
@@ -58,7 +58,7 @@ void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
             p->unkD4 = dc;
             p->unkD0 = c8;
             p->unkDC = d4;
-            func_802260C8((struct func_802260C8_Struct *)arg0);
+            battleFighterSwapHitWidths((struct battleFighterSwapHitWidths_Struct *)arg0);
         } else if (arg1 == 0x1800) {
             p->unkB0 = -c4;
             p->unkBC = -b8;
@@ -68,7 +68,7 @@ void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
             p->unkD4 = -d0;
             p->unkD0 = -d4;
             p->unkDC = -c8;
-            func_802260C8((struct func_802260C8_Struct *)arg0);
+            battleFighterSwapHitWidths((struct battleFighterSwapHitWidths_Struct *)arg0);
         }
     }
 }

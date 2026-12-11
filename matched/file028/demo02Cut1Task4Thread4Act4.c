@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801D1B10(s32, s32, f32, u8, u8, s32);
+extern void demo00Actor2BFadeStart(s32, s32, f32, u8, u8, s32);
 
 #define FUNC_801EECA4_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
 #define FUNC_801EECA4_P5() FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(D_801DAB14)))))
@@ -11,7 +11,7 @@ s32 demo02Cut1Task4Thread4Act4(s32 arg0, s32 arg1) {
     FUNC_801EECA4_E()->unk8 = 3.0f;
     FUNC_801EECA4_E()->unkC = -33.0f;
     FUNC_801EECA4_E()->unk12 = 0;
-    func_801CC470(4, 0x0348007A, 0, 1, 10.0f);
-    func_801D1B10(1, 4, 1.5f, 0, 0x7F, 1);
+    demoMotionSet(4, 0x0348007A, 0, 1, 10.0f);
+    demo00Actor2BFadeStart(1, 4, 1.5f, 0, 0x7F, 1);
     return 5;
 }

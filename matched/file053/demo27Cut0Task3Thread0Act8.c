@@ -8,7 +8,7 @@ struct demo27Cut0Task3Thread0Act8_Struct {
 
 s32 demo27Cut0Task3Thread0Act8(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task3Thread0Act8_Struct *) demoGetTask(4))->unkC >= 0x2B) {
-        func_801C1000(3, 0);
+        demoFrameTimerStart(3, 0);
         return 9;
     }
     return 8;

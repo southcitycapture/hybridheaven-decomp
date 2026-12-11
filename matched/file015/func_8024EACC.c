@@ -36,7 +36,7 @@ extern s32 func_801C3044();
 extern s32 func_801505AC(s32);
 extern void func_801C3B7C(s32);
 extern s32 func_801C2F0C(u16, void *);
-extern void func_8024EB90();
+extern void obj064CamLine309();
 
 void func_8024EACC(struct func_8024EACC_Obj *arg0, s32 arg1) {
     struct func_8024EACC_Msg msg;
@@ -53,6 +53,6 @@ void func_8024EACC(struct func_8024EACC_Obj *arg0, s32 arg1) {
         msg.unk8 = 5.0f;
         func_801C2F0C(5, &msg);
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, (void *) func_8024EB90);
+        gobjSetMidProc(arg0, (void *) obj064CamLine309);
     }
 }

@@ -19,10 +19,10 @@ s32 demo08Cut0Task3Thread2Act2Wait(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
     if (demoTimeElapsed(0x2DC6C0) != 0) {
-        func_801C0EB0(3, 2);
+        demoTimerStop(3, 2);
         return 3;
     }
-    temp_ret = func_801C0F18(3, 2);
+    temp_ret = demoTimerGetMicros(3, 2);
     temp_fv1 = (f32) ((func_80034C24(temp_ret) / (1e+06)) / 0.5);
     (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&D_8038D8D0)->unk8->unk30->unk4 = (f32) ((-10.5f * temp_fv1) + (-60.6f));
     (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&D_8038D8D0)->unk8->unk30->unkC = (f32) (((f64) temp_fv1 * -10.5) + (290.5));

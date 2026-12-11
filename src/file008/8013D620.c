@@ -17,7 +17,7 @@ typedef struct T_D_8016379C { /* size >= 0x10 */
     /* 0x004 */ s32 unk4; /* 3 uses */
     /* 0x008 */ u16 flags; /* 3 uses */
     /* 0x00A */ u16 unkA; /* 4 uses */
-    /* 0x00C */ struct T_func_80007BD0_a1 *unkC; /* 29 uses */
+    /* 0x00C */ struct T_dobjCamPerspLookAtInit_a1 *unkC; /* 29 uses */
 } T_D_8016379C;
 extern T_D_8016379C D_8017E484;
 typedef struct T_D_8017E494 { /* size >= 0x10 */
@@ -108,7 +108,7 @@ typedef struct T_D_8016379C { /* size >= 0x10 */
     /* 0x004 */ s32 unk4; /* 3 uses */
     /* 0x008 */ u16 flags; /* 3 uses */
     /* 0x00A */ u16 unkA; /* 4 uses */
-    /* 0x00C */ struct T_func_80007BD0_a1 *unkC; /* 29 uses */
+    /* 0x00C */ struct T_dobjCamPerspLookAtInit_a1 *unkC; /* 29 uses */
 } T_D_8016379C;
 extern T_D_8016379C D_8017E484;
 typedef struct T_D_8017E494 { /* size >= 0x10 */
@@ -367,7 +367,7 @@ void mapViewStart(s32 arg0, s32 arg1) {
 #define gMapViewParams gMapViewParams__mapViewUpdate
 #define D_801BBBF0 D_801BBBF0__mapViewUpdate
 #define gMapMarkers gMapMarkers__mapViewUpdate
-#define func_8001F718 func_8001F718__mapViewUpdate
+#define gobjIsPaused gobjIsPaused__mapViewUpdate
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
 #define camGetViewAngles camGetViewAngles__mapViewUpdate
 #define func_80126944 func_80126944__mapViewUpdate
@@ -442,7 +442,7 @@ struct mapViewUpdate_P {
     s16 y;
 };
 extern s32 func_80126944();
-extern s32 func_8001F718();
+extern s32 gobjIsPaused();
 extern s32 roomGetAreaRoomCode();
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
@@ -460,7 +460,7 @@ extern struct mapViewUpdate_P gMapViewParams[];
 #undef gMapMarkers
 #undef E0
 #undef G
-#undef func_8001F718
+#undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
 #undef func_80126944
@@ -471,7 +471,7 @@ extern struct mapViewUpdate_P gMapViewParams[];
 #define gMapViewParams gMapViewParams__mapViewUpdate_196d7d51
 #define D_801BBBF0 D_801BBBF0__mapViewUpdate_196d7d51
 #define gMapMarkers gMapMarkers__mapViewUpdate_196d7d51
-#define func_8001F718 func_8001F718__mapViewUpdate_196d7d51
+#define gobjIsPaused gobjIsPaused__mapViewUpdate_196d7d51
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate_196d7d51
 #define camGetViewAngles camGetViewAngles__mapViewUpdate_196d7d51
 #define func_80126944 func_80126944__mapViewUpdate_196d7d51
@@ -546,7 +546,7 @@ struct mapViewUpdate_StructPair {
     s16 y;
 };
 extern s32 func_80126944();
-extern s32 func_8001F718();
+extern s32 gobjIsPaused();
 extern s16 roomGetAreaRoomCode(void);
 extern void camGetViewAngles(s16 *, s16 *);
 extern Vec3s gMapRoomOffsets[][10];
@@ -568,7 +568,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     for (i = 0; i < 3; i++) {
         arg1[i + 2]->f22 = 0;
     }
-    if (func_80126944() != 0 || func_8001F718() != 0) {
+    if (func_80126944() != 0 || gobjIsPaused() != 0) {
         return;
     }
     if (G(u16, 0xEF0) & 0x40) {
@@ -673,7 +673,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 #undef gMapViewParams
 #undef D_801BBBF0
 #undef gMapMarkers
-#undef func_8001F718
+#undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
 #undef func_80126944
@@ -687,7 +687,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 #define gMapMarkers gMapMarkers__mapViewUpdate
 #define E0 G(struct mapViewUpdate_E *, 0xE0)
 #define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
-#define func_8001F718 func_8001F718__mapViewUpdate
+#define gobjIsPaused gobjIsPaused__mapViewUpdate
 #define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
 #define camGetViewAngles camGetViewAngles__mapViewUpdate
 #define func_80126944 func_80126944__mapViewUpdate
@@ -702,7 +702,7 @@ void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
 #undef gMapViewParams
 #undef D_801BBBF0
 #undef gMapMarkers
-#undef func_8001F718
+#undef gobjIsPaused
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
 #undef func_80126944

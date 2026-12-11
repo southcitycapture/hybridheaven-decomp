@@ -1,2 +1,4 @@
-func_8010A1AC file008
-func_8002FC20 main
+func_80022214 main
+func_8022C7A4 file011
+func_8001FEFC main
+func_801F3C90 file010

@@ -1,42 +1,42 @@
 #include "common.h"
 
-extern s32 func_801CC470(s32, s32, s32, s32, f32);
-extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
-extern s32 func_801D5194();
-extern s32 func_801D51A4(void);
-extern void func_801D51F0(s32);
+extern s32 demoMotionSet(s32, s32, s32, s32, f32);
+extern s32 demoMotionBlend(s32, s32, s32, s32, f32);
+extern s32 demo02Actor11BIsBlending();
+extern s32 demo02Actor11BIsMotionEnded(void);
+extern void demo02Actor11BSetFaceAnim(s32);
 extern s32 D_801EA7AC;
 
 s32 demo13Cut0Task4Thread1Act38(s32 arg0, s32 arg1) {
     switch (D_801EA7AC) {
     case 0:
-        if (func_801D5194() == 0) {
-            func_801CC470(1, 0x348007F, 0, 0, 10.0f);
+        if (demo02Actor11BIsBlending() == 0) {
+            demoMotionSet(1, 0x348007F, 0, 0, 10.0f);
             D_801EA7AC = 1;
         }
         break;
     case 1:
-        if (func_801D51A4() != 0) {
-            func_801CC4D8(1, 0x3480071, 0, 0, 3.0f);
+        if (demo02Actor11BIsMotionEnded() != 0) {
+            demoMotionBlend(1, 0x3480071, 0, 0, 3.0f);
             D_801EA7AC = 2;
         }
         break;
     case 2:
-        if (func_801D5194() == 0) {
-            func_801CC470(1, 0x3480071, 0, 0, 6.0f);
+        if (demo02Actor11BIsBlending() == 0) {
+            demoMotionSet(1, 0x3480071, 0, 0, 6.0f);
             D_801EA7AC = 3;
         }
         break;
     case 3:
-        if (func_801D51A4() != 0) {
-            func_801D51F0(0);
-            func_801CC4D8(1, 0x348007F, 0, 0, 3.0f);
+        if (demo02Actor11BIsMotionEnded() != 0) {
+            demo02Actor11BSetFaceAnim(0);
+            demoMotionBlend(1, 0x348007F, 0, 0, 3.0f);
             D_801EA7AC = 4;
         }
         break;
     case 4:
-        if (func_801D5194() == 0) {
-            func_801CC470(1, 0x348007F, 0, 0x100, 10.0f);
+        if (demo02Actor11BIsBlending() == 0) {
+            demoMotionSet(1, 0x348007F, 0, 0x100, 10.0f);
             return 0x27;
         }
         break;

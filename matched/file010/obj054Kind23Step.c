@@ -16,7 +16,7 @@ extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern u16 roomGetStartRoom();
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 extern s32 obj054OutOfRange(f32, f32, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 typedef struct {
@@ -52,13 +52,13 @@ typedef struct {
 extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern f32 func_801FD780(u8);
 extern s32 func_801FDB3C(s32);
-struct func_80212A28_Struct {
+struct obj054NextSoundIndex_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
 };
-void func_80212A28(struct func_80212A28_Struct *arg0);
-u8 func_80212A48(struct func_80212A28_Struct *arg0);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+void obj054NextSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+u8 obj054GetSoundIndex(struct obj054NextSoundIndex_Struct *arg0);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 typedef struct obj054Kind23Step_StructA {
     u8 pad0[0x3C];
@@ -90,7 +90,7 @@ extern f64 D_8021AC20;
 extern f64 D_8021AC28;
 extern f64 D_8021AC30;
 
-#define A28(p) ((struct func_80212A28_Struct *)(p))
+#define A28(p) ((struct obj054NextSoundIndex_Struct *)(p))
 
 s32 obj054Kind23Step(obj054Kind23Step_StructA *arg0, obj054Kind23Step_StructO **arg1) {
     struct {
@@ -156,9 +156,9 @@ state_done:
         temp_fa0 = arg0->unk94;
         temp_fv0_2 = arg0->unk9C;
         if (colLineTestPlayer(temp_fa0, temp_fa1, temp_fv0_2, arg0->unk40 + temp_fa0, arg0->unk44 + temp_fa1, arg0->unk48 + temp_fv0_2)) {
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
-            func_80212A28(A28(arg0));
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)func_80212A48(A28(arg0)) % 4]);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
+            obj054NextSoundIndex(A28(arg0));
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)obj054GetSoundIndex(A28(arg0)) % 4]);
             return 0;
         }
     }
@@ -166,13 +166,13 @@ state_done:
     if (temp_v0_4) {
         func_801FDB3C(temp_v0_4);
         if (--arg0->unkB0 == 0) {
-            func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
-            func_80212A28(A28(arg0));
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)func_80212A48(A28(arg0)) % 4]);
+            fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
+            obj054NextSoundIndex(A28(arg0));
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)obj054GetSoundIndex(A28(arg0)) % 4]);
             return 0;
         }
-        func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 16);
+        sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 16);
         k = 0.2;
         arg0->unk40 = (f64) arg0->unk40 * k;
         arg0->unk48 = (f64) arg0->unk48 * k;
@@ -182,13 +182,13 @@ state_done:
     sp38 = func_8001EB64(arg0->unkA2);
     sp3C = roomGetStartRoom();
     if (func_801FD644(sp34 * sp4C + arg0->unk94, arg0->unk98, sp38 * sp4C + arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * (f32)(((s32)sp3C / 10) * 10 + 20)))) {
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
-        func_80212A28(A28(arg0));
-        func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)func_80212A48(A28(arg0)) % 4]);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
+        obj054NextSoundIndex(A28(arg0));
+        sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)obj054GetSoundIndex(A28(arg0)) % 4]);
         return 0;
     }
     if (!(sp48 % 2)) {
-        func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 22);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 22);
     }
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;

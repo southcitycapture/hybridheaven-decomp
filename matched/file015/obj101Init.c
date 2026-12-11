@@ -16,7 +16,7 @@ struct func_8024EACC_Glob {
 extern struct func_8024EACC_Glob D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 
-void *func_80251E44(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *obj101CreateChild(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern s32 func_80133A24(s32);
 extern s32 func_8015105C(s32);
 extern void obj101Main();
@@ -29,8 +29,8 @@ void obj101Init(s32 arg0, s32 arg1)
   if (func_80133A24(0x7B) != 0)
   {
     D_8025A2FC = func_8015105C(0x149);
-    func_80251E44(-160.0f, -123.0f, 460.0f, 0.0f, 0.0f, (-0.0500000007f));
-    func_80251E44(-162.0f, -123.0f, 440.0f, 0.0f, 0.0f, 0.0500000007f);
+    obj101CreateChild(-160.0f, -123.0f, 460.0f, 0.0f, 0.0f, (-0.0500000007f));
+    obj101CreateChild(-162.0f, -123.0f, 440.0f, 0.0f, 0.0f, 0.0500000007f);
     ((s8 *)&D_801BBBF0)[0xF20] = 0x20;
     ((s8 *)&D_801BBBF0)[0xF21] = 0x20;
     ((s8 *)&D_801BBBF0)[0xF22] = 0x20;

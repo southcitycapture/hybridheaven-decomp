@@ -78,16 +78,16 @@ extern void *gKindTable[];
 #undef obj054Kind30Step_Inner
 #undef obj054Kind30Step_Outer
 
-#define D_801BBCD0 D_801BBCD0__func_80216550
-#define func_8013D4A0 func_8013D4A0__func_80216550
-#define itemObjGetKind itemObjGetKind__func_80216550
-#define func_8014B4A0 func_8014B4A0__func_80216550
-#define itemObjFindNear itemObjFindNear__func_80216550
-#define itemObjIsBox itemObjIsBox__func_80216550
-#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
-#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
-#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550
-#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550
+#define D_801BBCD0 D_801BBCD0__playerCheckNearItem
+#define itemGetCount itemGetCount__playerCheckNearItem
+#define itemObjGetKind itemObjGetKind__playerCheckNearItem
+#define func_8014B4A0 func_8014B4A0__playerCheckNearItem
+#define itemObjFindNear itemObjFindNear__playerCheckNearItem
+#define itemObjIsBox itemObjIsBox__playerCheckNearItem
+#define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem
+#define itemObjBoxGetStyle itemObjBoxGetStyle__playerCheckNearItem
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__playerCheckNearItem
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__playerCheckNearItem
 struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -101,7 +101,7 @@ struct obj054Kind06Step_StructPlayer {
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 
 
-struct func_80216550_Struct2 {
+struct playerCheckNearItem_Struct2 {
     u8 pad0[0x244];
     u16 unk244;
 };
@@ -109,7 +109,7 @@ extern s32 itemObjGetKind(u16);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 itemObjFindNear(f32, f32, f32, f32);
 extern s32 itemObjIsBox(u16);
-extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxIsMoving(u16);
 extern s32 itemObjBoxGetStyle(u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
@@ -118,26 +118,26 @@ extern s32 itemObjBoxGetStyle(u16);
 #undef ABS
 #undef D_801BBCD0
 #undef WRAP
-#undef func_8013D4A0
+#undef itemGetCount
 #undef itemObjGetKind
 #undef func_8014B4A0
 #undef itemObjFindNear
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
+#undef itemObjBoxIsMoving
 #undef itemObjBoxGetStyle
 #undef obj054Kind06Step_StructInner
 #undef obj054Kind06Step_StructPlayer
-#define D_801BBCD0 D_801BBCD0__func_80216550_b7bfe0b5
-#define func_8013D4A0 func_8013D4A0__func_80216550_b7bfe0b5
-#define itemObjGetKind itemObjGetKind__func_80216550_b7bfe0b5
-#define func_8014B4A0 func_8014B4A0__func_80216550_b7bfe0b5
-#define itemObjFindNear itemObjFindNear__func_80216550_b7bfe0b5
-#define itemObjIsBox itemObjIsBox__func_80216550_b7bfe0b5
-#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550_b7bfe0b5
-#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550_b7bfe0b5
-#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550_b7bfe0b5
-#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550_b7bfe0b5
-#define func_80216550_Struct2 func_80216550_Struct2__func_80216550_b7bfe0b5
+#define D_801BBCD0 D_801BBCD0__playerCheckNearItem_b7bfe0b5
+#define itemGetCount itemGetCount__playerCheckNearItem_b7bfe0b5
+#define itemObjGetKind itemObjGetKind__playerCheckNearItem_b7bfe0b5
+#define func_8014B4A0 func_8014B4A0__playerCheckNearItem_b7bfe0b5
+#define itemObjFindNear itemObjFindNear__playerCheckNearItem_b7bfe0b5
+#define itemObjIsBox itemObjIsBox__playerCheckNearItem_b7bfe0b5
+#define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem_b7bfe0b5
+#define itemObjBoxGetStyle itemObjBoxGetStyle__playerCheckNearItem_b7bfe0b5
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__playerCheckNearItem_b7bfe0b5
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__playerCheckNearItem_b7bfe0b5
+#define playerCheckNearItem_Struct2 playerCheckNearItem_Struct2__playerCheckNearItem_b7bfe0b5
 struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -151,22 +151,22 @@ struct obj054Kind06Step_StructPlayer {
 extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 
 
-struct func_80216550_Struct2 {
+struct playerCheckNearItem_Struct2 {
     u8 pad0[0x244];
     u16 unk244;
 };
-extern s32 func_8013D4A0(u8);
+extern s32 itemGetCount(u8);
 extern s32 itemObjGetKind(u16);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 itemObjFindNear(f32, f32, f32, f32);
 extern s32 itemObjIsBox(u16);
-extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxIsMoving(u16);
 extern s32 itemObjBoxGetStyle(u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-s32 func_80216550(void) {
+s32 playerCheckNearItem(void) {
     u16 h;
     s32 v;
     f32 pos[3];
@@ -183,8 +183,8 @@ s32 func_80216550(void) {
     v = itemObjFindNear(o->x, o->y, o->z, 5.0f);
     h = v;
     if (v != 0) {
-        ((struct func_80216550_Struct2 *)D_801BBBF0)->unk244 = h;
-        k = itemObjGetKind(((struct func_80216550_Struct2 *)D_801BBBF0)->unk244);
+        ((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244 = h;
+        k = itemObjGetKind(((struct playerCheckNearItem_Struct2 *)D_801BBBF0)->unk244);
         if (k != 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
@@ -194,7 +194,7 @@ s32 func_80216550(void) {
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
             if (itemObjIsBox(h) != 0) {
-                if (itemObjBoxIsOpened(h) == 0) {
+                if (itemObjBoxIsMoving(h) == 0) {
                 o = D_801BBCD0->inner;
                 d = ABS(WRAP((s16)(o->angle - ang)));
                 if (d < 0x401) {
@@ -206,7 +206,7 @@ s32 func_80216550(void) {
                 }
                 }
             } else {
-                if (func_8013D4A0(k) < 0x63) {
+                if (itemGetCount(k) < 0x63) {
                     D_801BBCD0->inner->angle = ang;
                     return 1;
                 }
@@ -225,7 +225,7 @@ s32 func_80216550(void) {
             if (itemObjIsBox(h) != 0) {
                 farType = itemObjBoxGetStyle(h);
                 if (farType == 2) {
-                    if (itemObjBoxIsOpened(h) == 0) {
+                    if (itemObjBoxIsMoving(h) == 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
         farDistance = ABS(o->y - pos[1]);
@@ -252,37 +252,37 @@ s32 func_80216550(void) {
 #undef WRAP
 #undef ABS
 #undef D_801BBCD0
-#undef func_8013D4A0
+#undef itemGetCount
 #undef itemObjGetKind
 #undef func_8014B4A0
 #undef itemObjFindNear
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
+#undef itemObjBoxIsMoving
 #undef itemObjBoxGetStyle
 #undef obj054Kind06Step_StructInner
 #undef obj054Kind06Step_StructPlayer
-#undef func_80216550_Struct2
+#undef playerCheckNearItem_Struct2
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-#define D_801BBCD0 D_801BBCD0__func_80216550
+#define D_801BBCD0 D_801BBCD0__playerCheckNearItem
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
-#define func_8013D4A0 func_8013D4A0__func_80216550
-#define itemObjGetKind itemObjGetKind__func_80216550
-#define func_8014B4A0 func_8014B4A0__func_80216550
-#define itemObjFindNear itemObjFindNear__func_80216550
-#define itemObjIsBox itemObjIsBox__func_80216550
-#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
-#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
-#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550
-#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550
+#define itemGetCount itemGetCount__playerCheckNearItem
+#define itemObjGetKind itemObjGetKind__playerCheckNearItem
+#define func_8014B4A0 func_8014B4A0__playerCheckNearItem
+#define itemObjFindNear itemObjFindNear__playerCheckNearItem
+#define itemObjIsBox itemObjIsBox__playerCheckNearItem
+#define itemObjBoxIsMoving itemObjBoxIsMoving__playerCheckNearItem
+#define itemObjBoxGetStyle itemObjBoxGetStyle__playerCheckNearItem
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__playerCheckNearItem
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__playerCheckNearItem
 #undef WRAP
 #undef ABS
 #undef D_801BBCD0
-#undef func_8013D4A0
+#undef itemGetCount
 #undef itemObjGetKind
 #undef func_8014B4A0
 #undef itemObjFindNear
 #undef itemObjIsBox
-#undef itemObjBoxIsOpened
+#undef itemObjBoxIsMoving
 #undef itemObjBoxGetStyle
 #undef obj054Kind06Step_StructInner
 #undef obj054Kind06Step_StructPlayer

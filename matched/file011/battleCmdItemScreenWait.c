@@ -21,10 +21,10 @@ typedef struct battleCmdItemScreenWait_Struct2 {
 } battleCmdItemScreenWait_Struct2;
 
 extern void gobjSetMidProc();
-extern s32 func_80236A48(s32 arg0);
-extern void func_80236BC8(s32);
+extern s32 battleCmdItemReloadFiles(s32 arg0);
+extern void battleSetOutsideItemScreen(s32);
 extern s32 func_80236C9C(void);
-extern void func_80376CCC();
+extern void battleSetItemCommand();
 extern u8 D_8038CD70[];
 extern void battleCmdItemMenu();
 extern void battleCmdItemUsedClose();
@@ -36,14 +36,14 @@ void battleCmdItemScreenWait(battleCmdItemScreenWait_Struct *arg0, s32 arg1) {
     temp_a2 = arg0->unk98;
     if (arg0->unkAB != 0) {
         arg0->unkB0 = D_8038CD70;
-        func_80376CCC(temp_a2);
+        battleSetItemCommand(temp_a2);
         temp_a2->unk31_lo = 0;
         temp_a2->unk31_hi = 1;
         gobjSetMidProc(arg0, battleCmdItemUsedClose, temp_a2);
         return;
     }
-    if (arg0->unk8 == 0 && func_80236A48(arg0) != 0) {
-        func_80236BC8(1);
+    if (arg0->unk8 == 0 && battleCmdItemReloadFiles(arg0) != 0) {
+        battleSetOutsideItemScreen(1);
         arg0->unkA2 = 0;
         if (func_80236C9C() != 0) {
             gobjSetMidProc(arg0, battleCmdCButtonMenu);

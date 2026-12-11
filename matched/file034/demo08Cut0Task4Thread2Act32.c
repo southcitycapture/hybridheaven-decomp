@@ -9,14 +9,14 @@ s32 demo08Cut0Task4Thread2Act32(s32 arg0, s32 arg1) {
     }
     return 0x20;
 case0:
-    if (func_801D03F8() != 0) {
+    if (demoActor57AIsBlending() != 0) {
         goto tail;
     }
-    func_801CC470(2, 0x02A80027, 0, 0x1000, 2.0f);
+    demoMotionSet(2, 0x02A80027, 0, 0x1000, 2.0f);
     D_801E8E98 = 1;
     goto tail;
 case1:
-    if (func_801D0408() == 0) {
+    if (demoActor57AMotionDone() == 0) {
         goto tail;
     }
     return 0x21;

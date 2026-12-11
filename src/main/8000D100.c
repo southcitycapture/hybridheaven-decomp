@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_8000D100_StructOut {
+typedef struct dobjSprite2DInit_StructOut {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -22,25 +22,25 @@ typedef struct func_8000D100_StructOut {
     u16 unk26;
     s32 unk28;
     s32 unk2C;
-} func_8000D100_StructOut;
+} dobjSprite2DInit_StructOut;
 
-typedef struct func_8000D100_StructIn {
+typedef struct dobjSprite2DInit_StructIn {
     f32 unk0;
     f32 unk4;
     u16 unk8;
     u16 unkA;
     s32 unkC;
     s32 unk10;
-} func_8000D100_StructIn;
+} dobjSprite2DInit_StructIn;
 
-typedef struct func_8000D100_StructArg0 {
+typedef struct dobjSprite2DInit_StructArg0 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x2C - 0x23];
-    func_8000D100_StructOut *unk2C;
-} func_8000D100_StructArg0;
+    dobjSprite2DInit_StructOut *unk2C;
+} dobjSprite2DInit_StructArg0;
 
-void func_8000D100(func_8000D100_StructArg0 *arg0, func_8000D100_StructIn *arg1) {
+void dobjSprite2DInit(dobjSprite2DInit_StructArg0 *arg0, dobjSprite2DInit_StructIn *arg1) {
     arg0->unk22 = 1;
     arg0->unk2C->unk0 = (f32) arg1->unk0;
     arg0->unk2C->unk4 = (f32) arg1->unk4;
@@ -64,20 +64,20 @@ void func_8000D100(func_8000D100_StructArg0 *arg0, func_8000D100_StructIn *arg1)
 }
 
 
-typedef struct func_8000D1CC_Words {
+typedef struct dobjSprite2DDraw_Words {
     u32 w0;
     u32 w1;
-} func_8000D1CC_Words;
+} dobjSprite2DDraw_Words;
 
-typedef union func_8000D1CC_Gfx {
-    func_8000D1CC_Words words;
+typedef union dobjSprite2DDraw_Gfx {
+    dobjSprite2DDraw_Words words;
     long long force_align;
-} func_8000D1CC_Gfx;
+} dobjSprite2DDraw_Gfx;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-#define DL(a, b) { func_8000D1CC_Gfx *_g = (func_8000D1CC_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 
-typedef struct func_8000D1CC_Elem {
+typedef struct dobjSprite2DDraw_Elem {
     s32 unk0;
     u8 unk4;
     u8 unk5;
@@ -85,9 +85,9 @@ typedef struct func_8000D1CC_Elem {
     u8 unk7;
     s16 unk8;
     s16 unkA;
-} func_8000D1CC_Elem;
+} dobjSprite2DDraw_Elem;
 
-typedef struct func_8000D1CC_Out {
+typedef struct dobjSprite2DDraw_Out {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -103,52 +103,52 @@ typedef struct func_8000D1CC_Out {
     u16 unk26;
     s32 unk28;
     s32 unk2C;
-} func_8000D1CC_Out;
+} dobjSprite2DDraw_Out;
 
-typedef struct func_8000D1CC_Arg {
+typedef struct dobjSprite2DDraw_Arg {
     u8 pad0[0x2C];
-    func_8000D1CC_Out *unk2C;
-} func_8000D1CC_Arg;
+    dobjSprite2DDraw_Out *unk2C;
+} dobjSprite2DDraw_Arg;
 
-typedef struct func_8000D1CC_View {
+typedef struct dobjSprite2DDraw_View {
     u8 pad0[0x1B4];
     s16 unk1B4;
     s16 unk1B6;
     s16 unk1B8;
     s16 unk1BA;
-} func_8000D1CC_View;
+} dobjSprite2DDraw_View;
 
-extern s32 func_80005204(u16);
-extern func_8000D1CC_Elem *resSegToAddr(u16, s32);
-extern void func_8000D638(s16, s16, s16, s16, s32, s32, s32, s32, s32, s32);
+extern s32 resFileAddr(u16);
+extern dobjSprite2DDraw_Elem *resSegToAddr(u16, s32);
+extern void dobjSprite2DDrawPart(s16, s16, s16, s16, s32, s32, s32, s32, s32, s32);
 extern u8 D_80043760[];
 extern u8 D_80043778[];
-extern func_8000D1CC_View D_800892B0;
-extern func_8000D1CC_Gfx *D_8008D5BC;
+extern dobjSprite2DDraw_View D_800892B0;
+extern dobjSprite2DDraw_Gfx *D_8008D5BC;
 
 #undef DL
 #undef _SHIFTL
-#define D_800892B0 D_800892B0__func_8000D1CC
-#define D_8008D5BC D_8008D5BC__func_8000D1CC
-#define resSegToAddr resSegToAddr__func_8000D1CC
-#define func_8000D100_StructArg0 func_8000D100_StructArg0__func_8000D1CC
-#define func_8000D100_StructOut func_8000D100_StructOut__func_8000D1CC
-#define func_8000D1CC_Gfx func_8000D1CC_Gfx__func_8000D1CC
-#define func_8000D1CC_Words func_8000D1CC_Words__func_8000D1CC
-#define func_8000D638 func_8000D638__func_8000D1CC
-#define DL(a, b) { func_8000D1CC_Gfx *_g = (func_8000D1CC_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#define D_800892B0 D_800892B0__dobjSprite2DDraw
+#define D_8008D5BC D_8008D5BC__dobjSprite2DDraw
+#define resSegToAddr resSegToAddr__dobjSprite2DDraw
+#define dobjSprite2DInit_StructArg0 dobjSprite2DInit_StructArg0__dobjSprite2DDraw
+#define dobjSprite2DInit_StructOut dobjSprite2DInit_StructOut__dobjSprite2DDraw
+#define dobjSprite2DDraw_Gfx dobjSprite2DDraw_Gfx__dobjSprite2DDraw
+#define dobjSprite2DDraw_Words dobjSprite2DDraw_Words__dobjSprite2DDraw
+#define dobjSprite2DDrawPart dobjSprite2DDrawPart__dobjSprite2DDraw
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-typedef struct func_8000D1CC_Words {
+typedef struct dobjSprite2DDraw_Words {
     u32 w0;
     u32 w1;
-} func_8000D1CC_Words;
-typedef union func_8000D1CC_Gfx {
-    func_8000D1CC_Words words;
+} dobjSprite2DDraw_Words;
+typedef union dobjSprite2DDraw_Gfx {
+    dobjSprite2DDraw_Words words;
     long long force_align;
-} func_8000D1CC_Gfx;
-extern func_8000D1CC_Gfx *D_8008D5BC;
+} dobjSprite2DDraw_Gfx;
+extern dobjSprite2DDraw_Gfx *D_8008D5BC;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-typedef struct func_8000D100_StructOut {
+typedef struct dobjSprite2DInit_StructOut {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -169,30 +169,30 @@ typedef struct func_8000D100_StructOut {
     u16 unk26;
     s32 unk28;
     s32 unk2C;
-} func_8000D100_StructOut;
-typedef struct func_8000D100_StructArg0 {
+} dobjSprite2DInit_StructOut;
+typedef struct dobjSprite2DInit_StructArg0 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x2C - 0x23];
-    func_8000D100_StructOut *unk2C;
-} func_8000D100_StructArg0;
+    dobjSprite2DInit_StructOut *unk2C;
+} dobjSprite2DInit_StructArg0;
 
 
-typedef struct func_8000D1CC_StructElem {
+typedef struct dobjSprite2DDraw_StructElem {
     s32 image;
     u8 flip, w, h, palette;
     s16 x, y;
 } Elem;
-typedef struct func_8000D1CC_StructView {
+typedef struct dobjSprite2DDraw_StructView {
     u8 pad[0x1b4];
     s16 left, top, right, bottom;
 } View;
 extern Elem *resSegToAddr(u16, s32);
-extern void func_8000D638(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
+extern void dobjSprite2DDrawPart(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
 extern View D_800892B0;
-#define DL(a,b) { func_8000D1CC_Gfx *g = D_8008D5BC++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
+#define DL(a,b) { dobjSprite2DDraw_Gfx *g = D_8008D5BC++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
 
-void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
+void dobjSprite2DDraw(dobjSprite2DInit_StructArg0 *arg0) {
     Elem *e;
     s32 n;
     u8 k;
@@ -201,9 +201,9 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
     s32 flip;
     DL(0xE7000000, 0)
     if (arg0->unk2C->unk24 != 0) {
-        DL(0xDB060010, func_80005204(arg0->unk2C->unk24) + 0x80000000)
+        DL(0xDB060010, resFileAddr(arg0->unk2C->unk24) + 0x80000000)
     }
-    DL(0xDB06000C, func_80005204(arg0->unk2C->unk26) + 0x80000000)
+    DL(0xDB06000C, resFileAddr(arg0->unk2C->unk26) + 0x80000000)
     if (arg0->unk2C->unk13 == 0xFF) {
         DL(0xDE000000, D_80043760)
     } else {
@@ -242,7 +242,7 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
         }
         flip = (arg0->unk2C->unk16 ^ e->flip) & 0xff;
         if (x1 >= D_800892B0.left && D_800892B0.right >= x0 && y1 >= D_800892B0.top && D_800892B0.bottom >= y0) {
-            func_8000D638(x0, y0, x1, y1, e->w, e->h, k, flip, e->image, c);
+            dobjSprite2DDrawPart(x0, y0, x1, y1, e->w, e->h, k, flip, e->image, c);
         }
     }
 }
@@ -251,32 +251,32 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
 #undef D_800892B0
 #undef D_8008D5BC
 #undef resSegToAddr
-#undef func_8000D100_StructArg0
-#undef func_8000D100_StructOut
-#undef func_8000D1CC_Gfx
-#undef func_8000D1CC_Words
-#undef func_8000D638
-#define DL(a, b) { func_8000D1CC_Gfx *_g = (func_8000D1CC_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#undef dobjSprite2DInit_StructArg0
+#undef dobjSprite2DInit_StructOut
+#undef dobjSprite2DDraw_Gfx
+#undef dobjSprite2DDraw_Words
+#undef dobjSprite2DDrawPart
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
 #undef _SHIFTL
-#define D_8008D5BC D_8008D5BC__func_8000D638
-#define func_8000D1CC_Gfx func_8000D1CC_Gfx__func_8000D638
-#define func_8000D1CC_Words func_8000D1CC_Words__func_8000D638
+#define D_8008D5BC D_8008D5BC__dobjSprite2DDrawPart
+#define dobjSprite2DDraw_Gfx dobjSprite2DDraw_Gfx__dobjSprite2DDrawPart
+#define dobjSprite2DDraw_Words dobjSprite2DDraw_Words__dobjSprite2DDrawPart
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-typedef struct func_8000D1CC_Words {
+typedef struct dobjSprite2DDraw_Words {
     u32 w0;
     u32 w1;
-} func_8000D1CC_Words;
-typedef union func_8000D1CC_Gfx {
-    func_8000D1CC_Words words;
+} dobjSprite2DDraw_Words;
+typedef union dobjSprite2DDraw_Gfx {
+    dobjSprite2DDraw_Words words;
     long long force_align;
-} func_8000D1CC_Gfx;
-extern func_8000D1CC_Gfx *D_8008D5BC;
+} dobjSprite2DDraw_Gfx;
+extern dobjSprite2DDraw_Gfx *D_8008D5BC;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
 
-typedef func_8000D1CC_Gfx F638Gfx;
+typedef dobjSprite2DDraw_Gfx F638Gfx;
 
 #define F638_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define F638_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -334,7 +334,7 @@ typedef func_8000D1CC_Gfx F638Gfx;
         _SHIFTL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (F638_MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (F638_MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); \
     F638_DMA1(D_8008D5BC++, _SHIFTL(0xF1, 24, 8), 0, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); }
 
-void func_8000D638(arg0, arg1, arg2, arg3, arg4, arg5, siz, flip, timg, pal)
+void dobjSprite2DDrawPart(arg0, arg1, arg2, arg3, arg4, arg5, siz, flip, timg, pal)
     s16 arg0;
     s16 arg1;
     s16 arg2;
@@ -394,13 +394,13 @@ void func_8000D638(arg0, arg1, arg2, arg3, arg4, arg5, siz, flip, timg, pal)
 #undef width
 #undef height
 #undef D_8008D5BC
-#undef func_8000D1CC_Gfx
-#undef func_8000D1CC_Words
+#undef dobjSprite2DDraw_Gfx
+#undef dobjSprite2DDraw_Words
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
-#define func_8000D100_StructArg0 func_8000D100_StructArg0__func_8000DC58
-#define func_8000D100_StructOut func_8000D100_StructOut__func_8000DC58
-typedef struct func_8000D100_StructOut {
+#define dobjSprite2DInit_StructArg0 dobjSprite2DInit_StructArg0__dobjSprite2DAnimStep
+#define dobjSprite2DInit_StructOut dobjSprite2DInit_StructOut__dobjSprite2DAnimStep
+typedef struct dobjSprite2DInit_StructOut {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -421,25 +421,25 @@ typedef struct func_8000D100_StructOut {
     u16 unk26;
     s32 unk28;
     s32 unk2C;
-} func_8000D100_StructOut;
-typedef struct func_8000D100_StructArg0 {
+} dobjSprite2DInit_StructOut;
+typedef struct dobjSprite2DInit_StructArg0 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x2C - 0x23];
-    func_8000D100_StructOut *unk2C;
-} func_8000D100_StructArg0;
+    dobjSprite2DInit_StructOut *unk2C;
+} dobjSprite2DInit_StructArg0;
 
 
-typedef struct func_8000DC58_StructElem {
+typedef struct dobjSprite2DAnimStep_StructElem {
     u32 unk0;
     u8 unk4;
     u8 unk5;
     u8 unk6;
     u8 unk7;
-} func_8000DC58_StructElem;
+} dobjSprite2DAnimStep_StructElem;
 
-u8 func_8000DC58(func_8000D100_StructArg0 *arg0) {
-    func_8000DC58_StructElem *rec;
+u8 dobjSprite2DAnimStep(dobjSprite2DInit_StructArg0 *arg0) {
+    dobjSprite2DAnimStep_StructElem *rec;
     u8 ret;
     u32 cnt;
 
@@ -449,7 +449,7 @@ u8 func_8000DC58(func_8000D100_StructArg0 *arg0) {
         arg0->unk2C->unk19 = 0;
         arg0->unk2C->unk1A = 0;
     }
-    rec = (func_8000DC58_StructElem *)(arg0->unk2C->unk1C + arg0->unk2C->unk19 * 8);
+    rec = (dobjSprite2DAnimStep_StructElem *)(arg0->unk2C->unk1C + arg0->unk2C->unk19 * 8);
     arg0->unk2C->unk2C = rec->unk0;
     arg0->unk2C->unk18++;
     if (arg0->unk2C->unk18 < rec->unk4) {
@@ -488,6 +488,6 @@ u8 func_8000DC58(func_8000D100_StructArg0 *arg0) {
     }
     return ret;
 }
-#undef func_8000D100_StructArg0
-#undef func_8000D100_StructOut
+#undef dobjSprite2DInit_StructArg0
+#undef dobjSprite2DInit_StructOut
 

@@ -33,7 +33,7 @@ struct demo00Cut3Task0Thread0Act2CameraWait_S1 {
 };
 #define G ((struct demo00Cut3Task0Thread0Act2CameraWait_S1 *)&D_801BBBF0)
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
 
 
@@ -65,7 +65,7 @@ s32 demo00Cut2Task0Thread0Act25Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x065028FA) != 0) {
         return 0x1A;
     }
-    t = (f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 103.91666674613951) / (105.91666674613951 - 103.91666674613951);
+    t = (f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 103.91666674613951) / (105.91666674613951 - 103.91666674613951);
     G->p->p->f[0] = t * (-136.0 - -136.0) + -136.0;
     G->p->p->f[1] = t * (10.3 - 6.9) + 6.9;
     G->p->p->f[2] = t * (-13.7 - -13.7) + -13.7;

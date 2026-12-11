@@ -7,7 +7,7 @@ float func_8001EB64(short);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const u8 D_80190634[];
 extern s32 D_801C2F0C(s32, void *);
-extern func_8014F400_Struct_Obj *D_801BBCD8;
+extern doorStartFrontCamera_Struct_Obj *D_801BBCD8;
 
 void doorCodeEnd(s32 arg0, s32 arg1) {
     if (func_801C3044() == 0) {

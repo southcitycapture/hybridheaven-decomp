@@ -24,13 +24,13 @@ struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 {
     struct demo27Cut0Task0Thread0Act2CameraWait_Struct1 *unk8;
 };
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 s32 demo27Cut0Task0Thread0Act2CameraWait(s32 arg0, s32 arg1)
 {
   struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **pp;
   if (demoTimeElapsed(0x011D56DE) != 0)
   {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-80.1999969f), 125.900002f, 83.6f);
     D_8038BD88(-0.5f, 16.1000004f, -41.7f);
     pp = (struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **) &D_801DAB14;

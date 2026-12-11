@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 *D_801DAB14;
-extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 
 
 struct demo01Cut3Task4Thread2Act1_Y {
@@ -36,7 +36,7 @@ s32 demo01Cut3Task4Thread2Act1(s32 arg0, s32 arg1)
     N->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     N->unk8->unk8->unk8->unk24->unk2C->unkC = -11.0f;
     N->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1333;
-    func_801CC470(2, 0x03200000, 0, 0x1001, 1.0f);
+    demoMotionSet(2, 0x03200000, 0, 0x1001, 1.0f);
     return 2;
   }
   return 1;

@@ -64,7 +64,7 @@ typedef struct cpuVsP1AttackThink_T9 {
 typedef struct cpuVsP1AttackThink_T3 {
     u8 b[3];
 } cpuVsP1AttackThink_T3;
-extern s32 func_80376300(void *);
+extern s32 battleOpponentYawNearLine(void *);
 extern cpuVsP1AttackThink_T9 D_80248F08;
 extern cpuVsP1AttackThink_T3 D_80248F14;
 
@@ -89,7 +89,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                     a->unk2D8 = 8;
                     a->unk2D9 = 0x3E;
                 } else if (o->unk30_11 == 1) {
-                    if (func_80376300(a) != 0) {
+                    if (battleOpponentYawNearLine(a) != 0) {
                         a->unk2D8 = 5;
                         a->unk2D9 = 0x46;
                     } else {
@@ -97,7 +97,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                         a->unk2D9 = 0x41;
                     }
                 } else {
-                    if (func_80376300(a) != 0) {
+                    if (battleOpponentYawNearLine(a) != 0) {
                         a->unk2D8 = 6;
                         a->unk2D9 = 0x44;
                     } else {

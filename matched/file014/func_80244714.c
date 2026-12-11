@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8024476C();
+extern void obj035BlendMotion7();
 
 struct func_80244714_StructChild {
     u8 pad[0x78];
@@ -22,6 +22,6 @@ void func_80244714(struct func_80244714_StructObj *arg0, s32 arg1)
   {
     arg0->unk2C |= 0x80;
     temp_v1->unk78 = 1;
-    gobjSetMidProc(arg0, func_8024476C);
+    gobjSetMidProc(arg0, obj035BlendMotion7);
   }
 }

@@ -21,8 +21,8 @@ typedef struct battleCmdComboMenu_Struct {
 
 #define A ((battleCmdComboMenu_Struct *)arg0)
 
-extern s32 func_80235D48();
-extern void func_802364E8(void *, s32);
+extern s32 battleCmdMoveCursor();
+extern void battleCmdBuildAttackMenu(void *, s32);
 extern u8 D_8023E3A4;
 extern u8 D_8023E3A8;
 extern u8 battleCmdAttackMenu[];
@@ -33,12 +33,12 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
     s8 v;
 
     if (A->unkA2 == 0) {
-        if (func_80235D48() == 0) {
+        if (battleCmdMoveCursor() == 0) {
             D_8023E3A8 = 0;
             if ((p->unkC & 0x200) || (p->unk4 & 0x4000)) {
                 func_80020744(0x300);
                 A->unkA2 = 1;
-                func_802364E8(arg0, arg1);
+                battleCmdBuildAttackMenu(arg0, arg1);
             } else if ((p->unkC & 0x100) || (p->unk4 & 0x8000)) {
                 func_80020744(0x300);
                 v = A->unkA5;
@@ -50,19 +50,19 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
             c0:
                 D_8023E3AC = 0;
                 D_8023E3A8 = 1;
-                func_8023648C((void *)arg0, arg1);
+                battleCmdBuildFreeComboMenu((void *)arg0, arg1);
                 goto end;
             c1:
                 A->unkA3 = 5;
-                func_80234ED4(arg0, arg1, 0, 1, 3);
+                battleCmdBuildWindow(arg0, arg1, 0, 1, 3);
             }
         end:
-            func_80234724(arg0, arg1, 0);
+            battleCmdUpdatePageArrows(arg0, arg1, 0);
         }
     }
     v = A->unkA2;
     if (v == 1) {
-        func_80235394(arg0, arg1, 0);
+        battleCmdSlideWindow(arg0, arg1, 0);
         A->unkA5 = 2;
         D_8023E3A4 = 0;
         if (A->unkA2 == 0) {
@@ -70,9 +70,9 @@ void battleCmdComboMenu(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1) 
         }
     } else if (v == -1) {
         if (A->unkA5 == 0) {
-            func_80235394(arg0, arg1, 0);
+            battleCmdSlideWindow(arg0, arg1, 0);
         } else {
-            func_80235394(arg0, arg1, 2);
+            battleCmdSlideWindow(arg0, arg1, 2);
         }
         if (A->unkA2 == 0) {
             v = A->unkA5;

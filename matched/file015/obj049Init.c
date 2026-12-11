@@ -15,11 +15,11 @@ extern void gobjSetMidProc(void *, void *);
 extern s32 func_80126CC0(void *, void *);
 extern void func_80126EAC(void *, s32);
 s32 func_80133A24(s32);
-struct func_802486B4_Arg;
-void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1);
-extern void func_80249810(s32, s32);
-struct func_8024A434_StructBBF0;
-extern struct func_8024A434_StructBBF0 D_801BBBF0;
+struct obj049CamLine169_Arg;
+void obj049CamLine169(struct obj049CamLine169_Arg *arg0, s32 arg1);
+extern void obj049Idle(s32, s32);
+struct obj060WaitPlayer_StructBBF0;
+extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
 
 void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
@@ -73,9 +73,9 @@ void obj049Init(obj049Init_S0 *arg0, obj049Init_S1 *arg1) {
             arg0->h86 = 0;
             arg0->h88 = 0;
             ((obj049Init_G *)&D_801BBBF0)->bBA2 = 1;
-            gobjSetMidProc(arg0, func_802486B4);
+            gobjSetMidProc(arg0, obj049CamLine169);
             return;
         }
-        gobjSetMidProc(arg0, func_80249810);
+        gobjSetMidProc(arg0, obj049Idle);
     }
 }

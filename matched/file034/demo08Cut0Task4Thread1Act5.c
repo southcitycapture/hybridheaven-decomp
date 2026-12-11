@@ -22,18 +22,18 @@ struct demo08Cut0Task4Thread1Act5_StructA {
     struct demo08Cut0Task4Thread1Act5_StructB *unk24;
 };
 
-extern s32 func_801CF3BC(void);
-extern void func_8038D33C(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
+extern s32 demoActor30IsBlending(void);
+extern void demoSoundPlayAt(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
 extern f32 D_801E967C;
 extern struct demo08Cut0Task4Thread1Act5_StructA *D_801DAB14;
 
 s32 demo08Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
     struct demo08Cut0Task4Thread1Act5_StructC *temp_v0;
 
-    if (func_801CF3BC() != 0) {
+    if (demoActor30IsBlending() != 0) {
         return 5;
     }
     temp_v0 = D_801DAB14->unk8->unk8->unk24->unk2C;
-    func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x676, 1.2f, 1.0f);
+    demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x676, 1.2f, 1.0f);
     return 6;
 }

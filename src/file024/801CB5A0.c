@@ -91,10 +91,10 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
 #define D_801CFA7C D_801CFA7C__obj176Main
 #define func_8001B204 func_8001B204__obj176Main
 #define obj176Init_StructArg0 obj176Init_StructArg0__obj176Main
-#define func_801CBB88 func_801CBB88__obj176Main
-#define func_801CBBEC func_801CBBEC__obj176Main
-#define func_801CBCE8_Struct func_801CBCE8_Struct__obj176Main
-#define func_8037D508 func_8037D508__obj176Main
+#define obj176WaitFile obj176WaitFile__obj176Main
+#define obj176EndChoose obj176EndChoose__obj176Main
+#define obj176SaveMenu_Struct obj176SaveMenu_Struct__obj176Main
+#define pauseMenuOpen pauseMenuOpen__obj176Main
 extern u8 D_8017DD93;
 struct obj176Init_StructArg0 {
     u8 pad[0x90];
@@ -102,14 +102,14 @@ struct obj176Init_StructArg0 {
     u8 pad2[0x1B];
     s32 unkAC;
 };
-void func_801CBB88(void *arg0, void **arg1);
-void func_801CBBEC(void *arg0, void *arg1);
-struct func_801CBCE8_Struct {
+void obj176WaitFile(void *arg0, void **arg1);
+void obj176EndChoose(void *arg0, void *arg1);
+struct obj176SaveMenu_Struct {
     u8 pad[0x22];
     u8 unk22;
 };
 extern s32 func_8001B204(s32, s32, s32, void *, ...);
-extern s32 func_8037D508(void);
+extern s32 pauseMenuOpen(void);
 struct obj176Main_StructInput {
     u8 pad[4];
     u16 buttons;
@@ -152,10 +152,10 @@ extern u8 D_801CFA7C[];
 #undef D_801CFA7C
 #undef func_8001B204
 #undef obj176Init_StructArg0
-#undef func_801CBB88
-#undef func_801CBBEC
-#undef func_801CBCE8_Struct
-#undef func_8037D508
+#undef obj176WaitFile
+#undef obj176EndChoose
+#undef obj176SaveMenu_Struct
+#undef pauseMenuOpen
 #define D_80089474 D_80089474__obj176Main_b08abcfc
 #define D_8017DD93 D_8017DD93__obj176Main_b08abcfc
 #define D_8017DD9E D_8017DD9E__obj176Main_b08abcfc
@@ -177,10 +177,10 @@ extern u8 D_801CFA7C[];
 #define func_8001B204 func_8001B204__obj176Main_b08abcfc
 #define obj176Init_StructArg0 obj176Init_StructArg0__obj176Main_b08abcfc
 #define obj176Main_StructInput obj176Main_StructInput__obj176Main_b08abcfc
-#define func_801CBB88 func_801CBB88__obj176Main_b08abcfc
-#define func_801CBBEC func_801CBBEC__obj176Main_b08abcfc
-#define func_801CBCE8_Struct func_801CBCE8_Struct__obj176Main_b08abcfc
-#define func_8037D508 func_8037D508__obj176Main_b08abcfc
+#define obj176WaitFile obj176WaitFile__obj176Main_b08abcfc
+#define obj176EndChoose obj176EndChoose__obj176Main_b08abcfc
+#define obj176SaveMenu_Struct obj176SaveMenu_Struct__obj176Main_b08abcfc
+#define pauseMenuOpen pauseMenuOpen__obj176Main_b08abcfc
 extern u8 D_8017DD93;
 struct obj176Init_StructArg0 {
     u8 pad[0x90];
@@ -188,14 +188,14 @@ struct obj176Init_StructArg0 {
     u8 pad2[0x1B];
     s32 unkAC;
 };
-void func_801CBB88(void *arg0, void **arg1);
-void func_801CBBEC(void *arg0, void *arg1);
-struct func_801CBCE8_Struct {
+void obj176WaitFile(void *arg0, void **arg1);
+void obj176EndChoose(void *arg0, void *arg1);
+struct obj176SaveMenu_Struct {
     u8 pad[0x22];
     u8 unk22;
 };
 extern s32 func_8001B204(s32, s32, s32, void *, ...);
-extern s32 func_8037D508(void);
+extern s32 pauseMenuOpen(void);
 struct obj176Main_StructInput {
     u8 pad[4];
     u16 buttons;
@@ -218,7 +218,7 @@ extern u8 D_801CFA74[];
 extern u8 D_801CFA78[];
 extern u8 D_801CFA7C[];
 
-void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct **arg1) {
+void obj176Main(struct obj176Init_StructArg0 *arg0, struct obj176SaveMenu_Struct **arg1) {
     u32 ticks;
     u8 hours;
     u8 m;
@@ -261,7 +261,7 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
         }
         if (D_80089474.buttons & 0x8000) {
             if (arg0->unk90 == 0) {
-                gobjSetMidProc(arg0, func_801CBBEC);
+                gobjSetMidProc(arg0, obj176EndChoose);
                 return;
             }
             func_8001B204(0, 0, 0, D_801CFA6C);
@@ -274,11 +274,11 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
                 arg1[i]->unk22 = 0;
                 i = (i + 1) & 0xFF;
             } while (i < 9);
-            func_8037D508();
-            gobjSetMidProc(arg0, func_801CBB88);
+            pauseMenuOpen();
+            gobjSetMidProc(arg0, obj176WaitFile);
         }
     } else {
-        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) gobjSetMidProc(arg0, func_801CBBEC);
+        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) gobjSetMidProc(arg0, obj176EndChoose);
     }
 }
 #undef D_80089474
@@ -302,10 +302,10 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
 #undef func_8001B204
 #undef obj176Init_StructArg0
 #undef obj176Main_StructInput
-#undef func_801CBB88
-#undef func_801CBBEC
-#undef func_801CBCE8_Struct
-#undef func_8037D508
+#undef obj176WaitFile
+#undef obj176EndChoose
+#undef obj176SaveMenu_Struct
+#undef pauseMenuOpen
 #define D_80089474 D_80089474__obj176Main
 #define D_8017DD93 D_8017DD93__obj176Main
 #define D_8017DD9E D_8017DD9E__obj176Main
@@ -326,10 +326,10 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
 #define D_801CFA7C D_801CFA7C__obj176Main
 #define func_8001B204 func_8001B204__obj176Main
 #define obj176Init_StructArg0 obj176Init_StructArg0__obj176Main
-#define func_801CBB88 func_801CBB88__obj176Main
-#define func_801CBBEC func_801CBBEC__obj176Main
-#define func_801CBCE8_Struct func_801CBCE8_Struct__obj176Main
-#define func_8037D508 func_8037D508__obj176Main
+#define obj176WaitFile obj176WaitFile__obj176Main
+#define obj176EndChoose obj176EndChoose__obj176Main
+#define obj176SaveMenu_Struct obj176SaveMenu_Struct__obj176Main
+#define pauseMenuOpen pauseMenuOpen__obj176Main
 #undef D_80089474
 #undef D_8017DD93
 #undef D_8017DD9E
@@ -350,18 +350,18 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
 #undef D_801CFA7C
 #undef func_8001B204
 #undef obj176Init_StructArg0
-#undef func_801CBB88
-#undef func_801CBBEC
-#undef func_801CBCE8_Struct
-#undef func_8037D508
+#undef obj176WaitFile
+#undef obj176EndChoose
+#undef obj176SaveMenu_Struct
+#undef pauseMenuOpen
 
 
-extern s32 func_8037D598(void);
+extern s32 pauseMenuIsClosed(void);
 
-void func_801CBB88(void *arg0, void **arg1) {
+void obj176WaitFile(void *arg0, void **arg1) {
     s32 i;
 
-    if (func_8037D598() != 0) {
+    if (pauseMenuIsClosed() != 0) {
         i = 0;
         do {
             ((u8 *)arg1[i])[0x22] = 1;
@@ -374,52 +374,52 @@ void func_801CBB88(void *arg0, void **arg1) {
 
 extern u8 D_8017DD93;
 extern u8 D_80044090[];
-extern void func_801CBC48(s32 arg0, s32 arg1);
-extern void func_801CBD54();
+extern void obj176SaveInit(s32 arg0, s32 arg1);
+extern void obj176Leave();
 
-void func_801CBBEC(void *arg0, void *arg1) {
+void obj176EndChoose(void *arg0, void *arg1) {
     if (D_8017DD93 != 0) {
         gobjCreateChild(arg0, D_80044090);
-        gobjSetMidProc(arg0, func_801CBC48);
+        gobjSetMidProc(arg0, obj176SaveInit);
         return;
     }
-    gobjSetMidProc(arg0, func_801CBD54);
+    gobjSetMidProc(arg0, obj176Leave);
 }
 
 extern u8 D_801BBBF0[];
 extern void func_80142570(void);
-extern void func_801CBCE8();
+extern void obj176SaveMenu();
 
 extern void pakSaveMenuInit(void);
 extern void func_8001A804(u8, u8 *, ...);
 extern u8 D_801CFAAC[];
 
-void func_801CBC48(s32 arg0, s32 arg1) {
+void obj176SaveInit(s32 arg0, s32 arg1) {
     func_80142570();
     pakSaveMenuInit();
     func_8001A804(8, D_801CFAAC, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
     D_801BBBF0[0] = 1;
-    gobjSetMidProc(arg0, func_801CBCE8);
+    gobjSetMidProc(arg0, obj176SaveMenu);
 }
 
 
 extern s32 pakSaveMenuUpdate(void);
 
-struct func_801CBCE8_Struct {
+struct obj176SaveMenu_Struct {
     u8 pad[0x22];
     u8 unk22;
 };
 
-#define func_801CBCE8_Struct func_801CBCE8_Struct__func_801CBCE8
-#define func_801CBD54 func_801CBD54__func_801CBCE8
-extern void func_801CBD54();
+#define obj176SaveMenu_Struct obj176SaveMenu_Struct__obj176SaveMenu
+#define obj176Leave obj176Leave__obj176SaveMenu
+extern void obj176Leave();
 
-struct func_801CBCE8_Struct {
+struct obj176SaveMenu_Struct {
     u8 pad[0x22];
     u8 unk22;
 };
 
-void func_801CBCE8(s32 arg0, struct func_801CBCE8_Struct **arg1)
+void obj176SaveMenu(s32 arg0, struct obj176SaveMenu_Struct **arg1)
 {
   u8 i;
   if (pakSaveMenuUpdate() != 0)
@@ -432,18 +432,18 @@ void func_801CBCE8(s32 arg0, struct func_801CBCE8_Struct **arg1)
       i++;
     }
     while (i < 9);
-    gobjSetMidProc((void *) arg0, func_801CBD54);
+    gobjSetMidProc((void *) arg0, obj176Leave);
   }
 }
-#undef func_801CBCE8_Struct
-#undef func_801CBD54
+#undef obj176SaveMenu_Struct
+#undef obj176Leave
 
 
 extern void gobjDestroy(s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s8 gBattleModeRecord;
 
-void func_801CBD54(s32 arg0, s32 arg1)
+void obj176Leave(s32 arg0, s32 arg1)
 {
   u32 count;
   s8 *ptr;

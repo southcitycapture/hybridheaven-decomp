@@ -30,9 +30,9 @@ class Compiles(unittest.TestCase):
                                 "-O2", "-o", d + "/a.o", "a.c"], cwd=d, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr[-600:])
 
-    def test_leaked_macro(self): self.check("file057", "func_80360F9C")         # `#define b31 u30.w.b31` leaked
+    def test_leaked_macro(self): self.check("file057", "battleStrikeMotion1DPlay")         # `#define b31 u30.w.b31` leaked
 
-    def test_old_style_neighbour(self): self.check("main", "func_800170C8")
+    def test_old_style_neighbour(self): self.check("main", "resFree")
 
     def test_suffix_collision(self): self.check("file009", "func_801C4058")
 

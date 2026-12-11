@@ -12,11 +12,11 @@ typedef struct baseWaitFadeIn_Struct {
 extern struct baseWaitFadeIn_Struct D_801BBBF0;
 extern s8 D_801BBD6E;
 extern u8 D_8038F800[];
-extern s32 func_80004484();
+extern s32 fileLoadAtHeapTop();
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(void *);
 extern void resClearTable(void);
-extern s32 func_80016E40(s32);
+extern s32 resAllocTop(s32);
 extern void heapInit(void *, s32);
 extern s32 func_8012FF4C(void);
 extern void itemObjClearSaved();
@@ -36,9 +36,9 @@ extern void osWritebackDCache(void *, s32);
 extern void osInvalDCache(void *, s32);
 extern void osInvalICache(void *, s32);
 extern void roomLoadStageOverlays(u16);
-extern s32 func_800172F4(void);
-extern void func_8001EA74(void);
-extern void func_80383888(s32);
+extern s32 resFreeTop(void);
+extern void fadeEndHoldNow(void);
+extern void itemBoxTableAddArea(s32);
 extern s32 roomLoadStageExtraFile(void);
 extern u8 *gOverlayLoadPtr;
 extern s16 D_80089354;
@@ -59,15 +59,15 @@ extern s32 func_8012FF4C();
     roomLoadStageOverlays(S.unk4);
     heapInit(gOverlayLoadPtr, (s32)D_8038F800 - (s32)gOverlayLoadPtr);
     S.unk1150 = 0;
-    func_800172F4();
-    func_80016E40(0xC000);
-    func_80004484(0x37);
+    resFreeTop();
+    resAllocTop(0xC000);
+    fileLoadAtHeapTop(0x37);
     switch (S.unk4) {
     case 20:
         D_80089354 = 2;
         break;
     case 24:
-        func_8001EA74();
+        fadeEndHoldNow();
         break;
     case 21: case 22: case 23: case 25: case 26: case 27:
         break;
@@ -78,69 +78,69 @@ extern s32 func_8012FF4C();
             S.unk2 = 1;
         case 0x1: case 0x2: case 0x3: case 0x4: case 0x5:
             itemObjClearSaved();
-            func_80383888(0);
+            itemBoxTableAddArea(0);
             break;
         case 0xA:
             S.unk2 = 1;
         case 0xB: case 0xC: case 0xD: case 0xE: case 0xF:
         case 0x10: case 0x11: case 0x12: case 0x13:
             itemObjClearSaved();
-            func_80383888(1);
+            itemBoxTableAddArea(1);
             break;
         case 0x14:
             S.unk2 = 1;
         case 0x15: case 0x18: case 0x19: case 0x1A: case 0x1B:
             itemObjClearSaved();
-            func_80383888(2);
+            itemBoxTableAddArea(2);
             break;
         case 0x1E:
             S.unk2 = 1;
         case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23:
         case 0x24: case 0x25:
             itemObjClearSaved();
-            func_80383888(3);
+            itemBoxTableAddArea(3);
             break;
         case 0x28:
             S.unk2 = 1;
         case 0x29: case 0x2A: case 0x2B: case 0x2C: case 0x2D:
         case 0x2E: case 0x2F: case 0x30: case 0x31:
             itemObjClearSaved();
-            func_80383888(4);
+            itemBoxTableAddArea(4);
             break;
         case 0x32:
             S.unk2 = 1;
         case 0x33: case 0x34: case 0x35: case 0x36: case 0x37: case 0x38:
             itemObjClearSaved();
-            func_80383888(5);
+            itemBoxTableAddArea(5);
             break;
         case 0x3C:
         case 0x3F:
             S.unk2 = 1;
             itemObjClearSaved();
-            func_80383888(6);
+            itemBoxTableAddArea(6);
             break;
         case 0x4C:
             S.unk2 = 1;
         case 0x46: case 0x47: case 0x48: case 0x4B: case 0x4D:
             itemObjClearSaved();
-            func_80383888(7);
+            itemBoxTableAddArea(7);
             break;
         case 0x50:
             S.unk2 = 1;
         case 0x51: case 0x52:
             itemObjClearSaved();
-            func_80383888(8);
+            itemBoxTableAddArea(8);
             break;
         case 0x5A:
             S.unk2 = 1;
         case 0x5B: case 0x5C: case 0x5D:
             itemObjClearSaved();
-            func_80383888(9);
+            itemBoxTableAddArea(9);
             break;
         }
     }
     func_8012FF4C();
-    func_800172F4();
+    resFreeTop();
     roomLoadStageExtraFile();
     initobj(150, 500, 400, 250, 300);
     D_8008D5D4 = gobjCreate(gBaseInitStageDesc);

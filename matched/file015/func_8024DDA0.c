@@ -1,16 +1,16 @@
 #include "common.h"
 extern s16 D_80089354;
-struct func_8024D2A4_Sub {
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
+extern struct obj067Message1_Top D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 struct func_8024DF34_Struct {

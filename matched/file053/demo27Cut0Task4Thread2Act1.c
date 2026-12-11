@@ -44,7 +44,7 @@ struct demo27Cut0Task4Thread2Act1_StructA {
 #define ROOT (*(struct demo27Cut0Task4Thread2Act1_StructA **)&D_801DAB14)
 #define CH (ROOT->c8->c8->c8->c24)
 extern s32 D_801E9434;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 s32 demo27Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
     if (CH != NULL) {
         CH->c2C->f4 = 0.0f;
@@ -52,12 +52,12 @@ s32 demo27Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
         if (D_801E9434 != 0) {
             CH->c2C->fC = 43.0999985f;
             CH->c2C->s12 = 0x1000;
-            func_801CC470(2, 0x01900017, 0, 1, 1.0f);
+            demoMotionSet(2, 0x01900017, 0, 1, 1.0f);
             return 2;
         }
         CH->c2C->fC = 41.0999985f;
         CH->c2C->s12 = 0x1000;
-        func_801CC470(2, 0x01900018, 0, 1, 1.0f);
+        demoMotionSet(2, 0x01900018, 0, 1, 1.0f);
         return 2;
     }
     return 1;

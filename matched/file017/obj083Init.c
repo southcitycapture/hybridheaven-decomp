@@ -69,11 +69,11 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern void func_8012D918();
 extern s32 func_8012C97C();
-extern void func_80244E2C();
+extern void obj083ChangeRoom();
 extern void gobjSetMidProc();
 extern s32 func_80133A24();
-struct func_80244D1C_Struct;
-void func_80244D1C(struct func_80244D1C_Struct *arg0, void *arg1);
+struct obj083WaitFlag114_Struct;
+void obj083WaitFlag114(struct obj083WaitFlag114_Struct *arg0, void *arg1);
 
 void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     obj083Init_StructSp sp40;
@@ -254,8 +254,8 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0 ||
         func_80133A24(0x12A) != 0 || func_80133A24(0x12B) != 0) {
         arg1->o[5 - arg0->unk92]->unk22 = 1;
-        gobjSetMidProc(arg0, func_80244E2C);
+        gobjSetMidProc(arg0, obj083ChangeRoom);
         return;
     }
-    gobjSetMidProc(arg0, func_80244D1C);
+    gobjSetMidProc(arg0, obj083WaitFlag114);
 }

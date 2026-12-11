@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_801D0408();
+extern s32 demoActor57AMotionDone();
 extern f32 D_801FD3F8;
 extern f32 D_801FD3FC;
 
@@ -20,25 +20,25 @@ c0:
         *(f32 *)(CH(p) + 8) = 0.0f;
         *(f32 *)(CH(p) + 0xC) = (-2.56469989f);
         *(s16 *)(CH(p) + 0x12) = 0x1B8E;
-        func_801CC470(1, 0x01900028, 0, 0, 3.0f);
+        demoMotionSet(1, 0x01900028, 0, 0, 3.0f);
         D_801FBA50 = 1;
     }
     goto end;
 c1:
-    if (func_801D0408() != 0) {
-        func_801CC470(1, 0x01900026, 0, 0, 3.0f);
+    if (demoActor57AMotionDone() != 0) {
+        demoMotionSet(1, 0x01900026, 0, 0, 3.0f);
         D_801FBA50 = 2;
     }
     goto end;
 c2:
-    if (func_801D0408() != 0) {
-        func_801CC470(1, 0x01900026, 0, 0, 3.0f);
+    if (demoActor57AMotionDone() != 0) {
+        demoMotionSet(1, 0x01900026, 0, 0, 3.0f);
         D_801FBA50 = 3;
     }
     goto end;
 c3:
-    if (func_801D0408() != 0) {
-        func_801CC470(1, 0x01900026, 0, 1, 1.0f);
+    if (demoActor57AMotionDone() != 0) {
+        demoMotionSet(1, 0x01900026, 0, 1, 1.0f);
         return 7;
     }
 end:

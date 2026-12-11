@@ -26,11 +26,11 @@ typedef struct demo09Cut0Task4Thread1Act1_Struct1 {
 } demo09Cut0Task4Thread1Act1_Struct1;
 extern struct demo09Cut0Task4Thread1Act1_Struct1 *D_801DAB14;
 extern void D_8038BD88(f32, f32, f32);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
-extern void func_8038BED4(void);
-extern s32 func_8038BEF8(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void demoCamSetFov(f32);
+extern void demoCamMoveStart(void);
+extern s32 demoCamMove(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 #undef HHZ_EAT
 
@@ -52,16 +52,16 @@ s32 demo09Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
     f32 c2 = 2.0f;
     f32 k = 13.8000002f;
     f32 h = 0.5f;
-    if (func_8038BEF8(0.0f, 2.5f, -17.8f, c37, (-67.9000015f), (-21.1000004f), c37, (-66.8000031f), c2, k, h, c2, k, h) != 0) {
-        func_8038BE98(5.0999999f);
+    if (demoCamMove(0.0f, 2.5f, -17.8f, c37, (-67.9000015f), (-21.1000004f), c37, (-66.8000031f), c2, k, h, c2, k, h) != 0) {
+        demoCamSetFov(5.0999999f);
         demoCamSetEye((-6.30000019f), 21.2000008f, -69.8f);
         D_8038BD88(2.9000001f, 12.1000004f, 0.0f);
-        func_8038BED4();
+        demoCamMoveStart();
         ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk4 = (-3.70000005f);
         ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk8 = (-4.0999999f);
         ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unkC = (-7.69999981f);
         ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x03480054, 0, 1, 1.0f);
+        demoMotionSet(0, 0x03480054, 0, 1, 1.0f);
         return 5;
     }
     return 4;

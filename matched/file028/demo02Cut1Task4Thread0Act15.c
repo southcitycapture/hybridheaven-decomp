@@ -24,7 +24,7 @@ typedef struct demo02Cut0Task4Thread1Act1_StructA {
     demo02Cut0Task4Thread1Act1_StructB *unk8;
 } demo02Cut0Task4Thread1Act1_StructA;
 extern struct demo02Cut0Task4Thread1Act1_StructA *D_801DAB14;
-s32 func_801CC470(s32, s32, s32, s32, f32);
+s32 demoMotionSet(s32, s32, s32, s32, f32);
 
 
 struct demo02Cut1Task4Thread0Act15_StructTarget { u8 pad[4]; f32 x, y, z; };
@@ -37,6 +37,6 @@ s32 demo02Cut1Task4Thread0Act15(s32 arg0, s32 arg1)
     struct demo02Cut1Task4Thread0Act15_StructRoot **root = (struct demo02Cut1Task4Thread0Act15_StructRoot **)&D_801DAB14;
     (*root)->node->mid->target->x = 7.0f;
     (*root)->node->mid->target->z = -28.0f;
-    func_801CC470(0, 0x0320001A, 0, 0x100, 5.0f);
+    demoMotionSet(0, 0x0320001A, 0, 0x100, 5.0f);
     return 0x10;
 }

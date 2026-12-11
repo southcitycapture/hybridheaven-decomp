@@ -7,7 +7,7 @@ void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 a
 extern s32 func_80011258(s32 *, u16 *);
 extern s32 func_800113D0();
 void battleFighterFinishMotion(s32 arg0, s32 arg1);
-extern void func_80366B30(void *, s32);
+extern void battleIceFreezeStart(void *, s32);
 extern u16 func_80011590(s32);
 extern void func_80011198(s32 arg0, void *arg1);
 
@@ -63,7 +63,7 @@ struct battleFighterDefenceSettle_StructS {
     u8 unk392;
     u8 unk393;
 };
-extern void func_80366278();
+extern void battleDownWait();
 extern u8 D_8022560C(void *);
 extern void func_800112B0();
 extern void func_80224E00(s32, s16);
@@ -110,10 +110,10 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
             p->unk391 = 0;
             p->unk393 = 0;
             if (p->u30.f.n != 0) {
-                gobjSetMidProc(arg0, func_80366278);
+                gobjSetMidProc(arg0, battleDownWait);
                 return;
             }
-            func_80366B30(arg0, (s32)arg1);
+            battleIceFreezeStart(arg0, (s32)arg1);
             return;
         }
         func_802237B0(arg0, 1);

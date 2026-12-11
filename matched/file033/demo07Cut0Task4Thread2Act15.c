@@ -15,21 +15,21 @@ s32 demo07Cut0Task4Thread2Act15(s32 arg0, s32 arg1) {
     }
     return 0xF;
 case0:
-    if (func_801D58DC() == 0) {
-        func_801CC470(2, 0x03200042, 0, 0, 4.0f);
+    if (demo07Actor34IsBlending() == 0) {
+        demoMotionSet(2, 0x03200042, 0, 0, 4.0f);
         D_801F2DB4 = 1;
     }
     goto block_10;
 case1:
-    if (func_801D58EC() != 0) {
-        func_801D5938(0);
-        func_801CC4D8(2, 0x03200046, 0, 0, 5.0f);
+    if (demo07Actor34IsMotionEnded() != 0) {
+        demo07Actor34SetFaceAnim(0);
+        demoMotionBlend(2, 0x03200046, 0, 0, 5.0f);
         D_801F2DB4 = 2;
     }
     goto block_10;
 case2:
-    if (func_801D58DC() == 0) {
-        func_801CC470(2, 0x03200046, 0, 0x100, 6.0f);
+    if (demo07Actor34IsBlending() == 0) {
+        demoMotionSet(2, 0x03200046, 0, 0x100, 6.0f);
         return 0x10;
     }
 block_10:

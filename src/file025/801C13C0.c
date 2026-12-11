@@ -1,41 +1,41 @@
 #include "common.h"
 
-extern u32 D_801DEBC0[];
+extern u32 gDemoTaskSignals[];
 
-void func_801C13C0(void)
+void demoTaskSignalsReset(void)
 {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        D_801DEBC0[i] = 0;
+        gDemoTaskSignals[i] = 0;
     }
 }
 
 
-void func_801C13F8(s32 arg0) {
-    D_801DEBC0[arg0] = 1;
+void demoTaskSignal(s32 arg0) {
+    gDemoTaskSignals[arg0] = 1;
 }
 
 
 
-void func_801C1410(s32 arg0) {
-    D_801DEBC0[arg0] = 0;
+void demoTaskSignalClear(s32 arg0) {
+    gDemoTaskSignals[arg0] = 0;
 }
 
 
 
-s32 func_801C1424(s32 arg0) {
+s32 demoTaskSignalTake(s32 arg0) {
     s32 temp_v1;
 
-    temp_v1 = D_801DEBC0[arg0];
+    temp_v1 = gDemoTaskSignals[arg0];
     if (temp_v1 != 0) {
-        D_801DEBC0[arg0] = 0;
+        gDemoTaskSignals[arg0] = 0;
     }
     return temp_v1;
 }
 
 
-s32 func_801C144C(u32 arg0)
+s32 demoTaskSignalTakeAll(u32 arg0)
 {
   s32 i;
   s32 r;
@@ -46,7 +46,7 @@ s32 func_801C144C(u32 arg0)
   {
     if (m & 1)
     {
-      r &= D_801DEBC0[i];
+      r &= gDemoTaskSignals[i];
     }
     m >>= 1;
   }
@@ -56,7 +56,7 @@ s32 func_801C144C(u32 arg0)
     i = 0;
     if (arg0 & 1)
     {
-      D_801DEBC0[i] = 0;
+      gDemoTaskSignals[i] = 0;
     }
     i = 1;
     m = arg0 >> 1;
@@ -64,7 +64,7 @@ s32 func_801C144C(u32 arg0)
     {
       if (m & 1)
       {
-        D_801DEBC0[i] = 0;
+        gDemoTaskSignals[i] = 0;
       }
       m >>= 1;
       i++;

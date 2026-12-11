@@ -1,14 +1,14 @@
 #include "context.h"
 
-extern void func_8022BD28();
-extern void func_8022BECC();
-extern void func_8022C010();
-extern void func_8022D9EC();
-extern void func_8022F850();
-extern void func_8022F99C();
-extern void func_8022FC38();
-extern void func_8022FFFC();
-extern void func_802300F0();
+extern void battleCalcAttack();
+extern void battleCalcDefense();
+extern void battleCalcDelayRate();
+extern void battleFighterSineUpdate();
+extern void battleUpdatePartBreakTimers();
+extern void battleUpdateStaminaRecovery();
+extern void battleUpdatePowerCharge();
+extern void battleUpdatePoison();
+extern void battleUpdateStunTimer();
 extern s32 func_80236C9C();
 extern u8 D_80089474[];
 extern u8 D_80389AE8[];
@@ -32,24 +32,24 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
         D_801BBBF0[0x1031] = 5;
     }
     func_8021B790();
-    func_8022C010(D_801BC03C);
-    func_8022C010(D_801BC3D8);
-    func_8022F850(D_801BC03C);
-    func_8022F850(D_801BC3D8);
-    func_8022FC38(D_801BC03C);
-    func_8022FC38(D_801BC3D8);
-    func_8022F99C(D_801BC03C);
-    func_8022F99C(D_801BC3D8);
-    func_8022D9EC(D_801BC03C);
-    func_8022D9EC(D_801BC3D8);
-    func_8022BD28(D_801BC03C);
-    func_8022BD28(D_801BC3D8);
-    func_8022BECC(D_801BC03C);
-    func_8022BECC(D_801BC3D8);
-    func_8022FFFC(D_801BC03C);
-    func_8022FFFC(D_801BC3D8);
-    func_802300F0(D_801BC03C);
-    func_802300F0(D_801BC3D8);
+    battleCalcDelayRate(D_801BC03C);
+    battleCalcDelayRate(D_801BC3D8);
+    battleUpdatePartBreakTimers(D_801BC03C);
+    battleUpdatePartBreakTimers(D_801BC3D8);
+    battleUpdatePowerCharge(D_801BC03C);
+    battleUpdatePowerCharge(D_801BC3D8);
+    battleUpdateStaminaRecovery(D_801BC03C);
+    battleUpdateStaminaRecovery(D_801BC3D8);
+    battleFighterSineUpdate(D_801BC03C);
+    battleFighterSineUpdate(D_801BC3D8);
+    battleCalcAttack(D_801BC03C);
+    battleCalcAttack(D_801BC3D8);
+    battleCalcDefense(D_801BC03C);
+    battleCalcDefense(D_801BC3D8);
+    battleUpdatePoison(D_801BC03C);
+    battleUpdatePoison(D_801BC3D8);
+    battleUpdateStunTimer(D_801BC03C);
+    battleUpdateStunTimer(D_801BC3D8);
     if (*(s16 *)&D_801BBBF0[0x44E] <= 0 || *(s16 *)&D_801BBBF0[0x7EA] <= 0) {
         if (*(s16 *)&D_801BBBF0[0x44E] <= 0) {
             D_801BBBF0[0x744] = 5;

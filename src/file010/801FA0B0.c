@@ -26,11 +26,11 @@ extern s32 func_80126A0C(void *, s32, s32);
 extern s32 func_80126B14(void *, void *, u16, s32);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);                             /* extern */
-extern s32 func_801F546C(void);
-extern s32 func_801FA13C(u16);
-#define func_801FA248 func_801FA248__decl
-extern s32 func_801FA248(void *, s32);
-extern s32 func_801FA624(u16);
+extern s32 obj022BattleUsesCounter(void);
+extern s32 evtFlagReadBits5(u16);
+#define dobjListFadeAlpha dobjListFadeAlpha__decl
+extern s32 dobjListFadeAlpha(void *, s32);
+extern s32 fileReleaseDelayed(u16);
 extern s8 D_8021B0D0;
 extern u8 D_801BBBF0[];
 extern u8 D_80216F30[];
@@ -54,19 +54,19 @@ extern void dobjSetPaletteColors(s32, s32, s32);
 extern void dobjResetPulsePhases(s32);
 extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
-extern void func_801FA0B0(u16, u8);
+extern void evtFlagWriteBits5(u16, u8);
 extern void obj120Main(s32 arg0, s32 arg1);
 extern void obj120Release(s32 arg0, s32 arg1);
-extern void func_801FAAB8();
-extern void func_801FABC8();
-extern void func_801FAE08();
-extern void func_801FAE34();
-extern void func_801FB13C();
-extern void func_801FB488();
+extern void obj022GlowARise();
+extern void obj022GlowAShrink();
+extern void obj022GlowBRise();
+extern void obj022GlowBEnd();
+extern void obj022AuraEnd();
+extern void encounterBannerFlash();
 
 
 
-void func_801FA0B0(u16 arg0, u8 arg1) {
+void evtFlagWriteBits5(u16 arg0, u8 arg1) {
     u8 i;
 
     arg0++;
@@ -84,7 +84,7 @@ void func_801FA0B0(u16 arg0, u8 arg1) {
 
 
 
-s32 func_801FA13C(u16 arg0) {
+s32 evtFlagReadBits5(u16 arg0) {
     u8 var_s1;
     u8 var_s2;
     u8 var_s3;
@@ -104,18 +104,18 @@ s32 func_801FA13C(u16 arg0) {
 
 
 
-s32 func_801FA1C4(void) {
+s32 obj022CounterDecrement(void) {
     s32 temp_v0;
     u8 var_a1;
 
-    if (func_801F546C() != 0) {
-        temp_v0 = func_801FA13C((u16) D_8021B0D2);
+    if (obj022BattleUsesCounter() != 0) {
+        temp_v0 = evtFlagReadBits5((u16) D_8021B0D2);
         var_a1 = temp_v0;
         if (temp_v0 > 0) {
             var_a1 = temp_v0;
             var_a1--;
         }
-        func_801FA0B0((u16) D_8021B0D2, var_a1);
+        evtFlagWriteBits5((u16) D_8021B0D2, var_a1);
         return 1;
     }
     return 0;
@@ -123,56 +123,56 @@ s32 func_801FA1C4(void) {
 
 
 
-struct func_801FA220_Struct_Inner {
+struct obj022SetCounterFlags_Struct_Inner {
     u8 pad[0x10];
     u32 unk10;
 };
 
-struct func_801FA220_Struct {
+struct obj022SetCounterFlags_Struct {
     u8 pad[0x38];
-    struct func_801FA220_Struct_Inner *unk38;
+    struct obj022SetCounterFlags_Struct_Inner *unk38;
 };
 
-void func_801FA220(struct func_801FA220_Struct *arg0) {
+void obj022SetCounterFlags(struct obj022SetCounterFlags_Struct *arg0) {
     D_8021B0D2 = arg0->unk38->unk10 >> 0x10;
     D_8021B0D0 = arg0->unk38->unk10 & 0xFF;
 }
 
 
-struct func_801FA248_StructInner {
+struct dobjListFadeAlpha_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_801FA248_Struct {
+struct dobjListFadeAlpha_Struct {
     u8 pad[0x10];
-    struct func_801FA248_Struct *unk10;
+    struct dobjListFadeAlpha_Struct *unk10;
     u8 pad14[0x22 - 0x14];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_801FA248_StructInner *unk30;
+    struct dobjListFadeAlpha_StructInner *unk30;
 };
 
-#undef func_801FA248
-#define func_801FA248_Struct func_801FA248_Struct__func_801FA248
-#define func_801FA248_StructInner func_801FA248_StructInner__func_801FA248
+#undef dobjListFadeAlpha
+#define dobjListFadeAlpha_Struct dobjListFadeAlpha_Struct__dobjListFadeAlpha
+#define dobjListFadeAlpha_StructInner dobjListFadeAlpha_StructInner__dobjListFadeAlpha
 
 
-struct func_801FA248_StructInner {
+struct dobjListFadeAlpha_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_801FA248_Struct {
+struct dobjListFadeAlpha_Struct {
     u8 pad[0x10];
-    struct func_801FA248_Struct *unk10;
+    struct dobjListFadeAlpha_Struct *unk10;
     u8 pad14[0x22 - 0x14];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_801FA248_StructInner *unk30;
+    struct dobjListFadeAlpha_StructInner *unk30;
 };
 
-s32 func_801FA248(struct func_801FA248_Struct *arg0, u8 arg1) {
+s32 dobjListFadeAlpha(struct dobjListFadeAlpha_Struct *arg0, u8 arg1) {
     s16 temp;
     s32 result;
 
@@ -191,26 +191,26 @@ s32 func_801FA248(struct func_801FA248_Struct *arg0, u8 arg1) {
     }
     return result;
 }
-#undef func_801FA248_Struct
-#undef func_801FA248_StructInner
-#define func_801FA248 func_801FA248__decl
+#undef dobjListFadeAlpha_Struct
+#undef dobjListFadeAlpha_StructInner
+#define dobjListFadeAlpha dobjListFadeAlpha__decl
 
 
-struct func_801FA29C_Inner {
+struct spriteListFadeAlpha_Inner {
     u8 pad0[0xB];
     u8 unkB;
 };
 
-struct func_801FA29C_Struct {
+struct spriteListFadeAlpha_Struct {
     u8 pad0[0x10];
-    struct func_801FA29C_Struct *unk10;
+    struct spriteListFadeAlpha_Struct *unk10;
     u8 pad14[0x22 - 0x14];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_801FA29C_Inner *unk30;
+    struct spriteListFadeAlpha_Inner *unk30;
 };
 
-void func_801FA29C(struct func_801FA29C_Struct *arg0) {
+void spriteListFadeAlpha(struct spriteListFadeAlpha_Struct *arg0) {
     s16 temp_v0;
 
     if (arg0 != NULL) {
@@ -248,17 +248,17 @@ s32 func_801FA2E0(void) {
 }
 
 
-struct func_801FA374_Struct {
+struct encounterBannerShowKind_Struct {
     u8 pad0[0xAF];
     u8 unkAF;
 };
 
 extern struct func_801FA2E0_Struct D_8021703C;
 
-#define D_8021703C D_8021703C__func_801FA374
-#define func_8012C4D0 func_8012C4D0__func_801FA374
-#define func_801FA2E0_Struct func_801FA2E0_Struct__func_801FA374
-#define func_801FA374_Struct func_801FA374_Struct__func_801FA374
+#define D_8021703C D_8021703C__encounterBannerShowKind
+#define func_8012C4D0 func_8012C4D0__encounterBannerShowKind
+#define func_801FA2E0_Struct func_801FA2E0_Struct__encounterBannerShowKind
+#define encounterBannerShowKind_Struct encounterBannerShowKind_Struct__encounterBannerShowKind
 struct func_801FA2E0_Struct {
     s32 unk0;
     s32 unk4;
@@ -269,20 +269,20 @@ struct func_801FA2E0_Struct {
 s32 func_8012C4D0(s32, struct func_801FA2E0_Struct, s32);
 
 
-struct func_801FA374_Struct {
+struct encounterBannerShowKind_Struct {
     u8 pad0[0xAF];
     u8 unkAF;
 };
 
 extern struct func_801FA2E0_Struct D_8021703C;
 
-s32 func_801FA374(u8 arg0) {
+s32 encounterBannerShowKind(u8 arg0) {
     s32 temp_v0;
 
     if (D_802170B4 == 0) {
         temp_v0 = D_802170B4 = func_8012C4D0(0, D_8021703C, 8);
         if (temp_v0 != 0) {
-            ((struct func_801FA374_Struct *) temp_v0)->unkAF = arg0;
+            ((struct encounterBannerShowKind_Struct *) temp_v0)->unkAF = arg0;
             return 1;
         }
     }
@@ -291,13 +291,13 @@ s32 func_801FA374(u8 arg0) {
 #undef D_8021703C
 #undef func_8012C4D0
 #undef func_801FA2E0_Struct
-#undef func_801FA374_Struct
+#undef encounterBannerShowKind_Struct
 
 
 extern struct func_801FA2E0_Struct D_80217064;
 extern struct func_801FA2E0_Struct D_80217078;
 
-struct func_801FA410_Struct {
+struct obj022GlowSpawn_Struct {
     u8 pad0[0x72];
     u16 unk72;
     u8 pad74[0xAC - 0x74];
@@ -305,16 +305,16 @@ struct func_801FA410_Struct {
     s32 unkB0;
 };
 
-s32 func_801FA410(struct func_801FA410_Struct *arg0) {
+s32 obj022GlowSpawn(struct obj022GlowSpawn_Struct *arg0) {
     if (arg0 != NULL) {
         D_802170B8 = func_8012C4D0(0, D_80217064, 1);
         if (D_802170B8 != 0) {
-            ((struct func_801FA410_Struct *)D_802170B8)->unk72 = arg0->unk72;
+            ((struct obj022GlowSpawn_Struct *)D_802170B8)->unk72 = arg0->unk72;
             arg0->unkAC = D_802170B8;
         }
         D_802170BC = func_8012C4D0(0, D_80217078, 1);
         if (D_802170BC != 0) {
-            ((struct func_801FA410_Struct *)D_802170BC)->unk72 = arg0->unk72;
+            ((struct obj022GlowSpawn_Struct *)D_802170BC)->unk72 = arg0->unk72;
             arg0->unkB0 = D_802170BC;
         }
         return 1;
@@ -324,16 +324,16 @@ s32 func_801FA410(struct func_801FA410_Struct *arg0) {
 
 
 
-struct func_801FA51C_Struct {
+struct obj022GlowStart_Struct {
     u8 pad0[0xAC];
     s32 unkAC;
     s32 unkB0;
 };
 
-s32 func_801FA51C(struct func_801FA51C_Struct *arg0) {
+s32 obj022GlowStart(struct obj022GlowStart_Struct *arg0) {
     if (arg0 != NULL) {
-        gobjSetMidProc(arg0->unkAC, (void *) func_801FAAB8);
-        gobjSetMidProc(arg0->unkB0, (void *) func_801FAE08);
+        gobjSetMidProc(arg0->unkAC, (void *) obj022GlowARise);
+        gobjSetMidProc(arg0->unkB0, (void *) obj022GlowBRise);
         return 1;
     }
     return 0;
@@ -341,16 +341,16 @@ s32 func_801FA51C(struct func_801FA51C_Struct *arg0) {
 
 
 
-struct func_801FA570_Struct {
+struct obj022GlowStop_Struct {
     u8 pad0[0xAC];
     s32 unkAC;
     s32 unkB0;
 };
 
-s32 func_801FA570(struct func_801FA570_Struct *arg0) {
+s32 obj022GlowStop(struct obj022GlowStop_Struct *arg0) {
     if (arg0 != NULL) {
-        gobjSetMidProc(arg0->unkAC, (void *) func_801FABC8);
-        gobjSetMidProc(arg0->unkB0, (void *) func_801FAE34);
+        gobjSetMidProc(arg0->unkAC, (void *) obj022GlowAShrink);
+        gobjSetMidProc(arg0->unkB0, (void *) obj022GlowBEnd);
         return 1;
     }
     return 0;
@@ -358,26 +358,26 @@ s32 func_801FA570(struct func_801FA570_Struct *arg0) {
 
 
 
-s32 func_801FA5C4(void) {
+s32 obj022AuraStop(void) {
     if (D_802170C0 != 0) {
-        gobjSetMidProc(D_802170C0, func_801FB13C);
+        gobjSetMidProc(D_802170C0, obj022AuraEnd);
         return 1;
     }
     return 0;
 }
 
 
-typedef struct func_801FA600_Struct {
+typedef struct obj022GetTintDelay_Struct {
     u8 pad[0x38];
-    struct func_801FA600_Struct2 *unk38;
-} func_801FA600_Struct;
+    struct obj022GetTintDelay_Struct2 *unk38;
+} obj022GetTintDelay_Struct;
 
-typedef struct func_801FA600_Struct2 {
+typedef struct obj022GetTintDelay_Struct2 {
     u8 pad[0x10];
     u32 unk10;
-} func_801FA600_Struct2;
+} obj022GetTintDelay_Struct2;
 
-s32 func_801FA600(func_801FA600_Struct *arg0) {
+s32 obj022GetTintDelay(obj022GetTintDelay_Struct *arg0) {
     if (arg0 != NULL) {
         return (arg0->unk38->unk10 >> 0x18) & 0xFF;
     }
@@ -385,7 +385,7 @@ s32 func_801FA600(func_801FA600_Struct *arg0) {
 }
 
 
-struct func_801FA624_Struct {
+struct fileReleaseDelayed_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -394,10 +394,10 @@ struct func_801FA624_Struct {
 
 extern struct func_801FA2E0_Struct D_8021708C;
 
-s32 func_801FA624(u16 arg0) {
-    struct func_801FA624_Struct *temp_v0;
+s32 fileReleaseDelayed(u16 arg0) {
+    struct fileReleaseDelayed_Struct *temp_v0;
 
-    temp_v0 = (struct func_801FA624_Struct *) func_8012C4D0(D_801BBC2C, D_8021708C, 3);
+    temp_v0 = (struct fileReleaseDelayed_Struct *) func_8012C4D0(D_801BBC2C, D_8021708C, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk3C = 5;
         temp_v0->unk94 = arg0;
@@ -407,7 +407,7 @@ s32 func_801FA624(u16 arg0) {
 }
 
 
-struct func_801FA6B0_Struct {
+struct fileReleaseDelayedMain_Struct {
     u8 pad[0x3C];
     u16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -415,7 +415,7 @@ struct func_801FA6B0_Struct {
 };
 
 
-void func_801FA6B0(struct func_801FA6B0_Struct *arg0, s32 arg1) {
+void fileReleaseDelayedMain(struct fileReleaseDelayedMain_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {
         func_80126E88(arg0->unk94, arg0);
         gobjDestroy((s32)arg0);
@@ -542,109 +542,109 @@ void obj120Release(s32 arg0, s32 arg1) {
 }
 
 
-struct func_801FA8A0_Struct4 { s32 a, b, c, d; };
-struct func_801FA8A0_Q {
+struct obj022GlowAInit_Struct4 { s32 a, b, c, d; };
+struct obj022GlowAInit_Q {
     u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad16[2];
     f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad28[8]; s32 unk30; u8 pad34[0x4B - 0x34]; u8 unk4B;
 };
-struct func_801FA8A0_Outer {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_Outer {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_H {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_H {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_G { u8 pad0[0x24]; struct func_801FA8A0_H *unk24; };
-struct func_801FA8A0_Obj {
+struct obj022GlowAInit_G { u8 pad0[0x24]; struct obj022GlowAInit_H *unk24; };
+struct obj022GlowAInit_Obj {
     u8 pad0[0x72]; u16 unk72; u8 pad74[0x92 - 0x74]; s16 unk92;
 };
 
-struct func_801FAAA4_Struct;
-void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
+struct obj022GlowAIdle_Struct;
+void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
 
-#define func_801FA8A0_G func_801FA8A0_G__func_801FA8A0
-#define func_801FA8A0_H func_801FA8A0_H__func_801FA8A0
-#define func_801FA8A0_Obj func_801FA8A0_Obj__func_801FA8A0
-#define func_801FA8A0_Outer func_801FA8A0_Outer__func_801FA8A0
-#define func_801FA8A0_Q func_801FA8A0_Q__func_801FA8A0
-#define func_801FA8A0_Struct4 func_801FA8A0_Struct4__func_801FA8A0
-#define func_801FAAA4 func_801FAAA4__func_801FA8A0
-#define func_801FAAA4_Struct func_801FAAA4_Struct__func_801FA8A0
-#define func_801FAAA4_Struct_Inner func_801FAAA4_Struct_Inner__func_801FA8A0
-struct func_801FAAA4_Struct_Inner {
+#define obj022GlowAInit_G obj022GlowAInit_G__obj022GlowAInit
+#define obj022GlowAInit_H obj022GlowAInit_H__obj022GlowAInit
+#define obj022GlowAInit_Obj obj022GlowAInit_Obj__obj022GlowAInit
+#define obj022GlowAInit_Outer obj022GlowAInit_Outer__obj022GlowAInit
+#define obj022GlowAInit_Q obj022GlowAInit_Q__obj022GlowAInit
+#define obj022GlowAInit_Struct4 obj022GlowAInit_Struct4__obj022GlowAInit
+#define obj022GlowAIdle obj022GlowAIdle__obj022GlowAInit
+#define obj022GlowAIdle_Struct obj022GlowAIdle_Struct__obj022GlowAInit
+#define obj022GlowAIdle_Struct_Inner obj022GlowAIdle_Struct_Inner__obj022GlowAInit
+struct obj022GlowAIdle_Struct_Inner {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801FAAA4_Struct {
+struct obj022GlowAIdle_Struct {
     u8 pad0[0x24];
-    struct func_801FAAA4_Struct_Inner *unk24;
+    struct obj022GlowAIdle_Struct_Inner *unk24;
     u8 pad1[0x3C - 0x28];
     u16 unk3C;
 };
 
-struct func_801FA8A0_Struct4 { s32 a, b, c, d; };
-struct func_801FA8A0_Q {
+struct obj022GlowAInit_Struct4 { s32 a, b, c, d; };
+struct obj022GlowAInit_Q {
     u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad16[2];
     f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad28[8]; s32 unk30; u8 pad34[0x4B - 0x34]; u8 unk4B;
 };
-struct func_801FA8A0_Outer {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_Outer {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_H {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_H {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_G { u8 pad0[0x24]; struct func_801FA8A0_H *unk24; };
-struct func_801FA8A0_Obj {
+struct obj022GlowAInit_G { u8 pad0[0x24]; struct obj022GlowAInit_H *unk24; };
+struct obj022GlowAInit_Obj {
     u8 pad0[0x72]; u16 unk72; u8 pad74[0x92 - 0x74]; s16 unk92;
 };
-struct func_801FAAA4_Struct;
-void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
+struct obj022GlowAIdle_Struct;
+void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
 
-#undef func_801FA8A0_G
-#undef func_801FA8A0_H
-#undef func_801FA8A0_Obj
-#undef func_801FA8A0_Outer
-#undef func_801FA8A0_Q
-#undef func_801FA8A0_Struct4
-#undef func_801FAAA4
-#define func_801FA8A0_G func_801FA8A0_G__func_801FA8A0_0062215b
-#define func_801FA8A0_H func_801FA8A0_H__func_801FA8A0_0062215b
-#define func_801FA8A0_Obj func_801FA8A0_Obj__func_801FA8A0_0062215b
-#define func_801FA8A0_Outer func_801FA8A0_Outer__func_801FA8A0_0062215b
-#define func_801FA8A0_Q func_801FA8A0_Q__func_801FA8A0_0062215b
-#define func_801FA8A0_Struct4 func_801FA8A0_Struct4__func_801FA8A0_0062215b
-#define func_801FAAA4 func_801FAAA4__func_801FA8A0_0062215b
-#define func_801FAAA4_Struct func_801FAAA4_Struct__func_801FA8A0_0062215b
-#define func_801FAAA4_Struct_Inner func_801FAAA4_Struct_Inner__func_801FA8A0_0062215b
-struct func_801FAAA4_Struct_Inner {
+#undef obj022GlowAInit_G
+#undef obj022GlowAInit_H
+#undef obj022GlowAInit_Obj
+#undef obj022GlowAInit_Outer
+#undef obj022GlowAInit_Q
+#undef obj022GlowAInit_Struct4
+#undef obj022GlowAIdle
+#define obj022GlowAInit_G obj022GlowAInit_G__obj022GlowAInit_0062215b
+#define obj022GlowAInit_H obj022GlowAInit_H__obj022GlowAInit_0062215b
+#define obj022GlowAInit_Obj obj022GlowAInit_Obj__obj022GlowAInit_0062215b
+#define obj022GlowAInit_Outer obj022GlowAInit_Outer__obj022GlowAInit_0062215b
+#define obj022GlowAInit_Q obj022GlowAInit_Q__obj022GlowAInit_0062215b
+#define obj022GlowAInit_Struct4 obj022GlowAInit_Struct4__obj022GlowAInit_0062215b
+#define obj022GlowAIdle obj022GlowAIdle__obj022GlowAInit_0062215b
+#define obj022GlowAIdle_Struct obj022GlowAIdle_Struct__obj022GlowAInit_0062215b
+#define obj022GlowAIdle_Struct_Inner obj022GlowAIdle_Struct_Inner__obj022GlowAInit_0062215b
+struct obj022GlowAIdle_Struct_Inner {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801FAAA4_Struct {
+struct obj022GlowAIdle_Struct {
     u8 pad0[0x24];
-    struct func_801FAAA4_Struct_Inner *unk24;
+    struct obj022GlowAIdle_Struct_Inner *unk24;
     u8 pad1[0x3C - 0x28];
     u16 unk3C;
 };
 
-struct func_801FA8A0_Struct4 { s32 a, b, c, d; };
-struct func_801FA8A0_Q {
+struct obj022GlowAInit_Struct4 { s32 a, b, c, d; };
+struct obj022GlowAInit_Q {
     u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad16[2];
     f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad28[8]; s32 unk30; u8 pad34[0x4B - 0x34]; u8 unk4B;
 };
-struct func_801FA8A0_Outer {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_Outer {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_H {
-    u8 pad0[0x30]; struct func_801FA8A0_Q *unk30;
+struct obj022GlowAInit_H {
+    u8 pad0[0x30]; struct obj022GlowAInit_Q *unk30;
 };
-struct func_801FA8A0_G { u8 pad0[0x24]; struct func_801FA8A0_H *unk24; };
-struct func_801FA8A0_Obj {
+struct obj022GlowAInit_G { u8 pad0[0x24]; struct obj022GlowAInit_H *unk24; };
+struct obj022GlowAInit_Obj {
     u8 pad0[0x72]; u16 unk72; u8 pad74[0x92 - 0x74]; s16 unk92;
 };
-struct func_801FAAA4_Struct;
-void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
+struct obj022GlowAIdle_Struct;
+void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1);
 
-void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **arg1) {
+void obj022GlowAInit(struct obj022GlowAInit_Obj *arg0, struct obj022GlowAInit_Outer **arg1) {
     struct obj120Init_Local sp28;
 
     sp28 = D_80164F40;
@@ -657,130 +657,130 @@ void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **
         func_8012D8C8(arg0, 0x227, 1, 0.1f, 1, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
-        (*arg1)->unk30->unk4 = ((struct func_801FA8A0_G *)D_802170B0)->unk24->unk30->unk4;
-        (*arg1)->unk30->unk8 = ((struct func_801FA8A0_G *)D_802170B0)->unk24->unk30->unk8;
-        (*arg1)->unk30->unkC = ((struct func_801FA8A0_G *)D_802170B0)->unk24->unk30->unkC;
+        (*arg1)->unk30->unk4 = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unk4;
+        (*arg1)->unk30->unk8 = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unk8;
+        (*arg1)->unk30->unkC = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unkC;
         (*arg1)->unk30->unk18 = 0.01f;
         (*arg1)->unk30->unk1C = 0.0f;
         (*arg1)->unk30->unk20 = 0.01f;
         (*arg1)->unk30->unk10 = 0;
-        (*arg1)->unk30->unk12 = ((struct func_801FA8A0_G *)D_802170B0)->unk24->unk30->unk12;
+        (*arg1)->unk30->unk12 = ((struct obj022GlowAInit_G *)D_802170B0)->unk24->unk30->unk12;
         (*arg1)->unk30->unk14 = 0;
         dobjSetPaletteColors((s32)*arg1, 3, 3);
         (*arg1)->unk30->unk4B = 0x96;
         arg0->unk92 = -0x800;
         dobjResetPulsePhases(0x1800);
-        gobjSetMidProc((s32)arg0, func_801FAAA4);
+        gobjSetMidProc((s32)arg0, obj022GlowAIdle);
     }
 }
-#undef func_801FA8A0_G
-#undef func_801FA8A0_H
-#undef func_801FA8A0_Obj
-#undef func_801FA8A0_Outer
-#undef func_801FA8A0_Q
-#undef func_801FA8A0_Struct4
-#undef func_801FAAA4
-#undef func_801FAAA4_Struct
-#undef func_801FAAA4_Struct_Inner
-#define func_801FA8A0_G func_801FA8A0_G__func_801FA8A0
-#define func_801FA8A0_H func_801FA8A0_H__func_801FA8A0
-#define func_801FA8A0_Obj func_801FA8A0_Obj__func_801FA8A0
-#define func_801FA8A0_Outer func_801FA8A0_Outer__func_801FA8A0
-#define func_801FA8A0_Q func_801FA8A0_Q__func_801FA8A0
-#define func_801FA8A0_Struct4 func_801FA8A0_Struct4__func_801FA8A0
-#define func_801FAAA4 func_801FAAA4__func_801FA8A0
-#undef func_801FA8A0_G
-#undef func_801FA8A0_H
-#undef func_801FA8A0_Obj
-#undef func_801FA8A0_Outer
-#undef func_801FA8A0_Q
-#undef func_801FA8A0_Struct4
-#undef func_801FAAA4
-#undef func_801FAAA4_Struct
-#undef func_801FAAA4_Struct_Inner
+#undef obj022GlowAInit_G
+#undef obj022GlowAInit_H
+#undef obj022GlowAInit_Obj
+#undef obj022GlowAInit_Outer
+#undef obj022GlowAInit_Q
+#undef obj022GlowAInit_Struct4
+#undef obj022GlowAIdle
+#undef obj022GlowAIdle_Struct
+#undef obj022GlowAIdle_Struct_Inner
+#define obj022GlowAInit_G obj022GlowAInit_G__obj022GlowAInit
+#define obj022GlowAInit_H obj022GlowAInit_H__obj022GlowAInit
+#define obj022GlowAInit_Obj obj022GlowAInit_Obj__obj022GlowAInit
+#define obj022GlowAInit_Outer obj022GlowAInit_Outer__obj022GlowAInit
+#define obj022GlowAInit_Q obj022GlowAInit_Q__obj022GlowAInit
+#define obj022GlowAInit_Struct4 obj022GlowAInit_Struct4__obj022GlowAInit
+#define obj022GlowAIdle obj022GlowAIdle__obj022GlowAInit
+#undef obj022GlowAInit_G
+#undef obj022GlowAInit_H
+#undef obj022GlowAInit_Obj
+#undef obj022GlowAInit_Outer
+#undef obj022GlowAInit_Q
+#undef obj022GlowAInit_Struct4
+#undef obj022GlowAIdle
+#undef obj022GlowAIdle_Struct
+#undef obj022GlowAIdle_Struct_Inner
 
 
-struct func_801FAAA4_Struct_Inner {
+struct obj022GlowAIdle_Struct_Inner {
     u8 pad[0x22];
     u8 unk22;
 };
 
-struct func_801FAAA4_Struct {
+struct obj022GlowAIdle_Struct {
     u8 pad0[0x24];
-    struct func_801FAAA4_Struct_Inner *unk24;
+    struct obj022GlowAIdle_Struct_Inner *unk24;
     u8 pad1[0x3C - 0x28];
     u16 unk3C;
 };
 
-void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1) {
+void obj022GlowAIdle(struct obj022GlowAIdle_Struct *arg0, s32 arg1) {
     arg0->unk24->unk22 = 0;
     arg0->unk3C = 0;
 }
 
 
-struct func_801FAAB8_StructInner {
+struct obj022GlowARise_StructInner {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801FAAB8_Struct {
+struct obj022GlowARise_Struct {
     u8 pad[0x24];
-    struct func_801FAAB8_StructInner *unk24;
+    struct obj022GlowARise_StructInner *unk24;
     u8 pad28[0x3C - 0x28];
     u16 unk3C;
     u8 pad3E[0x92 - 0x3E];
     s16 unk92;
 };
-struct func_801FAAB8_StructSub {
+struct obj022GlowARise_StructSub {
     u8 pad[0x1C];
     f32 unk1C;
 };
-struct func_801FAAB8_StructObj {
+struct obj022GlowARise_StructObj {
     u8 pad[0x30];
-    struct func_801FAAB8_StructSub *unk30;
+    struct obj022GlowARise_StructSub *unk30;
 };
-struct func_801FAB94_Struct;
-extern void func_801FAB94(s32, struct func_801FAB94_Struct **);
+struct obj022GlowAHold_Struct;
+extern void obj022GlowAHold(s32, struct obj022GlowAHold_Struct **);
 
-#define func_801FAAB8_Struct func_801FAAB8_Struct__func_801FAAB8
-#define func_801FAAB8_StructInner func_801FAAB8_StructInner__func_801FAAB8
-#define func_801FAAB8_StructObj func_801FAAB8_StructObj__func_801FAAB8
-#define func_801FAAB8_StructSub func_801FAAB8_StructSub__func_801FAAB8
-#define func_801FAB94 func_801FAB94__func_801FAAB8
-#define func_801FAB94_Inner func_801FAB94_Inner__func_801FAAB8
-#define func_801FAB94_Struct func_801FAB94_Struct__func_801FAAB8
-struct func_801FAB94_Inner {
+#define obj022GlowARise_Struct obj022GlowARise_Struct__obj022GlowARise
+#define obj022GlowARise_StructInner obj022GlowARise_StructInner__obj022GlowARise
+#define obj022GlowARise_StructObj obj022GlowARise_StructObj__obj022GlowARise
+#define obj022GlowARise_StructSub obj022GlowARise_StructSub__obj022GlowARise
+#define obj022GlowAHold obj022GlowAHold__obj022GlowARise
+#define obj022GlowAHold_Inner obj022GlowAHold_Inner__obj022GlowARise
+#define obj022GlowAHold_Struct obj022GlowAHold_Struct__obj022GlowARise
+struct obj022GlowAHold_Inner {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_801FAB94_Struct {
+struct obj022GlowAHold_Struct {
     u8 pad[0x30];
-    struct func_801FAB94_Inner *unk30;
+    struct obj022GlowAHold_Inner *unk30;
 };
 
-struct func_801FAAB8_StructInner {
+struct obj022GlowARise_StructInner {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801FAAB8_Struct {
+struct obj022GlowARise_Struct {
     u8 pad[0x24];
-    struct func_801FAAB8_StructInner *unk24;
+    struct obj022GlowARise_StructInner *unk24;
     u8 pad28[0x3C - 0x28];
     u16 unk3C;
     u8 pad3E[0x92 - 0x3E];
     s16 unk92;
 };
-struct func_801FAAB8_StructSub {
+struct obj022GlowARise_StructSub {
     u8 pad[0x1C];
     f32 unk1C;
 };
-struct func_801FAAB8_StructObj {
+struct obj022GlowARise_StructObj {
     u8 pad[0x30];
-    struct func_801FAAB8_StructSub *unk30;
+    struct obj022GlowARise_StructSub *unk30;
 };
-struct func_801FAB94_Struct;
-extern void func_801FAB94(s32, struct func_801FAB94_Struct **);
+struct obj022GlowAHold_Struct;
+extern void obj022GlowAHold(s32, struct obj022GlowAHold_Struct **);
 
-void func_801FAAB8(struct func_801FAAB8_Struct *arg0, struct func_801FAAB8_StructObj **arg1) {
+void obj022GlowARise(struct obj022GlowARise_Struct *arg0, struct obj022GlowARise_StructObj **arg1) {
     arg0->unk24->unk22 = 1;
     if (arg0->unk3C++ < 0x10) {
         dobjPulseColors(*arg1, 0x100, 0, 3, 1, 3, 5);
@@ -788,29 +788,29 @@ void func_801FAAB8(struct func_801FAAB8_Struct *arg0, struct func_801FAAB8_Struc
     (*arg1)->unk30->unk1C = (f32) ((f64) (func_8001EAD0(arg0->unk92) + 1.0f) * (0.01));
     arg0->unk92 = arg0->unk92 + 0x100;
     if (arg0->unk92 >= 0x1001) {
-        gobjSetMidProc((s32) arg0, func_801FAB94);
+        gobjSetMidProc((s32) arg0, obj022GlowAHold);
     }
 }
-#undef func_801FAAB8_Struct
-#undef func_801FAAB8_StructInner
-#undef func_801FAAB8_StructObj
-#undef func_801FAAB8_StructSub
-#undef func_801FAB94
-#undef func_801FAB94_Inner
-#undef func_801FAB94_Struct
+#undef obj022GlowARise_Struct
+#undef obj022GlowARise_StructInner
+#undef obj022GlowARise_StructObj
+#undef obj022GlowARise_StructSub
+#undef obj022GlowAHold
+#undef obj022GlowAHold_Inner
+#undef obj022GlowAHold_Struct
 
 
-struct func_801FAB94_Inner {
+struct obj022GlowAHold_Inner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_801FAB94_Struct {
+struct obj022GlowAHold_Struct {
     u8 pad[0x30];
-    struct func_801FAB94_Inner *unk30;
+    struct obj022GlowAHold_Inner *unk30;
 };
 
-void func_801FAB94(s32 arg0, struct func_801FAB94_Struct **arg1) {
+void obj022GlowAHold(s32 arg0, struct obj022GlowAHold_Struct **arg1) {
     s16 var_v0;
 
     var_v0 = (*arg1)->unk30->unk4B - 0xA;
@@ -822,33 +822,33 @@ void func_801FAB94(s32 arg0, struct func_801FAB94_Struct **arg1) {
 
 
 
-struct func_801FABC8_Sub {
+struct obj022GlowAShrink_Sub {
     u8 pad0[0x1C];
     f32 unk1C;
 };
 
-struct func_801FABC8_Obj {
+struct obj022GlowAShrink_Obj {
     u8 pad0[0x30];
-    struct func_801FABC8_Sub *unk30;
+    struct obj022GlowAShrink_Sub *unk30;
 };
 
-#define func_801FA624 func_801FA624__func_801FABC8
-#define func_801FABC8_Obj func_801FABC8_Obj__func_801FABC8
-#define func_801FABC8_Sub func_801FABC8_Sub__func_801FABC8
-extern s32 func_801FA624(u16);
+#define fileReleaseDelayed fileReleaseDelayed__obj022GlowAShrink
+#define obj022GlowAShrink_Obj obj022GlowAShrink_Obj__obj022GlowAShrink
+#define obj022GlowAShrink_Sub obj022GlowAShrink_Sub__obj022GlowAShrink
+extern s32 fileReleaseDelayed(u16);
 
-struct func_801FABC8_Sub {
+struct obj022GlowAShrink_Sub {
     u8 pad0[0x1C];
     f32 unk1C;
 };
 
-struct func_801FABC8_Obj {
+struct obj022GlowAShrink_Obj {
     u8 pad0[0x30];
-    struct func_801FABC8_Sub *unk30;
+    struct obj022GlowAShrink_Sub *unk30;
 };
 
-void func_801FABC8(s32 arg0, struct func_801FABC8_Obj **arg1) {
-    struct func_801FABC8_Sub *temp_v0;
+void obj022GlowAShrink(s32 arg0, struct obj022GlowAShrink_Obj **arg1) {
+    struct obj022GlowAShrink_Sub *temp_v0;
     f32 temp_fv0;
 
     temp_v0 = (*arg1)->unk30;
@@ -857,17 +857,17 @@ void func_801FABC8(s32 arg0, struct func_801FABC8_Obj **arg1) {
     if ((f64) temp_fv0 < (0.001)) {
         D_802170B8 = 0;
         gobjDestroy(arg0);
-        func_801FA624(0x12C);
+        fileReleaseDelayed(0x12C);
         return;
     }
     temp_v0->unk1C = temp_fv0;
 }
-#undef func_801FA624
-#undef func_801FABC8_Obj
-#undef func_801FABC8_Sub
+#undef fileReleaseDelayed
+#undef obj022GlowAShrink_Obj
+#undef obj022GlowAShrink_Sub
 
 
-struct func_801FAC3C_B {
+struct obj022GlowBInit_B {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -885,27 +885,27 @@ struct func_801FAC3C_B {
     u8 pad34[0x4B - 0x34];
     u8 unk4B;
 };
-struct func_801FAC3C_A {
+struct obj022GlowBInit_A {
     u8 pad0[0x24];
-    struct func_801FAC3C_A *unk24;
+    struct obj022GlowBInit_A *unk24;
     u8 pad28[8];
-    struct func_801FAC3C_B *unk30;
+    struct obj022GlowBInit_B *unk30;
     u8 pad34[0x72 - 0x34];
     u16 unk72;
 };
-struct func_801FADFC_Struct;
-void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1);
+struct obj022GlowBIdle_Struct;
+void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
 
-#define func_801FAC3C_A func_801FAC3C_A__func_801FAC3C
-#define func_801FAC3C_B func_801FAC3C_B__func_801FAC3C
-#define func_801FADFC func_801FADFC__func_801FAC3C
-#define func_801FADFC_Struct func_801FADFC_Struct__func_801FAC3C
-struct func_801FADFC_Struct {
+#define obj022GlowBInit_A obj022GlowBInit_A__obj022GlowBInit
+#define obj022GlowBInit_B obj022GlowBInit_B__obj022GlowBInit
+#define obj022GlowBIdle obj022GlowBIdle__obj022GlowBInit
+#define obj022GlowBIdle_Struct obj022GlowBIdle_Struct__obj022GlowBInit
+struct obj022GlowBIdle_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
 };
 
-struct func_801FAC3C_B {
+struct obj022GlowBInit_B {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -923,30 +923,30 @@ struct func_801FAC3C_B {
     u8 pad34[0x4B - 0x34];
     u8 unk4B;
 };
-struct func_801FAC3C_A {
+struct obj022GlowBInit_A {
     u8 pad0[0x24];
-    struct func_801FAC3C_A *unk24;
+    struct obj022GlowBInit_A *unk24;
     u8 pad28[8];
-    struct func_801FAC3C_B *unk30;
+    struct obj022GlowBInit_B *unk30;
     u8 pad34[0x72 - 0x34];
     u16 unk72;
 };
-struct func_801FADFC_Struct;
-void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1);
+struct obj022GlowBIdle_Struct;
+void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
 
-#undef func_801FAC3C_A
-#undef func_801FAC3C_B
-#undef func_801FADFC
-#define func_801FAC3C_A func_801FAC3C_A__func_801FAC3C_315c8572
-#define func_801FAC3C_B func_801FAC3C_B__func_801FAC3C_315c8572
-#define func_801FADFC func_801FADFC__func_801FAC3C_315c8572
-#define func_801FADFC_Struct func_801FADFC_Struct__func_801FAC3C_315c8572
-struct func_801FADFC_Struct {
+#undef obj022GlowBInit_A
+#undef obj022GlowBInit_B
+#undef obj022GlowBIdle
+#define obj022GlowBInit_A obj022GlowBInit_A__obj022GlowBInit_315c8572
+#define obj022GlowBInit_B obj022GlowBInit_B__obj022GlowBInit_315c8572
+#define obj022GlowBIdle obj022GlowBIdle__obj022GlowBInit_315c8572
+#define obj022GlowBIdle_Struct obj022GlowBIdle_Struct__obj022GlowBInit_315c8572
+struct obj022GlowBIdle_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
 };
 
-struct func_801FAC3C_B {
+struct obj022GlowBInit_B {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -964,18 +964,18 @@ struct func_801FAC3C_B {
     u8 pad34[0x4B - 0x34];
     u8 unk4B;
 };
-struct func_801FAC3C_A {
+struct obj022GlowBInit_A {
     u8 pad0[0x24];
-    struct func_801FAC3C_A *unk24;
+    struct obj022GlowBInit_A *unk24;
     u8 pad28[8];
-    struct func_801FAC3C_B *unk30;
+    struct obj022GlowBInit_B *unk30;
     u8 pad34[0x72 - 0x34];
     u16 unk72;
 };
-struct func_801FADFC_Struct;
-void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1);
+struct obj022GlowBIdle_Struct;
+void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1);
 
-void func_801FAC3C(struct func_801FAC3C_A *arg0, struct func_801FAC3C_A **arg1) {
+void obj022GlowBInit(struct obj022GlowBInit_A *arg0, struct obj022GlowBInit_A **arg1) {
     struct obj120Init_Local sp20;
 
     sp20 = D_80164F40;
@@ -987,87 +987,87 @@ void func_801FAC3C(struct func_801FAC3C_A *arg0, struct func_801FAC3C_A **arg1) 
         func_8012C89C((s32)arg0, 0, 0x227, 2);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80216F98 | 0x40000000;
-        (*arg1)->unk30->unk4 = ((struct func_801FAC3C_A *)D_802170B0)->unk24->unk30->unk4;
-        (*arg1)->unk30->unk8 = ((struct func_801FAC3C_A *)D_802170B0)->unk24->unk30->unk8;
-        (*arg1)->unk30->unkC = ((struct func_801FAC3C_A *)D_802170B0)->unk24->unk30->unkC;
+        (*arg1)->unk30->unk4 = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unk4;
+        (*arg1)->unk30->unk8 = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unk8;
+        (*arg1)->unk30->unkC = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unkC;
         (*arg1)->unk30->unk18 = 0.008f;
         (*arg1)->unk30->unk1C = (0.03f);
         (*arg1)->unk30->unk20 = 0.008f;
         (*arg1)->unk30->unk10 = 0;
-        (*arg1)->unk30->unk12 = ((struct func_801FAC3C_A *)D_802170B0)->unk24->unk30->unk12;
+        (*arg1)->unk30->unk12 = ((struct obj022GlowBInit_A *)D_802170B0)->unk24->unk30->unk12;
         (*arg1)->unk30->unk14 = 0;
         (*arg1)->unk30->unk4B = 0;
-        gobjSetMidProc((s32)arg0, func_801FADFC);
+        gobjSetMidProc((s32)arg0, obj022GlowBIdle);
     }
 }
-#undef func_801FAC3C_A
-#undef func_801FAC3C_B
-#undef func_801FADFC
-#undef func_801FADFC_Struct
-#define func_801FAC3C_A func_801FAC3C_A__func_801FAC3C
-#define func_801FAC3C_B func_801FAC3C_B__func_801FAC3C
-#define func_801FADFC func_801FADFC__func_801FAC3C
-#undef func_801FAC3C_A
-#undef func_801FAC3C_B
-#undef func_801FADFC
-#undef func_801FADFC_Struct
+#undef obj022GlowBInit_A
+#undef obj022GlowBInit_B
+#undef obj022GlowBIdle
+#undef obj022GlowBIdle_Struct
+#define obj022GlowBInit_A obj022GlowBInit_A__obj022GlowBInit
+#define obj022GlowBInit_B obj022GlowBInit_B__obj022GlowBInit
+#define obj022GlowBIdle obj022GlowBIdle__obj022GlowBInit
+#undef obj022GlowBInit_A
+#undef obj022GlowBInit_B
+#undef obj022GlowBIdle
+#undef obj022GlowBIdle_Struct
 
 
-struct func_801FADFC_Struct {
+struct obj022GlowBIdle_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
 };
 
-void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1) {
+void obj022GlowBIdle(struct obj022GlowBIdle_Struct *arg0, s32 arg1) {
     arg0->unk3C = 0;
 }
 
 
 
-struct func_801FAE08_Inner {
+struct obj022GlowBRise_Inner {
     u8 pad[0x8];
     f32 unk8;
 };
 
-struct func_801FAE08_Struct {
+struct obj022GlowBRise_Struct {
     u8 pad[0x30];
-    struct func_801FAE08_Inner *unk30;
+    struct obj022GlowBRise_Inner *unk30;
 };
 
-#define func_801FAE08_Inner func_801FAE08_Inner__func_801FAE08
-#define func_801FAE08_Struct func_801FAE08_Struct__func_801FAE08
-struct func_801FAE08_Inner {
+#define obj022GlowBRise_Inner obj022GlowBRise_Inner__obj022GlowBRise
+#define obj022GlowBRise_Struct obj022GlowBRise_Struct__obj022GlowBRise
+struct obj022GlowBRise_Inner {
     u8 pad[0x8];
     f32 unk8;
 };
 
-struct func_801FAE08_Struct {
+struct obj022GlowBRise_Struct {
     u8 pad[0x30];
-    struct func_801FAE08_Inner *unk30;
+    struct obj022GlowBRise_Inner *unk30;
 };
 
-void func_801FAE08(s32 arg0, struct func_801FAE08_Struct **arg1) {
-    struct func_801FAE08_Inner *temp_v0;
+void obj022GlowBRise(s32 arg0, struct obj022GlowBRise_Struct **arg1) {
+    struct obj022GlowBRise_Inner *temp_v0;
 
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk8 = (f32) ((f64) temp_v0->unk8 + (0.4));
 }
-#undef func_801FAE08_Inner
-#undef func_801FAE08_Struct
+#undef obj022GlowBRise_Inner
+#undef obj022GlowBRise_Struct
 
 
 
-void func_801FAE34(s32 arg0, s32 arg1) {
+void obj022GlowBEnd(s32 arg0, s32 arg1) {
     D_802170BC = 0;
     gobjDestroy(arg0);
-    func_801FA624(0x12C);
+    fileReleaseDelayed(0x12C);
 }
 
-#define D_80164F40 D_80164F40__func_801FAE64
-#define D_802170C4 D_802170C4__func_801FAE64
-#define obj120Init_Local obj120Init_Local__func_801FAE64
-#define func_801FB100 func_801FB100__func_801FAE64
-#define func_801FB100_Struct func_801FB100_Struct__func_801FAE64
+#define D_80164F40 D_80164F40__obj022AuraInit
+#define D_802170C4 D_802170C4__obj022AuraInit
+#define obj120Init_Local obj120Init_Local__obj022AuraInit
+#define obj022AuraMain obj022AuraMain__obj022AuraInit
+#define obj022AuraMain_Struct obj022AuraMain_Struct__obj022AuraInit
 struct obj120Init_Local {
     s32 unk0;
     s32 unk4;
@@ -1075,20 +1075,20 @@ struct obj120Init_Local {
     s32 unkC;
 };
 extern struct obj120Init_Local D_80164F40;
-struct func_801FB100_Struct {
+struct obj022AuraMain_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
-void func_801FB100(struct func_801FB100_Struct *arg0, s32 arg1);
+void obj022AuraMain(struct obj022AuraMain_Struct *arg0, s32 arg1);
 
 
-typedef struct { f32 x, y; } func_801FAE64_Pair;
-typedef struct { func_801FAE64_Pair p[4]; } func_801FAE64_Blk;
-extern func_801FAE64_Blk D_802170C4;
+typedef struct { f32 x, y; } obj022AuraInit_Pair;
+typedef struct { obj022AuraInit_Pair p[4]; } obj022AuraInit_Blk;
+extern obj022AuraInit_Blk D_802170C4;
 
-typedef struct { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_801FAE64_S3;
-typedef struct { u8 pad[0x2C]; func_801FAE64_S3 *unk2C; } func_801FAE64_S2;
-typedef struct { u8 pad[0x24]; func_801FAE64_S2 *unk24; } func_801FAE64_S1;
+typedef struct { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } obj022AuraInit_S3;
+typedef struct { u8 pad[0x2C]; obj022AuraInit_S3 *unk2C; } obj022AuraInit_S2;
+typedef struct { u8 pad[0x24]; obj022AuraInit_S2 *unk24; } obj022AuraInit_S1;
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1101,12 +1101,12 @@ typedef struct {
     s32 unk24;
     u8 pad28[8];
     s32 unk30;
-} func_801FAE64_Sub;
-typedef struct { u8 pad[0x30]; func_801FAE64_Sub *unk30; } func_801FAE64_Obj;
+} obj022AuraInit_Sub;
+typedef struct { u8 pad[0x30]; obj022AuraInit_Sub *unk30; } obj022AuraInit_Obj;
 
-void func_801FAE64(u8 *arg0, func_801FAE64_Obj **arg1) {
+void obj022AuraInit(u8 *arg0, obj022AuraInit_Obj **arg1) {
     u8 i;
-    func_801FAE64_Blk sp6C;
+    obj022AuraInit_Blk sp6C;
 #define t (&arg1[i])
 #define k 0.01
 
@@ -1121,15 +1121,15 @@ void func_801FAE64(u8 *arg0, func_801FAE64_Obj **arg1) {
             (*t)->unk30->unk24 |= 0x300;
             (*t)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
             dobjSetPaletteColors((s32)*t, 1, 13);
-            (*t)->unk30->unk4 = (*(func_801FAE64_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk4;
-            (*t)->unk30->unk8 = (*(func_801FAE64_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk8 - (f32)(i == 3 ? 4 : 0);
-            (*t)->unk30->unkC = (*(func_801FAE64_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unkC;
+            (*t)->unk30->unk4 = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk4;
+            (*t)->unk30->unk8 = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unk8 - (f32)(i == 3 ? 4 : 0);
+            (*t)->unk30->unkC = (*(obj022AuraInit_S1 **)(D_801BBBF0 + 0xEC))->unk24->unk2C->unkC;
             (*t)->unk30->unk18 = sp6C.p[i].y * k;
             (*t)->unk30->unk1C = sp6C.p[i].x * k;
             (*t)->unk30->unk20 = sp6C.p[i].y * k;
             func_8012D8C8(arg0, 0x225, 0, 1.0f, 1, (s32)&((u8 *)0)[i]);
         }
-        gobjSetMidProc((s32)arg0, func_801FB100);
+        gobjSetMidProc((s32)arg0, obj022AuraMain);
     }
 }
 #undef t
@@ -1137,48 +1137,48 @@ void func_801FAE64(u8 *arg0, func_801FAE64_Obj **arg1) {
 #undef D_80164F40
 #undef D_802170C4
 #undef obj120Init_Local
-#undef func_801FB100
-#undef func_801FB100_Struct
+#undef obj022AuraMain
+#undef obj022AuraMain_Struct
 
 
-struct func_801FB100_Struct {
+struct obj022AuraMain_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
 
-void func_801FB100(struct func_801FB100_Struct *arg0, s32 arg1) {
+void obj022AuraMain(struct obj022AuraMain_Struct *arg0, s32 arg1) {
     if (!((++arg0->unk3C) & 0x1F)) {
         gobjCreateChild(arg0, D_80217014);
     }
 }
 
 
-struct func_801FB13C_Struct {
+struct obj022AuraEnd_Struct {
     u8 pad[0x24];
     s32 unk24;
 };
 
 
-void func_801FB13C(struct func_801FB13C_Struct *arg0, s32 arg1) {
-    if (func_801FA248(arg0->unk24, 5) == 0) {
+void obj022AuraEnd(struct obj022AuraEnd_Struct *arg0, s32 arg1) {
+    if (dobjListFadeAlpha(arg0->unk24, 5) == 0) {
         gobjDestroy(arg0);
         D_802170C0 = 0;
-        func_801FA624(0x12A);
+        fileReleaseDelayed(0x12A);
     }
 }
 
 
-struct func_801FB2FC_Obj;
-void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1);
+struct obj022AuraRingGrow_Obj;
+void obj022AuraRingGrow(s32 arg0, struct obj022AuraRingGrow_Obj **arg1);
 
-struct func_801FB188_StructC { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_801FB188_StructB { u8 pad0[0x24]; struct func_801FB188_StructB *unk24; u8 pad28[4]; struct func_801FB188_StructC *unk2C; };
-struct func_801FB188_StructG { u8 pad0[0xEC]; struct func_801FB188_StructB *unkEC; };
-struct func_801FB188_StructS { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u16 pad10; u8 pad12[6]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad28[8]; s32 unk30; };
-struct func_801FB188_StructO { u8 pad0[0x30]; struct func_801FB188_StructS *unk30; };
+struct obj022AuraRingInit_StructC { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct obj022AuraRingInit_StructB { u8 pad0[0x24]; struct obj022AuraRingInit_StructB *unk24; u8 pad28[4]; struct obj022AuraRingInit_StructC *unk2C; };
+struct obj022AuraRingInit_StructG { u8 pad0[0xEC]; struct obj022AuraRingInit_StructB *unkEC; };
+struct obj022AuraRingInit_StructS { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u16 pad10; u8 pad12[6]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad28[8]; s32 unk30; };
+struct obj022AuraRingInit_StructO { u8 pad0[0x30]; struct obj022AuraRingInit_StructS *unk30; };
 
-void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
+void obj022AuraRingInit(s32 arg0, struct obj022AuraRingInit_StructO **arg1) {
     f32 k;
     func_8001F74C((void *)arg0);
     if (D_801BBCDC != 0) {
@@ -1189,9 +1189,9 @@ void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
         dobjSetPaletteColors((s32)*arg1, 1, 0xD);
         k = (0.30000001192092896f);
-        (*arg1)->unk30->unk4 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk4;
-        (*arg1)->unk30->unk8 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + (0.1);
-        (*arg1)->unk30->unkC = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unkC;
+        (*arg1)->unk30->unk4 = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk4;
+        (*arg1)->unk30->unk8 = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + (0.1);
+        (*arg1)->unk30->unkC = ((struct obj022AuraRingInit_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unkC;
         (*arg1)->unk30->unk18 = k;
         (*arg1)->unk30->unk1C = k;
         (*arg1)->unk30->unk20 = k;
@@ -1199,49 +1199,49 @@ void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
     } else {
         gobjDestroy(arg0);
     }
-    gobjSetMidProc(arg0, (void *)func_801FB2FC);
+    gobjSetMidProc(arg0, (void *)obj022AuraRingGrow);
 }
 
 
-struct func_801FB2FC_Sub {
+struct obj022AuraRingGrow_Sub {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
 };
 
-struct func_801FB2FC_Obj {
+struct obj022AuraRingGrow_Obj {
     u8 pad0[0x30];
-    struct func_801FB2FC_Sub *unk30;
+    struct obj022AuraRingGrow_Sub *unk30;
 };
 
 
-void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1) {
+void obj022AuraRingGrow(s32 arg0, struct obj022AuraRingGrow_Obj **arg1) {
     f64 scale;
-    struct func_801FB2FC_Sub *temp_v0;
+    struct obj022AuraRingGrow_Sub *temp_v0;
 
     scale = (1.03);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk18 = (f32) ((f64) temp_v0->unk18 * scale);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk1C = (f32) ((f64) temp_v0->unk1C * scale);
-    if (func_801FA248(*arg1, 2) == 0) {
+    if (dobjListFadeAlpha(*arg1, 2) == 0) {
         gobjDestroy(arg0);
     }
 }
 
 
-struct func_801FB374_Struct {
+struct encounterBannerInit_Struct {
     u8 pad0[0x90];
     u8 unk90;
 };
 
-struct func_801FB374_Arg1 {
+struct encounterBannerInit_Arg1 {
     s32 unk0;
     s32 unk4;
 };
 
 
-void func_801FB374(struct func_801FB374_Struct *arg0, struct func_801FB374_Arg1 *arg1) {
+void encounterBannerInit(struct encounterBannerInit_Struct *arg0, struct encounterBannerInit_Arg1 *arg1) {
     u8 sp47;
 
     if (func_80126A0C(arg0, 0x112, 0) != 0) {
@@ -1251,41 +1251,41 @@ void func_801FB374(struct func_801FB374_Struct *arg0, struct func_801FB374_Arg1 
         dobjSetPaletteColors(arg1->unk0, 0, 0);
         dobjSetPaletteColors(arg1->unk4, 0, 0);
         arg0->unk90 = 0;
-        gobjSetMidProc((s32)arg0, (void *)func_801FB488);
+        gobjSetMidProc((s32)arg0, (void *)encounterBannerFlash);
     }
 }
 
-struct func_801FB554_Inner {
+struct encounterBannerFadeOut_Inner {
     u8 pad0[0x9];
     u8 unk9;
     u8 unkA;
 };
-struct func_801FB554_Sub {
+struct encounterBannerFadeOut_Sub {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_801FB554_Inner *unk30;
+    struct encounterBannerFadeOut_Inner *unk30;
 };
-struct func_801FB554_Args {
-    struct func_801FB554_Sub *unk0;
-    struct func_801FB554_Sub *unk4;
+struct encounterBannerFadeOut_Args {
+    struct encounterBannerFadeOut_Sub *unk0;
+    struct encounterBannerFadeOut_Sub *unk4;
 };
-struct func_801FB554_Obj {
+struct encounterBannerFadeOut_Obj {
     u8 pad0[0x24];
     void *unk24;
 };
-void func_801FB554(struct func_801FB554_Obj *arg0, struct func_801FB554_Args *arg1);
+void encounterBannerFadeOut(struct encounterBannerFadeOut_Obj *arg0, struct encounterBannerFadeOut_Args *arg1);
 
-struct func_801FB488_Struct {
+struct encounterBannerFlash_Struct {
     u8 pad[0x90];
     u8 unk90;
 };
-struct func_801FB488_StructArgs {
+struct encounterBannerFlash_StructArgs {
     s32 unk0;
     s32 unk4;
 };
 
-void func_801FB488(struct func_801FB488_Struct *arg0, struct func_801FB488_StructArgs *arg1) {
+void encounterBannerFlash(struct encounterBannerFlash_Struct *arg0, struct encounterBannerFlash_StructArgs *arg1) {
     s32 value;
 
     value = ++arg0->unk90;
@@ -1303,7 +1303,7 @@ four:
     value = arg0->unk90;
 end:
     if ((s32)value >= 0x3D) {
-        gobjSetMidProc((s32)arg0, (void *)func_801FB554);
+        gobjSetMidProc((s32)arg0, (void *)encounterBannerFadeOut);
     }
 }
 
@@ -1313,8 +1313,8 @@ end:
 
 
 
-void func_801FB554(struct func_801FB554_Obj *arg0, struct func_801FB554_Args *arg1) {
-    func_801FA29C((struct func_801FA29C_Struct *) arg0->unk24);
+void encounterBannerFadeOut(struct encounterBannerFadeOut_Obj *arg0, struct encounterBannerFadeOut_Args *arg1) {
+    spriteListFadeAlpha((struct spriteListFadeAlpha_Struct *) arg0->unk24);
     arg1->unk0->unk30->unkA = (u8) (arg1->unk0->unk30->unkA + 0xF);
     arg1->unk0->unk30->unk9 = arg1->unk0->unk30->unkA;
     arg1->unk4->unk30->unkA = (u8) (arg1->unk4->unk30->unkA + 0xF);
@@ -1322,21 +1322,21 @@ void func_801FB554(struct func_801FB554_Obj *arg0, struct func_801FB554_Args *ar
     if (arg1->unk0->unk22 == 0) {
         D_802170B4 = 0;
         gobjDestroy((s32) arg0);
-        func_801FA624(0x112);
+        fileReleaseDelayed(0x112);
     }
 }
 
-#define D_80116E80 D_80116E80__func_801FB5F0
-#define func_801FB910 func_801FB910__func_801FB5F0
-#define func_801FB910_Struct func_801FB910_Struct__func_801FB5F0
-struct func_801FB910_Struct {
+#define D_80116E80 D_80116E80__encounterBannerKindInit
+#define encounterBannerKindFlash encounterBannerKindFlash__encounterBannerKindInit
+#define encounterBannerKindFlash_Struct encounterBannerKindFlash_Struct__encounterBannerKindInit
+struct encounterBannerKindFlash_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[0xAF - 0x91];
     u8 unkAF;
 };
 
-struct func_801FB5F0_Struct {
+struct encounterBannerKindInit_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[0xAF - 0x91];
@@ -1344,10 +1344,10 @@ struct func_801FB5F0_Struct {
 };
 
 extern s32 D_80116E80(s32);
-struct func_801FB910_Struct;
-void func_801FB910(struct func_801FB910_Struct *arg0, s32 *arg1);
+struct encounterBannerKindFlash_Struct;
+void encounterBannerKindFlash(struct encounterBannerKindFlash_Struct *arg0, s32 *arg1);
 
-void func_801FB5F0(struct func_801FB5F0_Struct *arg0, s32 *arg1) {
+void encounterBannerKindInit(struct encounterBannerKindInit_Struct *arg0, s32 *arg1) {
     u8 sp4F;
     u8 i;
 
@@ -1375,42 +1375,42 @@ end:
             dobjSetPaletteColors(arg1[i], 0, 0);
         }
         arg0->unk90 = 0;
-        gobjSetMidProc((s32)arg0, func_801FB910);
+        gobjSetMidProc((s32)arg0, encounterBannerKindFlash);
     }
 }
 #undef D_80116E80
-#undef func_801FB910
-#undef func_801FB910_Struct
+#undef encounterBannerKindFlash
+#undef encounterBannerKindFlash_Struct
 
-struct func_801FBA3C_Struct {
+struct encounterBannerKindFadeOut_Struct {
     u8 pad0[0x24];
     void *unk24;
     u8 pad28[0xAF - 0x28];
     u8 unkAF;
 };
-struct func_801FBA3C_Inner {
+struct encounterBannerKindFadeOut_Inner {
     u8 pad0[0x8];
     u8 unk8;
     u8 unk9;
     u8 unkA;
 };
-struct func_801FBA3C_Entry {
+struct encounterBannerKindFadeOut_Entry {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_801FBA3C_Inner *unk30;
+    struct encounterBannerKindFadeOut_Inner *unk30;
 };
-void func_801FBA3C(struct func_801FBA3C_Struct *arg0, struct func_801FBA3C_Entry **arg1);
+void encounterBannerKindFadeOut(struct encounterBannerKindFadeOut_Struct *arg0, struct encounterBannerKindFadeOut_Entry **arg1);
 
 
-struct func_801FB910_Struct {
+struct encounterBannerKindFlash_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[0xAF - 0x91];
     u8 unkAF;
 };
 
-void func_801FB910(struct func_801FB910_Struct *arg0, s32 *arg1) {
+void encounterBannerKindFlash(struct encounterBannerKindFlash_Struct *arg0, s32 *arg1) {
     u8 i;
     u8 j;
 
@@ -1439,7 +1439,7 @@ case4:
     }
 end:
     if (arg0->unk90 >= 0x51) {
-        gobjSetMidProc((s32)arg0, (void *)func_801FBA3C);
+        gobjSetMidProc((s32)arg0, (void *)encounterBannerKindFadeOut);
     }
 }
 
@@ -1447,11 +1447,11 @@ end:
 
 
 
-void func_801FBA3C(struct func_801FBA3C_Struct *arg0, struct func_801FBA3C_Entry **arg1) {
+void encounterBannerKindFadeOut(struct encounterBannerKindFadeOut_Struct *arg0, struct encounterBannerKindFadeOut_Entry **arg1) {
     s32 var_a0;
-    struct func_801FBA3C_Inner *temp_v0;
+    struct encounterBannerKindFadeOut_Inner *temp_v0;
 
-    func_801FA29C(arg0->unk24);
+    spriteListFadeAlpha(arg0->unk24);
     var_a0 = 0;
     do {
         if (arg0->unkAF == 1) {
@@ -1470,7 +1470,7 @@ void func_801FBA3C(struct func_801FBA3C_Struct *arg0, struct func_801FBA3C_Entry
     if (arg1[0]->unk22 == 0) {
         D_802170B4 = 0;
         gobjDestroy((s32)arg0);
-        func_801FA624(0x112);
+        fileReleaseDelayed(0x112);
     }
 }
 
@@ -1497,11 +1497,11 @@ const u8 D_80218D40[0xC8] =
     "DecreaseTransportCounter()\n\000"
     "SetTransportCounterSwitchNumber()\n\000";
 /* hh-owned-pool obj120Init 80218E08 80218E0C */
-/* hh-owned-pool func_801FA8A0 80218E0C 80218E10 */
-/* hh-owned-pool func_801FAAB8 80218E10 80218E18 */
-/* hh-owned-pool func_801FABC8 80218E18 80218E28 */
-/* hh-owned-pool func_801FAC3C 80218E28 80218E30 */
-/* hh-owned-pool func_801FAE08 80218E30 80218E38 */
-/* hh-owned-pool func_801FAE64 80218E38 80218E40 */
-/* hh-owned-pool func_801FB188 80218E40 80218E50 */
-/* hh-owned-pool func_801FB2FC 80218E50 80218E58 */
+/* hh-owned-pool obj022GlowAInit 80218E0C 80218E10 */
+/* hh-owned-pool obj022GlowARise 80218E10 80218E18 */
+/* hh-owned-pool obj022GlowAShrink 80218E18 80218E28 */
+/* hh-owned-pool obj022GlowBInit 80218E28 80218E30 */
+/* hh-owned-pool obj022GlowBRise 80218E30 80218E38 */
+/* hh-owned-pool obj022AuraInit 80218E38 80218E40 */
+/* hh-owned-pool obj022AuraRingInit 80218E40 80218E50 */
+/* hh-owned-pool obj022AuraRingGrow 80218E50 80218E58 */

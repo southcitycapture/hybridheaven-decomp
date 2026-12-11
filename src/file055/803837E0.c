@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_803837E0_Struct {
+typedef struct itemBoxTableAddAll_Struct {
     /* 0x0 */ u8 a0;
     /* 0x1 */ u8 a1;
     /* 0x2 */ s16 a2;
@@ -12,12 +12,12 @@ typedef struct func_803837E0_Struct {
     /* 0xC */ u8 aC;
     /* 0xD */ u8 aD;
     /* 0xE */ u16 aE;
-} func_803837E0_Struct;
+} itemBoxTableAddAll_Struct;
 extern s32 itemObjSaveAddBox(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
-extern struct func_80383888_Struct D_80384360[];
-#define D_803837E0_Arr ((func_803837E0_Struct *)D_80384360)
+extern struct itemBoxTableAddArea_Struct gItemBoxTable[];
+#define D_803837E0_Arr ((itemBoxTableAddAll_Struct *)gItemBoxTable)
 
-void func_803837E0(void) {
+void itemBoxTableAddAll(void) {
     s32 i;
 
     for (i = 0; D_803837E0_Arr[i].aA != 0; i++) {
@@ -27,7 +27,7 @@ void func_803837E0(void) {
 }
 
 
-typedef struct func_80383888_Struct {
+typedef struct itemBoxTableAddArea_Struct {
     /* 0x0 */ u8 a0;
     /* 0x1 */ u8 a1;
     /* 0x2 */ s16 a2;
@@ -38,23 +38,23 @@ typedef struct func_80383888_Struct {
     /* 0xC */ u8 aC;
     /* 0xD */ u8 aD;
     /* 0xE */ u16 aE;
-} func_80383888_Struct;
+} itemBoxTableAddArea_Struct;
 
 extern u16 D_8038436A;
 
-s32 func_80383888(u16 arg0) {
+s32 itemBoxTableAddArea(u16 arg0) {
     s32 i;
     s32 n = 0;
 
     if (D_8038436A != 0) {
         i = 0;
         do {
-            if ((u16)(D_80384360[i].aE / 10) == arg0) {
-                itemObjSaveAddBox(D_80384360[i].a2, D_80384360[i].a4, D_80384360[i].a6, D_80384360[i].a8, D_80384360[i].aA, D_80384360[i].aC, D_80384360[i].aD, D_80384360[i].aE, D_80384360[i].a0, D_80384360[i].a1);
+            if ((u16)(gItemBoxTable[i].aE / 10) == arg0) {
+                itemObjSaveAddBox(gItemBoxTable[i].a2, gItemBoxTable[i].a4, gItemBoxTable[i].a6, gItemBoxTable[i].a8, gItemBoxTable[i].aA, gItemBoxTable[i].aC, gItemBoxTable[i].aD, gItemBoxTable[i].aE, gItemBoxTable[i].a0, gItemBoxTable[i].a1);
                 n++;
             }
             i++;
-        } while (D_80384360[i].aA != 0);
+        } while (gItemBoxTable[i].aA != 0);
     }
     return n;
 }

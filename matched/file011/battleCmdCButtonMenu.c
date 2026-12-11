@@ -9,10 +9,10 @@ extern void dobjListSetVisible(s32, s32);
 extern void func_80020744(s32);
 extern void dobjListDestroy(s32);
 extern void itemMenuSetProcDelayed(void *, void *, s32, s32);
-extern void func_80236BC8(s32);
-extern void func_80236A3C(void);
+extern void battleSetOutsideItemScreen(s32);
+extern void battleCmdItemReloadReset(void);
 extern s32 battleCmdDimmerCreate(void);
-extern void func_8023B148(void *, s32);
+extern void battleCmdCButtonPrintLabels(void *, s32);
 extern void battleCmdCButtonTechListSetup(void *, void *);
 extern void msgClearLines(s32);
 extern s32 func_8023639C();
@@ -34,8 +34,8 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
 
     sp24 = ((struct battleCmdCButtonRead_Struct *)arg0)->unk94;
     sp23 = battleCmdCButtonRead(arg0);
-    func_8023AD74();
-    func_8023B148(arg0, 0xFF);
+    battleCmdCButtonPulseCursor();
+    battleCmdCButtonPrintLabels(arg0, 0xFF);
     dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
     if ((a != 0) && (func_8023B57C(a) != 0)) {
@@ -58,14 +58,14 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
             if (sp23 == 4) {
                 dobjListSetVisible(arg0->unk24, 0);
                 msgClearLines(4);
-                func_80236BC8(0);
-                func_80236A3C();
+                battleSetOutsideItemScreen(0);
+                battleCmdItemReloadReset();
                 battleCmdDimmerCreate();
                 itemMenuSetProcDelayed(arg0, battleCmdItemScreenOpen, 6, 0);
                 return;
             }
         }
-        func_8023B5B4(sp23);
+        battleCmdCButtonSetLevelChoice(sp23);
         D_802408A1 = battleCmdCButtonNextLevel(sp23);
         gobjSetMidProc(arg0, battleCmdCButtonLevelChange);
         return;

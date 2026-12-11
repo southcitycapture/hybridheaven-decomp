@@ -16,7 +16,7 @@ typedef struct obj059Main_Struct {
 
 extern obj059Main_Struct D_801BBBF0;
 extern u8 D_80252A44[];
-extern void func_802478B4();
+extern void obj059CamLineBF();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_80133980(s32);
 extern void func_801C3B2C(s32);
@@ -32,6 +32,6 @@ void obj059Main(s32 arg0, s32 arg1) {
         D_801BBBF0.inner->b = 0.0f;
         func_800179B0(D_80252A44);
         func_801FBB30();
-        gobjSetMidProc(arg0, func_802478B4);
+        gobjSetMidProc(arg0, obj059CamLineBF);
     }
 }

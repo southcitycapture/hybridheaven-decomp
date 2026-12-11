@@ -21,8 +21,8 @@ typedef struct demo18Cut0Task4Thread2Act3Wait_Node {
     demo18Cut0Task4Thread2Act3Wait_Obj *o24;
 } demo18Cut0Task4Thread2Act3Wait_Node;
 
-void func_801D3688(s32 a, s32 b, f32 c, s32 d, s32 e, s32 f, s32 g);
-void func_801D3750(s32 a);
+void demo02Actor2F148FadeStart(s32 a, s32 b, f32 c, s32 d, s32 e, s32 f, s32 g);
+void demo02Actor2F148SetBob(s32 a);
 
 s32 demo18Cut0Task4Thread2Act3Wait(s32 arg0, s32 arg1)
 {
@@ -35,8 +35,8 @@ s32 demo18Cut0Task4Thread2Act3Wait(s32 arg0, s32 arg1)
         (*pp)->n8->n8->n8->o24->p2C->f8 = 2.0f;
         (*pp)->n8->n8->n8->o24->p2C->fC = 0.0f;
         (*pp)->n8->n8->n8->o24->p2C->s12 = 0xCA1;
-        func_801D3688(1, 2, 3.0f, 0, 0xFF, 1, 0);
-        func_801D3750(1);
+        demo02Actor2F148FadeStart(1, 2, 3.0f, 0, 0xFF, 1, 0);
+        demo02Actor2F148SetBob(1);
         return 4;
     }
     return 3;

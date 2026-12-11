@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_8038BED4();
-s32 func_8038BEF8(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+extern void demoCamMoveStart();
+s32 demoCamMove(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
 
 
 #ifndef DPRINT
@@ -24,9 +24,9 @@ s32 demo07Cut0Task0Thread0Act5Camera(s32 arg0, s32 arg1)
   {
     DPRINT((middle, high, low));
   }
-  if (func_8038BEF8(0.0f, 1.0f, 0.3f, 24.2f, (-74.9f), low, 24.0f, (-75.1f), low, middle, high, low, middle, high) != 0)
+  if (demoCamMove(0.0f, 1.0f, 0.3f, 24.2f, (-74.9f), low, 24.0f, (-75.1f), low, middle, high, low, middle, high) != 0)
   {
-    func_8038BED4();
+    demoCamMoveStart();
     return 6;
   }
   return 5;

@@ -140,7 +140,7 @@ void trkNextNote(void) {
             trkEnvTick();
         }
         if (PZ->unk6 & 1) {
-            func_80023D04();
+            trkSetVolume();
         }
     }
 }

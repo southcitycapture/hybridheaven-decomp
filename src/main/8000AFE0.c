@@ -6,7 +6,7 @@ extern f32 func_8001EB64(s16);
 
 #define M(o) (((f32 *)arg0)[(o) / 4])
 
-void func_8000AFE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, f32 arg7, f32 arg8, f32 arg9) {
+void mathMtxFFromPosRotScale(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 sx, cx, sy, cy, sz, cz;
     f32 t2;
 
@@ -48,9 +48,9 @@ void func_8000AFE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s
     }
 }
 
-#define func_8000AFE0 func_8000AFE0__func_8000B1E8
+#define mathMtxFFromPosRotScale mathMtxFFromPosRotScale__dobjBuildLocalMtx
 
-struct func_8000B1E8_Sub {
+struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -64,28 +64,28 @@ struct func_8000B1E8_Sub {
     f32 unk20;
 };
 
-struct func_8000B1E8_Outer {
+struct dobjBuildLocalMtx_Outer {
     u8 pad[0x2C];
-    struct func_8000B1E8_Sub *unk2C;
-    struct func_8000B1E8_Sub *unk30;
+    struct dobjBuildLocalMtx_Sub *unk2C;
+    struct dobjBuildLocalMtx_Sub *unk30;
 };
 
-extern void func_8000AFE0(s32, s32, s32, s32, s16, s16, s16, f32, f32, f32);
+extern void mathMtxFFromPosRotScale(s32, s32, s32, s32, s16, s16, s16, f32, f32, f32);
 
-void func_8000B1E8(s32 arg0, struct func_8000B1E8_Outer *arg1) {
-    struct func_8000B1E8_Sub *var_v0;
+void dobjBuildLocalMtx(s32 arg0, struct dobjBuildLocalMtx_Outer *arg1) {
+    struct dobjBuildLocalMtx_Sub *var_v0;
 
     if (arg1->unk2C != NULL) {
         var_v0 = arg1->unk2C;
     } else {
         var_v0 = arg1->unk30;
     }
-    func_8000AFE0(arg0, var_v0->unk4, var_v0->unk8, var_v0->unkC, var_v0->unk10, var_v0->unk12, var_v0->unk14, var_v0->unk18, var_v0->unk1C, var_v0->unk20);
+    mathMtxFFromPosRotScale(arg0, var_v0->unk4, var_v0->unk8, var_v0->unkC, var_v0->unk10, var_v0->unk12, var_v0->unk14, var_v0->unk18, var_v0->unk1C, var_v0->unk20);
 }
-#undef func_8000AFE0
+#undef mathMtxFFromPosRotScale
 
 
-void func_8000B258(s32 arg0, void *arg1) {
+void mathMtxMulAffine(s32 arg0, void *arg1) {
     f32 t[4][4];
     f32 (*a)[4] = (f32 (*)[4])arg0;
     f32 (*b)[4] = arg1;
@@ -120,24 +120,24 @@ void func_8000B258(s32 arg0, void *arg1) {
     a[3][3] = 1.0f;
 }
 
-#define func_8000B258 func_8000B258__func_8000B578
-#define func_8000B67C func_8000B67C__func_8000B578
+#define mathMtxMulAffine mathMtxMulAffine__dobjMtxMulParent
+#define mathMtxLToF mathMtxLToF__dobjMtxMulParent
 
-extern void func_8000B258(s32, void *);
-extern void func_8000B67C(s32, void *);
+extern void mathMtxMulAffine(s32, void *);
+extern void mathMtxLToF(s32, void *);
 
-void func_8000B578(s32 arg0, s32 *arg1) {
+void dobjMtxMulParent(s32 arg0, s32 *arg1) {
     s32 sp18[0x40 / 4];
 
-    func_8000B67C(arg1[7], sp18);
-    func_8000B258(arg0, sp18);
+    mathMtxLToF(arg1[7], sp18);
+    mathMtxMulAffine(arg0, sp18);
 }
-#undef func_8000B258
-#undef func_8000B67C
+#undef mathMtxMulAffine
+#undef mathMtxLToF
 
 
 
-void func_8000B5AC(f32 mf[4][4], s32 *m) {
+void mathMtxFToL(f32 mf[4][4], s32 *m) {
     s32 i;
     s32 e1, e2;
     s32 *ai, *af;
@@ -161,7 +161,7 @@ void func_8000B5AC(f32 mf[4][4], s32 *m) {
 
 
 
-void func_8000B67C(s32 arg0, void *arg1) {
+void mathMtxLToF(s32 arg0, void *arg1) {
     u32 e[4];
     u32 *a;
     u32 *b;
@@ -196,19 +196,19 @@ void func_8000B67C(s32 arg0, void *arg1) {
 s32 func_8001EF38(f32, f32);
 extern void *D_80089460;
 
-struct func_8000B83C_StructA {
+struct dobjBillboardFaceCamera_StructA {
     u8 pad[0x10];
     s16 unk10;
     s16 unk12;
 };
 
-struct func_8000B83C_StructB {
+struct dobjBillboardFaceCamera_StructB {
     u8 pad[0x2C];
     void *unk2C;
     void *unk30;
 };
 
-struct func_8000B83C_StructC {
+struct dobjBillboardFaceCamera_StructC {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -218,43 +218,43 @@ struct func_8000B83C_StructC {
     f32 unk44;
 };
 
-struct func_8000B83C_StructD {
+struct dobjBillboardFaceCamera_StructD {
     u8 pad[0x2C];
-    struct func_8000B83C_StructC *unk2C;
+    struct dobjBillboardFaceCamera_StructC *unk2C;
 };
 
 f32 func_8002FC20(f32, f32);
 
-#define func_8000B83C_StructA func_8000B83C_StructA__func_8000B83C
-#define func_8000B83C_StructB func_8000B83C_StructB__func_8000B83C
-#define func_8000B83C_StructC func_8000B83C_StructC__func_8000B83C
-#define func_8000B83C_StructD func_8000B83C_StructD__func_8000B83C
+#define dobjBillboardFaceCamera_StructA dobjBillboardFaceCamera_StructA__dobjBillboardFaceCamera
+#define dobjBillboardFaceCamera_StructB dobjBillboardFaceCamera_StructB__dobjBillboardFaceCamera
+#define dobjBillboardFaceCamera_StructC dobjBillboardFaceCamera_StructC__dobjBillboardFaceCamera
+#define dobjBillboardFaceCamera_StructD dobjBillboardFaceCamera_StructD__dobjBillboardFaceCamera
 
 
-struct func_8000B83C_StructA {
+struct dobjBillboardFaceCamera_StructA {
     u8 pad[0x10];
     s16 unk10;
     s16 unk12;
 };
-struct func_8000B83C_StructB {
+struct dobjBillboardFaceCamera_StructB {
     u8 pad[0x2C];
     void *unk2C;
     void *unk30;
 };
-struct func_8000B83C_StructC {
+struct dobjBillboardFaceCamera_StructC {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
 };
-struct func_8000B83C_StructD {
+struct dobjBillboardFaceCamera_StructD {
     u8 pad[0x2C];
-    struct func_8000B83C_StructC *unk2C;
+    struct dobjBillboardFaceCamera_StructC *unk2C;
 };
 
-void func_8000B83C(struct func_8000B83C_StructB *arg0)
+void dobjBillboardFaceCamera(struct dobjBillboardFaceCamera_StructB *arg0)
 {
     f32 sp24;
     f32 sp20;
-    struct func_8000B83C_StructA *sp1C;
+    struct dobjBillboardFaceCamera_StructA *sp1C;
     s16 angle;
     void *temp_v0;
     temp_v0 = arg0->unk2C;
@@ -263,33 +263,33 @@ void func_8000B83C(struct func_8000B83C_StructB *arg0)
     } else {
         sp1C = arg0->unk30;
     }
-    sp24 = ((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk3C - ((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk30;
-    sp20 = ((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk44 - ((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk38;
+    sp24 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk3C - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk30;
+    sp20 = ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk44 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk38;
     angle = func_8001EF38(sp24, sp20);
     sp1C->unk12 = (angle + 0x1000) & 0x1FFF;
-    sp1C->unk10 = func_8001EF38(((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk40 - ((struct func_8000B83C_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
+    sp1C->unk10 = func_8001EF38(((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk40 - ((struct dobjBillboardFaceCamera_StructD *) D_80089460)->unk2C->unk34, func_8002FC20((sp24 * sp24) + (sp20 * sp20), sp20));
 }
-#undef func_8000B83C_StructA
-#undef func_8000B83C_StructB
-#undef func_8000B83C_StructC
-#undef func_8000B83C_StructD
+#undef dobjBillboardFaceCamera_StructA
+#undef dobjBillboardFaceCamera_StructB
+#undef dobjBillboardFaceCamera_StructC
+#undef dobjBillboardFaceCamera_StructD
 
 
-typedef struct func_8000B8F0_Struct {
+typedef struct dobjBillboardYaw_Struct {
     u8 pad0[0x10];
     s16 unk10;
     s16 unk12;
     u8 pad1[0x18];
     void *unk2C;
     void *unk30;
-} func_8000B8F0_Struct;
+} dobjBillboardYaw_Struct;
 
-typedef struct func_8000B8F0_StructB {
+typedef struct dobjBillboardYaw_StructB {
     u8 pad0[0x2C];
     void *unk2C;
-} func_8000B8F0_StructB;
+} dobjBillboardYaw_StructB;
 
-typedef struct func_8000B8F0_StructC {
+typedef struct dobjBillboardYaw_StructC {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -297,13 +297,13 @@ typedef struct func_8000B8F0_StructC {
     f32 unk3C;
     u8 pad1[0x4];
     f32 unk44;
-} func_8000B8F0_StructC;
+} dobjBillboardYaw_StructC;
 
 
-void func_8000B8F0(func_8000B8F0_Struct *arg0)
+void dobjBillboardYaw(dobjBillboardYaw_Struct *arg0)
 {
   void *temp_v0;
-  func_8000B8F0_StructC *temp_v0_2;
+  dobjBillboardYaw_StructC *temp_v0_2;
   void *var_v1;
   void *sp1C;
   temp_v0 = arg0->unk2C;
@@ -315,29 +315,29 @@ void func_8000B8F0(func_8000B8F0_Struct *arg0)
   {
     var_v1 = arg0->unk30;
   }
-  temp_v0_2 = ((func_8000B8F0_StructB *) D_80089460)->unk2C;
+  temp_v0_2 = ((dobjBillboardYaw_StructB *) D_80089460)->unk2C;
   sp1C = var_v1;
-  ((func_8000B8F0_Struct *) sp1C)->unk12 = (s16) ((((short) func_8001EF38(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
-  ((func_8000B8F0_Struct *) sp1C)->unk10 = 0;
+  ((dobjBillboardYaw_Struct *) sp1C)->unk12 = (s16) ((((short) func_8001EF38(temp_v0_2->unk3C - temp_v0_2->unk30, temp_v0_2->unk44 - temp_v0_2->unk38)) + 0x1000) & 0x1FFF);
+  ((dobjBillboardYaw_Struct *) sp1C)->unk10 = 0;
 }
 
-#define func_8000C3B0 func_8000C3B0__func_8000B960
+#define func_8000C3B0 func_8000C3B0__dobjModelInit
 
 extern void *func_8000C3B0();
 
-struct func_8000B960_C {
+struct dobjModelInit_C {
     s32 a, b, c;
 };
-struct func_8000B960_E {
+struct dobjModelInit_E {
     u8 a, b;
 };
-struct func_8000B960_A {
+struct dobjModelInit_A {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[9];
-    struct func_8000B960_D *unk2C;
+    struct dobjModelInit_D *unk2C;
 };
-struct func_8000B960_D {
+struct dobjModelInit_D {
     u16 unk0;
     f32 unk4;
     f32 unk8;
@@ -369,8 +369,8 @@ struct func_8000B960_D {
     s32 unk54;
     s16 unk58;
     u8 pad5A[2];
-    struct func_8000B960_C unk5C;
-    struct func_8000B960_E unk68;
+    struct dobjModelInit_C unk5C;
+    struct dobjModelInit_E unk68;
     u8 pad6A[2];
     s16 unk6C;
     u8 pad6E[2];
@@ -384,7 +384,7 @@ struct func_8000B960_D {
     f32 unkA8;
     f32 unkAC;
 };
-struct func_8000B960_B {
+struct dobjModelInit_B {
     f32 unk0, unk4, unk8;
     s16 unkC, unkE, unk10;
     u8 pad12[2];
@@ -394,20 +394,20 @@ struct func_8000B960_B {
     s32 unk1C;
     u16 unk20;
     u8 pad22[2];
-    struct func_8000B960_C unk24;
+    struct dobjModelInit_C unk24;
     f32 unk30, unk34, unk38;
-    struct func_8000B960_E unk3C;
+    struct dobjModelInit_E unk3C;
 };
 
 #undef func_8000C3B0
-#define func_8000B960_A func_8000B960_A__func_8000B960_1c8117d5
-#define func_8000B960_B func_8000B960_B__func_8000B960_1c8117d5
-#define func_8000B960_C func_8000B960_C__func_8000B960_1c8117d5
-#define func_8000B960_D func_8000B960_D__func_8000B960_1c8117d5
-#define func_8000B960_E func_8000B960_E__func_8000B960_1c8117d5
-#define func_8000C3B0 func_8000C3B0__func_8000B960_1c8117d5
-#define func_8000C3B0_Struct func_8000C3B0_Struct__func_8000B960_1c8117d5
-#define func_8000C3B0_Sub func_8000C3B0_Sub__func_8000B960_1c8117d5
+#define dobjModelInit_A dobjModelInit_A__dobjModelInit_1c8117d5
+#define dobjModelInit_B dobjModelInit_B__dobjModelInit_1c8117d5
+#define dobjModelInit_C dobjModelInit_C__dobjModelInit_1c8117d5
+#define dobjModelInit_D dobjModelInit_D__dobjModelInit_1c8117d5
+#define dobjModelInit_E dobjModelInit_E__dobjModelInit_1c8117d5
+#define func_8000C3B0 func_8000C3B0__dobjModelInit_1c8117d5
+#define func_8000C3B0_Struct func_8000C3B0_Struct__dobjModelInit_1c8117d5
+#define func_8000C3B0_Sub func_8000C3B0_Sub__dobjModelInit_1c8117d5
 extern void *func_8000C3B0();
 struct func_8000C3B0_Sub {
     u8 pad[0x24];
@@ -420,13 +420,13 @@ struct func_8000C3B0_Struct {
 };
 
 
-struct func_8000B960_C { s32 a, b, c; };
-struct func_8000B960_E { u8 a, b; };
-struct func_8000B960_A {
+struct dobjModelInit_C { s32 a, b, c; };
+struct dobjModelInit_E { u8 a, b; };
+struct dobjModelInit_A {
     u8 pad0[0x22]; u8 unk22; u8 pad1[9];
-    struct func_8000B960_D *unk2C;
+    struct dobjModelInit_D *unk2C;
 };
-struct func_8000B960_D {
+struct dobjModelInit_D {
     u16 unk0; f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14; u8 pad16[2];
     f32 unk18, unk1C, unk20;
@@ -434,19 +434,19 @@ struct func_8000B960_D {
     void *unk30; s32 unk34; u8 pad38[2]; u8 unk3A; u8 pad3B[5];
     s32 unk40, unk44; u8 unk48, unk49, unk4A, unk4B; u8 pad4C[4];
     f32 unk50; s32 unk54; s16 unk58; u8 pad5A[2];
-    struct func_8000B960_C unk5C; struct func_8000B960_E unk68;
+    struct dobjModelInit_C unk5C; struct dobjModelInit_E unk68;
     u8 pad6A[2]; s16 unk6C; u8 pad6E[2]; f32 unk70; s16 unk74;
     u8 pad76[0x22]; f32 unk98, unk9C, unkA0, unkA4, unkA8, unkAC;
 };
-struct func_8000B960_B {
+struct dobjModelInit_B {
     f32 unk0, unk4, unk8; s16 unkC, unkE, unk10; u8 pad12[2];
     s32 unk14; u16 unk18; u8 pad1A[2]; s32 unk1C; u16 unk20;
-    u8 pad22[2]; struct func_8000B960_C unk24;
-    f32 unk30, unk34, unk38; struct func_8000B960_E unk3C;
+    u8 pad22[2]; struct dobjModelInit_C unk24;
+    f32 unk30, unk34, unk38; struct dobjModelInit_E unk3C;
 };
 
-void func_8000B960(struct func_8000B960_A *arg0, struct func_8000B960_B *arg1) {
-    struct func_8000B960_D *v;
+void dobjModelInit(struct dobjModelInit_A *arg0, struct dobjModelInit_B *arg1) {
+    struct dobjModelInit_D *v;
     f32 t;
 
     t = 0.0f;
@@ -498,26 +498,26 @@ void func_8000B960(struct func_8000B960_A *arg0, struct func_8000B960_B *arg1) {
     v->unk4A = 0;
     v->unk4B = 0xFF;
 }
-#undef func_8000B960_A
-#undef func_8000B960_B
-#undef func_8000B960_C
-#undef func_8000B960_D
-#undef func_8000B960_E
+#undef dobjModelInit_A
+#undef dobjModelInit_B
+#undef dobjModelInit_C
+#undef dobjModelInit_D
+#undef dobjModelInit_E
 #undef func_8000C3B0
 #undef func_8000C3B0_Struct
 #undef func_8000C3B0_Sub
-#define func_8000C3B0 func_8000C3B0__func_8000B960
+#define func_8000C3B0 func_8000C3B0__dobjModelInit
 #undef func_8000C3B0
 
-#define func_8000C3B0 func_8000C3B0__func_8000BAD8
+#define func_8000C3B0 func_8000C3B0__dobjModelSmallInit
 
-struct func_8000BAD8_A {
+struct dobjModelSmallInit_A {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0xD];
-    struct func_8000BAD8_B *unk30;
+    struct dobjModelSmallInit_B *unk30;
 };
-struct func_8000BAD8_B {
+struct dobjModelSmallInit_B {
     u16 unk0;
     u8 pad2[2];
     f32 unk4;
@@ -546,7 +546,7 @@ struct func_8000BAD8_B {
     u8 unk4A;
     u8 unk4B;
 };
-struct func_8000BAD8_C {
+struct dobjModelSmallInit_C {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -566,9 +566,9 @@ struct func_8000BAD8_C {
 };
 extern void *func_8000C3B0();
 
-void func_8000BAD8(struct func_8000BAD8_A *arg0, struct func_8000BAD8_C *arg1)
+void dobjModelSmallInit(struct dobjModelSmallInit_A *arg0, struct dobjModelSmallInit_C *arg1)
 {
-  struct func_8000BAD8_B *v;
+  struct dobjModelSmallInit_B *v;
   f32 t;
   f32 z = 0.0f;
   arg0->unk22 = 1;
@@ -620,30 +620,30 @@ void func_8000BAD8(struct func_8000BAD8_A *arg0, struct func_8000BAD8_C *arg1)
 
 extern s32 heapMalloc(u32);
 
-struct func_8000BBF4_Struct {
+struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
     s32 start1;
     s32 end1;
     s32 start2;
     s32 end2;
 };
-extern struct func_8000BBF4_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct D_800892B0[];
 
-#define D_800892B0 D_800892B0__func_8000BBF4
-#define func_8000BBF4_Struct func_8000BBF4_Struct__func_8000BBF4
-struct func_8000BBF4_Struct {
+#define D_800892B0 D_800892B0__gmtxAllocBuffers
+#define gmtxAllocBuffers_Struct gmtxAllocBuffers_Struct__gmtxAllocBuffers
+struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
     s32 start1;
     s32 end1;
     s32 start2;
     s32 end2;
 };
-extern struct func_8000BBF4_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct D_800892B0[];
 
 
 #define DPRINT(args)
 
-void func_8000BBF4(u16 arg0) {
+void gmtxAllocBuffers(u16 arg0) {
     D_800892B0->start1 = heapMalloc(arg0 << 6);
     if (D_800892B0->start1) {
         DPRINT((D_800892B0->start1));
@@ -657,10 +657,10 @@ void func_8000BBF4(u16 arg0) {
 }
 #undef DPRINT
 #undef D_800892B0
-#undef func_8000BBF4_Struct
+#undef gmtxAllocBuffers_Struct
 
 
-struct func_8000BC5C_Struct {
+struct vtxResetFlagColor_Struct {
     u8 pad0[6];
     u16 unk6;
     u8 pad8[4];
@@ -670,7 +670,7 @@ struct func_8000BC5C_Struct {
     u8 unkF;
 };
 
-void func_8000BC5C(struct func_8000BC5C_Struct *arg0) {
+void vtxResetFlagColor(struct vtxResetFlagColor_Struct *arg0) {
     arg0->unk6 = 0;
     arg0->unkC = 0xFF;
     arg0->unkD = 0xFF;
@@ -678,19 +678,19 @@ void func_8000BC5C(struct func_8000BC5C_Struct *arg0) {
     arg0->unkF = 0xFF;
 }
 
-#define func_8000BBF4_Struct func_8000BBF4_Struct__func_8000BC78
-#define func_8000BC5C func_8000BC5C__func_8000BC78
-#define func_8000BC5C_Struct func_8000BC5C_Struct__func_8000BC78
-struct func_8000BBF4_Struct {
+#define gmtxAllocBuffers_Struct gmtxAllocBuffers_Struct__dobjDrawSpriteTiles
+#define vtxResetFlagColor vtxResetFlagColor__dobjDrawSpriteTiles
+#define vtxResetFlagColor_Struct vtxResetFlagColor_Struct__dobjDrawSpriteTiles
+struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
     s32 start1;
     s32 end1;
     s32 start2;
     s32 end2;
 };
-typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
-extern func_8000C4A8_StructCmd *D_8008D5BC;
-struct func_8000BC5C_Struct {
+typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
+extern dobjEmitMtx_StructCmd *D_8008D5BC;
+struct vtxResetFlagColor_Struct {
     u8 pad0[6];
     u16 unk6;
     u8 pad8[4];
@@ -699,10 +699,10 @@ struct func_8000BC5C_Struct {
     u8 unkE;
     u8 unkF;
 };
-void func_8000BC5C(struct func_8000BC5C_Struct *arg0);
+void vtxResetFlagColor(struct vtxResetFlagColor_Struct *arg0);
 
 
-typedef struct func_8000BC78_Vtx {
+typedef struct dobjDrawSpriteTiles_Vtx {
     s16 x;
     s16 y;
     s16 z;
@@ -710,9 +710,9 @@ typedef struct func_8000BC78_Vtx {
     s16 s;
     s16 t;
     u8 cn[4];
-} func_8000BC78_Vtx;
+} dobjDrawSpriteTiles_Vtx;
 
-typedef struct func_8000BC78_Tile {
+typedef struct dobjDrawSpriteTiles_Tile {
     s32 img;
     u8 flags;
     u8 width;
@@ -720,36 +720,36 @@ typedef struct func_8000BC78_Tile {
     u8 pal;
     s16 x;
     s16 y;
-} func_8000BC78_Tile;
+} dobjDrawSpriteTiles_Tile;
 
-typedef struct func_8000BC78_Header {
+typedef struct dobjDrawSpriteTiles_Header {
     u8 pad0[2];
     u16 count;
     u8 fmt;
     u8 pad5[7];
-    func_8000BC78_Tile tiles[1];
-} func_8000BC78_Header;
+    dobjDrawSpriteTiles_Tile tiles[1];
+} dobjDrawSpriteTiles_Header;
 
-typedef struct func_8000BC78_Sub {
+typedef struct dobjDrawSpriteTiles_Sub {
     u16 unk0;
     u8 pad2[0x22];
     s32 unk24;
     s32 unk28;
-} func_8000BC78_Sub;
+} dobjDrawSpriteTiles_Sub;
 
-typedef struct func_8000BC78_Arg {
+typedef struct dobjDrawSpriteTiles_Arg {
     u8 pad0[0x2C];
-    func_8000BC78_Sub *unk2C;
-    func_8000BC78_Sub *unk30;
-} func_8000BC78_Arg;
+    dobjDrawSpriteTiles_Sub *unk2C;
+    dobjDrawSpriteTiles_Sub *unk30;
+} dobjDrawSpriteTiles_Arg;
 
-typedef struct func_8000BC78_Global {
+typedef struct dobjDrawSpriteTiles_Global {
     u8 pad0[0x4290];
-    func_8000BC78_Vtx *vtx;
-} func_8000BC78_Global;
-extern func_8000BC78_Header *resSegToAddr(u16, s32);
+    dobjDrawSpriteTiles_Vtx *vtx;
+} dobjDrawSpriteTiles_Global;
+extern dobjDrawSpriteTiles_Header *resSegToAddr(u16, s32);
 
-#define gVtxPtr (((func_8000BC78_Global *)D_800892B0)->vtx)
+#define gVtxPtr (((dobjDrawSpriteTiles_Global *)D_800892B0)->vtx)
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -784,7 +784,7 @@ extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gDPNoParam(pkt, cmd)                                   \
     {                                                          \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt); \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt); \
         _g->w0 = _SHIFTL(cmd, 24, 8);                          \
         _g->w1 = 0;                                            \
     }
@@ -795,14 +795,14 @@ extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gDPSetTextureImage(pkt, f, s, w, i)                                                   \
     {                                                                                         \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt);                       \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt);                       \
         _g->w0 = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); \
         _g->w1 = (u32)(i);                                                                    \
     }
 
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     {                                                                                     \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt);                   \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt);                   \
         _g->w0 = _SHIFTL(G_SETTILE, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) |  \
                  _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9);                               \
         _g->w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) |   \
@@ -812,14 +812,14 @@ extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt)                                           \
     {                                                                                         \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt);                       \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt);                       \
         _g->w0 = (_SHIFTL(G_LOADBLOCK, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12));  \
         _g->w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL((MIN(lrs, G_TX_LDBLK_MAX_TXL)), 12, 12) | _SHIFTL(dxt, 0, 12)); \
     }
 
 #define gDPLoadTileGeneric(pkt, c, tile, uls, ult, lrs, lrt)                       \
     {                                                                              \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt);            \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt);            \
         _g->w0 = _SHIFTL(c, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12);   \
         _g->w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12); \
     }
@@ -828,7 +828,7 @@ extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gDPLoadTLUTCmd(pkt, tile, count)                                 \
     {                                                                    \
-        func_8000C4A8_StructCmd *_g = (func_8000C4A8_StructCmd *)(pkt);  \
+        dobjEmitMtx_StructCmd *_g = (dobjEmitMtx_StructCmd *)(pkt);  \
         _g->w0 = _SHIFTL(G_LOADTLUT, 24, 8);                             \
         _g->w1 = _SHIFTL((tile), 24, 3) | _SHIFTL((count), 14, 10);      \
     }
@@ -865,9 +865,9 @@ extern func_8000BC78_Header *resSegToAddr(u16, s32);
                        ((height) - 1) << G_TEXTURE_IMAGE_FRAC)                            \
     }
 
-void func_8000BC78(func_8000BC78_Arg *arg0) {
-    func_8000BC78_Header *hdr;
-    func_8000BC78_Tile *tile;
+void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
+    dobjDrawSpriteTiles_Header *hdr;
+    dobjDrawSpriteTiles_Tile *tile;
     s32 flags;
     u32 width;
     u32 height;
@@ -884,7 +884,7 @@ void func_8000BC78(func_8000BC78_Arg *arg0) {
     u8 f;
     u8 fmt;
     u16 count;
-    func_8000C4A8_StructCmd *gfx;
+    dobjEmitMtx_StructCmd *gfx;
 
     if (arg0->unk2C != NULL) {
         hdr = resSegToAddr(arg0->unk2C->unk0, arg0->unk2C->unk28);
@@ -957,37 +957,37 @@ void func_8000BC78(func_8000BC78_Arg *arg0) {
         gVtxPtr->z = z;
         gVtxPtr->s = s1;
         gVtxPtr->t = t1;
-        func_8000BC5C((struct func_8000BC5C_Struct *)gVtxPtr);
+        vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
         gVtxPtr->x = x1;
         gVtxPtr->y = y2;
         gVtxPtr->z = z;
         gVtxPtr->s = s1;
         gVtxPtr->t = t2;
-        func_8000BC5C((struct func_8000BC5C_Struct *)gVtxPtr);
+        vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
         gVtxPtr->x = x2;
         gVtxPtr->y = y1;
         gVtxPtr->z = z;
         gVtxPtr->s = s2;
         gVtxPtr->t = t1;
-        func_8000BC5C((struct func_8000BC5C_Struct *)gVtxPtr);
+        vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
         gVtxPtr->x = x2;
         gVtxPtr->y = y2;
         gVtxPtr->z = z;
         gVtxPtr->s = s2;
         gVtxPtr->t = t2;
-        func_8000BC5C((struct func_8000BC5C_Struct *)gVtxPtr);
+        vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
         gfx = D_8008D5BC++; gfx->w0 = 0x06000206; gfx->w1 = 0x00060400;
         tile++;
         z++;
     }
 }
-#undef func_8000BBF4_Struct
-#undef func_8000BC5C
-#undef func_8000BC5C_Struct
+#undef gmtxAllocBuffers_Struct
+#undef vtxResetFlagColor
+#undef vtxResetFlagColor_Struct
 
 
 extern u8 D_8017AD28[];
@@ -1048,52 +1048,52 @@ void *func_8000C3B0(struct func_8000C3B0_Struct *arg0) {
     }
 }
 
-#define func_8000B5AC func_8000B5AC__func_8000C4A8
-#define func_8000C4A8_StructCmd func_8000C4A8_StructCmd__func_8000C4A8
+#define mathMtxFToL mathMtxFToL__dobjEmitMtx
+#define dobjEmitMtx_StructCmd dobjEmitMtx_StructCmd__dobjEmitMtx
 
-typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
-struct func_8000C4A8_StructSub { u8 pad[0x1C]; u32 unk1C; };
-struct func_8000C4A8_StructObj {
+typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
+struct dobjEmitMtx_StructSub { u8 pad[0x1C]; u32 unk1C; };
+struct dobjEmitMtx_StructObj {
     u8 pad0[0xC];
-    struct func_8000C4A8_StructSub *unkC;
+    struct dobjEmitMtx_StructSub *unkC;
     u8 pad1[0x1C];
-    struct func_8000B960_D *unk2C;
+    struct dobjModelInit_D *unk2C;
 };
-extern void func_8000B5AC(f32 *, s32);
+extern void mathMtxFToL(f32 *, s32);
 extern void D_8000B1E8(f32 *, void *);
 extern void D_8000B578(f32 *, void *);
-#define func_8000B1E8(a, b) D_8000B1E8(a, b)
-#define func_8000B578(a, b) D_8000B578(a, b)
+#define dobjBuildLocalMtx(a, b) D_8000B1E8(a, b)
+#define dobjMtxMulParent(a, b) D_8000B578(a, b)
 
-#define EMIT(cmd, addr) { func_8000C4A8_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
 
 #undef EMIT
-#undef func_8000B1E8
-#undef func_8000B578
-#undef func_8000B5AC
-#undef func_8000C4A8_StructCmd
-#define D_8008D5BC D_8008D5BC__func_8000C4A8_df1a76b1
-#define func_8000B1E8 func_8000B1E8__func_8000C4A8_df1a76b1
-#define func_8000B1E8_Outer func_8000B1E8_Outer__func_8000C4A8_df1a76b1
-#define func_8000B1E8_Sub func_8000B1E8_Sub__func_8000C4A8_df1a76b1
-#define func_8000B578 func_8000B578__func_8000C4A8_df1a76b1
-#define func_8000B5AC func_8000B5AC__func_8000C4A8_df1a76b1
-#define func_8000B83C func_8000B83C__func_8000C4A8_df1a76b1
-#define func_8000B83C_StructB func_8000B83C_StructB__func_8000C4A8_df1a76b1
-#define func_8000B8F0 func_8000B8F0__func_8000C4A8_df1a76b1
-#define func_8000B8F0_Struct func_8000B8F0_Struct__func_8000C4A8_df1a76b1
-#define func_8000B960_C func_8000B960_C__func_8000C4A8_df1a76b1
-#define func_8000B960_D func_8000B960_D__func_8000C4A8_df1a76b1
-#define func_8000B960_E func_8000B960_E__func_8000C4A8_df1a76b1
-#define func_8000C4A8_StructCmd func_8000C4A8_StructCmd__func_8000C4A8_df1a76b1
-#define func_8000C4A8_StructObj func_8000C4A8_StructObj__func_8000C4A8_df1a76b1
-#define func_8000C4A8_StructSub func_8000C4A8_StructSub__func_8000C4A8_df1a76b1
-#define EMIT(cmd, addr) { func_8000C4A8_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#undef dobjBuildLocalMtx
+#undef dobjMtxMulParent
+#undef mathMtxFToL
+#undef dobjEmitMtx_StructCmd
+#define D_8008D5BC D_8008D5BC__dobjEmitMtx_df1a76b1
+#define dobjBuildLocalMtx dobjBuildLocalMtx__dobjEmitMtx_df1a76b1
+#define dobjBuildLocalMtx_Outer dobjBuildLocalMtx_Outer__dobjEmitMtx_df1a76b1
+#define dobjBuildLocalMtx_Sub dobjBuildLocalMtx_Sub__dobjEmitMtx_df1a76b1
+#define dobjMtxMulParent dobjMtxMulParent__dobjEmitMtx_df1a76b1
+#define mathMtxFToL mathMtxFToL__dobjEmitMtx_df1a76b1
+#define dobjBillboardFaceCamera dobjBillboardFaceCamera__dobjEmitMtx_df1a76b1
+#define dobjBillboardFaceCamera_StructB dobjBillboardFaceCamera_StructB__dobjEmitMtx_df1a76b1
+#define dobjBillboardYaw dobjBillboardYaw__dobjEmitMtx_df1a76b1
+#define dobjBillboardYaw_Struct dobjBillboardYaw_Struct__dobjEmitMtx_df1a76b1
+#define dobjModelInit_C dobjModelInit_C__dobjEmitMtx_df1a76b1
+#define dobjModelInit_D dobjModelInit_D__dobjEmitMtx_df1a76b1
+#define dobjModelInit_E dobjModelInit_E__dobjEmitMtx_df1a76b1
+#define dobjEmitMtx_StructCmd dobjEmitMtx_StructCmd__dobjEmitMtx_df1a76b1
+#define dobjEmitMtx_StructObj dobjEmitMtx_StructObj__dobjEmitMtx_df1a76b1
+#define dobjEmitMtx_StructSub dobjEmitMtx_StructSub__dobjEmitMtx_df1a76b1
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
 #define GP D_8008D5BC
-typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
-extern func_8000C4A8_StructCmd *D_8008D5BC;
+typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
+extern dobjEmitMtx_StructCmd *D_8008D5BC;
 #define GP D_8008D5BC
-struct func_8000B1E8_Sub {
+struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -1106,32 +1106,32 @@ struct func_8000B1E8_Sub {
     f32 unk1C;
     f32 unk20;
 };
-struct func_8000B1E8_Outer {
+struct dobjBuildLocalMtx_Outer {
     u8 pad[0x2C];
-    struct func_8000B1E8_Sub *unk2C;
-    struct func_8000B1E8_Sub *unk30;
+    struct dobjBuildLocalMtx_Sub *unk2C;
+    struct dobjBuildLocalMtx_Sub *unk30;
 };
-void func_8000B1E8(s32 arg0, struct func_8000B1E8_Outer *arg1);
-void func_8000B578(s32 arg0, s32 *arg1);
-void func_8000B5AC(f32 mf[4][4], s32 *m);
-struct func_8000B83C_StructB {
+void dobjBuildLocalMtx(s32 arg0, struct dobjBuildLocalMtx_Outer *arg1);
+void dobjMtxMulParent(s32 arg0, s32 *arg1);
+void mathMtxFToL(f32 mf[4][4], s32 *m);
+struct dobjBillboardFaceCamera_StructB {
     u8 pad[0x2C];
     void *unk2C;
     void *unk30;
 };
-void func_8000B83C(struct func_8000B83C_StructB *arg0);
-typedef struct func_8000B8F0_Struct {
+void dobjBillboardFaceCamera(struct dobjBillboardFaceCamera_StructB *arg0);
+typedef struct dobjBillboardYaw_Struct {
     u8 pad0[0x10];
     s16 unk10;
     s16 unk12;
     u8 pad1[0x18];
     void *unk2C;
     void *unk30;
-} func_8000B8F0_Struct;
-void func_8000B8F0(func_8000B8F0_Struct *arg0);
-struct func_8000B960_C { s32 a, b, c; };
-struct func_8000B960_E { u8 a, b; };
-struct func_8000B960_D {
+} dobjBillboardYaw_Struct;
+void dobjBillboardYaw(dobjBillboardYaw_Struct *arg0);
+struct dobjModelInit_C { s32 a, b, c; };
+struct dobjModelInit_E { u8 a, b; };
+struct dobjModelInit_D {
     u16 unk0; f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14; u8 pad16[2];
     f32 unk18, unk1C, unk20;
@@ -1139,28 +1139,28 @@ struct func_8000B960_D {
     void *unk30; s32 unk34; u8 pad38[2]; u8 unk3A; u8 pad3B[5];
     s32 unk40, unk44; u8 unk48, unk49, unk4A, unk4B; u8 pad4C[4];
     f32 unk50; s32 unk54; s16 unk58; u8 pad5A[2];
-    struct func_8000B960_C unk5C; struct func_8000B960_E unk68;
+    struct dobjModelInit_C unk5C; struct dobjModelInit_E unk68;
     u8 pad6A[2]; s16 unk6C; u8 pad6E[2]; f32 unk70; s16 unk74;
     u8 pad76[0x22]; f32 unk98, unk9C, unkA0, unkA4, unkA8, unkAC;
 };
 
 
-struct func_8000C4A8_StructSub { u8 pad[0x1C]; s32 *segment; };
-struct func_8000C4A8_StructObj {
+struct dobjEmitMtx_StructSub { u8 pad[0x1C]; s32 *segment; };
+struct dobjEmitMtx_StructObj {
     u8 pad0[0xC];
-    struct func_8000C4A8_StructSub *sub;
+    struct dobjEmitMtx_StructSub *sub;
     u8 pad1[0x1C];
-    struct func_8000B960_D *position;
+    struct dobjModelInit_D *position;
 };
 
-#define EMIT(op, parameters, physicalAddr) { func_8000C4A8_StructCmd *g = GP++; u32 opcode = (op); u32 payload = (parameters); g->w0 = (opcode << 24) | payload; g->w1 = (physicalAddr); }
+#define EMIT(op, parameters, physicalAddr) { dobjEmitMtx_StructCmd *g = GP++; u32 opcode = (op); u32 payload = (parameters); g->w0 = (opcode << 24) | payload; g->w1 = (physicalAddr); }
 #define MATRIX() EMIT(0xDA, 0x380003, matrixAddress + 0x80000000U)
-#define BUILD() func_8000B1E8(matrix.bits, transform)
-#define APPLY() func_8000B578(matrix.bits, (s32 *)obj->sub)
+#define BUILD() dobjBuildLocalMtx(matrix.bits, transform)
+#define APPLY() dobjMtxMulParent(matrix.bits, (s32 *)obj->sub)
 
-void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out) {
+void dobjEmitMtx(struct dobjBuildLocalMtx_Outer *transform, s32 flags, s32 *out) {
     f32 mtx[4][4];
-    struct func_8000C4A8_StructObj *obj = (struct func_8000C4A8_StructObj *)transform;
+    struct dobjEmitMtx_StructObj *obj = (struct dobjEmitMtx_StructObj *)transform;
     u32 matrixAddress = (u32)out;
     union { s32 bits; f32 (*rows)[4]; } matrix;
     matrix.rows = mtx;
@@ -1170,14 +1170,14 @@ void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out) {
         MATRIX();
     case 0x10000:
         BUILD();
-        func_8000B5AC(matrix.rows, out);
+        mathMtxFToL(matrix.rows, out);
         break;
     case 0x20000:
         MATRIX();
     case 0x30000:
         BUILD();
         APPLY();
-        func_8000B5AC(matrix.rows, out);
+        mathMtxFToL(matrix.rows, out);
         break;
     case 0x40000:
         MATRIX();
@@ -1191,21 +1191,21 @@ void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out) {
             obj->position->unk9C = mtx[3][1];
             obj->position->unkA0 = mtx[3][2];
         }
-        func_8000B5AC(matrix.rows, out);
+        mathMtxFToL(matrix.rows, out);
         break;
     case 0x60000:
         MATRIX();
     case 0x70000:
-        func_8000B83C((struct func_8000B83C_StructB *)obj);
+        dobjBillboardFaceCamera((struct dobjBillboardFaceCamera_StructB *)obj);
         BUILD();
-        func_8000B5AC(matrix.rows, out);
+        mathMtxFToL(matrix.rows, out);
         break;
     case 0x80000:
         MATRIX();
     case 0x90000:
-        func_8000B8F0((func_8000B8F0_Struct *)obj);
+        dobjBillboardYaw((dobjBillboardYaw_Struct *)obj);
         BUILD();
-        func_8000B5AC(matrix.rows, out);
+        mathMtxFToL(matrix.rows, out);
         break;
     }
 }
@@ -1215,31 +1215,31 @@ void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out) {
 #undef BUILD
 #undef APPLY
 #undef D_8008D5BC
-#undef func_8000B1E8
-#undef func_8000B1E8_Outer
-#undef func_8000B1E8_Sub
-#undef func_8000B578
-#undef func_8000B5AC
-#undef func_8000B83C
-#undef func_8000B83C_StructB
-#undef func_8000B8F0
-#undef func_8000B8F0_Struct
-#undef func_8000B960_C
-#undef func_8000B960_D
-#undef func_8000B960_E
-#undef func_8000C4A8_StructCmd
-#undef func_8000C4A8_StructObj
-#undef func_8000C4A8_StructSub
-#define EMIT(cmd, addr) { func_8000C4A8_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
-#define func_8000B1E8(a, b) D_8000B1E8(a, b)
-#define func_8000B578(a, b) D_8000B578(a, b)
-#define func_8000B5AC func_8000B5AC__func_8000C4A8
-#define func_8000C4A8_StructCmd func_8000C4A8_StructCmd__func_8000C4A8
-#undef func_8000B5AC
-#undef func_8000C4A8_StructCmd
+#undef dobjBuildLocalMtx
+#undef dobjBuildLocalMtx_Outer
+#undef dobjBuildLocalMtx_Sub
+#undef dobjMtxMulParent
+#undef mathMtxFToL
+#undef dobjBillboardFaceCamera
+#undef dobjBillboardFaceCamera_StructB
+#undef dobjBillboardYaw
+#undef dobjBillboardYaw_Struct
+#undef dobjModelInit_C
+#undef dobjModelInit_D
+#undef dobjModelInit_E
+#undef dobjEmitMtx_StructCmd
+#undef dobjEmitMtx_StructObj
+#undef dobjEmitMtx_StructSub
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#define dobjBuildLocalMtx(a, b) D_8000B1E8(a, b)
+#define dobjMtxMulParent(a, b) D_8000B578(a, b)
+#define mathMtxFToL mathMtxFToL__dobjEmitMtx
+#define dobjEmitMtx_StructCmd dobjEmitMtx_StructCmd__dobjEmitMtx
+#undef mathMtxFToL
+#undef dobjEmitMtx_StructCmd
 
-#define func_8000BC78 func_8000BC78__dobjDraw
-typedef func_8000C4A8_StructCmd dobjDraw_StructGfx;
+#define dobjDrawSpriteTiles dobjDrawSpriteTiles__dobjDraw
+typedef dobjEmitMtx_StructCmd dobjDraw_StructGfx;
 typedef struct dobjDraw_StructSub {
     u16 unk0; u8 pad2[0x22]; u32 unk24; s32 unk28; u16 unk2C; u8 pad2E[2];
     u32 unk30; s32 unk34; u8 pad38[8]; s32 unk40, unk44;
@@ -1250,9 +1250,9 @@ typedef struct dobjDraw_StructObj {
     u8 pad0[0x1C]; s32 unk1C; u8 pad20[4]; u32 unk24; u8 pad28[4];
     dobjDraw_StructSub *unk2C, *unk30;
 } dobjDraw_StructObj;
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 extern s32 gmtxAlloc(void);
-extern void func_8000BC78(dobjDraw_StructObj *);
+extern void dobjDrawSpriteTiles(dobjDraw_StructObj *);
 extern dobjDraw_StructGfx D_80043750, D_80043758;
 extern s32 D_801BCD48;
 typedef struct dobjDraw_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } dobjDraw_StructTile;
@@ -1270,7 +1270,7 @@ typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; }
 #undef G2
 #undef GP
 #undef SHL
-#undef func_8000BC78
+#undef dobjDrawSpriteTiles
 #define D_80043750 D_80043750__dobjDraw_eeb0d06a
 #define D_80043758 D_80043758__dobjDraw_eeb0d06a
 #define D_800892B0 D_800892B0__dobjDraw_eeb0d06a
@@ -1279,14 +1279,14 @@ typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; }
 #define D_801BCD58 D_801BCD58__dobjDraw_eeb0d06a
 #define D_801BCD60 D_801BCD60__dobjDraw_eeb0d06a
 #define D_801BCD70 D_801BCD70__dobjDraw_eeb0d06a
-#define func_8000B1E8_Outer func_8000B1E8_Outer__dobjDraw_eeb0d06a
-#define func_8000B1E8_Sub func_8000B1E8_Sub__dobjDraw_eeb0d06a
-#define func_8000BBF4_Struct func_8000BBF4_Struct__dobjDraw_eeb0d06a
-#define func_8000BC78 func_8000BC78__dobjDraw_eeb0d06a
-#define func_8000BC78_Arg func_8000BC78_Arg__dobjDraw_eeb0d06a
-#define func_8000BC78_Sub func_8000BC78_Sub__dobjDraw_eeb0d06a
-#define func_8000C4A8 func_8000C4A8__dobjDraw_eeb0d06a
-#define func_8000C4A8_StructCmd func_8000C4A8_StructCmd__dobjDraw_eeb0d06a
+#define dobjBuildLocalMtx_Outer dobjBuildLocalMtx_Outer__dobjDraw_eeb0d06a
+#define dobjBuildLocalMtx_Sub dobjBuildLocalMtx_Sub__dobjDraw_eeb0d06a
+#define gmtxAllocBuffers_Struct gmtxAllocBuffers_Struct__dobjDraw_eeb0d06a
+#define dobjDrawSpriteTiles dobjDrawSpriteTiles__dobjDraw_eeb0d06a
+#define dobjDrawSpriteTiles_Arg dobjDrawSpriteTiles_Arg__dobjDraw_eeb0d06a
+#define dobjDrawSpriteTiles_Sub dobjDrawSpriteTiles_Sub__dobjDraw_eeb0d06a
+#define dobjEmitMtx dobjEmitMtx__dobjDraw_eeb0d06a
+#define dobjEmitMtx_StructCmd dobjEmitMtx_StructCmd__dobjDraw_eeb0d06a
 #define dobjDraw_StructGfx dobjDraw_StructGfx__dobjDraw_eeb0d06a
 #define dobjDraw_StructObj dobjDraw_StructObj__dobjDraw_eeb0d06a
 #define dobjDraw_StructRaw dobjDraw_StructRaw__dobjDraw_eeb0d06a
@@ -1298,18 +1298,18 @@ typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; }
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
-struct func_8000BBF4_Struct {
+struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
     s32 start1;
     s32 end1;
     s32 start2;
     s32 end2;
 };
-extern struct func_8000BBF4_Struct D_800892B0[];
-typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
-extern func_8000C4A8_StructCmd *D_8008D5BC;
+extern struct gmtxAllocBuffers_Struct D_800892B0[];
+typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
+extern dobjEmitMtx_StructCmd *D_8008D5BC;
 #define GP D_8008D5BC
-struct func_8000B1E8_Sub {
+struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -1322,26 +1322,26 @@ struct func_8000B1E8_Sub {
     f32 unk1C;
     f32 unk20;
 };
-struct func_8000B1E8_Outer {
+struct dobjBuildLocalMtx_Outer {
     u8 pad[0x2C];
-    struct func_8000B1E8_Sub *unk2C;
-    struct func_8000B1E8_Sub *unk30;
+    struct dobjBuildLocalMtx_Sub *unk2C;
+    struct dobjBuildLocalMtx_Sub *unk30;
 };
-typedef struct func_8000BC78_Sub {
+typedef struct dobjDrawSpriteTiles_Sub {
     u16 unk0;
     u8 pad2[0x22];
     s32 unk24;
     s32 unk28;
-} func_8000BC78_Sub;
-typedef struct func_8000BC78_Arg {
+} dobjDrawSpriteTiles_Sub;
+typedef struct dobjDrawSpriteTiles_Arg {
     u8 pad0[0x2C];
-    func_8000BC78_Sub *unk2C;
-    func_8000BC78_Sub *unk30;
-} func_8000BC78_Arg;
-void func_8000BC78(func_8000BC78_Arg *arg0);
-void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out);
+    dobjDrawSpriteTiles_Sub *unk2C;
+    dobjDrawSpriteTiles_Sub *unk30;
+} dobjDrawSpriteTiles_Arg;
+void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0);
+void dobjEmitMtx(struct dobjBuildLocalMtx_Outer *transform, s32 flags, s32 *out);
 
-typedef func_8000C4A8_StructCmd dobjDraw_StructGfx;
+typedef dobjEmitMtx_StructCmd dobjDraw_StructGfx;
 typedef struct dobjDraw_StructSub {
     u16 unk0; u8 pad2[0x22]; u32 unk24; s32 unk28; u16 unk2C; u8 pad2E[2];
     u32 unk30; s32 unk34; u8 pad38[8]; s32 unk40, unk44;
@@ -1375,12 +1375,12 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
     arg0->unk1C = gmtxAlloc();
     if (arg0->unk2C != NULL) t3 = arg0->unk2C; else t3 = arg0->unk30;
     if (arg0->unk2C != NULL) {
-        if (arg0->unk2C->unk58 != 0) G2(0xDB060010, func_80005204(arg0->unk2C->unk58) + 0x80000000);
+        if (arg0->unk2C->unk58 != 0) G2(0xDB060010, resFileAddr(arg0->unk2C->unk58) + 0x80000000);
         if (arg0->unk2C->unk44 != 0) G2(0xDB060028, arg0->unk2C->unk44);
     }
     if (t3->unk40 != 0) G2(0xDB060024, t3->unk40);
-    G2(0xDB06000C, func_80005204(t3->unk0) + 0x80000000);
-    G2(0xDB060034, func_80005204(t3->unk2C) + 0x80000000);
+    G2(0xDB06000C, resFileAddr(t3->unk0) + 0x80000000);
+    G2(0xDB060034, resFileAddr(t3->unk2C) + 0x80000000);
     {
     u32 w;
     w = t3->unk30;
@@ -1431,9 +1431,9 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }
     if (t3->unk28 != 0) {
-        func_8000C4A8((struct func_8000B1E8_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
+        dobjEmitMtx((struct dobjBuildLocalMtx_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
         if (!(t3->unk24 & 0x80000000)) { G2(0xDE000000, t3->unk28); if (t3->unk34 != 0) { G2(0xDE000000, t3->unk34); } }
-        else { func_8000BC78((func_8000BC78_Arg *)arg0); }
+        else { dobjDrawSpriteTiles((dobjDrawSpriteTiles_Arg *)arg0); }
     }
 }
 #undef CUR
@@ -1449,14 +1449,14 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
 #undef D_801BCD58
 #undef D_801BCD60
 #undef D_801BCD70
-#undef func_8000B1E8_Outer
-#undef func_8000B1E8_Sub
-#undef func_8000BBF4_Struct
-#undef func_8000BC78
-#undef func_8000BC78_Arg
-#undef func_8000BC78_Sub
-#undef func_8000C4A8
-#undef func_8000C4A8_StructCmd
+#undef dobjBuildLocalMtx_Outer
+#undef dobjBuildLocalMtx_Sub
+#undef gmtxAllocBuffers_Struct
+#undef dobjDrawSpriteTiles
+#undef dobjDrawSpriteTiles_Arg
+#undef dobjDrawSpriteTiles_Sub
+#undef dobjEmitMtx
+#undef dobjEmitMtx_StructCmd
 #undef dobjDraw_StructGfx
 #undef dobjDraw_StructObj
 #undef dobjDraw_StructRaw
@@ -1468,6 +1468,6 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define GP D_8008D5BC
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define func_8000BC78 func_8000BC78__dobjDraw
-#undef func_8000BC78
+#define dobjDrawSpriteTiles dobjDrawSpriteTiles__dobjDraw
+#undef dobjDrawSpriteTiles
 

@@ -3,16 +3,16 @@
 
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern u8 D_801BBBF0[];
-extern void func_801DAC84();
+extern void padWalkerSetup();
 
-typedef struct func_801DAC30_Arg0 {
+typedef struct padWalkerInit_Arg0 {
     u8 pad0[0x35];
     s8 unk35;
-} func_801DAC30_Arg0;
-void func_801DAC30(func_801DAC30_Arg0 *arg0, s32 arg1) {
+} padWalkerInit_Arg0;
+void padWalkerInit(padWalkerInit_Arg0 *arg0, s32 arg1) {
     arg0->unk35 = *(u16 *)(D_801BBBF0 + 0x104);
     *(u16 *)(D_801BBBF0 + 0x104) = *(u16 *)(D_801BBBF0 + 0x104) + 1;
-    func_8013B570(arg0, 0x29, 0, 0, func_801DAC84);
+    func_8013B570(arg0, 0x29, 0, 0, padWalkerSetup);
 }
 
 /* Original EUC-JP diagnostic strings and alignment bytes. */
@@ -113,36 +113,36 @@ static const u8 hh_strings_801E39D4[] = {
     0xA3, 0xC6, 0xA3, 0xC6, 0xA5, 0xD5, 0xA5, 0xE9, 0xA5, 0xB0, 0xA5, 0xBB,
     0xA5, 0xC3, 0xA5, 0xC8, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-#define gobjSetMidProc gobjSetMidProc__func_801DAC84
-#define func_801DAE70 func_801DAE70__func_801DAC84
+#define gobjSetMidProc gobjSetMidProc__padWalkerSetup
+#define padWalkerPlace padWalkerPlace__padWalkerSetup
 extern void gobjSetMidProc(s32, void *);
-void func_801DAE70(s32 a0, s32 a1);
+void padWalkerPlace(s32 a0, s32 a1);
 
 
-typedef struct func_801DAC84_StructC {
+typedef struct padWalkerSetup_StructC {
     u8 pad[0x6C];
     u16 flags;
     u8 pad6E[2];
     f32 value;
-} func_801DAC84_StructC;
-typedef struct func_801DAC84_StructB {
+} padWalkerSetup_StructC;
+typedef struct padWalkerSetup_StructB {
     u8 pad[0x2C];
-    func_801DAC84_StructC *data;
-} func_801DAC84_StructB;
-typedef struct func_801DAC84_StructD {
+    padWalkerSetup_StructC *data;
+} padWalkerSetup_StructB;
+typedef struct padWalkerSetup_StructD {
     u8 pad[0xC];
     u16 count;
-} func_801DAC84_StructD;
-typedef struct func_801DAC84_StructA {
+} padWalkerSetup_StructD;
+typedef struct padWalkerSetup_StructA {
     u8 pad[0x5C];
-    func_801DAC84_StructD *data;
-} func_801DAC84_StructA;
+    padWalkerSetup_StructD *data;
+} padWalkerSetup_StructA;
 
-void func_801DAC84(func_801DAC84_StructA *arg0, func_801DAC84_StructB **arg1)
+void padWalkerSetup(padWalkerSetup_StructA *arg0, padWalkerSetup_StructB **arg1)
 {
-    func_801DAC84_StructD *data;
+    padWalkerSetup_StructD *data;
     s32 i;
-    func_801DAC84_StructB **p;
+    padWalkerSetup_StructB **p;
     f32 v24, v28, v2C, v30, v34;
     data = arg0->data;
     p = arg1;
@@ -169,14 +169,14 @@ void func_801DAC84(func_801DAC84_StructA *arg0, func_801DAC84_StructB **arg1)
         }
         (*p)->data->flags |= 2;
     }
-    gobjSetMidProc((s32)arg0, func_801DAE70);
+    gobjSetMidProc((s32)arg0, padWalkerPlace);
 }
 #undef gobjSetMidProc
-#undef func_801DAE70
+#undef padWalkerPlace
 
-#define func_801DAEE8 func_801DAEE8__func_801DAE70
+#define padWalkerMove padWalkerMove__padWalkerPlace
 
-struct func_801DAE70_StructC {
+struct padWalkerPlace_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -185,16 +185,16 @@ struct func_801DAE70_StructC {
     s16 unk12;
 };
 
-struct func_801DAE70_StructB {
+struct padWalkerPlace_StructB {
     u8 pad0[0x2C];
-    struct func_801DAE70_StructC *unk2C;
+    struct padWalkerPlace_StructC *unk2C;
 };
 
-struct func_801DAE70_StructA {
+struct padWalkerPlace_StructA {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0xE0 - 0x34];
-    struct func_801DAE70_StructB *unkE0;
+    struct padWalkerPlace_StructB *unkE0;
     u8 padE4[0x198 - 0xE4];
     f32 unk198;
     f32 unk19C;
@@ -203,31 +203,31 @@ struct func_801DAE70_StructA {
 
 extern s8 D_801E4A90;
 extern void gobjSetMidProc(s32, void *);
-extern void func_801DAEE8();
+extern void padWalkerMove();
 
-void func_801DAE70(s32 a0, s32 a1) {
-    struct func_801DAE70_StructA *a;
+void padWalkerPlace(s32 a0, s32 a1) {
+    struct padWalkerPlace_StructA *a;
 
     D_801E4A90 = 0;
-    a = (struct func_801DAE70_StructA *) D_801BBBF0;
+    a = (struct padWalkerPlace_StructA *) D_801BBBF0;
     a->unkE0->unk2C->unk4 = a->unk198;
     a->unkE0->unk2C->unk8 = a->unk19C;
     a->unkE0->unk2C->unkC = a->unk1A0;
     a->unkE0->unk2C->unk12 = a->unk32;
-    gobjSetMidProc(a0, func_801DAEE8);
+    gobjSetMidProc(a0, padWalkerMove);
 }
-#undef func_801DAEE8
+#undef padWalkerMove
 
 
-struct func_801DAEE8_StructP {
+struct padWalkerMove_StructP {
     u8 pad0[0x90];
     u8 unk90;
 };
-struct func_801DAEE8_StructG {
+struct padWalkerMove_StructG {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0xE0 - 0x34];
-    struct func_801DAE70_StructB *unkE0;
+    struct padWalkerPlace_StructB *unkE0;
     u8 padE4[0x198 - 0xE4];
     f32 unk198;
     f32 unk19C;
@@ -243,9 +243,9 @@ struct func_801DAEE8_StructG {
     f32 unk378;
     f32 unk37C;
     u8 pad380[0x38C - 0x380];
-    struct func_801DAEE8_StructP *unk38C;
+    struct padWalkerMove_StructP *unk38C;
 };
-struct func_801DAEE8_StructH {
+struct padWalkerMove_StructH {
     u8 pad0[0x1CA];
     s16 unk1CA;
     s16 unk1CC;
@@ -254,14 +254,14 @@ struct func_801DAEE8_StructH {
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern struct func_801DB190_G D_800892B0;
+extern struct debugObjMoveByPad_G D_800892B0;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 colPointTestMoving(f32, f32, f32);
 
-#define G ((struct func_801DAEE8_StructG *)D_801BBBF0)
-#define H ((struct func_801DAEE8_StructH *)&D_800892B0)
+#define G ((struct padWalkerMove_StructG *)D_801BBBF0)
+#define H ((struct padWalkerMove_StructH *)&D_800892B0)
 
-void func_801DAEE8(s32 arg0, s32 arg1) {
+void padWalkerMove(s32 arg0, s32 arg1) {
     f32 sp3C;
     f32 sp38;
     f32 fv1;
@@ -315,22 +315,22 @@ static const u8 hh_strings_801E3B00[] = {
     0x5A, 0x20, 0x20, 0x70, 0x6F, 0x73, 0x69, 0x20, 0x25, 0x64, 0x00, 0x00,
 };
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-struct func_801DB190_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
+struct debugObjMoveByPad_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
 extern u8 D_801E3B00[];
 extern u8 D_801E3B0C[];
 extern u8 D_801E3B18[];
-struct func_801DB190_S3 { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801DB190_S2 { u8 pad0[0x30]; struct func_801DB190_S3 *unk30; };
-struct func_801DB190_S1 { u8 pad0[0x24]; struct func_801DB190_S2 *unk24; };
-struct func_801DB190_S0 { u8 pad0[8]; struct func_801DB190_S1 *unk8; };
-extern struct func_801DB190_S0 *D_801BBC40;
+struct debugObjMoveByPad_S3 { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct debugObjMoveByPad_S2 { u8 pad0[0x30]; struct debugObjMoveByPad_S3 *unk30; };
+struct debugObjMoveByPad_S1 { u8 pad0[0x24]; struct debugObjMoveByPad_S2 *unk24; };
+struct debugObjMoveByPad_S0 { u8 pad0[8]; struct debugObjMoveByPad_S1 *unk8; };
+extern struct debugObjMoveByPad_S0 *D_801BBC40;
 
 #define CNT (*(u8 *)&D_801E4A90)
 #define BTN (D_800892B0.unk1C6)
 #define P (s0->unk24->unk30)
 
-void func_801DB190(void) {
-    struct func_801DB190_S1 *s0;
+void debugObjMoveByPad(void) {
+    struct debugObjMoveByPad_S1 *s0;
     s32 i;
     s32 n;
     u16 b;
@@ -347,7 +347,7 @@ void func_801DB190(void) {
         n = (CNT = 1);
     }
     for (i = 0, s0 = D_801BBC40->unk8; i < n && s0 != NULL; i++) {
-        s0 = *(struct func_801DB190_S1 **)s0;
+        s0 = *(struct debugObjMoveByPad_S1 **)s0;
     }
     if (BTN & 0x100) {
         P->unk12 += 1;

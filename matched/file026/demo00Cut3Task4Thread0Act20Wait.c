@@ -11,7 +11,7 @@ s32 demo00Cut3Task4Thread0Act20Wait(s32 arg0, s32 arg1) {
         NFX(8) = 0.0f;
         NFX(0xC) = 0.0f;
         *(s16 *)(NDX + 0x12) = 0;
-        func_801CC470(0, 0x02A8000E, 0, 0x1100, 2.0f);
+        demoMotionSet(0, 0x02A8000E, 0, 0x1100, 2.0f);
         return 0x15;
     }
     v = (f32 *)D_801CFD90();

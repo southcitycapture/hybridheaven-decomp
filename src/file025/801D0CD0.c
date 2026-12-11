@@ -1,10 +1,10 @@
 #include "common.h"
 
-#define func_801D0D90 func_801D0D90__func_801D0CD0
+#define demoActor141WaitModel demoActor141WaitModel__demoActor141Init
 
-extern s32 func_801CC654(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 demoBlinkAdd(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void *func_8013B570(void *, u16, u8, u8, s32);
-extern void func_801D0D90();
+extern void demoActor141WaitModel();
 extern s32 D_801DB084;
 extern s32 D_801DB088;
 extern s32 D_801DB0A8;
@@ -12,19 +12,19 @@ extern s32 D_801DB0B0;
 extern s32 D_801E1330;
 extern s32 D_801E1334;
 
-void func_801D0CD0(s32 arg0, s32 arg1) {
+void demoActor141Init(s32 arg0, s32 arg1) {
     D_801E1330 = arg0;
     D_801DB084 = 0;
     D_801DB088 = 0;
     D_801DB0A8 = 1;
     D_801E1334 = 0;
-    D_801DB0B0 = func_801CC654(arg0, 0x140, 0, 0x140, 1, 0x140, 2, 0x140, 1, 1, 1, 0);
-    func_8013B570(arg0, 0x141, 0, 4, (void *) func_801D0D90);
+    D_801DB0B0 = demoBlinkAdd(arg0, 0x140, 0, 0x140, 1, 0x140, 2, 0x140, 1, 1, 1, 0);
+    func_8013B570(arg0, 0x141, 0, 4, (void *) demoActor141WaitModel);
 }
-#undef func_801D0D90
+#undef demoActor141WaitModel
 
 
-struct func_801D0D90_Struct {
+struct demoActor141WaitModel_Struct {
     u8 pad[0x24];
     s32 unk24;
 };
@@ -32,22 +32,22 @@ struct func_801D0D90_Struct {
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_8012D844(void *arg0, s32 arg1, s32 arg2);
 extern void func_8012D894(void *arg0, s32 arg1, s32 arg2);
-extern void func_801D0DFC();
+extern void demoActor141AddChild();
 
-void func_801D0D90(struct func_801D0D90_Struct *arg0, s32 arg1) {
+void demoActor141WaitModel(struct demoActor141WaitModel_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
         func_8012D844(arg0, 0x140, 0);
         func_8012D894(arg0, 0x140, 3);
-        gobjSetMidProc(arg0, func_801D0DFC);
+        gobjSetMidProc(arg0, demoActor141AddChild);
         return;
     }
-    gobjSetMidProc(arg0, func_801D0D90);
+    gobjSetMidProc(arg0, demoActor141WaitModel);
 }
 
 extern s32 D_801DB0A0;
 extern s32 D_801DB0A4;
 
-typedef struct func_801D0DFC_StructData {
+typedef struct demoActor141AddChild_StructData {
     u16 unk0;
     u8 pad2[2];
     f32 unk4, unk8, unkC;
@@ -58,35 +58,35 @@ typedef struct func_801D0DFC_StructData {
     s32 unk24;
     s32 unk28;
     u16 unk2C;
-} func_801D0DFC_StructData;
-typedef struct func_801D0DFC_StructObj {
+} demoActor141AddChild_StructData;
+typedef struct demoActor141AddChild_StructObj {
     u8 pad0[0x22];
     s8 unk22;
     u8 pad23;
     s32 unk24;
     u8 pad28[4];
-    func_801D0DFC_StructData *unk2C;
+    demoActor141AddChild_StructData *unk2C;
     s32 unk30;
-} func_801D0DFC_StructObj;
-typedef struct func_801D0DFC_StructSource {
+} demoActor141AddChild_StructObj;
+typedef struct demoActor141AddChild_StructSource {
     u16 *unk0;
     s32 *unk4;
-} func_801D0DFC_StructSource;
-typedef struct func_801D0DFC_StructGlobal {
+} demoActor141AddChild_StructSource;
+typedef struct demoActor141AddChild_StructGlobal {
     u8 pad0[0x984];
-    func_801D0DFC_StructSource *unk984;
-} func_801D0DFC_StructGlobal;
-extern func_801D0DFC_StructGlobal D_80171CF0;
+    demoActor141AddChild_StructSource *unk984;
+} demoActor141AddChild_StructGlobal;
+extern demoActor141AddChild_StructGlobal D_80171CF0;
 extern u8 D_801DB08C[];
-extern func_801D0DFC_StructObj *D_801DB09C;
-extern func_801D0DFC_StructObj *dobjCreateChild(void *, s32, void *);
-#define func_801D0F74 func_801D0F74__decl82
-extern void func_801D0F74(void *, void *);
+extern demoActor141AddChild_StructObj *D_801DB09C;
+extern demoActor141AddChild_StructObj *dobjCreateChild(void *, s32, void *);
+#define demoActor141Main demoActor141Main__decl82
+extern void demoActor141Main(void *, void *);
 extern u8 D_801D0DFC[];
 
-void func_801D0DFC(func_801D0DFC_StructObj *arg0, func_801D0DFC_StructObj *arg1) {
-    func_801D0DFC_StructData *temp_a0;
-    func_801D0DFC_StructObj *temp_v0;
+void demoActor141AddChild(demoActor141AddChild_StructObj *arg0, demoActor141AddChild_StructObj *arg1) {
+    demoActor141AddChild_StructData *temp_a0;
+    demoActor141AddChild_StructObj *temp_v0;
 
     if (arg0->unk24 != 0) {
         if (D_801DB0A0 != 0) {
@@ -109,30 +109,30 @@ void func_801D0DFC(func_801D0DFC_StructObj *arg0, func_801D0DFC_StructObj *arg1)
             D_801DB09C = NULL;
             D_801DB0A4 = 0;
         }
-        gobjSetMidProc(arg0, func_801D0F74);
+        gobjSetMidProc(arg0, demoActor141Main);
         return;
     }
     gobjSetMidProc(arg0, D_801D0DFC);
 }
-#undef func_801D0F74
+#undef demoActor141Main
 
-#define D_8008DA88 D_8008DA88__func_801D0F74
-#define D_801BC025 D_801BC025__func_801D0F74
-#define D_801D0F74 D_801D0F74__func_801D0F74
-#define D_801DB09C D_801DB09C__func_801D0F74
-#define D_801E1338 D_801E1338__func_801D0F74
-#define D_801E1348 D_801E1348__func_801D0F74
-#define gobjCollectDobjs gobjCollectDobjs__func_801D0F74
-#define func_80010550 func_80010550__func_801D0F74
-#define func_80011140 func_80011140__func_801D0F74
-#define func_8013A28C func_8013A28C__func_801D0F74
-#define func_801CC540 func_801CC540__func_801D0F74
-#define func_801CC6F4 func_801CC6F4__func_801D0F74
-#define func_801D0DFC_StructData func_801D0DFC_StructData__func_801D0F74
-#define func_801D0DFC_StructObj func_801D0DFC_StructObj__func_801D0F74
-#define func_801D1220_Struct func_801D1220_Struct__func_801D0F74
-#define func_801D12B8 func_801D12B8__func_801D0F74
-typedef struct func_801D0DFC_StructData {
+#define D_8008DA88 D_8008DA88__demoActor141Main
+#define D_801BC025 D_801BC025__demoActor141Main
+#define D_801D0F74 D_801D0F74__demoActor141Main
+#define D_801DB09C D_801DB09C__demoActor141Main
+#define D_801E1338 D_801E1338__demoActor141Main
+#define D_801E1348 D_801E1348__demoActor141Main
+#define gobjCollectDobjs gobjCollectDobjs__demoActor141Main
+#define func_80010550 func_80010550__demoActor141Main
+#define func_80011140 func_80011140__demoActor141Main
+#define func_8013A28C func_8013A28C__demoActor141Main
+#define demoActorsWaiting demoActorsWaiting__demoActor141Main
+#define demoBlinkStep demoBlinkStep__demoActor141Main
+#define demoActor141AddChild_StructData demoActor141AddChild_StructData__demoActor141Main
+#define demoActor141AddChild_StructObj demoActor141AddChild_StructObj__demoActor141Main
+#define demoActor141IsMotion_Struct demoActor141IsMotion_Struct__demoActor141Main
+#define demoActor141TalkAnimStep demoActor141TalkAnimStep__demoActor141Main
+typedef struct demoActor141AddChild_StructData {
     u16 unk0;
     u8 pad2[2];
     f32 unk4, unk8, unkC;
@@ -143,88 +143,88 @@ typedef struct func_801D0DFC_StructData {
     s32 unk24;
     s32 unk28;
     u16 unk2C;
-} func_801D0DFC_StructData;
-typedef struct func_801D0DFC_StructObj {
+} demoActor141AddChild_StructData;
+typedef struct demoActor141AddChild_StructObj {
     u8 pad0[0x22];
     s8 unk22;
     u8 pad23;
     s32 unk24;
     u8 pad28[4];
-    func_801D0DFC_StructData *unk2C;
+    demoActor141AddChild_StructData *unk2C;
     s32 unk30;
-} func_801D0DFC_StructObj;
-extern func_801D0DFC_StructObj *D_801DB09C;
+} demoActor141AddChild_StructObj;
+extern demoActor141AddChild_StructObj *D_801DB09C;
 extern u8 D_801E1338;
-struct func_801D1220_Struct {
+struct demoActor141IsMotion_Struct {
     s32 unk0;
     u16 unk4;
 };
-extern struct func_801D1220_Struct D_801E1348;
-void func_801D12B8(void *arg0);
+extern struct demoActor141IsMotion_Struct D_801E1348;
+void demoActor141TalkAnimStep(void *arg0);
 
 
-struct func_801D0F74_StructA {
+struct demoActor141Main_StructA {
     s32 a;
     s32 b;
     s32 c;
 };
 
-struct func_801D0F74_StructB {
+struct demoActor141Main_StructB {
     f32 a;
     f32 b;
     f32 c;
 };
 
-struct func_801D0F74_StructQ {
+struct demoActor141Main_StructQ {
     u8 pad[0x76];
     u8 u76;
 };
 
-struct func_801D0F74_StructT {
+struct demoActor141Main_StructT {
     u8 pad[0x5C];
-    struct func_801D0F74_StructQ *u5C;
+    struct demoActor141Main_StructQ *u5C;
 };
 
-struct func_801D0F74_StructY {
+struct demoActor141Main_StructY {
     u8 pad[0x5C];
-    struct func_801D0F74_StructA u5C;
+    struct demoActor141Main_StructA u5C;
 };
 
-struct func_801D0F74_StructX {
+struct demoActor141Main_StructX {
     u8 pad[0x2C];
-    struct func_801D0F74_StructY *u2C;
+    struct demoActor141Main_StructY *u2C;
 };
 
-struct func_801D0F74_StructR {
+struct demoActor141Main_StructR {
     u8 pad[4];
-    struct func_801D0F74_StructX *u4;
+    struct demoActor141Main_StructX *u4;
 };
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_801CC540();
+extern s32 demoActorsWaiting();
 extern s32 func_80010550(void *, void *);
-extern s32 func_80011140(void *, void *, struct func_801D0F74_StructB, u32);
-extern void func_8013A28C(void *, struct func_801D0F74_StructA);
-extern void func_801CC6F4(s32);
+extern s32 func_80011140(void *, void *, struct demoActor141Main_StructB, u32);
+extern void func_8013A28C(void *, struct demoActor141Main_StructA);
+extern void demoBlinkStep(s32);
 extern u8 D_8008DA88[];
 extern u8 D_801BC025[];
 extern u8 D_801D0F74[];
 
-void func_801D0F74(struct func_801D0F74_StructT *arg0, struct func_801D0F74_StructR *arg1) {
-    struct func_801D0F74_StructB *p;
-    struct func_801D0F74_StructQ *q;
+void demoActor141Main(struct demoActor141Main_StructT *arg0, struct demoActor141Main_StructR *arg1) {
+    struct demoActor141Main_StructB *p;
+    struct demoActor141Main_StructQ *q;
 
-    if (func_801CC540() != 0) {
+    if (demoActorsWaiting() != 0) {
         gobjSetMidProc(arg0, D_801D0F74);
         return;
     }
     if (D_801DB084 != 0) {
         gobjCollectDobjs((s32)arg0);
-        func_8013A28C(D_8008DA88, *(struct func_801D0F74_StructA *)D_801DB084);
+        func_8013A28C(D_8008DA88, *(struct demoActor141Main_StructA *)D_801DB084);
         q = arg0->u5C;
         q->u76 = 1;
         D_801DB084 = 0;
     }
-    p = (struct func_801D0F74_StructB *)D_801DB088;
+    p = (struct demoActor141Main_StructB *)D_801DB088;
     if (p != 0) {
         if (func_80011140(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
             D_801DB088 = 0;
@@ -235,16 +235,16 @@ void func_801D0F74(struct func_801D0F74_StructT *arg0, struct func_801D0F74_Stru
         } else {
             D_801DB0A8 = 0;
         }
-        *(struct func_801D0F74_StructA *)&D_801E1348 = *(struct func_801D0F74_StructA *)&arg1->u4->u2C->u5C;
-        *(struct func_801D0F74_StructA *)&D_801E1338 = *(struct func_801D0F74_StructA *)&D_801BC025[3];
+        *(struct demoActor141Main_StructA *)&D_801E1348 = *(struct demoActor141Main_StructA *)&arg1->u4->u2C->u5C;
+        *(struct demoActor141Main_StructA *)&D_801E1338 = *(struct demoActor141Main_StructA *)&D_801BC025[3];
     }
     if (D_801DB0A0 != 0) {
         D_801DB09C->unk22 = D_801DB0A4;
     }
     if (D_801E1334 != 0) {
-        func_801D12B8(arg0);
+        demoActor141TalkAnimStep(arg0);
     }
-    func_801CC6F4(D_801DB0B0);
+    demoBlinkStep(D_801DB0B0);
 }
 #undef D_8008DA88
 #undef D_801BC025
@@ -256,34 +256,34 @@ void func_801D0F74(struct func_801D0F74_StructT *arg0, struct func_801D0F74_Stru
 #undef func_80010550
 #undef func_80011140
 #undef func_8013A28C
-#undef func_801CC540
-#undef func_801CC6F4
-#undef func_801D0DFC_StructData
-#undef func_801D0DFC_StructObj
-#undef func_801D1220_Struct
-#undef func_801D12B8
+#undef demoActorsWaiting
+#undef demoBlinkStep
+#undef demoActor141AddChild_StructData
+#undef demoActor141AddChild_StructObj
+#undef demoActor141IsMotion_Struct
+#undef demoActor141TalkAnimStep
 
 
 
-void func_801D11AC(s32 arg0) {
+void demoActor141SetChild(s32 arg0) {
     D_801DB0A0 = arg0;
 }
 
 
 
-void func_801D11B8(s32 arg0) {
+void demoActor141SetChildVisible(s32 arg0) {
     D_801DB0A4 = arg0;
 }
 
 
 
-s32 func_801D11C4(void) {
+s32 demoActor141IsBlending(void) {
     return D_801DB088 != 0;
 }
 
 
 
-s32 func_801D11D4(void) {
+s32 demoActor141MotionDone(void) {
     if (D_801DB088 != 0) {
         return 0;
     }
@@ -295,39 +295,39 @@ s32 func_801D11D4(void) {
 
 extern u8 D_801E1338;
 
-u8 *func_801D1214(void) {
+u8 *demoActor141GetMotionVec(void) {
     return &D_801E1338;
 }
 
 
-struct func_801D1220_Struct {
+struct demoActor141IsMotion_Struct {
     s32 unk0;
     u16 unk4;
 };
 
-extern struct func_801D1220_Struct D_801E1348;
+extern struct demoActor141IsMotion_Struct D_801E1348;
 
-s32 func_801D1220(s32 arg0, u16 arg1) {
+s32 demoActor141IsMotion(s32 arg0, u16 arg1) {
     if (arg0 != D_801E1348.unk0) {
         return 0;
     }
     return D_801E1348.unk4 == arg1;
 }
 
-#define D_801DB0AC D_801DB0AC__func_801D1258
-#define D_801E1360 D_801E1360__func_801D1258
-#define func_801C0B2C func_801C0B2C__func_801D1258
-extern u64 func_801C0B2C();
+#define D_801DB0AC D_801DB0AC__demoActor141TalkAnim
+#define D_801E1360 D_801E1360__demoActor141TalkAnim
+#define demoTimeGetMicros demoTimeGetMicros__demoActor141TalkAnim
+extern u64 demoTimeGetMicros();
 extern s32 D_801DB0AC;
-u8 func_801D12B8_bss_prefix[8];
+u8 demoActor141TalkAnimStep_bss_prefix[8];
 s64 D_801E1358;
 extern s32 D_801E1360;
 
-void func_801D1258(s32 arg0) {
+void demoActor141TalkAnim(s32 arg0) {
     D_801E1334 = arg0;
     if (D_801E1334 != 0) {
         D_801DB0AC = 0;
-        D_801E1358 = func_801C0B2C();
+        D_801E1358 = demoTimeGetMicros();
         D_801E1360 = 0;
         return;
     }
@@ -335,50 +335,50 @@ void func_801D1258(s32 arg0) {
 }
 #undef D_801DB0AC
 #undef D_801E1360
-#undef func_801C0B2C
+#undef demoTimeGetMicros
 
 
 
 
-#define D_801DB0B4 D_801DB0B4__func_801D12B8
-#define D_801DD4A0 D_801DD4A0__func_801D12B8
-#define D_801E1360 D_801E1360__func_801D12B8
-#define func_80034C24 func_80034C24__func_801D12B8
-#define func_801C0B2C func_801C0B2C__func_801D12B8
-u8 func_801D12B8_bss_prefix[8];
+#define D_801DB0B4 D_801DB0B4__demoActor141TalkAnimStep
+#define D_801DD4A0 D_801DD4A0__demoActor141TalkAnimStep
+#define D_801E1360 D_801E1360__demoActor141TalkAnimStep
+#define func_80034C24 func_80034C24__demoActor141TalkAnimStep
+#define demoTimeGetMicros demoTimeGetMicros__demoActor141TalkAnimStep
+u8 demoActor141TalkAnimStep_bss_prefix[8];
 
 
-typedef struct func_801D12B8_Struct { f32 unk0; s32 unk4; } func_801D12B8_Struct;
-extern func_801D12B8_Struct D_801DB0B4[];
+typedef struct demoActor141TalkAnimStep_Struct { f32 unk0; s32 unk4; } demoActor141TalkAnimStep_Struct;
+extern demoActor141TalkAnimStep_Struct D_801DB0B4[];
 s64 D_801E1358;
 extern u32 D_801E1360;
 extern f64 D_801DD4A0;
-extern u64 func_801C0B2C(void);
+extern u64 demoTimeGetMicros(void);
 extern f64 func_80034C24(u64);
 
 #undef D_801DB0B4
 #undef D_801E1360
 #undef func_80034C24
-#undef func_801C0B2C
-#define D_801DB0B4 D_801DB0B4__func_801D12B8_54c896f5
-#define D_801E1360 D_801E1360__func_801D12B8_54c896f5
-#define func_80034C24 func_80034C24__func_801D12B8_54c896f5
-#define func_801C0B2C func_801C0B2C__func_801D12B8_54c896f5
-#define func_801D12B8_Struct func_801D12B8_Struct__func_801D12B8_54c896f5
-u8 func_801D12B8_bss_prefix[8];
+#undef demoTimeGetMicros
+#define D_801DB0B4 D_801DB0B4__demoActor141TalkAnimStep_54c896f5
+#define D_801E1360 D_801E1360__demoActor141TalkAnimStep_54c896f5
+#define func_80034C24 func_80034C24__demoActor141TalkAnimStep_54c896f5
+#define demoTimeGetMicros demoTimeGetMicros__demoActor141TalkAnimStep_54c896f5
+#define demoActor141TalkAnimStep_Struct demoActor141TalkAnimStep_Struct__demoActor141TalkAnimStep_54c896f5
+u8 demoActor141TalkAnimStep_bss_prefix[8];
 
 
-typedef struct func_801D12B8_Struct { f32 unk0; s32 unk4; } func_801D12B8_Struct;
-extern func_801D12B8_Struct D_801DB0B4[];
+typedef struct demoActor141TalkAnimStep_Struct { f32 unk0; s32 unk4; } demoActor141TalkAnimStep_Struct;
+extern demoActor141TalkAnimStep_Struct D_801DB0B4[];
 s64 D_801E1358;
 extern u32 D_801E1360;
-extern u64 func_801C0B2C();
+extern u64 demoTimeGetMicros();
 extern f64 func_80034C24();
 
-void func_801D12B8(void *arg0) {
+void demoActor141TalkAnimStep(void *arg0) {
     u64 d;
 
-    d = func_801C0B2C() - D_801E1358;
+    d = demoTimeGetMicros() - D_801E1358;
     if (D_801DB0B4[D_801E1360].unk0 <= func_80034C24(d) / (1e+06)) {
         if (D_801DB0B4[D_801E1360].unk4 == 0) goto c0;
         if (D_801DB0B4[D_801E1360].unk4 == 1) goto c1;
@@ -395,7 +395,7 @@ void func_801D12B8(void *arg0) {
     end:
         D_801E1360++;
         if (D_801E1360 >= 0xF) {
-            D_801E1358 = func_801C0B2C(D_801E1360);
+            D_801E1358 = demoTimeGetMicros(D_801E1360);
         }
         D_801E1360 %= 15;
     }
@@ -403,21 +403,21 @@ void func_801D12B8(void *arg0) {
 #undef D_801DB0B4
 #undef D_801E1360
 #undef func_80034C24
-#undef func_801C0B2C
-#undef func_801D12B8_Struct
-#define D_801DB0B4 D_801DB0B4__func_801D12B8
-#define D_801E1360 D_801E1360__func_801D12B8
-#define func_80034C24 func_80034C24__func_801D12B8
-#define func_801C0B2C func_801C0B2C__func_801D12B8
+#undef demoTimeGetMicros
+#undef demoActor141TalkAnimStep_Struct
+#define D_801DB0B4 D_801DB0B4__demoActor141TalkAnimStep
+#define D_801E1360 D_801E1360__demoActor141TalkAnimStep
+#define func_80034C24 func_80034C24__demoActor141TalkAnimStep
+#define demoTimeGetMicros demoTimeGetMicros__demoActor141TalkAnimStep
 #undef D_801DB0B4
 #undef D_801DD4A0
 #undef D_801E1360
 #undef func_80034C24
-#undef func_801C0B2C
+#undef demoTimeGetMicros
 
 /* Readonly constants retained after the last ASM donor became C. */
 
 /* Readonly diagnostics, formerly D_801DD480.s. */
 const u8 D_801DD480[0x20] =
     "Now passing InitDemoPolaBag.\n\000\000";
-/* hh-owned-pool func_801D12B8 801DD4A0 801DD4A8 */
+/* hh-owned-pool demoActor141TalkAnimStep 801DD4A0 801DD4A8 */

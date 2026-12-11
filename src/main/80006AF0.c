@@ -6,49 +6,49 @@ const u8 D_8004C460[0x44] =
     "\305\366\244\277\244\352\244\362\270\253\244\313\271\324\244\255\244\336\244\2712p->1p\n\000"
     "\305\366\244\277\244\303\244\277\n\000\000";
 
-#define D_8005D050 D_8005D050__func_80006AF0
-#define D_80062D20 D_80062D20__func_80006AF0
-#define D_800892B0 D_800892B0__func_80006AF0
-#define D_801BC03C D_801BC03C__func_80006AF0
-#define D_801BC31A D_801BC31A__func_80006AF0
-#define D_801BC3D8 D_801BC3D8__func_80006AF0
-#define D_801BC6B6 D_801BC6B6__func_80006AF0
-#define Inner Inner__func_80006AF0
-#define Mid Mid__func_80006AF0
-#define Obj Obj__func_80006AF0
-#define St St__func_80006AF0
-#define func_80006AB4 func_80006AB4__func_80006AF0
-#define func_80006F8C func_80006F8C__func_80006AF0
-#define func_80006F8C_Struct func_80006F8C_Struct__func_80006AF0
-#define func_80006F8C_StructB func_80006F8C_StructB__func_80006AF0
-#define func_80006F8C_StructE func_80006F8C_StructE__func_80006AF0
-#define func_80007328 func_80007328__func_80006AF0
-#define func_80007328_StructData func_80007328_StructData__func_80006AF0
-#define func_80007328_StructObject func_80007328_StructObject__func_80006AF0
-#define func_80007328_StructVec func_80007328_StructVec__func_80006AF0
-#define func_8000736C func_8000736C__func_80006AF0
-#define func_8000736C_Struct2 func_8000736C_Struct2__func_80006AF0
-#define func_8000736C_Struct3 func_8000736C_Struct3__func_80006AF0
-#define func_8000736C_Struct4 func_8000736C_Struct4__func_80006AF0
-#define func_800073AC func_800073AC__func_80006AF0
-struct func_80006F8C_StructB {
+#define D_8005D050 D_8005D050__hitCheckAll
+#define D_80062D20 D_80062D20__hitCheckAll
+#define D_800892B0 D_800892B0__hitCheckAll
+#define D_801BC03C D_801BC03C__hitCheckAll
+#define D_801BC31A D_801BC31A__hitCheckAll
+#define D_801BC3D8 D_801BC3D8__hitCheckAll
+#define D_801BC6B6 D_801BC6B6__hitCheckAll
+#define Inner Inner__hitCheckAll
+#define Mid Mid__hitCheckAll
+#define Obj Obj__hitCheckAll
+#define St St__hitCheckAll
+#define dobjIsShown dobjIsShown__hitCheckAll
+#define hitCollectNodes hitCollectNodes__hitCheckAll
+#define hitCollectNodes_Struct hitCollectNodes_Struct__hitCheckAll
+#define hitCollectNodes_StructB hitCollectNodes_StructB__hitCheckAll
+#define hitCollectNodes_StructE hitCollectNodes_StructE__hitCheckAll
+#define hitSweepToNextNode hitSweepToNextNode__hitCheckAll
+#define hitSweepToNextNode_StructData hitSweepToNextNode_StructData__hitCheckAll
+#define hitSweepToNextNode_StructObject hitSweepToNextNode_StructObject__hitCheckAll
+#define hitSweepToNextNode_StructVec hitSweepToNextNode_StructVec__hitCheckAll
+#define hitSweepToNdataA4 hitSweepToNdataA4__hitCheckAll
+#define hitSweepToNdataA4_Struct2 hitSweepToNdataA4_Struct2__hitCheckAll
+#define hitSweepToNdataA4_Struct3 hitSweepToNdataA4_Struct3__hitCheckAll
+#define hitSweepToNdataA4_Struct4 hitSweepToNdataA4_Struct4__hitCheckAll
+#define hitTestPair hitTestPair__hitCheckAll
+struct hitCollectNodes_StructB {
     u8 pad[0x6C];
     u16 unk6C;
 };
-struct func_80006F8C_Struct {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_Struct {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad4[4];
-    struct func_80006F8C_Struct *unk8;
+    struct hitCollectNodes_Struct *unk8;
     u8 padC[0x1C];
     u16 unk28;
     u16 unk2A;
-    struct func_80006F8C_StructB *unk2C;
+    struct hitCollectNodes_StructB *unk2C;
 };
-struct func_80006F8C_StructE {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_StructE {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad[0x80];
 };
-extern struct func_80006F8C_StructE D_8005D050[][60];
+extern struct hitCollectNodes_StructE D_8005D050[][60];
 extern u8 D_80062D20[];
 typedef struct {
     u8 pad0[0x68];
@@ -76,40 +76,40 @@ typedef struct {
     u8 pad2E9[3];
     f32 f2EC;
 } St;
-extern s32 func_80006AB4(void *);
-void func_80006F8C(u16 arg0, struct func_80006F8C_Struct *arg1);
-struct func_80007328_StructVec {
+extern s32 dobjIsShown(void *);
+void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1);
+struct hitSweepToNextNode_StructVec {
     s32 x;
     s32 y;
     s32 z;
 };
-struct func_80007328_StructData {
+struct hitSweepToNextNode_StructData {
     u8 pad[0x98];
-    struct func_80007328_StructVec vec;
+    struct hitSweepToNextNode_StructVec vec;
 };
-struct func_80007328_StructObject {
+struct hitSweepToNextNode_StructObject {
     u8 pad[0x2C];
-    struct func_80007328_StructData *data;
+    struct hitSweepToNextNode_StructData *data;
 };
-void func_80007328(s32 arg0, struct func_80007328_StructObject **arg1);
-struct func_8000736C_Struct4 {
+void hitSweepToNextNode(s32 arg0, struct hitSweepToNextNode_StructObject **arg1);
+struct hitSweepToNdataA4_Struct4 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_8000736C_Struct2 {
+struct hitSweepToNdataA4_Struct2 {
     u8 pad0[0xA4];
-    struct func_8000736C_Struct4 unkA4;
+    struct hitSweepToNdataA4_Struct4 unkA4;
 };
-struct func_8000736C_Struct3 {
+struct hitSweepToNdataA4_Struct3 {
     u8 pad0[0x2C];
-    struct func_8000736C_Struct2 *unk2C;
+    struct hitSweepToNdataA4_Struct2 *unk2C;
 };
-void func_8000736C(struct func_8000736C_Struct3 **arg0);
-void func_800073AC(Obj *a, Obj *b, St *c);
+void hitSweepToNdataA4(struct hitSweepToNdataA4_Struct3 **arg0);
+void hitTestPair(Obj *a, Obj *b, St *c);
 
 
-struct func_80006AF0_StructData {
+struct hitCheckAll_StructData {
     u8 pad0[4];
     f32 x;
     f32 y;
@@ -127,17 +127,17 @@ struct func_80006AF0_StructData {
     f32 z2;
 };
 
-struct func_80006AF0_StructNode {
-    struct func_80006AF0_StructNode *next;
+struct hitCheckAll_StructNode {
+    struct hitCheckAll_StructNode *next;
     u8 pad4[0x20];
     u32 state;
     u16 mask;
     u16 type;
-    struct func_80006AF0_StructData *data;
+    struct hitCheckAll_StructData *data;
 };
 
-struct func_80006AF0_StructEntry {
-    struct func_80006AF0_StructNode *object;
+struct hitCheckAll_StructEntry {
+    struct hitCheckAll_StructNode *object;
     f32 x;
     f32 y;
     f32 z;
@@ -146,29 +146,29 @@ struct func_80006AF0_StructEntry {
     u8 pad81[3];
 };
 
-struct func_80006AF0_StructRoot {
+struct hitCheckAll_StructRoot {
     u8 pad[0x17C];
-    struct func_80006AF0_StructNode *first;
+    struct hitCheckAll_StructNode *first;
 };
 
-extern struct func_80006AF0_StructRoot D_800892B0[];
+extern struct hitCheckAll_StructRoot D_800892B0[];
 extern u8 D_801BC31A;
 extern u8 D_801BC6B6;
 extern St D_801BC03C[];
 extern St D_801BC3D8[];
 
-void func_80006AF0(void) {
+void hitCheckAll(void) {
     u16 i;
     u16 j;
     u32 pad12, pad13;
     u16 group;
     u16 item;
     u16 mask;
-    struct func_80006AF0_StructNode *node;
-    struct func_80006AF0_StructNode *object;
-    struct func_80006AF0_StructData *data;
-    struct func_80006AF0_StructEntry *entry;
-    struct func_80006AF0_StructEntry *other;
+    struct hitCheckAll_StructNode *node;
+    struct hitCheckAll_StructNode *object;
+    struct hitCheckAll_StructData *data;
+    struct hitCheckAll_StructEntry *entry;
+    struct hitCheckAll_StructEntry *other;
     St *state;
     u32 pad0, pad1, pad2, pad3, pad4, pad5;
     u32 pad6, pad7, pad8, pad9, pad10, pad11;
@@ -181,8 +181,8 @@ void func_80006AF0(void) {
         for (i = 0; i < 16; i++, mask >>= 1) {
             node = D_800892B0->first;
             while (node != NULL && node->state >= 0xFFFFFFFEU) {
-                if (node->type < 6 && (node->mask & mask) && func_80006AB4(node) != 0) {
-                    func_80006F8C(mask, (struct func_80006F8C_Struct *)node);
+                if (node->type < 6 && (node->mask & mask) && dobjIsShown(node) != 0) {
+                    hitCollectNodes(mask, (struct hitCollectNodes_Struct *)node);
                     break;
                 }
                 node = node->next;
@@ -190,7 +190,7 @@ void func_80006AF0(void) {
         }
         for (i = 0; i < 3; i++) {
             for (j = 0; j < D_80062D20[i]; j++) {
-                entry = (struct func_80006AF0_StructEntry *)&D_8005D050[i][j];
+                entry = (struct hitCheckAll_StructEntry *)&D_8005D050[i][j];
                 object = entry->object;
                 data = object->data;
                 if (data->flags & 0x300) {
@@ -203,11 +203,11 @@ void func_80006AF0(void) {
                         data = object->data;
                         break;
                     case 0x20:
-                        func_80007328((s32)entry, (struct func_80007328_StructObject **)&D_8005D050[i][j + 1]);
+                        hitSweepToNextNode((s32)entry, (struct hitSweepToNextNode_StructObject **)&D_8005D050[i][j + 1]);
                         data = entry->object->data;
                         break;
                     case 0xA0:
-                        func_8000736C((struct func_8000736C_Struct3 **)entry);
+                        hitSweepToNdataA4((struct hitSweepToNdataA4_Struct3 **)entry);
                         data = entry->object->data;
                         break;
                     case 0x10:
@@ -248,14 +248,14 @@ void func_80006AF0(void) {
                 if (D_801BC6B6 != 0) {
 process_group:
                     for (item = 0; item < D_80062D20[group]; item++) {
-                        entry = (struct func_80006AF0_StructEntry *)&D_8005D050[group][item];
+                        entry = (struct hitCheckAll_StructEntry *)&D_8005D050[group][item];
                         if (entry->object->data->flags & 0x200) {
                             for (i = 0; i < 3; i++) {
                                 if (i != group) {
                                     for (j = 0; j < D_80062D20[i]; j++) {
-                                        other = (struct func_80006AF0_StructEntry *)&D_8005D050[i][j];
+                                        other = (struct hitCheckAll_StructEntry *)&D_8005D050[i][j];
                                         if (other->object->data->flags & 0x100) {
-                                            func_800073AC((Obj *)entry, (Obj *)other, state);
+                                            hitTestPair((Obj *)entry, (Obj *)other, state);
                                         }
                                     }
                                 }
@@ -278,104 +278,104 @@ process_group:
 #undef Mid
 #undef Obj
 #undef St
-#undef func_80006AB4
-#undef func_80006F8C
-#undef func_80006F8C_Struct
-#undef func_80006F8C_StructB
-#undef func_80006F8C_StructE
-#undef func_80007328
-#undef func_80007328_StructData
-#undef func_80007328_StructObject
-#undef func_80007328_StructVec
-#undef func_8000736C
-#undef func_8000736C_Struct2
-#undef func_8000736C_Struct3
-#undef func_8000736C_Struct4
-#undef func_800073AC
+#undef dobjIsShown
+#undef hitCollectNodes
+#undef hitCollectNodes_Struct
+#undef hitCollectNodes_StructB
+#undef hitCollectNodes_StructE
+#undef hitSweepToNextNode
+#undef hitSweepToNextNode_StructData
+#undef hitSweepToNextNode_StructObject
+#undef hitSweepToNextNode_StructVec
+#undef hitSweepToNdataA4
+#undef hitSweepToNdataA4_Struct2
+#undef hitSweepToNdataA4_Struct3
+#undef hitSweepToNdataA4_Struct4
+#undef hitTestPair
 
 
-struct func_80006F8C_StructB {
+struct hitCollectNodes_StructB {
     u8 pad[0x6C];
     u16 unk6C;
 };
-struct func_80006F8C_Struct {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_Struct {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad4[4];
-    struct func_80006F8C_Struct *unk8;
+    struct hitCollectNodes_Struct *unk8;
     u8 padC[0x1C];
     u16 unk28;
     u16 unk2A;
-    struct func_80006F8C_StructB *unk2C;
+    struct hitCollectNodes_StructB *unk2C;
 };
-extern s32 func_80006AB4(void *);
-struct func_80006F8C_StructE {
-    struct func_80006F8C_Struct *unk0;
+extern s32 dobjIsShown(void *);
+struct hitCollectNodes_StructE {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad[0x80];
 };
-extern struct func_80006F8C_StructE D_8005D050[][60];
+extern struct hitCollectNodes_StructE D_8005D050[][60];
 extern u8 D_80062D20[];
-extern struct func_80006F8C_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *D_8008D5D8[];
 
-#define D_8005D050 D_8005D050__func_80006F8C
-#define D_8008D5D8 D_8008D5D8__func_80006F8C
-#define func_80006F8C_Struct func_80006F8C_Struct__func_80006F8C
-#define func_80006F8C_StructB func_80006F8C_StructB__func_80006F8C
-#define func_80006F8C_StructE func_80006F8C_StructE__func_80006F8C
+#define D_8005D050 D_8005D050__hitCollectNodes
+#define D_8008D5D8 D_8008D5D8__hitCollectNodes
+#define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes
+#define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes
+#define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes
 
-struct func_80006F8C_StructB {
+struct hitCollectNodes_StructB {
     u8 pad[0x6C];
     u16 unk6C;
 };
-struct func_80006F8C_Struct {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_Struct {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad4[4];
-    struct func_80006F8C_Struct *unk8;
+    struct hitCollectNodes_Struct *unk8;
     u8 padC[0x1C];
     u16 unk28;
     u16 unk2A;
-    struct func_80006F8C_StructB *unk2C;
+    struct hitCollectNodes_StructB *unk2C;
 };
-struct func_80006F8C_StructE {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_StructE {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad[0x80];
 };
-extern struct func_80006F8C_StructE D_8005D050[][60];
-extern struct func_80006F8C_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_StructE D_8005D050[][60];
+extern struct hitCollectNodes_Struct *D_8008D5D8[];
 
 #undef D_8005D050
 #undef D_8008D5D8
-#undef func_80006F8C_Struct
-#undef func_80006F8C_StructB
-#undef func_80006F8C_StructE
-#define D_8005D050 D_8005D050__func_80006F8C_af3f4e52
-#define D_8008D5D8 D_8008D5D8__func_80006F8C_af3f4e52
-#define func_80006F8C_Struct func_80006F8C_Struct__func_80006F8C_af3f4e52
-#define func_80006F8C_StructB func_80006F8C_StructB__func_80006F8C_af3f4e52
-#define func_80006F8C_StructE func_80006F8C_StructE__func_80006F8C_af3f4e52
-struct func_80006F8C_StructB {
+#undef hitCollectNodes_Struct
+#undef hitCollectNodes_StructB
+#undef hitCollectNodes_StructE
+#define D_8005D050 D_8005D050__hitCollectNodes_af3f4e52
+#define D_8008D5D8 D_8008D5D8__hitCollectNodes_af3f4e52
+#define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes_af3f4e52
+#define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes_af3f4e52
+#define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes_af3f4e52
+struct hitCollectNodes_StructB {
     u8 pad[0x6C];
     u16 unk6C;
 };
-struct func_80006F8C_Struct {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_Struct {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad4[4];
-    struct func_80006F8C_Struct *unk8;
+    struct hitCollectNodes_Struct *unk8;
     u8 padC[0x1C];
     u16 unk28;
     u16 unk2A;
-    struct func_80006F8C_StructB *unk2C;
+    struct hitCollectNodes_StructB *unk2C;
 };
-struct func_80006F8C_StructE {
-    struct func_80006F8C_Struct *unk0;
+struct hitCollectNodes_StructE {
+    struct hitCollectNodes_Struct *unk0;
     u8 pad[0x80];
 };
-extern struct func_80006F8C_StructE D_8005D050[][60];
+extern struct hitCollectNodes_StructE D_8005D050[][60];
 
 
-extern struct func_80006F8C_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *D_8008D5D8[];
 
-void func_80006F8C(u16 arg0, struct func_80006F8C_Struct *arg1) {
-    struct func_80006F8C_Struct *s1;
+void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
+    struct hitCollectNodes_Struct *s1;
     s32 s2;
     s32 a0;
     s32 v;
@@ -385,7 +385,7 @@ void func_80006F8C(u16 arg0, struct func_80006F8C_Struct *arg1) {
     if (arg1 != NULL) {
         do {
             s1 = arg1->unk0;
-            if ((arg1->unk28 & arg0) && func_80006AB4(arg1) && arg1->unk2A == 6) {
+            if ((arg1->unk28 & arg0) && dobjIsShown(arg1) && arg1->unk2A == 6) {
                 v = arg1->unk2C->unk6C;
                 if (v & 0xF0) {
                     if (v & 2) {
@@ -415,34 +415,34 @@ void func_80006F8C(u16 arg0, struct func_80006F8C_Struct *arg1) {
 }
 #undef D_8005D050
 #undef D_8008D5D8
-#undef func_80006F8C_Struct
-#undef func_80006F8C_StructB
-#undef func_80006F8C_StructE
-#define D_8005D050 D_8005D050__func_80006F8C
-#define D_8008D5D8 D_8008D5D8__func_80006F8C
-#define func_80006F8C_Struct func_80006F8C_Struct__func_80006F8C
-#define func_80006F8C_StructB func_80006F8C_StructB__func_80006F8C
-#define func_80006F8C_StructE func_80006F8C_StructE__func_80006F8C
+#undef hitCollectNodes_Struct
+#undef hitCollectNodes_StructB
+#undef hitCollectNodes_StructE
+#define D_8005D050 D_8005D050__hitCollectNodes
+#define D_8008D5D8 D_8008D5D8__hitCollectNodes
+#define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes
+#define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes
+#define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes
 #undef D_8005D050
 #undef D_8008D5D8
-#undef func_80006F8C_Struct
-#undef func_80006F8C_StructB
-#undef func_80006F8C_StructE
+#undef hitCollectNodes_Struct
+#undef hitCollectNodes_StructB
+#undef hitCollectNodes_StructE
 
 
 
-struct func_80007114_StructData {
+struct hitSweepPoints_StructData {
     u8 pad0[0x70];
     f32 speed;
     u8 pad74[0x24];
     Vec3f pos;
 };
-struct func_80007114_StructObject {
+struct hitSweepPoints_StructObject {
     u8 pad0[0x2C];
-    struct func_80007114_StructData *data;
+    struct hitSweepPoints_StructData *data;
 };
-struct func_80007114_Struct {
-    struct func_80007114_StructObject *object;
+struct hitSweepPoints_Struct {
+    struct hitSweepPoints_StructObject *object;
     Vec3f points[10];
     f32 distance;
     s8 count;
@@ -452,8 +452,8 @@ extern f32 D_800075B4();
 #define arg1 org.x
 #define arg2 org.y
 #define arg3 org.z
-void func_80007114(arg0, org)
-    struct func_80007114_Struct *arg0;
+void hitSweepPoints(arg0, org)
+    struct hitSweepPoints_Struct *arg0;
     Vec3f org;
 {
     Vec3f pos;
@@ -490,75 +490,75 @@ void func_80007114(arg0, org)
 #undef arg3
 
 
-struct func_80007328_StructVec {
+struct hitSweepToNextNode_StructVec {
     s32 x;
     s32 y;
     s32 z;
 };
 
-struct func_80007328_StructData {
+struct hitSweepToNextNode_StructData {
     u8 pad[0x98];
-    struct func_80007328_StructVec vec;
+    struct hitSweepToNextNode_StructVec vec;
 };
 
-struct func_80007328_StructObject {
+struct hitSweepToNextNode_StructObject {
     u8 pad[0x2C];
-    struct func_80007328_StructData *data;
+    struct hitSweepToNextNode_StructData *data;
 };
 
-extern void func_80007114();
+extern void hitSweepPoints();
 
-void func_80007328(s32 arg0, struct func_80007328_StructObject **arg1) {
-    func_80007114(arg0, (*arg1)->data->vec);
+void hitSweepToNextNode(s32 arg0, struct hitSweepToNextNode_StructObject **arg1) {
+    hitSweepPoints(arg0, (*arg1)->data->vec);
 }
 
 
-struct func_8000736C_Struct4 {
+struct hitSweepToNdataA4_Struct4 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
 
-struct func_8000736C_Struct2 {
+struct hitSweepToNdataA4_Struct2 {
     u8 pad0[0xA4];
-    struct func_8000736C_Struct4 unkA4;
+    struct hitSweepToNdataA4_Struct4 unkA4;
 };
 
-struct func_8000736C_Struct3 {
+struct hitSweepToNdataA4_Struct3 {
     u8 pad0[0x2C];
-    struct func_8000736C_Struct2 *unk2C;
+    struct hitSweepToNdataA4_Struct2 *unk2C;
 };
 
 
-#define func_80007114 func_80007114__func_8000736C
-#define func_8000736C_Struct2 func_8000736C_Struct2__func_8000736C
-#define func_8000736C_Struct3 func_8000736C_Struct3__func_8000736C
-#define func_8000736C_Struct4 func_8000736C_Struct4__func_8000736C
-struct func_8000736C_Struct4 {
+#define hitSweepPoints hitSweepPoints__hitSweepToNdataA4
+#define hitSweepToNdataA4_Struct2 hitSweepToNdataA4_Struct2__hitSweepToNdataA4
+#define hitSweepToNdataA4_Struct3 hitSweepToNdataA4_Struct3__hitSweepToNdataA4
+#define hitSweepToNdataA4_Struct4 hitSweepToNdataA4_Struct4__hitSweepToNdataA4
+struct hitSweepToNdataA4_Struct4 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_8000736C_Struct2 {
+struct hitSweepToNdataA4_Struct2 {
     u8 pad0[0xA4];
-    struct func_8000736C_Struct4 unkA4;
+    struct hitSweepToNdataA4_Struct4 unkA4;
 };
-struct func_8000736C_Struct3 {
+struct hitSweepToNdataA4_Struct3 {
     u8 pad0[0x2C];
-    struct func_8000736C_Struct2 *unk2C;
+    struct hitSweepToNdataA4_Struct2 *unk2C;
 };
-extern void func_80007114();
+extern void hitSweepPoints();
 
-void func_8000736C(struct func_8000736C_Struct3 **arg0)
+void hitSweepToNdataA4(struct hitSweepToNdataA4_Struct3 **arg0)
 {
-    func_80007114(arg0, (*arg0)->unk2C->unkA4);
+    hitSweepPoints(arg0, (*arg0)->unk2C->unkA4);
 }
-#undef func_80007114
-#undef func_8000736C_Struct2
-#undef func_8000736C_Struct3
-#undef func_8000736C_Struct4
+#undef hitSweepPoints
+#undef hitSweepToNdataA4_Struct2
+#undef hitSweepToNdataA4_Struct3
+#undef hitSweepToNdataA4_Struct4
 
-#define func_800075B4 func_800075B4__func_800073AC
+#define mathVec3Dist mathVec3Dist__hitTestPair
 typedef struct {
     u8 pad0[0x68];
     u8 b68;
@@ -585,14 +585,14 @@ typedef struct {
     u8 pad2E9[3];
     f32 f2EC;
 } St;
-extern f32 func_800075B4();
+extern f32 mathVec3Dist();
 
-void func_800073AC(Obj *a, Obj *b, St *c) {
+void hitTestPair(Obj *a, Obj *b, St *c) {
     f32 lim = a->in->d->f70 * c->f2EC + b->in->d->f70;
     u8 i, j;
     for (i = 0; i < a->n; i++) {
         for (j = 0; j < b->n; j++) {
-            if (func_800075B4(a->pos[i], b->pos[j]) < lim) {
+            if (mathVec3Dist(a->pos[i], b->pos[j]) < lim) {
                 if (c->b2E8 == 0) {
                     c->b2E8 = 1;
                     c->b2DF = 0;
@@ -618,13 +618,13 @@ void func_800073AC(Obj *a, Obj *b, St *c) {
         c->b2DE = 0;
     }
 }
-#undef func_800075B4
+#undef mathVec3Dist
 
 
 extern f32 func_8002FC20(f32, f32);
 
 
-f32 func_800075B4(Vec3f a, Vec3f b) {
+f32 mathVec3Dist(Vec3f a, Vec3f b) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -636,7 +636,7 @@ f32 func_800075B4(Vec3f a, Vec3f b) {
 }
 
 
-struct func_80007618_Struct {
+struct mathRotVecYZ_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -645,7 +645,7 @@ struct func_80007618_Struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 
-void func_80007618(struct func_80007618_Struct *arg0, s16 arg1) {
+void mathRotVecYZ(struct mathRotVecYZ_Struct *arg0, s16 arg1) {
     f32 sp24;
     f32 sp20;
 
@@ -657,13 +657,13 @@ void func_80007618(struct func_80007618_Struct *arg0, s16 arg1) {
 }
 
 
-struct func_800076B0_Struct {
+struct mathRotVecXY_Struct {
     f32 unk0;
     f32 unk4;
 };
 
 
-void func_800076B0(struct func_800076B0_Struct *arg0, s16 arg1) {
+void mathRotVecXY(struct mathRotVecXY_Struct *arg0, s16 arg1) {
     f32 sp24;
     f32 sp20;
 

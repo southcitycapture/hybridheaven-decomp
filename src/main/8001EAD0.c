@@ -77,7 +77,7 @@ const u8 D_8004CF34[0xEC] =
 extern f32 func_8002FC20(f32);
 s16 func_8001EF38(f32 arg0, f32 arg1);
 
-s32 func_8001EBF8(f32 arg0) {
+s32 mathAsinTbl13(f32 arg0) {
     f32 r;
     f64 d;
     f64 t;
@@ -117,7 +117,7 @@ s32 func_8001EBF8(f32 arg0) {
 
 #define ABS(x) (((x) < 0.0f) ? -(x) : (x))
 
-s16 func_8001ED68(f32 arg0) {
+s16 mathAcosTbl13(f32 arg0) {
     f32 b;
     s16 r;
     s16 v;

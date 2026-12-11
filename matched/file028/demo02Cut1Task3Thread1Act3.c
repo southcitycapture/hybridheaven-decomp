@@ -11,15 +11,15 @@ s32 demo02Cut1Task3Thread1Act3(s32 arg0, s32 arg1) {
     }
     return 3;
 case0:
-    func_801C0D04(3, 1);
+    demoTimerStart(3, 1);
     D_802061E8 = 1;
     goto end;
 case1:
-    if (func_801C0DE4(3, 1, 3.0f) != 0) {
-        func_801C0EB0(3, 1);
+    if (demoTimerElapsed(3, 1, 3.0f) != 0) {
+        demoTimerStop(3, 1);
         return 4;
     }
-    ((DObj **)D_8038D8D0)[1]->sdata->rotY = (s16)(s32)((((f32)(func_80034C24(func_801C0F18(3, 1)) / 1000000.0) / 3.0f) * 180.0f * 2048.0f) / 90.0f);
+    ((DObj **)D_8038D8D0)[1]->sdata->rotY = (s16)(s32)((((f32)(func_80034C24(demoTimerGetMicros(3, 1)) / 1000000.0) / 3.0f) * 180.0f * 2048.0f) / 90.0f);
 end:
     return 3;
 }

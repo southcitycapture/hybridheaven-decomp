@@ -95,7 +95,7 @@ typedef struct cam_battle_init2_StructState {
 
 extern f32 D_8002FC20(f32);
 extern s32 func_8022560C(s32);
-extern void func_80233430(s16, f32, f32, s32, s16 *);
+extern void camBattlePickFreeDirection(s16, f32, f32, s32, s16 *);
 extern s32 D_80163A04;
 extern f32 D_801639F4;
 extern f32 D_801639F8;
@@ -231,7 +231,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         } else {
             sp5C = 55.0f;
         }
-        func_80233430(hn[1], sp5C, (((Vec3f *)D_801BBAF8__cam_battle_init2_vec)->x + ((Vec3f *)D_801BBB00__cam_battle_init2_vec)->y) * 0.5 + 8.0, 0, hn);
+        camBattlePickFreeDirection(hn[1], sp5C, (((Vec3f *)D_801BBAF8__cam_battle_init2_vec)->x + ((Vec3f *)D_801BBB00__cam_battle_init2_vec)->y) * 0.5 + 8.0, 0, hn);
         if (D_801636F4 != 0) {
             dh = hn[0] - ANGLE;
             w = WRAP(dh);

@@ -12,7 +12,7 @@ typedef struct demo10Cut0Task0Thread0Act19CameraWait_Struct {
 extern demo10Cut0Task0Thread0Act19CameraWait_Struct D_801E5200;
 extern void D_8038C158(void);
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801C7A74(void *arg0);
+extern void demo10FallSpritesSetParams(void *arg0);
 typedef struct demo10Cut0Task0Thread0Act14Camera_Struct {
     f32 unk0;
     f32 unk4;
@@ -33,7 +33,7 @@ s32 demo10Cut0Task0Thread0Act14Camera(s32 arg0, s32 arg1) {
         ((demo10Cut0Task0Thread0Act14Camera_Struct *)&D_801E5200)->unkC = 2.0f;
         ((demo10Cut0Task0Thread0Act14Camera_Struct *)&D_801E5200)->unk14 = 0.100000001f;
         ((demo10Cut0Task0Thread0Act14Camera_Struct *)&D_801E5200)->unk18 = 0.200000003f;
-        func_801C7A74(&D_801E5200);
+        demo10FallSpritesSetParams(&D_801E5200);
         D_8038C158();
         return 0xF;
     }

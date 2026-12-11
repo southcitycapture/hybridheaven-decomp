@@ -14,9 +14,9 @@ s32 demo02Cut5Task0Thread0Act12Camera(s32 arg0, s32 arg1)
  goto dummy_label_630526; dummy_label_630526: ;
   b = 18.0f;
   c = -37.0f;
-  if (func_8038BEF8(0.0f, 1.0f, -0.8f, 19.4f, (-22.7999992f), -8.0f, 18.6000004f, (-26.7999992f), a, b, c, a, b, c) != 0)
+  if (demoCamMove(0.0f, 1.0f, -0.8f, 19.4f, (-22.7999992f), -8.0f, 18.6000004f, (-26.7999992f), a, b, c, a, b, c) != 0)
   {
-    func_8038BED4();
+    demoCamMoveStart();
     return 0xD;
   }
   return 0xC;

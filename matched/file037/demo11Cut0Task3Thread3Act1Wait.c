@@ -19,7 +19,7 @@ extern f32 D_801E69C4;
 
 s32 demo11Cut0Task3Thread3Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x11EDD81) != 0) {
-        func_801C0D04(3, 3);
+        demoTimerStart(3, 3);
         D_801E69C4 = ((struct demo11Cut0Task3Thread3Act1Wait_Struct3 *) D_8038D8D0)->unkC->unk30->unk8;
         return 2;
     }

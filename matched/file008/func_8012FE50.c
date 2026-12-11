@@ -1,6 +1,6 @@
 #include "common.h"
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 extern u8 D_801BBBF0[];
 typedef struct camShakeUpdate_Struct {

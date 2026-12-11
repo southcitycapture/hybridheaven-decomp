@@ -5,7 +5,7 @@ extern void func_80026300(void *a0, void *a1, s32 a2);
 
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_80029690();
 extern s32 func_80030FF0(void *a0);
 extern void func_800349E0();
@@ -45,7 +45,7 @@ void mainSchedAudioThread(u8 *arg0) {
         }
         *(void **)(arg0 + 0x890) = sp60;
         func_80026B0C(sp60->unk10);
-        func_80026C9C(sp60->unk10);
+        osSpTaskStartGo(sp60->unk10);
         osRecvMesg(arg0 + 0xE8, &sp64, 1);
         *(s32 *)(arg0 + 0x890) = 0;
         if (*(s32 *)(arg0 + 0x894) != 0) {
@@ -54,7 +54,7 @@ void mainSchedAudioThread(u8 *arg0) {
         if (s1 == 1) {
             u8 *task = s3 + 0x10;
             func_80026B0C(task);
-            func_80026C9C(task);
+            osSpTaskStartGo(task);
         } else if (s1 == 2) {
             func_80026300(arg0 + 0xE8, &sp64, 1);
         }

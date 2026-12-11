@@ -16,7 +16,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
 extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
 void D_8038BD88(f32, f32, f32);
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
 void demoCamSetEye(f32, f32, f32);
 
@@ -56,7 +56,7 @@ s32 demo00Cut2Task0Thread0Act4CameraWait(s32 arg0, s32 arg1) {
         return 5;
     }
     if (demoTimeElapsed(0x01A9B860) != 0) {
-        d = func_80034C24(func_801C0B2C());
+        d = func_80034C24(demoTimeGetMicros());
         e = (-0.2);
         t = (f64)(f32)(d / 1000000.0 - 27.9) / 2;
         LEAF->unk30 = t * 3.4000000000000057 + 139.0;

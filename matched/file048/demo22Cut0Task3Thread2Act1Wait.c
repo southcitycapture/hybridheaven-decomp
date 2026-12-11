@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern void func_801C1000(s32, s32);
-s32 func_8038D28C(s32 a);
+extern void demoFrameTimerStart(s32, s32);
+s32 demoSoundPlay(s32 a);
 
 s32 demo22Cut0Task3Thread2Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x557300) != 0) {
-        func_801C1000(3, 2);
-        func_8038D28C(0x207);
+        demoFrameTimerStart(3, 2);
+        demoSoundPlay(0x207);
         return 2;
     }
     return 1;

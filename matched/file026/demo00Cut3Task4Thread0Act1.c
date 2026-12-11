@@ -1,25 +1,25 @@
 #include "context.h"
 
 extern void *gobjCreateChild(void *, s32 *);
-extern void func_801CC530(void);
-extern void func_801CFD28(s32 a);
-extern void func_801CFD34(s32 a);
-extern void func_801D03E0(s32 a);
-extern void func_801D03EC(s32 a);
-extern void func_801D048C(s32 a);
-extern void func_801D0A68(s32 a);
+extern void demoActorsStart(void);
+extern void demoActor11CSetChild(s32 a);
+extern void demoActor11CSetChildVisible(s32 a);
+extern void demoActor57ASetChild(s32 a);
+extern void demoActor57ASetChildVisible(s32 a);
+extern void demoActor57ASetPartSwap(s32 a);
+extern void demoActor57BSetPartSwap(s32 a);
 extern u8 D_801DAFC4[];
 
 s32 demo00Cut3Task4Thread0Act1(s32 arg0, s32 arg1) {
-    func_801CFD28(0);
-    func_801CFD34(0);
+    demoActor11CSetChild(0);
+    demoActor11CSetChildVisible(0);
     gobjCreateChild(func_801DAAF0.unk24, func_801DAE70 + 0x48);
-    func_801D048C(1);
-    func_801D03E0(0);
-    func_801D03EC(0);
+    demoActor57ASetPartSwap(1);
+    demoActor57ASetChild(0);
+    demoActor57ASetChildVisible(0);
     gobjCreateChild(func_801DAAF0.unk24->unk8, func_801DAEE8 + 0x1C);
-    func_801D0A68(1);
+    demoActor57BSetPartSwap(1);
     gobjCreateChild(((GObj *)func_801DAAF0.unk24->unk8)->child, D_801DAFC4);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }

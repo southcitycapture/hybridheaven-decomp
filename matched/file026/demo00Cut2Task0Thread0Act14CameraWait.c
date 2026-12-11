@@ -5,7 +5,7 @@ extern void D_8038C158(void);
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 demoTimeElapsed(u64 time);
 void demoCamSetEye(f32, f32, f32);
-void func_8038BE98(f32);
+void demoCamSetFov(f32);
 
 
 extern s32 D_801FB398;
@@ -52,7 +52,7 @@ s32 demo00Cut2Task0Thread0Act14CameraWait(s32 arg0, s32 arg1)
         break;
     case 3:
         if (demoTimeElapsed(0x04FCA6EA)) {
-            func_8038BE98(33.3f);
+            demoCamSetFov(33.3f);
             D_801FB394 = 8;
         }
         break;

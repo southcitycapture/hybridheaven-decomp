@@ -1,98 +1,98 @@
 #include "common.h"
 
-#define D_80011140 D_80011140__func_80379970
-#define gPlayerParams gPlayerParams__func_80379970
-#define D_801BBBF0 D_801BBBF0__func_80379970
-#define D_801BBCD0 D_801BBCD0__func_80379970
-#define D_801BCAE0 D_801BCAE0__func_80379970
-#define D_801E4010 D_801E4010__func_80379970
-#define D_803889C0 D_803889C0__func_80379970
-#define D_803889CC D_803889CC__func_80379970
-#define D_803889D8 D_803889D8__func_80379970
-#define D_803889E4 D_803889E4__func_80379970
-#define D_803889F0 D_803889F0__func_80379970
-#define D_803889FC D_803889FC__func_80379970
-#define D_80388A08 D_80388A08__func_80379970
-#define D_80388A14 D_80388A14__func_80379970
-#define D_80388A68 D_80388A68__func_80379970
-#define D_80388A6C D_80388A6C__func_80379970
-#define D_8038A930 D_8038A930__func_80379970
-#define D_8038A93D D_8038A93D__func_80379970
-#define D_8038A93E D_8038A93E__func_80379970
-#define gobjSetMidProc gobjSetMidProc__func_80379970
-#define func_80011198 func_80011198__func_80379970
-#define func_800113D0 func_800113D0__func_80379970
-#define func_8001EF38 func_8001EF38__func_80379970
-#define func_801518D4 func_801518D4__func_80379970
-#define func_801BF1A0 func_801BF1A0__func_80379970
-#define func_801C4A5C func_801C4A5C__func_80379970
-#define func_801DFE50 func_801DFE50__func_80379970
-#define func_80379F04 func_80379F04__func_80379970
-#define func_80379F04_StructA func_80379F04_StructA__func_80379970
-#define func_8037A320_StructE func_8037A320_StructE__func_80379970
-#define func_8037A320_StructG func_8037A320_StructG__func_80379970
-#define func_8037A320_StructP func_8037A320_StructP__func_80379970
-#define func_8037A320_StructV func_8037A320_StructV__func_80379970
-#define func_8037AA80_Struct func_8037AA80_Struct__func_80379970
-#define func_8037AB08_B func_8037AB08_B__func_80379970
-#define func_8037AB08_O func_8037AB08_O__func_80379970
-#define func_8037AB08_P func_8037AB08_P__func_80379970
-#define func_8037B240 func_8037B240__func_80379970
-#define func_8037B86C_Struct func_8037B86C_Struct__func_80379970
-#define func_8037BAEC_StructA930 func_8037BAEC_StructA930__func_80379970
-#define func_8037BAEC_StructBBBF0 func_8037BAEC_StructBBBF0__func_80379970
-typedef void func_8037B86C_Struct;
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
+#define D_80011140 D_80011140__playerDamageStart
+#define gPlayerParams gPlayerParams__playerDamageStart
+#define D_801BBBF0 D_801BBBF0__playerDamageStart
+#define D_801BBCD0 D_801BBCD0__playerDamageStart
+#define D_801BCAE0 D_801BCAE0__playerDamageStart
+#define D_801E4010 D_801E4010__playerDamageStart
+#define D_803889C0 D_803889C0__playerDamageStart
+#define D_803889CC D_803889CC__playerDamageStart
+#define D_803889D8 D_803889D8__playerDamageStart
+#define D_803889E4 D_803889E4__playerDamageStart
+#define D_803889F0 D_803889F0__playerDamageStart
+#define D_803889FC D_803889FC__playerDamageStart
+#define D_80388A08 D_80388A08__playerDamageStart
+#define D_80388A14 D_80388A14__playerDamageStart
+#define D_80388A68 D_80388A68__playerDamageStart
+#define D_80388A6C D_80388A6C__playerDamageStart
+#define D_8038A930 D_8038A930__playerDamageStart
+#define D_8038A93D D_8038A93D__playerDamageStart
+#define D_8038A93E D_8038A93E__playerDamageStart
+#define gobjSetMidProc gobjSetMidProc__playerDamageStart
+#define func_80011198 func_80011198__playerDamageStart
+#define func_800113D0 func_800113D0__playerDamageStart
+#define func_8001EF38 func_8001EF38__playerDamageStart
+#define func_801518D4 func_801518D4__playerDamageStart
+#define func_801BF1A0 func_801BF1A0__playerDamageStart
+#define func_801C4A5C func_801C4A5C__playerDamageStart
+#define func_801DFE50 func_801DFE50__playerDamageStart
+#define playerDamageHit playerDamageHit__playerDamageStart
+#define playerDamageHit_StructA playerDamageHit_StructA__playerDamageStart
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageStart
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageStart
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageStart
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageStart
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageStart
+#define playerDamageRecover_B playerDamageRecover_B__playerDamageStart
+#define playerDamageRecover_O playerDamageRecover_O__playerDamageStart
+#define playerDamageRecover_P playerDamageRecover_P__playerDamageStart
+#define playerDamageAltHit playerDamageAltHit__playerDamageStart
+#define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageStart
+#define playerDamageRequest_StructA930 playerDamageRequest_StructA930__playerDamageStart
+#define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageStart
+typedef void playerDamageDeathChangeRoom_Struct;
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+extern s32 D_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
 extern u16 gPlayerParams[2];
-typedef struct func_8037BAEC_StructBBBF0 {
+typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
-} func_8037BAEC_StructBBBF0;
-extern func_8037BAEC_StructBBBF0 D_801BBBF0;
-typedef struct func_8037A320_StructV {
+} playerDamageRequest_StructBBBF0;
+extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u16 D_801BCAE0;
-extern func_8037AA80_Struct D_803889C0;
-extern func_8037AA80_Struct D_803889CC;
-extern func_8037AA80_Struct D_803889D8;
-extern func_8037AA80_Struct D_803889E4;
-extern func_8037AA80_Struct D_803889F0;
-extern func_8037AA80_Struct D_803889FC;
-extern func_8037AA80_Struct D_80388A08;
-extern func_8037AA80_Struct D_80388A14;
+extern playerDamageGetUpEnd_Struct D_803889C0;
+extern playerDamageGetUpEnd_Struct D_803889CC;
+extern playerDamageGetUpEnd_Struct D_803889D8;
+extern playerDamageGetUpEnd_Struct D_803889E4;
+extern playerDamageGetUpEnd_Struct D_803889F0;
+extern playerDamageGetUpEnd_Struct D_803889FC;
+extern playerDamageGetUpEnd_Struct D_80388A08;
+extern playerDamageGetUpEnd_Struct D_80388A14;
 extern s16 D_80388A68;
 extern u8 D_80388A6C;
-typedef struct func_8037BAEC_StructA930 {
+typedef struct playerDamageRequest_StructA930 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_8037BAEC_StructA930;
-extern func_8037BAEC_StructA930 D_8038A930;
+} playerDamageRequest_StructA930;
+extern playerDamageRequest_StructA930 D_8038A930;
 extern u8 D_8038A93E;
 void gobjSetMidProc(void *, void *);
 extern s32 func_801518D4(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_80379F04_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageHit_StructA {
     u8 pad[0x2C];
     s32 unk2C;
     u8 pad2[0x10];
@@ -100,13 +100,13 @@ typedef struct func_80379F04_StructA {
     f32 unk44;
     f32 unk48;
     u8 pad3[0x10];
-    func_8037A320_StructP *unk5C;
-} func_80379F04_StructA;
-void func_80379F04(func_80379F04_StructA *arg0, s32 arg1);
-typedef struct func_8037AB08_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } func_8037AB08_B;
-typedef struct func_8037AB08_P { u8 pad[0x1C]; s32 unk1C; } func_8037AB08_P;
-typedef struct func_8037AB08_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; func_8037AB08_P *unk5C; } func_8037AB08_O;
-extern void func_8037B240(void *, s32);
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageHit_StructA;
+void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1);
+typedef struct playerDamageRecover_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } playerDamageRecover_B;
+typedef struct playerDamageRecover_P { u8 pad[0x1C]; s32 unk1C; } playerDamageRecover_P;
+typedef struct playerDamageRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; playerDamageRecover_P *unk5C; } playerDamageRecover_O;
+extern void playerDamageAltHit(void *, s32);
 extern void func_801BF1A0(s32);
 extern void func_801DFE50(void *, s32);
 extern s32 func_800113D0(s32 *, u16 *);
@@ -115,17 +115,17 @@ extern s32 func_8001EF38(f32, f32);
 extern u8 D_801E4010;
 extern s8 D_8038A93D;
 
-typedef struct func_80379970_StructV { u8 pad[0x12]; s16 unk12; } func_80379970_StructV;
-typedef struct func_80379970_StructE {
+typedef struct playerDamageStart_StructV { u8 pad[0x12]; s16 unk12; } playerDamageStart_StructV;
+typedef struct playerDamageStart_StructE {
     s32 w0;
     u16 h4;
     u16 h6;
     s32 w8;
-} func_80379970_StructE;
-typedef struct func_80379970_StructP {
+} playerDamageStart_StructE;
+typedef struct playerDamageStart_StructP {
     u8 pad[0x1C];
-    func_80379970_StructE e;
-} func_80379970_StructP;
+    playerDamageStart_StructE e;
+} playerDamageStart_StructP;
 
 #undef D_80011140
 #undef gPlayerParams
@@ -154,119 +154,119 @@ typedef struct func_80379970_StructP {
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
-#undef func_80379F04
-#undef func_80379F04_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037AA80_Struct
-#undef func_8037AB08_B
-#undef func_8037AB08_O
-#undef func_8037AB08_P
-#undef func_8037B240
-#undef func_8037B86C_Struct
-#undef func_8037BAEC_StructA930
-#undef func_8037BAEC_StructBBBF0
-#define D_80011140 D_80011140__func_80379970_a0a4a1ea
-#define gPlayerParams gPlayerParams__func_80379970_a0a4a1ea
-#define D_801BBBF0 D_801BBBF0__func_80379970_a0a4a1ea
-#define D_801BBCD0 D_801BBCD0__func_80379970_a0a4a1ea
-#define D_801BCAE0 D_801BCAE0__func_80379970_a0a4a1ea
-#define D_801E4010 D_801E4010__func_80379970_a0a4a1ea
-#define D_803889C0 D_803889C0__func_80379970_a0a4a1ea
-#define D_803889CC D_803889CC__func_80379970_a0a4a1ea
-#define D_803889D8 D_803889D8__func_80379970_a0a4a1ea
-#define D_803889E4 D_803889E4__func_80379970_a0a4a1ea
-#define D_803889F0 D_803889F0__func_80379970_a0a4a1ea
-#define D_803889FC D_803889FC__func_80379970_a0a4a1ea
-#define D_80388A08 D_80388A08__func_80379970_a0a4a1ea
-#define D_80388A14 D_80388A14__func_80379970_a0a4a1ea
-#define D_80388A68 D_80388A68__func_80379970_a0a4a1ea
-#define D_80388A6C D_80388A6C__func_80379970_a0a4a1ea
-#define D_8038A930 D_8038A930__func_80379970_a0a4a1ea
-#define D_8038A93D D_8038A93D__func_80379970_a0a4a1ea
-#define D_8038A93E D_8038A93E__func_80379970_a0a4a1ea
-#define gobjSetMidProc gobjSetMidProc__func_80379970_a0a4a1ea
-#define func_80011198 func_80011198__func_80379970_a0a4a1ea
-#define func_800113D0 func_800113D0__func_80379970_a0a4a1ea
-#define func_8001EF38 func_8001EF38__func_80379970_a0a4a1ea
-#define func_801518D4 func_801518D4__func_80379970_a0a4a1ea
-#define func_801BF1A0 func_801BF1A0__func_80379970_a0a4a1ea
-#define func_801C4A5C func_801C4A5C__func_80379970_a0a4a1ea
-#define func_801DFE50 func_801DFE50__func_80379970_a0a4a1ea
-#define func_80379970_StructE func_80379970_StructE__func_80379970_a0a4a1ea
-#define func_80379970_StructP func_80379970_StructP__func_80379970_a0a4a1ea
-#define func_80379970_StructV func_80379970_StructV__func_80379970_a0a4a1ea
-#define func_80379F04 func_80379F04__func_80379970_a0a4a1ea
-#define func_80379F04_StructA func_80379F04_StructA__func_80379970_a0a4a1ea
-#define func_8037A320_StructA func_8037A320_StructA__func_80379970_a0a4a1ea
-#define func_8037A320_StructE func_8037A320_StructE__func_80379970_a0a4a1ea
-#define func_8037A320_StructG func_8037A320_StructG__func_80379970_a0a4a1ea
-#define func_8037A320_StructP func_8037A320_StructP__func_80379970_a0a4a1ea
-#define func_8037A320_StructV func_8037A320_StructV__func_80379970_a0a4a1ea
-#define func_8037AA80_Struct func_8037AA80_Struct__func_80379970_a0a4a1ea
-#define func_8037AB08_B func_8037AB08_B__func_80379970_a0a4a1ea
-#define func_8037AB08_O func_8037AB08_O__func_80379970_a0a4a1ea
-#define func_8037AB08_P func_8037AB08_P__func_80379970_a0a4a1ea
-#define func_8037B240 func_8037B240__func_80379970_a0a4a1ea
-#define func_8037B86C_Struct func_8037B86C_Struct__func_80379970_a0a4a1ea
-#define func_8037BAEC_StructA930 func_8037BAEC_StructA930__func_80379970_a0a4a1ea
-#define func_8037BAEC_StructBBBF0 func_8037BAEC_StructBBBF0__func_80379970_a0a4a1ea
-typedef void func_8037B86C_Struct;
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
+#undef playerDamageHit
+#undef playerDamageHit_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageRecover_B
+#undef playerDamageRecover_O
+#undef playerDamageRecover_P
+#undef playerDamageAltHit
+#undef playerDamageDeathChangeRoom_Struct
+#undef playerDamageRequest_StructA930
+#undef playerDamageRequest_StructBBBF0
+#define D_80011140 D_80011140__playerDamageStart_a0a4a1ea
+#define gPlayerParams gPlayerParams__playerDamageStart_a0a4a1ea
+#define D_801BBBF0 D_801BBBF0__playerDamageStart_a0a4a1ea
+#define D_801BBCD0 D_801BBCD0__playerDamageStart_a0a4a1ea
+#define D_801BCAE0 D_801BCAE0__playerDamageStart_a0a4a1ea
+#define D_801E4010 D_801E4010__playerDamageStart_a0a4a1ea
+#define D_803889C0 D_803889C0__playerDamageStart_a0a4a1ea
+#define D_803889CC D_803889CC__playerDamageStart_a0a4a1ea
+#define D_803889D8 D_803889D8__playerDamageStart_a0a4a1ea
+#define D_803889E4 D_803889E4__playerDamageStart_a0a4a1ea
+#define D_803889F0 D_803889F0__playerDamageStart_a0a4a1ea
+#define D_803889FC D_803889FC__playerDamageStart_a0a4a1ea
+#define D_80388A08 D_80388A08__playerDamageStart_a0a4a1ea
+#define D_80388A14 D_80388A14__playerDamageStart_a0a4a1ea
+#define D_80388A68 D_80388A68__playerDamageStart_a0a4a1ea
+#define D_80388A6C D_80388A6C__playerDamageStart_a0a4a1ea
+#define D_8038A930 D_8038A930__playerDamageStart_a0a4a1ea
+#define D_8038A93D D_8038A93D__playerDamageStart_a0a4a1ea
+#define D_8038A93E D_8038A93E__playerDamageStart_a0a4a1ea
+#define gobjSetMidProc gobjSetMidProc__playerDamageStart_a0a4a1ea
+#define func_80011198 func_80011198__playerDamageStart_a0a4a1ea
+#define func_800113D0 func_800113D0__playerDamageStart_a0a4a1ea
+#define func_8001EF38 func_8001EF38__playerDamageStart_a0a4a1ea
+#define func_801518D4 func_801518D4__playerDamageStart_a0a4a1ea
+#define func_801BF1A0 func_801BF1A0__playerDamageStart_a0a4a1ea
+#define func_801C4A5C func_801C4A5C__playerDamageStart_a0a4a1ea
+#define func_801DFE50 func_801DFE50__playerDamageStart_a0a4a1ea
+#define playerDamageStart_StructE playerDamageStart_StructE__playerDamageStart_a0a4a1ea
+#define playerDamageStart_StructP playerDamageStart_StructP__playerDamageStart_a0a4a1ea
+#define playerDamageStart_StructV playerDamageStart_StructV__playerDamageStart_a0a4a1ea
+#define playerDamageHit playerDamageHit__playerDamageStart_a0a4a1ea
+#define playerDamageHit_StructA playerDamageHit_StructA__playerDamageStart_a0a4a1ea
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageStart_a0a4a1ea
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageStart_a0a4a1ea
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageStart_a0a4a1ea
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageStart_a0a4a1ea
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageStart_a0a4a1ea
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageStart_a0a4a1ea
+#define playerDamageRecover_B playerDamageRecover_B__playerDamageStart_a0a4a1ea
+#define playerDamageRecover_O playerDamageRecover_O__playerDamageStart_a0a4a1ea
+#define playerDamageRecover_P playerDamageRecover_P__playerDamageStart_a0a4a1ea
+#define playerDamageAltHit playerDamageAltHit__playerDamageStart_a0a4a1ea
+#define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageStart_a0a4a1ea
+#define playerDamageRequest_StructA930 playerDamageRequest_StructA930__playerDamageStart_a0a4a1ea
+#define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageStart_a0a4a1ea
+typedef void playerDamageDeathChangeRoom_Struct;
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+extern s32 D_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
 extern u16 gPlayerParams[2];
-typedef struct func_8037BAEC_StructBBBF0 {
+typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
-} func_8037BAEC_StructBBBF0;
-extern func_8037BAEC_StructBBBF0 D_801BBBF0;
-typedef struct func_8037A320_StructV {
+} playerDamageRequest_StructBBBF0;
+extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u16 D_801BCAE0;
-extern func_8037AA80_Struct D_803889C0;
-extern func_8037AA80_Struct D_803889CC;
-extern func_8037AA80_Struct D_803889D8;
-extern func_8037AA80_Struct D_803889E4;
-extern func_8037AA80_Struct D_803889F0;
-extern func_8037AA80_Struct D_803889FC;
-extern func_8037AA80_Struct D_80388A08;
-extern func_8037AA80_Struct D_80388A14;
+extern playerDamageGetUpEnd_Struct D_803889C0;
+extern playerDamageGetUpEnd_Struct D_803889CC;
+extern playerDamageGetUpEnd_Struct D_803889D8;
+extern playerDamageGetUpEnd_Struct D_803889E4;
+extern playerDamageGetUpEnd_Struct D_803889F0;
+extern playerDamageGetUpEnd_Struct D_803889FC;
+extern playerDamageGetUpEnd_Struct D_80388A08;
+extern playerDamageGetUpEnd_Struct D_80388A14;
 extern s16 D_80388A68;
 extern u8 D_80388A6C;
-typedef struct func_8037BAEC_StructA930 {
+typedef struct playerDamageRequest_StructA930 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_8037BAEC_StructA930;
-extern func_8037BAEC_StructA930 D_8038A930;
+} playerDamageRequest_StructA930;
+extern playerDamageRequest_StructA930 D_8038A930;
 extern u8 D_8038A93D;
 extern u8 D_8038A93E;
 void gobjSetMidProc(void *, void *);
 extern s32 func_801518D4(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 extern void func_801DFE50(void *, s32);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_80379F04_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageHit_StructA {
     u8 pad[0x2C];
     s32 unk2C;
     u8 pad2[0x10];
@@ -274,13 +274,13 @@ typedef struct func_80379F04_StructA {
     f32 unk44;
     f32 unk48;
     u8 pad3[0x10];
-    func_8037A320_StructP *unk5C;
-} func_80379F04_StructA;
-void func_80379F04(func_80379F04_StructA *arg0, s32 arg1);
-typedef struct func_8037AB08_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } func_8037AB08_B;
-typedef struct func_8037AB08_P { u8 pad[0x1C]; s32 unk1C; } func_8037AB08_P;
-typedef struct func_8037AB08_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; func_8037AB08_P *unk5C; } func_8037AB08_O;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageHit_StructA;
+void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1);
+typedef struct playerDamageRecover_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } playerDamageRecover_B;
+typedef struct playerDamageRecover_P { u8 pad[0x1C]; s32 unk1C; } playerDamageRecover_P;
+typedef struct playerDamageRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; playerDamageRecover_P *unk5C; } playerDamageRecover_O;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -288,37 +288,37 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-void func_8037B240(func_8037A320_StructA *arg0, s32 arg1);
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1);
 extern void func_801BF1A0(s32);
 extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80011198(s32, void *);
 extern s32 func_8001EF38(f32, f32);
 extern u8 D_801E4010;
 
-typedef struct func_80379970_StructV { u8 pad[0x12]; s16 unk12; } func_80379970_StructV;
-typedef struct func_80379970_StructE {
+typedef struct playerDamageStart_StructV { u8 pad[0x12]; s16 unk12; } playerDamageStart_StructV;
+typedef struct playerDamageStart_StructE {
     s32 w0;
     u16 h4;
     u16 h6;
     s32 w8;
-} func_80379970_StructE;
-typedef struct func_80379970_StructP {
+} playerDamageStart_StructE;
+typedef struct playerDamageStart_StructP {
     u8 pad[0x1C];
-    func_80379970_StructE e;
-} func_80379970_StructP;
+    playerDamageStart_StructE e;
+} playerDamageStart_StructP;
 
-void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
-    func_80379970_StructP *s0;
-    func_80379970_StructE *p;
+void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
+    playerDamageStart_StructP *s0;
+    playerDamageStart_StructE *p;
     s32 var_a1;
     u16 temp_v1_2;
 
-    s0 = (func_80379970_StructP *) arg0->unk5C;
+    s0 = (playerDamageStart_StructP *) arg0->unk5C;
     p = &s0->e;
-    D_8038A93E = ((func_8037AB08_B *) &D_801BBBF0)->unk230;
-    ((func_8037AB08_B *) &D_801BBBF0)->unk230 = 1;
+    D_8038A93E = ((playerDamageRecover_B *) &D_801BBBF0)->unk230;
+    ((playerDamageRecover_B *) &D_801BBBF0)->unk230 = 1;
     if (D_80388A68 >= (s32) gPlayerParams[1]) {
         var_a1 = 5;
     } else {
@@ -349,7 +349,7 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
         }
         func_800113D0(arg1, &p->h6);
         func_80011198(arg1, s0);
-        gobjSetMidProc(arg0, &func_8037B240);
+        gobjSetMidProc(arg0, &playerDamageAltHit);
         return;
     }
     func_800113D0(arg1, &p->h6);
@@ -360,7 +360,7 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
     arg0->unk2C |= 0x40;
     arg0->unk2C |= 0x20;
     arg0->unk2C &= ~0x80;
-    temp_v1_2 = (s16) (((func_80379970_StructV *) D_801BBCD0->unk2C)->unk12 -
+    temp_v1_2 = (s16) (((playerDamageStart_StructV *) D_801BBCD0->unk2C)->unk12 -
         (s16) ((func_8001EF38(D_8038A930.unk0, D_8038A930.unk8) + 0x1000) & 0xFFFF)) & 0x1FFF;
     if (temp_v1_2 < 0x400) {
         D_80388A6C = 0;
@@ -410,7 +410,7 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
         D_80011140(arg1, (s32) s0, D_80388A14, 2);
         break;
     }
-    gobjSetMidProc(arg0, &func_80379F04);
+    gobjSetMidProc(arg0, &playerDamageHit);
 }
 #undef D_80011140
 #undef gPlayerParams
@@ -439,65 +439,65 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
-#undef func_80379970_StructE
-#undef func_80379970_StructP
-#undef func_80379970_StructV
-#undef func_80379F04
-#undef func_80379F04_StructA
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037AA80_Struct
-#undef func_8037AB08_B
-#undef func_8037AB08_O
-#undef func_8037AB08_P
-#undef func_8037B240
-#undef func_8037B86C_Struct
-#undef func_8037BAEC_StructA930
-#undef func_8037BAEC_StructBBBF0
-#define D_80011140 D_80011140__func_80379970
-#define gPlayerParams gPlayerParams__func_80379970
-#define D_801BBBF0 D_801BBBF0__func_80379970
-#define D_801BBCD0 D_801BBCD0__func_80379970
-#define D_801BCAE0 D_801BCAE0__func_80379970
-#define D_801E4010 D_801E4010__func_80379970
-#define D_803889C0 D_803889C0__func_80379970
-#define D_803889CC D_803889CC__func_80379970
-#define D_803889D8 D_803889D8__func_80379970
-#define D_803889E4 D_803889E4__func_80379970
-#define D_803889F0 D_803889F0__func_80379970
-#define D_803889FC D_803889FC__func_80379970
-#define D_80388A08 D_80388A08__func_80379970
-#define D_80388A14 D_80388A14__func_80379970
-#define D_80388A68 D_80388A68__func_80379970
-#define D_80388A6C D_80388A6C__func_80379970
-#define D_8038A930 D_8038A930__func_80379970
-#define D_8038A93D D_8038A93D__func_80379970
-#define D_8038A93E D_8038A93E__func_80379970
-#define gobjSetMidProc gobjSetMidProc__func_80379970
-#define func_80011198 func_80011198__func_80379970
-#define func_800113D0 func_800113D0__func_80379970
-#define func_8001EF38 func_8001EF38__func_80379970
-#define func_801518D4 func_801518D4__func_80379970
-#define func_801BF1A0 func_801BF1A0__func_80379970
-#define func_801C4A5C func_801C4A5C__func_80379970
-#define func_801DFE50 func_801DFE50__func_80379970
-#define func_80379F04 func_80379F04__func_80379970
-#define func_80379F04_StructA func_80379F04_StructA__func_80379970
-#define func_8037A320_StructE func_8037A320_StructE__func_80379970
-#define func_8037A320_StructG func_8037A320_StructG__func_80379970
-#define func_8037A320_StructP func_8037A320_StructP__func_80379970
-#define func_8037A320_StructV func_8037A320_StructV__func_80379970
-#define func_8037AA80_Struct func_8037AA80_Struct__func_80379970
-#define func_8037AB08_B func_8037AB08_B__func_80379970
-#define func_8037AB08_O func_8037AB08_O__func_80379970
-#define func_8037AB08_P func_8037AB08_P__func_80379970
-#define func_8037B240 func_8037B240__func_80379970
-#define func_8037B86C_Struct func_8037B86C_Struct__func_80379970
-#define func_8037BAEC_StructA930 func_8037BAEC_StructA930__func_80379970
-#define func_8037BAEC_StructBBBF0 func_8037BAEC_StructBBBF0__func_80379970
+#undef playerDamageStart_StructE
+#undef playerDamageStart_StructP
+#undef playerDamageStart_StructV
+#undef playerDamageHit
+#undef playerDamageHit_StructA
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageRecover_B
+#undef playerDamageRecover_O
+#undef playerDamageRecover_P
+#undef playerDamageAltHit
+#undef playerDamageDeathChangeRoom_Struct
+#undef playerDamageRequest_StructA930
+#undef playerDamageRequest_StructBBBF0
+#define D_80011140 D_80011140__playerDamageStart
+#define gPlayerParams gPlayerParams__playerDamageStart
+#define D_801BBBF0 D_801BBBF0__playerDamageStart
+#define D_801BBCD0 D_801BBCD0__playerDamageStart
+#define D_801BCAE0 D_801BCAE0__playerDamageStart
+#define D_801E4010 D_801E4010__playerDamageStart
+#define D_803889C0 D_803889C0__playerDamageStart
+#define D_803889CC D_803889CC__playerDamageStart
+#define D_803889D8 D_803889D8__playerDamageStart
+#define D_803889E4 D_803889E4__playerDamageStart
+#define D_803889F0 D_803889F0__playerDamageStart
+#define D_803889FC D_803889FC__playerDamageStart
+#define D_80388A08 D_80388A08__playerDamageStart
+#define D_80388A14 D_80388A14__playerDamageStart
+#define D_80388A68 D_80388A68__playerDamageStart
+#define D_80388A6C D_80388A6C__playerDamageStart
+#define D_8038A930 D_8038A930__playerDamageStart
+#define D_8038A93D D_8038A93D__playerDamageStart
+#define D_8038A93E D_8038A93E__playerDamageStart
+#define gobjSetMidProc gobjSetMidProc__playerDamageStart
+#define func_80011198 func_80011198__playerDamageStart
+#define func_800113D0 func_800113D0__playerDamageStart
+#define func_8001EF38 func_8001EF38__playerDamageStart
+#define func_801518D4 func_801518D4__playerDamageStart
+#define func_801BF1A0 func_801BF1A0__playerDamageStart
+#define func_801C4A5C func_801C4A5C__playerDamageStart
+#define func_801DFE50 func_801DFE50__playerDamageStart
+#define playerDamageHit playerDamageHit__playerDamageStart
+#define playerDamageHit_StructA playerDamageHit_StructA__playerDamageStart
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageStart
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageStart
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageStart
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageStart
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageStart
+#define playerDamageRecover_B playerDamageRecover_B__playerDamageStart
+#define playerDamageRecover_O playerDamageRecover_O__playerDamageStart
+#define playerDamageRecover_P playerDamageRecover_P__playerDamageStart
+#define playerDamageAltHit playerDamageAltHit__playerDamageStart
+#define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageStart
+#define playerDamageRequest_StructA930 playerDamageRequest_StructA930__playerDamageStart
+#define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageStart
 #undef D_80011140
 #undef gPlayerParams
 #undef D_801BBBF0
@@ -525,68 +525,68 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
 #undef func_801BF1A0
 #undef func_801C4A5C
 #undef func_801DFE50
-#undef func_80379F04
-#undef func_80379F04_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037AA80_Struct
-#undef func_8037AB08_B
-#undef func_8037AB08_O
-#undef func_8037AB08_P
-#undef func_8037B240
-#undef func_8037B86C_Struct
-#undef func_8037BAEC_StructA930
-#undef func_8037BAEC_StructBBBF0
+#undef playerDamageHit
+#undef playerDamageHit_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageRecover_B
+#undef playerDamageRecover_O
+#undef playerDamageRecover_P
+#undef playerDamageAltHit
+#undef playerDamageDeathChangeRoom_Struct
+#undef playerDamageRequest_StructA930
+#undef playerDamageRequest_StructBBBF0
 
-#define D_80011140 D_80011140__func_80379F04
-#define gPlayerParams gPlayerParams__func_80379F04
-#define D_802176F0 D_802176F0__func_80379F04
-#define D_803889C0 D_803889C0__func_80379F04
-#define D_803889CC D_803889CC__func_80379F04
-#define D_803889D8 D_803889D8__func_80379F04
-#define D_803889E4 D_803889E4__func_80379F04
-#define D_803889F0 D_803889F0__func_80379F04
-#define D_803889FC D_803889FC__func_80379F04
-#define D_80388A08 D_80388A08__func_80379F04
-#define D_80388A14 D_80388A14__func_80379F04
-#define D_80388A68 D_80388A68__func_80379F04
-#define D_80388A6C D_80388A6C__func_80379F04
-#define D_8038A930 D_8038A930__func_80379F04
-#define gobjCreateChild gobjCreateChild__func_80379F04
-#define gobjSetMidProc gobjSetMidProc__func_80379F04
-#define func_8013A28C func_8013A28C__func_80379F04
-#define func_8037A320 func_8037A320__func_80379F04
-#define func_8037A320_StructA func_8037A320_StructA__func_80379F04
-#define func_8037A320_StructE func_8037A320_StructE__func_80379F04
-#define func_8037A320_StructP func_8037A320_StructP__func_80379F04
-#define func_8037AA80_Struct func_8037AA80_Struct__func_80379F04
-#define func_8037B86C_Struct func_8037B86C_Struct__func_80379F04
-#define func_8037BAEC_StructA930 func_8037BAEC_StructA930__func_80379F04
+#define D_80011140 D_80011140__playerDamageHit
+#define gPlayerParams gPlayerParams__playerDamageHit
+#define D_802176F0 D_802176F0__playerDamageHit
+#define D_803889C0 D_803889C0__playerDamageHit
+#define D_803889CC D_803889CC__playerDamageHit
+#define D_803889D8 D_803889D8__playerDamageHit
+#define D_803889E4 D_803889E4__playerDamageHit
+#define D_803889F0 D_803889F0__playerDamageHit
+#define D_803889FC D_803889FC__playerDamageHit
+#define D_80388A08 D_80388A08__playerDamageHit
+#define D_80388A14 D_80388A14__playerDamageHit
+#define D_80388A68 D_80388A68__playerDamageHit
+#define D_80388A6C D_80388A6C__playerDamageHit
+#define D_8038A930 D_8038A930__playerDamageHit
+#define gobjCreateChild gobjCreateChild__playerDamageHit
+#define gobjSetMidProc gobjSetMidProc__playerDamageHit
+#define func_8013A28C func_8013A28C__playerDamageHit
+#define playerDamageKnockback playerDamageKnockback__playerDamageHit
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageHit
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageHit
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageHit
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageHit
+#define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageHit
+#define playerDamageRequest_StructA930 playerDamageRequest_StructA930__playerDamageHit
 typedef void ctxB86C_325;
 typedef void ctxB86C_339;
 extern s16 D_80388A68;
 extern u8 D_80388A6C;
-typedef struct func_8037BAEC_StructA930 {
+typedef struct playerDamageRequest_StructA930 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_8037BAEC_StructA930;
-extern func_8037BAEC_StructA930 D_8038A930;
+} playerDamageRequest_StructA930;
+extern playerDamageRequest_StructA930 D_8038A930;
 void gobjSetMidProc(void *, void *);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-extern void func_8013A28C(s32, func_8037A320_StructE);
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -594,19 +594,19 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-void func_8037A320(func_8037A320_StructA *arg0, s32 arg1);
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+void playerDamageKnockback(playerDamageKnockback_StructA *arg0, s32 arg1);
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
 
-#undef func_8037B86C_Struct
+#undef playerDamageDeathChangeRoom_Struct
 
-typedef struct func_80379F04_StructW {
+typedef struct playerDamageHit_StructW {
     u8 pad[8];
     f32 w8;
-} func_80379F04_StructW;
+} playerDamageHit_StructW;
 
-typedef struct func_80379F04_StructA {
+typedef struct playerDamageHit_StructA {
     u8 pad[0x2C];
     s32 unk2C;
     u8 pad2[0x10];
@@ -614,27 +614,27 @@ typedef struct func_80379F04_StructA {
     f32 unk44;
     f32 unk48;
     u8 pad3[0x10];
-    func_8037A320_StructP *unk5C;
-} func_80379F04_StructA;
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageHit_StructA;
 
-typedef struct func_80379F04_StructB {
+typedef struct playerDamageHit_StructB {
     u8 pad[0x94];
     s16 h94;
     u8 unk96;
     u8 unk97;
-} func_80379F04_StructB;
-extern func_80379F04_StructB *gobjCreateChild(void *, void *);
+} playerDamageHit_StructB;
+extern playerDamageHit_StructB *gobjCreateChild(void *, void *);
 extern u32 D_802176F0;
-extern func_8037AA80_Struct D_803889C0;
-extern func_8037AA80_Struct D_803889CC;
-extern func_8037AA80_Struct D_803889D8;
-extern func_8037AA80_Struct D_803889E4;
-extern func_8037AA80_Struct D_803889F0;
-extern func_8037AA80_Struct D_803889FC;
-extern func_8037AA80_Struct D_80388A08;
-extern func_8037AA80_Struct D_80388A14;
+extern playerDamageGetUpEnd_Struct D_803889C0;
+extern playerDamageGetUpEnd_Struct D_803889CC;
+extern playerDamageGetUpEnd_Struct D_803889D8;
+extern playerDamageGetUpEnd_Struct D_803889E4;
+extern playerDamageGetUpEnd_Struct D_803889F0;
+extern playerDamageGetUpEnd_Struct D_803889FC;
+extern playerDamageGetUpEnd_Struct D_80388A08;
+extern playerDamageGetUpEnd_Struct D_80388A14;
 extern u16 gPlayerParams[2];
-extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
+extern s32 D_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
 
 #define CASE(n, D, K)                              \
     case n:                                        \
@@ -644,10 +644,10 @@ extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
         }                                          \
         break;
 
-void func_80379F04(func_80379F04_StructA *arg0, s32 arg1) {
-    func_8037A320_StructP *s0;
-    func_8037A320_StructE *p;
-    func_80379F04_StructB *v0;
+void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1) {
+    playerDamageKnockback_StructP *s0;
+    playerDamageKnockback_StructE *p;
+    playerDamageHit_StructB *v0;
 
     s0 = arg0->unk5C;
     p = &s0->e;
@@ -674,14 +674,14 @@ void func_80379F04(func_80379F04_StructA *arg0, s32 arg1) {
     arg0->unk44 = D_8038A930.unk4;
     arg0->unk48 = D_8038A930.unk8;
     if (D_80388A68 < gPlayerParams[1]) {
-        ((func_80379F04_StructW *) p)->w8 = 1.0f;
+        ((playerDamageHit_StructW *) p)->w8 = 1.0f;
         gPlayerParams[1] = (u16) (gPlayerParams[1] - D_80388A68);
     } else {
-        ((func_80379F04_StructW *) p)->w8 = 1.0f;
+        ((playerDamageHit_StructW *) p)->w8 = 1.0f;
         gPlayerParams[1] = 0;
     }
     func_8013A28C(arg1, *p);
-    gobjSetMidProc(arg0, &func_8037A320);
+    gobjSetMidProc(arg0, &playerDamageKnockback);
 }
 #undef CASE
 #undef D_80011140
@@ -701,38 +701,38 @@ void func_80379F04(func_80379F04_StructA *arg0, s32 arg1) {
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef func_8013A28C
-#undef func_8037A320
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructP
-#undef func_8037AA80_Struct
-#undef func_8037B86C_Struct
-#undef func_8037BAEC_StructA930
+#undef playerDamageKnockback
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructP
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageDeathChangeRoom_Struct
+#undef playerDamageRequest_StructA930
 
-#define func_8037AC08 func_8037AC08__func_8037A320
-#define func_8037B9F0 func_8037B9F0__func_8037A320
+#define playerDamageFall playerDamageFall__playerDamageKnockback
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageKnockback
 
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructV {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -740,68 +740,68 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
 
 void gobjSetMidProc(void *, void *);
-struct func_8037B9F0_StructB;
-s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+struct playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801DFAA4(void *, u8);
 extern s32 func_801518D4(u8, u8, s32);
-extern void func_8013A28C(s32, func_8037A320_StructE);
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
 extern void func_801CD228(void *, s32);
 extern u16 D_801BBBF4;
-extern func_8037A320_StructG *D_801BBCD0;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u8 D_801BBF44[];
 extern u8 D_80388A6C;
-extern u8 func_8037AC08[];
-#define func_8037A6F4 func_8037A6F4__decl
-extern u8 func_8037A6F4[];
+extern u8 playerDamageFall[];
+#define playerDamageSlide playerDamageSlide__decl
+extern u8 playerDamageSlide[];
 
-#undef func_8037A6F4
-#undef func_8037AC08
-#undef func_8037B9F0
-#define D_801BBCD0 D_801BBCD0__func_8037A320_c391e27a
-#define func_80010550 func_80010550__func_8037A320_c391e27a
-#define func_8013A28C func_8013A28C__func_8037A320_c391e27a
-#define func_8037A320_StructA func_8037A320_StructA__func_8037A320_c391e27a
-#define func_8037A320_StructE func_8037A320_StructE__func_8037A320_c391e27a
-#define func_8037A320_StructG func_8037A320_StructG__func_8037A320_c391e27a
-#define func_8037A320_StructP func_8037A320_StructP__func_8037A320_c391e27a
-#define func_8037A320_StructV func_8037A320_StructV__func_8037A320_c391e27a
-#define func_8037A6F4 func_8037A6F4__func_8037A320_c391e27a
-#define func_8037A6F4_StructO func_8037A6F4_StructO__func_8037A320_c391e27a
-#define func_8037A6F4_StructP func_8037A6F4_StructP__func_8037A320_c391e27a
-#define func_8037AC08 func_8037AC08__func_8037A320_c391e27a
-#define func_8037AC08_StructO func_8037AC08_StructO__func_8037A320_c391e27a
-#define func_8037AC08_StructP func_8037AC08_StructP__func_8037A320_c391e27a
-#define func_8037B9F0 func_8037B9F0__func_8037A320_c391e27a
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037A320_c391e27a
-typedef struct func_8037A320_StructV {
+#undef playerDamageSlide
+#undef playerDamageFall
+#undef playerDamageCheckDead
+#define D_801BBCD0 D_801BBCD0__playerDamageKnockback_c391e27a
+#define func_80010550 func_80010550__playerDamageKnockback_c391e27a
+#define func_8013A28C func_8013A28C__playerDamageKnockback_c391e27a
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageKnockback_c391e27a
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageKnockback_c391e27a
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageKnockback_c391e27a
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageKnockback_c391e27a
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageKnockback_c391e27a
+#define playerDamageSlide playerDamageSlide__playerDamageKnockback_c391e27a
+#define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageKnockback_c391e27a
+#define playerDamageSlide_StructP playerDamageSlide_StructP__playerDamageKnockback_c391e27a
+#define playerDamageFall playerDamageFall__playerDamageKnockback_c391e27a
+#define playerDamageFall_StructO playerDamageFall_StructO__playerDamageKnockback_c391e27a
+#define playerDamageFall_StructP playerDamageFall_StructP__playerDamageKnockback_c391e27a
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageKnockback_c391e27a
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageKnockback_c391e27a
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern s32 func_80010550(u32 **, void *);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-extern void func_8013A28C(s32, func_8037A320_StructE);
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -809,16 +809,16 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-typedef struct func_8037A6F4_StructP {
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
     u16 unk20;
     s16 unk22;
     s32 unk24;
-} func_8037A6F4_StructP;
-typedef struct func_8037A6F4_StructO {
+} playerDamageSlide_StructP;
+typedef struct playerDamageSlide_StructO {
     u8 pad[0x30];
     u32 unk30;
     u8 pad34[0xC];
@@ -826,26 +826,26 @@ typedef struct func_8037A6F4_StructO {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x10];
-    func_8037A6F4_StructP *unk5C;
-} func_8037A6F4_StructO;
-void func_8037A6F4(func_8037A6F4_StructO *arg0, s32 arg1);
-typedef struct func_8037AC08_StructP { u8 pad[0x20]; u16 unk20; } func_8037AC08_StructP;
-typedef struct func_8037AC08_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; func_8037AC08_StructP *unk5C; } func_8037AC08_StructO;
-void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1);
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-extern s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+    playerDamageSlide_StructP *unk5C;
+} playerDamageSlide_StructO;
+void playerDamageSlide(playerDamageSlide_StructO *arg0, s32 arg1);
+typedef struct playerDamageFall_StructP { u8 pad[0x20]; u16 unk20; } playerDamageFall_StructP;
+typedef struct playerDamageFall_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; playerDamageFall_StructP *unk5C; } playerDamageFall_StructO;
+void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1);
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+extern s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
-void func_8037A320(func_8037A320_StructA *arg0, s32 arg1) {
-    func_8037A320_StructP *sp2C;
+void playerDamageKnockback(playerDamageKnockback_StructA *arg0, s32 arg1) {
+    playerDamageKnockback_StructP *sp2C;
     s32 sp28;
     u16 sp26;
-    func_8037A320_StructV *v;
-    func_8037A320_StructE *e;
+    playerDamageKnockback_StructV *v;
+    playerDamageKnockback_StructE *e;
 extern s32 func_80010550();
 
     sp2C = arg0->unk5C;
     sp26 = func_80010550(arg1, sp2C);
-    sp28 = func_8037B9F0((struct func_8037B9F0_StructB *)arg0);
+    sp28 = playerDamageCheckDead((struct playerDamageCheckDead_StructB *)arg0);
     if (sp28 == 0) {
         if (arg0->unk30 & 8) {
             v = D_801BBCD0->unk2C;
@@ -866,7 +866,7 @@ extern s32 func_80010550();
                 e->h6 = 0;
                 func_8013A28C(arg1, *e);
                 D_80388A6C = D_80388A6C % 4;
-                gobjSetMidProc(arg0, func_8037AC08);
+                gobjSetMidProc(arg0, playerDamageFall);
                 return;
             }
             arg0->unk48 = 0.0f;
@@ -896,78 +896,78 @@ extern s32 func_80010550();
                 func_801CD228(arg0, arg1);
             }
             D_80388A6C = D_80388A6C % 4;
-            gobjSetMidProc(arg0, func_8037A6F4);
+            gobjSetMidProc(arg0, playerDamageSlide);
         }
     }
 }
 #undef D_801BBCD0
 #undef func_80010550
 #undef func_8013A28C
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037A6F4
-#undef func_8037A6F4_StructO
-#undef func_8037A6F4_StructP
-#undef func_8037AC08
-#undef func_8037AC08_StructO
-#undef func_8037AC08_StructP
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
-#define func_8037A6F4 func_8037A6F4__decl
-#define func_8037AC08 func_8037AC08__func_8037A320
-#define func_8037B9F0 func_8037B9F0__func_8037A320
-#undef func_8037AC08
-#undef func_8037B9F0
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageSlide
+#undef playerDamageSlide_StructO
+#undef playerDamageSlide_StructP
+#undef playerDamageFall
+#undef playerDamageFall_StructO
+#undef playerDamageFall_StructP
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
+#define playerDamageSlide playerDamageSlide__decl
+#define playerDamageFall playerDamageFall__playerDamageKnockback
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageKnockback
+#undef playerDamageFall
+#undef playerDamageCheckDead
 
-#undef func_8037A6F4
-#define D_8017DC42 D_8017DC42__func_8037A6F4
-#define D_801BBCD0 D_801BBCD0__func_8037A6F4
-#define D_8038A93C D_8038A93C__func_8037A6F4
-#define func_80010550 func_80010550__func_8037A6F4
-#define func_80020744 func_80020744__func_8037A6F4
-#define func_80020DAC func_80020DAC__func_8037A6F4
-#define func_8013A28C func_8013A28C__func_8037A6F4
-#define func_8037A320_StructA func_8037A320_StructA__func_8037A6F4
-#define func_8037A320_StructE func_8037A320_StructE__func_8037A6F4
-#define func_8037A320_StructG func_8037A320_StructG__func_8037A6F4
-#define func_8037A320_StructP func_8037A320_StructP__func_8037A6F4
-#define func_8037A320_StructV func_8037A320_StructV__func_8037A6F4
-#define func_8037A960 func_8037A960__func_8037A6F4
-#define func_8037AC08_StructCam func_8037AC08_StructCam__func_8037A6F4
-#define func_8037B86C func_8037B86C__func_8037A6F4
-#define func_8037B9F0 func_8037B9F0__func_8037A6F4
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037A6F4
+#undef playerDamageSlide
+#define D_8017DC42 D_8017DC42__playerDamageSlide
+#define D_801BBCD0 D_801BBCD0__playerDamageSlide
+#define D_8038A93C D_8038A93C__playerDamageSlide
+#define func_80010550 func_80010550__playerDamageSlide
+#define func_80020744 func_80020744__playerDamageSlide
+#define func_80020DAC func_80020DAC__playerDamageSlide
+#define func_8013A28C func_8013A28C__playerDamageSlide
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageSlide
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageSlide
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageSlide
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageSlide
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageSlide
+#define playerDamageGetUp playerDamageGetUp__playerDamageSlide
+#define playerDamageFall_StructCam playerDamageFall_StructCam__playerDamageSlide
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageSlide
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageSlide
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageSlide
 extern s16 D_8017DC42;
-typedef struct func_8037A320_StructV {
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern s8 D_8038A93C;
 extern s32 func_80010550(u32 **, void *);
 void func_80020744(s32);
 extern s32 func_80020DAC(s32);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-extern void func_8013A28C(s32, func_8037A320_StructE);
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -975,24 +975,24 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-void func_8037A960(func_8037A320_StructA *arg0, s32 arg1);
-typedef struct func_8037AC08_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_8037AC08_StructCam;
-extern void func_8037B86C();
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+void playerDamageGetUp(playerDamageKnockback_StructA *arg0, s32 arg1);
+typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
+extern void playerDamageDeathChangeRoom();
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
 
-typedef struct func_8037A6F4_StructP {
+typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
     u16 unk20;
     s16 unk22;
     s32 unk24;
-} func_8037A6F4_StructP;
+} playerDamageSlide_StructP;
 
-typedef struct func_8037A6F4_StructO {
+typedef struct playerDamageSlide_StructO {
     u8 pad[0x30];
     u32 unk30;
     u8 pad34[0xC];
@@ -1000,27 +1000,27 @@ typedef struct func_8037A6F4_StructO {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x10];
-    func_8037A6F4_StructP *unk5C;
-} func_8037A6F4_StructO;
+    playerDamageSlide_StructP *unk5C;
+} playerDamageSlide_StructO;
 
-void func_8037A6F4(func_8037A6F4_StructO *arg0, s32 arg1) {
+void playerDamageSlide(playerDamageSlide_StructO *arg0, s32 arg1) {
 extern s32 func_80010550();
-    func_8037A6F4_StructP *p;
-    func_8037AC08_StructCam *cam;
+    playerDamageSlide_StructP *p;
+    playerDamageFall_StructCam *cam;
     u16 result;
-    func_8037A320_StructE *value;
+    playerDamageKnockback_StructE *value;
 
     p = arg0->unk5C;
     if (p->unk20 == 0) {
         if (D_80388A6C == 2) {
-            cam = (func_8037AC08_StructCam *)D_801BBCD0->unk2C;
+            cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         } else if (D_80388A6C == 3) {
-            cam = (func_8037AC08_StructCam *)D_801BBCD0->unk2C;
+            cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         }
     }
-    if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0) {
+    if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
         result = func_80010550(arg1, (s32)p);
         if (arg0->unk30 & 4) {
             arg0->unk40 = arg0->unk40 * 0.9;
@@ -1031,16 +1031,16 @@ extern s32 func_80010550();
             }
         }
         if (result != 0) {
-            cam = (func_8037AC08_StructCam *)D_801BBCD0->unk2C;
+            cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
             if (func_801C5A1C(cam->unk4, cam->unk8 + 0.5, cam->unkC,
                              cam->unk4, cam->unk8 - 5.0, cam->unkC) != 0) {
                 if ((s32)*(u16 *)&D_8017DC42 <= 0) {
                     D_8038A93C = 0;
                     func_80020744(0xA);
-                    gobjSetMidProc(arg0, func_8037B86C);
+                    gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
                     return;
                 }
-                value = (func_8037A320_StructE *)&p->unk1C;
+                value = (playerDamageKnockback_StructE *)&p->unk1C;
                 if (D_80388A6C == 1 || D_80388A6C == 2) {
                     value->w0 = 0x01900074;
                 } else {
@@ -1052,7 +1052,7 @@ extern s32 func_80010550();
                 arg0->unk48 = 0.0f;
                 arg0->unk44 = 0.0f;
                 arg0->unk40 = 0.0f;
-                gobjSetMidProc(arg0, func_8037A960);
+                gobjSetMidProc(arg0, playerDamageGetUp);
             }
         }
     }
@@ -1064,182 +1064,182 @@ extern s32 func_80010550();
 #undef func_80020744
 #undef func_80020DAC
 #undef func_8013A28C
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037A960
-#undef func_8037AC08_StructCam
-#undef func_8037B86C
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
-#define func_8037A6F4 func_8037A6F4__decl
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageGetUp
+#undef playerDamageFall_StructCam
+#undef playerDamageDeathChangeRoom
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
+#define playerDamageSlide playerDamageSlide__decl
 
 
-extern s32 func_8037B9F0();
-void func_8037A960(func_8037A320_StructA *arg0, s32 arg1) {
-    func_8037A320_StructP *sp[1];
-    func_8037A320_StructV *q;
-    func_8037A320_StructE *e;
+extern s32 playerDamageCheckDead();
+void playerDamageGetUp(playerDamageKnockback_StructA *arg0, s32 arg1) {
+    playerDamageKnockback_StructP *sp[1];
+    playerDamageKnockback_StructV *q;
+    playerDamageKnockback_StructE *e;
     extern s32 func_80010550();
-    extern void func_8037AA80();
+    extern void playerDamageGetUpEnd();
     sp[0] = arg0->unk5C;
-    if (func_8037B9F0((struct func_8037B9F0_StructB *)arg0) == 0) {
+    if (playerDamageCheckDead((struct playerDamageCheckDead_StructB *)arg0) == 0) {
         q = D_801BBCD0->unk2C;
         if (func_801C5A1C(q->unk4, q->unk8 + 1.0, q->unkC, q->unk4, q->unk8 - 7.0, q->unkC) != 0) {
             if (func_80010550(arg1, (s32)sp[0]) != 0) {
                 if (D_80388A6C == 1 || D_80388A6C == 2) {
-                    e = (func_8037A320_StructE *)sp[0];
-                    ((func_8037A320_StructP *)e)->e.w0 = 0x01900075;
-                    e = &((func_8037A320_StructP *)e)->e;
+                    e = (playerDamageKnockback_StructE *)sp[0];
+                    ((playerDamageKnockback_StructP *)e)->e.w0 = 0x01900075;
+                    e = &((playerDamageKnockback_StructP *)e)->e;
                 } else {
-                    e = (func_8037A320_StructE *)sp[0];
-                    ((func_8037A320_StructP *)e)->e.w0 = 0x01900077;
-                    e = &((func_8037A320_StructP *)e)->e;
+                    e = (playerDamageKnockback_StructE *)sp[0];
+                    ((playerDamageKnockback_StructP *)e)->e.w0 = 0x01900077;
+                    e = &((playerDamageKnockback_StructP *)e)->e;
                 }
                 e->h4 = 0;
                 e->h6 = 0;
                 func_8013A28C(arg1, *e);
-                gobjSetMidProc(arg0, func_8037AA80);
+                gobjSetMidProc(arg0, playerDamageGetUpEnd);
             }
         }
     }
 }
 
-#define func_8037AB08 func_8037AB08__func_8037AA80
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-typedef struct func_8037AA80_StructA { u8 pad[0x5C]; s32 unk5C; } func_8037AA80_StructA;
-extern func_8037AA80_Struct D_80216B90;
-extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
-extern void func_8037AB08();
+#define playerDamageRecover playerDamageRecover__playerDamageGetUpEnd
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+typedef struct playerDamageGetUpEnd_StructA { u8 pad[0x5C]; s32 unk5C; } playerDamageGetUpEnd_StructA;
+extern playerDamageGetUpEnd_Struct D_80216B90;
+extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+extern void playerDamageRecover();
 
-extern s32 func_8037B9F0();
-void func_8037AA80(func_8037AA80_StructA *arg0, s32 arg1) {
+extern s32 playerDamageCheckDead();
+void playerDamageGetUpEnd(playerDamageGetUpEnd_StructA *arg0, s32 arg1) {
     s32 sp24;
     extern s32 func_80010550();
 
     sp24 = arg0->unk5C;
-    if ((func_8037B9F0((void *)arg0) == 0) && (func_80010550(arg1, sp24) != 0)) {
+    if ((playerDamageCheckDead((void *)arg0) == 0) && (func_80010550(arg1, sp24) != 0)) {
         func_80011140(arg1, sp24, D_80216B90, 5);
-        gobjSetMidProc(arg0, func_8037AB08);
+        gobjSetMidProc(arg0, playerDamageRecover);
     }
 }
-#undef func_8037AB08
+#undef playerDamageRecover
 
-#define D_80216B90 D_80216B90__func_8037AB08
-#define func_80011140 func_80011140__func_8037AB08
-#define func_8037B9F0 func_8037B9F0__func_8037AB08
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-s32 func_8037B9F0(func_8037B9F0_StructB *arg0);
-typedef struct func_8037BAEC_StructBBBF0 {
+#define D_80216B90 D_80216B90__playerDamageRecover
+#define func_80011140 func_80011140__playerDamageRecover
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageRecover
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(playerDamageCheckDead_StructB *arg0);
+typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
-} func_8037BAEC_StructBBBF0;
-extern func_8037BAEC_StructBBBF0 D_801BBBF0;
-typedef struct func_8037AB08_S { s32 a; s32 b; s32 c; } func_8037AB08_S;
-typedef struct func_8037AB08_P { u8 pad[0x1C]; s32 unk1C; } func_8037AB08_P;
-typedef struct func_8037AB08_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; func_8037AB08_P *unk5C; } func_8037AB08_O;
-typedef struct func_8037AB08_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } func_8037AB08_B;
-extern func_8037AB08_S D_80216B90;
+} playerDamageRequest_StructBBBF0;
+extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+typedef struct playerDamageRecover_S { s32 a; s32 b; s32 c; } playerDamageRecover_S;
+typedef struct playerDamageRecover_P { u8 pad[0x1C]; s32 unk1C; } playerDamageRecover_P;
+typedef struct playerDamageRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x24]; s32 unk54; u8 pad3[4]; playerDamageRecover_P *unk5C; } playerDamageRecover_O;
+typedef struct playerDamageRecover_B { u8 pad[0x230]; u8 unk230; u8 pad2[0xEF0-0x231]; u16 unkEF0; u8 pad3[0xEFC-0xEF2]; s32 unkEFC; } playerDamageRecover_B;
+extern playerDamageRecover_S D_80216B90;
 extern s16 D_80216BF8;
 extern u8 D_8038A93E;
-extern func_8037AB08_B D_801BBBF0_;
-extern u16 func_80011140(s32, s32, func_8037AB08_S, s32);
+extern playerDamageRecover_B D_801BBBF0_;
+extern u16 func_80011140(s32, s32, playerDamageRecover_S, s32);
 extern void func_801C4A5C(void *, s32);
 extern u8 func_801E5010[];
-void func_8037AB08(func_8037AB08_O *arg0, s32 arg1) {
-    func_8037AB08_P *p = arg0->unk5C;
-    if (func_8037B9F0(arg0) == 0) {
+void playerDamageRecover(playerDamageRecover_O *arg0, s32 arg1) {
+    playerDamageRecover_P *p = arg0->unk5C;
+    if (playerDamageCheckDead(arg0) == 0) {
         func_80011140(arg1, p, D_80216B90, 5);
         if (p->unk1C == 0x01680041) {
-            arg0->unk54 = ((func_8037AB08_B *)&D_801BBBF0)->unkEFC;
+            arg0->unk54 = ((playerDamageRecover_B *)&D_801BBBF0)->unkEFC;
             func_801C4A5C(arg0, 0);
             arg0->unk2C |= 0x40;
             arg0->unk2C |= 0x20;
             arg0->unk2C |= 0x80;
-            ((func_8037AB08_B *)&D_801BBBF0)->unkEF0 = 0x80;
+            ((playerDamageRecover_B *)&D_801BBBF0)->unkEF0 = 0x80;
             D_80216BF8 = 0x2D;
-            ((func_8037AB08_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
-            ((func_8037AB08_B *)&D_801BBBF0)->unk230 = D_8038A93E;
+            ((playerDamageRecover_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
+            ((playerDamageRecover_B *)&D_801BBBF0)->unk230 = D_8038A93E;
             gobjSetMidProc(arg0, func_801E5010);
         }
     }
 }
 #undef D_80216B90
 #undef func_80011140
-#undef func_8037B9F0
+#undef playerDamageCheckDead
 
-#define D_801BBCD0 D_801BBCD0__func_8037AC08
-#define func_8013A28C func_8013A28C__func_8037AC08
-#define func_8037B118 func_8037B118__func_8037AC08
+#define D_801BBCD0 D_801BBCD0__playerDamageFall
+#define func_8013A28C func_8013A28C__playerDamageFall
+#define playerDamageDownDir03 playerDamageDownDir03__playerDamageFall
 
-typedef struct func_8037AC08_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_8037AC08_StructCam;
-typedef struct func_8037AC08_StructHolder { u8 pad[0x2C]; func_8037AC08_StructCam *unk2C; } func_8037AC08_StructHolder;
-typedef struct func_8037AC08_StructP { u8 pad[0x20]; u16 unk20; } func_8037AC08_StructP;
-typedef struct func_8037AC08_StructW { s32 a; s32 b; s32 c; } func_8037AC08_StructW;
-typedef struct func_8037AC08_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; func_8037AC08_StructP *unk5C; } func_8037AC08_StructO;
+typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
+typedef struct playerDamageFall_StructHolder { u8 pad[0x2C]; playerDamageFall_StructCam *unk2C; } playerDamageFall_StructHolder;
+typedef struct playerDamageFall_StructP { u8 pad[0x20]; u16 unk20; } playerDamageFall_StructP;
+typedef struct playerDamageFall_StructW { s32 a; s32 b; s32 c; } playerDamageFall_StructW;
+typedef struct playerDamageFall_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; playerDamageFall_StructP *unk5C; } playerDamageFall_StructO;
 
-extern func_8037AC08_StructHolder *D_801BBCD0;
-#define func_8037AEA8 func_8037AEA8__decl228
-extern u8 func_8037AEA8[];
-extern u8 func_8037B118[];
+extern playerDamageFall_StructHolder *D_801BBCD0;
+#define playerDamageDownDir12 playerDamageDownDir12__decl228
+extern u8 playerDamageDownDir12[];
+extern u8 playerDamageDownDir03[];
 
 #undef D_801BBCD0
 #undef func_8013A28C
-#undef func_8037AEA8
-#undef func_8037B118
-#define D_801BBBF0 D_801BBBF0__func_8037AC08_4f29beb4
-#define D_801BBCD0 D_801BBCD0__func_8037AC08_4f29beb4
-#define func_80010550 func_80010550__func_8037AC08_4f29beb4
-#define func_8013A28C func_8013A28C__func_8037AC08_4f29beb4
-#define func_8037A320_StructA func_8037A320_StructA__func_8037AC08_4f29beb4
-#define func_8037A320_StructE func_8037A320_StructE__func_8037AC08_4f29beb4
-#define func_8037A320_StructG func_8037A320_StructG__func_8037AC08_4f29beb4
-#define func_8037A320_StructP func_8037A320_StructP__func_8037AC08_4f29beb4
-#define func_8037A320_StructV func_8037A320_StructV__func_8037AC08_4f29beb4
-#define func_8037AC08_StructCam func_8037AC08_StructCam__func_8037AC08_4f29beb4
-#define func_8037AC08_StructHolder func_8037AC08_StructHolder__func_8037AC08_4f29beb4
-#define func_8037AC08_StructO func_8037AC08_StructO__func_8037AC08_4f29beb4
-#define func_8037AC08_StructP func_8037AC08_StructP__func_8037AC08_4f29beb4
-#define func_8037AEA8 func_8037AEA8__func_8037AC08_4f29beb4
-#define func_8037B118 func_8037B118__func_8037AC08_4f29beb4
-#define func_8037B118_StructA func_8037B118_StructA__func_8037AC08_4f29beb4
-#define func_8037B118_StructP func_8037B118_StructP__func_8037AC08_4f29beb4
-#define func_8037B118_StructV func_8037B118_StructV__func_8037AC08_4f29beb4
-#define func_8037B9F0 func_8037B9F0__func_8037AC08_4f29beb4
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037AC08_4f29beb4
-#define func_8037BAEC_StructBBBF0 func_8037BAEC_StructBBBF0__func_8037AC08_4f29beb4
-typedef struct func_8037BAEC_StructBBBF0 {
+#undef playerDamageDownDir12
+#undef playerDamageDownDir03
+#define D_801BBBF0 D_801BBBF0__playerDamageFall_4f29beb4
+#define D_801BBCD0 D_801BBCD0__playerDamageFall_4f29beb4
+#define func_80010550 func_80010550__playerDamageFall_4f29beb4
+#define func_8013A28C func_8013A28C__playerDamageFall_4f29beb4
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageFall_4f29beb4
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageFall_4f29beb4
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageFall_4f29beb4
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageFall_4f29beb4
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageFall_4f29beb4
+#define playerDamageFall_StructCam playerDamageFall_StructCam__playerDamageFall_4f29beb4
+#define playerDamageFall_StructHolder playerDamageFall_StructHolder__playerDamageFall_4f29beb4
+#define playerDamageFall_StructO playerDamageFall_StructO__playerDamageFall_4f29beb4
+#define playerDamageFall_StructP playerDamageFall_StructP__playerDamageFall_4f29beb4
+#define playerDamageDownDir12 playerDamageDownDir12__playerDamageFall_4f29beb4
+#define playerDamageDownDir03 playerDamageDownDir03__playerDamageFall_4f29beb4
+#define playerDamageDownDir03_StructA playerDamageDownDir03_StructA__playerDamageFall_4f29beb4
+#define playerDamageDownDir03_StructP playerDamageDownDir03_StructP__playerDamageFall_4f29beb4
+#define playerDamageDownDir03_StructV playerDamageDownDir03_StructV__playerDamageFall_4f29beb4
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageFall_4f29beb4
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageFall_4f29beb4
+#define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageFall_4f29beb4
+typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
-} func_8037BAEC_StructBBBF0;
-extern func_8037BAEC_StructBBBF0 D_801BBBF0;
-typedef struct func_8037A320_StructV {
+} playerDamageRequest_StructBBBF0;
+extern playerDamageRequest_StructBBBF0 D_801BBBF0;
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
 extern u16 func_80010550();
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-extern void func_8013A28C(s32, func_8037A320_StructE);
-typedef struct func_8037AC08_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_8037AC08_StructCam;
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -1247,24 +1247,24 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-void func_8037AEA8(func_8037A320_StructA *arg0, s32 arg1, s32 arg2);
-typedef struct func_8037B118_StructV { s32 w0; s32 w4; s32 w8; } func_8037B118_StructV;
-typedef struct func_8037B118_StructP { u8 pad[0x1C]; func_8037B118_StructV v; } func_8037B118_StructP;
-typedef struct func_8037B118_StructA { u8 pad[0x5C]; func_8037B118_StructP *p; } func_8037B118_StructA;
-void func_8037B118(func_8037B118_StructA *arg0, s32 arg1);
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 arg2);
+typedef struct playerDamageDownDir03_StructV { s32 w0; s32 w4; s32 w8; } playerDamageDownDir03_StructV;
+typedef struct playerDamageDownDir03_StructP { u8 pad[0x1C]; playerDamageDownDir03_StructV v; } playerDamageDownDir03_StructP;
+typedef struct playerDamageDownDir03_StructA { u8 pad[0x5C]; playerDamageDownDir03_StructP *p; } playerDamageDownDir03_StructA;
+void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1);
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
 
-typedef struct func_8037AC08_StructHolder { u8 pad[0x2C]; func_8037AC08_StructCam *unk2C; } func_8037AC08_StructHolder;
-typedef struct func_8037AC08_StructP { u8 pad[0x1C]; s32 unk1C; u16 unk20; } func_8037AC08_StructP;
-typedef struct func_8037AC08_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; func_8037AC08_StructP *unk5C; } func_8037AC08_StructO;
+typedef struct playerDamageFall_StructHolder { u8 pad[0x2C]; playerDamageFall_StructCam *unk2C; } playerDamageFall_StructHolder;
+typedef struct playerDamageFall_StructP { u8 pad[0x1C]; s32 unk1C; u16 unk20; } playerDamageFall_StructP;
+typedef struct playerDamageFall_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; playerDamageFall_StructP *unk5C; } playerDamageFall_StructO;
 
-void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
-    func_8037AC08_StructP *p;
-    func_8037AC08_StructCam *cam;
+void playerDamageFall(playerDamageFall_StructO *arg0, s32 arg1) {
+    playerDamageFall_StructP *p;
+    playerDamageFall_StructCam *cam;
     u16 s;
     u8 *v;
     s32 r;
@@ -1274,17 +1274,17 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
         arg0->unk48 = 0.0f;
         arg0->unk44 = 0.0f;
         arg0->unk40 = 0.0f;
-        (*(func_8037AC08_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C->unk8 -= 5.0;
+        (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C->unk8 -= 5.0;
         if (D_80388A6C == 2) {
-            cam = (*(func_8037AC08_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            cam = (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         } else if (D_80388A6C == 3) {
-            cam = (*(func_8037AC08_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
+            cam = (*(playerDamageFall_StructHolder **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
             cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
         }
     }
     s = func_80010550(arg1, (s32)p, (s32)arg0);
-    if (func_8037B9F0((void *)arg0) == 0 && s != 0) {
+    if (playerDamageCheckDead((void *)arg0) == 0 && s != 0) {
         if (arg0->unk30 & 4) {
             if (D_80388A6C < 4) {
                 func_801518D4(0, 7, 6);
@@ -1299,16 +1299,16 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
             }
             *(u16 *)(v + 4) = 0;
             *(u16 *)(v + 6) = 0;
-            func_8013A28C(arg1, *(func_8037A320_StructE *)v);
-            cam = (func_8037AC08_StructCam *)D_801BBCD0->unk2C;
+            func_8013A28C(arg1, *(playerDamageKnockback_StructE *)v);
+            cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
             r = func_801C5A1C(cam->unk4, cam->unk8 + 0.5, cam->unkC, cam->unk4, cam->unk8 - 1.0, cam->unkC);
             if (r == 0 || !(((*(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x4D || *(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x50) && *((u8 *)&D_801BBBF0 + 0x35B) >= 2) || (*(u16 *)((u8 *)&D_801BBBF0 + 4) == 0x51 && *((u8 *)&D_801BBBF0 + 0x35B) == 2))) {
                 func_801CD228(arg0, arg1);
             }
             if (D_80388A6C == 1 || D_80388A6C == 2) {
-                gobjSetMidProc(arg0, func_8037AEA8);
+                gobjSetMidProc(arg0, playerDamageDownDir12);
             } else {
-                gobjSetMidProc(arg0, func_8037B118);
+                gobjSetMidProc(arg0, playerDamageDownDir03);
             }
         }
     }
@@ -1317,67 +1317,67 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
 #undef D_801BBCD0
 #undef func_80010550
 #undef func_8013A28C
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructG
-#undef func_8037A320_StructP
-#undef func_8037A320_StructV
-#undef func_8037AC08_StructCam
-#undef func_8037AC08_StructHolder
-#undef func_8037AC08_StructO
-#undef func_8037AC08_StructP
-#undef func_8037AEA8
-#undef func_8037B118
-#undef func_8037B118_StructA
-#undef func_8037B118_StructP
-#undef func_8037B118_StructV
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
-#undef func_8037BAEC_StructBBBF0
-#define D_801BBCD0 D_801BBCD0__func_8037AC08
-#define func_8013A28C func_8013A28C__func_8037AC08
-#define func_8037AEA8 func_8037AEA8__decl228
-#define func_8037B118 func_8037B118__func_8037AC08
-#undef func_8037AEA8
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructP
+#undef playerDamageKnockback_StructV
+#undef playerDamageFall_StructCam
+#undef playerDamageFall_StructHolder
+#undef playerDamageFall_StructO
+#undef playerDamageFall_StructP
+#undef playerDamageDownDir12
+#undef playerDamageDownDir03
+#undef playerDamageDownDir03_StructA
+#undef playerDamageDownDir03_StructP
+#undef playerDamageDownDir03_StructV
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
+#undef playerDamageRequest_StructBBBF0
+#define D_801BBCD0 D_801BBCD0__playerDamageFall
+#define func_8013A28C func_8013A28C__playerDamageFall
+#define playerDamageDownDir12 playerDamageDownDir12__decl228
+#define playerDamageDownDir03 playerDamageDownDir03__playerDamageFall
+#undef playerDamageDownDir12
 #undef D_801BBCD0
 #undef func_8013A28C
-#undef func_8037B118
+#undef playerDamageDownDir03
 
-#define D_8017DC42 D_8017DC42__func_8037AEA8
-#define D_8038A93C D_8038A93C__func_8037AEA8
-#define gobjSetMidProc gobjSetMidProc__func_8037AEA8
-#define func_80010550 func_80010550__func_8037AEA8
-#define func_80020744 func_80020744__func_8037AEA8
-#define func_80020DAC func_80020DAC__func_8037AEA8
-#define func_8013A28C func_8013A28C__func_8037AEA8
-#define func_801DFAA4 func_801DFAA4__func_8037AEA8
-#define func_8037A320_StructA func_8037A320_StructA__func_8037AEA8
-#define func_8037A320_StructE func_8037A320_StructE__func_8037AEA8
-#define func_8037A320_StructP func_8037A320_StructP__func_8037AEA8
-#define func_8037AFD0 func_8037AFD0__func_8037AEA8
-#define func_8037B118 func_8037B118__func_8037AEA8
-#define func_8037B118_StructA func_8037B118_StructA__func_8037AEA8
-#define func_8037B118_StructP func_8037B118_StructP__func_8037AEA8
-#define func_8037B118_StructV func_8037B118_StructV__func_8037AEA8
-#define func_8037B86C func_8037B86C__func_8037AEA8
-#define func_8037B9F0 func_8037B9F0__func_8037AEA8
-#define func_8037AEA8 D_8037AEA8
+#define D_8017DC42 D_8017DC42__playerDamageDownDir12
+#define D_8038A93C D_8038A93C__playerDamageDownDir12
+#define gobjSetMidProc gobjSetMidProc__playerDamageDownDir12
+#define func_80010550 func_80010550__playerDamageDownDir12
+#define func_80020744 func_80020744__playerDamageDownDir12
+#define func_80020DAC func_80020DAC__playerDamageDownDir12
+#define func_8013A28C func_8013A28C__playerDamageDownDir12
+#define func_801DFAA4 func_801DFAA4__playerDamageDownDir12
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageDownDir12
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageDownDir12
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageDownDir12
+#define playerDamageDir12Turn playerDamageDir12Turn__playerDamageDownDir12
+#define playerDamageDownDir03 playerDamageDownDir03__playerDamageDownDir12
+#define playerDamageDownDir03_StructA playerDamageDownDir03_StructA__playerDamageDownDir12
+#define playerDamageDownDir03_StructP playerDamageDownDir03_StructP__playerDamageDownDir12
+#define playerDamageDownDir03_StructV playerDamageDownDir03_StructV__playerDamageDownDir12
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDownDir12
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageDownDir12
+#define playerDamageDownDir12 D_8037AEA8
 extern u16 D_8017DC42;
 extern s8 D_8038A93C;
 extern u16 func_80010550();
 void func_80020744(s32);
 extern s32 func_80020DAC(s32);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -1385,46 +1385,46 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-typedef struct func_8037B118_StructV { s32 w0; s32 w4; s32 w8; } func_8037B118_StructV;
-typedef struct func_8037B118_StructP { u8 pad[0x1C]; func_8037B118_StructV v; } func_8037B118_StructP;
-typedef struct func_8037B118_StructA { u8 pad[0x5C]; func_8037B118_StructP *p; } func_8037B118_StructA;
-extern s32 func_8037B9F0(func_8037B9F0_StructB *arg0);
-#undef func_8037AEA8
-#undef func_8037B118
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+typedef struct playerDamageDownDir03_StructV { s32 w0; s32 w4; s32 w8; } playerDamageDownDir03_StructV;
+typedef struct playerDamageDownDir03_StructP { u8 pad[0x1C]; playerDamageDownDir03_StructV v; } playerDamageDownDir03_StructP;
+typedef struct playerDamageDownDir03_StructA { u8 pad[0x5C]; playerDamageDownDir03_StructP *p; } playerDamageDownDir03_StructA;
+extern s32 playerDamageCheckDead(playerDamageCheckDead_StructB *arg0);
+#undef playerDamageDownDir12
+#undef playerDamageDownDir03
 
-typedef struct func_8037AEA8_StructU {
+typedef struct playerDamageDownDir12_StructU {
     u32 w0;
     u16 h4;
-} func_8037AEA8_StructU;
-typedef struct func_8037AEA8_StructP {
+} playerDamageDownDir12_StructU;
+typedef struct playerDamageDownDir12_StructP {
     u8 pad[0x1C];
     union {
-        func_8037A320_StructE e;
-        func_8037AEA8_StructU u;
+        playerDamageKnockback_StructE e;
+        playerDamageDownDir12_StructU u;
     } x;
-} func_8037AEA8_StructP;
-extern void func_8037AFD0();
-extern void func_8037B86C();
+} playerDamageDownDir12_StructP;
+extern void playerDamageDir12Turn();
+extern void playerDamageDeathChangeRoom();
 
 extern void func_8013A28C();
 extern void gobjSetMidProc(void *, s32);
 extern s32 func_801DFAA4(void *, u8);
-void func_8037AEA8(func_8037A320_StructA *arg0, s32 arg1, s32 arg2) {
-    func_8037AEA8_StructP *sp24;
+void playerDamageDownDir12(playerDamageKnockback_StructA *arg0, s32 arg1, s32 arg2) {
+    playerDamageDownDir12_StructP *sp24;
     s32 n;
     u16 sp1E;
-    func_8037A320_StructE *v;
+    playerDamageKnockback_StructE *v;
 
     n = (s32)arg0->unk5C;
-    sp24 = (func_8037AEA8_StructP *)n;
+    sp24 = (playerDamageDownDir12_StructP *)n;
     sp1E = func_80010550(arg1, n, arg2);
     n = 0;
-    if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0) {
+    if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
         v = &sp24->x.e;
         sp24 = NULL;
-        if (((func_8037AEA8_StructU *)v)->h4 >= 0x15) {
+        if (((playerDamageDownDir12_StructU *)v)->h4 >= 0x15) {
             if (func_80020DAC(0x308) == 0) {
                 if (func_80020DAC(0x309) == 0) {
                     if (func_80020DAC(0x30A) == 0) {
@@ -1440,12 +1440,12 @@ void func_8037AEA8(func_8037A320_StructA *arg0, s32 arg1, s32 arg2) {
                 v->h4 = 0;
                 v->h6 = 0;
                 func_8013A28C(arg1, *v);
-                gobjSetMidProc(arg0, func_8037AFD0);
+                gobjSetMidProc(arg0, playerDamageDir12Turn);
                 return;
             }
             D_8038A93C = 0;
             func_80020744(0xA);
-            gobjSetMidProc(arg0, func_8037B86C);
+            gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
         }
     }
 }
@@ -1457,56 +1457,56 @@ void func_8037AEA8(func_8037A320_StructA *arg0, s32 arg1, s32 arg2) {
 #undef func_80020DAC
 #undef func_8013A28C
 #undef func_801DFAA4
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructP
-#undef func_8037AFD0
-#undef func_8037B118
-#undef func_8037B118_StructA
-#undef func_8037B118_StructP
-#undef func_8037B118_StructV
-#undef func_8037B86C
-#undef func_8037B9F0
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructP
+#undef playerDamageDir12Turn
+#undef playerDamageDownDir03
+#undef playerDamageDownDir03_StructA
+#undef playerDamageDownDir03_StructP
+#undef playerDamageDownDir03_StructV
+#undef playerDamageDeathChangeRoom
+#undef playerDamageCheckDead
 
 
 
-#define D_801BBCD0 D_801BBCD0__func_8037AFD0
-#define D_80388A5C D_80388A5C__func_8037AFD0
-#define func_80010550 func_80010550__func_8037AFD0
-#define func_80011140 func_80011140__func_8037AFD0
-#define func_8037A320_StructG func_8037A320_StructG__func_8037AFD0
-#define func_8037A320_StructV func_8037A320_StructV__func_8037AFD0
-#define func_8037A6F4_StructO func_8037A6F4_StructO__func_8037AFD0
-#define func_8037A6F4_StructP func_8037A6F4_StructP__func_8037AFD0
-#define func_8037AA80_Struct func_8037AA80_Struct__func_8037AFD0
-#define func_8037AA80_StructA func_8037AA80_StructA__func_8037AFD0
-#define func_8037AC08_StructCam func_8037AC08_StructCam__func_8037AFD0
-#define func_8037B08C func_8037B08C__func_8037AFD0
-#define func_8037B9F0 func_8037B9F0__func_8037AFD0
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037AFD0
-typedef struct func_8037A320_StructV {
+#define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn
+#define D_80388A5C D_80388A5C__playerDamageDir12Turn
+#define func_80010550 func_80010550__playerDamageDir12Turn
+#define func_80011140 func_80011140__playerDamageDir12Turn
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn
+#define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn
+#define playerDamageSlide_StructP playerDamageSlide_StructP__playerDamageDir12Turn
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageDir12Turn
+#define playerDamageGetUpEnd_StructA playerDamageGetUpEnd_StructA__playerDamageDir12Turn
+#define playerDamageFall_StructCam playerDamageFall_StructCam__playerDamageDir12Turn
+#define playerDamageDir12Rise playerDamageDir12Rise__playerDamageDir12Turn
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageDir12Turn
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageDir12Turn
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-extern func_8037AA80_Struct D_80388A5C;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+extern playerDamageGetUpEnd_Struct D_80388A5C;
 extern u16 func_80010550(u32 **, void *);
-extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
-typedef struct func_8037A6F4_StructP {
+extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
     u16 unk20;
     s16 unk22;
     s32 unk24;
-} func_8037A6F4_StructP;
-typedef struct func_8037A6F4_StructO {
+} playerDamageSlide_StructP;
+typedef struct playerDamageSlide_StructO {
     u8 pad[0x30];
     u32 unk30;
     u8 pad34[0xC];
@@ -1514,66 +1514,66 @@ typedef struct func_8037A6F4_StructO {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x10];
-    func_8037A6F4_StructP *unk5C;
-} func_8037A6F4_StructO;
-typedef struct func_8037AC08_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_8037AC08_StructCam;
-typedef struct func_8037AA80_StructA { u8 pad[0x5C]; s32 unk5C; } func_8037AA80_StructA;
-void func_8037B08C(func_8037AA80_StructA *arg0, s32 arg1);
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+    playerDamageSlide_StructP *unk5C;
+} playerDamageSlide_StructO;
+typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
+typedef struct playerDamageGetUpEnd_StructA { u8 pad[0x5C]; s32 unk5C; } playerDamageGetUpEnd_StructA;
+void playerDamageDir12Rise(playerDamageGetUpEnd_StructA *arg0, s32 arg1);
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
 
 #undef D_801BBCD0
 #undef D_80388A5C
 #undef func_80010550
 #undef func_80011140
-#undef func_8037A320_StructG
-#undef func_8037A320_StructV
-#undef func_8037A6F4_StructO
-#undef func_8037A6F4_StructP
-#undef func_8037AA80_Struct
-#undef func_8037AA80_StructA
-#undef func_8037AC08_StructCam
-#undef func_8037B08C
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
-#define D_801BBCD0 D_801BBCD0__func_8037AFD0_d5452d47
-#define D_80388A5C D_80388A5C__func_8037AFD0_d5452d47
-#define func_80010550 func_80010550__func_8037AFD0_d5452d47
-#define func_80011140 func_80011140__func_8037AFD0_d5452d47
-#define func_8037A320_StructG func_8037A320_StructG__func_8037AFD0_d5452d47
-#define func_8037A320_StructV func_8037A320_StructV__func_8037AFD0_d5452d47
-#define func_8037A6F4_StructO func_8037A6F4_StructO__func_8037AFD0_d5452d47
-#define func_8037A6F4_StructP func_8037A6F4_StructP__func_8037AFD0_d5452d47
-#define func_8037AA80_Struct func_8037AA80_Struct__func_8037AFD0_d5452d47
-#define func_8037AA80_StructA func_8037AA80_StructA__func_8037AFD0_d5452d47
-#define func_8037AC08_StructCam func_8037AC08_StructCam__func_8037AFD0_d5452d47
-#define func_8037B08C func_8037B08C__func_8037AFD0_d5452d47
-#define func_8037B9F0 func_8037B9F0__func_8037AFD0_d5452d47
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037AFD0_d5452d47
-typedef struct func_8037A320_StructV {
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructV
+#undef playerDamageSlide_StructO
+#undef playerDamageSlide_StructP
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageGetUpEnd_StructA
+#undef playerDamageFall_StructCam
+#undef playerDamageDir12Rise
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
+#define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn_d5452d47
+#define D_80388A5C D_80388A5C__playerDamageDir12Turn_d5452d47
+#define func_80010550 func_80010550__playerDamageDir12Turn_d5452d47
+#define func_80011140 func_80011140__playerDamageDir12Turn_d5452d47
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn_d5452d47
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn_d5452d47
+#define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn_d5452d47
+#define playerDamageSlide_StructP playerDamageSlide_StructP__playerDamageDir12Turn_d5452d47
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageDir12Turn_d5452d47
+#define playerDamageGetUpEnd_StructA playerDamageGetUpEnd_StructA__playerDamageDir12Turn_d5452d47
+#define playerDamageFall_StructCam playerDamageFall_StructCam__playerDamageDir12Turn_d5452d47
+#define playerDamageDir12Rise playerDamageDir12Rise__playerDamageDir12Turn_d5452d47
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageDir12Turn_d5452d47
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageDir12Turn_d5452d47
+typedef struct playerDamageKnockback_StructV {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8037A320_StructV;
-typedef struct func_8037A320_StructG {
+} playerDamageKnockback_StructV;
+typedef struct playerDamageKnockback_StructG {
     u8 pad[0x2C];
-    func_8037A320_StructV *unk2C;
-} func_8037A320_StructG;
-extern func_8037A320_StructG *D_801BBCD0;
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-extern func_8037AA80_Struct D_80388A5C;
+    playerDamageKnockback_StructV *unk2C;
+} playerDamageKnockback_StructG;
+extern playerDamageKnockback_StructG *D_801BBCD0;
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+extern playerDamageGetUpEnd_Struct D_80388A5C;
 extern u16 func_80010550();
-extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
-typedef struct func_8037A6F4_StructP {
+extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+typedef struct playerDamageSlide_StructP {
     u8 pad[0x1C];
     u32 unk1C;
     u16 unk20;
     s16 unk22;
     s32 unk24;
-} func_8037A6F4_StructP;
-typedef struct func_8037A6F4_StructO {
+} playerDamageSlide_StructP;
+typedef struct playerDamageSlide_StructO {
     u8 pad[0x30];
     u32 unk30;
     u8 pad34[0xC];
@@ -1581,115 +1581,115 @@ typedef struct func_8037A6F4_StructO {
     f32 unk44;
     f32 unk48;
     u8 pad4C[0x10];
-    func_8037A6F4_StructP *unk5C;
-} func_8037A6F4_StructO;
-typedef struct func_8037AC08_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_8037AC08_StructCam;
-typedef struct func_8037AA80_StructA { u8 pad[0x5C]; s32 unk5C; } func_8037AA80_StructA;
-void func_8037B08C(func_8037AA80_StructA *arg0, s32 arg1);
-typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
-s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
+    playerDamageSlide_StructP *unk5C;
+} playerDamageSlide_StructO;
+typedef struct playerDamageFall_StructCam { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } playerDamageFall_StructCam;
+typedef struct playerDamageGetUpEnd_StructA { u8 pad[0x5C]; s32 unk5C; } playerDamageGetUpEnd_StructA;
+void playerDamageDir12Rise(playerDamageGetUpEnd_StructA *arg0, s32 arg1);
+typedef struct playerDamageCheckDead_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerDamageCheckDead_StructB;
+s32 playerDamageCheckDead(struct playerDamageCheckDead_StructB *arg0);
 
 
-void func_8037AFD0(func_8037A6F4_StructO *arg0, s32 arg1) {
-    func_8037A6F4_StructP *saved;
-    func_8037A6F4_StructP **pp = &saved;
+void playerDamageDir12Turn(playerDamageSlide_StructO *arg0, s32 arg1) {
+    playerDamageSlide_StructP *saved;
+    playerDamageSlide_StructP **pp = &saved;
     u16 result;
-    func_8037AC08_StructCam *cam;
-    func_8037A6F4_StructP *p;
+    playerDamageFall_StructCam *cam;
+    playerDamageSlide_StructP *p;
 
     p = arg0->unk5C;
     if ((u16)(p->unk20) == 0) {
-        cam = (func_8037AC08_StructCam *)D_801BBCD0->unk2C;
+        cam = (playerDamageFall_StructCam *)D_801BBCD0->unk2C;
         cam->unk12 = (s16)(cam->unk12 - 0x800) & 0x1FFF;
     }
     saved = p;
     result = func_80010550(arg1, (s32)*pp, (s32)p);
-    if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0 && result != 0) {
+    if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0 && result != 0) {
         func_80011140(arg1, (s32)saved, D_80388A5C, 10);
-        gobjSetMidProc(arg0, func_8037B08C);
+        gobjSetMidProc(arg0, playerDamageDir12Rise);
     }
 }
 #undef D_801BBCD0
 #undef D_80388A5C
 #undef func_80010550
 #undef func_80011140
-#undef func_8037A320_StructG
-#undef func_8037A320_StructV
-#undef func_8037A6F4_StructO
-#undef func_8037A6F4_StructP
-#undef func_8037AA80_Struct
-#undef func_8037AA80_StructA
-#undef func_8037AC08_StructCam
-#undef func_8037B08C
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
-#define D_801BBCD0 D_801BBCD0__func_8037AFD0
-#define D_80388A5C D_80388A5C__func_8037AFD0
-#define func_80010550 func_80010550__func_8037AFD0
-#define func_80011140 func_80011140__func_8037AFD0
-#define func_8037A320_StructG func_8037A320_StructG__func_8037AFD0
-#define func_8037A320_StructV func_8037A320_StructV__func_8037AFD0
-#define func_8037A6F4_StructO func_8037A6F4_StructO__func_8037AFD0
-#define func_8037A6F4_StructP func_8037A6F4_StructP__func_8037AFD0
-#define func_8037AA80_Struct func_8037AA80_Struct__func_8037AFD0
-#define func_8037AA80_StructA func_8037AA80_StructA__func_8037AFD0
-#define func_8037AC08_StructCam func_8037AC08_StructCam__func_8037AFD0
-#define func_8037B08C func_8037B08C__func_8037AFD0
-#define func_8037B9F0 func_8037B9F0__func_8037AFD0
-#define func_8037B9F0_StructB func_8037B9F0_StructB__func_8037AFD0
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructV
+#undef playerDamageSlide_StructO
+#undef playerDamageSlide_StructP
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageGetUpEnd_StructA
+#undef playerDamageFall_StructCam
+#undef playerDamageDir12Rise
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
+#define D_801BBCD0 D_801BBCD0__playerDamageDir12Turn
+#define D_80388A5C D_80388A5C__playerDamageDir12Turn
+#define func_80010550 func_80010550__playerDamageDir12Turn
+#define func_80011140 func_80011140__playerDamageDir12Turn
+#define playerDamageKnockback_StructG playerDamageKnockback_StructG__playerDamageDir12Turn
+#define playerDamageKnockback_StructV playerDamageKnockback_StructV__playerDamageDir12Turn
+#define playerDamageSlide_StructO playerDamageSlide_StructO__playerDamageDir12Turn
+#define playerDamageSlide_StructP playerDamageSlide_StructP__playerDamageDir12Turn
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageDir12Turn
+#define playerDamageGetUpEnd_StructA playerDamageGetUpEnd_StructA__playerDamageDir12Turn
+#define playerDamageFall_StructCam playerDamageFall_StructCam__playerDamageDir12Turn
+#define playerDamageDir12Rise playerDamageDir12Rise__playerDamageDir12Turn
+#define playerDamageCheckDead playerDamageCheckDead__playerDamageDir12Turn
+#define playerDamageCheckDead_StructB playerDamageCheckDead_StructB__playerDamageDir12Turn
 #undef D_801BBCD0
 #undef D_80388A5C
 #undef func_80010550
 #undef func_80011140
-#undef func_8037A320_StructG
-#undef func_8037A320_StructV
-#undef func_8037A6F4_StructO
-#undef func_8037A6F4_StructP
-#undef func_8037AA80_Struct
-#undef func_8037AA80_StructA
-#undef func_8037AC08_StructCam
-#undef func_8037B08C
-#undef func_8037B9F0
-#undef func_8037B9F0_StructB
+#undef playerDamageKnockback_StructG
+#undef playerDamageKnockback_StructV
+#undef playerDamageSlide_StructO
+#undef playerDamageSlide_StructP
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageGetUpEnd_StructA
+#undef playerDamageFall_StructCam
+#undef playerDamageDir12Rise
+#undef playerDamageCheckDead
+#undef playerDamageCheckDead_StructB
 
-extern func_8037AA80_Struct D_80388A5C;
+extern playerDamageGetUpEnd_Struct D_80388A5C;
 
-extern s32 func_8037B9F0();
-void func_8037B08C(func_8037AA80_StructA *arg0, s32 arg1) {
-    func_8037AB08_P *p;
-    p = (func_8037AB08_P *)arg0->unk5C;
+extern s32 playerDamageCheckDead();
+void playerDamageDir12Rise(playerDamageGetUpEnd_StructA *arg0, s32 arg1) {
+    playerDamageRecover_P *p;
+    p = (playerDamageRecover_P *)arg0->unk5C;
     func_80011140(arg1, (s32)p, D_80388A5C, 10);
-    if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0 && p->unk1C == 0x1900075) {
-        gobjSetMidProc(arg0, func_8037AA80);
+    if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0 && p->unk1C == 0x1900075) {
+        gobjSetMidProc(arg0, playerDamageGetUpEnd);
     }
 }
 
-#define func_8013A28C func_8013A28C__func_8037B118
+#define func_8013A28C func_8013A28C__playerDamageDownDir03
 
-typedef struct func_8037B118_StructV { s32 w0; s32 w4; s32 w8; } func_8037B118_StructV;
-typedef struct func_8037B118_StructP { u8 pad[0x1C]; func_8037B118_StructV v; } func_8037B118_StructP;
-typedef struct func_8037B118_StructA { u8 pad[0x5C]; func_8037B118_StructP *p; } func_8037B118_StructA;
-typedef struct func_8037B118_StructV2 { s32 w0; u16 h4; u16 h6; s32 w8; } func_8037B118_StructV2;
+typedef struct playerDamageDownDir03_StructV { s32 w0; s32 w4; s32 w8; } playerDamageDownDir03_StructV;
+typedef struct playerDamageDownDir03_StructP { u8 pad[0x1C]; playerDamageDownDir03_StructV v; } playerDamageDownDir03_StructP;
+typedef struct playerDamageDownDir03_StructA { u8 pad[0x5C]; playerDamageDownDir03_StructP *p; } playerDamageDownDir03_StructA;
+typedef struct playerDamageDownDir03_StructV2 { s32 w0; u16 h4; u16 h6; s32 w8; } playerDamageDownDir03_StructV2;
 
 extern s32 func_80020DAC(s32);
-extern void func_8013A28C(s32, func_8037B118_StructV);
+extern void func_8013A28C(s32, playerDamageDownDir03_StructV);
 extern u16 D_8017DC42;
 
-extern s32 func_8037B9F0();
-void func_8037B118(func_8037B118_StructA *arg0, s32 arg1) {
-    func_8037B118_StructP *sp24;
-    func_8037B118_StructV *v;
+extern s32 playerDamageCheckDead();
+void playerDamageDownDir03(playerDamageDownDir03_StructA *arg0, s32 arg1) {
+    playerDamageDownDir03_StructP *sp24;
+    playerDamageDownDir03_StructV *v;
     u16 sp1E;
     extern s32 func_80010550();
     extern void func_80020744(s32);
     extern s8 D_8038A93C;
-    extern void func_8037B86C();
+    extern void playerDamageDeathChangeRoom();
 
     sp24 = arg0->p;
     v = &sp24->v;
     sp1E = func_80010550(arg1, sp24);
-    if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0) {
-        if (((func_8037B118_StructV2 *)v)->h4 >= 0xA) {
+    if (playerDamageCheckDead((playerDamageCheckDead_StructB *)arg0) == 0) {
+        if (((playerDamageDownDir03_StructV2 *)v)->h4 >= 0xA) {
             if (func_80020DAC(0x30C) == 0 && func_80020DAC(0x30D) == 0 && func_80020DAC(0x30E) == 0) {
                 func_801DFAA4(arg0, 1);
             }
@@ -1697,15 +1697,15 @@ void func_8037B118(func_8037B118_StructA *arg0, s32 arg1) {
         if (sp1E != 0) {
             if (D_8017DC42 > 0) {
                 v->w0 = 0x01900077;
-                ((func_8037B118_StructV2 *)v)->h4 = 0;
-                ((func_8037B118_StructV2 *)v)->h6 = 0;
+                ((playerDamageDownDir03_StructV2 *)v)->h4 = 0;
+                ((playerDamageDownDir03_StructV2 *)v)->h6 = 0;
                 func_8013A28C(arg1, *v);
-                gobjSetMidProc(arg0, func_8037AA80);
+                gobjSetMidProc(arg0, playerDamageGetUpEnd);
                 return;
             }
             D_8038A93C = 0;
             func_80020744(0xA);
-            gobjSetMidProc(arg0, func_8037B86C);
+            gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
         }
     }
 }
@@ -1713,38 +1713,38 @@ void func_8037B118(func_8037B118_StructA *arg0, s32 arg1) {
 
 
 
-#define gPlayerParams gPlayerParams__func_8037B240
-#define D_802176F0 D_802176F0__func_8037B240
-#define D_80388A20 D_80388A20__func_8037B240
-#define D_80388A2C D_80388A2C__func_8037B240
-#define D_80388A68 D_80388A68__func_8037B240
-#define D_8038A93D D_8038A93D__func_8037B240
-#define gobjCreateChild gobjCreateChild__func_8037B240
-#define func_80011140 func_80011140__func_8037B240
-#define func_8013A28C func_8013A28C__func_8037B240
-#define func_8037A320_StructA func_8037A320_StructA__func_8037B240
-#define func_8037A320_StructE func_8037A320_StructE__func_8037B240
-#define func_8037A320_StructP func_8037A320_StructP__func_8037B240
-#define func_8037AA80_Struct func_8037AA80_Struct__func_8037B240
-#define func_8037B4E4 func_8037B4E4__func_8037B240
-#define func_8037B4E4_O func_8037B4E4_O__func_8037B240
-#define func_8037B4E4_S func_8037B4E4_S__func_8037B240
-#define func_8037B5FC func_8037B5FC__func_8037B240
+#define gPlayerParams gPlayerParams__playerDamageAltHit
+#define D_802176F0 D_802176F0__playerDamageAltHit
+#define D_80388A20 D_80388A20__playerDamageAltHit
+#define D_80388A2C D_80388A2C__playerDamageAltHit
+#define D_80388A68 D_80388A68__playerDamageAltHit
+#define D_8038A93D D_8038A93D__playerDamageAltHit
+#define gobjCreateChild gobjCreateChild__playerDamageAltHit
+#define func_80011140 func_80011140__playerDamageAltHit
+#define func_8013A28C func_8013A28C__playerDamageAltHit
+#define playerDamageKnockback_StructA playerDamageKnockback_StructA__playerDamageAltHit
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageAltHit
+#define playerDamageKnockback_StructP playerDamageKnockback_StructP__playerDamageAltHit
+#define playerDamageGetUpEnd_Struct playerDamageGetUpEnd_Struct__playerDamageAltHit
+#define playerDamageAltRecover playerDamageAltRecover__playerDamageAltHit
+#define playerDamageAltRecover_O playerDamageAltRecover_O__playerDamageAltHit
+#define playerDamageAltRecover_S playerDamageAltRecover_S__playerDamageAltHit
+#define playerDamageAltDie playerDamageAltDie__playerDamageAltHit
 extern s16 D_80388A68;
-typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
-typedef struct func_8037A320_StructE {
+typedef struct playerDamageGetUpEnd_Struct { s32 a; s32 b; s32 c; } playerDamageGetUpEnd_Struct;
+extern u16 func_80011140(s32, s32, playerDamageGetUpEnd_Struct, s32);
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-extern void func_8013A28C(s32, func_8037A320_StructE);
-typedef struct func_8037A320_StructP {
+} playerDamageKnockback_StructE;
+extern void func_8013A28C(s32, playerDamageKnockback_StructE);
+typedef struct playerDamageKnockback_StructP {
     u8 pad[0x1C];
-    func_8037A320_StructE e;
-} func_8037A320_StructP;
-typedef struct func_8037A320_StructA {
+    playerDamageKnockback_StructE e;
+} playerDamageKnockback_StructP;
+typedef struct playerDamageKnockback_StructA {
     u8 pad[0x30];
     u32 unk30;
     u8 pad2[0xC];
@@ -1752,36 +1752,36 @@ typedef struct func_8037A320_StructA {
     u8 pad3[4];
     f32 unk48;
     u8 pad4[0x10];
-    func_8037A320_StructP *unk5C;
-} func_8037A320_StructA;
-typedef struct func_8037B4E4_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } func_8037B4E4_S;
-typedef struct func_8037B4E4_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; func_8037B4E4_S *unk5C; } func_8037B4E4_O;
-void func_8037B4E4(func_8037B4E4_O *arg0, s32 arg1);
-void func_8037B5FC(void *arg0, s32 arg1);
+    playerDamageKnockback_StructP *unk5C;
+} playerDamageKnockback_StructA;
+typedef struct playerDamageAltRecover_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } playerDamageAltRecover_S;
+typedef struct playerDamageAltRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; playerDamageAltRecover_S *unk5C; } playerDamageAltRecover_O;
+void playerDamageAltRecover(playerDamageAltRecover_O *arg0, s32 arg1);
+void playerDamageAltDie(void *arg0, s32 arg1);
 
 
-typedef struct func_8037B240_StructState { u16 unk0, unk2; } func_8037B240_StructState;
-typedef struct func_8037B240_StructResult {
+typedef struct playerDamageAltHit_StructState { u16 unk0, unk2; } playerDamageAltHit_StructState;
+typedef struct playerDamageAltHit_StructResult {
     u8 pad[0x94]; s16 unk94; u8 unk96, unk97;
-} func_8037B240_StructResult;
-typedef struct func_8037B240_StructEntry {
+} playerDamageAltHit_StructResult;
+typedef struct playerDamageAltHit_StructEntry {
     u32 w0; s16 h4; u16 h6; f32 w8;
-} func_8037B240_StructEntry;
+} playerDamageAltHit_StructEntry;
 extern u16 gPlayerParams[2];
 extern u8 D_802176F0[];
-extern func_8037AA80_Struct D_80388A20;
-extern func_8037AA80_Struct D_80388A2C;
+extern playerDamageGetUpEnd_Struct D_80388A20;
+extern playerDamageGetUpEnd_Struct D_80388A2C;
 extern u8 D_8038A93D;
-extern func_8037B240_StructResult *gobjCreateChild(void *, void *);
+extern playerDamageAltHit_StructResult *gobjCreateChild(void *, void *);
 
-void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
-    struct func_8037B240_StructLocals {
+void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
+    struct playerDamageAltHit_StructLocals {
         u8 pad[4];
-        func_8037A320_StructP *parent;
+        playerDamageKnockback_StructP *parent;
     } locals;
-    func_8037A320_StructP **parent = &locals.parent;
-    func_8037B240_StructEntry *eLocal;
-    func_8037B240_StructResult *result;
+    playerDamageKnockback_StructP **parent = &locals.parent;
+    playerDamageAltHit_StructEntry *eLocal;
+    playerDamageAltHit_StructResult *result;
 #define p (*parent)
 
     p = arg0->unk5C;
@@ -1800,8 +1800,8 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
             func_80011140(arg1, (s32)p, D_80388A20, 5);
         }
     }
-    eLocal = (func_8037B240_StructEntry *)p;
-    eLocal = (func_8037B240_StructEntry *)&((func_8037A320_StructP *)eLocal)->e;
+    eLocal = (playerDamageAltHit_StructEntry *)p;
+    eLocal = (playerDamageAltHit_StructEntry *)&((playerDamageKnockback_StructP *)eLocal)->e;
     if (eLocal->w0 == 0x01680037) {
         result = gobjCreateChild(arg0, D_802176F0);
         if (result != NULL) {
@@ -1811,7 +1811,7 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
         }
         if (gPlayerParams[1] > D_80388A68) {
             gPlayerParams[1] -= D_80388A68;
-            gobjSetMidProc(arg0, func_8037B4E4);
+            gobjSetMidProc(arg0, playerDamageAltRecover);
             return;
         }
         eLocal->w0 = 0x01680038;
@@ -1822,9 +1822,9 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
         }
         eLocal->h4 = 0;
         eLocal->w8 = 8.0f;
-        func_8013A28C(arg1, *(func_8037A320_StructE *)eLocal);
+        func_8013A28C(arg1, *(playerDamageKnockback_StructE *)eLocal);
         gPlayerParams[1] = 0;
-        gobjSetMidProc(arg0, func_8037B5FC);
+        gobjSetMidProc(arg0, playerDamageAltDie);
     }
 }
 #undef p
@@ -1837,29 +1837,29 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
 #undef gobjCreateChild
 #undef func_80011140
 #undef func_8013A28C
-#undef func_8037A320_StructA
-#undef func_8037A320_StructE
-#undef func_8037A320_StructP
-#undef func_8037AA80_Struct
-#undef func_8037B4E4
-#undef func_8037B4E4_O
-#undef func_8037B4E4_S
-#undef func_8037B5FC
+#undef playerDamageKnockback_StructA
+#undef playerDamageKnockback_StructE
+#undef playerDamageKnockback_StructP
+#undef playerDamageGetUpEnd_Struct
+#undef playerDamageAltRecover
+#undef playerDamageAltRecover_O
+#undef playerDamageAltRecover_S
+#undef playerDamageAltDie
 
-#define D_801BBBF0 D_801BBBF0__func_8037B4E4
-#define func_80011140 func_80011140__func_8037B4E4
-typedef struct func_8037B4E4_V { s32 a; s32 b; s32 c; } func_8037B4E4_V;
-typedef struct func_8037B4E4_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } func_8037B4E4_S;
-typedef struct func_8037B4E4_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; func_8037B4E4_S *unk5C; } func_8037B4E4_O;
-extern u16 func_80011140(s32, s32, func_8037B4E4_V, s32);
-extern func_8037B4E4_V D_80388A44;
-extern func_8037B4E4_V D_80388A38;
-struct func_8037BAEC_StructBBBF0;
-extern struct func_8037BAEC_StructBBBF0 D_801BBBF0;
-typedef struct func_8037B4E4_B { u8 pad[0xEF0]; u16 unkEF0; } func_8037B4E4_B;
+#define D_801BBBF0 D_801BBBF0__playerDamageAltRecover
+#define func_80011140 func_80011140__playerDamageAltRecover
+typedef struct playerDamageAltRecover_V { s32 a; s32 b; s32 c; } playerDamageAltRecover_V;
+typedef struct playerDamageAltRecover_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } playerDamageAltRecover_S;
+typedef struct playerDamageAltRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; playerDamageAltRecover_S *unk5C; } playerDamageAltRecover_O;
+extern u16 func_80011140(s32, s32, playerDamageAltRecover_V, s32);
+extern playerDamageAltRecover_V D_80388A44;
+extern playerDamageAltRecover_V D_80388A38;
+struct playerDamageRequest_StructBBBF0;
+extern struct playerDamageRequest_StructBBBF0 D_801BBBF0;
+typedef struct playerDamageAltRecover_B { u8 pad[0xEF0]; u16 unkEF0; } playerDamageAltRecover_B;
 
-void func_8037B4E4(func_8037B4E4_O *arg0, s32 arg1) {
-    func_8037B4E4_S *s = arg0->unk5C;
+void playerDamageAltRecover(playerDamageAltRecover_O *arg0, s32 arg1) {
+    playerDamageAltRecover_S *s = arg0->unk5C;
     if (s->unk22 & 0x10) {
         func_80011140(arg1, s, D_80388A44, 0xF);
     } else {
@@ -1870,79 +1870,79 @@ void func_8037B4E4(func_8037B4E4_O *arg0, s32 arg1) {
         arg0->unk2C |= 0x20;
         arg0->unk2C |= 0x80;
         D_80216BF8 = 0x5A;
-        ((func_8037B4E4_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
-        ((func_8037B4E4_B *)&D_801BBBF0)->unkEF0 &= 0xEFFF;
+        ((playerDamageAltRecover_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
+        ((playerDamageAltRecover_B *)&D_801BBBF0)->unkEF0 &= 0xEFFF;
         gobjSetMidProc(arg0, func_801E5010);
     }
 }
 #undef D_801BBBF0
 #undef func_80011140
 
-#define func_8037B86C func_8037B86C__func_8037B5FC
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageAltDie
 
-typedef struct func_8037B5FC_Struct {
+typedef struct playerDamageAltDie_Struct {
     u8 pad[0x5C];
     s32 unk5C;
-} func_8037B5FC_Struct;
+} playerDamageAltDie_Struct;
 
 void func_80020744(s32);
 extern s8 D_8038A93C;
-extern void func_8037B86C();
+extern void playerDamageDeathChangeRoom();
 
-void func_8037B5FC(void *arg0, s32 arg1) {
+void playerDamageAltDie(void *arg0, s32 arg1) {
     s32 temp;
 
-    temp = ((func_8037B5FC_Struct *)arg0)->unk5C;
+    temp = ((playerDamageAltDie_Struct *)arg0)->unk5C;
     if (func_80010550(arg1, temp, arg1) != 0) {
         D_8038A93C = 0;
         func_80020744(0xA);
-        gobjSetMidProc(arg0, func_8037B86C);
+        gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
     }
 }
-#undef func_8037B86C
+#undef playerDamageDeathChangeRoom
 
-#define D_8038965C D_8038965C__func_8037B64C
-#define func_8011AAF4 func_8011AAF4__func_8037B64C
-#define func_801DFE50 func_801DFE50__func_8037B64C
-#define func_8037A320_StructE func_8037A320_StructE__func_8037B64C
-#define func_8037AEA8_StructP func_8037AEA8_StructP__func_8037B64C
-#define func_8037AEA8_StructU func_8037AEA8_StructU__func_8037B64C
-#define func_8037B758 func_8037B758__func_8037B64C
-#define func_8037B64C D_8037B64C
-typedef struct func_8037A320_StructE {
+#define D_8038965C D_8038965C__playerDamageDeathStart
+#define func_8011AAF4 func_8011AAF4__playerDamageDeathStart
+#define func_801DFE50 func_801DFE50__playerDamageDeathStart
+#define playerDamageKnockback_StructE playerDamageKnockback_StructE__playerDamageDeathStart
+#define playerDamageDownDir12_StructP playerDamageDownDir12_StructP__playerDamageDeathStart
+#define playerDamageDownDir12_StructU playerDamageDownDir12_StructU__playerDamageDeathStart
+#define playerDamageDeathCam playerDamageDeathCam__playerDamageDeathStart
+#define playerDamageDeathStart D_8037B64C
+typedef struct playerDamageKnockback_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
-} func_8037A320_StructE;
-typedef struct func_8037AEA8_StructU {
+} playerDamageKnockback_StructE;
+typedef struct playerDamageDownDir12_StructU {
     u32 w0;
     u16 h4;
-} func_8037AEA8_StructU;
-typedef struct func_8037AEA8_StructP {
+} playerDamageDownDir12_StructU;
+typedef struct playerDamageDownDir12_StructP {
     u8 pad[0x1C];
     union {
-        func_8037A320_StructE e;
-        func_8037AEA8_StructU u;
+        playerDamageKnockback_StructE e;
+        playerDamageDownDir12_StructU u;
     } x;
-} func_8037AEA8_StructP;
-#undef func_8037B64C
+} playerDamageDownDir12_StructP;
+#undef playerDamageDeathStart
 
-typedef struct func_8037B64C_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_8037B64C_StructV;
-typedef struct func_8037B64C_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } func_8037B64C_StructW;
-typedef struct func_8037B64C_StructP { u8 pad[0x2C]; func_8037B64C_StructV *unk2C; } func_8037B64C_StructP;
-typedef struct func_8037B64C_StructQ { u8 pad[0x2C]; func_8037B64C_StructW *unk2C; } func_8037B64C_StructQ;
-typedef struct func_8037B64C_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_8037B64C_StructP *unkE0; u8 pad3[4]; func_8037B64C_StructQ *unkE8; } func_8037B64C_StructG;
-typedef struct func_8037B64C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; } func_8037B64C_Struct;
-#define FUNC_8037B64C_G ((func_8037B64C_StructG *)&D_801BBBF0)
+typedef struct playerDamageDeathStart_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } playerDamageDeathStart_StructV;
+typedef struct playerDamageDeathStart_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } playerDamageDeathStart_StructW;
+typedef struct playerDamageDeathStart_StructP { u8 pad[0x2C]; playerDamageDeathStart_StructV *unk2C; } playerDamageDeathStart_StructP;
+typedef struct playerDamageDeathStart_StructQ { u8 pad[0x2C]; playerDamageDeathStart_StructW *unk2C; } playerDamageDeathStart_StructQ;
+typedef struct playerDamageDeathStart_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathStart_StructP *unkE0; u8 pad3[4]; playerDamageDeathStart_StructQ *unkE8; } playerDamageDeathStart_StructG;
+typedef struct playerDamageDeathStart_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; } playerDamageDeathStart_Struct;
+#define FUNC_8037B64C_G ((playerDamageDeathStart_StructG *)&D_801BBBF0)
 
 extern const u8 D_8038965C[];
-extern u8 func_8037B758[];
+extern u8 playerDamageDeathCam[];
 extern void func_801DFE50(void *, s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-void func_8037B64C(func_8037B64C_Struct *arg0, s32 arg1) {
-    func_8037B64C_StructW *temp_v0;
+void playerDamageDeathStart(playerDamageDeathStart_Struct *arg0, s32 arg1) {
+    playerDamageDeathStart_StructW *temp_v0;
 
     D_8038A93C = 0;
     if (FUNC_8037B64C_G->unk4 != 0x38) {
@@ -1952,67 +1952,67 @@ void func_8037B64C(func_8037B64C_Struct *arg0, s32 arg1) {
             arg0->z + FUNC_8037B64C_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
     }
     func_801DFE50(arg0, 6);
-    gobjSetMidProc(arg0, func_8037B758);
+    gobjSetMidProc(arg0, playerDamageDeathCam);
 }
 #undef FUNC_8037B64C_G
 #undef D_8038965C
 #undef func_8011AAF4
 #undef func_801DFE50
-#undef func_8037A320_StructE
-#undef func_8037AEA8_StructP
-#undef func_8037AEA8_StructU
-#undef func_8037B758
+#undef playerDamageKnockback_StructE
+#undef playerDamageDownDir12_StructP
+#undef playerDamageDownDir12_StructU
+#undef playerDamageDeathCam
 
-#define D_803896A0 D_803896A0__func_8037B758
-#define func_8011AAF4 func_8011AAF4__func_8037B758
-#define func_8037B86C func_8037B86C__func_8037B758
-#define func_8037B86C_Struct func_8037B86C_Struct__func_8037B758
-#define func_8037B86C_StructG func_8037B86C_StructG__func_8037B758
-#define func_8037B86C_StructP func_8037B86C_StructP__func_8037B758
-#define func_8037B86C_StructQ func_8037B86C_StructQ__func_8037B758
-#define func_8037B86C_StructV func_8037B86C_StructV__func_8037B758
-#define func_8037B86C_StructW func_8037B86C_StructW__func_8037B758
-typedef struct func_8037B86C_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_8037B86C_StructV;
-typedef struct func_8037B86C_StructP { u8 pad[0x2C]; func_8037B86C_StructV *unk2C; } func_8037B86C_StructP;
-typedef struct func_8037B86C_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } func_8037B86C_StructW;
-typedef struct func_8037B86C_StructQ { u8 pad[0x2C]; func_8037B86C_StructW *unk2C; } func_8037B86C_StructQ;
-typedef struct func_8037B86C_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_8037B86C_StructP *unkE0; u8 pad3[4]; func_8037B86C_StructQ *unkE8; } func_8037B86C_StructG;
-#define FUNC_8037B86C_G ((func_8037B86C_StructG *)&D_801BBBF0)
+#define D_803896A0 D_803896A0__playerDamageDeathCam
+#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_Struct playerDamageDeathChangeRoom_Struct__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_StructG playerDamageDeathChangeRoom_StructG__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_StructP playerDamageDeathChangeRoom_StructP__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_StructQ playerDamageDeathChangeRoom_StructQ__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_StructV playerDamageDeathChangeRoom_StructV__playerDamageDeathCam
+#define playerDamageDeathChangeRoom_StructW playerDamageDeathChangeRoom_StructW__playerDamageDeathCam
+typedef struct playerDamageDeathChangeRoom_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } playerDamageDeathChangeRoom_StructV;
+typedef struct playerDamageDeathChangeRoom_StructP { u8 pad[0x2C]; playerDamageDeathChangeRoom_StructV *unk2C; } playerDamageDeathChangeRoom_StructP;
+typedef struct playerDamageDeathChangeRoom_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } playerDamageDeathChangeRoom_StructW;
+typedef struct playerDamageDeathChangeRoom_StructQ { u8 pad[0x2C]; playerDamageDeathChangeRoom_StructW *unk2C; } playerDamageDeathChangeRoom_StructQ;
+typedef struct playerDamageDeathChangeRoom_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathChangeRoom_StructP *unkE0; u8 pad3[4]; playerDamageDeathChangeRoom_StructQ *unkE8; } playerDamageDeathChangeRoom_StructG;
+#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&D_801BBBF0)
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-typedef struct func_8037B86C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } func_8037B86C_Struct;
-extern void func_8037B86C(func_8037B86C_Struct *arg0, s32 arg1);
+typedef struct playerDamageDeathChangeRoom_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } playerDamageDeathChangeRoom_Struct;
+extern void playerDamageDeathChangeRoom(playerDamageDeathChangeRoom_Struct *arg0, s32 arg1);
 
 extern const u8 D_803896A0[];
 
 #undef D_803896A0
 #undef func_8011AAF4
-#undef func_8037B86C
-#define D_801BBBF0 D_801BBBF0__func_8037B758_5fb266ec
-#define D_803896A0 D_803896A0__func_8037B758_5fb266ec
-#define func_8011AAF4 func_8011AAF4__func_8037B758_5fb266ec
-#define func_8037B86C func_8037B86C__func_8037B758_5fb266ec
-#define func_8037BAEC_StructBBBF0 func_8037BAEC_StructBBBF0__func_8037B758_5fb266ec
-typedef struct func_8037BAEC_StructBBBF0 {
+#undef playerDamageDeathChangeRoom
+#define D_801BBBF0 D_801BBBF0__playerDamageDeathCam_5fb266ec
+#define D_803896A0 D_803896A0__playerDamageDeathCam_5fb266ec
+#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam_5fb266ec
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam_5fb266ec
+#define playerDamageRequest_StructBBBF0 playerDamageRequest_StructBBBF0__playerDamageDeathCam_5fb266ec
+typedef struct playerDamageRequest_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
-} func_8037BAEC_StructBBBF0;
-extern func_8037BAEC_StructBBBF0 D_801BBBF0;
+} playerDamageRequest_StructBBBF0;
+extern playerDamageRequest_StructBBBF0 D_801BBBF0;
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8037B86C();
+extern void playerDamageDeathChangeRoom();
 
 
-typedef struct func_8037B758_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_8037B758_StructV;
-typedef struct func_8037B758_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } func_8037B758_StructW;
-typedef struct func_8037B758_StructP { u8 pad[0x2C]; func_8037B758_StructV *unk2C; } func_8037B758_StructP;
-typedef struct func_8037B758_StructQ { u8 pad[0x2C]; func_8037B758_StructW *unk2C; } func_8037B758_StructQ;
-typedef struct func_8037B758_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_8037B758_StructP *unkE0; u8 pad3[4]; func_8037B758_StructQ *unkE8; } func_8037B758_StructG;
-typedef struct func_8037B758_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; s32 unk5C; } func_8037B758_Struct;
+typedef struct playerDamageDeathCam_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } playerDamageDeathCam_StructV;
+typedef struct playerDamageDeathCam_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } playerDamageDeathCam_StructW;
+typedef struct playerDamageDeathCam_StructP { u8 pad[0x2C]; playerDamageDeathCam_StructV *unk2C; } playerDamageDeathCam_StructP;
+typedef struct playerDamageDeathCam_StructQ { u8 pad[0x2C]; playerDamageDeathCam_StructW *unk2C; } playerDamageDeathCam_StructQ;
+typedef struct playerDamageDeathCam_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathCam_StructP *unkE0; u8 pad3[4]; playerDamageDeathCam_StructQ *unkE8; } playerDamageDeathCam_StructG;
+typedef struct playerDamageDeathCam_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; s32 unk5C; } playerDamageDeathCam_Struct;
 
-#define FUNC_8037B758_G ((func_8037B758_StructG *)&D_801BBBF0)
+#define FUNC_8037B758_G ((playerDamageDeathCam_StructG *)&D_801BBBF0)
 
 extern const u8 D_803896A0[];
 
-void func_8037B758(func_8037B758_Struct *arg0, s32 arg1) {
+void playerDamageDeathCam(playerDamageDeathCam_Struct *arg0, s32 arg1) {
     s32 t;
 
     t = arg0->unk5C;
@@ -2022,46 +2022,46 @@ void func_8037B758(func_8037B758_Struct *arg0, s32 arg1) {
     }
     D_8038A93C = 0;
     func_80020744(0xA);
-    gobjSetMidProc(arg0, func_8037B86C);
+    gobjSetMidProc(arg0, playerDamageDeathChangeRoom);
 }
 #undef FUNC_8037B758_G
 #undef D_801BBBF0
 #undef D_803896A0
 #undef func_8011AAF4
-#undef func_8037B86C
-#undef func_8037BAEC_StructBBBF0
-#define D_803896A0 D_803896A0__func_8037B758
-#define func_8011AAF4 func_8011AAF4__func_8037B758
-#define func_8037B86C func_8037B86C__func_8037B758
+#undef playerDamageDeathChangeRoom
+#undef playerDamageRequest_StructBBBF0
+#define D_803896A0 D_803896A0__playerDamageDeathCam
+#define func_8011AAF4 func_8011AAF4__playerDamageDeathCam
+#define playerDamageDeathChangeRoom playerDamageDeathChangeRoom__playerDamageDeathCam
 #undef FUNC_8037B86C_G
 #undef D_803896A0
 #undef func_8011AAF4
-#undef func_8037B86C
-#undef func_8037B86C_Struct
-#undef func_8037B86C_StructG
-#undef func_8037B86C_StructP
-#undef func_8037B86C_StructQ
-#undef func_8037B86C_StructV
-#undef func_8037B86C_StructW
+#undef playerDamageDeathChangeRoom
+#undef playerDamageDeathChangeRoom_Struct
+#undef playerDamageDeathChangeRoom_StructG
+#undef playerDamageDeathChangeRoom_StructP
+#undef playerDamageDeathChangeRoom_StructQ
+#undef playerDamageDeathChangeRoom_StructV
+#undef playerDamageDeathChangeRoom_StructW
 
-#define func_8037B9E4 func_8037B9E4__func_8037B86C
+#define playerDamageDeathIdle playerDamageDeathIdle__playerDamageDeathChangeRoom
 
-typedef struct func_8037B86C_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_8037B86C_StructV;
-typedef struct func_8037B86C_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } func_8037B86C_StructW;
-typedef struct func_8037B86C_StructP { u8 pad[0x2C]; func_8037B86C_StructV *unk2C; } func_8037B86C_StructP;
-typedef struct func_8037B86C_StructQ { u8 pad[0x2C]; func_8037B86C_StructW *unk2C; } func_8037B86C_StructQ;
-typedef struct func_8037B86C_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_8037B86C_StructP *unkE0; u8 pad3[4]; func_8037B86C_StructQ *unkE8; } func_8037B86C_StructG;
-typedef struct func_8037B86C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } func_8037B86C_Struct;
+typedef struct playerDamageDeathChangeRoom_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } playerDamageDeathChangeRoom_StructV;
+typedef struct playerDamageDeathChangeRoom_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } playerDamageDeathChangeRoom_StructW;
+typedef struct playerDamageDeathChangeRoom_StructP { u8 pad[0x2C]; playerDamageDeathChangeRoom_StructV *unk2C; } playerDamageDeathChangeRoom_StructP;
+typedef struct playerDamageDeathChangeRoom_StructQ { u8 pad[0x2C]; playerDamageDeathChangeRoom_StructW *unk2C; } playerDamageDeathChangeRoom_StructQ;
+typedef struct playerDamageDeathChangeRoom_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; playerDamageDeathChangeRoom_StructP *unkE0; u8 pad3[4]; playerDamageDeathChangeRoom_StructQ *unkE8; } playerDamageDeathChangeRoom_StructG;
+typedef struct playerDamageDeathChangeRoom_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } playerDamageDeathChangeRoom_Struct;
 extern const u8 D_803896E8[];
 extern s16 D_80089356;
 extern void joyResetRepeatAll(void);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_8037B9E4();
+extern void playerDamageDeathIdle();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define FUNC_8037B86C_G ((func_8037B86C_StructG *)&D_801BBBF0)
+#define FUNC_8037B86C_G ((playerDamageDeathChangeRoom_StructG *)&D_801BBBF0)
 
-void func_8037B86C(func_8037B86C_Struct *arg0, s32 arg1) {
+void playerDamageDeathChangeRoom(playerDamageDeathChangeRoom_Struct *arg0, s32 arg1) {
     u8 *t0;
 
     t0 = arg0->unk5C;
@@ -2069,56 +2069,56 @@ void func_8037B86C(func_8037B86C_Struct *arg0, s32 arg1) {
         func_8011AAF4(D_803896E8, 0x39C, arg0, 0, 1, 10.0f, FUNC_8037B86C_G->unkE8->unk2C->unk30, FUNC_8037B86C_G->unkE8->unk2C->unk34, FUNC_8037B86C_G->unkE8->unk2C->unk38, 10.0f, arg0->x + FUNC_8037B86C_G->unkE0->unk2C->unk4, arg0->y + FUNC_8037B86C_G->unkE0->unk2C->unk8, arg0->z + FUNC_8037B86C_G->unkE0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
     }
     if ((*(u8 *)&D_8038A93C)++ > 20) {
-        ((func_8037A320_StructE *)(t0 += 0x1C))->h6 = 0x100;
-        func_8013A28C(arg1, *(func_8037A320_StructE *)t0);
+        ((playerDamageKnockback_StructE *)(t0 += 0x1C))->h6 = 0x100;
+        func_8013A28C(arg1, *(playerDamageKnockback_StructE *)t0);
         D_80089356 = 0;
         joyResetRepeatAll();
         func_8012FE50(8, 0x75, 4, 4, 0);
-        gobjSetMidProc(arg0, func_8037B9E4);
+        gobjSetMidProc(arg0, playerDamageDeathIdle);
     }
 }
-#undef func_8037B9E4
+#undef playerDamageDeathIdle
 
 
-void func_8037B9E4(s32 arg0, s32 arg1) {
+void playerDamageDeathIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-typedef struct func_8037B9F0_StructV { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; } func_8037B9F0_StructV;
-typedef struct func_8037B9F0_StructA { u8 pad[0x2C]; func_8037B9F0_StructV *unk2C; } func_8037B9F0_StructA;
+typedef struct playerDamageCheckDead_StructV { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; } playerDamageCheckDead_StructV;
+typedef struct playerDamageCheckDead_StructA { u8 pad[0x2C]; playerDamageCheckDead_StructV *unk2C; } playerDamageCheckDead_StructA;
 extern u16 D_801BCAE0;
-extern func_8037B9F0_StructA *D_801BBCD8;
+extern playerDamageCheckDead_StructA *D_801BBCD8;
 extern const u8 D_80389730[];
-#define func_8037B64C func_8037B64C__decl591
-extern u8 func_8037B64C[];
+#define playerDamageDeathStart playerDamageDeathStart__decl591
+extern u8 playerDamageDeathStart[];
 extern void func_801E4F60(s32);
 
-s32 func_8037B9F0(func_8037B9F0_StructB *arg0) {
+s32 playerDamageCheckDead(playerDamageCheckDead_StructB *arg0) {
     if (D_801BCAE0 & 0x8000) {
         func_801E4F60(0x1E);
         func_8011AAF4(D_80389730, 0x3BC, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 10.0f, arg0->unk40 + D_801BBCD8->unk2C->unk3C, arg0->unk44 + D_801BBCD8->unk2C->unk40, arg0->unk48 + D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
-        gobjSetMidProc(arg0, func_8037B64C);
+        gobjSetMidProc(arg0, playerDamageDeathStart);
         return 1;
     }
     return 0;
 }
-#undef func_8037B64C
+#undef playerDamageDeathStart
 
 
 
-typedef struct func_8037BAEC_StructA930 {
+typedef struct playerDamageRequest_StructA930 {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_8037BAEC_StructA930;
+} playerDamageRequest_StructA930;
 
 extern s16 D_80388A68;
-extern func_8037BAEC_StructA930 D_8038A930;
+extern playerDamageRequest_StructA930 D_8038A930;
 
-s32 func_8037BAEC(f32 arg0, f32 arg1, f32 arg2, s16 arg3) {
+s32 playerDamageRequest(f32 arg0, f32 arg1, f32 arg2, s16 arg3) {
     if (D_801BBBF0.unkEF0 & 0x1050) {
         return 0;
     }
@@ -2135,7 +2135,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 D_8038A938;
 
-s32 func_8037BB4C(s16 arg0, f32 arg1, f32 arg2, s16 arg3) {
+s32 playerDamageRequestAngle(s16 arg0, f32 arg1, f32 arg2, s16 arg3) {
     f32 temp_ft1;
 
     if (D_801BBBF0.unkEF0 & 0x1050) {
@@ -2154,8 +2154,8 @@ s32 func_8037BB4C(s16 arg0, f32 arg1, f32 arg2, s16 arg3) {
 
 
 
-/* hh-owned-pool func_80379F04 803897E0 80389800 */
-/* hh-owned-pool func_8037A6F4 80389800 80389808 */
+/* hh-owned-pool playerDamageHit 803897E0 80389800 */
+/* hh-owned-pool playerDamageSlide 80389800 80389808 */
 
 
 /* Readonly diagnostics, formerly D_80389530.s. */

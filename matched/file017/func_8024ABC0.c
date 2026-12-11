@@ -29,7 +29,7 @@ typedef struct func_8024ABC0_Ctx {
 } func_8024ABC0_Ctx;
 
 extern void func_801339D0(s32);
-extern void func_8024ACD8();
+extern void obj074CamLine28D();
 
 void func_8024ABC0(func_8024ABC0_Ctx *arg0, func_8024ABC0_Args *arg1) {
     if (func_80126944() == 0) {
@@ -57,6 +57,6 @@ void func_8024ABC0(func_8024ABC0_Ctx *arg0, func_8024ABC0_Args *arg1) {
         arg0->unk98 = 0;
         func_801339D0(0x131);
         func_801339D0(0x132);
-        gobjSetMidProc((s32) arg0, func_8024ACD8);
+        gobjSetMidProc((s32) arg0, obj074CamLine28D);
     }
 }

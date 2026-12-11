@@ -2,7 +2,7 @@
 extern u8 D_801E8960[];
 extern u8 D_801E89D0[];
 extern s32 demoTimeElapsed(u64);
-extern void func_801C7BE4();
+extern void demo15Model1095TweenStart();
 
 
 struct demo15Cut0Task3Thread5Act9Wait_Struct {
@@ -40,7 +40,7 @@ s32 demo15Cut0Task3Thread5Act9Wait(s32 arg0, s32 arg1) {
     struct demo15Cut0Task3Thread5Act9Wait_Struct *second;
 
     if (demoTimeElapsed(0x989680) != 0) {
-        func_801C7BE4();
+        demo15Model1095TweenStart();
         first = (struct demo15Cut0Task3Thread5Act9Wait_Struct *)D_801E8960;
         second = (struct demo15Cut0Task3Thread5Act9Wait_Struct *)D_801E89D0;
         first->unk1C = -80.0f;

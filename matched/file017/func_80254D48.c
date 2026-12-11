@@ -51,7 +51,7 @@ extern f32 D_8025DBF8;
 extern f32 D_8025DBFC;
 extern f32 D_8025DC00;
 
-extern void func_802550A8(void *arg0);
+extern void obj078ChildAPlayerAct3(void *arg0);
 void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     f32 k;
     struct { s32 a[3]; } sp20;
@@ -66,7 +66,7 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
-    k = D_8025DBF8;
+    k = 0.0399999991f;
     arg1->unk0->unk30->unk24 |= 0x60300;
     arg1->unk0->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
     arg1->unk0->unk30->unk18 = k;
@@ -81,7 +81,7 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     arg1->unk0->unk30->unk4E = 0x66;
     arg1->unk0->unk22 = 0;
     func_8012C89C(arg0, 1, 0x4D9, 0);
-    k = D_8025DBFC;
+    k = 0.00999999978f;
     arg1->unk4->unk30->unk24 |= 0x500;
     arg1->unk4->unk30->unk30 = (u32)D_80259920 | 0x40000000;
     arg1->unk4->unk30->unk18 = k;
@@ -96,7 +96,7 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     arg1->unk4->unk30->unk4E = D_801BBBF0[0xF34];
     arg1->unk4->unk30->unk4F = D_801BBBF0[0xF35];
     func_8012C89C(arg0, 2, 0x4D9, 0);
-    k = D_8025DC00;
+    k = 0.00999000017f;
     arg1->unk8->unk30->unk24 |= 0x100;
     arg1->unk8->unk30->unk30 = (u32)D_80259978 | 0x40000000;
     arg1->unk8->unk30->unk18 = k;
@@ -113,5 +113,5 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     arg0->unk9C = 0.0f;
     arg0->unkA0 = 0.0f;
     func_8001F74C(arg0);
-    gobjSetMidProc(arg0, func_802550A8);
+    gobjSetMidProc(arg0, obj078ChildAPlayerAct3);
 }

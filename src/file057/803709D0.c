@@ -1,19 +1,19 @@
-#define func_80372654 func_80372654__merge_frozen
+#define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
 #include "common.h"
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-typedef struct func_803709D0_StructGlobal {
+typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 padE0[0x1038 - 0xE0];
     f32 unk1038;
     f32 unk103C;
     f32 unk1040;
-} func_803709D0_StructGlobal;
+} battleHitPatternEffect_StructGlobal;
 
-typedef struct func_803709D0_StructObj {
+typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
     f32 unk6C;
@@ -27,17 +27,17 @@ typedef struct func_803709D0_StructObj {
     f32 unk80;
     f32 unk84;
     f32 unk88;
-} func_803709D0_StructObj;
+} battleHitPatternEffect_StructObj;
 
-extern func_803709D0_StructGlobal D_801BBBF0;
+extern battleHitPatternEffect_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
 extern void *gobjCreateChild();
 
 
-void func_803709D0(s32 arg0, Vec3f arg1, u8 arg4) {
+void battleHitPatternEffect(s32 arg0, Vec3f arg1, u8 arg4) {
     u8 *var_v1;
     u8 *var_a2;
-    func_803709D0_StructObj *temp_v0;
+    battleHitPatternEffect_StructObj *temp_v0;
 
     if (arg0 == D_801BBBF0.unkDC) {
         var_v1 = D_801BC03C;
@@ -78,20 +78,20 @@ const u8 D_8038B280[0x114] =
     "waza_success_flg %d\n\000\000\000\000"
     "\245\326\245\354\245\271 \245\250\245\325\245\247\245\257\245\310 \275\252\316\273\n";
 
-typedef struct func_80370AB4_Struct {
+typedef struct battleHitPatternInit_Struct {
     u8 pad0[0x2];
     s16 unk2;
     u8 pad4[0x2C];
     u32 unk30;
     u8 pad34[0x2F8 - 0x34];
     u8 unk2F8;
-} func_80370AB4_Struct;
-typedef struct func_80370AB4_Obj {
+} battleHitPatternInit_Struct;
+typedef struct battleHitPatternInit_Obj {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
     u8 pad50[0x68 - 0x50];
-    func_80370AB4_Struct *unk68;
+    battleHitPatternInit_Struct *unk68;
     f32 unk6C;
     f32 unk70;
     f32 unk74;
@@ -99,13 +99,13 @@ typedef struct func_80370AB4_Obj {
     u8 unk79;
     u8 pad7A[0x88 - 0x7A];
     f32 unk88;
-} func_80370AB4_Obj;
+} battleHitPatternInit_Obj;
 extern s32 D_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
 extern void gobjSetMidProc(void *a0, void *a1);
-extern void func_80370E90(void *arg0, int arg1);
+extern void battleHitPatternBurst(void *arg0, int arg1);
 
-void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
-    func_80370AB4_Struct *s;
+void battleHitPatternInit(battleHitPatternInit_Obj *arg0, s32 arg1) {
+    battleHitPatternInit_Struct *s;
     u8 *p;
     f32 x;
     f32 y;
@@ -152,26 +152,26 @@ void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
         if (v >= 3) {
             D_801CE330(arg0, 0x10, x, y, z, 0xFF, 0x50, 0x50, 0x80, 0xFF, 0x50, 0x50, 0, 1, 0x1E, (0.1f), 1);
         }
-        gobjSetMidProc(arg0, func_80370E90);
+        gobjSetMidProc(arg0, battleHitPatternBurst);
     }
 }
 
-#define gobjSetMidProc gobjSetMidProc__func_80370E90
-#define func_801CE1C8 func_801CE1C8__func_80370E90
-#define func_8037118C func_8037118C__func_80370E90
-extern void func_8037118C();
+#define gobjSetMidProc gobjSetMidProc__battleHitPatternBurst
+#define func_801CE1C8 func_801CE1C8__battleHitPatternBurst
+#define battleEffectWaitEnd battleEffectWaitEnd__battleHitPatternBurst
+extern void battleEffectWaitEnd();
 extern void gobjSetMidProc(void *, void *);
 extern void *func_801CE1C8(void *, int, f32, f32, f32, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, f32, f32, f32, f32, int);
 
-typedef struct func_80370E90_StructObj {
+typedef struct battleHitPatternBurst_StructObj {
     u8 pad[0x4C];
     u16 unk4C;
     u8 pad4E[0x6C - 0x4E];
     f32 unk6C, unk70, unk74;
     u8 unk78, unk79, unk7A;
-} func_80370E90_StructObj;
+} battleHitPatternBurst_StructObj;
 
-void func_80370E90(void *arg0, int arg1) {
+void battleHitPatternBurst(void *arg0, int arg1) {
     u8 *p;
     f32 x;
     f32 y;
@@ -181,11 +181,11 @@ void func_80370E90(void *arg0, int arg1) {
     u8 r, g, b, r2, b2;
     int v;
 
-    p = &((func_80370E90_StructObj *)arg0)->unk7A;
-    x = ((func_80370E90_StructObj *)arg0)->unk6C;
-    y = ((func_80370E90_StructObj *)arg0)->unk70;
-    z = ((func_80370E90_StructObj *)arg0)->unk74;
-    type = ((func_80370E90_StructObj *)arg0)->unk78;
+    p = &((battleHitPatternBurst_StructObj *)arg0)->unk7A;
+    x = ((battleHitPatternBurst_StructObj *)arg0)->unk6C;
+    y = ((battleHitPatternBurst_StructObj *)arg0)->unk70;
+    z = ((battleHitPatternBurst_StructObj *)arg0)->unk74;
+    type = ((battleHitPatternBurst_StructObj *)arg0)->unk78;
     if ((*p)++ < 5) {
         return;
     }
@@ -203,8 +203,8 @@ void func_80370E90(void *arg0, int arg1) {
         r = 0; g = 0xCF; b = 0xFF; a = 0x80; r2 = 0; b2 = 0xFF;
         break;
     default:
-        ((func_80370E90_StructObj *)arg0)->unk4C = 0x8000;
-        gobjSetMidProc(arg0, func_8037118C);
+        ((battleHitPatternBurst_StructObj *)arg0)->unk4C = 0x8000;
+        gobjSetMidProc(arg0, battleEffectWaitEnd);
         return;
     }
     func_801CE1C8(arg0, 0xE, x, y, z, r, g, b, a, r2, 0, b2, a, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0x18, 0.05f, 0.05f, 0.05f, 1.5f, 1);
@@ -214,53 +214,53 @@ void func_80370E90(void *arg0, int arg1) {
     if (v >= 3) {
         func_801CE1C8(arg0, 0xE, x, y, z, 0xE0, 0, 0, 0x80, 0xFF, 0, 0, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0x18, 0.05f, 0.05f, 0.05f, 5.0f, 1);
     }
-    gobjSetMidProc(arg0, func_8037118C);
+    gobjSetMidProc(arg0, battleEffectWaitEnd);
 }
 #undef gobjSetMidProc
 #undef func_801CE1C8
-#undef func_8037118C
+#undef battleEffectWaitEnd
 
-#define func_803711C8 func_803711C8__func_8037118C
+#define battleEffectDestroy battleEffectDestroy__battleEffectWaitEnd
 
-struct func_8037118C_Struct {
+struct battleEffectWaitEnd_Struct {
     u8 pad[0x4C];
     u16 unk4C;
     u16 unk4E;
 };
 
-extern void func_803711C8(s32 arg0, s32 arg1);
+extern void battleEffectDestroy(s32 arg0, s32 arg1);
 
-void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1) {
+void battleEffectWaitEnd(struct battleEffectWaitEnd_Struct *arg0, s32 arg1) {
     if ((s32) arg0->unk4C >= (s32) arg0->unk4E) {
-        gobjSetMidProc(arg0, func_803711C8);
+        gobjSetMidProc(arg0, battleEffectDestroy);
     }
 }
-#undef func_803711C8
+#undef battleEffectDestroy
 
 
 extern void gobjDestroy();
 
-void func_803711C8(s32 arg0, s32 arg1) {
+void battleEffectDestroy(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     gobjDestroy(arg0, *p);
 }
 
-#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_803711E8
-#define func_803709D0_StructObj func_803709D0_StructObj__func_803711E8
+#define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleGrabEffect
+#define battleHitPatternEffect_StructObj battleHitPatternEffect_StructObj__battleGrabEffect
 extern void *D_80005670(void *, void *);
 extern u8 D_8008DA88[];
-typedef struct func_803709D0_StructGlobal {
+typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 padE0[0x1038 - 0xE0];
     f32 unk1038;
     f32 unk103C;
     f32 unk1040;
-} func_803709D0_StructGlobal;
+} battleHitPatternEffect_StructGlobal;
 extern s32 gobjCollectDobjs(void *);
 extern void *func_8013A334(void *, void *, void *, u16);
-typedef struct func_803709D0_StructObj {
+typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
     f32 unk6C;
@@ -274,60 +274,60 @@ typedef struct func_803709D0_StructObj {
     f32 unk80;
     f32 unk84;
     f32 unk88;
-} func_803709D0_StructObj;
+} battleHitPatternEffect_StructObj;
 
 
-typedef struct func_803711E8_StructPlayer {
+typedef struct battleGrabEffect_StructPlayer {
     u8 pad[0x5C];
     void *unk5C;
-} func_803711E8_StructPlayer;
-typedef struct func_803711E8_StructGlobal {
+} battleGrabEffect_StructPlayer;
+typedef struct battleGrabEffect_StructGlobal {
     u8 pad[0xDC];
-    func_803711E8_StructPlayer *unkDC;
+    battleGrabEffect_StructPlayer *unkDC;
     u8 padE0[0xC];
-    func_803711E8_StructPlayer *unkEC;
-} func_803711E8_StructGlobal;
-typedef struct func_803711E8_StructState {
+    battleGrabEffect_StructPlayer *unkEC;
+} battleGrabEffect_StructGlobal;
+typedef struct battleGrabEffect_StructState {
     u8 pad[0x38];
     u32 : 3;
     u32 flag : 1;
-} func_803711E8_StructState;
-typedef struct func_803711E8_StructAngle {
+} battleGrabEffect_StructState;
+typedef struct battleGrabEffect_StructAngle {
     u8 pad[0x12];
     s16 unk12;
-} func_803711E8_StructAngle;
-typedef struct func_803711E8_StructSource {
+} battleGrabEffect_StructAngle;
+typedef struct battleGrabEffect_StructSource {
     u8 pad[0x2C];
-    func_803711E8_StructAngle *unk2C;
-} func_803711E8_StructSource;
+    battleGrabEffect_StructAngle *unk2C;
+} battleGrabEffect_StructSource;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern u8 D_80387BC4[];
 
-#undef func_803709D0_StructGlobal
-#undef func_803709D0_StructObj
-#define D_801BBBF0 D_801BBBF0__func_803711E8_1a0ed2d8
-#define func_8001EAD0 func_8001EAD0__func_803711E8_1a0ed2d8
-#define func_8001EB64 func_8001EB64__func_803711E8_1a0ed2d8
-#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_803711E8_1a0ed2d8
-#define func_803709D0_StructObj func_803709D0_StructObj__func_803711E8_1a0ed2d8
-#define func_803711E8_StructAngle func_803711E8_StructAngle__func_803711E8_1a0ed2d8
-#define func_803711E8_StructGlobal func_803711E8_StructGlobal__func_803711E8_1a0ed2d8
-#define func_803711E8_StructPlayer func_803711E8_StructPlayer__func_803711E8_1a0ed2d8
-#define func_803711E8_StructSource func_803711E8_StructSource__func_803711E8_1a0ed2d8
-#define func_803711E8_StructState func_803711E8_StructState__func_803711E8_1a0ed2d8
-typedef struct func_803709D0_StructGlobal {
+#undef battleHitPatternEffect_StructGlobal
+#undef battleHitPatternEffect_StructObj
+#define D_801BBBF0 D_801BBBF0__battleGrabEffect_1a0ed2d8
+#define func_8001EAD0 func_8001EAD0__battleGrabEffect_1a0ed2d8
+#define func_8001EB64 func_8001EB64__battleGrabEffect_1a0ed2d8
+#define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleGrabEffect_1a0ed2d8
+#define battleHitPatternEffect_StructObj battleHitPatternEffect_StructObj__battleGrabEffect_1a0ed2d8
+#define battleGrabEffect_StructAngle battleGrabEffect_StructAngle__battleGrabEffect_1a0ed2d8
+#define battleGrabEffect_StructGlobal battleGrabEffect_StructGlobal__battleGrabEffect_1a0ed2d8
+#define battleGrabEffect_StructPlayer battleGrabEffect_StructPlayer__battleGrabEffect_1a0ed2d8
+#define battleGrabEffect_StructSource battleGrabEffect_StructSource__battleGrabEffect_1a0ed2d8
+#define battleGrabEffect_StructState battleGrabEffect_StructState__battleGrabEffect_1a0ed2d8
+typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 padE0[0x1038 - 0xE0];
     f32 unk1038;
     f32 unk103C;
     f32 unk1040;
-} func_803709D0_StructGlobal;
-extern func_803709D0_StructGlobal D_801BBBF0;
+} battleHitPatternEffect_StructGlobal;
+extern battleHitPatternEffect_StructGlobal D_801BBBF0;
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-typedef struct func_803709D0_StructObj {
+typedef struct battleHitPatternEffect_StructObj {
     u8 pad[0x68];
     void *unk68;
     f32 unk6C;
@@ -341,59 +341,59 @@ typedef struct func_803709D0_StructObj {
     f32 unk80;
     f32 unk84;
     f32 unk88;
-} func_803709D0_StructObj;
+} battleHitPatternEffect_StructObj;
 
 
-typedef struct func_803711E8_StructPlayer {
+typedef struct battleGrabEffect_StructPlayer {
     u8 pad[0x5C];
     void *unk5C;
-} func_803711E8_StructPlayer;
-typedef struct func_803711E8_StructGlobal {
+} battleGrabEffect_StructPlayer;
+typedef struct battleGrabEffect_StructGlobal {
     u8 pad[0xDC];
-    func_803711E8_StructPlayer *unkDC;
+    battleGrabEffect_StructPlayer *unkDC;
     u8 padE0[0xC];
-    func_803711E8_StructPlayer *unkEC;
-} func_803711E8_StructGlobal;
-typedef struct func_803711E8_StructState {
+    battleGrabEffect_StructPlayer *unkEC;
+} battleGrabEffect_StructGlobal;
+typedef struct battleGrabEffect_StructState {
     u8 pad[0x38];
     u32 : 3;
     u32 flag : 1;
-} func_803711E8_StructState;
-typedef struct func_803711E8_StructAngle {
+} battleGrabEffect_StructState;
+typedef struct battleGrabEffect_StructAngle {
     u8 pad[0x12];
     s16 unk12;
-} func_803711E8_StructAngle;
-typedef struct func_803711E8_StructSource {
+} battleGrabEffect_StructAngle;
+typedef struct battleGrabEffect_StructSource {
     u8 pad[0x2C];
-    func_803711E8_StructAngle *unk2C;
-} func_803711E8_StructSource;
+    battleGrabEffect_StructAngle *unk2C;
+} battleGrabEffect_StructSource;
 #ifndef DPRINT
 #define DPRINT(args) ((void)(args))
 #endif
 
-void func_803711E8(void *arg0, void *arg1, u8 arg2) {
-    func_803711E8_StructPlayer *other;
+void battleGrabEffect(void *arg0, void *arg1, u8 arg2) {
+    battleGrabEffect_StructPlayer *other;
     s32 state;
-    func_803711E8_StructState *defaultState;
+    battleGrabEffect_StructState *defaultState;
     void *player5C;
     void *other5C;
     Vec3f pos;
     Vec3f direction;
-    func_803709D0_StructObj *result;
+    battleHitPatternEffect_StructObj *result;
 
-    if (arg0 != (func_803711E8_StructPlayer *)D_801BBBF0.unkDC)
-        other = (func_803711E8_StructPlayer *)D_801BBBF0.unkDC;
+    if (arg0 != (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC)
+        other = (battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC;
     else
-        other = ((func_803711E8_StructGlobal *)&D_801BBBF0)->unkEC;
-    state = ((func_803711E8_StructPlayer *)D_801BBBF0.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
-    defaultState = ((func_803711E8_StructPlayer *)D_801BBBF0.unkDC != arg0) ? (func_803711E8_StructState *)D_801BC03C : (func_803711E8_StructState *)D_801BC3D8;
+        other = ((battleGrabEffect_StructGlobal *)&D_801BBBF0)->unkEC;
+    state = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
+    defaultState = ((battleGrabEffect_StructPlayer *)D_801BBBF0.unkDC != arg0) ? (battleGrabEffect_StructState *)D_801BC03C : (battleGrabEffect_StructState *)D_801BC3D8;
     DPRINT((defaultState));
-    player5C = ((func_803711E8_StructPlayer *)arg0)->unk5C;
+    player5C = ((battleGrabEffect_StructPlayer *)arg0)->unk5C;
     other5C = other->unk5C;
     switch (arg2) {
     case 0:
         gobjCollectDobjs(other);
-        if (((func_803711E8_StructState *)state)->flag == 0) {
+        if (((battleGrabEffect_StructState *)state)->flag == 0) {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
         } else {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
@@ -406,14 +406,14 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
         break;
     case 3:
         gobjCollectDobjs(other);
-        if (((func_803711E8_StructState *)state)->flag == 1) {
+        if (((battleGrabEffect_StructState *)state)->flag == 1) {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
-            direction.x = func_8001EB64((*(func_803711E8_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = func_8001EAD0((*(func_803711E8_StructSource **)D_8008DA88)->unk2C->unk12);
+            direction.x = func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            direction.z = func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
         } else {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1B);
-            direction.x = -func_8001EB64((*(func_803711E8_StructSource **)D_8008DA88)->unk2C->unk12);
-            direction.z = -func_8001EAD0((*(func_803711E8_StructSource **)D_8008DA88)->unk2C->unk12);
+            direction.x = -func_8001EB64((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
+            direction.z = -func_8001EAD0((*(battleGrabEffect_StructSource **)D_8008DA88)->unk2C->unk12);
         }
         direction.y = 0.0f;
         break;
@@ -444,29 +444,29 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
 #undef D_801BBBF0
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_803709D0_StructGlobal
-#undef func_803709D0_StructObj
-#undef func_803711E8_StructAngle
-#undef func_803711E8_StructGlobal
-#undef func_803711E8_StructPlayer
-#undef func_803711E8_StructSource
-#undef func_803711E8_StructState
-#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_803711E8
-#define func_803709D0_StructObj func_803709D0_StructObj__func_803711E8
-#undef func_803709D0_StructGlobal
-#undef func_803709D0_StructObj
+#undef battleHitPatternEffect_StructGlobal
+#undef battleHitPatternEffect_StructObj
+#undef battleGrabEffect_StructAngle
+#undef battleGrabEffect_StructGlobal
+#undef battleGrabEffect_StructPlayer
+#undef battleGrabEffect_StructSource
+#undef battleGrabEffect_StructState
+#define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleGrabEffect
+#define battleHitPatternEffect_StructObj battleHitPatternEffect_StructObj__battleGrabEffect
+#undef battleHitPatternEffect_StructGlobal
+#undef battleHitPatternEffect_StructObj
 
-#define func_8037118C func_8037118C__func_803714B4
-#define func_8037118C_Struct func_8037118C_Struct__func_803714B4
-struct func_8037118C_Struct {
+#define battleEffectWaitEnd battleEffectWaitEnd__battleGrabEffectEmit
+#define battleEffectWaitEnd_Struct battleEffectWaitEnd_Struct__battleGrabEffectEmit
+struct battleEffectWaitEnd_Struct {
     u8 pad[0x4C];
     u16 unk4C;
     u16 unk4E;
 };
-void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1);
+void battleEffectWaitEnd(struct battleEffectWaitEnd_Struct *arg0, s32 arg1);
 
 
-typedef struct func_803714B4_Struct {
+typedef struct battleGrabEffectEmit_Struct {
     u8 pad[0x4C];
     u16 flags;
     u8 pad4E[0x6C - 0x4E];
@@ -474,11 +474,11 @@ typedef struct func_803714B4_Struct {
     u8 type;
     u8 pad79[3];
     f32 x2, y2, z2;
-} func_803714B4_Struct;
-typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
+} battleGrabEffectEmit_Struct;
+typedef s32 (*battleGrabEffectEmit_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 #define EMIT D_801CE330
 
-void func_803714B4(func_803714B4_Struct *arg0, s32 arg1) {
+void battleGrabEffectEmit(battleGrabEffectEmit_Struct *arg0, s32 arg1) {
     f32 x = arg0->x;
     f32 y = arg0->y;
     f32 z = arg0->z;
@@ -486,7 +486,7 @@ void func_803714B4(func_803714B4_Struct *arg0, s32 arg1) {
     f32 x2 = arg0->x2;
     f32 y2 = arg0->y2;
     f32 z2 = arg0->z2;
-    void *cb = func_8037118C;
+    void *cb = battleEffectWaitEnd;
 
     switch (type) {
     case 0:
@@ -513,46 +513,46 @@ void func_803714B4(func_803714B4_Struct *arg0, s32 arg1) {
     }
     gobjSetMidProc(arg0, cb);
 }
-#undef func_8037118C
-#undef func_8037118C_Struct
+#undef battleEffectWaitEnd
+#undef battleEffectWaitEnd_Struct
 
 
-typedef struct func_80371930_Struct {
+typedef struct battleNoticeFlash_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80371930_Struct;
+} battleNoticeFlash_Struct;
 
-typedef struct func_80371930_Obj {
+typedef struct battleNoticeFlash_Obj {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
     u8 unk78;
-} func_80371930_Obj;
+} battleNoticeFlash_Obj;
 
 extern u8 D_80387BD8[];
 
-#define func_80371930_Obj func_80371930_Obj__func_80371930
-#define func_80371930_Struct func_80371930_Struct__func_80371930
+#define battleNoticeFlash_Obj battleNoticeFlash_Obj__battleNoticeFlash
+#define battleNoticeFlash_Struct battleNoticeFlash_Struct__battleNoticeFlash
 
 
-typedef struct func_80371930_Struct {
+typedef struct battleNoticeFlash_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80371930_Struct;
+} battleNoticeFlash_Struct;
 
-typedef struct func_80371930_Obj {
+typedef struct battleNoticeFlash_Obj {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
     u8 unk78;
-} func_80371930_Obj;
+} battleNoticeFlash_Obj;
 
-void func_80371930(func_80371930_Struct *arg0, s32 arg1, u8 arg2) {
+void battleNoticeFlash(battleNoticeFlash_Struct *arg0, s32 arg1, u8 arg2) {
     void *gobjCreateChild();
     f32 sp2C[5];
-    func_80371930_Obj *temp_v0;
+    battleNoticeFlash_Obj *temp_v0;
     s32 source;
     s32 part;
     u8 *objDef;
@@ -569,22 +569,22 @@ void func_80371930(func_80371930_Struct *arg0, s32 arg1, u8 arg2) {
         temp_v0->unk78 = arg2;
     }
 }
-#undef func_80371930_Obj
-#undef func_80371930_Struct
+#undef battleNoticeFlash_Obj
+#undef battleNoticeFlash_Struct
 
-#define func_8037118C func_8037118C__func_80371994
+#define battleEffectWaitEnd battleEffectWaitEnd__battleNoticeFlashEmit
 
-typedef struct func_80371994_Struct {
+typedef struct battleNoticeFlashEmit_Struct {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_80371994_Struct;
+} battleNoticeFlashEmit_Struct;
 
 extern s32 func_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
-extern void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1);
+extern void battleEffectWaitEnd(struct battleEffectWaitEnd_Struct *arg0, s32 arg1);
 
-void func_80371994(func_80371994_Struct *arg0, s32 arg1) {
+void battleNoticeFlashEmit(battleNoticeFlashEmit_Struct *arg0, s32 arg1) {
     f32 temp_fv0;
     f32 temp_fv1;
     f32 temp_fa0;
@@ -593,12 +593,12 @@ void func_80371994(func_80371994_Struct *arg0, s32 arg1) {
     temp_fv1 = arg0->unk70;
     temp_fa0 = arg0->unk74;
     func_801CE330(arg0, 0x33, temp_fv0, temp_fv1, temp_fa0, 0xFF, 0xFF, 0, 0xFF, 0x1E, 0x90, 0, 0x80, 1, 0x14, (0.05f), 2);
-    gobjSetMidProc(arg0, func_8037118C);
+    gobjSetMidProc(arg0, battleEffectWaitEnd);
 }
-#undef func_8037118C
+#undef battleEffectWaitEnd
 
 
-typedef struct func_80371A40_Sub {
+typedef struct battleStrikeHitEffect_Sub {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1A];
@@ -616,21 +616,21 @@ typedef struct func_80371A40_Sub {
     f32 unk88;
     u8 pad8C[0x10];
     u8 unk9C;
-} func_80371A40_Sub;
+} battleStrikeHitEffect_Sub;
 
-typedef struct func_80371A40_Struct {
+typedef struct battleStrikeHitEffect_Struct {
     u8 pad0[0x5C];
-    func_80371A40_Sub *unk5C;
-} func_80371A40_Struct;
+    battleStrikeHitEffect_Sub *unk5C;
+} battleStrikeHitEffect_Struct;
 
 extern s32 D_801BBCCC;
 extern u8 D_80387BEC[];
 
 
-void func_80371A40(func_80371A40_Struct *arg0, Vec3f v) {
+void battleStrikeHitEffect(battleStrikeHitEffect_Struct *arg0, Vec3f v) {
     void *var_a2;
-    func_80371A40_Sub *temp_v0;
-    func_80371A40_Sub *temp_v0_2;
+    battleStrikeHitEffect_Sub *temp_v0;
+    battleStrikeHitEffect_Sub *temp_v0_2;
 
     if ((s32) arg0 == D_801BBCCC) {
         var_a2 = D_801BC03C;
@@ -656,12 +656,12 @@ void func_80371A40(func_80371A40_Struct *arg0, Vec3f v) {
     }
 }
 
-#define func_80371D04 func_80371D04__func_80371AF8
-void func_80371D04();
-typedef struct func_80371AF8_StructSub { u8 pad[2]; s16 unk2; u8 pad4[0x2C]; u32 unk30; u8 pad34[0x2C4]; u8 unk2F8; } func_80371AF8_StructSub;
-void func_80371AF8(func_80371A40_Sub *arg0, s32 arg1) {
+#define battleStrikeHitBurst battleStrikeHitBurst__battleStrikeHitInit
+void battleStrikeHitBurst();
+typedef struct battleStrikeHitInit_StructSub { u8 pad[2]; s16 unk2; u8 pad4[0x2C]; u32 unk30; u8 pad34[0x2C4]; u8 unk2F8; } battleStrikeHitInit_StructSub;
+void battleStrikeHitInit(battleStrikeHitEffect_Sub *arg0, s32 arg1) {
     u8 *cnt;
-    func_80371AF8_StructSub *sub;
+    battleStrikeHitInit_StructSub *sub;
     f32 x, y, z;
     sub = arg0->unk68;
     x = arg0->unk6C;
@@ -676,43 +676,43 @@ void func_80371AF8(func_80371A40_Sub *arg0, s32 arg1) {
         D_801CE330(arg0, 0xD, x, y, z, 0xFF, 0, 0, 0xFF, 0xFF, 0xE0, 0, 0xFF, 1, 0x18, (0.05f), 1);
         D_801CE330(arg0, 0x11, x, y, z, 0xFF, 0xE0, 0, 0xFF, 0xFF, 0xE0, 0, 0, 0x14, 0x1E, (0.005f), 1);
         sub->unk2F8 = 0;
-        gobjSetMidProc(arg0, (void *)func_80371D04);
+        gobjSetMidProc(arg0, (void *)battleStrikeHitBurst);
     }
 }
-#undef func_80371D04
+#undef battleStrikeHitBurst
 
 
-typedef struct func_80371D04_Struct {
+typedef struct battleStrikeHitBurst_Struct {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
     u8 pad78[0x7A - 0x78];
     u8 unk7A;
-} func_80371D04_Struct;
+} battleStrikeHitBurst_Struct;
 extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 
-#define func_8037118C func_8037118C__func_80371D04
-#define func_8037118C_Struct func_8037118C_Struct__func_80371D04
-#define func_80371D04_Struct func_80371D04_Struct__func_80371D04
-struct func_8037118C_Struct {
+#define battleEffectWaitEnd battleEffectWaitEnd__battleStrikeHitBurst
+#define battleEffectWaitEnd_Struct battleEffectWaitEnd_Struct__battleStrikeHitBurst
+#define battleStrikeHitBurst_Struct battleStrikeHitBurst_Struct__battleStrikeHitBurst
+struct battleEffectWaitEnd_Struct {
     u8 pad[0x4C];
     u16 unk4C;
     u16 unk4E;
 };
-void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1);
+void battleEffectWaitEnd(struct battleEffectWaitEnd_Struct *arg0, s32 arg1);
 
 
-typedef struct func_80371D04_Struct {
+typedef struct battleStrikeHitBurst_Struct {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
     u8 pad78[0x7A - 0x78];
     u8 unk7A;
-} func_80371D04_Struct;
+} battleStrikeHitBurst_Struct;
 
-void func_80371D04(func_80371D04_Struct *arg0, s32 arg1)
+void battleStrikeHitBurst(battleStrikeHitBurst_Struct *arg0, s32 arg1)
 {
   f32 temp_fv1;
   f32 temp_fa0;
@@ -724,32 +724,32 @@ void func_80371D04(func_80371D04_Struct *arg0, s32 arg1)
   if ((++arg0->unk7A) >= 5)
   {
     func_801CE1C8(arg0, 0xE, temp_fv1, temp_fa0, temp_fa1, 0xFF, 0x6F, 0, 0x60, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0x12, 0.05f, 0.05f, 0.05f, 1.0f, 1);
-    gobjSetMidProc(arg0, &func_8037118C);
+    gobjSetMidProc(arg0, &battleEffectWaitEnd);
   }
 }
-#undef func_8037118C
-#undef func_8037118C_Struct
-#undef func_80371D04_Struct
+#undef battleEffectWaitEnd
+#undef battleEffectWaitEnd_Struct
+#undef battleStrikeHitBurst_Struct
 
 
 extern u8 D_80387C00[];
 
-typedef struct func_80371DF4_StructVec {
+typedef struct battleSlamImpactEffect_StructVec {
     u8 pad[4];
     f32 x;
     f32 y;
     f32 z;
-} func_80371DF4_StructVec;
+} battleSlamImpactEffect_StructVec;
 
-typedef struct func_80371DF4_StructSource {
+typedef struct battleSlamImpactEffect_StructSource {
     u8 pad[0x2C];
-    func_80371DF4_StructVec *pos;
-} func_80371DF4_StructSource;
+    battleSlamImpactEffect_StructVec *pos;
+} battleSlamImpactEffect_StructSource;
 
-void func_80371DF4(s32 arg0, func_80371DF4_StructSource **arg1) {
+void battleSlamImpactEffect(s32 arg0, battleSlamImpactEffect_StructSource **arg1) {
     u8 *data;
-    func_803709D0_StructObj *obj;
-    func_80371DF4_StructVec *pos;
+    battleHitPatternEffect_StructObj *obj;
+    battleSlamImpactEffect_StructVec *pos;
 
     if (arg0 == D_801BBCCC) {
         data = D_801BC03C;
@@ -770,9 +770,9 @@ void func_80371DF4(s32 arg0, func_80371DF4_StructSource **arg1) {
     }
 }
 
-#define func_80372094 func_80372094__func_80371E84
+#define battleSlamImpactShock battleSlamImpactShock__battleSlamImpactInit
 
-typedef struct func_80371E84_Struct {
+typedef struct battleSlamImpactInit_Struct {
     u8 pad[0x68];
     u8 *unk68;
     f32 unk6C;
@@ -780,17 +780,17 @@ typedef struct func_80371E84_Struct {
     f32 unk74;
     u8 unk78;
     u8 unk79;
-} func_80371E84_Struct;
-struct func_80372094_Struct;
-void func_80372094(struct func_80372094_Struct *arg0, s32 arg1);
+} battleSlamImpactInit_Struct;
+struct battleSlamImpactShock_Struct;
+void battleSlamImpactShock(struct battleSlamImpactShock_Struct *arg0, s32 arg1);
 
-#undef func_80372094
-#define func_80371E84_Struct func_80371E84_Struct__func_80371E84_ce8acb7f
-#define func_80372094 func_80372094__func_80371E84_ce8acb7f
-#define func_80372094_Struct func_80372094_Struct__func_80371E84_ce8acb7f
+#undef battleSlamImpactShock
+#define battleSlamImpactInit_Struct battleSlamImpactInit_Struct__battleSlamImpactInit_ce8acb7f
+#define battleSlamImpactShock battleSlamImpactShock__battleSlamImpactInit_ce8acb7f
+#define battleSlamImpactShock_Struct battleSlamImpactShock_Struct__battleSlamImpactInit_ce8acb7f
 #define DPRINT(args) ((void)(args))
 #define DPRINT(args) ((void)(args))
-typedef struct func_80372094_Struct {
+typedef struct battleSlamImpactShock_Struct {
     u8 pad[0x68];
     u8 *unk68;
     f32 unk6C;
@@ -801,9 +801,9 @@ typedef struct func_80372094_Struct {
     u8 unk7A;
     u8 unk7B;
     u8 unk7C;
-} func_80372094_Struct;
+} battleSlamImpactShock_Struct;
 
-typedef struct func_80371E84_Struct {
+typedef struct battleSlamImpactInit_Struct {
     u8 pad[0x68];
     u8 *unk68;
     f32 unk6C;
@@ -811,11 +811,11 @@ typedef struct func_80371E84_Struct {
     f32 unk74;
     u8 unk78;
     u8 unk79;
-} func_80371E84_Struct;
-struct func_80372094_Struct;
-void func_80372094(struct func_80372094_Struct *arg0, s32 arg1);
+} battleSlamImpactInit_Struct;
+struct battleSlamImpactShock_Struct;
+void battleSlamImpactShock(struct battleSlamImpactShock_Struct *arg0, s32 arg1);
 
-void func_80371E84(func_80371E84_Struct *arg0, s32 arg1) {
+void battleSlamImpactInit(battleSlamImpactInit_Struct *arg0, s32 arg1) {
     s32 ret;
     f32 fx, fy, fz;
     u8 *c;
@@ -852,18 +852,18 @@ void func_80371E84(func_80371E84_Struct *arg0, s32 arg1) {
     }
     ret = func_801CE330(arg0, 0x13, fx, (f32)((f64)fy + 1.0), fz, v0, t0, 0, 0xFF, t1, t2, t3, 0, 1, 0xA, 0.234375f, 4);
     DPRINT((ret));
-    gobjSetMidProc(arg0, (void *)func_80372094);
+    gobjSetMidProc(arg0, (void *)battleSlamImpactShock);
 }
 #undef DPRINT
-#undef func_80371E84_Struct
-#undef func_80372094
-#undef func_80372094_Struct
-#define func_80372094 func_80372094__func_80371E84
-#undef func_80372094
+#undef battleSlamImpactInit_Struct
+#undef battleSlamImpactShock
+#undef battleSlamImpactShock_Struct
+#define battleSlamImpactShock battleSlamImpactShock__battleSlamImpactInit
+#undef battleSlamImpactShock
 
-#define func_80372198 func_80372198__func_80372094
+#define battleSlamImpactDelay battleSlamImpactDelay__battleSlamImpactShock
 
-typedef struct func_80372094_Struct {
+typedef struct battleSlamImpactShock_Struct {
     u8 pad[0x68];
     u8 *unk68;
     f32 unk6C;
@@ -874,12 +874,12 @@ typedef struct func_80372094_Struct {
     u8 unk7A;
     u8 unk7B;
     u8 unk7C;
-} func_80372094_Struct;
+} battleSlamImpactShock_Struct;
 
-struct func_80372198_Struct;
-void func_80372198(struct func_80372198_Struct *arg0, s32 arg1);
+struct battleSlamImpactDelay_Struct;
+void battleSlamImpactDelay(struct battleSlamImpactDelay_Struct *arg0, s32 arg1);
 
-void func_80372094(func_80372094_Struct *arg0, s32 arg1) {
+void battleSlamImpactShock(battleSlamImpactShock_Struct *arg0, s32 arg1) {
     s32 var_v0;
     s32 var_v1;
     u8 *sub;
@@ -909,45 +909,45 @@ void func_80372094(func_80372094_Struct *arg0, s32 arg1) {
             arg0->unk7C = 1;
         }
         arg0->unk7A = 0;
-        gobjSetMidProc(arg0, func_80372198);
+        gobjSetMidProc(arg0, battleSlamImpactDelay);
     }
 }
-#undef func_80372198
+#undef battleSlamImpactDelay
 
-#define func_803721E0 func_803721E0__func_80372198
-typedef struct func_803721E0_Struct { u8 pad[0x6C]; f32 u6C; f32 u70; f32 u74; u8 u78; u8 pad2[2]; u8 u7B; u8 u7C; } func_803721E0_Struct;
-void func_803721E0(func_803721E0_Struct *arg0, s32 arg1);
+#define battleSlamImpactDust battleSlamImpactDust__battleSlamImpactDelay
+typedef struct battleSlamImpactDust_Struct { u8 pad[0x6C]; f32 u6C; f32 u70; f32 u74; u8 u78; u8 pad2[2]; u8 u7B; u8 u7C; } battleSlamImpactDust_Struct;
+void battleSlamImpactDust(battleSlamImpactDust_Struct *arg0, s32 arg1);
 
 
-struct func_80372198_Struct {
+struct battleSlamImpactDelay_Struct {
     u8 pad[0x7A];
     u8 unk7A;
     u8 unk7B;
 };
 
-void func_80372198(struct func_80372198_Struct *arg0, s32 arg1) {
+void battleSlamImpactDelay(struct battleSlamImpactDelay_Struct *arg0, s32 arg1) {
     if (arg0->unk7A++ < 3) {
         return;
     }
     arg0->unk7A = 1;
     arg0->unk7B = 0;
-    gobjSetMidProc(arg0, func_803721E0);
+    gobjSetMidProc(arg0, battleSlamImpactDust);
 }
-#undef func_803721E0
+#undef battleSlamImpactDust
 
-#define func_8037118C func_8037118C__func_803721E0
-#define func_8037118C_Struct func_8037118C_Struct__func_803721E0
-#define func_803721E0_Struct func_803721E0_Struct__func_803721E0
-struct func_8037118C_Struct {
+#define battleEffectWaitEnd battleEffectWaitEnd__battleSlamImpactDust
+#define battleEffectWaitEnd_Struct battleEffectWaitEnd_Struct__battleSlamImpactDust
+#define battleSlamImpactDust_Struct battleSlamImpactDust_Struct__battleSlamImpactDust
+struct battleEffectWaitEnd_Struct {
     u8 pad[0x4C];
     u16 unk4C;
     u16 unk4E;
 };
-void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1);
+void battleEffectWaitEnd(struct battleEffectWaitEnd_Struct *arg0, s32 arg1);
 
 extern s32 randInt(s32 a);
-typedef struct func_803721E0_Struct { u8 pad[0x6C]; f32 u6C; f32 u70; f32 u74; u8 u78; u8 pad2[2]; u8 u7B; u8 u7C; } func_803721E0_Struct;
-void func_803721E0(func_803721E0_Struct *arg0, s32 arg1) {
+typedef struct battleSlamImpactDust_Struct { u8 pad[0x6C]; f32 u6C; f32 u70; f32 u74; u8 u78; u8 pad2[2]; u8 u7B; u8 u7C; } battleSlamImpactDust_Struct;
+void battleSlamImpactDust(battleSlamImpactDust_Struct *arg0, s32 arg1) {
     f32 a; f32 b; f32 c; u8 d; s32 t; u8 e; u8 f; s32 v; u8 *p = &arg0->u7B;
     a = arg0->u6C; b = arg0->u70; c = arg0->u74; d = arg0->u78; e = arg0->u7C;
     t = randInt(3) + 1; f = t;
@@ -955,41 +955,41 @@ void func_803721E0(func_803721E0_Struct *arg0, s32 arg1) {
     D_801CE330(arg0, 0x15, a, b, c, 0xFF, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0, 1, 0x18, (0.05f), 1);
     *p += f;
     if (d != 0 || e != 0) v = 5; else v = 10;
-    if (v < *p) gobjSetMidProc(arg0, func_8037118C);
+    if (v < *p) gobjSetMidProc(arg0, battleEffectWaitEnd);
 }
-#undef func_8037118C
-#undef func_8037118C_Struct
-#undef func_803721E0_Struct
+#undef battleEffectWaitEnd
+#undef battleEffectWaitEnd_Struct
+#undef battleSlamImpactDust_Struct
 
 
-struct func_80372388_StructA { u8 pad[0x5C]; s32 unk5C; };
-struct func_80372388_StructB { s16 unk0; u8 pad[0x2E]; u32 unk30; u8 pad2[0x66]; u16 unk9A; };
-struct func_80372388_StructC { u8 pad[0x2C]; f32 *unk2C; };
-struct func_80372388_StructD { u8 pad[0x6C]; f32 unk6C; f32 unk70; f32 unk74; u8 unk78; u8 unk79; u8 unk7A; u8 unk7B; u8 unk7C; u8 pad2[3]; f32 unk80; };
+struct battleShockwaveEffect_StructA { u8 pad[0x5C]; s32 unk5C; };
+struct battleShockwaveEffect_StructB { s16 unk0; u8 pad[0x2E]; u32 unk30; u8 pad2[0x66]; u16 unk9A; };
+struct battleShockwaveEffect_StructC { u8 pad[0x2C]; f32 *unk2C; };
+struct battleShockwaveEffect_StructD { u8 pad[0x6C]; f32 unk6C; f32 unk70; f32 unk74; u8 unk78; u8 unk79; u8 unk7A; u8 unk7B; u8 unk7C; u8 pad2[3]; f32 unk80; };
 extern void sndPlay(s32);
 extern u8 D_80387C14[];
 
-#define func_80372388_StructA func_80372388_StructA__func_80372388
-#define func_80372388_StructB func_80372388_StructB__func_80372388
-#define func_80372388_StructC func_80372388_StructC__func_80372388
-#define func_80372388_StructD func_80372388_StructD__func_80372388
+#define battleShockwaveEffect_StructA battleShockwaveEffect_StructA__battleShockwaveEffect
+#define battleShockwaveEffect_StructB battleShockwaveEffect_StructB__battleShockwaveEffect
+#define battleShockwaveEffect_StructC battleShockwaveEffect_StructC__battleShockwaveEffect
+#define battleShockwaveEffect_StructD battleShockwaveEffect_StructD__battleShockwaveEffect
 #define DPRINT(args) ((void)(args))
 #define DPRINT(args) ((void)(args))
 
 
-struct func_80372388_StructA { u8 pad[0x5C]; s32 unk5C; };
-struct func_80372388_StructB { s16 unk0; u8 pad[0x2E]; u32 unk30; u8 pad2[0x66]; u16 unk9A; };
-struct func_80372388_StructC { u8 pad[0x2C]; f32 *unk2C; };
-struct func_80372388_StructD { u8 pad[0x6C]; f32 unk6C; f32 unk70; f32 unk74; u8 unk78; u8 unk79; u8 unk7A; u8 unk7B; u8 unk7C; u8 pad2[3]; f32 unk80; };
+struct battleShockwaveEffect_StructA { u8 pad[0x5C]; s32 unk5C; };
+struct battleShockwaveEffect_StructB { s16 unk0; u8 pad[0x2E]; u32 unk30; u8 pad2[0x66]; u16 unk9A; };
+struct battleShockwaveEffect_StructC { u8 pad[0x2C]; f32 *unk2C; };
+struct battleShockwaveEffect_StructD { u8 pad[0x6C]; f32 unk6C; f32 unk70; f32 unk74; u8 unk78; u8 unk79; u8 unk7A; u8 unk7B; u8 unk7C; u8 pad2[3]; f32 unk80; };
 
-void func_80372388(struct func_80372388_StructA *arg0, void **arg1) {
-    struct func_80372388_StructB *v1;
+void battleShockwaveEffect(struct battleShockwaveEffect_StructA *arg0, void **arg1) {
+    struct battleShockwaveEffect_StructB *v1;
     s32 sp38;
     s32 type;
     f32 *sp30;
     f32 sp24[3];
     s32 count;
-    struct func_80372388_StructD *r;
+    struct battleShockwaveEffect_StructD *r;
 extern void *gobjCreateChild();
 
     if ((s32)arg0 == D_801BBCCC) {
@@ -998,7 +998,7 @@ extern void *gobjCreateChild();
         v1 = (void *)D_801BC3D8;
     }
     sp38 = arg0->unk5C;
-    sp30 = ((struct func_80372388_StructC *)*arg1)->unk2C;
+    sp30 = ((struct battleShockwaveEffect_StructC *)*arg1)->unk2C;
     sndPlay(0x13A);
     func_8013A334(sp24, (s32)arg1, sp38, (u16)(((v1->unk30 << 9) >> 30) == 3 ? 0x1D : 0x1C));
     DPRINT((type, count));
@@ -1020,12 +1020,12 @@ extern void *gobjCreateChild();
     }
 }
 #undef DPRINT
-#undef func_80372388_StructA
-#undef func_80372388_StructB
-#undef func_80372388_StructC
-#undef func_80372388_StructD
+#undef battleShockwaveEffect_StructA
+#undef battleShockwaveEffect_StructB
+#undef battleShockwaveEffect_StructC
+#undef battleShockwaveEffect_StructD
 
-struct func_803724C4_Struct {
+struct battleShockwaveEffectEmit_Struct {
     u8 pad[0x6C];
     f32 unk6C;
     f32 unk70;
@@ -1034,28 +1034,28 @@ struct func_803724C4_Struct {
     f32 unk80;
 };
 extern void func_801CE3F8(void *a0, s32 a1, f32 a2, s32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
-void func_803724C4(struct func_803724C4_Struct *arg0, s32 arg1) {
+void battleShockwaveEffectEmit(struct battleShockwaveEffectEmit_Struct *arg0, s32 arg1) {
     f32 sp84 = arg0->unk6C;
     f32 sp70 = arg0->unk70;
     f32 sp7C = arg0->unk74;
     f32 sp78 = arg0->unk80;
     func_801CE1C8(arg0, 0x2C, sp84, sp70, sp7C, 0xFF, 0xFF, 0xFF, 0x80, 0xFF, 0xFF, 0xFF, 0x80, 0, 0xFF, 0x80, 0, 0, 0xFF, 0x80, 0, 1, 0xA, (0.1f), (0.35f), (0.01f), 0.0f, 5);
     func_801CE3F8(arg0, 0x2E, sp84, *(s32 *)&sp78, sp7C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0x80, 0x20, 1, 0xC, (0.055f), 1);
-    gobjSetMidProc(arg0, func_8037118C);
+    gobjSetMidProc(arg0, battleEffectWaitEnd);
 }
 
 
 
 
-#undef func_80372654
+#undef battlePartsMidpoint9C
 
 
 
-typedef struct func_80372654_Arg1 {
+typedef struct battlePartsMidpoint9C_Arg1 {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_80372654_Arg1;
-Vec3f func_80372654(func_80372654_Arg1 *arg1, void *arg2) {
+} battlePartsMidpoint9C_Arg1;
+Vec3f battlePartsMidpoint9C(battlePartsMidpoint9C_Arg1 *arg1, void *arg2) {
     s32 temp;
     Vec3f sp30;
     Vec3f sp24;
@@ -1069,10 +1069,10 @@ Vec3f func_80372654(func_80372654_Arg1 *arg1, void *arg2) {
     sp30.z = (sp24.z + sp18.z) / (f32) 2;
     return sp30;
 }
-#define func_80372654 func_80372654__merge_frozen
+#define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
 
 
-struct func_80372708_Struct {
+struct battleEspGlowCreate_Struct {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
@@ -1088,13 +1088,13 @@ struct func_80372708_Struct {
 };
 extern u8 D_80387C28[];
 
-#undef func_80372654
-#define func_80372654 func_80372654__func_80372708
-#define func_80372708_Struct func_80372708_Struct__func_80372708
-Vec3f func_80372654(void *arg1, void *arg2);
+#undef battlePartsMidpoint9C
+#define battlePartsMidpoint9C battlePartsMidpoint9C__battleEspGlowCreate
+#define battleEspGlowCreate_Struct battleEspGlowCreate_Struct__battleEspGlowCreate
+Vec3f battlePartsMidpoint9C(void *arg1, void *arg2);
 
 
-struct func_80372708_Struct {
+struct battleEspGlowCreate_Struct {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
@@ -1110,16 +1110,16 @@ struct func_80372708_Struct {
 };
 #define DPRINT(args) ((void)(args))
 
-void func_80372708(void *arg0, void *arg1) {
+void battleEspGlowCreate(void *arg0, void *arg1) {
     Vec3f prev;
     s32 id;
     Vec3f pos;
-    struct func_80372708_Struct *obj;
+    struct battleEspGlowCreate_Struct *obj;
 
     if (arg0) {
         DPRINT((arg0, id, prev.x));
     }
-    pos = func_80372654(arg0, arg1);
+    pos = battlePartsMidpoint9C(arg0, arg1);
     obj = D_80005670(arg0, D_80387C28);
     if (obj != NULL) {
         obj->unk4C = 0;
@@ -1135,30 +1135,30 @@ void func_80372708(void *arg0, void *arg1) {
     }
 }
 #undef DPRINT
-#undef func_80372654
-#undef func_80372708_Struct
-#define func_80372654 func_80372654__merge_frozen
+#undef battlePartsMidpoint9C
+#undef battleEspGlowCreate_Struct
+#define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
 
-#define func_8037296C func_8037296C__func_80372784
-struct func_8037296C_Struct;
-typedef struct func_80372784_Struct {
+#define battleEspGlowFollow battleEspGlowFollow__battleEspGlowInit
+struct battleEspGlowFollow_Struct;
+typedef struct battleEspGlowInit_Struct {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x6C - 0x10];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_80372784_Struct;
-void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1);
+} battleEspGlowInit_Struct;
+void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1);
 
-#undef func_80372654
-#undef func_8037296C
-#define func_80372654 func_80372654__func_80372784_d80f7e6c
-#define func_80372784_Struct func_80372784_Struct__func_80372784_d80f7e6c
-#define func_8037296C func_8037296C__func_80372784_d80f7e6c
-#define func_8037296C_Struct func_8037296C_Struct__func_80372784_d80f7e6c
-Vec3f func_80372654(void *arg1, void *arg2);
-struct func_8037296C_Struct {
+#undef battlePartsMidpoint9C
+#undef battleEspGlowFollow
+#define battlePartsMidpoint9C battlePartsMidpoint9C__battleEspGlowInit_d80f7e6c
+#define battleEspGlowInit_Struct battleEspGlowInit_Struct__battleEspGlowInit_d80f7e6c
+#define battleEspGlowFollow battleEspGlowFollow__battleEspGlowInit_d80f7e6c
+#define battleEspGlowFollow_Struct battleEspGlowFollow_Struct__battleEspGlowInit_d80f7e6c
+Vec3f battlePartsMidpoint9C(void *arg1, void *arg2);
+struct battleEspGlowFollow_Struct {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x4C - 0x10];
@@ -1170,25 +1170,25 @@ struct func_8037296C_Struct {
     f32 unk74;
 };
 
-struct func_8037296C_Struct;
-typedef struct func_80372784_Struct {
+struct battleEspGlowFollow_Struct;
+typedef struct battleEspGlowInit_Struct {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x6C - 0x10];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_80372784_Struct;
-void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1);
+} battleEspGlowInit_Struct;
+void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1);
 
-void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
+void battleEspGlowInit(battleEspGlowInit_Struct *arg0, s32 arg1) {
     Vec3f v;
     void *model;
     f32 scale;
 
     model = arg0->unkC;
     gobjCollectDobjs(model);
-    v = func_80372654(arg0->unkC, D_8008DA88);
+    v = battlePartsMidpoint9C(arg0->unkC, D_8008DA88);
     gobjCollectDobjs(arg0);
     arg0->unk6C = v.x;
     arg0->unk70 = v.y;
@@ -1197,20 +1197,20 @@ void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
     func_801CE1C8(arg0, 0x32, v.x, v.y, v.z, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0x80, 2, 0x18, scale, scale, scale, 0.0f, 4);
     scale = 0.06f;
     func_801CE1C8(arg0, 0x31, v.x, v.y, v.z, 0xFF, 0, 0xFF, 0x40, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0xFF, 0xC0, 0xFF, 0, 0xFF, 0x40, 1, 0x18, scale, scale, scale, 0.0f, 5);
-    gobjSetMidProc(arg0, func_8037296C);
+    gobjSetMidProc(arg0, battleEspGlowFollow);
 }
-#undef func_80372654
-#undef func_80372784_Struct
-#undef func_8037296C
-#undef func_8037296C_Struct
-#define func_80372654 func_80372654__merge_frozen
-#define func_8037296C func_8037296C__func_80372784
-#undef func_8037296C
+#undef battlePartsMidpoint9C
+#undef battleEspGlowInit_Struct
+#undef battleEspGlowFollow
+#undef battleEspGlowFollow_Struct
+#define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
+#define battleEspGlowFollow battleEspGlowFollow__battleEspGlowInit
+#undef battleEspGlowFollow
 
-#define func_803711C8 func_803711C8__func_8037296C
-#define func_80372654 func_80372654__func_8037296C
+#define battleEffectDestroy battleEffectDestroy__battleEspGlowFollow
+#define battlePartsMidpoint9C battlePartsMidpoint9C__battleEspGlowFollow
 
-struct func_8037296C_Struct {
+struct battleEspGlowFollow_Struct {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x4C - 0x10];
@@ -1222,34 +1222,34 @@ struct func_8037296C_Struct {
     f32 unk74;
 };
 
-struct func_8037296C_StructB {
+struct battleEspGlowFollow_StructB {
     u8 pad0[0x30];
     s32 unk30;
 };
 
-struct func_8037296C_StructC {
+struct battleEspGlowFollow_StructC {
     u8 pad0[0x8];
     f32 unk8[3];
 };
 
-extern void func_80372654(f32 *arg0, void *arg1, void *arg2);
-extern void func_803711C8(s32 arg0, s32 arg1);
+extern void battlePartsMidpoint9C(f32 *arg0, void *arg1, void *arg2);
+extern void battleEffectDestroy(s32 arg0, s32 arg1);
 
-void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1)
+void battleEspGlowFollow(struct battleEspGlowFollow_Struct *arg0, s32 arg1)
 {
-  struct func_8037296C_StructB *sp3C;
-  struct func_8037296C_StructC sp20;
+  struct battleEspGlowFollow_StructB *sp3C;
+  struct battleEspGlowFollow_StructC sp20;
   if (D_801BBCCC == ((s32) arg0->unkC))
   {
-    sp3C = (struct func_8037296C_StructB *) D_801BC03C;
+    sp3C = (struct battleEspGlowFollow_StructB *) D_801BC03C;
   }
   else
   {
-    sp3C = (struct func_8037296C_StructB *) D_801BC3D8;
+    sp3C = (struct battleEspGlowFollow_StructB *) D_801BC3D8;
   }
   ;
   gobjCollectDobjs(arg0->unkC);
-  func_80372654(sp20.unk8, arg0->unkC, D_8008DA88);
+  battlePartsMidpoint9C(sp20.unk8, arg0->unkC, D_8008DA88);
   gobjCollectDobjs(arg0);
   arg0->unk6C = sp20.unk8[0];
   arg0->unk70 = sp20.unk8[1];
@@ -1260,57 +1260,57 @@ void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1)
   }
   if (((s32) arg0->unk4C) >= (arg0->unk4E | 0x8000))
   {
-    gobjSetMidProc(arg0, func_803711C8);
+    gobjSetMidProc(arg0, battleEffectDestroy);
   }
 }
-#undef func_803711C8
-#undef func_80372654
-#define func_80372654 func_80372654__merge_frozen
-#define func_8001EAD0 func_8001EAD0__func_80372A48
-#define func_8001EB64 func_8001EB64__func_80372A48
-#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_80372A48
-typedef struct func_803709D0_StructGlobal {
+#undef battleEffectDestroy
+#undef battlePartsMidpoint9C
+#define battlePartsMidpoint9C battlePartsMidpoint9C__merge_frozen
+#define func_8001EAD0 func_8001EAD0__battleBreathCreate
+#define func_8001EB64 func_8001EB64__battleBreathCreate
+#define battleHitPatternEffect_StructGlobal battleHitPatternEffect_StructGlobal__battleBreathCreate
+typedef struct battleHitPatternEffect_StructGlobal {
     u8 pad[0xDC];
     s32 unkDC;
     u8 padE0[0x1038 - 0xE0];
     f32 unk1038;
     f32 unk103C;
     f32 unk1040;
-} func_803709D0_StructGlobal;
+} battleHitPatternEffect_StructGlobal;
 extern s32 D_8038CC10;
 
 
 
-typedef struct func_80372A48_StructArg {
+typedef struct battleBreathCreate_StructArg {
     u8 pad[0x5C];
     s32 unk5C;
-} func_80372A48_StructArg;
+} battleBreathCreate_StructArg;
 
-typedef struct func_80372A48_StructPos {
+typedef struct battleBreathCreate_StructPos {
     u8 pad[8];
     f32 unk8;
     u8 padC[6];
     s16 unk12;
-} func_80372A48_StructPos;
+} battleBreathCreate_StructPos;
 
-typedef struct func_80372A48_StructSource {
+typedef struct battleBreathCreate_StructSource {
     u8 pad[0x2C];
-    func_80372A48_StructPos *unk2C;
-} func_80372A48_StructSource;
+    battleBreathCreate_StructPos *unk2C;
+} battleBreathCreate_StructSource;
 
-typedef struct func_80372A48_StructGlobal {
+typedef struct battleBreathCreate_StructGlobal {
     u8 pad[0xEC];
     s32 unkEC;
-} func_80372A48_StructGlobal;
+} battleBreathCreate_StructGlobal;
 
-typedef struct func_80372A48_StructData {
+typedef struct battleBreathCreate_StructData {
     u8 pad[0x2D9];
     u8 unk2D9;
     u8 pad2DA[0x20];
     u8 unk2FA;
-} func_80372A48_StructData;
+} battleBreathCreate_StructData;
 
-typedef struct func_80372A48_StructResult {
+typedef struct battleBreathCreate_StructResult {
     u8 pad[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -1325,21 +1325,21 @@ typedef struct func_80372A48_StructResult {
     f32 unk80;
     f32 unk84;
     f32 unk88;
-    func_80372A48_StructArg *unk8C;
+    battleBreathCreate_StructArg *unk8C;
     s32 unk90;
-} func_80372A48_StructResult;
+} battleBreathCreate_StructResult;
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
 extern s32 func_8035A3D8();
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 extern u8 D_80387C3C[];
 
-void *func_80372A48(func_80372A48_StructArg *arg0, void **arg1) {
+void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     s32 sp6C;
     s32 sp68;
     void *ret;
-    func_80372A48_StructData *sp60;
-    func_80372A48_StructPos *sp5C;
+    battleBreathCreate_StructData *sp60;
+    battleBreathCreate_StructPos *sp5C;
     f32 sp58;
     f32 sp54;
     f32 sp50;
@@ -1352,10 +1352,10 @@ void *func_80372A48(func_80372A48_StructArg *arg0, void **arg1) {
     u8 idx;
     u8 sp26;
 
-    sp6C = ((s32)arg0 != D_801BBBF0.unkDC) ? D_801BBBF0.unkDC : ((func_80372A48_StructGlobal *)&D_801BBBF0)->unkEC;
+    sp6C = ((s32)arg0 != D_801BBBF0.unkDC) ? D_801BBBF0.unkDC : ((battleBreathCreate_StructGlobal *)&D_801BBBF0)->unkEC;
     sp68 = arg0->unk5C;
-    sp60 = (func_80372A48_StructData *)(((s32)arg0 == D_801BBBF0.unkDC) ? D_801BC03C : D_801BC3D8);
-    sp5C = ((func_80372A48_StructSource *)*arg1)->unk2C;
+    sp60 = (battleBreathCreate_StructData *)(((s32)arg0 == D_801BBBF0.unkDC) ? D_801BC03C : D_801BC3D8);
+    sp5C = ((battleBreathCreate_StructSource *)*arg1)->unk2C;
     D_8013A334(&sp44.x, (s32)arg1, sp68, 6);
     D_8013A334(&sp38.x, (s32)arg1, sp68, 0x20);
     sp2C = (sp44.x + sp38.x) / 2;
@@ -1375,17 +1375,17 @@ void *func_80372A48(func_80372A48_StructArg *arg0, void **arg1) {
     sp26 = (u8)func_8035A3D8(idx);
     D_8038CC10 = (s32)D_80005670(arg0, D_80387C3C);
     if (D_8038CC10 != 0) {
-        ((func_80372A48_StructResult *)D_8038CC10)->unk40 = sp26;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk6C = sp2C;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk70 = sp30;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk74 = sp34;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk80 = sp50;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk84 = sp54;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk88 = sp58;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk8C = arg0;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk90 = sp6C;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk3C = 0;
-        ((func_80372A48_StructResult *)D_8038CC10)->unk7C = 0;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk40 = sp26;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk6C = sp2C;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk70 = sp30;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk74 = sp34;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk80 = sp50;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk84 = sp54;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk88 = sp58;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk8C = arg0;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk90 = sp6C;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk3C = 0;
+        ((battleBreathCreate_StructResult *)D_8038CC10)->unk7C = 0;
         sp60->unk2FA = 0;
     }
     ret = (void *)D_8038CC10;
@@ -1393,12 +1393,12 @@ void *func_80372A48(func_80372A48_StructArg *arg0, void **arg1) {
 }
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_803709D0_StructGlobal
+#undef battleHitPatternEffect_StructGlobal
 
-#define func_80372F8C func_80372F8C__func_80372CB0
+#define battleBreathTravel battleBreathTravel__battleBreathInit
 
 
-typedef struct func_80372CB0_Struct {
+typedef struct battleBreathInit_Struct {
     u8 pad0[0x34];
     u8 unk34;
     u8 unk35;
@@ -1417,11 +1417,11 @@ typedef struct func_80372CB0_Struct {
     u8 pad50[0x2C];
     u8 unk7C;
     u8 unk7D;
-} func_80372CB0_Struct;
+} battleBreathInit_Struct;
 
-extern u8 func_80372F8C[];
+extern u8 battleBreathTravel[];
 
-void func_80372CB0(func_80372CB0_Struct *arg0, s32 arg1) {
+void battleBreathInit(battleBreathInit_Struct *arg0, s32 arg1) {
     switch (arg0->unk40) {
     case 1:
         arg0->unk34 = 0xFF;
@@ -1459,15 +1459,15 @@ void func_80372CB0(func_80372CB0_Struct *arg0, s32 arg1) {
     arg0->unk7D = 0;
     arg0->unk3C = 0;
     arg0->unk7C = 0;
-    gobjSetMidProc(arg0, func_80372F8C);
+    gobjSetMidProc(arg0, battleBreathTravel);
 }
-#undef func_80372F8C
+#undef battleBreathTravel
 
 
 
-typedef struct { u8 pad[0x2C]; f32 *unk2C; } func_80372D9C_StructA;
-typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } func_80372D9C_StructC;
-typedef struct { u8 pad[0x24]; func_80372D9C_StructA *unk24; u8 pad28[0x34]; func_80372D9C_StructC *unk5C; } func_80372D9C_StructB;
+typedef struct { u8 pad[0x2C]; f32 *unk2C; } battleBreathHitCheck_StructA;
+typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } battleBreathHitCheck_StructC;
+typedef struct { u8 pad[0x24]; battleBreathHitCheck_StructA *unk24; u8 pad28[0x34]; battleBreathHitCheck_StructC *unk5C; } battleBreathHitCheck_StructB;
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -1476,20 +1476,20 @@ typedef struct {
     u8 pad41[0x3B];
     u8 unk7C;
     u8 pad7D[0x13];
-    func_80372D9C_StructB *unk90;
-} func_80372D9C_Struct;
-extern void *func_8035AFEC(s32, u8);
-extern void func_8035C638(func_80372D9C_Struct *a0);
+    battleBreathHitCheck_StructB *unk90;
+} battleBreathHitCheck_Struct;
+extern void *battleShotHitFxCreate(s32, u8);
+extern void battleShotHitTarget(battleBreathHitCheck_Struct *a0);
 
-#define func_8035AFEC func_8035AFEC__func_80372D9C
-#define func_8035C638 func_8035C638__func_80372D9C
-#define func_80372D9C_Struct func_80372D9C_Struct__func_80372D9C
-#define func_80372D9C_StructA func_80372D9C_StructA__func_80372D9C
-#define func_80372D9C_StructB func_80372D9C_StructB__func_80372D9C
-#define func_80372D9C_StructC func_80372D9C_StructC__func_80372D9C
-typedef struct { u8 pad[0x2C]; f32 *unk2C; } func_80372D9C_StructA;
-typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } func_80372D9C_StructC;
-typedef struct { u8 pad[0x24]; func_80372D9C_StructA *unk24; u8 pad28[0x34]; func_80372D9C_StructC *unk5C; } func_80372D9C_StructB;
+#define battleShotHitFxCreate battleShotHitFxCreate__battleBreathHitCheck
+#define battleShotHitTarget battleShotHitTarget__battleBreathHitCheck
+#define battleBreathHitCheck_Struct battleBreathHitCheck_Struct__battleBreathHitCheck
+#define battleBreathHitCheck_StructA battleBreathHitCheck_StructA__battleBreathHitCheck
+#define battleBreathHitCheck_StructB battleBreathHitCheck_StructB__battleBreathHitCheck
+#define battleBreathHitCheck_StructC battleBreathHitCheck_StructC__battleBreathHitCheck
+typedef struct { u8 pad[0x2C]; f32 *unk2C; } battleBreathHitCheck_StructA;
+typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } battleBreathHitCheck_StructC;
+typedef struct { u8 pad[0x24]; battleBreathHitCheck_StructA *unk24; u8 pad28[0x34]; battleBreathHitCheck_StructC *unk5C; } battleBreathHitCheck_StructB;
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -1498,14 +1498,14 @@ typedef struct {
     u8 pad41[0x3B];
     u8 unk7C;
     u8 pad7D[0x13];
-    func_80372D9C_StructB *unk90;
-} func_80372D9C_Struct;
-extern void *func_8035AFEC();
-extern void func_8035C638(func_80372D9C_Struct *a0);
+    battleBreathHitCheck_StructB *unk90;
+} battleBreathHitCheck_Struct;
+extern void *battleShotHitFxCreate();
+extern void battleShotHitTarget(battleBreathHitCheck_Struct *a0);
 
-void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    func_80372D9C_StructB *obj;
-    func_80372D9C_StructC *v;
+void battleBreathHitCheck(battleBreathHitCheck_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
+    battleBreathHitCheck_StructB *obj;
+    battleBreathHitCheck_StructC *v;
     f32 *p;
     u8 *g;
     f32 m;
@@ -1530,30 +1530,30 @@ void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
             m = (v->unkDC < 0.0f) ? -v->unkDC : v->unkDC;
         }
         if ((p[3] - arg2) * (p[3] - arg2) + (p[1] - arg1) * (p[1] - arg1) < arg3 * arg3 + m) {
-            func_8035AFEC(arg0->unkC, arg0->unk40, arg0, g);
+            battleShotHitFxCreate(arg0->unkC, arg0->unk40, arg0, g);
             g[0x2FA] = 1;
             g[0x2DA] = 1;
             arg0->unk7C = 1;
-            func_8035C638(arg0);
+            battleShotHitTarget(arg0);
         }
     }
 }
-#undef func_8035AFEC
-#undef func_8035C638
-#undef func_80372D9C_Struct
-#undef func_80372D9C_StructA
-#undef func_80372D9C_StructB
-#undef func_80372D9C_StructC
+#undef battleShotHitFxCreate
+#undef battleShotHitTarget
+#undef battleBreathHitCheck_Struct
+#undef battleBreathHitCheck_StructA
+#undef battleBreathHitCheck_StructB
+#undef battleBreathHitCheck_StructC
 
-#define func_80372D9C func_80372D9C__func_80372F8C
-#define func_80372D9C_Struct func_80372D9C_Struct__func_80372F8C
-#define func_80372D9C_StructA func_80372D9C_StructA__func_80372F8C
-#define func_80372D9C_StructB func_80372D9C_StructB__func_80372F8C
-#define func_80372D9C_StructC func_80372D9C_StructC__func_80372F8C
-#define func_80373634 func_80373634__func_80372F8C
-typedef struct { u8 pad[0x2C]; f32 *unk2C; } func_80372D9C_StructA;
-typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } func_80372D9C_StructC;
-typedef struct { u8 pad[0x24]; func_80372D9C_StructA *unk24; u8 pad28[0x34]; func_80372D9C_StructC *unk5C; } func_80372D9C_StructB;
+#define battleBreathHitCheck battleBreathHitCheck__battleBreathTravel
+#define battleBreathHitCheck_Struct battleBreathHitCheck_Struct__battleBreathTravel
+#define battleBreathHitCheck_StructA battleBreathHitCheck_StructA__battleBreathTravel
+#define battleBreathHitCheck_StructB battleBreathHitCheck_StructB__battleBreathTravel
+#define battleBreathHitCheck_StructC battleBreathHitCheck_StructC__battleBreathTravel
+#define battleBreathSpread battleBreathSpread__battleBreathTravel
+typedef struct { u8 pad[0x2C]; f32 *unk2C; } battleBreathHitCheck_StructA;
+typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } battleBreathHitCheck_StructC;
+typedef struct { u8 pad[0x24]; battleBreathHitCheck_StructA *unk24; u8 pad28[0x34]; battleBreathHitCheck_StructC *unk5C; } battleBreathHitCheck_StructB;
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -1562,14 +1562,14 @@ typedef struct {
     u8 pad41[0x3B];
     u8 unk7C;
     u8 pad7D[0x13];
-    func_80372D9C_StructB *unk90;
-} func_80372D9C_Struct;
-void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3);
-typedef struct func_80373634_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } func_80373634_StructB;
-typedef struct func_80373634_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } func_80373634_StructC;
-typedef struct func_80373634_StructD { u8 pad0[0x2C]; func_80373634_StructC *unk2C; } func_80373634_StructD;
-typedef struct func_80373634_StructA { u8 pad0[0x24]; func_80373634_StructD *unk24; u8 pad28[0x34]; func_80373634_StructB *unk5C; } func_80373634_StructA;
-typedef struct func_80373634_Struct {
+    battleBreathHitCheck_StructB *unk90;
+} battleBreathHitCheck_Struct;
+void battleBreathHitCheck(battleBreathHitCheck_Struct *arg0, f32 arg1, f32 arg2, f32 arg3);
+typedef struct battleBreathSpread_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } battleBreathSpread_StructB;
+typedef struct battleBreathSpread_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } battleBreathSpread_StructC;
+typedef struct battleBreathSpread_StructD { u8 pad0[0x2C]; battleBreathSpread_StructC *unk2C; } battleBreathSpread_StructD;
+typedef struct battleBreathSpread_StructA { u8 pad0[0x24]; battleBreathSpread_StructD *unk24; u8 pad28[0x34]; battleBreathSpread_StructB *unk5C; } battleBreathSpread_StructA;
+typedef struct battleBreathSpread_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x30];
@@ -1590,17 +1590,17 @@ typedef struct func_80373634_Struct {
     u8 pad84[4];
     f32 unk88;
     u8 pad8C[4];
-    func_80373634_StructA *unk90;
-} func_80373634_Struct;
-void func_80373634(func_80373634_Struct *arg0, s32 arg1);
+    battleBreathSpread_StructA *unk90;
+} battleBreathSpread_Struct;
+void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1);
 
 
-typedef struct func_80372F8C_StructSub {
+typedef struct battleBreathTravel_StructSub {
     u8 pad[0x36];
     u16 unk36;
-} func_80372F8C_StructSub;
+} battleBreathTravel_StructSub;
 
-typedef struct func_80372F8C_Struct {
+typedef struct battleBreathTravel_Struct {
     u8 pad0[0x34];
     u8 unk34;
     u8 unk35;
@@ -1623,11 +1623,11 @@ typedef struct func_80372F8C_Struct {
     f32 unk80;
     f32 unk84;
     f32 unk88;
-    func_80372F8C_StructSub *unk8C;
-} func_80372F8C_Struct;
+    battleBreathTravel_StructSub *unk8C;
+} battleBreathTravel_Struct;
 
-void func_80372F8C(func_80372F8C_Struct *arg0, s32 arg1) {
-    func_80372F8C_StructSub *sub;
+void battleBreathTravel(battleBreathTravel_Struct *arg0, s32 arg1) {
+    battleBreathTravel_StructSub *sub;
     f32 x, y, z;
     f32 step, fraction;
     f32 distance;
@@ -1696,37 +1696,37 @@ l1:
                   alpha, arg0->unk38, arg0->unk39, arg0->unk3A,
                   0, 1, 0x3C, step, step, step, distance, 5);
     arg0->unk3C++;
-    func_80372D9C((func_80372D9C_Struct *)arg0, x, z, distance + 1.0);
+    battleBreathHitCheck((battleBreathHitCheck_Struct *)arg0, x, z, distance + 1.0);
     if (y <= arg0->unk84 || arg0->unk3C >= 13) {
         arg0->unk80 = x;
         arg0->unk84 = y;
         arg0->unk88 = z;
         arg0->unk44 = distance + 1.0;
-        gobjSetMidProc(arg0, func_80373634);
+        gobjSetMidProc(arg0, battleBreathSpread);
     }
 }
-#undef func_80372D9C
-#undef func_80372D9C_Struct
-#undef func_80372D9C_StructA
-#undef func_80372D9C_StructB
-#undef func_80372D9C_StructC
-#undef func_80373634
+#undef battleBreathHitCheck
+#undef battleBreathHitCheck_Struct
+#undef battleBreathHitCheck_StructA
+#undef battleBreathHitCheck_StructB
+#undef battleBreathHitCheck_StructC
+#undef battleBreathSpread
 
-#define func_8035AFEC func_8035AFEC__func_80373634
-#define func_8035C638 func_8035C638__func_80373634
-#define func_80372D9C func_80372D9C__func_80373634
-#define func_80373634_Struct func_80373634_Struct__func_80373634
-#define func_80373634_StructA func_80373634_StructA__func_80373634
-#define func_80373634_StructB func_80373634_StructB__func_80373634
-#define func_80373634_StructC func_80373634_StructC__func_80373634
-#define func_80373634_StructD func_80373634_StructD__func_80373634
+#define battleShotHitFxCreate battleShotHitFxCreate__battleBreathSpread
+#define battleShotHitTarget battleShotHitTarget__battleBreathSpread
+#define battleBreathHitCheck battleBreathHitCheck__battleBreathSpread
+#define battleBreathSpread_Struct battleBreathSpread_Struct__battleBreathSpread
+#define battleBreathSpread_StructA battleBreathSpread_StructA__battleBreathSpread
+#define battleBreathSpread_StructB battleBreathSpread_StructB__battleBreathSpread
+#define battleBreathSpread_StructC battleBreathSpread_StructC__battleBreathSpread
+#define battleBreathSpread_StructD battleBreathSpread_StructD__battleBreathSpread
 
 
-typedef struct func_80373634_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } func_80373634_StructC;
-typedef struct func_80373634_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } func_80373634_StructB;
-typedef struct func_80373634_StructD { u8 pad0[0x2C]; func_80373634_StructC *unk2C; } func_80373634_StructD;
-typedef struct func_80373634_StructA { u8 pad0[0x24]; func_80373634_StructD *unk24; u8 pad28[0x34]; func_80373634_StructB *unk5C; } func_80373634_StructA;
-typedef struct func_80373634_Struct {
+typedef struct battleBreathSpread_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } battleBreathSpread_StructC;
+typedef struct battleBreathSpread_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } battleBreathSpread_StructB;
+typedef struct battleBreathSpread_StructD { u8 pad0[0x2C]; battleBreathSpread_StructC *unk2C; } battleBreathSpread_StructD;
+typedef struct battleBreathSpread_StructA { u8 pad0[0x24]; battleBreathSpread_StructD *unk24; u8 pad28[0x34]; battleBreathSpread_StructB *unk5C; } battleBreathSpread_StructA;
+typedef struct battleBreathSpread_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x30];
@@ -1747,13 +1747,13 @@ typedef struct func_80373634_Struct {
     u8 pad84[4];
     f32 unk88;
     u8 pad8C[4];
-    func_80373634_StructA *unk90;
-} func_80373634_Struct;
+    battleBreathSpread_StructA *unk90;
+} battleBreathSpread_Struct;
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_8035AFEC(s32, u8);
-extern void func_8035C638(void *);
-extern void func_80372D9C(void *, f32, f32, f32);
+extern s32 battleShotHitFxCreate(s32, u8);
+extern void battleShotHitTarget(void *);
+extern void battleBreathHitCheck(void *, f32, f32, f32);
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))
@@ -1764,33 +1764,33 @@ extern void func_80372D9C(void *, f32, f32, f32);
 #undef ANG1
 #undef ANGD
 #undef FABS
-#undef func_8035AFEC
-#undef func_8035C638
-#undef func_80372D9C
-#undef func_80373634_Struct
-#undef func_80373634_StructA
-#undef func_80373634_StructB
-#undef func_80373634_StructC
-#undef func_80373634_StructD
-#define func_8035AFEC func_8035AFEC__func_80373634_fa67bc12
-#define func_8035C638 func_8035C638__func_80373634_fa67bc12
-#define func_80372D9C func_80372D9C__func_80373634_fa67bc12
-#define func_80372D9C_Struct func_80372D9C_Struct__func_80373634_fa67bc12
-#define func_80372D9C_StructA func_80372D9C_StructA__func_80373634_fa67bc12
-#define func_80372D9C_StructB func_80372D9C_StructB__func_80373634_fa67bc12
-#define func_80372D9C_StructC func_80372D9C_StructC__func_80373634_fa67bc12
-#define func_80373634_Struct func_80373634_Struct__func_80373634_fa67bc12
-#define func_80373634_StructA func_80373634_StructA__func_80373634_fa67bc12
-#define func_80373634_StructB func_80373634_StructB__func_80373634_fa67bc12
-#define func_80373634_StructC func_80373634_StructC__func_80373634_fa67bc12
-#define func_80373634_StructD func_80373634_StructD__func_80373634_fa67bc12
+#undef battleShotHitFxCreate
+#undef battleShotHitTarget
+#undef battleBreathHitCheck
+#undef battleBreathSpread_Struct
+#undef battleBreathSpread_StructA
+#undef battleBreathSpread_StructB
+#undef battleBreathSpread_StructC
+#undef battleBreathSpread_StructD
+#define battleShotHitFxCreate battleShotHitFxCreate__battleBreathSpread_fa67bc12
+#define battleShotHitTarget battleShotHitTarget__battleBreathSpread_fa67bc12
+#define battleBreathHitCheck battleBreathHitCheck__battleBreathSpread_fa67bc12
+#define battleBreathHitCheck_Struct battleBreathHitCheck_Struct__battleBreathSpread_fa67bc12
+#define battleBreathHitCheck_StructA battleBreathHitCheck_StructA__battleBreathSpread_fa67bc12
+#define battleBreathHitCheck_StructB battleBreathHitCheck_StructB__battleBreathSpread_fa67bc12
+#define battleBreathHitCheck_StructC battleBreathHitCheck_StructC__battleBreathSpread_fa67bc12
+#define battleBreathSpread_Struct battleBreathSpread_Struct__battleBreathSpread_fa67bc12
+#define battleBreathSpread_StructA battleBreathSpread_StructA__battleBreathSpread_fa67bc12
+#define battleBreathSpread_StructB battleBreathSpread_StructB__battleBreathSpread_fa67bc12
+#define battleBreathSpread_StructC battleBreathSpread_StructC__battleBreathSpread_fa67bc12
+#define battleBreathSpread_StructD battleBreathSpread_StructD__battleBreathSpread_fa67bc12
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANG1(a) (((a) & 0x1000) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
-typedef struct { u8 pad[0x2C]; f32 *unk2C; } func_80372D9C_StructA;
-typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } func_80372D9C_StructC;
-typedef struct { u8 pad[0x24]; func_80372D9C_StructA *unk24; u8 pad28[0x34]; func_80372D9C_StructC *unk5C; } func_80372D9C_StructB;
+typedef struct { u8 pad[0x2C]; f32 *unk2C; } battleBreathHitCheck_StructA;
+typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } battleBreathHitCheck_StructC;
+typedef struct { u8 pad[0x24]; battleBreathHitCheck_StructA *unk24; u8 pad28[0x34]; battleBreathHitCheck_StructC *unk5C; } battleBreathHitCheck_StructB;
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -1799,14 +1799,14 @@ typedef struct {
     u8 pad41[0x3B];
     u8 unk7C;
     u8 pad7D[0x13];
-    func_80372D9C_StructB *unk90;
-} func_80372D9C_Struct;
-void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3);
-typedef struct func_80373634_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } func_80373634_StructB;
-typedef struct func_80373634_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } func_80373634_StructC;
-typedef struct func_80373634_StructD { u8 pad0[0x2C]; func_80373634_StructC *unk2C; } func_80373634_StructD;
-typedef struct func_80373634_StructA { u8 pad0[0x24]; func_80373634_StructD *unk24; u8 pad28[0x34]; func_80373634_StructB *unk5C; } func_80373634_StructA;
-typedef struct func_80373634_Struct {
+    battleBreathHitCheck_StructB *unk90;
+} battleBreathHitCheck_Struct;
+void battleBreathHitCheck(battleBreathHitCheck_Struct *arg0, f32 arg1, f32 arg2, f32 arg3);
+typedef struct battleBreathSpread_StructB { u8 pad0[0xC8]; f32 unkC8; u8 padCC[4]; f32 unkD0; f32 unkD4; u8 padD8[4]; f32 unkDC; } battleBreathSpread_StructB;
+typedef struct battleBreathSpread_StructC { u8 pad0[0x4]; f32 unk4; u8 pad8[4]; f32 unkC; } battleBreathSpread_StructC;
+typedef struct battleBreathSpread_StructD { u8 pad0[0x2C]; battleBreathSpread_StructC *unk2C; } battleBreathSpread_StructD;
+typedef struct battleBreathSpread_StructA { u8 pad0[0x24]; battleBreathSpread_StructD *unk24; u8 pad28[0x34]; battleBreathSpread_StructB *unk5C; } battleBreathSpread_StructA;
+typedef struct battleBreathSpread_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x30];
@@ -1827,22 +1827,22 @@ typedef struct func_80373634_Struct {
     u8 pad84[4];
     f32 unk88;
     u8 pad8C[4];
-    func_80373634_StructA *unk90;
-} func_80373634_Struct;
+    battleBreathSpread_StructA *unk90;
+} battleBreathSpread_Struct;
 
-extern s32 func_8035AFEC(s32, u8);
-extern void func_8035C638();
+extern s32 battleShotHitFxCreate(s32, u8);
+extern void battleShotHitTarget();
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))
 #define ANG1(a) (((a) & 0x1000) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-void func_80373634(func_80373634_Struct *arg0, s32 arg1) {
+void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1) {
     u8 *spA4;
-    func_80373634_StructA *obj;
-    func_80373634_StructC *sp9C;
-    func_80373634_StructB *sp98;
+    battleBreathSpread_StructA *obj;
+    battleBreathSpread_StructC *sp9C;
+    battleBreathSpread_StructB *sp98;
     f32 sp94, sp90, sp8C, sp88;
     f32 fa;
     s32 hit;
@@ -1856,7 +1856,7 @@ void func_80373634(func_80373634_Struct *arg0, s32 arg1) {
     sp98 = obj->unk5C;
     sp9C = obj->unk24->unk2C;
     if ((s32) arg0->unk4C < (arg0->unk4E - 1)) {
-        func_80372D9C((func_80372D9C_Struct *) arg0, arg0->unk80, arg0->unk88, arg0->unk44);
+        battleBreathHitCheck((battleBreathHitCheck_Struct *) arg0, arg0->unk80, arg0->unk88, arg0->unk44);
         if (arg0->unk7C == 0) {
             fa = FABS(sp98->unkC8);
             if (fa < FABS(sp98->unkD4)) {
@@ -1875,12 +1875,12 @@ void func_80373634(func_80373634_Struct *arg0, s32 arg1) {
             if ((((sp94 * sp94) + (sp90 * sp90)) < ((sp8C * sp8C) + (sp88 * sp88) + fa)))
             if ((ABS(ANGD(func_8001EF38(sp94, sp90), func_8001EF38(sp8C, sp88))) <
                     ABS(ANG1(func_8001EF38(arg0->unk44, func_8002FC20((sp8C * sp8C) + (sp88 * sp88))))))) {
-                func_8035AFEC(arg0->unkC, arg0->unk40);
+                battleShotHitFxCreate(arg0->unkC, arg0->unk40);
                 hit = 1;
                 spA4[0x2FA] = hit;
                 spA4[0x2DA] = hit;
                 arg0->unk7C = hit;
-                func_8035C638(arg0, spA4);
+                battleShotHitTarget(arg0, spA4);
             }
         }
     }
@@ -1894,38 +1894,38 @@ extern void gobjDestroy();
 #undef ANG1
 #undef ANGD
 #undef FABS
-#undef func_8035AFEC
-#undef func_8035C638
-#undef func_80372D9C
-#undef func_80372D9C_Struct
-#undef func_80372D9C_StructA
-#undef func_80372D9C_StructB
-#undef func_80372D9C_StructC
-#undef func_80373634_Struct
-#undef func_80373634_StructA
-#undef func_80373634_StructB
-#undef func_80373634_StructC
-#undef func_80373634_StructD
+#undef battleShotHitFxCreate
+#undef battleShotHitTarget
+#undef battleBreathHitCheck
+#undef battleBreathHitCheck_Struct
+#undef battleBreathHitCheck_StructA
+#undef battleBreathHitCheck_StructB
+#undef battleBreathHitCheck_StructC
+#undef battleBreathSpread_Struct
+#undef battleBreathSpread_StructA
+#undef battleBreathSpread_StructB
+#undef battleBreathSpread_StructC
+#undef battleBreathSpread_StructD
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANG1(a) (((a) & 0x1000) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
-#define func_8035AFEC func_8035AFEC__func_80373634
-#define func_8035C638 func_8035C638__func_80373634
-#define func_80372D9C func_80372D9C__func_80373634
-#define func_80373634_Struct func_80373634_Struct__func_80373634
-#define func_80373634_StructA func_80373634_StructA__func_80373634
-#define func_80373634_StructB func_80373634_StructB__func_80373634
-#define func_80373634_StructC func_80373634_StructC__func_80373634
-#define func_80373634_StructD func_80373634_StructD__func_80373634
-#undef func_8035AFEC
-#undef func_8035C638
-#undef func_80372D9C
-#undef func_80373634_Struct
-#undef func_80373634_StructA
-#undef func_80373634_StructB
-#undef func_80373634_StructC
-#undef func_80373634_StructD
+#define battleShotHitFxCreate battleShotHitFxCreate__battleBreathSpread
+#define battleShotHitTarget battleShotHitTarget__battleBreathSpread
+#define battleBreathHitCheck battleBreathHitCheck__battleBreathSpread
+#define battleBreathSpread_Struct battleBreathSpread_Struct__battleBreathSpread
+#define battleBreathSpread_StructA battleBreathSpread_StructA__battleBreathSpread
+#define battleBreathSpread_StructB battleBreathSpread_StructB__battleBreathSpread
+#define battleBreathSpread_StructC battleBreathSpread_StructC__battleBreathSpread
+#define battleBreathSpread_StructD battleBreathSpread_StructD__battleBreathSpread
+#undef battleShotHitFxCreate
+#undef battleShotHitTarget
+#undef battleBreathHitCheck
+#undef battleBreathSpread_Struct
+#undef battleBreathSpread_StructA
+#undef battleBreathSpread_StructB
+#undef battleBreathSpread_StructC
+#undef battleBreathSpread_StructD
 
 
-#undef func_80372654
+#undef battlePartsMidpoint9C

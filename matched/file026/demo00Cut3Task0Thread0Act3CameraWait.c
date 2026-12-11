@@ -42,9 +42,9 @@ struct demo00Cut3Task4Thread0Act18Wait_S0 { u8 pad[8]; struct demo00Cut3Task4Thr
 #define P (*(struct demo00Cut3Task4Thread0Act18Wait_S0 **)&D_801DAB14)
 #define Q P->u8_->u24->u2C
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
-void func_8038BE98(f32);
+void demoCamSetFov(f32);
 
 
 struct demo00Cut3Task0Thread0Act3CameraWait_Struct { u8 pad[0x30]; f32 f[6]; };
@@ -93,7 +93,7 @@ s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         return 4;
     }
     if (demoTimeElapsed(0xE9759F) != 0) {
-        r = func_801C0B2C();
+        r = demoTimeGetMicros();
         t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 15.299999999999997) / 0.8000000000000007;
         Q->f[0] = (f32)((t * -5.0) + (-12.7));
         Q->f[1] = (f32)((t * (-24.599999999999998)) + 25.7);
@@ -104,7 +104,7 @@ s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         return 3;
     }
     if (demoTimeElapsed(0xD7261F) != 0) {
-        r = func_801C0B2C();
+        r = demoTimeGetMicros();
         t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 14.099999999999998) / 1.1999999999999993;
         Q->f[0] = (f32)((t * 7.0) + 16.0);
         Q->f[1] = (f32)((t * 0.40000000000000036) + 4.5);
@@ -114,7 +114,7 @@ s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
         Q->f[5] = (f32)((t * (-0.6000000000000001)) + 2.5);
         return 3;
     }
-    r = func_801C0B2C();
+    r = demoTimeGetMicros();
     t3 = (f64)(f32)((func_80034C24(r) / 1000000.0) - 13.099999999999998) / (14.099999999999998 - 13.099999999999998);
     Q->f[0] = (f32)((t3 * 11.1) + 8.9);
     Q->f[1] = (f32)((t3 * -16.0) + 47.0);
@@ -122,6 +122,6 @@ s32 demo00Cut3Task0Thread0Act3CameraWait(s32 arg0, s32 arg1) {
     Q->f[3] = (f32)((t3 * 2.4) + (-2.9));
     Q->f[4] = (f32)((t3 * (-0.6000000000000014)) + 12.3);
     Q->f[5] = (f32)((t3 * (-3.1000000000000005)) + 4.4);
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     return 3;
 }

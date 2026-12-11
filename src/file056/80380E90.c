@@ -1,27 +1,27 @@
-#define func_80380F94 func_80380F94__merge_frozen
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 #include "common.h"
 
-#define func_80380EEC func_80380EEC__func_80380E90
+#define fxPoolMain fxPoolMain__fxPoolInit
 
 extern void func_8001F74C(void *);
-extern void func_80380EEC();
-extern void *D_80388D84[];
+extern void fxPoolMain();
+extern void *gFxPoolInitProcs[];
 
 extern void gobjSetMidProc(void *, s32);
-void func_80380E90(u8 *arg0, s32 arg1) {
+void fxPoolInit(u8 *arg0, s32 arg1) {
     void (*temp_v0)(u8 *, s32);
 
     func_8001F74C(arg0);
-    temp_v0 = D_80388D84[arg0[0x90]];
+    temp_v0 = gFxPoolInitProcs[arg0[0x90]];
     if (temp_v0 != NULL) {
         temp_v0(arg0, arg1);
     }
-    gobjSetMidProc(arg0, func_80380EEC);
+    gobjSetMidProc(arg0, fxPoolMain);
 }
-#undef func_80380EEC
+#undef fxPoolMain
 
 
-struct func_80380EEC_Struct {
+struct fxPoolMain_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -36,9 +36,9 @@ struct func_80380EEC_Struct {
 
 extern void func_8001F75C(void *);
 extern u16 D_801BCAE0;
-extern s32 D_80388E0C[];
+extern s32 gFxPoolStepProcs[];
 
-void func_80380EEC(struct func_80380EEC_Struct *arg0, s32 arg1) {
+void fxPoolMain(struct fxPoolMain_Struct *arg0, s32 arg1) {
     void (*temp_v0)(void *, s32);
 
     if (D_801BCAE0 & 0x10) {
@@ -46,7 +46,7 @@ void func_80380EEC(struct func_80380EEC_Struct *arg0, s32 arg1) {
     } else {
         func_8001F75C(arg0);
     }
-    temp_v0 = (void (*)(void *, s32)) D_80388E0C[arg0->unk90];
+    temp_v0 = (void (*)(void *, s32)) gFxPoolStepProcs[arg0->unk90];
     if (temp_v0 != NULL) {
         temp_v0(arg0, arg1);
     }
@@ -55,11 +55,11 @@ void func_80380EEC(struct func_80380EEC_Struct *arg0, s32 arg1) {
     arg0->unk9C = arg0->unk9C + arg0->unk48;
 }
 
-#undef func_80380F94
+#undef fxPoolSpawn
 
 
-struct func_80380F94_Vec { s32 a; s32 b; s32 c; s32 d; s32 e; };
-struct func_80380F94_Struct {
+struct fxPoolSpawn_Vec { s32 a; s32 b; s32 c; s32 d; s32 e; };
+struct fxPoolSpawn_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x40 - 0x3E];
@@ -78,17 +78,17 @@ struct func_80380F94_Struct {
 };
 
 
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
-    struct func_80380F94_Struct *p;
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
+    struct fxPoolSpawn_Struct *p;
 extern s32 gobjCountFreeChecked();
-extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec, s32);
+extern struct fxPoolSpawn_Struct *func_8012C4D0(s32, struct fxPoolSpawn_Vec, s32);
     extern s32 D_801BBC2C;
-    extern struct func_80380F94_Vec D_80388D70;
+    extern struct fxPoolSpawn_Vec gFxPoolDesc;
 
     if (gobjCountFreeChecked() < 0x21) {
         return 0;
     }
-    p = (struct func_80380F94_Struct *)func_8012C4D0(D_801BBC2C, D_80388D70, 4);
+    p = (struct fxPoolSpawn_Struct *)func_8012C4D0(D_801BBC2C, gFxPoolDesc, 4);
     if (p != NULL) {
         p->unk94 = arg0;
         p->unk98 = arg1;
@@ -105,35 +105,35 @@ extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec,
     }
     return 0;
 }
-#define func_80380F94 func_80380F94__merge_frozen
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
-void func_80381078(s32 arg0, s32 arg1) {
+void fxPoolType0Init(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__func_80381084
-#define D_8017B5A8 D_8017B5A8__func_80381084
-#define D_80389AC8 D_80389AC8__func_80381084
-#define D_80389ACC D_80389ACC__func_80381084
-#define dobjCreate dobjCreate__func_80381084
-#define gobjCollectDobjs gobjCollectDobjs__func_80381084
-#define func_8012C89C func_8012C89C__func_80381084
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381084
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-extern struct func_803813A8_Struct16 D_80164F40;
+#define D_80164F40 D_80164F40__fxPoolType3Init
+#define D_8017B5A8 D_8017B5A8__fxPoolType3Init
+#define D_80389AC8 D_80389AC8__fxPoolType3Init
+#define D_80389ACC D_80389ACC__fxPoolType3Init
+#define dobjCreate dobjCreate__fxPoolType3Init
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init
+#define func_8012C89C func_8012C89C__fxPoolType3Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 
-struct func_80381084_StructArg0 {
+struct fxPoolType3Init_StructArg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-struct func_80381084_StructInner {
+struct fxPoolType3Init_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -155,12 +155,12 @@ struct func_80381084_StructInner {
     u8 unk4B;
 };
 
-struct func_80381084_StructOuter {
+struct fxPoolType3Init_StructOuter {
     u8 pad0[0x30];
-    struct func_80381084_StructInner *unk30;
+    struct fxPoolType3Init_StructInner *unk30;
 };
 
-struct func_80381084_StructCopy {
+struct fxPoolType3Init_StructCopy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -178,28 +178,28 @@ extern f32 D_80389ACC;
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_803813A8_Struct16
-#define D_80164F40 D_80164F40__func_80381084_fbdd6f74
-#define D_8017B5A8 D_8017B5A8__func_80381084_fbdd6f74
-#define dobjCreate dobjCreate__func_80381084_fbdd6f74
-#define gobjCollectDobjs gobjCollectDobjs__func_80381084_fbdd6f74
-#define func_8012C89C func_8012C89C__func_80381084_fbdd6f74
-#define func_80381084_StructArg0 func_80381084_StructArg0__func_80381084_fbdd6f74
-#define func_80381084_StructCopy func_80381084_StructCopy__func_80381084_fbdd6f74
-#define func_80381084_StructInner func_80381084_StructInner__func_80381084_fbdd6f74
-#define func_80381084_StructOuter func_80381084_StructOuter__func_80381084_fbdd6f74
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381084_fbdd6f74
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-extern struct func_803813A8_Struct16 D_80164F40;
+#undef fxPoolType6Init_Struct16
+#define D_80164F40 D_80164F40__fxPoolType3Init_fbdd6f74
+#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_fbdd6f74
+#define dobjCreate dobjCreate__fxPoolType3Init_fbdd6f74
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_fbdd6f74
+#define func_8012C89C func_8012C89C__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructArg0 fxPoolType3Init_StructArg0__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructCopy fxPoolType3Init_StructCopy__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructInner fxPoolType3Init_StructInner__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructOuter fxPoolType3Init_StructOuter__fxPoolType3Init_fbdd6f74
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init_fbdd6f74
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 
-struct func_80381084_StructArg0 {
+struct fxPoolType3Init_StructArg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-struct func_80381084_StructInner {
+struct fxPoolType3Init_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -221,12 +221,12 @@ struct func_80381084_StructInner {
     u8 unk4B;
 };
 
-struct func_80381084_StructOuter {
+struct fxPoolType3Init_StructOuter {
     u8 pad0[0x30];
-    struct func_80381084_StructInner *unk30;
+    struct fxPoolType3Init_StructInner *unk30;
 };
 
-struct func_80381084_StructCopy {
+struct fxPoolType3Init_StructCopy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -241,32 +241,32 @@ extern u8 D_8017B5A8[];
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_80381084_StructArg0
-#undef func_80381084_StructCopy
-#undef func_80381084_StructInner
-#undef func_80381084_StructOuter
-#undef func_803813A8_Struct16
-#define D_80164F40 D_80164F40__func_80381084_946200c1
-#define D_8017B5A8 D_8017B5A8__func_80381084_946200c1
-#define dobjCreate dobjCreate__func_80381084_946200c1
-#define gobjCollectDobjs gobjCollectDobjs__func_80381084_946200c1
-#define func_8012C89C func_8012C89C__func_80381084_946200c1
-#define func_80381084_StructArg0 func_80381084_StructArg0__func_80381084_946200c1
-#define func_80381084_StructCopy func_80381084_StructCopy__func_80381084_946200c1
-#define func_80381084_StructInner func_80381084_StructInner__func_80381084_946200c1
-#define func_80381084_StructOuter func_80381084_StructOuter__func_80381084_946200c1
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381084_946200c1
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-extern struct func_803813A8_Struct16 D_80164F40;
+#undef fxPoolType3Init_StructArg0
+#undef fxPoolType3Init_StructCopy
+#undef fxPoolType3Init_StructInner
+#undef fxPoolType3Init_StructOuter
+#undef fxPoolType6Init_Struct16
+#define D_80164F40 D_80164F40__fxPoolType3Init_946200c1
+#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_946200c1
+#define dobjCreate dobjCreate__fxPoolType3Init_946200c1
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_946200c1
+#define func_8012C89C func_8012C89C__fxPoolType3Init_946200c1
+#define fxPoolType3Init_StructArg0 fxPoolType3Init_StructArg0__fxPoolType3Init_946200c1
+#define fxPoolType3Init_StructCopy fxPoolType3Init_StructCopy__fxPoolType3Init_946200c1
+#define fxPoolType3Init_StructInner fxPoolType3Init_StructInner__fxPoolType3Init_946200c1
+#define fxPoolType3Init_StructOuter fxPoolType3Init_StructOuter__fxPoolType3Init_946200c1
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init_946200c1
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 
-struct func_80381084_StructArg0 {
+struct fxPoolType3Init_StructArg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-struct func_80381084_StructInner {
+struct fxPoolType3Init_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -288,12 +288,12 @@ struct func_80381084_StructInner {
     u8 unk4B;
 };
 
-struct func_80381084_StructOuter {
+struct fxPoolType3Init_StructOuter {
     u8 pad0[0x30];
-    struct func_80381084_StructInner *unk30;
+    struct fxPoolType3Init_StructInner *unk30;
 };
 
-struct func_80381084_StructCopy {
+struct fxPoolType3Init_StructCopy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -303,8 +303,8 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_8017B5A8[];
-void func_80381084(struct func_80381084_StructArg0 *arg0, struct func_80381084_StructOuter **arg1) {
-    struct func_803813A8_Struct16 sp20;
+void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3Init_StructOuter **arg1) {
+    struct fxPoolType6Init_Struct16 sp20;
 
     sp20 = D_80164F40;
     sp20.b = 0x80000600;
@@ -332,37 +332,37 @@ void func_80381084(struct func_80381084_StructArg0 *arg0, struct func_80381084_S
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_80381084_StructArg0
-#undef func_80381084_StructCopy
-#undef func_80381084_StructInner
-#undef func_80381084_StructOuter
-#undef func_803813A8_Struct16
-#define D_80164F40 D_80164F40__func_80381084_fbdd6f74
-#define D_8017B5A8 D_8017B5A8__func_80381084_fbdd6f74
-#define dobjCreate dobjCreate__func_80381084_fbdd6f74
-#define gobjCollectDobjs gobjCollectDobjs__func_80381084_fbdd6f74
-#define func_8012C89C func_8012C89C__func_80381084_fbdd6f74
-#define func_80381084_StructArg0 func_80381084_StructArg0__func_80381084_fbdd6f74
-#define func_80381084_StructCopy func_80381084_StructCopy__func_80381084_fbdd6f74
-#define func_80381084_StructInner func_80381084_StructInner__func_80381084_fbdd6f74
-#define func_80381084_StructOuter func_80381084_StructOuter__func_80381084_fbdd6f74
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381084_fbdd6f74
+#undef fxPoolType3Init_StructArg0
+#undef fxPoolType3Init_StructCopy
+#undef fxPoolType3Init_StructInner
+#undef fxPoolType3Init_StructOuter
+#undef fxPoolType6Init_Struct16
+#define D_80164F40 D_80164F40__fxPoolType3Init_fbdd6f74
+#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_fbdd6f74
+#define dobjCreate dobjCreate__fxPoolType3Init_fbdd6f74
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_fbdd6f74
+#define func_8012C89C func_8012C89C__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructArg0 fxPoolType3Init_StructArg0__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructCopy fxPoolType3Init_StructCopy__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructInner fxPoolType3Init_StructInner__fxPoolType3Init_fbdd6f74
+#define fxPoolType3Init_StructOuter fxPoolType3Init_StructOuter__fxPoolType3Init_fbdd6f74
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init_fbdd6f74
 #undef D_80164F40
 #undef D_8017B5A8
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_80381084_StructArg0
-#undef func_80381084_StructCopy
-#undef func_80381084_StructInner
-#undef func_80381084_StructOuter
-#undef func_803813A8_Struct16
-#define D_80164F40 D_80164F40__func_80381084
-#define D_8017B5A8 D_8017B5A8__func_80381084
-#define dobjCreate dobjCreate__func_80381084
-#define gobjCollectDobjs gobjCollectDobjs__func_80381084
-#define func_8012C89C func_8012C89C__func_80381084
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381084
+#undef fxPoolType3Init_StructArg0
+#undef fxPoolType3Init_StructCopy
+#undef fxPoolType3Init_StructInner
+#undef fxPoolType3Init_StructOuter
+#undef fxPoolType6Init_Struct16
+#define D_80164F40 D_80164F40__fxPoolType3Init
+#define D_8017B5A8 D_8017B5A8__fxPoolType3Init
+#define dobjCreate dobjCreate__fxPoolType3Init
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init
+#define func_8012C89C func_8012C89C__fxPoolType3Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init
 #undef D_80164F40
 #undef D_8017B5A8
 #undef D_80389AC8
@@ -370,28 +370,28 @@ void func_80381084(struct func_80381084_StructArg0 *arg0, struct func_80381084_S
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_803813A8_Struct16
+#undef fxPoolType6Init_Struct16
 
-#define D_80164F40 D_80164F40__func_80381204
-#define D_801BBBF0 D_801BBBF0__func_80381204
-#define D_80388E98 D_80388E98__func_80381204
-#define dobjCreate dobjCreate__func_80381204
-#define gobjCollectDobjs gobjCollectDobjs__func_80381204
-#define func_8012C89C func_8012C89C__func_80381204
-#define func_8012CF8C func_8012CF8C__func_80381204
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381204
-#define func_803813A8_StructA func_803813A8_StructA__func_80381204
-#define func_803813A8_StructIn func_803813A8_StructIn__func_80381204
-#define func_803813A8_StructOut func_803813A8_StructOut__func_80381204
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-extern struct func_803813A8_Struct16 D_80164F40;
+#define D_80164F40 D_80164F40__fxPoolType5Init
+#define D_801BBBF0 D_801BBBF0__fxPoolType5Init
+#define D_80388E98 D_80388E98__fxPoolType5Init
+#define dobjCreate dobjCreate__fxPoolType5Init
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType5Init
+#define func_8012C89C func_8012C89C__fxPoolType5Init
+#define func_8012CF8C func_8012CF8C__fxPoolType5Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType5Init
+#define fxPoolType6Init_StructA fxPoolType6Init_StructA__fxPoolType5Init
+#define fxPoolType6Init_StructIn fxPoolType6Init_StructIn__fxPoolType5Init
+#define fxPoolType6Init_StructOut fxPoolType6Init_StructOut__fxPoolType5Init
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 extern u8 D_801BBBF0[];
 extern u8 D_80388E98[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, s32, s32, s32);
-struct func_803813A8_StructA {
+struct fxPoolType6Init_StructA {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
@@ -399,7 +399,7 @@ struct func_803813A8_StructA {
     u8 pad1[0x8];
     u8 unkA8;
 };
-struct func_803813A8_StructIn {
+struct fxPoolType6Init_StructIn {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -420,14 +420,14 @@ struct func_803813A8_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803813A8_StructOut {
+struct fxPoolType6Init_StructOut {
     u8 pad0[0x30];
-    struct func_803813A8_StructIn *unk30;
+    struct fxPoolType6Init_StructIn *unk30;
 };
 
 
-void func_80381204(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp;
+void fxPoolType5Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp;
     sp = D_80164F40;
     sp.b = 0x80000600;
     dobjCreate(arg0, &sp);
@@ -457,14 +457,14 @@ void func_80381204(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
 #undef gobjCollectDobjs
 #undef func_8012C89C
 #undef func_8012CF8C
-#undef func_803813A8_Struct16
-#undef func_803813A8_StructA
-#undef func_803813A8_StructIn
-#undef func_803813A8_StructOut
+#undef fxPoolType6Init_Struct16
+#undef fxPoolType6Init_StructA
+#undef fxPoolType6Init_StructIn
+#undef fxPoolType6Init_StructOut
 
 
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-struct func_803813A8_StructIn {
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+struct fxPoolType6Init_StructIn {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -485,11 +485,11 @@ struct func_803813A8_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803813A8_StructOut {
+struct fxPoolType6Init_StructOut {
     u8 pad0[0x30];
-    struct func_803813A8_StructIn *unk30;
+    struct fxPoolType6Init_StructIn *unk30;
 };
-struct func_803813A8_StructA {
+struct fxPoolType6Init_StructA {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
@@ -497,7 +497,7 @@ struct func_803813A8_StructA {
     u8 pad1[0x8];
     u8 unkA8;
 };
-extern struct func_803813A8_Struct16 D_80164F40;
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 extern u8 D_80175C58[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
@@ -507,8 +507,8 @@ extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D814(void *, s32, s32, f32, s32);
 
 extern s32 randInt(s32);
-void func_803813A8(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp30;
+void fxPoolType6Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp30;
     f32 t;
 
     sp30 = D_80164F40;
@@ -542,8 +542,8 @@ extern u8 D_80388E98[];
 extern f32 D_80389AE8;
 
 
-void func_80381568(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp;
+void fxPoolType8Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp;
 
     sp = D_80164F40;
     sp.b = 0x80000600;
@@ -569,7 +569,7 @@ void func_80381568(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
 }
 
 extern u8 D_801BBBF0[];
-struct func_803816EC_StructArg0 {
+struct fxPoolType9Init_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -582,8 +582,8 @@ struct func_803816EC_StructArg0 {
 };
 extern f32 D_80389AEC;
 
-#define func_803816EC_StructArg0 func_803816EC_StructArg0__func_803816EC
-struct func_803816EC_StructArg0 {
+#define fxPoolType9Init_StructArg0 fxPoolType9Init_StructArg0__fxPoolType9Init
+struct fxPoolType9Init_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -596,8 +596,8 @@ struct func_803816EC_StructArg0 {
 };
 
 extern s32 randInt(s32);
-void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType9Init(struct fxPoolType9Init_StructArg0 *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
 
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
@@ -624,14 +624,14 @@ void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_S
     arg0->unk3C = randInt(4) + 4;
     arg0->unkA6 = 0;
 }
-#undef func_803816EC_StructArg0
+#undef fxPoolType9Init_StructArg0
 
 
 extern u8 D_80388EF8[];
 extern f32 D_80389AF0;
 
-void func_803818A4(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp20;
+void fxPoolType10Init(struct fxPoolType9Init_StructArg0 *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp20;
 
     sp20 = D_80164F40;
     sp20.b = 0x80000300;
@@ -665,16 +665,16 @@ void func_803818A4(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_S
 }
 
 
-struct func_80381A7C_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
+struct fxPoolType11Init_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
 extern f32 D_80389AF4;
 extern f32 D_80389AF8;
 
-#define func_80381A7C_A0 func_80381A7C_A0__func_80381A7C
+#define fxPoolType11Init_A0 fxPoolType11Init_A0__fxPoolType11Init
 
-struct func_80381A7C_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
+struct fxPoolType11Init_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
 
-void func_80381A7C(struct func_80381A7C_A0 *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp20;
+void fxPoolType11Init(struct fxPoolType11Init_A0 *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp20;
 
     sp20 = D_80164F40;
     sp20.b = 0x80000300;
@@ -698,15 +698,15 @@ void func_80381A7C(struct func_80381A7C_A0 *arg0, struct func_803813A8_StructOut
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     arg0->unk3C = 0;
 }
-#undef func_80381A7C_A0
+#undef fxPoolType11Init_A0
 
-#define D_80164F40 D_80164F40__func_80381C08
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80381C08
-#define func_803813A8_StructIn func_803813A8_StructIn__func_80381C08
-#define func_803813A8_StructOut func_803813A8_StructOut__func_80381C08
+#define D_80164F40 D_80164F40__fxPoolType20Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType20Init
+#define fxPoolType6Init_StructIn fxPoolType6Init_StructIn__fxPoolType20Init
+#define fxPoolType6Init_StructOut fxPoolType6Init_StructOut__fxPoolType20Init
 extern u8 D_80164F40[];
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-struct func_803813A8_StructIn {
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+struct fxPoolType6Init_StructIn {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -727,17 +727,17 @@ struct func_803813A8_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803813A8_StructOut {
+struct fxPoolType6Init_StructOut {
     u8 pad0[0x30];
-    struct func_803813A8_StructIn *unk30;
+    struct fxPoolType6Init_StructIn *unk30;
 };
 
 
-struct func_80381C08_Struct { u8 pad0_[0x3C]; s16 unk3C; u8 pad3E[0x56]; f32 unk94; f32 unk98; f32 unk9C; u8 pad1[0xA0-0x9C-4]; };
+struct fxPoolType20Init_Struct { u8 pad0_[0x3C]; s16 unk3C; u8 pad3E[0x56]; f32 unk94; f32 unk98; f32 unk9C; u8 pad1[0xA0-0x9C-4]; };
 
-void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_StructOut **arg1) {
-    struct { struct func_803813A8_Struct16 a; } sp;
-    sp.a = *(struct func_803813A8_Struct16 *)D_80164F40;
+void fxPoolType20Init(struct fxPoolType20Init_Struct *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct { struct fxPoolType6Init_Struct16 a; } sp;
+    sp.a = *(struct fxPoolType6Init_Struct16 *)D_80164F40;
     sp.a.b =0x80000300;
     dobjCreate(arg0, &sp.a);
     gobjCollectDobjs(arg0);
@@ -761,26 +761,26 @@ void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_Struc
     arg0->unk3C = 0;
 }
 #undef D_80164F40
-#undef func_803813A8_Struct16
-#undef func_803813A8_StructIn
-#undef func_803813A8_StructOut
+#undef fxPoolType6Init_Struct16
+#undef fxPoolType6Init_StructIn
+#undef fxPoolType6Init_StructOut
 
-struct func_80381D78_In { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad1[2]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad2[8]; s32 unk30; u8 pad3[0x14]; u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E; };
-struct func_80381D78_Out { u8 pad0[0x30]; struct func_80381D78_In *unk30; };
-struct func_80381D78_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
+struct fxPoolType21Init_In { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad1[2]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad2[8]; s32 unk30; u8 pad3[0x14]; u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E; };
+struct fxPoolType21Init_Out { u8 pad0[0x30]; struct fxPoolType21Init_In *unk30; };
+struct fxPoolType21Init_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
 extern f32 D_80389B04;
 extern void func_8012D918(void *, s32, s32, s32, s32);
 
-#define func_80381D78_A0 func_80381D78_A0__func_80381D78
-#define func_80381D78_In func_80381D78_In__func_80381D78
-#define func_80381D78_Out func_80381D78_Out__func_80381D78
-struct func_80381D78_In { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad1[2]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad2[8]; s32 unk30; u8 pad3[0x14]; u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E; };
-struct func_80381D78_Out { u8 pad0[0x30]; struct func_80381D78_In *unk30; };
-struct func_80381D78_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
+#define fxPoolType21Init_A0 fxPoolType21Init_A0__fxPoolType21Init
+#define fxPoolType21Init_In fxPoolType21Init_In__fxPoolType21Init
+#define fxPoolType21Init_Out fxPoolType21Init_Out__fxPoolType21Init
+struct fxPoolType21Init_In { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14; u8 pad1[2]; f32 unk18; f32 unk1C; f32 unk20; s32 unk24; u8 pad2[8]; s32 unk30; u8 pad3[0x14]; u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E; };
+struct fxPoolType21Init_Out { u8 pad0[0x30]; struct fxPoolType21Init_In *unk30; };
+struct fxPoolType21Init_A0 { u8 pad0[0x3C]; s16 unk3C; u8 pad1[0x56]; f32 unk94; f32 unk98; f32 unk9C; };
 
 extern s32 randInt(s32);
-void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType21Init(struct fxPoolType21Init_A0 *arg0, struct fxPoolType21Init_Out **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
@@ -807,11 +807,11 @@ void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg
     (*arg1)->unk30->unk4E = 0;
     arg0->unk3C = 0;
 }
-#undef func_80381D78_A0
-#undef func_80381D78_In
-#undef func_80381D78_Out
+#undef fxPoolType21Init_A0
+#undef fxPoolType21Init_In
+#undef fxPoolType21Init_Out
 
-struct func_80381F30_Arg0 {
+struct fxPoolType22Init_Arg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -822,8 +822,8 @@ struct func_80381F30_Arg0 {
 extern f64 D_80389B08;
 extern f64 D_80389B10;
 extern s32 randInt(s32);
-void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp30;
+void fxPoolType22Init(struct fxPoolType22Init_Arg0 *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp30;
     f32 t;
 
     sp30 = D_80164F40;
@@ -852,22 +852,22 @@ void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructO
 }
 
 
-void func_803820E0(s32 arg0, s32 arg1) {
+void fxPoolType23Init(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__func_803820EC
-#define randInt randInt__func_803820EC
-#define func_80380F94_Struct func_80380F94_Struct__func_803820EC
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_803820EC
-#define func_803813A8_StructIn func_803813A8_StructIn__func_803820EC
-#define func_803813A8_StructOut func_803813A8_StructOut__func_803820EC
+#define D_80164F40 D_80164F40__fxPoolType24Init
+#define randInt randInt__fxPoolType24Init
+#define fxPoolSpawn_Struct fxPoolSpawn_Struct__fxPoolType24Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType24Init
+#define fxPoolType6Init_StructIn fxPoolType6Init_StructIn__fxPoolType24Init
+#define fxPoolType6Init_StructOut fxPoolType6Init_StructOut__fxPoolType24Init
 extern u8 D_80164F40[];
 extern s32 randInt(s32);
-struct func_80380F94_Struct {
+struct fxPoolSpawn_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x40 - 0x3E];
@@ -884,8 +884,8 @@ struct func_80380F94_Struct {
     u16 unkA2;
     u16 unkA4;
 };
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-struct func_803813A8_StructIn {
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+struct fxPoolType6Init_StructIn {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -906,16 +906,16 @@ struct func_803813A8_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803813A8_StructOut {
+struct fxPoolType6Init_StructOut {
     u8 pad0[0x30];
-    struct func_803813A8_StructIn *unk30;
+    struct fxPoolType6Init_StructIn *unk30;
 };
 
 
-void func_803820EC(struct func_80380F94_Struct *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp20;
+void fxPoolType24Init(struct fxPoolSpawn_Struct *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp20;
 
-    sp20 = *(struct func_803813A8_Struct16 *) D_80164F40;
+    sp20 = *(struct fxPoolType6Init_Struct16 *) D_80164F40;
     sp20.b = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
@@ -938,18 +938,18 @@ void func_803820EC(struct func_80380F94_Struct *arg0, struct func_803813A8_Struc
 }
 #undef D_80164F40
 #undef randInt
-#undef func_80380F94_Struct
-#undef func_803813A8_Struct16
-#undef func_803813A8_StructIn
-#undef func_803813A8_StructOut
+#undef fxPoolSpawn_Struct
+#undef fxPoolType6Init_Struct16
+#undef fxPoolType6Init_StructIn
+#undef fxPoolType6Init_StructOut
 
-#define D_80389B1C D_80389B1C__func_80382280
+#define D_80389B1C D_80389B1C__fxPoolType25Init
 extern f32 D_80389B1C;
 
 #undef D_80389B1C
 
-void func_80382280(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType25Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000300;
     dobjCreate(arg0, &sp28);
@@ -972,15 +972,15 @@ void func_80382280(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     (*arg1)->unk30->unk1C = 0.119999997f;
     (*arg1)->unk30->unk20 = 0.119999997f;
 }
-#define D_80389B1C D_80389B1C__func_80382280
+#define D_80389B1C D_80389B1C__fxPoolType25Init
 #undef D_80389B1C
 
-#define D_80164F40 D_80164F40__func_80382410
-#define func_803813A8_Struct16 func_803813A8_Struct16__func_80382410
-struct func_803813A8_Struct16 { s32 a, b, c, d; };
-extern struct func_803813A8_Struct16 D_80164F40;
+#define D_80164F40 D_80164F40__fxPoolType26Init
+#define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType26Init
+struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
+extern struct fxPoolType6Init_Struct16 D_80164F40;
 
-struct func_80382410_StructIn {
+struct fxPoolType26Init_StructIn {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1001,11 +1001,11 @@ struct func_80382410_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_80382410_StructOut { u8 pad0[0x30]; struct func_80382410_StructIn *unk30; };
-struct func_80382410_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
+struct fxPoolType26Init_StructOut { u8 pad0[0x30]; struct fxPoolType26Init_StructIn *unk30; };
+struct fxPoolType26Init_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
 
-void func_80382410(struct func_80382410_StructA *arg0, struct func_80382410_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType26Init(struct fxPoolType26Init_StructA *arg0, struct fxPoolType26Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
     dobjCreate(arg0, &sp28);
@@ -1029,11 +1029,11 @@ void func_80382410(struct func_80382410_StructA *arg0, struct func_80382410_Stru
     (*arg1)->unk30->unk4E = 0;
 }
 #undef D_80164F40
-#undef func_803813A8_Struct16
+#undef fxPoolType6Init_Struct16
 
 extern f32 D_80389B24;
-void func_8038259C(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType27Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
     dobjCreate(arg0, &sp28);
@@ -1057,20 +1057,20 @@ void func_8038259C(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     (*arg1)->unk30->unk4E = 0;
 }
 
-#define func_8012D918 func_8012D918__func_80382724
+#define func_8012D918 func_8012D918__fxPoolType28Init
 
 typedef struct {
     u8 pad0[4]; f32 f4; f32 f8; f32 fC; u8 pad10[4]; s16 h14 ; u8 pad16[2]; f32 f18; f32 f1C; f32 f20; s32 i24; u8 pad28[8]; s32 i30; u8 pad34[0x14];
     u8 b48; u8 b49; u8 b4A; u8 b4B; u8 b4C; u8 b4D; u8 b4E;
-} func_80382724_StructB;
-typedef struct { u8 pad[0x30]; func_80382724_StructB *p30; } func_80382724_StructA;
-typedef struct { u8 pad[0x94]; f32 f94; f32 f98; f32 f9C; } func_80382724_StructC;
+} fxPoolType28Init_StructB;
+typedef struct { u8 pad[0x30]; fxPoolType28Init_StructB *p30; } fxPoolType28Init_StructA;
+typedef struct { u8 pad[0x94]; f32 f94; f32 f98; f32 f9C; } fxPoolType28Init_StructC;
 
 extern f32 D_80389B28;
 extern void func_8012D918();
 
-void func_80382724(func_80382724_StructC *arg0, func_80382724_StructA **arg1) {
-    struct func_803813A8_Struct16 sp28;
+void fxPoolType28Init(fxPoolType28Init_StructC *arg0, fxPoolType28Init_StructA **arg1) {
+    struct fxPoolType6Init_Struct16 sp28;
 
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
@@ -1097,21 +1097,21 @@ void func_80382724(func_80382724_StructC *arg0, func_80382724_StructA **arg1) {
 }
 #undef func_8012D918
 
-#define D_80164F40 D_80164F40__func_803828BC
-#define dobjCreate dobjCreate__func_803828BC
-#define gobjCollectDobjs gobjCollectDobjs__func_803828BC
-#define func_8012C89C func_8012C89C__func_803828BC
-#define func_8012D918 func_8012D918__func_803828BC
+#define D_80164F40 D_80164F40__fxPoolType29Init
+#define dobjCreate dobjCreate__fxPoolType29Init
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType29Init
+#define func_8012C89C func_8012C89C__fxPoolType29Init
+#define func_8012D918 func_8012D918__fxPoolType29Init
 extern u8 D_80164F40[];
 
-struct func_803828BC_StructV { s32 a, b, c, d; };
-struct func_803828BC_StructIn {
+struct fxPoolType29Init_StructV { s32 a, b, c, d; };
+struct fxPoolType29Init_StructIn {
     u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[0x2]; s16 unk12; s16 unk14;
     f32 scale[3]; s32 unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x14];
     u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E;
 };
-struct func_803828BC_StructOut { u8 pad0[0x30]; struct func_803828BC_StructIn *unk30; };
-struct func_803828BC_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
+struct fxPoolType29Init_StructOut { u8 pad0[0x30]; struct fxPoolType29Init_StructIn *unk30; };
+struct fxPoolType29Init_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
@@ -1122,26 +1122,26 @@ extern void func_8012D918();
 #undef gobjCollectDobjs
 #undef func_8012C89C
 #undef func_8012D918
-#define D_80164F40 D_80164F40__func_803828BC_7849a7bd
-#define func_803828BC_StructA func_803828BC_StructA__func_803828BC_7849a7bd
-#define func_803828BC_StructIn func_803828BC_StructIn__func_803828BC_7849a7bd
-#define func_803828BC_StructOut func_803828BC_StructOut__func_803828BC_7849a7bd
-#define func_803828BC_StructV func_803828BC_StructV__func_803828BC_7849a7bd
+#define D_80164F40 D_80164F40__fxPoolType29Init_7849a7bd
+#define fxPoolType29Init_StructA fxPoolType29Init_StructA__fxPoolType29Init_7849a7bd
+#define fxPoolType29Init_StructIn fxPoolType29Init_StructIn__fxPoolType29Init_7849a7bd
+#define fxPoolType29Init_StructOut fxPoolType29Init_StructOut__fxPoolType29Init_7849a7bd
+#define fxPoolType29Init_StructV fxPoolType29Init_StructV__fxPoolType29Init_7849a7bd
 
 extern u8 D_80164F40[];
-struct func_803828BC_StructV { s32 a, b, c, d; };
-struct func_803828BC_StructLocal { s32 address; struct func_803828BC_StructV config; };
-struct func_803828BC_StructIn {
+struct fxPoolType29Init_StructV { s32 a, b, c, d; };
+struct fxPoolType29Init_StructLocal { s32 address; struct fxPoolType29Init_StructV config; };
+struct fxPoolType29Init_StructIn {
     u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[0x2]; s16 unk12; s16 unk14;
     f32 scale[3]; s32 unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x14];
     u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E;
 };
-struct func_803828BC_StructOut { u8 pad0[0x30]; struct func_803828BC_StructIn *unk30; };
-struct func_803828BC_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
-void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_StructOut **arg1)
+struct fxPoolType29Init_StructOut { u8 pad0[0x30]; struct fxPoolType29Init_StructIn *unk30; };
+struct fxPoolType29Init_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
+void fxPoolType29Init(struct fxPoolType29Init_StructA *arg0, struct fxPoolType29Init_StructOut **arg1)
 {
-  struct func_803828BC_StructLocal local;
-  local.config = *(struct func_803828BC_StructV *)D_80164F40;
+  struct fxPoolType29Init_StructLocal local;
+  local.config = *(struct fxPoolType29Init_StructV *)D_80164F40;
   local.config.b = 0x80000300;
   dobjCreate(arg0, &local.config);
   dobjCreate(arg0, &local.config);
@@ -1157,52 +1157,52 @@ void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_Stru
   arg1[0]->unk30->scale[0] = 0.15;
   arg1[0]->unk30->scale[1] = 0.15;
   arg1[0]->unk30->scale[2] = 0.15;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk48 = 0xC8;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk49 = 0xC8;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk4A = 0xFF;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk4B = 0xDC;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk48 = 0xC8;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk49 = 0xC8;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk4A = 0xFF;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk4B = 0xDC;
   arg1[0]->unk30->unk4C = 0;
   arg1[0]->unk30->unk4D = 0x64;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk4E = 0xFF;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[0]->unk30->unk4E = 0xFF;
   local.address = ((s32) D_80388E98) | 0x40000000;
   func_8012C89C(arg0, 1, 0x4B5, 0);
   func_8012D918(arg0, 0x4B5, 1, 1, 0);
   arg1[1]->unk30->unk24 = 0x300;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk30 = local.address;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk30 = local.address;
   arg1[1]->unk30->unk4 = arg0->unk94;
   arg1[1]->unk30->unk8 = arg0->unk98;
   arg1[1]->unk30->unkC = arg0->unk9C;
   arg1[1]->unk30->unk14 = 0x1800;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->scale[0] = 0.005;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->scale[0] = 0.005;
   arg1[1]->unk30->scale[1] = 0.005;
   arg1[1]->unk30->scale[2] = 0.005;
   arg1[1]->unk30->unk48 = 0xC8;
   arg1[1]->unk30->unk49 = 0xC8;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4A = 0xFF;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk4A = 0xFF;
   arg1[1]->unk30->unk4B = 0xDC;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4C = 0;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4D = 0x64;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4E = 0xFF;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk4C = 0;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk4D = 0x64;
+  ((struct fxPoolType29Init_StructOut **)(void *)arg1)[1]->unk30->unk4E = 0xFF;
 }
 #undef D_80164F40
-#undef func_803828BC_StructA
-#undef func_803828BC_StructIn
-#undef func_803828BC_StructOut
-#undef func_803828BC_StructV
-#define D_80164F40 D_80164F40__func_803828BC
-#define dobjCreate dobjCreate__func_803828BC
-#define gobjCollectDobjs gobjCollectDobjs__func_803828BC
-#define func_8012C89C func_8012C89C__func_803828BC
-#define func_8012D918 func_8012D918__func_803828BC
+#undef fxPoolType29Init_StructA
+#undef fxPoolType29Init_StructIn
+#undef fxPoolType29Init_StructOut
+#undef fxPoolType29Init_StructV
+#define D_80164F40 D_80164F40__fxPoolType29Init
+#define dobjCreate dobjCreate__fxPoolType29Init
+#define gobjCollectDobjs gobjCollectDobjs__fxPoolType29Init
+#define func_8012C89C func_8012C89C__fxPoolType29Init
+#define func_8012D918 func_8012D918__fxPoolType29Init
 #undef D_80164F40
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef func_8012C89C
 #undef func_8012D918
 
-#define D_80388E98 D_80388E98__func_80382B80
+#define D_80388E98 D_80388E98__fxPoolType32Init
 
-struct func_80382B80_StructArg0 {
+struct fxPoolType32Init_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -1216,10 +1216,10 @@ extern f32 D_80389B34;
 extern f32 D_80389B38;
 
 #undef D_80388E98
-#define D_80388E98 D_80388E98__func_80382B80_a10dbee7
-#define func_80382B80_StructArg0 func_80382B80_StructArg0__func_80382B80_a10dbee7
+#define D_80388E98 D_80388E98__fxPoolType32Init_a10dbee7
+#define fxPoolType32Init_StructArg0 fxPoolType32Init_StructArg0__fxPoolType32Init_a10dbee7
 
-struct func_80382B80_StructArg0 {
+struct fxPoolType32Init_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -1230,8 +1230,8 @@ struct func_80382B80_StructArg0 {
 
 extern s32 D_80388E98;
 
-void func_80382B80(struct func_80382B80_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
-    struct func_803813A8_Struct16 sp20;
+void fxPoolType32Init(struct fxPoolType32Init_StructArg0 *arg0, struct fxPoolType6Init_StructOut **arg1) {
+    struct fxPoolType6Init_Struct16 sp20;
 
     sp20 = D_80164F40;
     sp20.b = 0x80000600;
@@ -1256,30 +1256,30 @@ void func_80382B80(struct func_80382B80_StructArg0 *arg0, struct func_803813A8_S
     arg0->unk3C = 0;
 }
 #undef D_80388E98
-#undef func_80382B80_StructArg0
-#define D_80388E98 D_80388E98__func_80382B80
+#undef fxPoolType32Init_StructArg0
+#define D_80388E98 D_80388E98__fxPoolType32Init
 #undef D_80388E98
 
 
 
-#undef func_80380F94
-#define D_80389B3C D_80389B3C__func_80382CF8
-#define D_80389B40 D_80389B40__func_80382CF8
-#define D_80389B44 D_80389B44__func_80382CF8
-#define D_80389B48 D_80389B48__func_80382CF8
-#define D_80389B4C D_80389B4C__func_80382CF8
-#define gobjDestroy gobjDestroy__func_80382CF8
-#define func_8001EAD0 func_8001EAD0__func_80382CF8
-#define func_8001EB64 func_8001EB64__func_80382CF8
-#define func_80129FB8 func_80129FB8__func_80382CF8
-#define randInt randInt__func_80382CF8
-#define func_80380F94 func_80380F94__func_80382CF8
+#undef fxPoolSpawn
+#define D_80389B3C D_80389B3C__fxPoolType0Step
+#define D_80389B40 D_80389B40__fxPoolType0Step
+#define D_80389B44 D_80389B44__fxPoolType0Step
+#define D_80389B48 D_80389B48__fxPoolType0Step
+#define D_80389B4C D_80389B4C__fxPoolType0Step
+#define gobjDestroy gobjDestroy__fxPoolType0Step
+#define func_8001EAD0 func_8001EAD0__fxPoolType0Step
+#define func_8001EB64 func_8001EB64__fxPoolType0Step
+#define func_80129FB8 func_80129FB8__fxPoolType0Step
+#define randInt randInt__fxPoolType0Step
+#define fxPoolSpawn fxPoolSpawn__fxPoolType0Step
 extern void gobjDestroy();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 randInt(s32);
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
 
 extern f32 D_80389B3C;
@@ -1288,7 +1288,7 @@ extern f32 D_80389B44;
 extern f32 D_80389B48;
 extern f32 D_80389B4C;
 
-struct func_80382CF8_Struct {
+struct fxPoolType0Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1297,7 +1297,7 @@ struct func_80382CF8_Struct {
     f32 unk9C;
 };
 
-void func_80382CF8(struct func_80382CF8_Struct *arg0, s32 arg1) {
+void fxPoolType0Step(struct fxPoolType0Step_Struct *arg0, s32 arg1) {
     s32 var_s0;
     s32 temp_s1;
     s32 temp_s3;
@@ -1310,7 +1310,7 @@ void func_80382CF8(struct func_80382CF8_Struct *arg0, s32 arg1) {
     temp_v1 = randInt(0x3E8);
     func_80129FB8((f32) (((f64) (temp_s1 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (temp_s3 - 0x190) / 100.0) + (f64) (arg0->unk98 + 1.0f)), (f32) (((f64) (temp_v1 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0x1E, 0xC8, 0x64, 0, 0x46, -4, (0.10000000149011612f), 0xB, 0);
     if (temp_v0 == 0) {
-        func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
         func_80129FB8(arg0->unk94, arg0->unk98 + 6.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0xA0, -5, (0.11999999731779099f), 0xE, 0);
     }
     if (temp_v0 == 2) {
@@ -1335,8 +1335,8 @@ void func_80382CF8(struct func_80382CF8_Struct *arg0, s32 arg1) {
 #undef func_8001EB64
 #undef func_80129FB8
 #undef randInt
-#undef func_80380F94
-#define func_80380F94 func_80380F94__merge_frozen
+#undef fxPoolSpawn
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
 extern void gobjDestroy();
@@ -1345,7 +1345,7 @@ extern s32 randInt(s32);
 extern f32 D_80389B50;
 extern f32 D_80389B54;
 
-struct func_80383098_Struct {
+struct fxPoolType1Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1354,9 +1354,9 @@ struct func_80383098_Struct {
     f32 unk9C;
 };
 
-#define func_80383098_Struct func_80383098_Struct__func_80383098
+#define fxPoolType1Step_Struct fxPoolType1Step_Struct__fxPoolType1Step
 
-struct func_80383098_Struct {
+struct fxPoolType1Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1365,7 +1365,7 @@ struct func_80383098_Struct {
     f32 unk9C;
 };
 
-void func_80383098(struct func_80383098_Struct *arg0, s32 arg1) {
+void fxPoolType1Step(struct fxPoolType1Step_Struct *arg0, s32 arg1) {
     s32 sp64;
 
     sp64 = arg0->unk3C;
@@ -1375,13 +1375,13 @@ void func_80383098(struct func_80383098_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_80383098_Struct
+#undef fxPoolType1Step_Struct
 
 
-struct func_803831D0_Struct { u8 pad0[0x3C]; u16 unk3C; };
-struct func_803831D0_Struct2 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_803831D0_Struct3 { u8 pad0[0x2C]; struct func_803831D0_Struct2 *unk2C; };
-extern struct func_803831D0_Struct3 *D_801BBCD0;
+struct fxPoolType2Step_Struct { u8 pad0[0x3C]; u16 unk3C; };
+struct fxPoolType2Step_Struct2 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct fxPoolType2Step_Struct3 { u8 pad0[0x2C]; struct fxPoolType2Step_Struct2 *unk2C; };
+extern struct fxPoolType2Step_Struct3 *D_801BBCD0;
 extern f32 D_80389B58;
 extern f64 D_80389B60;
 extern f64 D_80389B68;
@@ -1391,22 +1391,22 @@ extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32
 #define T (D_801BBCD0->unk2C)
 
 #undef T
-#define D_801BBCD0 D_801BBCD0__func_803831D0
-#define func_803831D0_Struct func_803831D0_Struct__func_803831D0
-#define func_803831D0_Struct2 func_803831D0_Struct2__func_803831D0
-#define func_803831D0_Struct3 func_803831D0_Struct3__func_803831D0
+#define D_801BBCD0 D_801BBCD0__fxPoolType2Step
+#define fxPoolType2Step_Struct fxPoolType2Step_Struct__fxPoolType2Step
+#define fxPoolType2Step_Struct2 fxPoolType2Step_Struct2__fxPoolType2Step
+#define fxPoolType2Step_Struct3 fxPoolType2Step_Struct3__fxPoolType2Step
 #define T (D_801BBCD0->unk2C)
 
 
-struct func_803831D0_Struct { u8 pad0[0x3C]; u16 unk3C; };
-struct func_803831D0_Struct2 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_803831D0_Struct3 { u8 pad0[0x2C]; struct func_803831D0_Struct2 *unk2C; };
-extern struct func_803831D0_Struct3 *D_801BBCD0;
+struct fxPoolType2Step_Struct { u8 pad0[0x3C]; u16 unk3C; };
+struct fxPoolType2Step_Struct2 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct fxPoolType2Step_Struct3 { u8 pad0[0x2C]; struct fxPoolType2Step_Struct2 *unk2C; };
+extern struct fxPoolType2Step_Struct3 *D_801BBCD0;
 
 
 #define T (D_801BBCD0->unk2C)
 
-void func_803831D0(struct func_803831D0_Struct *arg0, s32 arg1) {
+void fxPoolType2Step(struct fxPoolType2Step_Struct *arg0, s32 arg1) {
     s32 sp6C;
     s32 sp68;
     s32 sp64;
@@ -1429,20 +1429,20 @@ void func_803831D0(struct func_803831D0_Struct *arg0, s32 arg1) {
 }
 #undef T
 #undef D_801BBCD0
-#undef func_803831D0_Struct
-#undef func_803831D0_Struct2
-#undef func_803831D0_Struct3
+#undef fxPoolType2Step_Struct
+#undef fxPoolType2Step_Struct2
+#undef fxPoolType2Step_Struct3
 #define T (D_801BBCD0->unk2C)
 
 
-struct func_80383490_StructArg0 {
+struct fxPoolType3Step_StructArg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-struct func_80383490_StructInner {
+struct fxPoolType3Step_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1453,15 +1453,15 @@ struct func_80383490_StructInner {
     u8 unk4B;
 };
 
-struct func_80383490_StructOuter {
+struct fxPoolType3Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80383490_StructInner *unk30;
+    struct fxPoolType3Step_StructInner *unk30;
 };
 
 extern f64 D_80389B78;
 
-void func_80383490(struct func_80383490_StructArg0 *arg0, struct func_80383490_StructOuter **arg1) {
-    struct func_80383490_StructInner *temp_v0;
+void fxPoolType3Step(struct fxPoolType3Step_StructArg0 *arg0, struct fxPoolType3Step_StructOuter **arg1) {
+    struct fxPoolType3Step_StructInner *temp_v0;
 
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
@@ -1475,7 +1475,7 @@ void func_80383490(struct func_80383490_StructArg0 *arg0, struct func_80383490_S
     }
 }
 
-struct func_80383530_Struct {
+struct fxPoolType4Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1487,9 +1487,9 @@ extern f32 D_80389B80;
 extern f32 D_80389B84;
 extern f32 D_80389B88;
 
-#define func_80383530_Struct func_80383530_Struct__func_80383530
+#define fxPoolType4Step_Struct fxPoolType4Step_Struct__fxPoolType4Step
 
-struct func_80383530_Struct {
+struct fxPoolType4Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1498,9 +1498,9 @@ struct func_80383530_Struct {
     f32 unk9C;
 };
 
-void func_80383530(void *arg0, s32 arg1) {
+void fxPoolType4Step(void *arg0, s32 arg1) {
     s32 timer;
-    struct func_80383530_Struct *obj = arg0;
+    struct fxPoolType4Step_Struct *obj = arg0;
 
     timer = obj->unk3C++;
     func_80129FB8((f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) (obj->unk98 + 7.0f)), (f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0x64, -4, 0.0799999982f, 4, 0);
@@ -1512,11 +1512,11 @@ void func_80383530(void *arg0, s32 arg1) {
         gobjDestroy(obj);
     }
 }
-#undef func_80383530_Struct
+#undef fxPoolType4Step_Struct
 
 
 
-struct func_803837A8_StructArg0 {
+struct fxPoolType5Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -1525,7 +1525,7 @@ struct func_803837A8_StructArg0 {
     f32 unk9C;
 };
 
-struct func_803837A8_StructInner {
+struct fxPoolType5Step_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1540,12 +1540,12 @@ struct func_803837A8_StructInner {
     u8 unk4E;
 };
 
-struct func_803837A8_StructOuter {
+struct fxPoolType5Step_StructOuter {
     u8 pad0[0x30];
-    struct func_803837A8_StructInner *unk30;
+    struct fxPoolType5Step_StructInner *unk30;
 };
 
-void func_803837A8(struct func_803837A8_StructArg0 *arg0, struct func_803837A8_StructOuter **arg1) {
+void fxPoolType5Step(struct fxPoolType5Step_StructArg0 *arg0, struct fxPoolType5Step_StructOuter **arg1) {
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
     (*arg1)->unk30->unk4A = D_801BBBF0[0x206];
@@ -1580,16 +1580,16 @@ case1:
 extern f32 func_8001EB64(s16);
 extern s32 func_80133A24(s32);
 
-struct func_803838EC_StructIn {
+struct fxPoolType6Step_StructIn {
     u8 pad0[0x30];
-    struct func_803813A8_StructIn *unk30;
+    struct fxPoolType6Init_StructIn *unk30;
     u8 pad1[0x8];
     u16 unk3C;
     u8 pad2[0x6A];
     u8 unkA8;
 };
 
-void func_803838EC(struct func_803838EC_StructIn *arg0, struct func_803813A8_StructOut **arg1) {
+void fxPoolType6Step(struct fxPoolType6Step_StructIn *arg0, struct fxPoolType6Init_StructOut **arg1) {
     s32 t;
     u8 state;
 
@@ -1620,11 +1620,11 @@ end:;
 
 
 
-#define func_8001EAD0 func_8001EAD0__func_80383C6C
+#define func_8001EAD0 func_8001EAD0__fxPoolType7Step
 extern f32 func_8001EAD0(s16);
 
 
-struct func_80383C6C_Struct {
+struct fxPoolType7Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1633,7 +1633,7 @@ struct func_80383C6C_Struct {
     f32 unk9C;
 };
 
-void func_80383C6C(struct func_80383C6C_Struct *arg0, s32 arg1) {
+void fxPoolType7Step(struct fxPoolType7Step_Struct *arg0, s32 arg1) {
     s32 spA4;
     f32 temp_fs3;
     f32 temp_fv0;
@@ -1662,7 +1662,7 @@ void func_80383C6C(struct func_80383C6C_Struct *arg0, s32 arg1) {
 #undef func_8001EAD0
 
 
-struct func_803840D0_Inner {
+struct fxPoolType8Step_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1672,11 +1672,11 @@ struct func_803840D0_Inner {
     u8 pad2[0x2B];
     u8 unk4B;
 };
-struct func_803840D0_Out {
+struct fxPoolType8Step_Out {
     u8 pad0[0x30];
-    struct func_803840D0_Inner *unk30;
+    struct fxPoolType8Step_Inner *unk30;
 };
-struct func_803840D0_Struct {
+struct fxPoolType8Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[6];
@@ -1689,7 +1689,7 @@ struct func_803840D0_Struct {
 extern f64 D_80389BC0;
 extern f64 D_80389BC8;
 
-void func_803840D0(struct func_803840D0_Struct *arg0, struct func_803840D0_Out **arg1) {
+void fxPoolType8Step(struct fxPoolType8Step_Struct *arg0, struct fxPoolType8Step_Out **arg1) {
     arg0->unk44 = arg0->unk44 * (0.8);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
@@ -1714,15 +1714,15 @@ end:
     return;
 }
 
-#define D_80380F94 D_80380F94__func_803841EC
-#define D_80389BD0 D_80389BD0__func_803841EC
-#define D_80389BD8 D_80389BD8__func_803841EC
-#define D_80389BE0 D_80389BE0__func_803841EC
-#define func_8001EAD0 func_8001EAD0__func_803841EC
+#define D_80380F94 D_80380F94__fxPoolType9Step
+#define D_80389BD0 D_80389BD0__fxPoolType9Step
+#define D_80389BD8 D_80389BD8__fxPoolType9Step
+#define D_80389BE0 D_80389BE0__fxPoolType9Step
+#define func_8001EAD0 func_8001EAD0__fxPoolType9Step
 extern f32 func_8001EAD0(s16);
 
 
-struct func_803841EC_StructIn {
+struct fxPoolType9Step_StructIn {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -1738,11 +1738,11 @@ struct func_803841EC_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803841EC_StructOut {
+struct fxPoolType9Step_StructOut {
     u8 pad0[0x30];
-    struct func_803841EC_StructIn *unk30;
+    struct fxPoolType9Step_StructIn *unk30;
 };
-struct func_803841EC_StructA {
+struct fxPoolType9Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1763,16 +1763,16 @@ extern f64 D_80389BE0;
 #undef D_80389BD8
 #undef D_80389BE0
 #undef func_8001EAD0
-#define D_80380F94 D_80380F94__func_803841EC_62857c40
-#define func_8001EAD0 func_8001EAD0__func_803841EC_62857c40
-#define func_803841EC_StructA func_803841EC_StructA__func_803841EC_62857c40
-#define func_803841EC_StructIn func_803841EC_StructIn__func_803841EC_62857c40
-#define func_803841EC_StructOut func_803841EC_StructOut__func_803841EC_62857c40
+#define D_80380F94 D_80380F94__fxPoolType9Step_62857c40
+#define func_8001EAD0 func_8001EAD0__fxPoolType9Step_62857c40
+#define fxPoolType9Step_StructA fxPoolType9Step_StructA__fxPoolType9Step_62857c40
+#define fxPoolType9Step_StructIn fxPoolType9Step_StructIn__fxPoolType9Step_62857c40
+#define fxPoolType9Step_StructOut fxPoolType9Step_StructOut__fxPoolType9Step_62857c40
 
 extern f32 func_8001EAD0(s16);
 
 
-struct func_803841EC_StructIn {
+struct fxPoolType9Step_StructIn {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -1788,11 +1788,11 @@ struct func_803841EC_StructIn {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_803841EC_StructOut {
+struct fxPoolType9Step_StructOut {
     u8 pad0[0x30];
-    struct func_803841EC_StructIn *unk30;
+    struct fxPoolType9Step_StructIn *unk30;
 };
-struct func_803841EC_StructA {
+struct fxPoolType9Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -1805,7 +1805,7 @@ struct func_803841EC_StructA {
 };
 extern void D_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
-void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_StructOut **arg1) {
+void fxPoolType9Step(struct fxPoolType9Step_StructA *arg0, struct fxPoolType9Step_StructOut **arg1) {
     f32 angle;
     f32 cosine;
     s32 random;
@@ -1861,32 +1861,32 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
 }
 #undef D_80380F94
 #undef func_8001EAD0
-#undef func_803841EC_StructA
-#undef func_803841EC_StructIn
-#undef func_803841EC_StructOut
-#define D_80380F94 D_80380F94__func_803841EC
-#define D_80389BD0 D_80389BD0__func_803841EC
-#define D_80389BD8 D_80389BD8__func_803841EC
-#define D_80389BE0 D_80389BE0__func_803841EC
-#define func_8001EAD0 func_8001EAD0__func_803841EC
+#undef fxPoolType9Step_StructA
+#undef fxPoolType9Step_StructIn
+#undef fxPoolType9Step_StructOut
+#define D_80380F94 D_80380F94__fxPoolType9Step
+#define D_80389BD0 D_80389BD0__fxPoolType9Step
+#define D_80389BD8 D_80389BD8__fxPoolType9Step
+#define D_80389BE0 D_80389BE0__fxPoolType9Step
+#define func_8001EAD0 func_8001EAD0__fxPoolType9Step
 #undef D_80380F94
 #undef D_80389BD0
 #undef D_80389BD8
 #undef D_80389BE0
 #undef func_8001EAD0
 
-#define D_80389BE8 D_80389BE8__func_80384518
-#define D_80389BF0 D_80389BF0__func_80384518
+#define D_80389BE8 D_80389BE8__fxPoolType10Step
+#define D_80389BF0 D_80389BF0__fxPoolType10Step
 extern f64 D_80389BE8;
 extern f64 D_80389BF0;
 
-struct func_80384518_StructArg {
+struct fxPoolType10Step_StructArg {
     u8 pad[0x3C];
     u16 unk3C;
     u8 pad1[0x6A];
     u8 unkA8;
 };
-struct func_80384518_StructInner {
+struct fxPoolType10Step_StructInner {
     u8 pad[0x12];
     s16 unk12;
     u8 pad1[4];
@@ -1896,15 +1896,15 @@ struct func_80384518_StructInner {
     u8 pad2[0x24];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
 };
-struct func_80384518_StructOuter {
+struct fxPoolType10Step_StructOuter {
     u8 pad[0x30];
-    struct func_80384518_StructInner *unk30;
+    struct fxPoolType10Step_StructInner *unk30;
 };
 
-void func_80384518(struct func_80384518_StructArg *arg0, struct func_80384518_StructOuter **arg1) {
+void fxPoolType10Step(struct fxPoolType10Step_StructArg *arg0, struct fxPoolType10Step_StructOuter **arg1) {
     s32 temp_t0;
     s32 temp_a3;
-    struct func_80384518_StructInner *temp_v0;
+    struct fxPoolType10Step_StructInner *temp_v0;
 
     temp_a3 = arg0->unk3C;
     temp_t0 = temp_a3 + 1;
@@ -1943,12 +1943,12 @@ void func_80384518(struct func_80384518_StructArg *arg0, struct func_80384518_St
 #undef D_80389BF0
 
 
-struct func_803846EC_StructArg0 {
+struct fxPoolType11Step_StructArg0 {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-struct func_803846EC_StructInner {
+struct fxPoolType11Step_StructInner {
     u8 pad[0x18];
     f32 unk18;
     u8 pad1[4];
@@ -1963,16 +1963,16 @@ struct func_803846EC_StructInner {
     u8 unk4E;
 };
 
-struct func_803846EC_StructOuter {
+struct fxPoolType11Step_StructOuter {
     u8 pad[0x30];
-    struct func_803846EC_StructInner *unk30;
+    struct fxPoolType11Step_StructInner *unk30;
 };
 
 extern f64 D_80389BF8;
 
-void func_803846EC(struct func_803846EC_StructArg0 *arg0, struct func_803846EC_StructOuter **arg1) {
+void fxPoolType11Step(struct fxPoolType11Step_StructArg0 *arg0, struct fxPoolType11Step_StructOuter **arg1) {
     u16 temp_a3;
-    struct func_803846EC_StructInner *temp_v0;
+    struct fxPoolType11Step_StructInner *temp_v0;
 
     temp_a3 = arg0->unk3C;
     arg0->unk3C = temp_a3 + 1;
@@ -2001,7 +2001,7 @@ void func_803846EC(struct func_803846EC_StructArg0 *arg0, struct func_803846EC_S
 }
 
 
-struct func_8038480C_Struct {
+struct fxPoolType12Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -2014,7 +2014,7 @@ extern f32 D_80389C04;
 extern f64 D_80389C08;
 extern f64 D_80389C10;
 
-void func_8038480C(struct func_8038480C_Struct *arg0, s32 arg1) {
+void fxPoolType12Step(struct fxPoolType12Step_Struct *arg0, s32 arg1) {
     s32 cnt;
     s32 a, b, c, d, p, q;
     s32 i;
@@ -2051,7 +2051,7 @@ void func_8038480C(struct func_8038480C_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_80384AEC_Struct {
+struct fxPoolType13Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -2061,7 +2061,7 @@ struct func_80384AEC_Struct {
 };
 
 /* -0.029999999329447746f / 0.003000000026077032f are placeholders for the rodata literals D_80389C20 / D_80389C1C (values unknown here) */
-void func_80384AEC(struct func_80384AEC_Struct *arg0, s32 arg1) {
+void fxPoolType13Step(struct fxPoolType13Step_Struct *arg0, s32 arg1) {
     s32 sp9C;
     s32 i;
 
@@ -2084,7 +2084,7 @@ extern f64 D_80389C40;
 extern f64 D_80389C48;
 extern f64 D_80389C50;
 
-struct func_80384E5C_Struct {
+struct fxPoolType14Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -2093,9 +2093,9 @@ struct func_80384E5C_Struct {
     f32 unk9C;
 };
 
-#define func_80384E5C_Struct func_80384E5C_Struct__func_80384E5C
+#define fxPoolType14Step_Struct fxPoolType14Step_Struct__fxPoolType14Step
 
-struct func_80384E5C_Struct {
+struct fxPoolType14Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -2104,7 +2104,7 @@ struct func_80384E5C_Struct {
     f32 unk9C;
 };
 
-void func_80384E5C(struct func_80384E5C_Struct *arg0, s32 arg1) {
+void fxPoolType14Step(struct fxPoolType14Step_Struct *arg0, s32 arg1) {
     s32 sp7C;
     s32 sp78;
     s32 sp74;
@@ -2128,13 +2128,13 @@ void func_80384E5C(struct func_80384E5C_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_80384E5C_Struct
+#undef fxPoolType14Step_Struct
 
 
-#define func_8001EAD0 func_8001EAD0__func_80385114
+#define func_8001EAD0 func_8001EAD0__fxPoolType15Step
 extern f32 func_8001EAD0(s16);
 
-struct func_80385114_Struct {
+struct fxPoolType15Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -2143,7 +2143,7 @@ struct func_80385114_Struct {
     f32 unk9C;
 };
 
-void func_80385114(struct func_80385114_Struct *arg0, s32 arg1) {
+void fxPoolType15Step(struct fxPoolType15Step_Struct *arg0, s32 arg1) {
     s32 spA4;
     f32 temp_fs3;
     f32 temp_fv0;
@@ -2186,10 +2186,10 @@ void func_80385114(struct func_80385114_Struct *arg0, s32 arg1) {
 }
 #undef func_8001EAD0
 
-#define D_80389C70 D_80389C70__func_80385584
-#define D_80389C74 D_80389C74__func_80385584
-#define D_80389C78 D_80389C78__func_80385584
-#define D_80389C80 D_80389C80__func_80385584
+#define D_80389C70 D_80389C70__fxPoolType16Step
+#define D_80389C74 D_80389C74__fxPoolType16Step
+#define D_80389C78 D_80389C78__fxPoolType16Step
+#define D_80389C80 D_80389C80__fxPoolType16Step
 
 
 extern f32 D_80389C70;
@@ -2197,7 +2197,7 @@ extern f32 D_80389C74;
 extern f64 D_80389C78;
 extern f64 D_80389C80;
 
-struct func_80385584_Struct {
+struct fxPoolType16Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -2206,7 +2206,7 @@ struct func_80385584_Struct {
     f32 unk9C;
 };
 
-void func_80385584(struct func_80385584_Struct *arg0, s32 arg1) {
+void fxPoolType16Step(struct fxPoolType16Step_Struct *arg0, s32 arg1) {
     s32 sp84;
     s32 temp_s0;
     s32 temp_s1;
@@ -2245,14 +2245,14 @@ void func_80385584(struct func_80385584_Struct *arg0, s32 arg1) {
 #undef D_80389C80
 
 
-typedef struct func_80385918_Struct {
+typedef struct fxPoolType17Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80385918_Struct;
+} fxPoolType17Step_Struct;
 
 extern f32 D_80389C88;
 extern f32 D_80389C8C;
@@ -2260,18 +2260,18 @@ extern f32 D_80389C90;
 extern f64 D_80389C98;
 extern f64 D_80389CA0;
 
-#define func_80385918_Struct func_80385918_Struct__func_80385918
+#define fxPoolType17Step_Struct fxPoolType17Step_Struct__fxPoolType17Step
 
-typedef struct func_80385918_Struct {
+typedef struct fxPoolType17Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80385918_Struct;
+} fxPoolType17Step_Struct;
 
-void func_80385918(func_80385918_Struct *arg0, s32 arg1) {
+void fxPoolType17Step(fxPoolType17Step_Struct *arg0, s32 arg1) {
     s32 cnt;
     f32 fs1;
     s32 r0;
@@ -2301,39 +2301,39 @@ void func_80385918(func_80385918_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_80385918_Struct
+#undef fxPoolType17Step_Struct
 
 
-extern s32 func_80380F94(f32, f32, s32, f32, f32, f32, s32);
+extern s32 fxPoolSpawn(f32, f32, s32, f32, f32, f32, s32);
 extern f64 D_80389CA8;
 extern f64 D_80389CB0;
 extern f64 D_80389CB8;
 extern f64 D_80389CC0;
 
-typedef struct func_80385D08_Struct {
+typedef struct fxPoolType18Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80385D08_Struct;
+} fxPoolType18Step_Struct;
 
-#undef func_80380F94
-#define func_80380F94 func_80380F94__func_80385D08
-#define func_80385D08_Struct func_80385D08_Struct__func_80385D08
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+#undef fxPoolSpawn
+#define fxPoolSpawn fxPoolSpawn__fxPoolType18Step
+#define fxPoolType18Step_Struct fxPoolType18Step_Struct__fxPoolType18Step
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
-typedef struct func_80385D08_Struct {
+typedef struct fxPoolType18Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80385D08_Struct;
+} fxPoolType18Step_Struct;
 
-void func_80385D08(func_80385D08_Struct *arg0, s32 arg1) {
+void fxPoolType18Step(fxPoolType18Step_Struct *arg0, s32 arg1) {
     s32 timer;
     s32 rand8;
     s32 rand7;
@@ -2364,18 +2364,18 @@ void func_80385D08(func_80385D08_Struct *arg0, s32 arg1) {
         func_80129FB8((f32) (((f64) (rand2 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (rand3 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (rand4 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, rand5 + 0x8E, 0, 0x94, rand6, 0, 0x78, -4, (f32) (((f64) rand8 / 1000.0) + 0.045), 5, 0);
     }
     if (!(timer % 4)) {
-        func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
     }
     if (timer == 0) {
-        func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
+        fxPoolSpawn(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
     if (timer == 0xA) {
         gobjDestroy(arg0);
     }
 }
-#undef func_80380F94
-#undef func_80385D08_Struct
-#define func_80380F94 func_80380F94__merge_frozen
+#undef fxPoolSpawn
+#undef fxPoolType18Step_Struct
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
 extern f64 D_80389CC8;
@@ -2383,11 +2383,11 @@ extern f64 D_80389CD0;
 extern f64 D_80389CD8;
 extern f64 D_80389CE0;
 
-#undef func_80380F94
-#define func_80380F94 func_80380F94__func_80386094
-#define func_803837A8_StructArg0 func_803837A8_StructArg0__func_80386094
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
-struct func_803837A8_StructArg0 {
+#undef fxPoolSpawn
+#define fxPoolSpawn fxPoolSpawn__fxPoolType19Step
+#define fxPoolType5Step_StructArg0 fxPoolType5Step_StructArg0__fxPoolType19Step
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+struct fxPoolType5Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
@@ -2396,9 +2396,9 @@ struct func_803837A8_StructArg0 {
     f32 unk9C;
 };
 
-void func_80386094(void *arg0, s32 arg1) {
+void fxPoolType19Step(void *arg0, s32 arg1) {
     s32 timer;
-    struct func_803837A8_StructArg0 *obj = arg0;
+    struct fxPoolType5Step_StructArg0 *obj = arg0;
 
     timer = obj->unk3C;
     obj->unk3C = obj->unk3C + 1;
@@ -2407,21 +2407,21 @@ void func_80386094(void *arg0, s32 arg1) {
         func_80129FB8((f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (randInt(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, randInt(0x28) + 0x8E, 0, 0x94, randInt(0x28), 0, 0x78, -4, (f32) (((f64) randInt(0x28) / 1000.0) + 0.055), 5, 0);
     }
     if (!(timer % 4)) {
-        func_80380F94(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
+        fxPoolSpawn(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
     }
     if (timer == 0) {
-        func_80380F94(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
+        fxPoolSpawn(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
     if (timer == 0xA) {
         gobjDestroy(obj);
     }
 }
-#undef func_80380F94
-#undef func_803837A8_StructArg0
-#define func_80380F94 func_80380F94__merge_frozen
+#undef fxPoolSpawn
+#undef fxPoolType5Step_StructArg0
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
-struct func_80386420_StructInner {
+struct fxPoolType20Step_StructInner {
     u8 pad0[0x18];
     f32 unk18;
     u8 pad1[0x4];
@@ -2430,19 +2430,19 @@ struct func_80386420_StructInner {
     u8 unk4B;
 };
 
-struct func_80386420_StructOuter {
+struct fxPoolType20Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80386420_StructInner *unk30;
+    struct fxPoolType20Step_StructInner *unk30;
 };
 
-struct func_80386420_StructArg0 {
+struct fxPoolType20Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
 };
 
 extern f64 D_80389CE8;
 
-void func_80386420(struct func_80386420_StructArg0 *arg0, struct func_80386420_StructOuter **arg1) {
+void fxPoolType20Step(struct fxPoolType20Step_StructArg0 *arg0, struct fxPoolType20Step_StructOuter **arg1) {
     u16 temp_a2;
 
     temp_a2 = arg0->unk3C;
@@ -2462,11 +2462,11 @@ void func_80386420(struct func_80386420_StructArg0 *arg0, struct func_80386420_S
 }
 
 
-struct func_803864D8_StructArg0 {
+struct fxPoolType21Step_StructArg0 {
     u8 pad[0x3C];
     u16 unk3C;
 };
-struct func_803864D8_StructInner {
+struct fxPoolType21Step_StructInner {
     u8 pad[0x10];
     s16 unk10;
     u8 pad1[2];
@@ -2477,16 +2477,16 @@ struct func_803864D8_StructInner {
     u8 pad3[0x2B];
     u8 unk4B;
 };
-struct func_803864D8_StructOuter {
+struct fxPoolType21Step_StructOuter {
     u8 pad[0x30];
-    struct func_803864D8_StructInner *unk30;
+    struct fxPoolType21Step_StructInner *unk30;
 };
 extern f64 D_80389CF0;
 extern f64 D_80389CF8;
 
-void func_803864D8(struct func_803864D8_StructArg0 *arg0, struct func_803864D8_StructOuter **arg1) {
+void fxPoolType21Step(struct fxPoolType21Step_StructArg0 *arg0, struct fxPoolType21Step_StructOuter **arg1) {
     u16 temp_a2;
-    struct func_803864D8_StructInner *temp;
+    struct fxPoolType21Step_StructInner *temp;
 
     temp_a2 = arg0->unk3C;
     arg0->unk3C = temp_a2 + 1;
@@ -2520,7 +2520,7 @@ extern f64 D_80389D18;
 extern f64 D_80389D20;
 extern f64 D_80389D28;
 
-struct func_803865D4_StructIn {
+struct fxPoolType22Step_StructIn {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -2531,22 +2531,22 @@ struct func_803865D4_StructIn {
     u8 unk4A;
     u8 unk4B;
 };
-struct func_803865D4_StructOut {
+struct fxPoolType22Step_StructOut {
     u8 pad0[0x30];
-    struct func_803865D4_StructIn *unk30;
+    struct fxPoolType22Step_StructIn *unk30;
 };
-struct func_803865D4_StructArg {
+struct fxPoolType22Step_StructArg {
     u8 pad0[0x30];
     u32 unk30;
     u8 pad1[0x8];
     u16 unk3C;
 };
 
-#define func_803865D4_StructArg func_803865D4_StructArg__func_803865D4
-#define func_803865D4_StructIn func_803865D4_StructIn__func_803865D4
-#define func_803865D4_StructOut func_803865D4_StructOut__func_803865D4
+#define fxPoolType22Step_StructArg fxPoolType22Step_StructArg__fxPoolType22Step
+#define fxPoolType22Step_StructIn fxPoolType22Step_StructIn__fxPoolType22Step
+#define fxPoolType22Step_StructOut fxPoolType22Step_StructOut__fxPoolType22Step
 
-struct func_803865D4_StructIn {
+struct fxPoolType22Step_StructIn {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -2557,20 +2557,20 @@ struct func_803865D4_StructIn {
     u8 unk4A;
     u8 unk4B;
 };
-struct func_803865D4_StructOut {
+struct fxPoolType22Step_StructOut {
     u8 pad0[0x30];
-    struct func_803865D4_StructIn *unk30;
+    struct fxPoolType22Step_StructIn *unk30;
 };
-struct func_803865D4_StructArg {
+struct fxPoolType22Step_StructArg {
     u8 pad0[0x30];
     u32 unk30;
     u8 pad1[0x8];
     u16 unk3C;
 };
 
-void func_803865D4(struct func_803865D4_StructArg *arg0, struct func_803865D4_StructOut **arg1, s32 t)
+void fxPoolType22Step(struct fxPoolType22Step_StructArg *arg0, struct fxPoolType22Step_StructOut **arg1, s32 t)
 {
-  struct func_803865D4_StructIn *p;
+  struct fxPoolType22Step_StructIn *p;
   u8 a3;
   f64 k;
   t = arg0->unk3C;
@@ -2610,54 +2610,54 @@ void func_803865D4(struct func_803865D4_StructArg *arg0, struct func_803865D4_St
     gobjDestroy();
   }
 }
-#undef func_803865D4_StructArg
-#undef func_803865D4_StructIn
-#undef func_803865D4_StructOut
+#undef fxPoolType22Step_StructArg
+#undef fxPoolType22Step_StructIn
+#undef fxPoolType22Step_StructOut
 
 
 extern f32 D_80389D30;
 extern f64 D_80389D38;
 extern f64 D_80389D40;
 
-typedef struct func_80386968_Struct {
+typedef struct fxPoolType23Step_Struct {
     u8 pad0[0x3C];
     u16 f3C;
     u8 pad3E[0x94 - 0x3E];
     f32 x;
     f32 y;
     f32 z;
-} func_80386968_Struct;
+} fxPoolType23Step_Struct;
 
-#undef func_80380F94
-#define func_80380F94 func_80380F94__func_80386968
-#define func_80386968_Struct func_80386968_Struct__func_80386968
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+#undef fxPoolSpawn
+#define fxPoolSpawn fxPoolSpawn__fxPoolType23Step
+#define fxPoolType23Step_Struct fxPoolType23Step_Struct__fxPoolType23Step
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
-typedef struct func_80386968_Struct {
+typedef struct fxPoolType23Step_Struct {
     u8 pad0[0x3C];
     u16 f3C;
     u8 pad3E[0x94 - 0x3E];
     f32 x;
     f32 y;
     f32 z;
-} func_80386968_Struct;
+} fxPoolType23Step_Struct;
 
-#undef func_80380F94
-#undef func_80386968_Struct
-#define func_80380F94 func_80380F94__func_80386968_9df12338
-#define func_80386968_Struct func_80386968_Struct__func_80386968_9df12338
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+#undef fxPoolSpawn
+#undef fxPoolType23Step_Struct
+#define fxPoolSpawn fxPoolSpawn__fxPoolType23Step_9df12338
+#define fxPoolType23Step_Struct fxPoolType23Step_Struct__fxPoolType23Step_9df12338
+s32 fxPoolSpawn(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
-typedef struct func_80386968_Struct {
+typedef struct fxPoolType23Step_Struct {
     u8 pad0[0x3C];
     u16 f3C;
     u8 pad3E[0x94 - 0x3E];
     f32 x;
     f32 y;
     f32 z;
-} func_80386968_Struct;
+} fxPoolType23Step_Struct;
 
-void func_80386968(func_80386968_Struct *arg0, s32 arg1)
+void fxPoolType23Step(fxPoolType23Step_Struct *arg0, s32 arg1)
 {
   s32 cnt;
   s32 f;
@@ -2666,13 +2666,13 @@ void func_80386968(func_80386968_Struct *arg0, s32 arg1)
   s32 c;
   s32 b;
   s32 a;
-  func_80386968_Struct *p;
+  fxPoolType23Step_Struct *p;
   p = arg0;
   cnt = arg0->f3C++;
   if (cnt == 0)
   {
-    func_80380F94(arg0->x, arg0->y, *((s32 *) (&arg0->z)), 0.0f, 0.0f, 0.0f, 0x1A);
-    func_80380F94(p->x, p->y, *((s32 *) (&p->z)), 0.0f, 0.0f, 0.0f, 0x1B);
+    fxPoolSpawn(arg0->x, arg0->y, *((s32 *) (&arg0->z)), 0.0f, 0.0f, 0.0f, 0x1A);
+    fxPoolSpawn(p->x, p->y, *((s32 *) (&p->z)), 0.0f, 0.0f, 0.0f, 0x1B);
     func_80129FB8(p->x, p->y + 4.0f, p->z, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xF3, 0x22, 0xFF, 0x66, 0, 0xF0, -4, 0.150000006f, 6, 0);
   }
   if (!(cnt % 2))
@@ -2690,29 +2690,29 @@ void func_80386968(func_80386968_Struct *arg0, s32 arg1)
     gobjDestroy(p);
   }
 }
-#undef func_80380F94
-#undef func_80386968_Struct
-#define func_80380F94 func_80380F94__func_80386968
-#define func_80386968_Struct func_80386968_Struct__func_80386968
-#undef func_80380F94
-#undef func_80386968_Struct
-#define func_80380F94 func_80380F94__merge_frozen
+#undef fxPoolSpawn
+#undef fxPoolType23Step_Struct
+#define fxPoolSpawn fxPoolSpawn__fxPoolType23Step
+#define fxPoolType23Step_Struct fxPoolType23Step_Struct__fxPoolType23Step
+#undef fxPoolSpawn
+#undef fxPoolType23Step_Struct
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
 extern f32 func_8001EAD0(s16);
 
-struct func_80386C0C_In {
+struct fxPoolType24Step_In {
     u8 pad0[8];
     f32 unk8;
     f32 unkC;
     u8 pad1[0x3B];
     u8 unk4B;
 };
-struct func_80386C0C_Out {
+struct fxPoolType24Step_Out {
     u8 pad0[0x30];
-    struct func_80386C0C_In *unk30;
+    struct fxPoolType24Step_In *unk30;
 };
-struct func_80386C0C_A {
+struct fxPoolType24Step_A {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x5A];
@@ -2721,7 +2721,7 @@ struct func_80386C0C_A {
     s16 unkA0;
 };
 
-void func_80386C0C(struct func_80386C0C_A *arg0, struct func_80386C0C_Out **arg1) {
+void fxPoolType24Step(struct fxPoolType24Step_A *arg0, struct fxPoolType24Step_Out **arg1) {
     s32 a;
     a = arg0->unk3C++;
     (*arg1)->unk30->unk8 = func_8001EB64(arg0->unkA0) * (f32)(0xE - a) * (f64)1.0f + arg0->unk98;
@@ -2739,7 +2739,7 @@ void func_80386C0C(struct func_80386C0C_A *arg0, struct func_80386C0C_Out **arg1
 }
 
 
-struct func_80386D54_StructArg0 {
+struct fxPoolType25Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -2747,23 +2747,23 @@ struct func_80386D54_StructArg0 {
     f32 unk98;
     s32 unk9C;
 };
-struct func_80386D54_StructInner {
+struct fxPoolType25Step_StructInner {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_80386D54_StructOuter {
+struct fxPoolType25Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80386D54_StructInner *unk30;
+    struct fxPoolType25Step_StructInner *unk30;
 };
 
 
-#undef func_80380F94
-#define func_80380F94 func_80380F94__func_80386D54
-#define func_80386D54_StructArg0 func_80386D54_StructArg0__func_80386D54
-#define func_80386D54_StructInner func_80386D54_StructInner__func_80386D54
-#define func_80386D54_StructOuter func_80386D54_StructOuter__func_80386D54
+#undef fxPoolSpawn
+#define fxPoolSpawn fxPoolSpawn__fxPoolType25Step
+#define fxPoolType25Step_StructArg0 fxPoolType25Step_StructArg0__fxPoolType25Step
+#define fxPoolType25Step_StructInner fxPoolType25Step_StructInner__fxPoolType25Step
+#define fxPoolType25Step_StructOuter fxPoolType25Step_StructOuter__fxPoolType25Step
 
-struct func_80386D54_StructArg0 {
+struct fxPoolType25Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x56];
@@ -2771,23 +2771,23 @@ struct func_80386D54_StructArg0 {
     f32 unk98;
     s32 unk9C;
 };
-struct func_80386D54_StructInner {
+struct fxPoolType25Step_StructInner {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_80386D54_StructOuter {
+struct fxPoolType25Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80386D54_StructInner *unk30;
+    struct fxPoolType25Step_StructInner *unk30;
 };
-extern void func_80380F94(f32, f32, s32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, s32, f32, f32, f32, s32);
 
-void func_80386D54(struct func_80386D54_StructArg0 *arg0, struct func_80386D54_StructOuter **arg1)
+void fxPoolType25Step(struct fxPoolType25Step_StructArg0 *arg0, struct fxPoolType25Step_StructOuter **arg1)
 {
   s32 sp34;
   u8 temp_a0;
 extern void gobjDestroy();
   sp34 = arg0->unk3C++;
-  func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) randInt(0x2000), 0.0f, 0.0f, 0x18);
+  fxPoolSpawn(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) randInt(0x2000), 0.0f, 0.0f, 0x18);
   temp_a0 = (*arg1)->unk30->unk4B;
   ;
   if (((s32) temp_a0) < 0xF0)
@@ -2799,20 +2799,20 @@ extern void gobjDestroy();
     gobjDestroy(arg0);
   }
 }
-#undef func_80380F94
-#undef func_80386D54_StructArg0
-#undef func_80386D54_StructInner
-#undef func_80386D54_StructOuter
-#define func_80380F94 func_80380F94__merge_frozen
+#undef fxPoolSpawn
+#undef fxPoolType25Step_StructArg0
+#undef fxPoolType25Step_StructInner
+#undef fxPoolType25Step_StructOuter
+#define fxPoolSpawn fxPoolSpawn__merge_frozen
 
 
-struct func_80386DFC_StructB { u8 pad0[0x18]; f32 f18; f32 f1C; f32 f20; u8 pad24[0x27]; u8 f4B; };
-struct func_80386DFC_StructA { u8 pad0[0x30]; struct func_80386DFC_StructB *p; };
-struct func_80386DFC_StructC { u8 pad0[0x3C]; u16 f3C; };
+struct fxPoolType26Step_StructB { u8 pad0[0x18]; f32 f18; f32 f1C; f32 f20; u8 pad24[0x27]; u8 f4B; };
+struct fxPoolType26Step_StructA { u8 pad0[0x30]; struct fxPoolType26Step_StructB *p; };
+struct fxPoolType26Step_StructC { u8 pad0[0x3C]; u16 f3C; };
 extern f64 D_80389D48;
 extern f64 D_80389D50;
 
-void func_80386DFC(struct func_80386DFC_StructC *arg0, struct func_80386DFC_StructA **arg1) {
+void fxPoolType26Step(struct fxPoolType26Step_StructC *arg0, struct fxPoolType26Step_StructA **arg1) {
     s32 t = arg0->f3C;
     f32 v;
     arg0->f3C = t + 1;
@@ -2837,7 +2837,7 @@ void func_80386DFC(struct func_80386DFC_StructC *arg0, struct func_80386DFC_Stru
 extern f64 D_80389D58;
 extern f64 D_80389D60;
 
-struct func_80386EE0_StructInner {
+struct fxPoolType27Step_StructInner {
     u8 pad0[0x12];
     s16 unk12;
     u8 pad1[0x4];
@@ -2848,20 +2848,20 @@ struct func_80386EE0_StructInner {
     u8 unk4B;
 };
 
-struct func_80386EE0_StructOuter {
+struct fxPoolType27Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80386EE0_StructInner *unk30;
+    struct fxPoolType27Step_StructInner *unk30;
 };
 
-#define func_80386420_StructArg0 func_80386420_StructArg0__func_80386EE0
-#define func_80386EE0_StructInner func_80386EE0_StructInner__func_80386EE0
-#define func_80386EE0_StructOuter func_80386EE0_StructOuter__func_80386EE0
-struct func_80386420_StructArg0 {
+#define fxPoolType20Step_StructArg0 fxPoolType20Step_StructArg0__fxPoolType27Step
+#define fxPoolType27Step_StructInner fxPoolType27Step_StructInner__fxPoolType27Step
+#define fxPoolType27Step_StructOuter fxPoolType27Step_StructOuter__fxPoolType27Step
+struct fxPoolType20Step_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
 };
 
-struct func_80386EE0_StructInner {
+struct fxPoolType27Step_StructInner {
     u8 pad0[0x12];
     s16 unk12;
     u8 pad1[0x4];
@@ -2872,15 +2872,15 @@ struct func_80386EE0_StructInner {
     u8 unk4B;
 };
 
-struct func_80386EE0_StructOuter {
+struct fxPoolType27Step_StructOuter {
     u8 pad0[0x30];
-    struct func_80386EE0_StructInner *unk30;
+    struct fxPoolType27Step_StructInner *unk30;
 };
 
-void func_80386EE0(struct func_80386420_StructArg0 *arg0, struct func_80386EE0_StructOuter **arg1)
+void fxPoolType27Step(struct fxPoolType20Step_StructArg0 *arg0, struct fxPoolType27Step_StructOuter **arg1)
 {
   u16 temp_a2;
-  struct func_80386EE0_StructInner *temp_v0;
+  struct fxPoolType27Step_StructInner *temp_v0;
   temp_a2 = arg0->unk3C;
   arg0->unk3C = (u16) (temp_a2 + 1);
   temp_v0 = (*arg1)->unk30;
@@ -2907,12 +2907,12 @@ void func_80386EE0(struct func_80386420_StructArg0 *arg0, struct func_80386EE0_S
     }
   }
 }
-#undef func_80386420_StructArg0
-#undef func_80386EE0_StructInner
-#undef func_80386EE0_StructOuter
+#undef fxPoolType20Step_StructArg0
+#undef fxPoolType27Step_StructInner
+#undef fxPoolType27Step_StructOuter
 
 
-void func_80386FD4(s32 arg0, s32 arg1) {
+void fxPoolType28Step(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -2925,35 +2925,35 @@ extern f32 D_80389D6C;
 extern f64 D_80389D70;
 extern f64 D_80389D78;
 
-typedef struct func_80386FE0_Struct30 {
+typedef struct fxPoolType29Step_Struct30 {
     u8 pad0[0x18];
     f32 f18;
     f32 f1C;
     f32 f20;
     u8 pad24[0x27];
     u8 b4B;
-} func_80386FE0_Struct30;
+} fxPoolType29Step_Struct30;
 
-typedef struct func_80386FE0_Struct0 {
+typedef struct fxPoolType29Step_Struct0 {
     u8 pad0[0x30];
-    func_80386FE0_Struct30 *p30;
-} func_80386FE0_Struct0;
+    fxPoolType29Step_Struct30 *p30;
+} fxPoolType29Step_Struct0;
 
-typedef struct func_80386FE0_Struct1 {
-    func_80386FE0_Struct0 *a;
-    func_80386FE0_Struct0 *b;
-} func_80386FE0_Struct1;
+typedef struct fxPoolType29Step_Struct1 {
+    fxPoolType29Step_Struct0 *a;
+    fxPoolType29Step_Struct0 *b;
+} fxPoolType29Step_Struct1;
 
-typedef struct func_80386FE0_StructA {
+typedef struct fxPoolType29Step_StructA {
     u8 pad0[0x3C];
     u16 u3C;
     u8 pad3E[0x56];
     f32 f94;
     f32 f98;
     f32 f9C;
-} func_80386FE0_StructA;
+} fxPoolType29Step_StructA;
 
-void func_80386FE0(func_80386FE0_StructA *arg0, func_80386FE0_Struct1 *arg1)
+void fxPoolType29Step(fxPoolType29Step_StructA *arg0, fxPoolType29Step_Struct1 *arg1)
 {
   s32 t = arg0->u3C;
   s32 i;
@@ -3000,27 +3000,27 @@ extern f32 D_80389D90;
 extern f64 D_80389D98;
 extern f64 D_80389DA0;
 
-typedef struct func_80387230_Struct {
+typedef struct fxPoolType30Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80387230_Struct;
+} fxPoolType30Step_Struct;
 
-#define func_80387230_Struct func_80387230_Struct__func_80387230
+#define fxPoolType30Step_Struct fxPoolType30Step_Struct__fxPoolType30Step
 
-typedef struct func_80387230_Struct {
+typedef struct fxPoolType30Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x94 - 0x3E];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
-} func_80387230_Struct;
+} fxPoolType30Step_Struct;
 
-void func_80387230(func_80387230_Struct *arg0, s32 arg1) {
+void fxPoolType30Step(fxPoolType30Step_Struct *arg0, s32 arg1) {
     s32 sp84;
     s32 range;
     s32 half;
@@ -3040,10 +3040,10 @@ void func_80387230(func_80387230_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_80387230_Struct
+#undef fxPoolType30Step_Struct
 
 
-struct func_8038755C_Struct {
+struct fxPoolType31Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -3052,9 +3052,9 @@ struct func_8038755C_Struct {
     f32 unk9C;
 };
 
-#define func_8038755C_Struct func_8038755C_Struct__func_8038755C
+#define fxPoolType31Step_Struct fxPoolType31Step_Struct__fxPoolType31Step
 
-struct func_8038755C_Struct {
+struct fxPoolType31Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -3062,7 +3062,7 @@ struct func_8038755C_Struct {
     f32 unk98;
     f32 unk9C;
 };
-void func_8038755C(struct func_8038755C_Struct *arg0, s32 arg1) {
+void fxPoolType31Step(struct fxPoolType31Step_Struct *arg0, s32 arg1) {
     s32 timer;
     s16 j;
     s32 i;
@@ -3081,10 +3081,10 @@ void func_8038755C(struct func_8038755C_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_8038755C_Struct
+#undef fxPoolType31Step_Struct
 
 
-struct func_80387764_In {
+struct fxPoolType32Step_In {
     u8 pad0[0x18];
     f32 unk18;
     u8 pad1[4];
@@ -3092,13 +3092,13 @@ struct func_80387764_In {
     u8 pad2[0x27];
     u8 unk4B;
 };
-struct func_80387764_Out {
+struct fxPoolType32Step_Out {
     u8 pad0[0x30];
-    struct func_80387764_In *unk30;
+    struct fxPoolType32Step_In *unk30;
 };
 extern f64 D_80389DB8;
 
-void func_80387764(s32 arg0, struct func_80387764_Out **arg1) {
+void fxPoolType32Step(s32 arg0, struct fxPoolType32Step_Out **arg1) {
     f64 k = (0.005);
 
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk18 + k;
@@ -3112,7 +3112,7 @@ void func_80387764(s32 arg0, struct func_80387764_Out **arg1) {
 extern f32 D_80389DC0;
 extern f32 D_80389DC4;
 extern f32 D_80389DC8;
-struct func_803877F0_Struct {
+struct fxPoolType33Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -3121,9 +3121,9 @@ struct func_803877F0_Struct {
     f32 unk9C;
 };
 
-#define func_803877F0_Struct func_803877F0_Struct__func_803877F0
+#define fxPoolType33Step_Struct fxPoolType33Step_Struct__fxPoolType33Step
 
-struct func_803877F0_Struct {
+struct fxPoolType33Step_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x54];
@@ -3132,7 +3132,7 @@ struct func_803877F0_Struct {
     f32 unk9C;
 };
 
-void func_803877F0(struct func_803877F0_Struct *arg0, s32 arg1)
+void fxPoolType33Step(struct fxPoolType33Step_Struct *arg0, s32 arg1)
 {
   u32 i;
   s32 x;
@@ -3153,10 +3153,10 @@ void func_803877F0(struct func_803877F0_Struct *arg0, s32 arg1)
     gobjDestroy(arg0);
   }
 }
-#undef func_803877F0_Struct
+#undef fxPoolType33Step_Struct
 
 
-#undef func_80380F94
+#undef fxPoolSpawn
 
 
 
@@ -3537,49 +3537,49 @@ const u8 D_80389A24[0xA4] =
     "\245\250\245\352\245\242\243\265\241\274\243\261\243\260\244\316\262\320\244\316\266\314\n\000"
     "\275\351\264\374\262\275\275\252\316\273\n\000"
     "\265\360\302\347\264\306\273\353\245\355\245\334\245\303\245\310\245\267\245\347\245\303\245\310\273\376\312\374\275\320\316\330\245\273\245\303\245\310\n";
-/* hh-owned-pool func_80381084 80389AC8 80389AD0 */
-/* hh-owned-pool func_80381204 80389AD0 80389AD4 */
-/* hh-owned-pool func_803813A8 80389AD8 80389AE8 */
-/* hh-owned-pool func_80381568 80389AE8 80389AEC */
-/* hh-owned-pool func_803816EC 80389AEC 80389AF0 */
-/* hh-owned-pool func_803818A4 80389AF0 80389AF4 */
-/* hh-owned-pool func_80381A7C 80389AF4 80389AFC */
-/* hh-owned-pool func_80381C08 80389AFC 80389B04 */
-/* hh-owned-pool func_80381D78 80389B04 80389B08 */
-/* hh-owned-pool func_80381F30 80389B08 80389B18 */
-/* hh-owned-pool func_803820EC 80389B18 80389B1C */
-/* hh-owned-pool func_80382280 80389B1C 80389B20 */
-/* hh-owned-pool func_80382410 80389B20 80389B24 */
-/* hh-owned-pool func_8038259C 80389B24 80389B28 */
-/* hh-owned-pool func_80382724 80389B28 80389B2C */
-/* hh-owned-pool func_803828BC 80389B2C 80389B34 */
-/* hh-owned-pool func_80382B80 80389B34 80389B3C */
-/* hh-owned-pool func_80382CF8 80389B3C 80389B50 */
-/* hh-owned-pool func_80383098 80389B50 80389B58 */
-/* hh-owned-pool func_803831D0 80389B58 80389B74 */
-/* hh-owned-pool func_80383490 80389B78 80389B80 */
-/* hh-owned-pool func_80383530 80389B80 80389B8C */
-/* hh-owned-pool func_80383C6C 80389B90 80389BC0 */
-/* hh-owned-pool func_803840D0 80389BC0 80389BD0 */
-/* hh-owned-pool func_803841EC 80389BD0 80389BE8 */
-/* hh-owned-pool func_80384518 80389BE8 80389BF8 */
-/* hh-owned-pool func_803846EC 80389BF8 80389C00 */
-/* hh-owned-pool func_8038480C 80389C00 80389C18 */
-/* hh-owned-pool func_80384AEC 80389C18 80389C38 */
-/* hh-owned-pool func_80384E5C 80389C38 80389C58 */
-/* hh-owned-pool func_80385114 80389C58 80389C70 */
-/* hh-owned-pool func_80385584 80389C70 80389C88 */
-/* hh-owned-pool func_80385918 80389C88 80389CA8 */
-/* hh-owned-pool func_80385D08 80389CA8 80389CC8 */
-/* hh-owned-pool func_80386094 80389CC8 80389CE8 */
-/* hh-owned-pool func_80386420 80389CE8 80389CF0 */
-/* hh-owned-pool func_803864D8 80389CF0 80389D00 */
-/* hh-owned-pool func_803865D4 80389D00 80389D30 */
-/* hh-owned-pool func_80386968 80389D30 80389D48 */
-/* hh-owned-pool func_80386DFC 80389D48 80389D58 */
-/* hh-owned-pool func_80386EE0 80389D58 80389D68 */
-/* hh-owned-pool func_80386FE0 80389D68 80389D80 */
-/* hh-owned-pool func_80387230 80389D80 80389DA8 */
-/* hh-owned-pool func_8038755C 80389DA8 80389DB4 */
-/* hh-owned-pool func_80387764 80389DB8 80389DC0 */
-/* hh-owned-pool func_803877F0 80389DC0 80389DCC */
+/* hh-owned-pool fxPoolType3Init 80389AC8 80389AD0 */
+/* hh-owned-pool fxPoolType5Init 80389AD0 80389AD4 */
+/* hh-owned-pool fxPoolType6Init 80389AD8 80389AE8 */
+/* hh-owned-pool fxPoolType8Init 80389AE8 80389AEC */
+/* hh-owned-pool fxPoolType9Init 80389AEC 80389AF0 */
+/* hh-owned-pool fxPoolType10Init 80389AF0 80389AF4 */
+/* hh-owned-pool fxPoolType11Init 80389AF4 80389AFC */
+/* hh-owned-pool fxPoolType20Init 80389AFC 80389B04 */
+/* hh-owned-pool fxPoolType21Init 80389B04 80389B08 */
+/* hh-owned-pool fxPoolType22Init 80389B08 80389B18 */
+/* hh-owned-pool fxPoolType24Init 80389B18 80389B1C */
+/* hh-owned-pool fxPoolType25Init 80389B1C 80389B20 */
+/* hh-owned-pool fxPoolType26Init 80389B20 80389B24 */
+/* hh-owned-pool fxPoolType27Init 80389B24 80389B28 */
+/* hh-owned-pool fxPoolType28Init 80389B28 80389B2C */
+/* hh-owned-pool fxPoolType29Init 80389B2C 80389B34 */
+/* hh-owned-pool fxPoolType32Init 80389B34 80389B3C */
+/* hh-owned-pool fxPoolType0Step 80389B3C 80389B50 */
+/* hh-owned-pool fxPoolType1Step 80389B50 80389B58 */
+/* hh-owned-pool fxPoolType2Step 80389B58 80389B74 */
+/* hh-owned-pool fxPoolType3Step 80389B78 80389B80 */
+/* hh-owned-pool fxPoolType4Step 80389B80 80389B8C */
+/* hh-owned-pool fxPoolType7Step 80389B90 80389BC0 */
+/* hh-owned-pool fxPoolType8Step 80389BC0 80389BD0 */
+/* hh-owned-pool fxPoolType9Step 80389BD0 80389BE8 */
+/* hh-owned-pool fxPoolType10Step 80389BE8 80389BF8 */
+/* hh-owned-pool fxPoolType11Step 80389BF8 80389C00 */
+/* hh-owned-pool fxPoolType12Step 80389C00 80389C18 */
+/* hh-owned-pool fxPoolType13Step 80389C18 80389C38 */
+/* hh-owned-pool fxPoolType14Step 80389C38 80389C58 */
+/* hh-owned-pool fxPoolType15Step 80389C58 80389C70 */
+/* hh-owned-pool fxPoolType16Step 80389C70 80389C88 */
+/* hh-owned-pool fxPoolType17Step 80389C88 80389CA8 */
+/* hh-owned-pool fxPoolType18Step 80389CA8 80389CC8 */
+/* hh-owned-pool fxPoolType19Step 80389CC8 80389CE8 */
+/* hh-owned-pool fxPoolType20Step 80389CE8 80389CF0 */
+/* hh-owned-pool fxPoolType21Step 80389CF0 80389D00 */
+/* hh-owned-pool fxPoolType22Step 80389D00 80389D30 */
+/* hh-owned-pool fxPoolType23Step 80389D30 80389D48 */
+/* hh-owned-pool fxPoolType26Step 80389D48 80389D58 */
+/* hh-owned-pool fxPoolType27Step 80389D58 80389D68 */
+/* hh-owned-pool fxPoolType29Step 80389D68 80389D80 */
+/* hh-owned-pool fxPoolType30Step 80389D80 80389DA8 */
+/* hh-owned-pool fxPoolType31Step 80389DA8 80389DB4 */
+/* hh-owned-pool fxPoolType32Step 80389DB8 80389DC0 */
+/* hh-owned-pool fxPoolType33Step 80389DC0 80389DCC */

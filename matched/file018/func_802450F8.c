@@ -17,7 +17,7 @@ typedef struct func_802450F8_Struct {
 extern s32 func_80126CC0(void *, void (*)());
 extern void func_8001F74C();
 extern s32 func_8013B570(void *, s32, s32, s32, void (*)());
-extern void func_802451EC();
+extern void obj114BlendMotion();
 extern void func_802488D0();
 extern u8 D_801BBC0D;
 extern u32 D_8025C708;
@@ -31,7 +31,7 @@ void func_802450F8(func_802450F8_Struct *arg0, s32 arg1) {
         D_8025C708 = 0;
         func_8001F74C(arg0);
         arg0->unk2C |= 0x80;
-        func_8013B570(arg0, 0xF8, 2, 4, func_802451EC);
+        func_8013B570(arg0, 0xF8, 2, 4, obj114BlendMotion);
         temp_v1 = arg0->unk5C;
         temp_v1->unkE |= 0x8000;
         temp_v1->unk78 = 1;

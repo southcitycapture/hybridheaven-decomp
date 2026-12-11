@@ -7,9 +7,9 @@ extern u8 D_80000000[];
 extern void func_8012E584();
 extern void func_8012E654();
 extern void func_802408F0();
-extern void func_802460DC();
-extern void func_802461B8();
-extern void func_802463F0();
+extern void obj165SkipWaitStart();
+extern void obj165SpriteLoopInit();
+extern void obj165SpriteOnceInit();
 
 u32 D_802467C0[0x5] = {
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
@@ -17,17 +17,17 @@ u32 D_802467C0[0x5] = {
 };
 
 u32 D_802467D4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802460DC,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SkipWaitStart,
     (u32)func_8012E654,
 };
 
 u32 D_802467E8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802461B8,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SpriteOnceInit,
     (u32)func_8012E654,
 };
 
 u32 D_802467FC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802463F0,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj165SpriteLoopInit,
     (u32)func_8012E654,
 };
 

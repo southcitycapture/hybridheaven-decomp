@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_801C10D8(s32, s32);
-extern u32 func_801C1134(s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern u32 demoFrameTimerGet(s32, s32);
 extern s32 D_801E8E98;
 typedef struct demo08Cut0Task4Thread2Act22Wait_StructLeaf {
     u8 pad[4];
@@ -26,11 +26,11 @@ s32 demo08Cut0Task4Thread2Act22Wait(s32 arg0, s32 arg1) {
     f32 temp_fv0;
 
     if (demoTimeElapsed(0xC042C0) != 0) {
-        func_801C10D8(4, 2);
+        demoFrameTimerStop(4, 2);
         D_801E8E98 = 0;
         return 0x17;
     }
-    temp_fv0 = (f32) func_801C1134(4, 2) / 138.0f;
+    temp_fv0 = (f32) demoFrameTimerGet(4, 2) / 138.0f;
     ((demo08Cut0Task4Thread2Act22Wait_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk4 = (-6.5999985f) * temp_fv0 + -56.0f;
     ((demo08Cut0Task4Thread2Act22Wait_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (5.799988f) * temp_fv0 + (298.7f);
     return 0x16;

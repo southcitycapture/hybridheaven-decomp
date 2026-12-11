@@ -155,9 +155,9 @@ def main():
     rows = inventory(json.loads(Path('build/progress/report.json').read_text()),
                      load('queue/walls.jsonl'), load(args.walls), S.link_blocked())
     # The compressed-slot rejection is audited alongside the symbol walls.
-    missing_cab = 'func_801CCAB0' not in S.defined_functions(Path('src/file025/801CC210.c').read_text())
-    if missing_cab and (not args.seg or 'file025' in args.seg) and not any(r['seg'] == 'file025' and r['func'] == 'func_801CCAB0' for r in rows):
-        key = 'file025', 'func_801CCAB0'
+    missing_cab = 'demoBlinkReset' not in S.defined_functions(Path('src/file025/801CC210.c').read_text())
+    if missing_cab and (not args.seg or 'file025' in args.seg) and not any(r['seg'] == 'file025' and r['func'] == 'demoBlinkReset' for r in rows):
+        key = 'file025', 'demoBlinkReset'
         sources = W.attempt_index([dict(seg=key[0], func=key[1])])[key]
         row = W.check_row((dict(seg=key[0], func=key[1]), sources))
         rows.append(dict(row, fresh_class=row['class']))

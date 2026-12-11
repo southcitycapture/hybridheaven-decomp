@@ -20,7 +20,7 @@ extern s32 func_801FD68C(void *);
 extern f32 func_801FD780(u8);
 extern s32 func_801FDB3C(s32);
 void func_802467B0(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
-extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 typedef struct func_802432CC_StructInner {
     u8 pad0[4];
@@ -219,7 +219,7 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
             arg0->state = 15;
             arg0->timer = 0;
             func_8015122C(actor, D_80249A04, 10);
-            func_80380F94(arg0->x + 20.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 25);
+            fxPoolSpawn(arg0->x + 20.0f, arg0->y + 15.0f, arg0->z, 0.0f, 0.0f, 0.0f, 25);
             SOUND(0x17F);
             break;
         }
@@ -281,12 +281,12 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
         case 37:
             POINT(12);
             func_801FD168(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
-            func_80380F94(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 29);
+            fxPoolSpawn(pos.x + 5.0f, pos.y, pos.z + 3.0f, 0.0f, 0.0f, 0.0f, 29);
             break;
         case 57:
             POINT(9);
             func_801FD168(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 12, 0, 0);
-            func_80380F94(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 29);
+            fxPoolSpawn(pos.x + 5.0f, pos.y, pos.z - 3.0f, 0.0f, 0.0f, 0.0f, 29);
             break;
         case 75:
             arg0->state = 14;
@@ -376,7 +376,7 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     hit = func_801FD68C(arg0);
     if (hit && arg0->state != 7 && arg0->state != 8) {
         sndPlay(0x3A9);
-        func_80380F94(*(f32 *)(hit + 0x90), *(f32 *)(hit + 0x94), *(f32 *)(hit + 0x98), 0.0f, 0.0f, 0.0f, 17);
+        fxPoolSpawn(*(f32 *)(hit + 0x90), *(f32 *)(hit + 0x94), *(f32 *)(hit + 0x98), 0.0f, 0.0f, 0.0f, 17);
         if (--arg0->health == 0) {
             arg0->state = 7;
             arg0->timer = 0;

@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern const u8 D_80258ED0[];
-struct func_8024A434_Sub {
+struct obj060WaitPlayer_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024A434_StructBBF0 {
+struct obj060WaitPlayer_StructBBF0 {
     u8 pad[0xDC];
-    struct func_8024A434_Sub *unkDC;
+    struct obj060WaitPlayer_Sub *unkDC;
 };
-extern struct func_8024A434_StructBBF0 D_801BBBF0;
+extern struct obj060WaitPlayer_StructBBF0 D_801BBBF0;
 #define G(o) (*(f32 *)((u8 *)&D_801BBBF0 + (o)))
 #define P(T, o) (*(T *)((u8 *)arg0 + (o)))
 extern void gobjSetMidProc(void *, void *);
@@ -19,7 +19,7 @@ extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 func_80133A24(s32);
 extern s32 func_801518D4(u8, u8, s32);
-extern u8 func_80248F7C[];
+extern u8 obj049PlayerActs[];
 void func_80248E18(void *arg0, s32 arg1) {
     s32 t;
 
@@ -39,7 +39,7 @@ void func_80248E18(void *arg0, s32 arg1) {
                 P(f32, 0x98) = 4.0f;
                 sndPlay(0x1BC);
                 func_801518D4(0, 6, 0xF);
-                gobjSetMidProc(arg0, (void *)func_80248F7C);
+                gobjSetMidProc(arg0, (void *)obj049PlayerActs);
             }
         }
     }

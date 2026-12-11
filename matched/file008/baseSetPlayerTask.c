@@ -16,7 +16,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
 } T_bootSoundInit_a0;
 typedef struct T_cam_fix_init1_a0 { /* size >= 0xB4; compacted: the 1 of 45 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801FA248_a0 *unk24; /* 23 uses */
+    /* 0x024 */ struct T_dobjListFadeAlpha_a0 *unk24; /* 23 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_cam_fix_init1_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
@@ -32,7 +32,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields
     /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
     /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ struct T_cam_fix_init1_a0 *unkE4; /* 10 uses */
-    /* 0x0E8 */ struct T_func_801FA248_a0 *unkE8; /* 1116 uses */
+    /* 0x0E8 */ struct T_dobjListFadeAlpha_a0 *unkE8; /* 1116 uses */
     /* 0x0EC */ u8 padEC[0x7C];
     /* 0x168 */ u16 unk168; /* 6 uses */
     /* 0x16A */ u8 pad16A[0x10];

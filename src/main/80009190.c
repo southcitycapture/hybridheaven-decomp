@@ -1,14 +1,14 @@
 #include "common.h"
 
 
-void func_80009190(u8 *arg0, s32 arg1) {
+void dobjTextLineInit(u8 *arg0, s32 arg1) {
     arg0[0x22] = 0;
 }
 
 
-typedef struct func_8000919C_Entry { u8 unk0, unk1, unk2, unk3, unk4, unk5, unk6, unk7; } func_8000919C_Entry;
-typedef struct func_8000919C_State { u8 unk0, unk1, unk2, unk3; u16 unk4, unk6, unk8; } func_8000919C_State;
-typedef struct func_8000919C_Data {
+typedef struct dobjTextLineDraw_Entry { u8 unk0, unk1, unk2, unk3, unk4, unk5, unk6, unk7; } dobjTextLineDraw_Entry;
+typedef struct dobjTextLineDraw_State { u8 unk0, unk1, unk2, unk3; u16 unk4, unk6, unk8; } dobjTextLineDraw_State;
+typedef struct dobjTextLineDraw_Data {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -19,32 +19,32 @@ typedef struct func_8000919C_Data {
     u8 unkB;
     u32 *unkC;
     u8 *unk10;
-    func_8000919C_State *unk14;
-    func_8000919C_Entry *unk18;
-} func_8000919C_Data;
-typedef struct func_8000919C_Arg { u8 pad[0x22]; u8 unk22; u8 pad2[9]; func_8000919C_Data *unk2C; } func_8000919C_Arg;
-typedef struct func_8000919C_Gfx { u32 w0, w1; } func_8000919C_Gfx;
-typedef struct func_8000919C_Masks { u32 v[2]; } func_8000919C_Masks;
-typedef struct func_8000919C_Global { u8 pad[0x9C]; s16 unk9C; } func_8000919C_Global;
-extern func_8000919C_Masks D_80043570;
-extern func_8000919C_State D_80043578;
-extern func_8000919C_Entry D_80043584;
-extern func_8000919C_Global D_800892B0;
-extern func_8000919C_Gfx *D_8008D5BC;
+    dobjTextLineDraw_State *unk14;
+    dobjTextLineDraw_Entry *unk18;
+} dobjTextLineDraw_Data;
+typedef struct dobjTextLineDraw_Arg { u8 pad[0x22]; u8 unk22; u8 pad2[9]; dobjTextLineDraw_Data *unk2C; } dobjTextLineDraw_Arg;
+typedef struct dobjTextLineDraw_Gfx { u32 w0, w1; } dobjTextLineDraw_Gfx;
+typedef struct dobjTextLineDraw_Masks { u32 v[2]; } dobjTextLineDraw_Masks;
+typedef struct dobjTextLineDraw_Global { u8 pad[0x9C]; s16 unk9C; } dobjTextLineDraw_Global;
+extern dobjTextLineDraw_Masks D_80043570;
+extern dobjTextLineDraw_State D_80043578;
+extern dobjTextLineDraw_Entry D_80043584;
+extern dobjTextLineDraw_Global D_800892B0;
+extern dobjTextLineDraw_Gfx *D_8008D5BC;
 extern u16 D_80162DF8[];
 extern s16 D_801BBF40;
 extern s32 mainIsHiRes(void);
 
 #define GP D_8008D5BC
-#define G1(a, b) { func_8000919C_Gfx *_g = (func_8000919C_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define G1(a, b) { dobjTextLineDraw_Gfx *_g = (dobjTextLineDraw_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define LOADBLOCK(img) { G1(0xFD500000, img); G1(0xF5500000, 0x07040100); G1(0xE6000000, 0); G1(0xF3000000, 0x073FF080); G1(0xE7000000, 0); G1(0xF5402000, 0x00040100); G1(0xF2000000, 0x003FC03C); }
 #define LOADTLUT(img) { G1(0xFD100000, img); G1(0xE8000000, 0); G1(0xF5000100, 0x07000000); G1(0xE6000000, 0); G1(0xF0000000, 0x0703C000); G1(0xE7000000, 0); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SHL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-#define SCISRECT(xl, yl, xh, yh, s, t, dsdx, dtdy) { { func_8000919C_Gfx *_g = (func_8000919C_Gfx *)(GP++); _g->w0 = (SHL(0xE4, 24, 8) | SHL(MAX((s16)(xh), 0), 12, 12) | SHL(MAX((s16)(yh), 0), 0, 12)); _g->w1 = (SHL(0, 24, 3) | SHL(MAX((s16)(xl), 0), 12, 12) | SHL(MAX((s16)(yl), 0), 0, 12)); } G1(0xE1000000, (SHL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | SHL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); G1(0xF1000000, (SHL((dsdx), 16, 16) | SHL((dtdy), 0, 16))); }
+#define SCISRECT(xl, yl, xh, yh, s, t, dsdx, dtdy) { { dobjTextLineDraw_Gfx *_g = (dobjTextLineDraw_Gfx *)(GP++); _g->w0 = (SHL(0xE4, 24, 8) | SHL(MAX((s16)(xh), 0), 12, 12) | SHL(MAX((s16)(yh), 0), 0, 12)); _g->w1 = (SHL(0, 24, 3) | SHL(MAX((s16)(xl), 0), 12, 12) | SHL(MAX((s16)(yl), 0), 0, 12)); } G1(0xE1000000, (SHL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | SHL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); G1(0xF1000000, (SHL((dsdx), 16, 16) | SHL((dtdy), 0, 16))); }
 
-void func_8000919C(func_8000919C_Arg *arg0) {
+void dobjTextLineDraw(dobjTextLineDraw_Arg *arg0) {
     u32 *clr;
     u32 *src;
     u8 skip;
@@ -55,16 +55,16 @@ void func_8000919C(func_8000919C_Arg *arg0) {
     s16 x1;
     s16 ofs;
     u8 *base;
-    func_8000919C_Entry *e;
+    dobjTextLineDraw_Entry *e;
     s32 m;
-    func_8000919C_State *state;
+    dobjTextLineDraw_State *state;
     s32 i;
     s32 j;
     s32 k;
     s32 layer;
-    func_8000919C_Masks masks;
-    func_8000919C_State resetState;
-    func_8000919C_Entry resetEntry;
+    dobjTextLineDraw_Masks masks;
+    dobjTextLineDraw_State resetState;
+    dobjTextLineDraw_Entry resetEntry;
 
     masks = D_80043570;
     resetState = D_80043578;
@@ -130,7 +130,7 @@ void func_8000919C(func_8000919C_Arg *arg0) {
         stop = 0;
         j = (s32)state;
         while (e->unk0 != 0xFF) {
-            m = ((func_8000919C_State *)j)->unk8;
+            m = ((dobjTextLineDraw_State *)j)->unk8;
             k = e->unk2 + m;
             if (e->unk2 != 0xFF) {
                 stop = 1;
@@ -258,7 +258,7 @@ extern u16 D_80043562[];
 
 
 
-u16 func_80009F8C(u16 arg0) {
+u16 fontEucToGlyph(u16 arg0) {
     u16 id;
     u16 result;
     u16 id2;
@@ -297,14 +297,14 @@ u16 func_80009F8C(u16 arg0) {
 }
 
 
-void func_8000A060(u8 *arg0, s32 arg1) {
+void dobjFontTextInit(u8 *arg0, s32 arg1) {
     arg0[0x22] = 0;
 }
 
-#define D_8008D5BC D_8008D5BC__func_8000A06C
-#define func_80009F8C func_80009F8C__func_8000A06C
-u16 func_80009F8C(u16 arg0);
-struct func_8000A780_Dst2 {
+#define D_8008D5BC D_8008D5BC__dobjFontTextDraw
+#define fontEucToGlyph fontEucToGlyph__dobjFontTextDraw
+u16 fontEucToGlyph(u16 arg0);
+struct dobjBoxInit_Dst2 {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -319,32 +319,32 @@ struct func_8000A780_Dst2 {
     u16 unkE;
     u16 unk10;
 };
-struct func_8000A780_Dst {
+struct dobjBoxInit_Dst {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x9];
-    struct func_8000A780_Dst2 *unk2C;
+    struct dobjBoxInit_Dst2 *unk2C;
 };
 
-typedef struct func_8000A06C_StructGfx { u32 unk0; u32 unk4; } func_8000A06C_StructGfx;
-extern func_8000A06C_StructGfx *D_8008D5BC;
+typedef struct dobjFontTextDraw_StructGfx { u32 unk0; u32 unk4; } dobjFontTextDraw_StructGfx;
+extern dobjFontTextDraw_StructGfx *D_8008D5BC;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define CMD(a,b) { func_8000A06C_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
+#define CMD(a,b) { dobjFontTextDraw_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SCIS_TEXTURE_RECTANGLE(pkt,xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
-{ func_8000A06C_StructGfx *_g = (pkt); \
+{ dobjFontTextDraw_StructGfx *_g = (pkt); \
   _g->unk0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); \
   _g->unk4 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); \
-  { func_8000A06C_StructGfx *_p = (pkt); _p->unk0 = 0xE1000000; \
+  { dobjFontTextDraw_StructGfx *_p = (pkt); _p->unk0 = 0xE1000000; \
     _p->unk4 = (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((dsdx) < 0) ? (MAX((((s16)(xl) * (dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((t) - (((yl) < 0) ? (((dtdy) < 0) ? (MAX((((s16)(yl) * (dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (dtdy)) >> 7), 0))) : 0)), 0, 16)); } \
-  { func_8000A06C_StructGfx *_p = (pkt); _p->unk0 = _SHIFTL(0xF1, 24, 8); _p->unk4 = (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16)); } }
-typedef struct func_8000A06C_StructData { s16 unk0; s16 unk2; u16 *unk4; } func_8000A06C_StructData;
+  { dobjFontTextDraw_StructGfx *_p = (pkt); _p->unk0 = _SHIFTL(0xF1, 24, 8); _p->unk4 = (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16)); } }
+typedef struct dobjFontTextDraw_StructData { s16 unk0; s16 unk2; u16 *unk4; } dobjFontTextDraw_StructData;
 extern u32 D_8004358C[];
 extern u32 D_800435B4[];
-#define DATA ((func_8000A06C_StructData *)arg0->unk2C)
+#define DATA ((dobjFontTextDraw_StructData *)arg0->unk2C)
 
-void func_8000A06C(struct func_8000A780_Dst *arg0) {
+void dobjFontTextDraw(struct dobjBoxInit_Dst *arg0) {
     u8 i;
     u8 j;
     s16 x, y;
@@ -407,7 +407,7 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
                     if (i != 0) {
                         x += 8;
                     } else {
-                        v = func_80009F8C(c);
+                        v = fontEucToGlyph(c);
                         if ((v & 0xC0) == (j << 6)) {
                             texS = ((s8)v & 0xF) * 256;
                             texT = ((s16)v & 0x30) * 16;
@@ -423,12 +423,12 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
     }
 }
 #undef D_8008D5BC
-#undef func_80009F8C
+#undef fontEucToGlyph
 
-#define func_8000A780_Dst func_8000A780_Dst__func_8000A780
-#define func_8000A780_Dst2 func_8000A780_Dst2__func_8000A780
+#define dobjBoxInit_Dst dobjBoxInit_Dst__dobjBoxInit
+#define dobjBoxInit_Dst2 dobjBoxInit_Dst2__dobjBoxInit
 
-struct func_8000A780_Dst2 {
+struct dobjBoxInit_Dst2 {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -444,14 +444,14 @@ struct func_8000A780_Dst2 {
     u16 unk10;
 };
 
-struct func_8000A780_Dst {
+struct dobjBoxInit_Dst {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x9];
-    struct func_8000A780_Dst2 *unk2C;
+    struct dobjBoxInit_Dst2 *unk2C;
 };
 
-struct func_8000A780_Src {
+struct dobjBoxInit_Src {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -467,7 +467,7 @@ struct func_8000A780_Src {
     u16 unk10;
 };
 
-void func_8000A780(struct func_8000A780_Dst *arg0, struct func_8000A780_Src *arg1) {
+void dobjBoxInit(struct dobjBoxInit_Dst *arg0, struct dobjBoxInit_Src *arg1) {
     arg0->unk22 = 1;
     arg0->unk2C->unk0 = arg1->unk0;
     arg0->unk2C->unk2 = arg1->unk2;
@@ -483,14 +483,14 @@ void func_8000A780(struct func_8000A780_Dst *arg0, struct func_8000A780_Src *arg
     arg0->unk2C->unkE = arg1->unkE;
     arg0->unk2C->unk10 = arg1->unk10;
 }
-#undef func_8000A780_Dst
-#undef func_8000A780_Dst2
+#undef dobjBoxInit_Dst
+#undef dobjBoxInit_Dst2
 
-#define D_8008D5BC D_8008D5BC__func_8000A828
-#define mainIsHiRes mainIsHiRes__func_8000A828
-#define func_8000A780_Dst func_8000A780_Dst__func_8000A828
-#define func_8000A780_Dst2 func_8000A780_Dst2__func_8000A828
-struct func_8000A780_Dst2 {
+#define D_8008D5BC D_8008D5BC__dobjBoxDraw
+#define mainIsHiRes mainIsHiRes__dobjBoxDraw
+#define dobjBoxInit_Dst dobjBoxInit_Dst__dobjBoxDraw
+#define dobjBoxInit_Dst2 dobjBoxInit_Dst2__dobjBoxDraw
+struct dobjBoxInit_Dst2 {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -505,28 +505,28 @@ struct func_8000A780_Dst2 {
     u16 unkE;
     u16 unk10;
 };
-struct func_8000A780_Dst {
+struct dobjBoxInit_Dst {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x9];
-    struct func_8000A780_Dst2 *unk2C;
+    struct dobjBoxInit_Dst2 *unk2C;
 };
 
 
-typedef struct func_8000A828_StructCmd { u32 unk0, unk4; } func_8000A828_StructCmd;
-extern func_8000A828_StructCmd *D_8008D5BC;
-extern s32 mainIsHiRes(struct func_8000A780_Dst *arg0);
+typedef struct dobjBoxDraw_StructCmd { u32 unk0, unk4; } dobjBoxDraw_StructCmd;
+extern dobjBoxDraw_StructCmd *D_8008D5BC;
+extern s32 mainIsHiRes(struct dobjBoxInit_Dst *arg0);
 
-#define BEGIN { func_8000A828_StructCmd *p = D_8008D5BC++;
+#define BEGIN { dobjBoxDraw_StructCmd *p = D_8008D5BC++;
 #define END }
 #define SYNC() BEGIN p->unk4 = 0; p->unk0 = 0xE7000000; END
 #define COLOR(a,b,c,d) BEGIN p->unk0 = 0xFA000000;  p->unk4 = ((arg0->unk2C->a & 0xFF) << 24) | ((arg0->unk2C->b & 0xFF) << 16) | ((arg0->unk2C->c & 0xFF) << 8) | (arg0->unk2C->d & 0xFF); END
 #define RECT(x,y,l,t) BEGIN  p->unk0 = (((x) & 0x3FF) << 14) | 0xF6000000 | (((y) & 0x3FF) * 4);  p->unk4 = (((l) & 0x3FF) << 14) | (((t) & 0x3FF) * 4); END
 
-void func_8000A828(struct func_8000A780_Dst *arg0) {
+void dobjBoxDraw(struct dobjBoxInit_Dst *arg0) {
     void *tp;
 #define t ((u16)(u32)tp)
-    struct func_8000A780_Dst2 *v;
+    struct dobjBoxInit_Dst2 *v;
 
     BEGIN p->unk0 = 0xE7000000; p->unk4 = 0; END
     BEGIN p->unk0 = 0xE3000A01; p->unk4 = 0; END
@@ -581,6 +581,6 @@ void func_8000A828(struct func_8000A780_Dst *arg0) {
 }
 #undef D_8008D5BC
 #undef mainIsHiRes
-#undef func_8000A780_Dst
-#undef func_8000A780_Dst2
+#undef dobjBoxInit_Dst
+#undef dobjBoxInit_Dst2
 

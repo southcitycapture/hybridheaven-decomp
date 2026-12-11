@@ -12,7 +12,7 @@ s32 demo02Cut4Task4Thread0Act2(s32 arg0, s32 arg1) {
         *(f32 *)(FUNC_801F7074_NEXT(FUNC_801F7074_CHAIN(), 0x2C) + 0x8) = 0.0f;
         *(f32 *)(FUNC_801F7074_NEXT(FUNC_801F7074_CHAIN(), 0x2C) + 0xC) = -1.0f;
         *(s16 *)(FUNC_801F7074_NEXT(FUNC_801F7074_CHAIN(), 0x2C) + 0x12) = 0x1871;
-        func_801CC470(0, 0x0320001A, 0, 1, 1.0f);
+        demoMotionSet(0, 0x0320001A, 0, 1, 1.0f);
         return 3;
     }
     return 2;

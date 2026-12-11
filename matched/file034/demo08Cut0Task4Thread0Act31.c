@@ -13,14 +13,14 @@ s32 demo08Cut0Task4Thread0Act31(s32 arg0, s32 arg1) {
     return 0x1F;
 
 case0:
-    if (func_801CE284() != 0) {
-        func_801CC4D8(0, 0x01B80019, 0, 0, 6.0f);
+    if (demoActor29MotionDone() != 0) {
+        demoMotionBlend(0, 0x01B80019, 0, 0, 6.0f);
         D_801E8D50 = 1;
     }
     goto ret1F;
 
 case1:
-    if (func_801CE274() != 0) {
+    if (demoActor29IsBlending() != 0) {
         goto ret1F;
     }
     return 0x20;

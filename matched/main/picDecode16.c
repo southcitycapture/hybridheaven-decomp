@@ -1,6 +1,6 @@
 #include "common.h"
 unsigned short func_80017014(int arg0);
-int func_80017384(int arg0, unsigned short arg1);
+int resSetFile(int arg0, unsigned short arg1);
 #define ZQ(a, b) a##_##b
 #define ZP(a, b) ZQ(a, b)
 extern s32 D_8008DFAC;
@@ -15,7 +15,7 @@ typedef struct picDecodeSkips_Struct {
 } picDecodeSkips_Struct;
 void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
 s32 picIsWritten(s32 arg0, s32 arg1);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern s32 heapFree();
 
 
@@ -47,7 +47,7 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
     pixels = arg2->unk0 * arg2->unk4;
     half = pixels / 8;
     bytes = (half + 7) & ~7;
-    buf = (s32)func_80016BA0(bytes, &allocated);
+    buf = (s32)picScratchAlloc(bytes, &allocated);
     D_8008DFB4 = buf;
     picDecodeSkips((void *)arg2);
     for (i = 0; i < pixels; i++) {

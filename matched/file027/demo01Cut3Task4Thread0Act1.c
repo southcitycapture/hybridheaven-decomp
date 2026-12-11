@@ -1,16 +1,16 @@
 #include "common.h"
 
-extern void func_801CFD28();
-extern void func_801CFD34();
+extern void demoActor11CSetChild();
+extern void demoActor11CSetChildVisible();
 extern void *gobjCreateChild(void *, s32 *);
-void func_801D2094();
-void func_801D20A0();
-void func_801D2704();
-void func_801D2710();
-void func_801D048C();
-void func_801D03E0();
-void func_801D03EC();
-extern void func_801CC530();
+void demo01Actor31SetPropEnabled();
+void demo01Actor31SetPropVisible();
+void demo01Actor32SetPropEnabled();
+void demo01Actor32SetPropVisible();
+void demoActor57ASetPartSwap();
+void demoActor57ASetChild();
+void demoActor57ASetChildVisible();
+extern void demoActorsStart();
 
 extern u8 func_801DAAF0[];
 extern u8 func_801DAE70[];
@@ -19,19 +19,19 @@ extern u8 D_801DB184[];
 extern u8 D_801DB244[];
 
 s32 demo01Cut3Task4Thread0Act1(s32 arg0, s32 arg1) {
-    func_801CFD28(0);
-    func_801CFD34(0);
+    demoActor11CSetChild(0);
+    demoActor11CSetChildVisible(0);
     gobjCreateChild(*(s32 *)(func_801DAAF0 + 0x24), func_801DAE70 + 0x48);
-    func_801D2094(0);
-    func_801D20A0(0);
+    demo01Actor31SetPropEnabled(0);
+    demo01Actor31SetPropVisible(0);
     gobjCreateChild(*(s32 *)(*(s32 *)(func_801DAAF0 + 0x24) + 8), D_801DB184);
-    func_801D2704(0);
-    func_801D2710(0);
+    demo01Actor32SetPropEnabled(0);
+    demo01Actor32SetPropVisible(0);
     gobjCreateChild(*(s32 *)(*(s32 *)(*(s32 *)(func_801DAAF0 + 0x24) + 8) + 8), D_801DB244);
-    func_801D048C(0);
-    func_801D03E0(0);
-    func_801D03EC(0);
+    demoActor57ASetPartSwap(0);
+    demoActor57ASetChild(0);
+    demoActor57ASetChildVisible(0);
     gobjCreateChild(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)(func_801DAAF0 + 0x24) + 8) + 8) + 8), func_801DAEE8 + 0x1C);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }

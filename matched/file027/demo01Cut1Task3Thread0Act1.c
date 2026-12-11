@@ -41,7 +41,7 @@ typedef struct demo01Cut1Task3Thread0Act1_Struct3 {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_801C2FE0(demo01Cut0Task3Thread0Act10_Struct2 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32);
+extern void demo01Sprite732Create(demo01Cut0Task3Thread0Act10_Struct2 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32);
 s32 demo01Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
     s32 j;
@@ -107,9 +107,9 @@ s32 demo01Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
         OBJ(j + 6)->unkC = 0.0f;
         OBJ(j + 6)->unk12 = 0;
     }
-    func_801C2FE0(D_8038D8D0->unk0, 10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    func_801C2FE0(D_8038D8D0->unk0, 10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    func_801C2FE0(D_8038D8D0->unk0, -10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    func_801C2FE0(D_8038D8D0->unk0, -10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
+    demo01Sprite732Create(D_8038D8D0->unk0, 10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
+    demo01Sprite732Create(D_8038D8D0->unk0, 10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
+    demo01Sprite732Create(D_8038D8D0->unk0, -10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
+    demo01Sprite732Create(D_8038D8D0->unk0, -10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
     return 2;
 }

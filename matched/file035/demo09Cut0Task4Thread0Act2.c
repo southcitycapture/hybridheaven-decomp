@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_801CE3C4(s32);
-extern void func_801CE3D0(s32 arg0);
+extern void demoActor29SetTalkAlt(s32);
+extern void demoActor29TalkAnim(s32 arg0);
 extern struct demo09Cut0Task4Thread1Act1_Struct1 *D_801DAB14;
 
 typedef struct demo09Cut0Task4Thread0Act2_StructD {
@@ -40,9 +40,9 @@ s32 demo09Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         ((demo09Cut0Task4Thread0Act2_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk8 = (-4.099999904632568f);
         ((demo09Cut0Task4Thread0Act2_StructA *) D_801DAB14)->unk8->unk24->unk2C->unkC = (-7.699999809265137f);
         ((demo09Cut0Task4Thread0Act2_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x03480054, 0, 1, 1.0f);
-        func_801CE3C4(1);
-        func_801CE3D0(1);
+        demoMotionSet(0, 0x03480054, 0, 1, 1.0f);
+        demoActor29SetTalkAlt(1);
+        demoActor29TalkAnim(1);
         return 3;
     }
     return 2;

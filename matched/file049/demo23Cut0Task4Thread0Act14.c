@@ -29,16 +29,16 @@ extern f32 D_801E770C;
 s32 demo23Cut0Task4Thread0Act14(s32 arg0, s32 arg1) {
     f32 t;
 
-    if (func_801C1088(4, 0, 0xF) != 0) {
-        func_801C10D8(4, 0);
+    if (demoFrameTimerElapsed(4, 0, 0xF) != 0) {
+        demoFrameTimerStop(4, 0);
         return 0xF;
     }
-    t = (f32)(u32)func_801C1134(4, 0) / 15.0f;
+    t = (f32)(u32)demoFrameTimerGet(4, 0) / 15.0f;
     ROOT->unk8->unk24->unk2C->unk4 = 0.600000024f * t + -2.5f;
     ROOT->unk8->unk24->unk2C->unkC = 4.19999695f * t + 92.8000031f;
-    if (func_801CE2D0(0x01B8001B, 0x18) != 0 || func_801CE2D0(0x01B8001B, 0x3C) != 0) {
+    if (demoActor29IsMotion(0x01B8001B, 0x18) != 0 || demoActor29IsMotion(0x01B8001B, 0x3C) != 0) {
         demo23Cut0Task4Thread0Act14_StructC *c = ROOT->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, 1.20000005f, 1.0f);
+        demoSoundPlayAt(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, 1.20000005f, 1.0f);
     }
     return 0xE;
 }

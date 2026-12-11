@@ -6,13 +6,13 @@ extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-typedef struct func_801E74DC_Sub {
+typedef struct playerMoveJog_Sub {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
-} func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+} playerMoveJog_Sub;
+extern void func_8013A28C(s32, playerMoveJog_Sub);
 void func_801E4F60(u16 arg0);
 typedef struct func_801E5010_Anim {
     u32 unk0;
@@ -85,7 +85,7 @@ typedef union func_801ED2D4_StructAnim {
         u16 unk6;
         f32 unk8;
     } f;
-    func_801E74DC_Sub all;
+    playerMoveJog_Sub all;
 } func_801ED2D4_StructAnim;
 typedef struct func_801ED2D4_StructArg {
     u8 pad[0x18];

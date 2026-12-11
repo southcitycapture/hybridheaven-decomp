@@ -19,7 +19,7 @@ void func_8001F820(void) {
 #define __amMain __amMain__amCreateAudioMgr
 #define __amDmaNew __amDmaNew__amCreateAudioMgr
 #define __amDmaNew_Struct __amDmaNew_Struct__amCreateAudioMgr
-#define func_800268C0 func_800268C0__amCreateAudioMgr
+#define alLink alLink__amCreateAudioMgr
 #define alInit alInit__amCreateAudioMgr
 #define func_80028260 func_80028260__amCreateAudioMgr
 #define osCreateMesgQueue osCreateMesgQueue__amCreateAudioMgr
@@ -36,7 +36,7 @@ extern struct __amDmaNew_Struct dmaState;
 extern u32 D_8009633C;
 extern u8 audDMAMessageQ[];
 void *__amDmaNew(void **arg0);
-extern void func_800268C0(void *a0, void *a1);
+extern void alLink(void *a0, void *a1);
 
 
 /* GGA (CC0) audio manager types (src/audio.c, include/audio.h); libultra's are opaque here */
@@ -114,7 +114,7 @@ void amCreateAudioMgr(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
     dmaBuffs[0].prev = NULL;
     dmaBuffs[0].next = NULL;
     for (i = 0; i < 39 - 1; i++) {
-        func_800268C0(&dmaBuffs[i + 1], &dmaBuffs[i]);
+        alLink(&dmaBuffs[i + 1], &dmaBuffs[i]);
         dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);
     }
     dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);
@@ -146,7 +146,7 @@ void amCreateAudioMgr(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
 #undef __amMain
 #undef __amDmaNew
 #undef __amDmaNew_Struct
-#undef func_800268C0
+#undef alLink
 #undef alInit
 #undef func_80028260
 #undef osCreateMesgQueue
@@ -165,7 +165,7 @@ void amCreateAudioMgr(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
 #define mainSchedAddClient mainSchedAddClient____amMain
 #define __amHandleFrameMsg __amHandleFrameMsg____amMain
 #define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain
-#define func_8001FEBC func_8001FEBC____amMain
+#define __amHandleDoneMsg __amHandleDoneMsg____amMain
 #define osRecvMesg osRecvMesg____amMain
 #define alClose alClose____amMain
 extern u32 D_80047950;
@@ -193,7 +193,7 @@ struct __amHandleFrameMsg_Struct {
     void *unk5C;
 };
 s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1);
-void func_8001FEBC(s32 arg0);
+void __amHandleDoneMsg(s32 arg0);
 
 
 /* GGA (CC0) audio manager types (src/audio.c, include/audio.h); libultra's are opaque here */
@@ -238,7 +238,7 @@ s32 osRecvMesg(void *mq, void **msg, s32 flag); /* osRecvMesg */
 #undef mainSchedAddClient
 #undef __amHandleFrameMsg
 #undef __amHandleFrameMsg_Struct
-#undef func_8001FEBC
+#undef __amHandleDoneMsg
 #undef osRecvMesg
 #undef alClose
 #define D_80047950 D_80047950____amMain_0c2be6d2
@@ -253,7 +253,7 @@ s32 osRecvMesg(void *mq, void **msg, s32 flag); /* osRecvMesg */
 #define mainSchedAddClient mainSchedAddClient____amMain_0c2be6d2
 #define __amHandleFrameMsg __amHandleFrameMsg____amMain_0c2be6d2
 #define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain_0c2be6d2
-#define func_8001FEBC func_8001FEBC____amMain_0c2be6d2
+#define __amHandleDoneMsg __amHandleDoneMsg____amMain_0c2be6d2
 #define osRecvMesg osRecvMesg____amMain_0c2be6d2
 #define alClose alClose____amMain_0c2be6d2
 extern u32 D_80047950;
@@ -303,7 +303,7 @@ struct __amHandleFrameMsg_Struct {
     void *unk5C;
 };
 s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1);
-void func_8001FEBC(s32 arg0);
+void __amHandleDoneMsg(s32 arg0);
 
 typedef struct GgaOSScClient { struct GgaOSScClient *next; void *msgQ; } GgaOSScClient;
 extern u8 gMainSched[];          /* GGA gMainSched */
@@ -329,7 +329,7 @@ void __amMain(void *arg) {
             case 1:
                 if (__amHandleFrameMsg((void *) D_80091BD8.audioInfo[D_80047950 % 3], (void *) lastInfo)) {
                     osRecvMesg(D_80091BD8.audioReplyMsgQ, msgs, 1);
-                    func_8001FEBC((s32) msgs[0]->done.info);
+                    __amHandleDoneMsg((s32) msgs[0]->done.info);
                     lastInfo = msgs[0]->done.info;
                 }
                 break;
@@ -354,7 +354,7 @@ void __amMain(void *arg) {
 #undef mainSchedAddClient
 #undef __amHandleFrameMsg
 #undef __amHandleFrameMsg_Struct
-#undef func_8001FEBC
+#undef __amHandleDoneMsg
 #undef osRecvMesg
 #undef alClose
 #define D_80047950 D_80047950____amMain
@@ -368,7 +368,7 @@ void __amMain(void *arg) {
 #define mainSchedAddClient mainSchedAddClient____amMain
 #define __amHandleFrameMsg __amHandleFrameMsg____amMain
 #define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain
-#define func_8001FEBC func_8001FEBC____amMain
+#define __amHandleDoneMsg __amHandleDoneMsg____amMain
 #define osRecvMesg osRecvMesg____amMain
 #define alClose alClose____amMain
 #undef D_80047950
@@ -382,16 +382,16 @@ void __amMain(void *arg) {
 #undef mainSchedAddClient
 #undef __amHandleFrameMsg
 #undef __amHandleFrameMsg_Struct
-#undef func_8001FEBC
+#undef __amHandleDoneMsg
 #undef osRecvMesg
 #undef alClose
 
 
 extern void __clearAudioDMA(void);
 extern s32 func_80028A10(s32);
-extern u32 func_80033C60(void);
+extern u32 osAiGetLength(void);
 extern void func_80034F70(s32, s32);
-extern s32 func_8002C4D0(s32, s32 *, s32, s16);
+extern s32 alAudioFrame(s32, s32 *, s32, s16);
 extern void func_80026300(s32, void *, s32, s32);
 extern void func_800350D0(void);
 extern u8 D_800351A0[];
@@ -517,12 +517,12 @@ s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandle
     if (arg1 != NULL) {
         func_80034F70((s32) arg1->unk0, arg1->unk4 * 4);
     }
-    samplesLeft = func_80033C60() >> 2;
+    samplesLeft = osAiGetLength() >> 2;
     arg0->unk4 = (D_80096340 - samplesLeft + 0x100) & 0xFFF0;
     if ((u32) arg0->unk4 < D_8009633C) {
         arg0->unk4 = D_8009633C;
     }
-    cmdp = func_8002C4D0((s32) D_80091BD8.ACMDList[D_80047958], &cmdLen, audioPtr, arg0->unk4);
+    cmdp = alAudioFrame((s32) D_80091BD8.ACMDList[D_80047958], &cmdLen, audioPtr, arg0->unk4);
     if (cmdLen == 0) {
         return 0;
     }
@@ -559,25 +559,25 @@ extern u32 D_8004795C;
 
 
 
-void func_8001FEBC(s32 arg0) {
+void __amHandleDoneMsg(s32 arg0) {
     u32 *flag = &D_8004795C;
 
-    if ((func_80033C60() >> 2) == 0) {
+    if ((osAiGetLength() >> 2) == 0) {
         if (*flag == 0) {
             *flag = 0;
         }
     }
 }
 
-#define D_80047950 D_80047950__func_8001FEFC
-#define D_80047954 D_80047954__func_8001FEFC
-#define dmaState dmaState__func_8001FEFC
-#define D_80096350 D_80096350__func_8001FEFC
-#define audDMAMessageQ audDMAMessageQ__func_8001FEFC
-#define __amDmaNew_Struct __amDmaNew_Struct__func_8001FEFC
-#define func_80026890 func_80026890__func_8001FEFC
-#define func_800268C0 func_800268C0__func_8001FEFC
-#define osPiStartDma osPiStartDma__func_8001FEFC
+#define D_80047950 D_80047950____amDma
+#define D_80047954 D_80047954____amDma
+#define dmaState dmaState____amDma
+#define D_80096350 D_80096350____amDma
+#define audDMAMessageQ audDMAMessageQ____amDma
+#define __amDmaNew_Struct __amDmaNew_Struct____amDma
+#define alUnlink alUnlink____amDma
+#define alLink alLink____amDma
+#define osPiStartDma osPiStartDma____amDma
 extern u32 D_80047950;
 extern u32 D_80047954;
 struct __amDmaNew_Struct {
@@ -588,31 +588,31 @@ struct __amDmaNew_Struct {
 };
 extern struct __amDmaNew_Struct dmaState;
 extern u8 audDMAMessageQ[];
-extern void func_80026890(void *a0);
-extern void func_800268C0(void *a0, void *a1);
+extern void alUnlink(void *a0);
+extern void alLink(void *a0, void *a1);
 
 
-typedef struct func_8001FEFC_Buf {
-    struct func_8001FEFC_Buf *next;
-    struct func_8001FEFC_Buf *prev;
+typedef struct __amDma_Buf {
+    struct __amDma_Buf *next;
+    struct __amDma_Buf *prev;
     u32 startAddr;
     u32 lastFrame;
     char *ptr;
-} func_8001FEFC_Buf;
+} __amDma_Buf;
 extern void osPiStartDma(void *, s32, s32, u32, void *, s32, void *);
 extern u8 D_80096350[];
 
 /* GGA: __amDma */
-s32 func_8001FEFC(s32 addr, s32 len, void *state) {
+s32 __amDma(s32 addr, s32 len, void *state) {
     void *foundBuffer;
     s32 delta;
     s32 addrEnd;
     s32 buffEnd;
-    func_8001FEFC_Buf *dmaPtr;
-    func_8001FEFC_Buf *lastDmaPtr;
+    __amDma_Buf *dmaPtr;
+    __amDma_Buf *lastDmaPtr;
 
     lastDmaPtr = 0;
-    dmaPtr = (func_8001FEFC_Buf *)dmaState.unk4;
+    dmaPtr = (__amDma_Buf *)dmaState.unk4;
     addrEnd = addr + len;
 
     while (dmaPtr) {
@@ -630,12 +630,12 @@ s32 func_8001FEFC(s32 addr, s32 len, void *state) {
 
     dmaPtr = dmaState.unk8;
     dmaState.unk8 = dmaPtr->next;
-    func_80026890(dmaPtr);
+    alUnlink(dmaPtr);
 
     if (lastDmaPtr) {
-        func_800268C0(dmaPtr, lastDmaPtr);
+        alLink(dmaPtr, lastDmaPtr);
     } else if (dmaState.unk4) {
-        lastDmaPtr = (func_8001FEFC_Buf *)dmaState.unk4;
+        lastDmaPtr = (__amDma_Buf *)dmaState.unk4;
         dmaState.unk4 = (s32)dmaPtr;
         dmaPtr->next = lastDmaPtr;
         dmaPtr->prev = 0;
@@ -661,8 +661,8 @@ s32 func_8001FEFC(s32 addr, s32 len, void *state) {
 #undef D_80096350
 #undef audDMAMessageQ
 #undef __amDmaNew_Struct
-#undef func_80026890
-#undef func_800268C0
+#undef alUnlink
+#undef alLink
 #undef osPiStartDma
 
 
@@ -675,8 +675,8 @@ struct __amDmaNew_Struct {
 
 extern struct __amDmaNew_Struct dmaState;
 extern u8 dmaBuffs[];
-#define func_8001FEFC func_8001FEFC__decl496
-extern s32 func_8001FEFC(s32, s32, void *);
+#define __amDma __amDma__decl496
+extern s32 __amDma(s32, s32, void *);
 
 /* GGA: __amDmaNew */
 void *__amDmaNew(void **arg0) {
@@ -686,9 +686,9 @@ void *__amDmaNew(void **arg0) {
         dmaState.unk0 = 1;
     }
     *arg0 = &dmaState;
-    return func_8001FEFC;
+    return __amDma;
 }
-#undef func_8001FEFC
+#undef __amDma
 
 
 struct __clearAudioDMA_Struct {
@@ -699,8 +699,8 @@ struct __clearAudioDMA_Struct {
 };
 
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
-extern void func_80026890(void *a0);
-extern void func_800268C0(void *a0, void *a1);
+extern void alUnlink(void *a0);
+extern void alLink(void *a0, void *a1);
 extern u32 D_80047950;
 extern u32 D_80047954;
 extern u8 audDMAMessageQ[];
@@ -727,9 +727,9 @@ void __clearAudioDMA(void) {
                 if (var_s0_2 == (struct __clearAudioDMA_Struct *) dmaState.unk4) {
                     dmaState.unk4 = (s32) var_s0_2->unk0;
                 }
-                func_80026890(var_s0_2);
+                alUnlink(var_s0_2);
                 if (dmaState.unk8 != NULL) {
-                    func_800268C0(var_s0_2, dmaState.unk8);
+                    alLink(var_s0_2, dmaState.unk8);
                 } else {
                     dmaState.unk8 = var_s0_2;
                     var_s0_2->unk0 = NULL;

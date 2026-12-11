@@ -14,5 +14,5 @@ void trkEnvRelease(void) {
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk49 = 3;
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4A = 0;
     ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk56;
-    func_80023D04();
+    trkSetVolume();
 }

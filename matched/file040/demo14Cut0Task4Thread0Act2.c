@@ -1,6 +1,6 @@
 /* starting point: func_801E60B4 (file039), whose assembly is 98% the same as this function's */
 #include "context.h"
-extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 
 struct demo14Cut0Task4Thread0Act2_Struct_F {
     u8 pad[0x4];
@@ -37,7 +37,7 @@ s32 demo14Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk24->unk2C->unkC = 0.0f;
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x04100026, 0, 0, 3.0f);
+        demoMotionSet(0, 0x04100026, 0, 0, 3.0f);
         return 3;
     }
     return 2;

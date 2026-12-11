@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801DAB14[];
 
-extern void func_801C0D04(s32, s32);
+extern void demoTimerStart(s32, s32);
 extern f32 D_801EDD5C;
 extern f32 D_801EDD60;
 
@@ -39,7 +39,7 @@ s32 demo18Cut0Task4Thread0Act28Wait(s32 arg0, s32 arg1)
     (*base)->unk8->unk24->unk2C->unk8 = 13.5f;
     (*base)->unk8->unk24->unk2C->unkC = (-72.8000031f);
     (*base)->unk8->unk24->unk2C->unk12 = 0x1B8E;
-    func_801C0D04(4, 0);
+    demoTimerStart(4, 0);
     return 0x1D;
   }
   return 0x1C;

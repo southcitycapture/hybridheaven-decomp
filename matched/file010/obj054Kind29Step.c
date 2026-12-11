@@ -61,7 +61,7 @@ s32 obj054Kind29Step(struct obj054Kind29Step_StructA *arg0, struct obj054Kind29S
         t = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x1E, 0, 0);
         if (t != 0) {
             func_801FD260(t, arg0);
-            func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x317);
+            sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x317);
         }
         return 0;
     }

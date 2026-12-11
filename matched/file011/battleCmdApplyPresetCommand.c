@@ -28,7 +28,7 @@ typedef struct battleCmdApplyPresetCommand_Struct {
 extern u8 gTechTable[];
 extern u8 D_801BCC25;
 
-extern void func_80231CE4(s32);
+extern void battleCmdChosenNop(s32);
 void battleCmdClose(struct battleCmdClose_Struct *arg0, s32 arg1);
 void battleCmdApplyPresetCommand(battleCmdApplyPresetCommand_Struct *arg0, s32 arg1) {
     battleCmdApplyPresetCommand_StructG *p;
@@ -45,7 +45,7 @@ void battleCmdApplyPresetCommand(battleCmdApplyPresetCommand_Struct *arg0, s32 a
     }
     if (p->unk2D8 != 0xB && p->unk2D8 != 0xC) {
         p->unk2D4 = gTechTable + p->unk2D9 * 0x1C;
-        func_80231CE4(p);
+        battleCmdChosenNop(p);
         gobjSetMidProc(arg0, battleCmdDecide);
         return;
     }

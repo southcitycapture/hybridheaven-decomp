@@ -19,10 +19,10 @@ extern void hudGaugeSetDial(s16, s32);
 extern u16 gPlayerParams[];
 extern s32 D_802170F4;
 extern f32 D_8021B0E0;
-#define func_801FBC28 func_801FBC28__decl21
-extern u8 func_801FBC28[];
+#define hudHpCreate hudHpCreate__decl21
+extern u8 hudHpCreate[];
 
-void func_801FBB3C(s32 arg0, s32 arg1) {
+void hudHpInit(s32 arg0, s32 arg1) {
     s16 sp1E;
     f32 a;
 
@@ -39,25 +39,25 @@ void func_801FBB3C(s32 arg0, s32 arg1) {
         sp1E = (s16)(s32)((a / (f32)(u32)gPlayerParams[0]) * 8192.0f);
     }
     hudGaugeSetDial(sp1E, 0);
-    gobjSetMidProc(arg0, func_801FBC28);
+    gobjSetMidProc(arg0, hudHpCreate);
 }
-#undef func_801FBC28
+#undef hudHpCreate
 
-#define camera_create camera_create__func_801FBC28
-#define camera_delete camera_delete__func_801FBC28
-#define dobjSetPaletteColor dobjSetPaletteColor__func_801FBC28
-#define dobjCreateSprite dobjCreateSprite__func_801FBC28
-#define hudGaugeCreateDial hudGaugeCreateDial__func_801FBC28
-#define func_801FBDF4 func_801FBDF4__func_801FBC28
+#define camera_create camera_create__hudHpCreate
+#define camera_delete camera_delete__hudHpCreate
+#define dobjSetPaletteColor dobjSetPaletteColor__hudHpCreate
+#define dobjCreateSprite dobjCreateSprite__hudHpCreate
+#define hudGaugeCreateDial hudGaugeCreateDial__hudHpCreate
+#define hudHpMain hudHpMain__hudHpCreate
 extern s32 camera_create(u16);
 extern s32 camera_delete(u16);
 extern void dobjSetPaletteColor(void *, s32);
 extern s32 dobjCreateSprite(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 hudGaugeCreateDial(s32, s32, u8 *, f32, f32, s32);
 extern u8 B_801BEC68[];
-extern u8 func_801FBDF4[];
+extern u8 hudHpMain[];
 
-void func_801FBC28(s32 arg0, s32 *arg1) {
+void hudHpCreate(s32 arg0, s32 *arg1) {
     u8 s0;
     u8 sp4E;
 
@@ -81,24 +81,24 @@ void func_801FBC28(s32 arg0, s32 *arg1) {
         camera_delete(0x200);
         return;
     }
-    gobjSetMidProc(arg0, func_801FBDF4);
+    gobjSetMidProc(arg0, hudHpMain);
 }
 #undef camera_create
 #undef camera_delete
 #undef dobjSetPaletteColor
 #undef dobjCreateSprite
 #undef hudGaugeCreateDial
-#undef func_801FBDF4
+#undef hudHpMain
 
-#define D_801BBBF0 D_801BBBF0__func_801FBDF4
-#define gHudGaugeEased gHudGaugeEased__func_801FBDF4
-#define D_802170F0 D_802170F0__func_801FBDF4
-#define D_8021710C D_8021710C__func_801FBDF4
-#define gobjCreateChild gobjCreateChild__func_801FBDF4
-#define func_80126944 func_80126944__func_801FBDF4
-#define hudGaugeSetColor hudGaugeSetColor__func_801FBDF4
-#define dobjListSetVisible dobjListSetVisible__func_801FBDF4
-#define func_80236BA4 func_80236BA4__func_801FBDF4
+#define D_801BBBF0 D_801BBBF0__hudHpMain
+#define gHudGaugeEased gHudGaugeEased__hudHpMain
+#define D_802170F0 D_802170F0__hudHpMain
+#define D_8021710C D_8021710C__hudHpMain
+#define gobjCreateChild gobjCreateChild__hudHpMain
+#define func_80126944 func_80126944__hudHpMain
+#define hudGaugeSetColor hudGaugeSetColor__hudHpMain
+#define dobjListSetVisible dobjListSetVisible__hudHpMain
+#define func_80236BA4 func_80236BA4__hudHpMain
 extern void dobjListSetVisible(s32, s32);
 extern void *gobjCreateChild(void *, void *);
 extern s32 func_80126944(void);
@@ -109,7 +109,7 @@ extern u8 gHudGaugeEased[];
 extern u8 D_802170F0;
 extern u8 D_8021710C[];
 
-void func_801FBDF4(u8 *arg0, s32 *arg1) {
+void hudHpMain(u8 *arg0, s32 *arg1) {
     s32 sp1C;
     s16 sp1A;
     u8 *t;
@@ -171,68 +171,68 @@ void func_801FC0DC(void) {
 }
 
 
-typedef struct func_801FC0E4_Struct {
+typedef struct hudHpWaitShow_Struct {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x91 - 0x28];
     u8 unk91;
-} func_801FC0E4_Struct;
+} hudHpWaitShow_Struct;
 
-extern s32 func_80126A0C(func_801FC0E4_Struct *, s32, s32);
+extern s32 func_80126A0C(hudHpWaitShow_Struct *, s32, s32);
 extern void dobjListSetVisible(s32, s32);
-#define func_801FBDF4 func_801FBDF4__decl109
-extern u8 func_801FBDF4[];
+#define hudHpMain hudHpMain__decl109
+extern u8 hudHpMain[];
 
-void func_801FC0E4(func_801FC0E4_Struct *arg0, s32 arg1) {
+void hudHpWaitShow(hudHpWaitShow_Struct *arg0, s32 arg1) {
     if (*(u8 *)&D_8021B0E4 == 1) {
         arg0->unk91 = 1;
     }
     if (arg0->unk91 != 0 && func_80126A0C(arg0, 0x10E, 0) != 0) {
         dobjListSetVisible(arg0->unk24, 1);
-        gobjSetMidProc(arg0, func_801FBDF4);
+        gobjSetMidProc(arg0, hudHpMain);
     }
 }
-#undef func_801FBDF4
+#undef hudHpMain
 
-#define gobjCollectDobjs gobjCollectDobjs__func_801FC160
-#define dobjCreateSprite dobjCreateSprite__func_801FC160
-#define hudCreateNumber hudCreateNumber__func_801FC160
-#define hudSetNumber hudSetNumber__func_801FC160
+#define gobjCollectDobjs gobjCollectDobjs__hudHpNumbers
+#define dobjCreateSprite dobjCreateSprite__hudHpNumbers
+#define hudCreateNumber hudCreateNumber__hudHpNumbers
+#define hudSetNumber hudSetNumber__hudHpNumbers
 
 
-typedef struct func_801FC160_Node {
+typedef struct hudHpNumbers_Node {
     /* 0x00 */ u8 pad0[0x10];
-    /* 0x10 */ struct func_801FC160_Node *next;
+    /* 0x10 */ struct hudHpNumbers_Node *next;
     /* 0x14 */ u8 pad14[0xE];
     /* 0x22 */ u8 f22;
     /* 0x23 */ u8 pad23[0xD];
-    /* 0x30 */ struct func_801FC160_Sub *sub;
-} func_801FC160_Node;
+    /* 0x30 */ struct hudHpNumbers_Sub *sub;
+} hudHpNumbers_Node;
 
-typedef struct func_801FC160_Sub {
+typedef struct hudHpNumbers_Sub {
     u8 pad0[0xB];
     u8 fB;
-} func_801FC160_Sub;
+} hudHpNumbers_Sub;
 
-typedef struct func_801FC160_Struct {
+typedef struct hudHpNumbers_Struct {
     /* 0x00 */ u8 pad0[0x24];
-    /* 0x24 */ func_801FC160_Node *list;
+    /* 0x24 */ hudHpNumbers_Node *list;
     /* 0x28 */ u8 pad28[0x68];
     /* 0x90 */ u8 f90;
-} func_801FC160_Struct;
+} hudHpNumbers_Struct;
 
-typedef struct func_801FC160_Struct2 {
+typedef struct hudHpNumbers_Struct2 {
     u8 pad0[0x10];
-    func_801FC160_Node *n;
-} func_801FC160_Struct2;
+    hudHpNumbers_Node *n;
+} hudHpNumbers_Struct2;
 extern s32 gobjCollectDobjs(void *);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void hudCreateNumber(void *, void *, u16, s32, s32);
 extern void hudSetNumber(void *, s32, u16);
 
-s32 func_801FC160(func_801FC160_Struct *arg0, func_801FC160_Struct2 *arg1) {
+s32 hudHpNumbers(hudHpNumbers_Struct *arg0, hudHpNumbers_Struct2 *arg1) {
     s16 sp4E;
-    func_801FC160_Node *n;
+    hudHpNumbers_Node *n;
     s32 t;
 
     if (arg0->list == NULL) {

@@ -3,17 +3,17 @@
 u8 D_801E17A0[0x10];
 s32 D_801E17B0;
 u8 D_801E17B8[0xC];
-struct func_801D7634_Struct {
+struct demo25Actor11DIsAtMotionFrame_Struct {
     s32 unk0;
     u16 unk4;
     u16 unk6;
     s32 unk8;
 };
-struct func_801D7634_Struct D_801E17C8;
+struct demo25Actor11DIsAtMotionFrame_Struct D_801E17C8;
 f32 D_801E17D8[3];
 /* hh-bss-storage end */
 
-#define func_801D72CC func_801D72CC__func_801D7250
+#define demo25Actor11DWaitBuilt demo25Actor11DWaitBuilt__demo25Actor11DInit
 
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DBAD4;
@@ -23,9 +23,9 @@ extern s32 D_801DBAE0;
 extern s32 D_801DBAE4;
 extern s32 D_801DBAE8;
 extern s32 D_801DBAEC;
-extern void func_801D72CC();
+extern void demo25Actor11DWaitBuilt();
 
-void func_801D7250(s32 arg0, s32 arg1) {
+void demo25Actor11DInit(s32 arg0, s32 arg1) {
     D_801E17B0 = arg0;
     D_801DBAD4 = 0;
     D_801DBAD8 = 0;
@@ -34,64 +34,64 @@ void func_801D7250(s32 arg0, s32 arg1) {
     D_801DBAE4 = 0;
     D_801DBAE8 = 0;
     D_801DBAEC = 0;
-    func_8013B570(arg0, 0x11D, 0, 4, func_801D72CC);
+    func_8013B570(arg0, 0x11D, 0, 4, demo25Actor11DWaitBuilt);
 }
-#undef func_801D72CC
+#undef demo25Actor11DWaitBuilt
 
-#define func_801D7314 func_801D7314__func_801D72CC
-/* starting point: func_801D8764 (file025), whose assembly is 100% the same as this function's */
-struct func_801D72CC_Struct { u8 pad[0x24]; s32 unk24; };
-extern void func_801D7314();
+#define demo25Actor11DMain demo25Actor11DMain__demo25Actor11DWaitBuilt
+/* starting point: demo26Actor11EWaitBuilt (file025), whose assembly is 100% the same as this function's */
+struct demo25Actor11DWaitBuilt_Struct { u8 pad[0x24]; s32 unk24; };
+extern void demo25Actor11DMain();
 extern u8 D_801D72CC[];
 
-void func_801D72CC(struct func_801D72CC_Struct *arg0, s32 arg1) {
+void demo25Actor11DWaitBuilt(struct demo25Actor11DWaitBuilt_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        gobjSetMidProc(arg0, (void (*)(void))func_801D7314);
+        gobjSetMidProc(arg0, (void (*)(void))demo25Actor11DMain);
         return;
     }
     gobjSetMidProc(arg0, (void (*)(void))D_801D72CC);
 }
-#undef func_801D7314
+#undef demo25Actor11DMain
 
-#define func_801D83AC func_801D83AC__func_801D7314
+#define demo25Actor11DFadeStep demo25Actor11DFadeStep__demo25Actor11DMain
 extern u8 D_8008DA88[];
 
-struct func_801D7314_StructA { s32 a, b, c; };
-struct func_801D7314_StructB { s32 a, b; f32 c; };
-struct func_801D7314_StructQ { u8 pad[0x76]; u8 u76; };
-struct func_801D7314_StructP { u8 pad[0x5C]; struct func_801D7314_StructQ *u5C; };
-struct func_801D7314_StructC { u8 pad[0x5C]; struct func_801D7314_StructA v; };
-struct func_801D7314_StructD { u8 pad[0x2C]; struct func_801D7314_StructC *u2C; };
-struct func_801D7314_StructR { u8 pad[4]; struct func_801D7314_StructD *u4; };
+struct demo25Actor11DMain_StructA { s32 a, b, c; };
+struct demo25Actor11DMain_StructB { s32 a, b; f32 c; };
+struct demo25Actor11DMain_StructQ { u8 pad[0x76]; u8 u76; };
+struct demo25Actor11DMain_StructP { u8 pad[0x5C]; struct demo25Actor11DMain_StructQ *u5C; };
+struct demo25Actor11DMain_StructC { u8 pad[0x5C]; struct demo25Actor11DMain_StructA v; };
+struct demo25Actor11DMain_StructD { u8 pad[0x2C]; struct demo25Actor11DMain_StructC *u2C; };
+struct demo25Actor11DMain_StructR { u8 pad[4]; struct demo25Actor11DMain_StructD *u4; };
 
-extern s32 func_801CC540();
+extern s32 demoActorsWaiting();
 extern s32 gobjSetMidProc();
 extern s32 gobjCollectDobjs(void *);
-void func_801D83AC(s32 arg0);
-extern void func_8013A2E0(void *, struct func_801D7314_StructA);
+void demo25Actor11DFadeStep(s32 arg0);
+extern void func_8013A2E0(void *, struct demo25Actor11DMain_StructA);
 extern s32 func_80011140();
 extern s32 func_80010550();
 extern u8 D_801BC025[];
 extern u8 D_801D7314[];
-extern struct func_801D7314_StructA *D_801DBAD4_p;
+extern struct demo25Actor11DMain_StructA *D_801DBAD4_p;
 
-void func_801D7314(struct func_801D7314_StructP *arg0, struct func_801D7314_StructR *arg1) {
-    struct func_801D7314_StructB *p;
+void demo25Actor11DMain(struct demo25Actor11DMain_StructP *arg0, struct demo25Actor11DMain_StructR *arg1) {
+    struct demo25Actor11DMain_StructB *p;
     if (D_801DBAEC == 0) {
-        if (func_801CC540() != 0) {
+        if (demoActorsWaiting() != 0) {
             gobjSetMidProc(arg0, D_801D7314);
             return;
         }
         if (D_801DBAD4 != 0) {
             gobjCollectDobjs((s32)arg0);
-            func_8013A2E0(D_8008DA88, *(struct func_801D7314_StructA *)D_801DBAD4);
-            p = (struct func_801D7314_StructB *)arg0->u5C;
-            ((struct func_801D7314_StructQ *)p)->u76 = 1;
+            func_8013A2E0(D_8008DA88, *(struct demo25Actor11DMain_StructA *)D_801DBAD4);
+            p = (struct demo25Actor11DMain_StructB *)arg0->u5C;
+            ((struct demo25Actor11DMain_StructQ *)p)->u76 = 1;
             D_801DBAD4 = 0;
         }
-        p = (struct func_801D7314_StructB *)D_801DBAD8;
+        p = (struct demo25Actor11DMain_StructB *)D_801DBAD8;
         if (p != 0) {
-            if (func_80011140(arg1, arg0->u5C, *(struct func_801D7314_StructA *)p, (u32)p->c) != 0) {
+            if (func_80011140(arg1, arg0->u5C, *(struct demo25Actor11DMain_StructA *)p, (u32)p->c) != 0) {
                 D_801DBAD8 = 0;
             }
         } else {
@@ -100,25 +100,25 @@ void func_801D7314(struct func_801D7314_StructP *arg0, struct func_801D7314_Stru
             } else {
                 D_801DBADC = 0;
             }
-            *(struct func_801D7314_StructA *)&D_801E17C8 = arg1->u4->u2C->v;
-            *(struct func_801D7314_StructA *)&D_801E17B8 = *(struct func_801D7314_StructA *)(D_801BC025 + 3);
+            *(struct demo25Actor11DMain_StructA *)&D_801E17C8 = arg1->u4->u2C->v;
+            *(struct demo25Actor11DMain_StructA *)&D_801E17B8 = *(struct demo25Actor11DMain_StructA *)(D_801BC025 + 3);
         }
         if (D_801DBAE0 != 0) {
-            func_801D83AC((s32)arg0);
+            demo25Actor11DFadeStep((s32)arg0);
         }
     }
 }
-#undef func_801D83AC
+#undef demo25Actor11DFadeStep
 
 
 
-s32 func_801D7530(void) {
+s32 demo25Actor11DIsBlending(void) {
     return D_801DBAD8 != 0;
 }
 
 
 
-s32 func_801D7540(void) {
+s32 demo25Actor11DIsMotionEnded(void) {
     if (D_801DBAD8 != 0) {
         return 0;
     }
@@ -129,7 +129,7 @@ s32 func_801D7540(void) {
 }
 
 
-u8 *func_801D7580(void) {
+u8 *demo25Actor11DGetMotionDelta(void) {
     return D_801E17B8;
 }
 
@@ -146,12 +146,12 @@ void func_801D7598(s32 arg0) {
 }
 
 
-void func_801C3370(s32 arg0, s32 arg1, f32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void demoModelFadeStart(s32 arg0, s32 arg1, f32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
-void func_801D75A4(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
+void demo25Actor11DFadeStart(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
     if (arg0 != 0) {
         gobjCollectDobjs(D_801E17B0);
-        func_801C3370(D_801E17B0, arg1, arg2, arg3, (s32) arg4, 0, arg5, arg6);
+        demoModelFadeStart(D_801E17B0, arg1, arg2, arg3, (s32) arg4, 0, arg5, arg6);
         D_801DBAE0 = 1;
         return;
     }
@@ -160,60 +160,60 @@ void func_801D75A4(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32
 
 
 
-s32 func_801D7624(void) {
+s32 demo25Actor11DIsFadeDone(void) {
     return D_801DBAE0 == 0;
 }
 
 
 
 
-s32 func_801D7634(s32 arg0, u16 arg1) {
+s32 demo25Actor11DIsAtMotionFrame(s32 arg0, u16 arg1) {
     if (arg0 != D_801E17C8.unk0) {
         return 0;
     }
     return D_801E17C8.unk4 == arg1;
 }
 
-#define D_8008DA88 D_8008DA88__func_801D766C
+#define D_8008DA88 D_8008DA88__demo25Actor11DAssembleStart
 
-typedef struct func_801D766C_StructState {
+typedef struct demo25Actor11DAssembleStart_StructState {
     u8 pad[0x24];
     s32 flags;
     u8 pad28[8];
     s32 address;
     u8 pad34[0x14];
     u8 r, g, b, a;
-} func_801D766C_StructState;
-typedef struct func_801D766C_StructObject {
+} demo25Actor11DAssembleStart_StructState;
+typedef struct demo25Actor11DAssembleStart_StructObject {
     u8 pad[0x2C];
-    func_801D766C_StructState *state;
-} func_801D766C_StructObject;
-typedef struct func_801D766C_StructList {
+    demo25Actor11DAssembleStart_StructState *state;
+} demo25Actor11DAssembleStart_StructObject;
+typedef struct demo25Actor11DAssembleStart_StructList {
     u8 pad[4];
     s32 entries;
     u8 pad8[4];
     u16 count;
-} func_801D766C_StructList;
-typedef struct func_801D766C_StructRoot {
+} demo25Actor11DAssembleStart_StructList;
+typedef struct demo25Actor11DAssembleStart_StructRoot {
     u8 pad[0x5C];
-    func_801D766C_StructList *list;
-} func_801D766C_StructRoot;
-extern func_801D766C_StructObject *D_8008DA88[];
+    demo25Actor11DAssembleStart_StructList *list;
+} demo25Actor11DAssembleStart_StructRoot;
+extern demo25Actor11DAssembleStart_StructObject *D_8008DA88[];
 extern u8 D_801D9360[];
 extern u8 D_801D93B8[];
 extern s32 D_801DBAF0;
 
-void func_801D766C(f32 arg0, f32 arg1, f32 arg2)
+void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
 {
   s32 *entry;
   s32 offset;
-  func_801D766C_StructObject **object;
-  func_801D766C_StructList *list;
-  func_801D766C_StructState *state;
+  demo25Actor11DAssembleStart_StructObject **object;
+  demo25Actor11DAssembleStart_StructList *list;
+  demo25Actor11DAssembleStart_StructState *state;
   D_801E17D8[0] = arg0;
   D_801E17D8[1] = arg1;
   D_801E17D8[2] = arg2;
- gobjCollectDobjs(D_801E17B0); list = ((func_801D766C_StructRoot *) D_801E17B0)->list; offset = 4; object = (func_801D766C_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (func_801D766C_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
+ gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
           state->address = ((s32) D_801D9360) | 0x40000000;
         }
         else
@@ -235,32 +235,32 @@ void func_801D766C(f32 arg0, f32 arg1, f32 arg2)
 #undef D_8008DA88
 
 /* Readonly objects, formerly D_801DD5F0.s. */
-/* the steps func_801D7798 interpolates through: { duration, value } */
+/* the steps demo25Actor11DAssembleStep interpolates through: { duration, value } */
 const struct { s32 duration; f32 value; } D_801DD5F0[10] = {
     { 15, 0.0f }, { 15, 0.2f }, { 15, 0.1f }, { 15, 0.4f }, { 15, 0.3f },
     { 15, 0.6f }, { 15, 0.5f }, { 15, 0.8f }, { 15, 0.7f }, { 99, 1.0f },
 };
 /* end readonly objects */
 
-#define D_801DBAF4 D_801DBAF4__func_801D7798
-#define D_801DBB54 D_801DBB54__func_801D7798
-#define D_801DD5F0 D_801DD5F0__func_801D7798
-#define guMtxL2F guMtxL2F__func_801D7798
-#define func_801D766C_StructList func_801D766C_StructList__func_801D7798
-#define func_801D83DC func_801D83DC__func_801D7798
-#define func_801D83DC_Struct func_801D83DC_Struct__func_801D7798
-typedef struct func_801D766C_StructList {
+#define D_801DBAF4 D_801DBAF4__demo25Actor11DAssembleStep
+#define D_801DBB54 D_801DBB54__demo25Actor11DAssembleStep
+#define D_801DD5F0 D_801DD5F0__demo25Actor11DAssembleStep
+#define guMtxL2F guMtxL2F__demo25Actor11DAssembleStep
+#define demo25Actor11DAssembleStart_StructList demo25Actor11DAssembleStart_StructList__demo25Actor11DAssembleStep
+#define demo25Actor11DMtxDecompose demo25Actor11DMtxDecompose__demo25Actor11DAssembleStep
+#define demo25Actor11DMtxDecompose_Struct demo25Actor11DMtxDecompose_Struct__demo25Actor11DAssembleStep
+typedef struct demo25Actor11DAssembleStart_StructList {
     u8 pad[4];
     s32 entries;
     u8 pad8[4];
     u16 count;
-} func_801D766C_StructList;
-struct func_801D83DC_Struct {
+} demo25Actor11DAssembleStart_StructList;
+struct demo25Actor11DMtxDecompose_Struct {
     f32 m[4][4];
 };
 
 
-typedef struct func_801D7798_StructState {
+typedef struct demo25Actor11DAssembleStep_StructState {
     s32 unk0;
     f32 x, y, z;
     u16 rx, ry, rz;
@@ -271,49 +271,49 @@ typedef struct func_801D7798_StructState {
     u32 address;
     u8 pad34[0x14];
     u8 r, g, b, a;
-} func_801D7798_StructState;
-typedef struct func_801D7798_StructObject {
+} demo25Actor11DAssembleStep_StructState;
+typedef struct demo25Actor11DAssembleStep_StructObject {
     u8 pad0[0x1C];
     void *matrix;
     u8 pad20[4];
-    struct func_801D7798_StructObject *child;
+    struct demo25Actor11DAssembleStep_StructObject *child;
     u8 pad28[4];
-    func_801D7798_StructState *state;
+    demo25Actor11DAssembleStep_StructState *state;
     u8 pad30[0x2C];
-    func_801D766C_StructList *list;
-} func_801D7798_StructObject;
-typedef struct func_801D7798_StructStep { s32 duration; f32 value; } func_801D7798_StructStep;
-typedef struct func_801D7798_StructMatrix { f32 m[4][4]; } func_801D7798_StructMatrix;
+    demo25Actor11DAssembleStart_StructList *list;
+} demo25Actor11DAssembleStep_StructObject;
+typedef struct demo25Actor11DAssembleStep_StructStep { s32 duration; f32 value; } demo25Actor11DAssembleStep_StructStep;
+typedef struct demo25Actor11DAssembleStep_StructMatrix { f32 m[4][4]; } demo25Actor11DAssembleStep_StructMatrix;
 extern s32 D_801DBAF4[24];
 extern s32 D_801DBB54;
-extern func_801D7798_StructStep D_801DD5F0[];
+extern demo25Actor11DAssembleStep_StructStep D_801DD5F0[];
 extern void guMtxL2F(void *, void *);
-struct func_801D83DC_Struct;
-void func_801D83DC(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, struct func_801D83DC_Struct *arg9);
+struct demo25Actor11DMtxDecompose_Struct;
+void demo25Actor11DMtxDecompose(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, struct demo25Actor11DMtxDecompose_Struct *arg9);
 
-#define ROOT ((func_801D7798_StructObject *)D_801E17B0)
-#define OBJS ((func_801D7798_StructObject **)D_8008DA88)
-#define OBJB0 (*(func_801D7798_StructObject **)(D_8008DA88 + i0))
-#define OBJB(n) (*(func_801D7798_StructObject **)(D_8008DA88 + (n) * 4))
+#define ROOT ((demo25Actor11DAssembleStep_StructObject *)D_801E17B0)
+#define OBJS ((demo25Actor11DAssembleStep_StructObject **)D_8008DA88)
+#define OBJB0 (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + i0))
+#define OBJB(n) (*(demo25Actor11DAssembleStep_StructObject **)(D_8008DA88 + (n) * 4))
 
 
 
-s32 func_801D7798(void)
+s32 demo25Actor11DAssembleStep(void)
 {
     s32 i0, i1, i3, i4, i5;
-    func_801D7798_StructMatrix matrix;
+    demo25Actor11DAssembleStep_StructMatrix matrix;
     f32 x, y, z;
     f32 sx, sy, sz;
     u16 rx, ry, rz;
 
     s32 *entries;
-    func_801D766C_StructList *list;
-    func_801D7798_StructObject *obj;
+    demo25Actor11DAssembleStart_StructList *list;
+    demo25Actor11DAssembleStep_StructObject *obj;
     s32 *base;
     f32 t;
     Vec3f *pos;
     Vec3f *end;
-    func_801D766C_StructList *list0;
+    demo25Actor11DAssembleStart_StructList *list0;
     s32 *entries0;
     static Vec3f D_801E17E8[24];
     static Vec3f D_801E1908[24];
@@ -366,7 +366,7 @@ s32 func_801D7798(void)
             D_801E1908[i1].x = matrix.m[3][0];
             D_801E1908[i1].y = matrix.m[3][1];
             D_801E1908[i1].z = matrix.m[3][2];
-            func_801D83DC(&x, &y, &z, &rx, &ry, &rz, &sx, &sy, &sz, (struct func_801D83DC_Struct *)&matrix);
+            demo25Actor11DMtxDecompose(&x, &y, &z, &rx, &ry, &rz, &sx, &sy, &sz, (struct demo25Actor11DMtxDecompose_Struct *)&matrix);
             OBJS[D_801DBAF4[i1]]->state->rx = rx;
             OBJS[D_801DBAF4[i1]]->state->ry = ry;
             OBJS[D_801DBAF4[i1]]->state->rz = rz;
@@ -477,22 +477,22 @@ s32 func_801D7798(void)
 #undef D_801DBB54
 #undef D_801DD5F0
 #undef guMtxL2F
-#undef func_801D766C_StructList
-#undef func_801D83DC
-#undef func_801D83DC_Struct
+#undef demo25Actor11DAssembleStart_StructList
+#undef demo25Actor11DMtxDecompose
+#undef demo25Actor11DMtxDecompose_Struct
 
 
 extern s32 D_801DA138;
 
-#define OBJ (*(func_801D766C_StructObject **)(D_8008DA88 + i * 4))
+#define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(D_8008DA88 + i * 4))
 
-void func_801D82B8(u8 arg0) {
+void demo25Actor11DSetWhiteAlpha(u8 arg0) {
     s32 entries;
     s32 i;
-    func_801D766C_StructList *list;
+    demo25Actor11DAssembleStart_StructList *list;
 
     gobjCollectDobjs(D_801E17B0);
-    list = ((func_801D766C_StructRoot *)D_801E17B0)->list;
+    list = ((demo25Actor11DAssembleStart_StructRoot *)D_801E17B0)->list;
     entries = list->entries;
     if (list->count < 2) {
         return;
@@ -512,19 +512,19 @@ void func_801D82B8(u8 arg0) {
     } while (i * 4 < list->count * 4);
 }
 
-#define gobjCollectDobjs gobjCollectDobjs__func_801D83AC
+#define gobjCollectDobjs gobjCollectDobjs__demo25Actor11DFadeStep
 
 extern s32 gobjCollectDobjs(void *);
-extern s32 func_801C354C(s32);
+extern s32 demoModelFadeUpdate(s32);
 
-void func_801D83AC(s32 arg0) {
+void demo25Actor11DFadeStep(s32 arg0) {
     gobjCollectDobjs(arg0);
-    D_801DBAE0 = func_801C354C(arg0) == 0;
+    D_801DBAE0 = demoModelFadeUpdate(arg0) == 0;
 }
 #undef gobjCollectDobjs
 
-#define func_801D85D0 func_801D85D0__func_801D83DC
-struct func_801D85D0_Struct {
+#define demo25Actor11DMtxToRot demo25Actor11DMtxToRot__demo25Actor11DMtxDecompose
+struct demo25Actor11DMtxToRot_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -535,24 +535,24 @@ struct func_801D85D0_Struct {
     u8 pad1C[0xC];
     f32 unk28;
 };
-void func_801D85D0(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct func_801D85D0_Struct *arg4);
+void demo25Actor11DMtxToRot(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct demo25Actor11DMtxToRot_Struct *arg4);
 
 extern f32 func_8002FC20(f32);
 
-struct func_801D83DC_Struct {
+struct demo25Actor11DMtxDecompose_Struct {
     f32 m[4][4];
 };
 
-struct func_801D83DC_StructScratch {
+struct demo25Actor11DMtxDecompose_StructScratch {
     u8 pad0[4];
     u16 saved[3];
     u8 pad1[0x24];
 };
 
-void func_801D83DC(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3,
+void demo25Actor11DMtxDecompose(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3,
                    u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7,
-                   f32 *arg8, struct func_801D83DC_Struct *arg9) {
-    struct func_801D83DC_StructScratch scratch;
+                   f32 *arg8, struct demo25Actor11DMtxDecompose_Struct *arg9) {
+    struct demo25Actor11DMtxDecompose_StructScratch scratch;
     f32 x, y, z, z0;
 
     scratch.saved[0] = *arg3;
@@ -591,14 +591,14 @@ void func_801D83DC(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3,
     }
     y = arg9->m[0][1];
     x = arg9->m[0][0];
-    func_801D85D0(arg3, arg4, arg5, func_8002FC20((y * y) + (x * x)),
-                  (struct func_801D85D0_Struct *)arg9);
+    demo25Actor11DMtxToRot(arg3, arg4, arg5, func_8002FC20((y * y) + (x * x)),
+                  (struct demo25Actor11DMtxToRot_Struct *)arg9);
 }
-#undef func_801D85D0
+#undef demo25Actor11DMtxToRot
 
-#define func_801D85D0_Struct func_801D85D0_Struct__func_801D85D0
+#define demo25Actor11DMtxToRot_Struct demo25Actor11DMtxToRot_Struct__demo25Actor11DMtxToRot
 
-struct func_801D85D0_Struct {
+struct demo25Actor11DMtxToRot_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -612,7 +612,7 @@ struct func_801D85D0_Struct {
 
 u16 func_8001EF38(f32, f32);
 
-void func_801D85D0(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct func_801D85D0_Struct *arg4) {
+void demo25Actor11DMtxToRot(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct demo25Actor11DMtxToRot_Struct *arg4) {
     *arg1 = func_8001EF38(-arg4->unk8, arg3);
     if (arg3 < 0.00100000005f) {
         if ((arg3 > 0.0f) || ((arg3 == 0.0f) && (*arg0 & 0x200))) {
@@ -627,5 +627,5 @@ void func_801D85D0(u16 *arg0, u16 *arg1, u16 *arg2, f32 arg3, struct func_801D85
     *arg0 = func_8001EF38(arg4->unk18 / arg3, arg4->unk28 / arg3);
     *arg2 = func_8001EF38(arg4->unk4 / arg3, arg4->unk0 / arg3);
 }
-#undef func_801D85D0_Struct
+#undef demo25Actor11DMtxToRot_Struct
 

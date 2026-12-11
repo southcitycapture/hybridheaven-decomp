@@ -5,27 +5,27 @@ void obj038Main(s32 arg0, s32 arg1);
 extern s32 D_801DAC48;
 extern s32 D_801DAC4C;
 extern s32 D_801DABD0;
-void func_801CDDF8(void);
-typedef struct func_801CDD3C_StructGfx {
+void demoTask5FilesReset(void);
+typedef struct demoTask5Cleanup_StructGfx {
     u32 w0;
     u32 w1;
-} func_801CDD3C_StructGfx;
-extern func_801CDD3C_StructGfx *D_801DABE8;
-extern func_801CDD3C_StructGfx D_801E0D10[];
-extern func_801CDD3C_StructGfx D_801E0F10[];
-void func_801CDDF8(void);
+} demoTask5Cleanup_StructGfx;
+extern demoTask5Cleanup_StructGfx *D_801DABE8;
+extern demoTask5Cleanup_StructGfx D_801E0D10[];
+extern demoTask5Cleanup_StructGfx D_801E0F10[];
+void demoTask5FilesReset(void);
 extern s32 demoTaskInit(s32);
 
 void obj038Init(s32 arg0, s32 arg1)
 {
-  func_801CDD3C_StructGfx *g;
-  func_801CDD3C_StructGfx *new_var;
+  demoTask5Cleanup_StructGfx *g;
+  demoTask5Cleanup_StructGfx *new_var;
   D_801DABCC = 0;
   D_801DAC48 = 0;
   D_801DAC4C = 0;
   D_801DABD0 = 0;
   demoTaskInit(5);
-  func_801CDDF8();
+  demoTask5FilesReset();
   g = (D_801DABE8 = D_801E0D10);
   g->w0 = 0xDF000000;
   g->w1 = 0;

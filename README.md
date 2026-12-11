@@ -16,13 +16,13 @@ good tooling get on real work, what each model is good at, and what it costs.
 |---|---:|---|
 | **Code** | **100.00%** | 2,826,952 of 2,826,952 bytes |
 | Functions | 100.0% | 15,938 of 15,938 |
-| Data | 99.83% | 1,064,048 of 1,065,808 bytes |
-| Fully linked code | 100.00% | 2,826,952 of 2,826,952 bytes |
-| Fully linked data | 99.83% | 1,064,048 of 1,065,808 bytes; 527 of 528 source files complete |
+| Data | 99.78% | 1,063,492 of 1,065,808 bytes |
+| Fully linked code | 99.20% | 2,804,436 of 2,826,952 bytes |
+| Fully linked data | 99.71% | 1,062,768 of 1,065,808 bytes; 525 of 528 source files complete |
 
 | Built from | Code (matched / total bytes) | Data (matched / total bytes) |
 |---|---:|---:|
-| Built from C | 2,822,068 / 2,822,068 | 1,055,152 / 1,055,152 |
+| Built from C | 2,822,068 / 2,822,068 | 1,054,596 / 1,055,152 |
 | RSP microcode written as u32 arrays in C (counted; not decompiled C) | 0 / 0 | 8,624 / 8,624 |
 | Original assembly, not C (ultralib's own .s source) | 4,680 / 4,680 | 272 / 272 |
 | Hand-written assembly matching an SDK binary object; no source exists (RSP boot microcode, cannot be C) | 204 / 204 | 0 / 0 |
@@ -31,7 +31,7 @@ good tooling get on real work, what each model is good at, and what it costs.
 
 100% counts only bytes built from C or from assembly or binary source, each in its own labelled category: c (decompiled C), microcode_array (RSP microcode kept as u32 arrays in C), original_asm (ultralib's own .s), handwritten_asm (rspboot, hand-written to match an SDK binary object with no source), original_binary; bytes still built from splat disassembly (category disassembly) never count.
 
-_Updated 2026-12-11 02:25 UTC by the publishing loop._
+_Updated 2026-12-11 08:58 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 

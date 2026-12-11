@@ -28,7 +28,7 @@ typedef struct func_801C42DC_Struct {
 } func_801C42DC_Struct;
 
 extern s32 D_801C4700(s32, s32, u32);
-f32 func_801C4750(f32 arg0, f32 arg1, f32 arg2);
+f32 stepTowardF32(f32 arg0, f32 arg1, f32 arg2);
 
 #define D (*(func_801C42DC_Struct *)&D_801BBBF0)
 
@@ -52,8 +52,8 @@ s32 func_801C42DC(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s8 arg6,
     D.unkF33 = D_801C4700(D.unkF33, arg16, arg21);
     D.unkF34 = D_801C4700(D.unkF34, arg17, arg21);
     D.unkF35 = D_801C4700(D.unkF35, arg18, arg21);
-    D.unk29C = func_801C4750(D.unk29C, arg19, arg22);
-    D.unk2A0 = func_801C4750(D.unk2A0, arg20, arg22);
+    D.unk29C = stepTowardF32(D.unk29C, arg19, arg22);
+    D.unk2A0 = stepTowardF32(D.unk2A0, arg20, arg22);
     return arg0 == D.unkF20 && arg1 == D.unkF21 && arg2 == D.unkF22 && arg3 == D.unkF23
         && arg4 == D.unkF24 && arg5 == D.unkF25 && arg6 == D.unkF26 && arg7 == D.unkF27
         && arg8 == D.unkF28 && arg9 == D.unkF29 && arg10 == D.unkF2A && arg11 == D.unkF2B

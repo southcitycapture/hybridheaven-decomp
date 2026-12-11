@@ -26,7 +26,7 @@ struct obj113Main_Elem {
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C(void *);
 extern s32 func_8013B570(void *, s32, s32, s32, void *);
-extern void func_802429C0(void *, s32);
+extern void obj113WaitFlag13E(void *, s32);
 extern void func_80243F08();
 extern u8 D_801BBC0D;
 extern s32 D_8025C6E0;
@@ -78,7 +78,7 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
         }
         D_8025C6EC = arg0;
         arg0->unk2C |= 0x80;
-        ret = func_8013B570(arg0, 0xF8, 2, 4, func_802429C0);
+        ret = func_8013B570(arg0, 0xF8, 2, 4, obj113WaitFlag13E);
         p = arg0->unk5C;
         p->unk78 = 1;
     }

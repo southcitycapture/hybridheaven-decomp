@@ -12,9 +12,9 @@ struct demo27Cut0Task3Thread0Act9_Struct0 {
     struct demo27Cut0Task3Thread0Act9_Struct1 *unk24;
 };
 extern struct demo27Cut0Task3Thread0Act9_Struct0 *D_8038D8D0;
-s32 func_801C1088(s32 a0, s32 a1, s32 a2);
-void func_801C10D8(s32 a0, s32 a1);
-s32 func_801C1134(s32 a0, s32 a1);
+s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
+void demoFrameTimerStop(s32 a0, s32 a1);
+s32 demoFrameTimerGet(s32 a0, s32 a1);
 
 
 struct demo27Cut0Task3Thread0Act3_Struct1 {
@@ -34,11 +34,11 @@ struct demo27Cut0Task3Thread0Act3_Struct0 {
 s32 demo27Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
     f32 t;
 
-    t = (f32)(u32)func_801C1134(3, 0) / 10.0f;
+    t = (f32)(u32)demoFrameTimerGet(3, 0) / 10.0f;
     ((struct demo27Cut0Task3Thread0Act3_Struct0 *)D_8038D8D0)->unk8->unk30->unk4 = 15.0f * t;
     ((struct demo27Cut0Task3Thread0Act3_Struct0 *)D_8038D8D0)->unkC->unk30->unk4 = -15.0f * t;
-    if (func_801C1088(3, 0, 10) != 0) {
-        func_801C10D8(3, 0);
+    if (demoFrameTimerElapsed(3, 0, 10) != 0) {
+        demoFrameTimerStop(3, 0);
         return 4;
     }
     return 3;

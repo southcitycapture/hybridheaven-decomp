@@ -15,7 +15,7 @@ struct pauseMenuInit_Struct {
 };
 
 extern s32 func_80126A0C(s32, u16, s32);                   /* extern */
-extern s32 func_80148044();
+extern s32 gameIsMode11();
 extern void func_801FBB30();
 extern void func_80020744();
 extern s32 camera_create(u16);
@@ -32,7 +32,7 @@ void pauseMenuInit(struct pauseMenuInit_Struct *arg0, s32 *arg1) {
     sp47 = 0;
     if (func_80126A0C((s32)arg0, 0x113, 0) != 0) {
         D_801BCC25 = 3;
-        if (func_80148044() == 0) {
+        if (gameIsMode11() == 0) {
             func_801FBB30();
         }
         func_80020744(3);

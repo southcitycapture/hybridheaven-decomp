@@ -24,8 +24,8 @@ struct demo20Cut0Task4Thread0Act2_StructA {
     struct demo20Cut0Task4Thread0Act2_StructB *unk8;
 };
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern void func_8038D28C(s32 arg0);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern void demoSoundPlay(s32 arg0);
 extern struct demo20Cut0Task4Thread0Act2_StructA *D_801DAB14;
 
 s32 demo20Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
@@ -37,8 +37,8 @@ s32 demo20Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk24->unk2C->unkC = -300.0f;
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x03480028, 0, 0x100, 10.0f);
-        func_8038D28C(0x1FB);
+        demoMotionSet(0, 0x03480028, 0, 0x100, 10.0f);
+        demoSoundPlay(0x1FB);
         return 3;
     }
     return 2;

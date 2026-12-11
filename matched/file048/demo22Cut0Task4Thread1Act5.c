@@ -25,10 +25,10 @@ struct demo22Cut0Task4Thread1Act1_Struct0 {
 };
 extern struct demo22Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
-extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
+extern s32 demoMotionBlend(s32, s32, s32, s32, f32);
 
 
 extern f32 D_801EA0D4;
@@ -42,7 +42,7 @@ s32 demo22Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
     u64 r;
     f64 d;
 
-    r = func_801C0F18(4, 1);
+    r = demoTimerGetMicros(4, 1);
     d = func_80034C24(r);
     k = D_801EA0D4;
     temp = (f32)(d / 1000000.0) / k;
@@ -50,9 +50,9 @@ s32 demo22Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
     D_801DAB14->unk8->unk8->unk24->unk2C->unkC = temp * -6.0f + 81.4000015f;
     goto L;
 L:
-    if (func_801C0DE4(4, 1, k) != 0) {
-        func_801C0EB0(4, 1);
-        func_801CC4D8(1, 0x0320001A, 0, 0, 3.0f);
+    if (demoTimerElapsed(4, 1, k) != 0) {
+        demoTimerStop(4, 1);
+        demoMotionBlend(1, 0x0320001A, 0, 0, 3.0f);
         return 6;
     }
     return 5;

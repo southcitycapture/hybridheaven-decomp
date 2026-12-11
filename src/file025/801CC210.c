@@ -3,9 +3,9 @@
 
 extern void gobjSetMidProc(s32, void *);
 extern s32 demoTaskInit(s32);
-extern void func_801CC9FC(void);
-extern void func_801CCA44(void);
-extern void func_801CCAB0(void);
+extern void demoTask4FilesReset(void);
+extern void demoMotionBindReset(void);
+extern void demoBlinkReset(void);
 extern void obj041Main(s32 arg0, s32 arg1);
 extern s32 D_801DAABC;
 extern s32 D_801DAB14;
@@ -16,53 +16,53 @@ void obj041Init(s32 arg0, s32 arg1) {
     D_801DAB14 = 0;
     D_801DAB18 = 0;
     demoTaskInit(4);
-    func_801CC9FC();
-    func_801CCA44();
-    func_801CCAB0();
+    demoTask4FilesReset();
+    demoMotionBindReset();
+    demoBlinkReset();
     gobjSetMidProc(arg0, (void *)obj041Main);
 }
 
 
-extern s32 func_801BF968(void);
+extern s32 demoIsRunning(void);
 extern void func_8013B130(void);
-extern void func_801CC2C8(s32 arg0, s32 arg1);
+extern void obj041RunTask4(s32 arg0, s32 arg1);
 
 void obj041Main(s32 arg0, s32 arg1) {
     D_801DAABC = 1;
-    if (func_801BF968() != 0) {
+    if (demoIsRunning() != 0) {
         func_8013B130();
-        gobjSetMidProc(arg0, func_801CC2C8);
+        gobjSetMidProc(arg0, obj041RunTask4);
     }
 }
 
 
-extern s32 func_801BF850(void (**)(), s32, void *);
-extern u8 D_801DAAB0[];
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
+extern u8 gDemoTask4Cmds[];
 extern u8 D_801E0BB0[];
 
-void func_801CC2C8(s32 arg0, s32 arg1) {
+void obj041RunTask4(s32 arg0, s32 arg1) {
     D_801DAB14 = arg0;
     D_801DAB18 = arg1;
-    func_801BF850(D_801DAAB0, 4, D_801E0BB0);
+    demoTaskDispatch(gDemoTask4Cmds, 4, D_801E0BB0);
 }
 
 
 
-s32 func_801CC30C(void) {
+s32 obj041IsReady(void) {
     return D_801DAABC;
 }
 
 
 extern s32 D_801DAAC0;
 
-s32 func_801CC318(void) {
+s32 demoTask4ModelsAdd(void) {
     return (D_801DAAC0 = D_801DAAC0 + 1) < 0xA;
 }
 
 
 extern s32 D_801DAAC4;
 
-s32 func_801CC334(void) {
+s32 demoTask4FilesAdd(void) {
     return (D_801DAAC4 = D_801DAAC4 + 1) < 0xA;
 }
 
@@ -70,23 +70,23 @@ extern u8 D_801E0A48[];
 extern u8 D_801E0B38[];
 
 extern void func_800279F0(void *, s32);
-extern s32 func_801C250C(void *);
-extern s32 func_801C25B0(void *);
+extern s32 demoFreeKindFiles(void *);
+extern s32 demoFreeKindFile(void *);
 extern u8 D_801BD980[];
 extern u8 D_801BEB00[];
 
-typedef struct func_801CC350_StructBuffer {
+typedef struct demoTask4Cleanup_StructBuffer {
     u8 pad[0xE0];
-} func_801CC350_StructBuffer;
+} demoTask4Cleanup_StructBuffer;
 
-#define func_801CC350_StructBuffer func_801CC350_StructBuffer__func_801CC350
+#define demoTask4Cleanup_StructBuffer demoTask4Cleanup_StructBuffer__demoTask4Cleanup
 
-typedef struct func_801CC350_StructBuffer {
+typedef struct demoTask4Cleanup_StructBuffer {
     u8 pad[0xE0];
-} func_801CC350_StructBuffer;
+} demoTask4Cleanup_StructBuffer;
 
 
-s32 func_801CC350(void) {
+s32 demoTask4Cleanup(void) {
     s32 i;
     s32 k;
     u8 *entry;
@@ -96,7 +96,7 @@ s32 func_801CC350(void) {
         if (D_801DAAC0 > 0) {
             entry = D_801E0A48;
             do {
-                func_801C250C(entry);
+                demoFreeKindFiles(entry);
                 i++;
                 entry += 0x18;
             } while (i < D_801DAAC0);
@@ -108,73 +108,73 @@ s32 func_801CC350(void) {
         if (D_801DAAC4 > 0) {
             entry = D_801E0B38;
             do {
-                func_801C25B0(entry);
+                demoFreeKindFile(entry);
                 i++;
                 entry += 0xC;
             } while (i < D_801DAAC4);
         }
         D_801DAAC4 = 0;
     }
-    func_801CC9FC();
-    func_801CCA44();
-    func_801CCAB0();
+    demoTask4FilesReset();
+    demoMotionBindReset();
+    demoBlinkReset();
     for (k = 0; k < 20; k++) {
         D_801BEB00[k] = 0;
         func_800279F0(D_801BD980 + k * 0xE0, 0xE0);
     }
     return 1;
 }
-#undef func_801CC350_StructBuffer
+#undef demoTask4Cleanup_StructBuffer
 
-typedef struct func_801CC470_Struct {
+typedef struct demoMotionSet_Struct {
     s32 unk0;
     s16 unk4;
     s16 unk6;
     f32 unk8;
-} func_801CC470_Struct;
-extern func_801CC470_Struct **D_801E06D8[];
+} demoMotionSet_Struct;
+extern demoMotionSet_Struct **gDemoMotionSetTargets[];
 
-s32 func_801CC458(s32 arg0, s32 arg1) {
-    D_801E06D8[arg0] = (func_801CC470_Struct **) arg1;
+s32 demoMotionBindSet(s32 arg0, s32 arg1) {
+    gDemoMotionSetTargets[arg0] = (demoMotionSet_Struct **) arg1;
     return 1;
 }
 
 
 
-extern func_801CC470_Struct D_801E0660[];
+extern demoMotionSet_Struct gDemoMotionSetReqs[];
 
-s32 func_801CC470(s32 arg0, s32 arg1, u16 arg2, u16 arg3, f32 arg4) {
-    func_801CC470_Struct *temp_v1;
+s32 demoMotionSet(s32 arg0, s32 arg1, u16 arg2, u16 arg3, f32 arg4) {
+    demoMotionSet_Struct *temp_v1;
 
-    temp_v1 = &D_801E0660[arg0];
+    temp_v1 = &gDemoMotionSetReqs[arg0];
     temp_v1->unk0 = arg1;
     temp_v1->unk4 = arg2;
     temp_v1->unk6 = arg3;
     temp_v1->unk8 = arg4;
-    *D_801E06D8[arg0] = temp_v1;
+    *gDemoMotionSetTargets[arg0] = temp_v1;
     return 1;
 }
 
-extern func_801CC470_Struct **D_801E0778[];
+extern demoMotionSet_Struct **gDemoMotionBlendTargets[];
 
-s32 func_801CC4C0(s32 arg0, s32 arg1) {
-    D_801E0778[arg0] = (func_801CC470_Struct **) arg1;
+s32 demoMotionBindBlend(s32 arg0, s32 arg1) {
+    gDemoMotionBlendTargets[arg0] = (demoMotionSet_Struct **) arg1;
     return 1;
 }
 
 
 
-extern func_801CC470_Struct D_801E0700[];
+extern demoMotionSet_Struct gDemoMotionBlendReqs[];
 
-s32 func_801CC4D8(s32 arg0, s32 arg1, u16 arg2, u16 arg3, f32 arg4) {
-    func_801CC470_Struct *temp_v1;
+s32 demoMotionBlend(s32 arg0, s32 arg1, u16 arg2, u16 arg3, f32 arg4) {
+    demoMotionSet_Struct *temp_v1;
 
-    temp_v1 = &D_801E0700[arg0];
+    temp_v1 = &gDemoMotionBlendReqs[arg0];
     temp_v1->unk0 = arg1;
     temp_v1->unk4 = arg2;
     temp_v1->unk6 = arg3;
     temp_v1->unk8 = arg4;
-    *D_801E0778[arg0] = temp_v1;
+    *gDemoMotionBlendTargets[arg0] = temp_v1;
     return 1;
 }
 
@@ -183,30 +183,30 @@ void func_801CC528(void) {
 }
 
 
-extern s32 D_801DAAC8;
+extern s32 gDemoActorsStarted;
 
-void func_801CC530(void) {
-    D_801DAAC8 = 1;
+void demoActorsStart(void) {
+    gDemoActorsStarted = 1;
 }
 
 
 
-s32 func_801CC540(void) {
-    return D_801DAAC8 == 0;
+s32 demoActorsWaiting(void) {
+    return gDemoActorsStarted == 0;
 }
 
-extern u8 D_801DAACC[];
+extern u8 gDemoMotionSeqState[];
 
-void func_801CC550(s32 arg0) {
-    ((s32 *)D_801DAACC)[arg0] = 0;
+void demoMotionSeqReset(s32 arg0) {
+    ((s32 *)gDemoMotionSeqState)[arg0] = 0;
 }
 
 
 
-s32 func_801CC564(s32 arg0, s32 (*arg1)(), s32 arg2, u16 arg3, u16 arg4, f32 arg5, s32 (*arg6)(), s32 arg7, u16 arg8, u16 arg9, f32 arg10) {
+s32 demoMotionSeq(s32 arg0, s32 (*arg1)(), s32 arg2, u16 arg3, u16 arg4, f32 arg5, s32 (*arg6)(), s32 arg7, u16 arg8, u16 arg9, f32 arg10) {
     s32 *temp_v1;
 
-    temp_v1 = (s32 *)(D_801DAACC + (arg0 * 4));
+    temp_v1 = (s32 *)(gDemoMotionSeqState + (arg0 * 4));
     if (*temp_v1 == 0) {
         goto case0;
     }
@@ -218,12 +218,12 @@ s32 func_801CC564(s32 arg0, s32 (*arg1)(), s32 arg2, u16 arg3, u16 arg4, f32 arg
     }
     return 0;
 case0:
-    func_801CC470(arg0, arg2, arg3, arg4, arg5);
+    demoMotionSet(arg0, arg2, arg3, arg4, arg5);
     *temp_v1 = 1;
     goto out;
 case1:
     if (arg1() != 0) {
-        func_801CC4D8(arg0, arg7, arg8, arg9, arg10);
+        demoMotionBlend(arg0, arg7, arg8, arg9, arg10);
         *temp_v1 = 2;
     }
     goto out;
@@ -237,7 +237,7 @@ out:
 }
 
 
-typedef struct func_801CC654_Struct {
+typedef struct demoBlinkAdd_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -255,15 +255,15 @@ typedef struct func_801CC654_Struct {
     s32 unk38;
     s32 unk3C;
     s32 unk40;
-} func_801CC654_Struct;
+} demoBlinkAdd_Struct;
 
-extern s32 D_801DAAFC;
-extern func_801CC654_Struct D_801E07A0[];
+extern s32 gDemoBlinkCount;
+extern demoBlinkAdd_Struct gDemoBlinks[];
 
-s32 func_801CC654(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
-    func_801CC654_Struct *temp_v1;
+s32 demoBlinkAdd(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
+    demoBlinkAdd_Struct *temp_v1;
 
-    temp_v1 = &D_801E07A0[D_801DAAFC];
+    temp_v1 = &gDemoBlinks[gDemoBlinkCount];
     temp_v1->unk0 = arg0;
     temp_v1->unk4 = arg1;
     temp_v1->unk8 = arg2;
@@ -281,16 +281,16 @@ s32 func_801CC654(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     temp_v1->unk38 = 0;
     temp_v1->unk3C = -1;
     temp_v1->unk40 = 0;
-    return D_801DAAFC += 1;
+    return gDemoBlinkCount += 1;
 }
 
-#define D_801DAAF4 D_801DAAF4__func_801CC6F4
-#define D_801E07A0 D_801E07A0__func_801CC6F4
-#define func_8012D844 func_8012D844__func_801CC6F4
-#define func_8012D894 func_8012D894__func_801CC6F4
-#define func_801CC654_Struct func_801CC654_Struct__func_801CC6F4
-#define func_801CC888_Struct func_801CC888_Struct__func_801CC6F4
-typedef struct func_801CC654_Struct {
+#define D_801DAAF4 D_801DAAF4__demoBlinkStep
+#define gDemoBlinks gDemoBlinks__demoBlinkStep
+#define func_8012D844 func_8012D844__demoBlinkStep
+#define func_8012D894 func_8012D894__demoBlinkStep
+#define demoBlinkAdd_Struct demoBlinkAdd_Struct__demoBlinkStep
+#define demoBlinkEnable_Struct demoBlinkEnable_Struct__demoBlinkStep
+typedef struct demoBlinkAdd_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -308,32 +308,32 @@ typedef struct func_801CC654_Struct {
     s32 unk38;
     s32 unk3C;
     s32 unk40;
-} func_801CC654_Struct;
-extern func_801CC654_Struct D_801E07A0[];
+} demoBlinkAdd_Struct;
+extern demoBlinkAdd_Struct gDemoBlinks[];
 extern void func_8012D844(void *, s32, s32);
 extern void func_8012D894(void *, s32, s32);
-typedef struct func_801CC888_Struct {
+typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
     s32 unk24;
-} func_801CC888_Struct;
+} demoBlinkEnable_Struct;
 
 
-typedef struct func_801CC6F4_StructEntry {
+typedef struct demoBlinkStep_StructEntry {
     s32 kind;
     s32 duration;
-} func_801CC6F4_StructEntry;
+} demoBlinkStep_StructEntry;
 
-extern func_801CC6F4_StructEntry *D_801DAAF4[];
+extern demoBlinkStep_StructEntry *D_801DAAF4[];
 
-void func_801CC6F4(s32 arg0) {
-    func_801CC654_Struct *s;
-    func_801CC6F4_StructEntry *entries;
+void demoBlinkStep(s32 arg0) {
+    demoBlinkAdd_Struct *s;
+    demoBlinkStep_StructEntry *entries;
     void *object;
     s32 index;
 
     index = arg0 - 1;
-    if ((&D_801E07A0[arg0].unk0)[-5] != 0) {
-        s = &D_801E07A0[index];
+    if ((&gDemoBlinks[arg0].unk0)[-5] != 0) {
+        s = &gDemoBlinks[index];
         if (s->unk34 == 0) {
             entries = D_801DAAF4[s->unk28];
             if (entries[s->unk38].kind == -1) {
@@ -346,7 +346,7 @@ void func_801CC6F4(s32 arg0) {
             return;
         }
         object = (void *)s->unk0;
-        if (((func_801CC888_Struct *)object)->unk24 != 0) {
+        if (((demoBlinkEnable_Struct *)object)->unk24 != 0) {
             void (*callback)(void *, s32, s32) = NULL;
             s32 kind;
 
@@ -380,31 +380,31 @@ void func_801CC6F4(s32 arg0) {
     }
 }
 #undef D_801DAAF4
-#undef D_801E07A0
+#undef gDemoBlinks
 #undef func_8012D844
 #undef func_8012D894
-#undef func_801CC654_Struct
-#undef func_801CC888_Struct
+#undef demoBlinkAdd_Struct
+#undef demoBlinkEnable_Struct
 
 
 extern void func_8012D844(void *, s32, s32);
 extern void func_8012D894(void *, s32, s32);
 
-typedef struct func_801CC888_Struct {
+typedef struct demoBlinkEnable_Struct {
     u8 pad[0x24];
     s32 unk24;
-} func_801CC888_Struct;
+} demoBlinkEnable_Struct;
 
-void func_801CC888(s32 arg0, s32 arg1) {
+void demoBlinkEnable(s32 arg0, s32 arg1) {
     void (*var_v1)(void *, s32, s32);
     s32 temp_a0;
     s32 k = 0x44;
     s32 i = arg0 - 1;
-    func_801CC888_Struct *temp_a3;
-    func_801CC654_Struct *temp_v0;
+    demoBlinkEnable_Struct *temp_a3;
+    demoBlinkAdd_Struct *temp_v0;
 
-    temp_a3 = (func_801CC888_Struct *)((func_801CC654_Struct *)((u8 *)D_801E07A0 + arg0 * k))[-1].unk0;
-    if ((temp_a3->unk24 != 0) && (temp_v0 = (func_801CC654_Struct *)((u8 *)D_801E07A0 + i * k),temp_v0->unk30 = arg1, arg1 == 0)) {
+    temp_a3 = (demoBlinkEnable_Struct *)((demoBlinkAdd_Struct *)((u8 *)gDemoBlinks + arg0 * k))[-1].unk0;
+    if ((temp_a3->unk24 != 0) && (temp_v0 = (demoBlinkAdd_Struct *)((u8 *)gDemoBlinks + i * k),temp_v0->unk30 = arg1, arg1 == 0)) {
         temp_a0 = temp_v0->unk24;
         var_v1 = NULL;
         if (temp_a0 == 1) {
@@ -422,20 +422,20 @@ void func_801CC888(s32 arg0, s32 arg1) {
 
 
 
-void func_801CC948(s32 arg0, s32 arg1) {
+void demoBlinkSetAlt(s32 arg0, s32 arg1) {
     void (*var_v1)(void *, s32, s32);
     s32 temp_a0;
     s32 temp_t1;
     s32 temp_a2;
-    func_801CC654_Struct *temp_a3;
-    func_801CC654_Struct *temp_v0;
+    demoBlinkAdd_Struct *temp_a3;
+    demoBlinkAdd_Struct *temp_v0;
 
     temp_t1 = 0x44;
     temp_a2 = arg0 - 1;
-    temp_a3 = (func_801CC654_Struct *)*(s32 *)((u8 *)D_801E07A0 + arg0 * temp_t1 - 0x44);
+    temp_a3 = (demoBlinkAdd_Struct *)*(s32 *)((u8 *)gDemoBlinks + arg0 * temp_t1 - 0x44);
     if (temp_a3->unk24 != 0) {
         var_v1 = NULL;
-        temp_v0 = (func_801CC654_Struct *)((u8 *)D_801E07A0 + temp_a2 * temp_t1);
+        temp_v0 = (demoBlinkAdd_Struct *)((u8 *)gDemoBlinks + temp_a2 * temp_t1);
         temp_a0 = temp_v0->unk24;
         temp_v0->unk2C = arg1;
         if (temp_a0 == 1) {
@@ -452,29 +452,29 @@ void func_801CC948(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801C2608(s32, void *);
-extern void func_801C26C4(s32, void *);
+extern void demoKindFilesSlotsInit(s32, void *);
+extern void demoKindFileSlotsInit(s32, void *);
 
-void func_801CC9FC(void) {
+void demoTask4FilesReset(void) {
     D_801DAAC0 = 0;
     D_801DAAC4 = 0;
-    func_801C2608(0xA, D_801E0A48);
-    func_801C26C4(0xA, D_801E0B38);
+    demoKindFilesSlotsInit(0xA, D_801E0A48);
+    demoKindFileSlotsInit(0xA, D_801E0B38);
 }
 
 
-void func_801CCA44(void) {
+void demoMotionBindReset(void) {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        D_801E06D8[i] = NULL;
-        D_801E0778[i] = NULL;
+        gDemoMotionSetTargets[i] = NULL;
+        gDemoMotionBlendTargets[i] = NULL;
     }
 }
 
-#define D_801E07A0 D_801E07A0__func_801CCAB0
-#define func_801CC654_Struct func_801CC654_Struct__func_801CCAB0
-typedef struct func_801CC654_Struct {
+#define gDemoBlinks gDemoBlinks__demoBlinkReset
+#define demoBlinkAdd_Struct demoBlinkAdd_Struct__demoBlinkReset
+typedef struct demoBlinkAdd_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -492,41 +492,41 @@ typedef struct func_801CC654_Struct {
     s32 unk38;
     s32 unk3C;
     s32 unk40;
-} func_801CC654_Struct;
-extern func_801CC654_Struct D_801E07A0[];
+} demoBlinkAdd_Struct;
+extern demoBlinkAdd_Struct gDemoBlinks[];
 
 
-func_801CC654_Struct D_801E07A0[10];
+demoBlinkAdd_Struct gDemoBlinks[10];
 
-void func_801CCAB0(void) {
+void demoBlinkReset(void) {
     s32 i;
 
-    D_801DAAFC = 0;
+    gDemoBlinkCount = 0;
     for (i = 0; i < 10; i++) {
-        D_801E07A0[i].unk0 = 0;
-        D_801E07A0[i].unk4 = 0;
-        D_801E07A0[i].unk8 = 0;
-        D_801E07A0[i].unkC = 0;
-        D_801E07A0[i].unk10 = 0;
-        D_801E07A0[i].unk14 = 0;
-        D_801E07A0[i].unk18 = 0;
-        D_801E07A0[i].unk1C = 0;
-        D_801E07A0[i].unk20 = 0;
-        D_801E07A0[i].unk24 = 0;
-        D_801E07A0[i].unk28 = -1;
-        D_801E07A0[i].unk2C = 0;
-        D_801E07A0[i].unk30 = 0;
-        D_801E07A0[i].unk34 = 0;
-        D_801E07A0[i].unk38 = 0;
-        D_801E07A0[i].unk3C = -1;
-        D_801E07A0[i].unk40 = 0;
+        gDemoBlinks[i].unk0 = 0;
+        gDemoBlinks[i].unk4 = 0;
+        gDemoBlinks[i].unk8 = 0;
+        gDemoBlinks[i].unkC = 0;
+        gDemoBlinks[i].unk10 = 0;
+        gDemoBlinks[i].unk14 = 0;
+        gDemoBlinks[i].unk18 = 0;
+        gDemoBlinks[i].unk1C = 0;
+        gDemoBlinks[i].unk20 = 0;
+        gDemoBlinks[i].unk24 = 0;
+        gDemoBlinks[i].unk28 = -1;
+        gDemoBlinks[i].unk2C = 0;
+        gDemoBlinks[i].unk30 = 0;
+        gDemoBlinks[i].unk34 = 0;
+        gDemoBlinks[i].unk38 = 0;
+        gDemoBlinks[i].unk3C = -1;
+        gDemoBlinks[i].unk40 = 0;
     }
 }
-#undef D_801E07A0
-#undef func_801CC654_Struct
+#undef gDemoBlinks
+#undef demoBlinkAdd_Struct
 
 
-void func_801CCCC8(s32 arg0, s32 arg1) {
+void obj041Cmd5Nop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -534,14 +534,14 @@ void func_801CCCC8(s32 arg0, s32 arg1) {
 }
 
 
-void func_801CCCD4(s32 arg0, s32 arg1) {
+void obj041Cmd6Restart(s32 arg0, s32 arg1) {
     s32 temp = D_801DAB14;
 
     gobjSetMidProc(temp, (void *) obj041Main);
 }
 
 
-void func_801CCD08(s32 arg0, s32 arg1) {
+void obj041Cmd7Nop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

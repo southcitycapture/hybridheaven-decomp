@@ -1,5 +1,5 @@
 #include "common.h"
-typedef struct func_801C3C14_Struct {
+typedef struct titleNewGameStart_Struct {
     u8 pad[0x2];
     u16 unk2;
     u16 unk4;
@@ -10,16 +10,16 @@ typedef struct func_801C3C14_Struct {
     u16 unk3A2;
     u8 pad4[0xEF2 - 0x3A4];
     u16 unkEF2;
-} func_801C3C14_Struct;
-extern func_801C3C14_Struct D_801BBBF0;
-extern s32 D_801CC8A8;
-extern u8 D_801CC8CC;
+} titleNewGameStart_Struct;
+extern titleNewGameStart_Struct D_801BBBF0;
+extern s32 gTitleLogoObj;
+extern u8 gTitleFadeState;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern s32 gobjCreateChild(s32, void *);
 extern void gobjSetMidProc(s32, void *);
 extern s32 camera_create(u16);
-s32 func_801C125C(s8 arg0);
-typedef struct func_801C1308_Struct {
+s32 titleFadeInStart(s8 arg0);
+typedef struct titleInitGwBytes17_Struct {
     u8 pad[0x17];
     s8 unk17;
     s8 unk18;
@@ -27,13 +27,13 @@ typedef struct func_801C1308_Struct {
     s8 unk1A;
     u8 unk1B;
     u8 unk1C;
-} func_801C1308_Struct;
+} titleInitGwBytes17_Struct;
 
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
 extern void func_800208C4(s32);
 extern void obj057Main();
-extern void *D_801CC8A0;
+extern void *gTitleObj;
 extern s32 D_801CC8AC;
 extern s32 D_801CC8B0;
 extern u8 D_801CC9BC[];
@@ -52,27 +52,27 @@ void obj057Init(void *arg0, s32 arg1) {
     f32 temp;
     f32 t;
     f32 z;
-    func_801C1308_Struct *flags;
+    titleInitGwBytes17_Struct *flags;
     f32 sp5C;
     f32 v;
 
     v = func_8001EAD0(0x266);
     temp = func_8001EB64(0x266);
-    D_801CC8A0 = arg0;
+    gTitleObj = arg0;
     sp5C = v / temp;
     D_801C11BC(0x64);
-    if (D_801CC8CC == 2) {
+    if (gTitleFadeState == 2) {
         camera_create(0x100);
-        D_801CC8A8 = gobjCreateChild((s32)arg0, D_801CC9BC);
+        gTitleLogoObj = gobjCreateChild((s32)arg0, D_801CC9BC);
         D_801CC8AC = gobjCreateChild((s32)arg0, D_801CC9E4);
         D_801CC8B0 = gobjCreateChild((s32)arg0, D_801CCA0C);
         t = 10.0f;
         z = 0.0f;
         v = (t < 0.0f) ? -t : t;
         func_8011AAF4(D_801CEAE0, 0x205, (s32)arg0, 0, 1, 3.0f, t, z, 2.0f, 3.0f, z, v * sp5C + z, 2.0f, z, 30.0f, -1, 0xFFFFFFFF);
-        func_801C125C(-3);
+        titleFadeInStart(-3);
         ((obj057Init_Struct *)arg0)->unk3C = 0;
-        flags = (func_801C1308_Struct *)&D_801BBBF0;
+        flags = (titleInitGwBytes17_Struct *)&D_801BBBF0;
         flags->unk17 = 0;
         flags->unk18 = 1;
         flags->unk19 = 1;

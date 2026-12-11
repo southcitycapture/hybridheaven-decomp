@@ -1,32 +1,32 @@
-#define func_800170C8 func_800170C8__merge_frozen
+#define resFree resFree__merge_frozen
 #include "common.h"
 
 
-extern f64 func_800152C8(f64, f64 *);
+extern f64 mathModf(f64, f64 *);
 
-f64 func_80015370(f64 arg0)
+f64 mathFloor(f64 arg0)
 {
   f64 sp18;
   if (arg0 < 0.0)
   {
-    if (func_800152C8(-arg0, &sp18) != 0)
+    if (mathModf(-arg0, &sp18) != 0)
     {
       sp18 += 1.0;
     }
     return -sp18;
   }
-  func_800152C8(-arg0, &sp18);
+  mathModf(-arg0, &sp18);
   return sp18;
 }
 
-#define func_80015370 func_80015370__func_800153FC
+#define mathFloor mathFloor__mathCeil
 
-f64 func_80015370(f64);                             /* extern */
+f64 mathFloor(f64);                             /* extern */
 
-f64 func_800153FC(f64 arg0) {
-    return -func_80015370(-arg0);
+f64 mathCeil(f64 arg0) {
+    return -mathFloor(-arg0);
 }
-#undef func_80015370
+#undef mathFloor
 
 #define picReadHeader picReadHeader__picOpen
 #define picCacheClear picCacheClear__picOpen
@@ -201,7 +201,7 @@ s32 picDecode15(s32 arg0, s32 arg1, picDecode15_Struct *arg2) {
 #define picDecodeSkips picDecodeSkips__picDecode16
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16
 #define picIsWritten picIsWritten__picDecode16
-#define func_80016BA0 func_80016BA0__picDecode16
+#define picScratchAlloc picScratchAlloc__picDecode16
 #define heapFree heapFree__picDecode16
 typedef struct picDecode4_Struct {
     s32 unk0;
@@ -224,7 +224,7 @@ typedef struct picDecodeSkips_Struct {
 } picDecodeSkips_Struct;
 extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
 extern s32 picIsWritten(s32 arg0, s32 arg1);
-extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
+extern s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern s32 heapFree();
 #undef picDecode4
 
@@ -244,7 +244,7 @@ typedef struct picDecode16_Arg {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef heapFree
 #define D_8008DFB4 D_8008DFB4__picDecode16_83aff683
 #define picDecode16_Arg picDecode16_Arg__picDecode16_83aff683
@@ -252,12 +252,12 @@ typedef struct picDecode16_Arg {
 #define picDecodeSkips picDecodeSkips__picDecode16_83aff683
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16_83aff683
 #define picIsWritten picIsWritten__picDecode16_83aff683
-#define func_80016BA0 func_80016BA0__picDecode16_83aff683
+#define picScratchAlloc picScratchAlloc__picDecode16_83aff683
 #define func_80017014 func_80017014__picDecode16_83aff683
-#define func_80017384 func_80017384__picDecode16_83aff683
+#define resSetFile resSetFile__picDecode16_83aff683
 #define heapFree heapFree__picDecode16_83aff683
 unsigned short func_80017014(int arg0);
-int func_80017384(int arg0, unsigned short arg1);
+int resSetFile(int arg0, unsigned short arg1);
 extern s32 D_8008DFB4;
 typedef struct picDecodeSkips_Struct {
     s32 unk0;
@@ -267,7 +267,7 @@ typedef struct picDecodeSkips_Struct {
 } picDecodeSkips_Struct;
 void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
 s32 picIsWritten(s32 arg0, s32 arg1);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern s32 heapFree();
 
 
@@ -299,7 +299,7 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
     pixels = arg2->unk0 * arg2->unk4;
     half = pixels / 8;
     bytes = (half + 7) & ~7;
-    buf = (s32)func_80016BA0(bytes, &allocated);
+    buf = (s32)picScratchAlloc(bytes, &allocated);
     D_8008DFB4 = buf;
     picDecodeSkips((void *)arg2);
     for (i = 0; i < pixels; i++) {
@@ -319,15 +319,15 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef func_80017014
-#undef func_80017384
+#undef resSetFile
 #undef heapFree
 #define D_8008DFB4 D_8008DFB4__picDecode16
 #define picDecodeSkips picDecodeSkips__picDecode16
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16
 #define picIsWritten picIsWritten__picDecode16
-#define func_80016BA0 func_80016BA0__picDecode16
+#define picScratchAlloc picScratchAlloc__picDecode16
 #define heapFree heapFree__picDecode16
 #undef D_8008DFB4
 #undef picDecode4
@@ -335,7 +335,7 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef heapFree
 
 #define D_8008DFB0 D_8008DFB0__picDecode8
@@ -348,7 +348,7 @@ s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
 #define picDecodeSkips picDecodeSkips__picDecode8
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode8
 #define picIsWritten picIsWritten__picDecode8
-#define func_80016BA0 func_80016BA0__picDecode8
+#define picScratchAlloc picScratchAlloc__picDecode8
 #define heapFree heapFree__picDecode8
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
@@ -389,7 +389,7 @@ typedef struct picDecodeSkips_Struct {
 } picDecodeSkips_Struct;
 extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
 extern s32 picIsWritten(s32 arg0, s32 arg1);
-extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
+extern s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern s32 heapFree();
 /* GGA: picDecode8 */
 #undef picDecode4
@@ -402,7 +402,7 @@ extern s32 heapFree();
 #define picDecodeSkips picDecodeSkips__picDecode8_1455619d
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode8_1455619d
 #define picIsWritten picIsWritten__picDecode8_1455619d
-#define func_80016BA0 func_80016BA0__picDecode8_1455619d
+#define picScratchAlloc picScratchAlloc__picDecode8_1455619d
 typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
@@ -430,7 +430,7 @@ extern s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2);
 extern void picReadPalette(s32 arg0, picReadPalette_Struct *arg1);
 extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
 extern s32 picIsWritten(s32 arg0, s32 arg1);
-extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
+extern s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
 /* GGA: picDecode8 */
@@ -447,7 +447,7 @@ s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
         arg2->unk20 = (arg2->unk1C + arg2->unk0 * arg2->unk4 + 7) & ~7;
         picReadPalette(0x100, (void *)arg2);
     }
-    D_8008DFB4 = (s32)func_80016BA0(n / 8 + 1, &sp3C);
+    D_8008DFB4 = (s32)picScratchAlloc(n / 8 + 1, &sp3C);
     picDecodeSkips((void *)arg2);
     {
         s32 v;
@@ -472,7 +472,7 @@ s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef D_8008DFB0
 #undef D_8008DFB4
 #undef picDecode4_Struct
@@ -482,13 +482,13 @@ s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef heapFree
 
 #define picReadPalette picReadPalette__picDecode4
 #define picDecodeSkips picDecodeSkips__picDecode4
 #define picIsWritten picIsWritten__picDecode4
-#define func_80016BA0 func_80016BA0__picDecode4
+#define picScratchAlloc picScratchAlloc__picDecode4
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
 
@@ -496,7 +496,7 @@ struct picReadPalette_Struct;
 struct picDecodeSkips_Struct;
 void picReadPalette(s32 arg0, struct picReadPalette_Struct *arg1);
 void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 s32 picIsWritten(s32 arg0, s32 arg1);
 
 typedef struct picDecode4_Struct {
@@ -515,14 +515,14 @@ typedef struct picDecode4_Struct {
 #undef picReadPalette
 #undef picDecodeSkips
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #define picDecode4_Struct picDecode4_Struct__picDecode4_1f295acf
 #define picReadPalette picReadPalette__picDecode4_1f295acf
 #define picReadPalette_Struct picReadPalette_Struct__picDecode4_1f295acf
 #define picDecodeSkips picDecodeSkips__picDecode4_1f295acf
 #define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode4_1f295acf
 #define picIsWritten picIsWritten__picDecode4_1f295acf
-#define func_80016BA0 func_80016BA0__picDecode4_1f295acf
+#define picScratchAlloc picScratchAlloc__picDecode4_1f295acf
 #define heapFree heapFree__picDecode4_1f295acf
 typedef struct picReadPalette_Struct {
     u8 pad0[0x14];
@@ -542,7 +542,7 @@ extern s32 heapFree();
 
 struct picReadPalette_Struct;
 void picReadPalette(s32 arg0, struct picReadPalette_Struct *arg1);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 s32 picIsWritten(s32 arg0, s32 arg1);
 
 typedef struct picDecode4_Struct {
@@ -575,7 +575,7 @@ s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2) {
         arg2->unk20 = (arg2->unk1C + palette_bytes + 7) & ~7;
         picReadPalette(0x10, (struct picReadPalette_Struct *)arg2);
     }
-    D_8008DFB4 = (s32)func_80016BA0((temp_lo / 8) + 1, &sp40);
+    D_8008DFB4 = (s32)picScratchAlloc((temp_lo / 8) + 1, &sp40);
     picDecodeSkips((struct picDecodeSkips_Struct__picDecodeSkips *)arg2);
     k = 0;
     for (i = 0; i < arg2->unk4; i++) {
@@ -597,16 +597,16 @@ s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2) {
 #undef picDecodeSkips
 #undef picDecodeSkips_Struct
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 #undef heapFree
 #define picReadPalette picReadPalette__picDecode4
 #define picDecodeSkips picDecodeSkips__picDecode4
 #define picIsWritten picIsWritten__picDecode4
-#define func_80016BA0 func_80016BA0__picDecode4
+#define picScratchAlloc picScratchAlloc__picDecode4
 #undef picReadPalette
 #undef picDecodeSkips
 #undef picIsWritten
-#undef func_80016BA0
+#undef picScratchAlloc
 
 
 typedef struct picReadPalette_Struct {
@@ -1211,7 +1211,7 @@ void picMarkWritten(s32 arg0, s32 arg1) {
 }
 
 
-void func_80016B64(void) {
+void picUnusedStub(void) {
 }
 
 
@@ -1227,14 +1227,14 @@ extern u16 D_800892B0[];
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
 
-struct func_80016BA0_Struct {
+struct picScratchAlloc_Struct {
     u8 pad[0xA0];
     s16 unkA0;
     s16 unkA2;
     s16 unkA4;
 };
 
-s32 *func_80016BA0(u32 arg0, s32 *arg1) {
+s32 *picScratchAlloc(u32 arg0, s32 *arg1) {
     s32 *temp_v0;
     s32 *var_a1;
     s32 *var_v1_3;
@@ -1248,9 +1248,9 @@ s32 *func_80016BA0(u32 arg0, s32 *arg1) {
     temp_v0 = heapMalloc(arg0, arg1);
     var_a1 = temp_v0;
     if (temp_v0 == NULL) {
-        if (((struct func_80016BA0_Struct *)D_800892B0)->unkA4 != 0) {
+        if (((struct picScratchAlloc_Struct *)D_800892B0)->unkA4 != 0) {
             if (mainIsHiRes() != 0) {
-                idx = ((struct func_80016BA0_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
@@ -1258,7 +1258,7 @@ s32 *func_80016BA0(u32 arg0, s32 *arg1) {
                 }
                 var_a1 = (s32 *)(D_80400000 + (var_v1 << 20));
             } else {
-                idx = ((struct func_80016BA0_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
@@ -1330,9 +1330,9 @@ s32 picReadBits(s32 arg0) {
 }
 
 
-extern s32 func_80017384(s32 arg0, u16 arg1);
-#define func_800173B8 func_800173B8__decl1139
-extern s32 func_800173B8(s32, s32);
+extern s32 resSetFile(s32 arg0, u16 arg1);
+#define resSetAddr resSetAddr__decl1139
+extern s32 resSetAddr(s32, s32);
 
 /* GGA: resClearTable */
 void resClearTable(void) {
@@ -1340,14 +1340,14 @@ void resClearTable(void) {
 
     var_s0 = 0;
     do {
-        func_80017384(var_s0, 0);
-        func_800173B8(var_s0, 0);
+        resSetFile(var_s0, 0);
+        resSetAddr(var_s0, 0);
         var_s0 += 1;
     } while (var_s0 != 0x100);
 }
-#undef func_800173B8
+#undef resSetAddr
 
-#define func_80016EAC func_80016EAC__func_80016E40
+#define func_80016EAC func_80016EAC__resAllocTop
 
 extern s32 func_80016EAC(s32, s32);
 extern s32 heapMallocTop(s32);
@@ -1355,7 +1355,7 @@ extern void osInvalICache(s32, s32);
 extern void osInvalDCache(s32, s32);
 extern s32 D_801BBC10;
 
-s32 func_80016E40(s32 arg0) {
+s32 resAllocTop(s32 arg0) {
     s32 temp_v0;
 
     if (D_801BBC10 != 0) {
@@ -1372,8 +1372,8 @@ s32 func_80016E40(s32 arg0) {
 
 
 extern s32 resCount(void);
-extern s32 func_800173B8(s32, s32);
-extern s32 func_8001703C(s32);
+extern s32 resSetAddr(s32, s32);
+extern s32 resGetAddr(s32);
 s32 func_80016EAC(arg0, arg1)
 u16 arg0;
 s32 arg1;
@@ -1384,23 +1384,23 @@ s32 arg1;
     if (v >= 0xFF) {
         return 1;
     }
-    func_80017384(v + 1, func_80017014(v));
-    func_800173B8(v + 1, func_8001703C(v));
-    func_80017384(v, arg0);
-    func_800173B8(v, arg1);
+    resSetFile(v + 1, func_80017014(v));
+    resSetAddr(v + 1, resGetAddr(v));
+    resSetFile(v, arg0);
+    resSetAddr(v, arg1);
     return 0;
 }
 
 
 extern s32 D_80016EAC(u16, s32);
 
-extern s32 func_800173B8(s32, s32);
+extern s32 resSetAddr(s32, s32);
 extern s32 resCount(void);
-s32 func_80016F34(u16 arg0, s32 arg1, s32 arg2) {
+s32 resRegister(u16 arg0, s32 arg1, s32 arg2) {
     if (D_80016EAC(arg0, arg1) != 0) {
         return 1;
     }
-    func_800173B8(resCount(), arg1 + arg2);
+    resSetAddr(resCount(), arg1 + arg2);
     return 0;
 }
 
@@ -1459,14 +1459,14 @@ u16 func_80017014(s32 arg0) {
 }
 
 
-typedef struct func_8001703C_Struct {
+typedef struct resGetAddr_Struct {
     s32 value;
     s32 unk4;
-} func_8001703C_Struct;
+} resGetAddr_Struct;
 
-extern func_8001703C_Struct D_8008DFC4[];
+extern resGetAddr_Struct D_8008DFC4[];
 
-s32 func_8001703C(s32 arg0) {
+s32 resGetAddr(s32 arg0) {
     if (arg0 >= 0x100) {
         return -1;
     }
@@ -1493,26 +1493,26 @@ s32 resFindFile(u16 arg0)
 }
 #undef func_80017014
 
-#define func_8001703C func_8001703C__func_800170C8
-#define resFindFile resFindFile__func_800170C8
-s32 func_8001703C(s32 arg0);
+#define resGetAddr resGetAddr__resFree
+#define resFindFile resFindFile__resFree
+s32 resGetAddr(s32 arg0);
 s32 resFindFile(s32);
 #define resRemove resRemove__decl1290
 extern s32 resRemove(s32);
 extern s32 heapFree();
 
-#undef func_8001703C
+#undef resGetAddr
 #undef resFindFile
-#undef func_800170C8
+#undef resFree
 #undef resRemove
-#define func_8001703C func_8001703C__func_800170C8_79141b46
-#define resFindFile resFindFile__func_800170C8_79141b46
-#define resRemove resRemove__func_800170C8_79141b46
-s32 func_8001703C(s32 arg0);
+#define resGetAddr resGetAddr__resFree_79141b46
+#define resFindFile resFindFile__resFree_79141b46
+#define resRemove resRemove__resFree_79141b46
+s32 resGetAddr(s32 arg0);
 s32 resFindFile(u16 arg0);
 extern s32 resRemove(s32);
 
-s32 func_800170C8(u16 arg0) {
+s32 resFree(u16 arg0) {
     s32 idx;
     s32 ret;
 
@@ -1520,33 +1520,33 @@ s32 func_800170C8(u16 arg0) {
     if (idx == -1) {
         return 0;
     }
-    ret = heapFree(func_8001703C(idx));
+    ret = heapFree(resGetAddr(idx));
     resRemove(idx);
     return ret;
 }
-#undef func_8001703C
+#undef resGetAddr
 #undef resFindFile
 #undef resRemove
-#define func_8001703C func_8001703C__func_800170C8
-#define resFindFile resFindFile__func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
+#define resGetAddr resGetAddr__resFree
+#define resFindFile resFindFile__resFree
+#define resFree resFree__merge_frozen
 #define resRemove resRemove__decl1290
 #undef resRemove
-#undef func_8001703C
+#undef resGetAddr
 #undef resFindFile
 
-#define resFindFile resFindFile__func_80017120
+#define resFindFile resFindFile__resDrop
 
 s32 resFindFile(s32);
 
 #undef resFindFile
-#define resFindFile resFindFile__func_80017120_adbd7ed4
-#define resRemove resRemove__func_80017120_adbd7ed4
+#define resFindFile resFindFile__resDrop_adbd7ed4
+#define resRemove resRemove__resDrop_adbd7ed4
 s32 resFindFile(u16 arg0);
 extern s32 resRemove(s32);
 
 
-s32 func_80017120(u16 arg0) {
+s32 resDrop(u16 arg0) {
     s32 temp_v0;
 
     temp_v0 = resFindFile(arg0);
@@ -1558,19 +1558,19 @@ s32 func_80017120(u16 arg0) {
 }
 #undef resFindFile
 #undef resRemove
-#define resFindFile resFindFile__func_80017120
+#define resFindFile resFindFile__resDrop
 #undef resFindFile
 
-#define func_800170C8 func_800170C8__resFreeList
+#define resFree resFree__resFreeList
 
-s32 func_800170C8(s32);                             /* extern */
+s32 resFree(s32);                             /* extern */
 
 /* GGA: resFreeList */
 s32 resFreeList(s32 *arg0) {
     s32 temp_v1;
 
     for (;;) {
-        temp_v1 = func_800170C8(*arg0 & 0x0FFFFFFF & 0xFFFF);
+        temp_v1 = resFree(*arg0 & 0x0FFFFFFF & 0xFFFF);
         if (*arg0 & 0x40000000) {
             break;
         }
@@ -1578,14 +1578,14 @@ s32 resFreeList(s32 *arg0) {
     }
     return temp_v1;
 }
-#undef func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
+#undef resFree
+#define resFree resFree__merge_frozen
 #define resCount resCount__resFreeAllBut
 #define func_80017014 func_80017014__resFreeAllBut
-#define func_800170C8 func_800170C8__resFreeAllBut
+#define resFree resFree__resFreeAllBut
 s32 resCount();                                /* extern */
 u16 func_80017014(s32 arg0);
-s32 func_800170C8(s32);                             /* extern */
+s32 resFree(s32);                             /* extern */
 
 
 /* GGA: resFreeAllBut */
@@ -1601,7 +1601,7 @@ loop_1:
         temp_v0 = func_80017014(var_s0);
         if (temp_v0 != 0) {
             if (temp_v0 != arg0) {
-                var_s1 = func_800170C8(temp_v0 & 0xFFFF);
+                var_s1 = resFree(temp_v0 & 0xFFFF);
             } else {
                 var_s0 += 1;
             }
@@ -1612,14 +1612,14 @@ loop_1:
 }
 #undef resCount
 #undef func_80017014
-#undef func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
+#undef resFree
+#define resFree resFree__merge_frozen
 #define resInList resInList__resFreeNotInList
 
 s32 resInList(u16, s32);
 
 /* GGA: resFreeNotInList */
-extern s32 func_800170C8();
+extern s32 resFree();
 s32 resFreeNotInList(s32 arg0) {
     u16 temp_s0;
     u16 temp_v0;
@@ -1634,7 +1634,7 @@ loop_1:
         temp_s0 = temp_v0;
         if (temp_v0 != 0) {
             if (resInList(temp_s0, arg0) == -1) {
-                var_s2 = func_800170C8(temp_s0 & 0xFFFF);
+                var_s2 = resFree(temp_s0 & 0xFFFF);
             } else {
                 var_s1 += 1;
             }
@@ -1645,12 +1645,12 @@ loop_1:
 }
 #undef resInList
 
-#define resFindAddr resFindAddr__func_800172F4
+#define resFindAddr resFindAddr__resFreeTop
 
 extern s32 resFindAddr(s32 arg0);
 
 extern s32 resRemove(s32);
-s32 func_800172F4(void) {
+s32 resFreeTop(void) {
     s32 temp_s0;
 
     temp_s0 = D_801BBC10;
@@ -1680,7 +1680,7 @@ s32 resFreeAddr(s32 arg0) {
 
 
 
-s32 func_80017384(s32 arg0, u16 arg1) {
+s32 resSetFile(s32 arg0, u16 arg1) {
     if (arg0 >= 0x100) {
         return -1;
     }
@@ -1689,7 +1689,7 @@ s32 func_80017384(s32 arg0, u16 arg1) {
 }
 
 
-s32 func_800173B8(s32 arg0, s32 arg1) {
+s32 resSetAddr(s32 arg0, s32 arg1) {
     if (arg0 >= 0x100) {
         return -1;
     }
@@ -1707,8 +1707,8 @@ s32 resRemove(s32 arg0) {
         return -1;
     }
     for (i = arg0; i <= v; i++) {
-        func_80017384(i, func_80017014(i + 1));
-        func_800173B8(i, func_8001703C(i + 1));
+        resSetFile(i, func_80017014(i + 1));
+        resSetAddr(i, resGetAddr(i + 1));
     }
     return 0;
 }
@@ -1727,37 +1727,37 @@ loop_1:
     return -1;
 }
 
-#define func_8001703C func_8001703C__resFindAddr
+#define resGetAddr resGetAddr__resFindAddr
 
-extern s32 func_8001703C(s32 arg0);
+extern s32 resGetAddr(s32 arg0);
 
 /* GGA: resFindAddr */
 s32 resFindAddr(s32 arg0) {
     s32 i;
 
     for (i = 0; i != 0x100; i++) {
-        if (func_8001703C(i) == arg0) {
+        if (resGetAddr(i) == arg0) {
             return i;
         }
     }
     return -1;
 }
-#undef func_8001703C
+#undef resGetAddr
 
-#define D_8008E7C0 D_8008E7C0__func_8001752C
+#define D_8008E7C0 D_8008E7C0__resRefRegister
 extern u16 D_8008E7C0[];
 extern s16 D_8008E9C0[];
 
 #undef D_8008E7C0
-#define D_8008E7C0 D_8008E7C0__func_8001752C_8e3a5150
-#define func_80017014 func_80017014__func_8001752C_8e3a5150
-#define func_80017384 func_80017384__func_8001752C_8e3a5150
+#define D_8008E7C0 D_8008E7C0__resRefRegister_8e3a5150
+#define func_80017014 func_80017014__resRefRegister_8e3a5150
+#define resSetFile resSetFile__resRefRegister_8e3a5150
 unsigned short func_80017014(int);
-int func_80017384(int, unsigned short);
+int resSetFile(int, unsigned short);
 extern s16 D_8008E7C0[];
 
 
-s32 func_8001752C(u16 arg0, s32 arg1)
+s32 resRefRegister(u16 arg0, s32 arg1)
 {
   D_80016EAC(arg0, arg1);
   do {
@@ -1769,8 +1769,8 @@ s32 func_8001752C(u16 arg0, s32 arg1)
 }
 #undef D_8008E7C0
 #undef func_80017014
-#undef func_80017384
-#define D_8008E7C0 D_8008E7C0__func_8001752C
+#undef resSetFile
+#define D_8008E7C0 D_8008E7C0__resRefRegister
 #undef D_8008E7C0
 
 
@@ -1778,7 +1778,7 @@ extern u16 D_8008D5AC;
 extern s16 D_8008E7C0[];
 extern s16 D_8008E9C0[];
 
-s32 func_80017594(u16 arg0) {
+s32 resRefRetain(u16 arg0) {
     s32 i;
 
     for (i = 0; i <= (s32) D_8008D5AC; i++) {
@@ -1790,71 +1790,71 @@ s32 func_80017594(u16 arg0) {
     return 0;
 }
 
-#define D_800892B0 D_800892B0__func_80017608
-#define D_8008E7C0 D_8008E7C0__func_80017608
-#define D_8008E9C0 D_8008E9C0__func_80017608
-#define func_800170C8 func_800170C8__func_80017608
+#define D_800892B0 D_800892B0__resRefFreeAll
+#define D_8008E7C0 D_8008E7C0__resRefFreeAll
+#define D_8008E9C0 D_8008E9C0__resRefFreeAll
+#define resFree resFree__resRefFreeAll
 
-struct func_80017608_Struct {
+struct resRefFreeAll_Struct {
     u8 pad[0x42FC];
     u16 unk42FC;
 };
 
-extern s32 func_800170C8(u16);
-extern struct func_80017608_Struct D_800892B0;
+extern s32 resFree(u16);
+extern struct resRefFreeAll_Struct D_800892B0;
 extern u8 D_8008E7C0[];
 extern u8 D_8008E9C0[];
 
 #undef D_800892B0
 #undef D_8008E7C0
 #undef D_8008E9C0
-#undef func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
-#define D_8008E7C0 D_8008E7C0__func_80017608_545d3373
-#define func_800170C8 func_800170C8__func_80017608_545d3373
-#define func_80017608_Struct func_80017608_Struct__func_80017608_545d3373
+#undef resFree
+#define resFree resFree__merge_frozen
+#define D_8008E7C0 D_8008E7C0__resRefFreeAll_545d3373
+#define resFree resFree__resRefFreeAll_545d3373
+#define resRefFreeAll_Struct resRefFreeAll_Struct__resRefFreeAll_545d3373
 extern u16 D_8008E7C0[];
-s32 func_800170C8(s32 arg0);
+s32 resFree(s32 arg0);
 
 
-struct func_80017608_Struct {
+struct resRefFreeAll_Struct {
     u8 pad[0x42FC];
     u16 unk42FC;
 };
 
-s32 func_80017608(void)
+s32 resRefFreeAll(void)
 {
     u16 temp_s0;
 
-    temp_s0 = ((struct func_80017608_Struct *) D_800892B0)->unk42FC;
+    temp_s0 = ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC;
     if (temp_s0 != 0) {
         do {
-            ((struct func_80017608_Struct *) D_800892B0)->unk42FC--;
-            func_800170C8(D_8008E7C0[((struct func_80017608_Struct *) D_800892B0)->unk42FC]);
-            temp_s0 = ((struct func_80017608_Struct *) D_800892B0)->unk42FC;
+            ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC--;
+            resFree(D_8008E7C0[((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC]);
+            temp_s0 = ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC;
             D_8008E9C0[temp_s0] = 0;
             D_8008E7C0[temp_s0] = 0;
         } while (temp_s0 != 0);
     }
-    ((struct func_80017608_Struct *) D_800892B0)->unk42FC = 0;
+    ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC = 0;
     return 1;
 }
 #undef D_8008E7C0
-#undef func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
-#undef func_80017608_Struct
-#define D_800892B0 D_800892B0__func_80017608
-#define D_8008E7C0 D_8008E7C0__func_80017608
-#define D_8008E9C0 D_8008E9C0__func_80017608
-#define func_800170C8 func_800170C8__func_80017608
+#undef resFree
+#define resFree resFree__merge_frozen
+#undef resRefFreeAll_Struct
+#define D_800892B0 D_800892B0__resRefFreeAll
+#define D_8008E7C0 D_8008E7C0__resRefFreeAll
+#define D_8008E9C0 D_8008E9C0__resRefFreeAll
+#define resFree resFree__resRefFreeAll
 #undef D_800892B0
 #undef D_8008E7C0
 #undef D_8008E9C0
-#undef func_800170C8
-#define func_800170C8 func_800170C8__merge_frozen
+#undef resFree
+#define resFree resFree__merge_frozen
 extern s32 D_800170C8(u16);
 
-s32 func_8001769C(u16 arg0) {
+s32 resRefRelease(u16 arg0) {
     s32 i;
     s32 j;
 
@@ -1896,7 +1896,7 @@ void func_800177BC(void) {
 #undef resCount
 
 
-void func_800177F8(void) {
+void resRefPrintList(void) {
     s32 i;
 
     for (i = 0; i <= D_8008D5AC; i++) {
@@ -1915,14 +1915,14 @@ extern s16 D_8008EBE6;
 
 extern u8 D_8004413C[];
 
-typedef struct func_80017820_Struct {
+typedef struct msgLoadLayoutPreset_Struct {
     u32 w[0x12];
-} func_80017820_Struct;
+} msgLoadLayoutPreset_Struct;
 
-void func_80017820(u16 arg0) {
-    func_80017820_Struct buf;
+void msgLoadLayoutPreset(u16 arg0) {
+    msgLoadLayoutPreset_Struct buf;
 
-    buf = *(func_80017820_Struct *)D_8004413C;
+    buf = *(msgLoadLayoutPreset_Struct *)D_8004413C;
     D_8008EBD4 = ((u16 *)((u8 *)&buf + arg0 * 0x12))[0];
     D_8008EBD6 = ((u16 *)((u8 *)&buf + arg0 * 0x12))[1];
     D_8008EBD8 = ((u16 *)((u8 *)&buf + arg0 * 0x12))[2];
@@ -1944,13 +1944,13 @@ s32 func_800178E8(void) {
 
 extern u8 D_8008EE82;
 
-u8 func_800178F8(void) {
+u8 msgIsWaitingKey(void) {
     return D_8008EE82;
 }
 
 
 
-u8 func_80017904(void) {
+u8 msgIsWaitingKeyB(void) {
     return D_8008EE82;
 }
 
@@ -1971,22 +1971,22 @@ s32 func_8001791C(void) {
     return 0;
 }
 
-#define func_80017990 func_80017990__func_80017948
+#define func_80017990 func_80017990__msgStartIfIdleArg
 void func_80017990(s32 arg0);
 
 extern s32 D_80044118;
 
-void func_80017948(s32 arg0, s32 arg1) {
+void msgStartIfIdleArg(s32 arg0, s32 arg1) {
     D_80044118 = arg1;
     func_80017990(arg0);
 }
 #undef func_80017990
 
-#define func_800179B0 func_800179B0__func_8001796C
+#define func_800179B0 func_800179B0__msgStartArg
 void func_800179B0(s32 arg0);
 
 
-void func_8001796C(s32 arg0, s32 arg1) {
+void msgStartArg(s32 arg0, s32 arg1) {
     D_80044118 = arg1;
     func_800179B0(arg0);
 }
@@ -2114,15 +2114,15 @@ void func_800179B0(s32 arg0) {
     *(s16 *)&D_801BBBF0[0x350] = 0;
 }
 
-#define func_800179B0 func_800179B0__func_80017B80
+#define func_800179B0 func_800179B0__msgInit
 
 extern void func_800179B0(s32 arg0);
 extern void gobjSetMidProc(void *, s32);
-extern void func_80017BB8();
+extern void msgMain();
 
-void func_80017B80(s32 arg0, s32 arg1) {
+void msgInit(s32 arg0, s32 arg1) {
     func_800179B0(0);
-    gobjSetMidProc(arg0, func_80017BB8);
+    gobjSetMidProc(arg0, msgMain);
 }
 #undef func_800179B0
 
@@ -2131,26 +2131,26 @@ void func_80017B80(s32 arg0, s32 arg1) {
 const u8 D_8004CC90[0x4] = "";
 /* end readonly objects */
 
-#define D_8008EBF2 D_8008EBF2__func_80017BB8
-#define D_8008EC18 D_8008EC18__func_80017BB8
-#define D_8008ED28 D_8008ED28__func_80017BB8
-#define D_8008EE84 D_8008EE84__func_80017BB8
-#define D_8008EE98 D_8008EE98__func_80017BB8
-#define D_801BBF3E D_801BBF3E__func_80017BB8
-#define func_8001800C func_8001800C__func_80017BB8
-#define func_8001800C_Struct func_8001800C_Struct__func_80017BB8
-#define func_800183D0 func_800183D0__func_80017BB8
-#define func_80018518 func_80018518__func_80017BB8
-#define func_80018684 func_80018684__func_80017BB8
-#define func_800189BC func_800189BC__func_80017BB8
-#define func_80018C9C func_80018C9C__func_80017BB8
-#define func_8001922C func_8001922C__func_80017BB8
-#define func_800192F4 func_800192F4__func_80017BB8
-#define func_80019410 func_80019410__func_80017BB8
-#define func_80019460 func_80019460__func_80017BB8
-#define func_80019E0C func_80019E0C__func_80017BB8
-#define func_8001A01C func_8001A01C__func_80017BB8
-typedef struct func_8001800C_Struct {
+#define D_8008EBF2 D_8008EBF2__msgMain
+#define D_8008EC18 D_8008EC18__msgMain
+#define D_8008ED28 D_8008ED28__msgMain
+#define D_8008EE84 D_8008EE84__msgMain
+#define D_8008EE98 D_8008EE98__msgMain
+#define D_801BBF3E D_801BBF3E__msgMain
+#define msgParseTextWord msgParseTextWord__msgMain
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgMain
+#define msgPakOp msgPakOp__msgMain
+#define msgVarOp msgVarOp__msgMain
+#define msgVarTest msgVarTest__msgMain
+#define msgCmdArgNibble msgCmdArgNibble__msgMain
+#define msgBeginLine msgBeginLine__msgMain
+#define msgWaitText msgWaitText__msgMain
+#define msgWaitKey msgWaitKey__msgMain
+#define msgNewPage msgNewPage__msgMain
+#define msgScrollStart msgScrollStart__msgMain
+#define msgWinClose msgWinClose__msgMain
+#define msgChoiceStart msgChoiceStart__msgMain
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2162,24 +2162,24 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
 extern u8 D_8008ED28[];
 extern s16 D_8008EE98;
-s32 func_8001800C(u32 arg0);
-void func_800183D0(u32 arg0);
-void func_80018518(u32 arg0);
-s32 func_80018684(u32 arg0);
-s32 func_800189BC(u32 arg0);
-extern void func_80018C9C(u8);
-void func_8001922C(s32 arg0, s32 arg1);
-void func_800192F4(s32 arg0, s32 arg1);
-void func_80019410(s32 arg0, s32 arg1);
-void func_80019E0C(s32 arg0, s32 arg1);
-void func_8001A01C(s32 arg0, s32 arg1);
+s32 msgParseTextWord(u32 arg0);
+void msgPakOp(u32 arg0);
+void msgVarOp(u32 arg0);
+s32 msgVarTest(u32 arg0);
+s32 msgCmdArgNibble(u32 arg0);
+extern void msgBeginLine(u8);
+void msgWaitText(s32 arg0, s32 arg1);
+void msgWaitKey(s32 arg0, s32 arg1);
+void msgNewPage(s32 arg0, s32 arg1);
+void msgWinClose(s32 arg0, s32 arg1);
+void msgChoiceStart(s32 arg0, s32 arg1);
 
 
-typedef struct func_80017BB8_Struct {
+typedef struct msgMain_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -2187,13 +2187,13 @@ typedef struct func_80017BB8_Struct {
     s16 unk4;
     u8 pad6[2];
     s32 unk8;
-} func_80017BB8_Struct;
+} msgMain_Struct;
 
-extern func_80017BB8_Struct *D_8008EE84;
+extern msgMain_Struct *D_8008EE84;
 extern u16 D_8008EBF2;
 extern s16 D_801BBF3E;
-extern void func_80019460(s32, s32);
-extern void func_80019898(s32, s32);
+extern void msgScrollStart(s32, s32);
+extern void msgWinOpen(s32, s32);
 
 #undef D_8008EBF2
 #undef D_8008EC18
@@ -2201,25 +2201,25 @@ extern void func_80019898(s32, s32);
 #undef D_8008EE84
 #undef D_8008EE98
 #undef D_801BBF3E
-#undef func_8001800C
-#undef func_8001800C_Struct
-#undef func_800183D0
-#undef func_80018518
-#undef func_80018684
-#undef func_800189BC
-#undef func_80018C9C
-#undef func_8001922C
-#undef func_800192F4
-#undef func_80019410
-#undef func_80019460
-#undef func_80019E0C
-#undef func_8001A01C
-#define D_8008EC18 D_8008EC18__func_80017BB8_6487c60f
-#define D_8008EE84 D_8008EE84__func_80017BB8_6487c60f
-#define func_80017BB8_Struct func_80017BB8_Struct__func_80017BB8_6487c60f
-#define func_8001800C_Struct func_8001800C_Struct__func_80017BB8_6487c60f
-#define func_80018C9C func_80018C9C__func_80017BB8_6487c60f
-typedef struct func_8001800C_Struct {
+#undef msgParseTextWord
+#undef msgParseTextWord_Struct
+#undef msgPakOp
+#undef msgVarOp
+#undef msgVarTest
+#undef msgCmdArgNibble
+#undef msgBeginLine
+#undef msgWaitText
+#undef msgWaitKey
+#undef msgNewPage
+#undef msgScrollStart
+#undef msgWinClose
+#undef msgChoiceStart
+#define D_8008EC18 D_8008EC18__msgMain_6487c60f
+#define D_8008EE84 D_8008EE84__msgMain_6487c60f
+#define msgMain_Struct msgMain_Struct__msgMain_6487c60f
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgMain_6487c60f
+#define msgBeginLine msgBeginLine__msgMain_6487c60f
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2231,15 +2231,15 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
-s32 func_8001800C(u32 arg0);
-void func_800183D0(u32 arg0);
-void func_80018518(u32 arg0);
-s32 func_80018684(u32 arg0);
-s32 func_800189BC(u32 arg0);
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
+s32 msgParseTextWord(u32 arg0);
+void msgPakOp(u32 arg0);
+void msgVarOp(u32 arg0);
+s32 msgVarTest(u32 arg0);
+s32 msgCmdArgNibble(u32 arg0);
 
-typedef struct func_80017BB8_Struct {
+typedef struct msgMain_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -2247,22 +2247,22 @@ typedef struct func_80017BB8_Struct {
     s16 unk4;
     u8 pad6[2];
     s32 unk8;
-} func_80017BB8_Struct;
+} msgMain_Struct;
 
-extern func_80017BB8_Struct *D_8008EE84;
+extern msgMain_Struct *D_8008EE84;
 extern u16 D_8008EBF2;
 extern s16 D_801BBF3E;
 extern s16 D_8008EE98;
 extern u8 D_8008ED28[];
-void func_8001922C(s32 arg0, s32 arg1);
-void func_800192F4(s32 arg0, s32 arg1);
-void func_80019410(s32 arg0, s32 arg1);
-void func_80019460(s32 arg0, s32 arg1);
-void func_80019E0C(s32 arg0, s32 arg1);
-void func_8001A01C(s32 arg0, s32 arg1);
-extern void func_80018C9C(u8);
+void msgWaitText(s32 arg0, s32 arg1);
+void msgWaitKey(s32 arg0, s32 arg1);
+void msgNewPage(s32 arg0, s32 arg1);
+void msgScrollStart(s32 arg0, s32 arg1);
+void msgWinClose(s32 arg0, s32 arg1);
+void msgChoiceStart(s32 arg0, s32 arg1);
+extern void msgBeginLine(u8);
 
-void func_80017BB8(s32 arg0, s32 arg1)
+void msgMain(s32 arg0, s32 arg1)
 {
     s32 done;
     s32 active;
@@ -2285,36 +2285,36 @@ void func_80017BB8(s32 arg0, s32 arg1)
                 do {
                     value = *(u32 *)D_8008EE78;
                     D_8008EE78 += 4;
-                    op = func_8001800C(value);
+                    op = msgParseTextWord(value);
                     switch (op) {
                     case 0:
                         break;
                     case 1:
-                        gobjSetMidProc(arg0, func_80019410);
+                        gobjSetMidProc(arg0, msgNewPage);
                         done = 1;
                         break;
                     case 2:
-                        gobjSetMidProc(arg0, func_80019460);
+                        gobjSetMidProc(arg0, msgScrollStart);
                         done = 1;
                         break;
                     case 3:
-                        gobjSetMidProc(arg0, func_800192F4);
+                        gobjSetMidProc(arg0, msgWaitKey);
                         done = 1;
                         break;
                     case 4:
-                        gobjSetMidProc(arg0, func_800192F4);
+                        gobjSetMidProc(arg0, msgWaitKey);
                         done = 1;
                         break;
                     case 5:
-                        gobjSetMidProc(arg0, func_80019898);
+                        gobjSetMidProc(arg0, msgWinOpen);
                         done = 1;
                         break;
                     case 6:
-                        gobjSetMidProc(arg0, func_80019E0C);
+                        gobjSetMidProc(arg0, msgWinClose);
                         done = 1;
                         break;
                     case 7:
-                        gobjSetMidProc(arg0, func_8001922C);
+                        gobjSetMidProc(arg0, msgWaitText);
                         done = 1;
                         break;
                     case 8:
@@ -2336,24 +2336,24 @@ void func_80017BB8(s32 arg0, s32 arg1)
                 }
                 break;
             case 2:
-                func_800183D0(op);
+                msgPakOp(op);
                 break;
             case 3:
-                func_80018518(op);
+                msgVarOp(op);
                 break;
             case 4:
-                if (func_80018684(op) != 0) {
+                if (msgVarTest(op) != 0) {
                     D_8008EE78 += 8;
                 }
                 break;
             case 5:
-                D_8008EE84 = (func_80017BB8_Struct *)D_8008ED28;
+                D_8008EE84 = (msgMain_Struct *)D_8008ED28;
                 D_8008EE84->unk0 = 0;
                 D_8008EE84->unk1 = 0;
                 active = 1;
                 D_8008EC18[D_8008EBC2].unk0 = D_8008EBF2;
                 D_8008EC18[D_8008EBC2].unk6 = D_8008EC18[D_8008EBC2].unk0;
-                func_80018C9C(D_8008EE81);
+                msgBeginLine(D_8008EE81);
                 break;
             case 6:
                 D_8008ED28[0] -= 1;
@@ -2362,15 +2362,15 @@ void func_80017BB8(s32 arg0, s32 arg1)
                 active = 0;
                 done = 1;
                 D_8008EC18[D_8008EBC2].unk6 = D_8008EC18[D_8008EBC2].unk0;
-                gobjSetMidProc(arg0, func_8001A01C);
+                gobjSetMidProc(arg0, msgChoiceStart);
                 break;
             case 7:
-                value = func_800189BC(op);
+                value = msgCmdArgNibble(op);
                 done = 1;
                 if (value == 0) {
                     D_8008EE78 = *(s32 *)D_8008EE78;
                 }
-                if (func_800189BC(op) == 1) {
+                if (msgCmdArgNibble(op) == 1) {
                     D_8008EE78 -= 8;
                 }
                 break;
@@ -2395,63 +2395,63 @@ void func_80017BB8(s32 arg0, s32 arg1)
 }
 #undef D_8008EC18
 #undef D_8008EE84
-#undef func_80017BB8_Struct
-#undef func_8001800C_Struct
-#undef func_80018C9C
-#define D_8008EBF2 D_8008EBF2__func_80017BB8
-#define D_8008EC18 D_8008EC18__func_80017BB8
-#define D_8008ED28 D_8008ED28__func_80017BB8
-#define D_8008EE84 D_8008EE84__func_80017BB8
-#define D_8008EE98 D_8008EE98__func_80017BB8
-#define D_801BBF3E D_801BBF3E__func_80017BB8
-#define func_8001800C func_8001800C__func_80017BB8
-#define func_8001800C_Struct func_8001800C_Struct__func_80017BB8
-#define func_800183D0 func_800183D0__func_80017BB8
-#define func_80018518 func_80018518__func_80017BB8
-#define func_80018684 func_80018684__func_80017BB8
-#define func_800189BC func_800189BC__func_80017BB8
-#define func_80018C9C func_80018C9C__func_80017BB8
-#define func_8001922C func_8001922C__func_80017BB8
-#define func_800192F4 func_800192F4__func_80017BB8
-#define func_80019410 func_80019410__func_80017BB8
-#define func_80019460 func_80019460__func_80017BB8
-#define func_80019E0C func_80019E0C__func_80017BB8
-#define func_8001A01C func_8001A01C__func_80017BB8
+#undef msgMain_Struct
+#undef msgParseTextWord_Struct
+#undef msgBeginLine
+#define D_8008EBF2 D_8008EBF2__msgMain
+#define D_8008EC18 D_8008EC18__msgMain
+#define D_8008ED28 D_8008ED28__msgMain
+#define D_8008EE84 D_8008EE84__msgMain
+#define D_8008EE98 D_8008EE98__msgMain
+#define D_801BBF3E D_801BBF3E__msgMain
+#define msgParseTextWord msgParseTextWord__msgMain
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgMain
+#define msgPakOp msgPakOp__msgMain
+#define msgVarOp msgVarOp__msgMain
+#define msgVarTest msgVarTest__msgMain
+#define msgCmdArgNibble msgCmdArgNibble__msgMain
+#define msgBeginLine msgBeginLine__msgMain
+#define msgWaitText msgWaitText__msgMain
+#define msgWaitKey msgWaitKey__msgMain
+#define msgNewPage msgNewPage__msgMain
+#define msgScrollStart msgScrollStart__msgMain
+#define msgWinClose msgWinClose__msgMain
+#define msgChoiceStart msgChoiceStart__msgMain
 #undef D_8008EBF2
 #undef D_8008EC18
 #undef D_8008ED28
 #undef D_8008EE84
 #undef D_8008EE98
 #undef D_801BBF3E
-#undef func_8001800C
-#undef func_8001800C_Struct
-#undef func_800183D0
-#undef func_80018518
-#undef func_80018684
-#undef func_800189BC
-#undef func_80018C9C
-#undef func_8001922C
-#undef func_800192F4
-#undef func_80019410
-#undef func_80019460
-#undef func_80019E0C
-#undef func_8001A01C
+#undef msgParseTextWord
+#undef msgParseTextWord_Struct
+#undef msgPakOp
+#undef msgVarOp
+#undef msgVarTest
+#undef msgCmdArgNibble
+#undef msgBeginLine
+#undef msgWaitText
+#undef msgWaitKey
+#undef msgNewPage
+#undef msgScrollStart
+#undef msgWinClose
+#undef msgChoiceStart
 
-#define func_80018E9C func_80018E9C__func_8001800C
-#define func_80019038 func_80019038__func_8001800C
+#define msgPutChar msgPutChar__msgParseTextWord
+#define msgPutArrow msgPutArrow__msgParseTextWord
 extern u8 *D_8008EE8C;
 extern u8 D_8008EE94;
 extern u8 D_8008EE95;
 extern u8 D_8008EE96;
 extern u16 D_8008EE9A;
-void func_80018E9C(u16 arg0);
-typedef struct func_80019038_Struct {
+void msgPutChar(u16 arg0);
+typedef struct msgPutArrow_Struct {
     u8 b[8];
-} func_80019038_Struct;
-void func_80019038(void);
-extern void func_80018C9C(u8);
+} msgPutArrow_Struct;
+void msgPutArrow(void);
+extern void msgBeginLine(u8);
 
-typedef struct func_8001800C_Struct {
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2463,38 +2463,38 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
+} msgParseTextWord_Struct;
 
-typedef struct func_8001800C_Struct5 {
+typedef struct msgParseTextWord_Struct5 {
     u8 b[5];
-} func_8001800C_Struct5;
+} msgParseTextWord_Struct5;
 
-typedef struct func_8001800C_StructA {
+typedef struct msgParseTextWord_StructA {
     u8 b[10];
-} func_8001800C_StructA;
+} msgParseTextWord_StructA;
 
-extern func_8001800C_Struct5 D_80044184;
-extern func_8001800C_StructA D_8004418C;
-extern func_80019038_Struct D_80044198;
-extern func_8001800C_Struct D_8008EC18[];
+extern msgParseTextWord_Struct5 D_80044184;
+extern msgParseTextWord_StructA D_8004418C;
+extern msgPutArrow_Struct D_80044198;
+extern msgParseTextWord_Struct D_8008EC18[];
 extern u16 D_8008EE9C;
 
 #define e (&D_8008EC18[D_8008EBC2])
 
-#undef func_80018E9C
-#undef func_80019038
-#define D_80044184 D_80044184__func_8001800C_7e10bbec
-#define D_8004418C D_8004418C__func_8001800C_7e10bbec
-#define D_80044198 D_80044198__func_8001800C_7e10bbec
-#define D_8008EC18 D_8008EC18__func_8001800C_7e10bbec
-#define func_8001800C_Struct func_8001800C_Struct__func_8001800C_7e10bbec
-#define func_8001800C_Struct5 func_8001800C_Struct5__func_8001800C_7e10bbec
-#define func_8001800C_StructA func_8001800C_StructA__func_8001800C_7e10bbec
-#define func_80018C9C func_80018C9C__func_8001800C_7e10bbec
-#define func_80018E9C func_80018E9C__func_8001800C_7e10bbec
-#define func_80019038 func_80019038__func_8001800C_7e10bbec
+#undef msgPutChar
+#undef msgPutArrow
+#define D_80044184 D_80044184__msgParseTextWord_7e10bbec
+#define D_8004418C D_8004418C__msgParseTextWord_7e10bbec
+#define D_80044198 D_80044198__msgParseTextWord_7e10bbec
+#define D_8008EC18 D_8008EC18__msgParseTextWord_7e10bbec
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgParseTextWord_7e10bbec
+#define msgParseTextWord_Struct5 msgParseTextWord_Struct5__msgParseTextWord_7e10bbec
+#define msgParseTextWord_StructA msgParseTextWord_StructA__msgParseTextWord_7e10bbec
+#define msgBeginLine msgBeginLine__msgParseTextWord_7e10bbec
+#define msgPutChar msgPutChar__msgParseTextWord_7e10bbec
+#define msgPutArrow msgPutArrow__msgParseTextWord_7e10bbec
 #define n arg1
-typedef struct func_8001800C_Struct {
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2506,35 +2506,35 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
-typedef struct func_8001800C_Struct5 {
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
+typedef struct msgParseTextWord_Struct5 {
     u8 b[5];
-} func_8001800C_Struct5;
-extern void func_80018C9C(u8);
-void func_80018E9C(u16 arg0);
-void func_80019038(void);
+} msgParseTextWord_Struct5;
+extern void msgBeginLine(u8);
+void msgPutChar(u16 arg0);
+void msgPutArrow(void);
 
 
-typedef struct func_8001800C_StructA {
+typedef struct msgParseTextWord_StructA {
     u8 b[10];
-} func_8001800C_StructA;
+} msgParseTextWord_StructA;
 
-typedef struct func_8001800C_Struct8 {
+typedef struct msgParseTextWord_Struct8 {
     u8 b[8];
-} func_8001800C_Struct8;
+} msgParseTextWord_Struct8;
 
-extern func_8001800C_Struct5 D_80044184;
-extern func_8001800C_StructA D_8004418C;
-extern func_8001800C_Struct8 D_80044198;
+extern msgParseTextWord_Struct5 D_80044184;
+extern msgParseTextWord_StructA D_8004418C;
+extern msgParseTextWord_Struct8 D_80044198;
 
-s32 func_8001800C(u32 arg0)
+s32 msgParseTextWord(u32 arg0)
 {
     s32 ret;
     s32 i;
-    func_8001800C_Struct5 sp70;
-    func_8001800C_StructA sp64;
-    func_8001800C_Struct8 sp5C;
+    msgParseTextWord_Struct5 sp70;
+    msgParseTextWord_StructA sp64;
+    msgParseTextWord_Struct8 sp5C;
     u16 cmd;
     u8 current;
     s32 base;
@@ -2566,7 +2566,7 @@ s32 func_8001800C(u32 arg0)
             break;
 
         case 0xF300:
-            *((func_8001800C_Struct8 *) D_8008EE8C) = sp5C;
+            *((msgParseTextWord_Struct8 *) D_8008EE8C) = sp5C;
             current = D_8008EE81;
             base = D_8008EBC2 * 4;
             n = (&D_8008EC18[D_8008EBC2])->unk4 - 1;
@@ -2579,7 +2579,7 @@ s32 func_8001800C(u32 arg0)
                 (&D_8008EC18[D_8008EBC2])->unk8 += ((u16) D_8008EBE2) + sp70.b[(u16) D_8008EBE6];
                 (&D_8008EC18[D_8008EBC2])->unkA++;
             }
-            func_80018C9C(D_8008EE81);
+            msgBeginLine(D_8008EE81);
             break;
 
         case 0xF400:
@@ -2604,7 +2604,7 @@ s32 func_8001800C(u32 arg0)
 
         case 0xFA00:
             ret = 3;
-            func_80019038();
+            msgPutArrow();
             D_8008EE9A = 0;
             D_8008EE9C = 0;
             break;
@@ -2647,7 +2647,7 @@ s32 func_8001800C(u32 arg0)
             break;
 
         default:
-            func_80018E9C(cmd);
+            msgPutChar(cmd);
             break;
         }
     }
@@ -2659,32 +2659,32 @@ s32 func_8001800C(u32 arg0)
 #undef D_8004418C
 #undef D_80044198
 #undef D_8008EC18
-#undef func_8001800C_Struct
-#undef func_8001800C_Struct5
-#undef func_8001800C_StructA
-#undef func_80018C9C
-#undef func_80018E9C
-#undef func_80019038
-#define func_80018E9C func_80018E9C__func_8001800C
-#define func_80019038 func_80019038__func_8001800C
-#undef func_80018E9C
-#undef func_80019038
+#undef msgParseTextWord_Struct
+#undef msgParseTextWord_Struct5
+#undef msgParseTextWord_StructA
+#undef msgBeginLine
+#undef msgPutChar
+#undef msgPutArrow
+#define msgPutChar msgPutChar__msgParseTextWord
+#define msgPutArrow msgPutArrow__msgParseTextWord
+#undef msgPutChar
+#undef msgPutArrow
 
-#define func_80017820 func_80017820__func_800183D0
+#define msgLoadLayoutPreset msgLoadLayoutPreset__msgPakOp
 
 extern u16 contPakProbe(u8);
 extern u16 contPakInitRepair(u8);
 extern u16 contPakFindSave(u8, s32, u8 *);
 extern u16 contPakDeleteEntry(u8, u8);
 extern u16 contPakFreePages(u8, u8 *);
-extern void func_80017820(u16);
+extern void msgLoadLayoutPreset(u16);
 extern void pakRedrawLeftSlots(void);
 extern u16 pakCreateFileByPort(s32);
 extern u16 pakReadDirCheckEmpty(u8);
 extern u8 D_8008EBC5;
 extern u8 D_8008EBC7;
 
-void func_800183D0(u32 arg0) {
+void msgPakOp(u32 arg0) {
     u8 sp1F;
 
     switch ((arg0 >> 16) & 0xF) {
@@ -2696,7 +2696,7 @@ void func_800183D0(u32 arg0) {
         D_8008EBC4 = contPakFreePages(D_8008EBC5, &sp1F);
         D_8008EBC6 = sp1F;
         break;
-    case 5: func_80017820(D_8008EBC4); return;
+    case 5: msgLoadLayoutPreset(D_8008EBC4); return;
     case 6: pakRedrawLeftSlots(); return;
     case 7: pakCreateFileByPort(0); return;
     case 8: D_8008EBC4 = pakCreateFileByPort(2); break;
@@ -2704,17 +2704,17 @@ void func_800183D0(u32 arg0) {
     case 10: D_8008EBC4 = pakReadDirCheckEmpty(D_8008EBC5); break;
     }
 }
-#undef func_80017820
+#undef msgLoadLayoutPreset
 
-#define D_800440A4 D_800440A4__func_80018518
-#define func_80017014 func_80017014__func_80018518
-#define func_80017384 func_80017384__func_80018518
+#define D_800440A4 D_800440A4__msgVarOp
+#define func_80017014 func_80017014__msgVarOp
+#define resSetFile resSetFile__msgVarOp
 unsigned short func_80017014(int);
-int func_80017384(int, unsigned short);
+int resSetFile(int, unsigned short);
 extern u16 *D_800440A4[];
 
 
-void func_80018518(u32 arg0) {
+void msgVarOp(u32 arg0) {
     u16 *temp_v0;
     u16 *temp_v0_2;
     u32 temp_t7;
@@ -2746,12 +2746,12 @@ void func_80018518(u32 arg0) {
 }
 #undef D_800440A4
 #undef func_80017014
-#undef func_80017384
+#undef resSetFile
 
 
 extern u16 *D_800440A4[];
 
-s32 func_80018684(u32 arg0) {
+s32 msgVarTest(u32 arg0) {
     s32 r = 1;
     switch ((arg0 >> 4) & 0xF) {
     case 0:
@@ -2795,17 +2795,17 @@ s32 func_80018684(u32 arg0) {
 }
 
 
-s32 func_800189BC(u32 arg0) {
+s32 msgCmdArgNibble(u32 arg0) {
     return (arg0 >> 8) & 0xF;
 }
 
-#define D_8008EC18 D_8008EC18__func_800189C8
+#define D_8008EC18 D_8008EC18__msgShowAllText
 
-extern void *func_8001B154(s32);
+extern void *msgGetLine(s32);
 extern u8 D_8008EC18[];
 extern s16 D_801BBF40;
 
-typedef struct func_800189C8_Struct {
+typedef struct msgShowAllText_Struct {
     u8 unk0;
     u8 pad1[5];
     s16 unk6;
@@ -2818,13 +2818,13 @@ typedef struct func_800189C8_Struct {
     u8 pad15[2];
     u8 unk17;
     u8 pad18[0x102];
-} func_800189C8_Struct;
+} msgShowAllText_Struct;
 
 #undef D_8008EC18
-#define D_8008EC18 D_8008EC18__func_800189C8_8519938e
-#define func_8001800C_Struct func_8001800C_Struct__func_800189C8_8519938e
-#define func_800189C8_Struct func_800189C8_Struct__func_800189C8_8519938e
-typedef struct func_8001800C_Struct {
+#define D_8008EC18 D_8008EC18__msgShowAllText_8519938e
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgShowAllText_8519938e
+#define msgShowAllText_Struct msgShowAllText_Struct__msgShowAllText_8519938e
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2836,35 +2836,35 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
 
-typedef struct func_800189C8_StructEntry {
+typedef struct msgShowAllText_StructEntry {
     u8 unk0;
     u8 unk1;
     u8 unk2;
     u8 pad3[2];
     u8 unk5;
     u8 pad6[2];
-} func_800189C8_StructEntry;
+} msgShowAllText_StructEntry;
 
-typedef struct func_800189C8_Struct {
+typedef struct msgShowAllText_Struct {
     u8 unk0;
     u8 pad1[5];
     s16 unk6;
     u8 pad8[6];
     s16 unkE;
     s16 unk10;
-    func_800189C8_StructEntry entries[33];
-} func_800189C8_Struct;
+    msgShowAllText_StructEntry entries[33];
+} msgShowAllText_Struct;
 
-void func_800189C8(void)
+void msgShowAllText(void)
 {
   u8 i;
   u8 j;
-  func_800189C8_Struct *p;
+  msgShowAllText_Struct *p;
   i = 0;
-  p = func_8001B154(D_8008EBC2 * 4);
+  p = msgGetLine(D_8008EBC2 * 4);
   while (i < D_8008EC18[D_8008EBC2].unk4)
   {
     j = 0;
@@ -2885,71 +2885,71 @@ void func_800189C8(void)
   D_801BBF40 = 0;
 }
 #undef D_8008EC18
-#undef func_8001800C_Struct
-#undef func_800189C8_Struct
-#define D_8008EC18 D_8008EC18__func_800189C8
+#undef msgParseTextWord_Struct
+#undef msgShowAllText_Struct
+#define D_8008EC18 D_8008EC18__msgShowAllText
 #undef D_8008EC18
 
-#define D_8008EC18 D_8008EC18__func_80018AB4
+#define D_8008EC18 D_8008EC18__msgResetWinLines
 
-typedef struct func_80018AB4_Struct10 {
+typedef struct msgResetWinLines_Struct10 {
     u16 v[5];
-} func_80018AB4_Struct10;
-typedef struct func_80018AB4_Struct8 {
+} msgResetWinLines_Struct10;
+typedef struct msgResetWinLines_Struct8 {
     u16 v[4];
-} func_80018AB4_Struct8;
-typedef struct func_80018AB4_StructEntry {
+} msgResetWinLines_Struct8;
+typedef struct msgResetWinLines_StructEntry {
     u8 unk0;
     u8 unk1;
     u8 pad2[4];
     u16 unk6;
-    func_80018AB4_Struct10 unk8;
-    func_80018AB4_Struct8 unk12;
+    msgResetWinLines_Struct10 unk8;
+    msgResetWinLines_Struct8 unk12;
     u8 pad1A[0x100];
-} func_80018AB4_StructEntry;
-extern func_80018AB4_Struct10 D_800441A0;
-extern func_80018AB4_Struct8 D_800441AC;
+} msgResetWinLines_StructEntry;
+extern msgResetWinLines_Struct10 D_800441A0;
+extern msgResetWinLines_Struct8 D_800441AC;
 extern u8 D_8008EC18[];
 
-void func_80018AB4(void)
+void msgResetWinLines(void)
 {
   u8 i;
-  func_80018AB4_StructEntry *p;
-  func_80018AB4_Struct10 a;
-  func_80018AB4_Struct8 b;
+  msgResetWinLines_StructEntry *p;
+  msgResetWinLines_Struct10 a;
+  msgResetWinLines_Struct8 b;
   a = D_800441A0;
- b = D_800441AC; i = 0; p = func_8001B154(D_8008EBC2 * 4); for (; i < D_8008EC18[(D_8008EBC2 * 0x26) + 4]; i++, p++) { p->unk0 = 1; p->unk1 = 0; p->unk6 = 0; p->unk12 = b;
+ b = D_800441AC; i = 0; p = msgGetLine(D_8008EBC2 * 4); for (; i < D_8008EC18[(D_8008EBC2 * 0x26) + 4]; i++, p++) { p->unk0 = 1; p->unk1 = 0; p->unk6 = 0; p->unk12 = b;
     p->unk8 = a;
   }
 
 }
 #undef D_8008EC18
 
-#define D_8008EC1C D_8008EC1C__func_80018BD8
+#define D_8008EC1C D_8008EC1C__msgIsTextAnimating
 
 extern u8 D_8008EC1C[];
 
-typedef struct func_80018BD8_Struct8 {
+typedef struct msgIsTextAnimating_Struct8 {
     u16 unk0;
     u8 unk2;
     u8 pad3[4];
     u8 unk7;
-} func_80018BD8_Struct8;
+} msgIsTextAnimating_Struct8;
 
-typedef struct func_80018BD8_Struct {
+typedef struct msgIsTextAnimating_Struct {
     u8 pad0[0x10];
-    func_80018BD8_Struct8 ent[1];
+    msgIsTextAnimating_Struct8 ent[1];
     u8 pad18[0x11A - 0x18];
-} func_80018BD8_Struct;
+} msgIsTextAnimating_Struct;
 
-s32 func_80018BD8(void) {
+s32 msgIsTextAnimating(void) {
     u8 i;
     s32 result;
     u8 j;
-    func_80018BD8_Struct *p;
+    msgIsTextAnimating_Struct *p;
 
     i = 0;
-    p = func_8001B154(D_8008EBC2 * 4);
+    p = msgGetLine(D_8008EBC2 * 4);
     result = 0;
     for (; i < D_8008EC1C[D_8008EBC2 * 0x26]; i++, p++) {
         if (p->ent[0].unk0 != 0) {
@@ -2966,18 +2966,18 @@ s32 func_80018BD8(void) {
 #undef D_8008EC1C
 
 #undef e
-#define D_800441B4 D_800441B4__func_80018C9C
-#define D_800441C0 D_800441C0__func_80018C9C
-#define D_8008EC18 D_8008EC18__func_80018C9C
-#define D_8008EE88 D_8008EE88__func_80018C9C
-#define D_8008EE90 D_8008EE90__func_80018C9C
-#define D_8008EE98 D_8008EE98__func_80018C9C
-#define func_8001800C_Struct func_8001800C_Struct__func_80018C9C
-#define func_8001B154 func_8001B154__func_80018C9C
+#define D_800441B4 D_800441B4__msgBeginLine
+#define D_800441C0 D_800441C0__msgBeginLine
+#define D_8008EC18 D_8008EC18__msgBeginLine
+#define D_8008EE88 D_8008EE88__msgBeginLine
+#define D_8008EE90 D_8008EE90__msgBeginLine
+#define D_8008EE98 D_8008EE98__msgBeginLine
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgBeginLine
+#define msgGetLine msgGetLine__msgBeginLine
 #define e (&D_8008EC18[D_8008EBC2])
 extern u8 *D_8008EE90;
 extern s16 D_8008EE98;
-typedef struct func_8001800C_Struct {
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -2989,17 +2989,17 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
 #define e (&D_8008EC18[D_8008EBC2])
 
 
-typedef struct func_80018C9C_StructA { u8 unk0; u8 unk1; u16 h[4]; } func_80018C9C_StructA;
-typedef struct func_80018C9C_StructB { u8 b[8]; } func_80018C9C_StructB;
-extern func_80018C9C_StructA D_800441B4;
-extern func_80018C9C_StructB D_800441C0;
+typedef struct msgBeginLine_StructA { u8 unk0; u8 unk1; u16 h[4]; } msgBeginLine_StructA;
+typedef struct msgBeginLine_StructB { u8 b[8]; } msgBeginLine_StructB;
+extern msgBeginLine_StructA D_800441B4;
+extern msgBeginLine_StructB D_800441C0;
 extern u8 *D_8008EE88;
-extern void *func_8001B154(s32);
+extern void *msgGetLine(s32);
 
 #undef D_800441B4
 #undef D_800441C0
@@ -3007,18 +3007,18 @@ extern void *func_8001B154(s32);
 #undef D_8008EE88
 #undef D_8008EE90
 #undef D_8008EE98
-#undef func_8001800C_Struct
-#undef func_8001B154
-#define D_800441B4 D_800441B4__func_80018C9C_91712863
-#define D_800441C0 D_800441C0__func_80018C9C_91712863
-#define D_8008EC18 D_8008EC18__func_80018C9C_91712863
-#define D_8008EE88 D_8008EE88__func_80018C9C_91712863
-#define D_8008EE90 D_8008EE90__func_80018C9C_91712863
-#define D_8008EE98 D_8008EE98__func_80018C9C_91712863
-#define func_8001800C_Struct func_8001800C_Struct__func_80018C9C_91712863
-#define func_80018C9C_StructA func_80018C9C_StructA__func_80018C9C_91712863
-#define func_80018C9C_StructB func_80018C9C_StructB__func_80018C9C_91712863
-typedef struct func_8001800C_Struct {
+#undef msgParseTextWord_Struct
+#undef msgGetLine
+#define D_800441B4 D_800441B4__msgBeginLine_91712863
+#define D_800441C0 D_800441C0__msgBeginLine_91712863
+#define D_8008EC18 D_8008EC18__msgBeginLine_91712863
+#define D_8008EE88 D_8008EE88__msgBeginLine_91712863
+#define D_8008EE90 D_8008EE90__msgBeginLine_91712863
+#define D_8008EE98 D_8008EE98__msgBeginLine_91712863
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgBeginLine_91712863
+#define msgBeginLine_StructA msgBeginLine_StructA__msgBeginLine_91712863
+#define msgBeginLine_StructB msgBeginLine_StructB__msgBeginLine_91712863
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -3030,31 +3030,31 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
 extern u8 *D_8008EE90;
 extern s16 D_8008EE98;
 
 
-typedef struct func_80018C9C_StructA {
+typedef struct msgBeginLine_StructA {
     u8 unk0;
     u8 unk1;
     u16 h[4];
-} func_80018C9C_StructA;
+} msgBeginLine_StructA;
 
-typedef struct func_80018C9C_StructB {
+typedef struct msgBeginLine_StructB {
     u8 b[8];
-} func_80018C9C_StructB;
+} msgBeginLine_StructB;
 
-extern func_80018C9C_StructA D_800441B4;
-extern func_80018C9C_StructB D_800441C0;
+extern msgBeginLine_StructA D_800441B4;
+extern msgBeginLine_StructB D_800441C0;
 extern u8 *D_8008EE88;
 
-void func_80018C9C(u8 arg0) {
-    func_80018C9C_StructA sp24 = D_800441B4;
-    func_80018C9C_StructB sp1C = D_800441C0;
+void msgBeginLine(u8 arg0) {
+    msgBeginLine_StructA sp24 = D_800441B4;
+    msgBeginLine_StructB sp1C = D_800441C0;
 
-    D_8008EE88 = func_8001B154(arg0);
+    D_8008EE88 = msgGetLine(arg0);
     D_8008EE90 = D_8008EE88 + 8;
     D_8008EE8C = D_8008EE88 + 0x12;
     D_8008EE88[0] = 1;
@@ -3062,8 +3062,8 @@ void func_80018C9C(u8 arg0) {
     *(s16 *)(D_8008EE88 + 2) = D_8008EC18[D_8008EBC2].unk6;
     *(s16 *)(D_8008EE88 + 4) = D_8008EC18[D_8008EBC2].unk8;
     *(u16 *)(D_8008EE88 + 6) = D_8008EE9A;
-    *(func_80018C9C_StructB *)D_8008EE8C = sp1C;
-    *(func_80018C9C_StructA *)D_8008EE90 = sp24;
+    *(msgBeginLine_StructB *)D_8008EE8C = sp1C;
+    *(msgBeginLine_StructA *)D_8008EE90 = sp24;
     D_8008EE90[1] = (u16)D_8008EBE2;
     *(u16 *)(D_8008EE90 + 4) = *(u16 *)&D_8008EBE4;
     D_8008EE98 = 0;
@@ -3082,17 +3082,17 @@ void func_80018C9C(u8 arg0) {
 #undef D_8008EE88
 #undef D_8008EE90
 #undef D_8008EE98
-#undef func_8001800C_Struct
-#undef func_80018C9C_StructA
-#undef func_80018C9C_StructB
-#define D_800441B4 D_800441B4__func_80018C9C
-#define D_800441C0 D_800441C0__func_80018C9C
-#define D_8008EC18 D_8008EC18__func_80018C9C
-#define D_8008EE88 D_8008EE88__func_80018C9C
-#define D_8008EE90 D_8008EE90__func_80018C9C
-#define D_8008EE98 D_8008EE98__func_80018C9C
-#define func_8001800C_Struct func_8001800C_Struct__func_80018C9C
-#define func_8001B154 func_8001B154__func_80018C9C
+#undef msgParseTextWord_Struct
+#undef msgBeginLine_StructA
+#undef msgBeginLine_StructB
+#define D_800441B4 D_800441B4__msgBeginLine
+#define D_800441C0 D_800441C0__msgBeginLine
+#define D_8008EC18 D_8008EC18__msgBeginLine
+#define D_8008EE88 D_8008EE88__msgBeginLine
+#define D_8008EE90 D_8008EE90__msgBeginLine
+#define D_8008EE98 D_8008EE98__msgBeginLine
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgBeginLine
+#define msgGetLine msgGetLine__msgBeginLine
 #undef e
 #undef D_800441B4
 #undef D_800441C0
@@ -3100,34 +3100,34 @@ void func_80018C9C(u8 arg0) {
 #undef D_8008EE88
 #undef D_8008EE90
 #undef D_8008EE98
-#undef func_8001800C_Struct
-#undef func_8001B154
+#undef msgParseTextWord_Struct
+#undef msgGetLine
 #define e (&D_8008EC18[D_8008EBC2])
 
-#define func_80019158 func_80019158__func_80018E9C
+#define msgLetterValue msgLetterValue__msgPutChar
 
-typedef struct func_80018E9C_Struct {
+typedef struct msgPutChar_Struct {
     s32 unk0;
     s32 unk4;
-} func_80018E9C_Struct;
+} msgPutChar_Struct;
 
-s32 func_80019158(u16, u16);
-u8 func_8001BD20(u8, u16);
-void func_8001C0B0(u8, u16, u8, s32);
-s32 func_8001D394(u8, u16);
-extern func_80018E9C_Struct D_800441C8;
+s32 msgLetterValue(u16, u16);
+u8 fontGlyphWidth(u8, u16);
+void msgBlitGlyph(u8, u16, u8, s32);
+s32 fontGlyphIndex(u8, u16);
+extern msgPutChar_Struct D_800441C8;
 extern u8 *D_8008EE90;
 extern u8 D_8008EBE7;
 extern s16 D_8008EE98;
 
-void func_80018E9C(u16 arg0) {
-    func_80018E9C_Struct sp28;
+void msgPutChar(u16 arg0) {
+    msgPutChar_Struct sp28;
 
     sp28 = D_800441C8;
     D_8008EE8C[0] = (u16) D_8008EBE6;
-    D_8008EE8C[1] = func_80019158(arg0, (u16) D_8008EBEA) + D_8008EE96;
+    D_8008EE8C[1] = msgLetterValue(arg0, (u16) D_8008EBEA) + D_8008EE96;
     D_8008EE8C[3] = D_8008EE94;
-    D_8008EE8C[4] = func_8001BD20(D_8008EBE7, arg0);
+    D_8008EE8C[4] = fontGlyphWidth(D_8008EBE7, arg0);
     D_8008EE8C[5] = (u16) D_8008EBEA;
     if ((u16) D_8008EBE8 != 0) {
         D_8008EE8C[2] = 0;
@@ -3135,28 +3135,28 @@ void func_80018E9C(u16 arg0) {
         D_8008EE8C[2] = 0xFF;
     }
     D_8008EE8C[7] = D_8008EE95;
-    func_8001C0B0(D_8008EE81, (u16) D_8008EE98, D_8008EBE7, func_8001D394(D_8008EBE7, arg0) & 0xFFFF);
+    msgBlitGlyph(D_8008EE81, (u16) D_8008EE98, D_8008EBE7, fontGlyphIndex(D_8008EBE7, arg0) & 0xFFFF);
     D_8008EE98 += D_8008EE8C[4];
     D_8008EE9A += D_8008EE8C[5];
     D_8008EE8C += 8;
-    *(__unaligned func_80018E9C_Struct *) D_8008EE8C = sp28;
+    *(__unaligned msgPutChar_Struct *) D_8008EE8C = sp28;
     D_8008EE90[1] = (u16) D_8008EBE2;
     *(u16 *) (D_8008EE90 + 4) = *(u16 *) &D_8008EBE4;
 }
-#undef func_80019158
+#undef msgLetterValue
 
 
 extern u8 D_800441D0[];
 
 
-void func_80019038(void) {
-    func_80019038_Struct sp28;
+void msgPutArrow(void) {
+    msgPutArrow_Struct sp28;
 
-    *(func_80018E9C_Struct *) &sp28 = *(func_80018E9C_Struct *) D_800441D0;
+    *(msgPutChar_Struct *) &sp28 = *(msgPutChar_Struct *) D_800441D0;
     D_8008EE8C[0] = ((u16 *) &D_8008EBE6)[0];
     D_8008EE8C[1] = D_8008EE96;
     D_8008EE8C[3] = D_8008EE94;
-    D_8008EE8C[4] = func_8001BD20(((u8 *) &D_8008EBE6)[1], 0xA2A7);
+    D_8008EE8C[4] = fontGlyphWidth(((u8 *) &D_8008EBE6)[1], 0xA2A7);
     D_8008EE8C[5] = ((u16 *) &D_8008EBEA)[0];
     if (((u16 *) &D_8008EBE8)[0] != 0) {
         D_8008EE8C[2] = 0;
@@ -3164,21 +3164,21 @@ void func_80019038(void) {
         D_8008EE8C[2] = 0xFF;
     }
     D_8008EE8C[7] = 0x10;
-    func_8001C0B0(D_8008EE81, D_8008EE98, D_8008EBE7, func_8001D394(D_8008EBE7, 0xA2A7) & 0xFFFF);
-    *(func_80019038_Struct *) (D_8008EE8C + 8) = sp28;
+    msgBlitGlyph(D_8008EE81, D_8008EE98, D_8008EBE7, fontGlyphIndex(D_8008EBE7, 0xA2A7) & 0xFFFF);
+    *(msgPutArrow_Struct *) (D_8008EE8C + 8) = sp28;
 }
 
 
-typedef struct func_80019158_Struct {
+typedef struct msgLetterValue_Struct {
     u8 b[30];
-} func_80019158_Struct;
+} msgLetterValue_Struct;
 
-extern func_80019158_Struct D_800441D8;
+extern msgLetterValue_Struct D_800441D8;
 
-s32 func_80019158(u16 arg0, u16 arg1) {
+s32 msgLetterValue(u16 arg0, u16 arg1) {
     u16 code;
     u8 result;
-    func_80019158_Struct table = D_800441D8;
+    msgLetterValue_Struct table = D_800441D8;
 
     code = (arg1 == 0) ? 0 : arg0;
     result = 0;
@@ -3192,17 +3192,17 @@ s32 func_80019158(u16 arg0, u16 arg1) {
 }
 
 
-extern s32 func_80018BD8(void);
-extern void func_800189C8(void);
+extern s32 msgIsTextAnimating(void);
+extern void msgShowAllText(void);
 extern void *D_80044124[];
 extern s16 D_8008EBFC;
 
-void func_8001922C(s32 arg0, s32 arg1) {
+void msgWaitText(s32 arg0, s32 arg1) {
     u16 temp_v0;
 
     D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
-    if (func_80018BD8() == 0) {
-        gobjSetMidProc(arg0, func_80017BB8);
+    if (msgIsTextAnimating() == 0) {
+        gobjSetMidProc(arg0, msgMain);
         return;
     }
     temp_v0 = ((u16 *)D_80044124[D_8008EBC0])[2];
@@ -3213,30 +3213,30 @@ void func_8001922C(s32 arg0, s32 arg1) {
             D_8008EBEC = 1;
         }
         if (D_8008EBCC == 0) {
-            func_800189C8();
-            gobjSetMidProc(arg0, func_80017BB8);
+            msgShowAllText();
+            gobjSetMidProc(arg0, msgMain);
         }
     }
 }
 
-#define func_800193E0 func_800193E0__func_800192F4
-extern void func_800193E0(s32 arg0, s32 arg1);
+#define msgKeyPulseEnd msgKeyPulseEnd__msgWaitKey
+extern void msgKeyPulseEnd(s32 arg0, s32 arg1);
 
-typedef struct func_800192F4_Struct {
+typedef struct msgWaitKey_Struct {
     u8 pad[4];
     u16 flags;
-} func_800192F4_Struct;
+} msgWaitKey_Struct;
 
-void func_800192F4(s32 arg0, s32 arg1) {
+void msgWaitKey(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
-    if (func_80018BD8() != 0) {
+    if (msgIsTextAnimating() != 0) {
         D_8008EE82 = 0;
     } else {
         *(s8 *)&D_8008EE82 = 1;
     }
-    temp_v0 = ((func_800192F4_Struct *)D_80044124[D_8008EBC0])->flags;
+    temp_v0 = ((msgWaitKey_Struct *)D_80044124[D_8008EBC0])->flags;
     if (temp_v0 & 0xF000) {
         if (temp_v0 & 0xB000) {
             D_8008EBEC = 0;
@@ -3245,48 +3245,48 @@ void func_800192F4(s32 arg0, s32 arg1) {
         }
         if (D_8008EE82 == 0) {
             if (D_8008EBCC == 0) {
-                func_800189C8();
+                msgShowAllText();
             }
         } else {
             D_8008EE82 = 0;
             D_8008EE83 = 1;
-            gobjSetMidProc(arg0, func_800193E0);
+            gobjSetMidProc(arg0, msgKeyPulseEnd);
         }
     }
 }
-#undef func_800193E0
+#undef msgKeyPulseEnd
 
 
 
-void func_800193E0(s32 arg0, s32 arg1) {
+void msgKeyPulseEnd(s32 arg0, s32 arg1) {
     D_8008EE83 = 0;
-    gobjSetMidProc(arg0, func_80017BB8);
+    gobjSetMidProc(arg0, msgMain);
 }
 
 
-extern void func_80018AB4(void);
+extern void msgResetWinLines(void);
 
-void func_80019410(s32 arg0, s32 arg1) {
-    if (func_80018BD8() == 0) {
-        func_80018AB4();
-        func_80018C9C(D_8008EE81);
-        gobjSetMidProc(arg0, func_80017BB8);
+void msgNewPage(s32 arg0, s32 arg1) {
+    if (msgIsTextAnimating() == 0) {
+        msgResetWinLines();
+        msgBeginLine(D_8008EE81);
+        gobjSetMidProc(arg0, msgMain);
     }
 }
 
-#define D_800441F8 D_800441F8__func_80019460
-#define D_80044204 D_80044204__func_80019460
-#define D_8004420C D_8004420C__func_80019460
-#define D_8008EC18 D_8008EC18__func_80019460
-#define func_80017014 func_80017014__func_80019460
-#define func_80017384 func_80017384__func_80019460
-#define func_8001800C_Struct func_8001800C_Struct__func_80019460
-#define func_800189C8 func_800189C8__func_80019460
-#define func_80018BD8 func_80018BD8__func_80019460
-#define func_80019758 func_80019758__func_80019460
+#define D_800441F8 D_800441F8__msgScrollStart
+#define D_80044204 D_80044204__msgScrollStart
+#define D_8004420C D_8004420C__msgScrollStart
+#define D_8008EC18 D_8008EC18__msgScrollStart
+#define func_80017014 func_80017014__msgScrollStart
+#define resSetFile resSetFile__msgScrollStart
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgScrollStart
+#define msgShowAllText msgShowAllText__msgScrollStart
+#define msgIsTextAnimating msgIsTextAnimating__msgScrollStart
+#define msgScrollWait msgScrollWait__msgScrollStart
 unsigned short func_80017014(int arg0);            /* identical to context.h:323 */
-int func_80017384(int arg0, unsigned short arg1);  /* identical to context.h:378 */
-typedef struct func_8001800C_Struct {
+int resSetFile(int arg0, unsigned short arg1);  /* identical to context.h:378 */
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -3298,16 +3298,16 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
-void func_800189C8(void);
-s32 func_80018BD8(void);
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
+void msgShowAllText(void);
+s32 msgIsTextAnimating(void);
 
 
-typedef struct func_80019460_Struct10 { u8 b[10]; } func_80019460_Struct10;
-typedef struct func_80019460_Struct8 { u8 b[8]; } func_80019460_Struct8;
-typedef struct func_80019460_Struct5 { u8 b[5]; } func_80019460_Struct5;
-typedef struct func_80019460_StructEntry {
+typedef struct msgScrollStart_Struct10 { u8 b[10]; } msgScrollStart_Struct10;
+typedef struct msgScrollStart_Struct8 { u8 b[8]; } msgScrollStart_Struct8;
+typedef struct msgScrollStart_Struct5 { u8 b[5]; } msgScrollStart_Struct5;
+typedef struct msgScrollStart_StructEntry {
     u8 pad0;
     u8 unk1;
     u8 pad2[2];
@@ -3316,38 +3316,38 @@ typedef struct func_80019460_StructEntry {
     u8 unkA;
     u8 unkB;
     u8 padC[0x10E];
-} func_80019460_StructEntry;
-typedef struct func_80019460_StructFlags { u8 pad[4]; u16 unk4; } func_80019460_StructFlags;
-extern func_80019460_Struct10 D_800441F8;
-extern func_80019460_Struct8 D_80044204;
-extern func_80019460_Struct5 D_8004420C;
-extern void func_80019758(s32, s32);
+} msgScrollStart_StructEntry;
+typedef struct msgScrollStart_StructFlags { u8 pad[4]; u16 unk4; } msgScrollStart_StructFlags;
+extern msgScrollStart_Struct10 D_800441F8;
+extern msgScrollStart_Struct8 D_80044204;
+extern msgScrollStart_Struct5 D_8004420C;
+extern void msgScrollWait(s32, s32);
 
-void func_80019460(s32 arg0, s32 arg1) {
+void msgScrollStart(s32 arg0, s32 arg1) {
     u8 i;
-    func_80019460_StructEntry *p;
-    func_80019460_Struct10 sp34 = D_800441F8;
-    func_80019460_Struct8 sp2C = D_80044204;
-    func_80019460_Struct5 sp24 = D_8004420C;
+    msgScrollStart_StructEntry *p;
+    msgScrollStart_Struct10 sp34 = D_800441F8;
+    msgScrollStart_Struct8 sp2C = D_80044204;
+    msgScrollStart_Struct5 sp24 = D_8004420C;
 
     D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
-    if (func_80018BD8() == 0) {
-        for (i = 0, p = func_8001B154(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
+    if (msgIsTextAnimating() == 0) {
+        for (i = 0, p = msgGetLine(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
             arg1 = 1;
             if (p->unk1 && p->unk4 == D_8008EC18[D_8008EBC2].unk2) {
                 p->unkB = arg1;
                 p->unkA = sp24.b[(u16)D_8008EBE6] + (u16)D_8008EBE2;
             }
         }
-        for (i = 0, p = func_8001B154(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
+        for (i = 0, p = msgGetLine(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
             if (p->unk1 && p->unk4 != D_8008EC18[D_8008EBC2].unk2) {
                 p->unkB = 2;
                 p->unkA = sp24.b[(u16)D_8008EBE6] + (u16)D_8008EBE2;
                 p->unk4 = (s16)(p->unk4 - ((u8)p->unkA));
             }
         }
-        *(func_80019460_Struct8 *)D_8008EE8C = sp2C;
-        gobjSetMidProc(arg0, func_80019758);
+        *(msgScrollStart_Struct8 *)D_8008EE8C = sp2C;
+        gobjSetMidProc(arg0, msgScrollWait);
         return;
     }
     if (*(u16 *)((u8 *)D_80044124[D_8008EBC0] + 4) & 0xF000) {
@@ -3357,7 +3357,7 @@ void func_80019460(s32 arg0, s32 arg1) {
             D_8008EBEC = 1;
         }
         if (D_8008EBCC == 0) {
-            func_800189C8();
+            msgShowAllText();
         }
     }
 }
@@ -3366,20 +3366,20 @@ void func_80019460(s32 arg0, s32 arg1) {
 #undef D_8004420C
 #undef D_8008EC18
 #undef func_80017014
-#undef func_80017384
-#undef func_8001800C_Struct
-#undef func_800189C8
-#undef func_80018BD8
-#undef func_80019758
+#undef resSetFile
+#undef msgParseTextWord_Struct
+#undef msgShowAllText
+#undef msgIsTextAnimating
+#undef msgScrollWait
 
 #undef e
-#define D_80044214 D_80044214__func_80019758
-#define D_8008EC18 D_8008EC18__func_80019758
-#define func_8001800C_Struct func_8001800C_Struct__func_80019758
-#define func_8001800C_Struct5 func_8001800C_Struct5__func_80019758
-#define func_80018C9C func_80018C9C__func_80019758
+#define D_80044214 D_80044214__msgScrollWait
+#define D_8008EC18 D_8008EC18__msgScrollWait
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgScrollWait
+#define msgParseTextWord_Struct5 msgParseTextWord_Struct5__msgScrollWait
+#define msgBeginLine msgBeginLine__msgScrollWait
 #define e (&D_8008EC18[D_8008EBC2])
-typedef struct func_8001800C_Struct {
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -3391,30 +3391,30 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
 #define e (&D_8008EC18[D_8008EBC2])
-typedef struct func_8001800C_Struct5 {
+typedef struct msgParseTextWord_Struct5 {
     u8 b[5];
-} func_8001800C_Struct5;
-void func_80018C9C(u8 arg0);
+} msgParseTextWord_Struct5;
+void msgBeginLine(u8 arg0);
 
 #undef e
 
-extern func_8001800C_Struct5 D_80044214;
+extern msgParseTextWord_Struct5 D_80044214;
 
 #undef D_80044214
 #undef D_8008EC18
-#undef func_8001800C_Struct
-#undef func_8001800C_Struct5
-#undef func_80018C9C
-#define D_80044214 D_80044214__func_80019758_1c416798
-#define D_8008EC18 D_8008EC18__func_80019758_1c416798
-#define func_80017BB8 func_80017BB8__func_80019758_1c416798
-#define func_8001800C_Struct func_8001800C_Struct__func_80019758_1c416798
-#define func_8001800C_Struct5 func_8001800C_Struct5__func_80019758_1c416798
-#define func_80018C9C func_80018C9C__func_80019758_1c416798
-typedef struct func_8001800C_Struct {
+#undef msgParseTextWord_Struct
+#undef msgParseTextWord_Struct5
+#undef msgBeginLine
+#define D_80044214 D_80044214__msgScrollWait_1c416798
+#define D_8008EC18 D_8008EC18__msgScrollWait_1c416798
+#define msgMain msgMain__msgScrollWait_1c416798
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgScrollWait_1c416798
+#define msgParseTextWord_Struct5 msgParseTextWord_Struct5__msgScrollWait_1c416798
+#define msgBeginLine msgBeginLine__msgScrollWait_1c416798
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -3426,25 +3426,25 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
-extern void func_80017BB8();
-typedef struct func_8001800C_Struct5 {
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
+extern void msgMain();
+typedef struct msgParseTextWord_Struct5 {
     u8 b[5];
-} func_8001800C_Struct5;
-extern void func_80018C9C(u8 arg0);
-extern func_8001800C_Struct5 D_80044214;
+} msgParseTextWord_Struct5;
+extern void msgBeginLine(u8 arg0);
+extern msgParseTextWord_Struct5 D_80044214;
 
-void func_80019758(s32 arg0, s32 n) {
+void msgScrollWait(s32 arg0, s32 n) {
     s32 found;
     u8 index;
-    func_8001800C_Struct5 adjustments;
+    msgParseTextWord_Struct5 adjustments;
     u8 *p;
-    func_8001800C_Struct *ent;
+    msgParseTextWord_Struct *ent;
 
     adjustments = D_80044214;
     index = 0;
-    p = func_8001B154(D_8008EBC2 << 2);
+    p = msgGetLine(D_8008EBC2 << 2);
     ent = &D_8008EC18[D_8008EBC2];
     n = ent->unk4;
     found = 0;
@@ -3464,34 +3464,34 @@ void func_80019758(s32 arg0, s32 n) {
             ent->unk8 += *(u16 *)&D_8008EBE2 + adjustments.b[*(u16 *)&D_8008EBE6];
             ent->unkA += 1;
         }
-        func_80018C9C(D_8008EE81);
-        gobjSetMidProc(arg0, (void *)func_80017BB8);
+        msgBeginLine(D_8008EE81);
+        gobjSetMidProc(arg0, (void *)msgMain);
     }
 }
 #undef D_80044214
 #undef D_8008EC18
-#undef func_80017BB8
-#undef func_8001800C_Struct
-#undef func_8001800C_Struct5
-#undef func_80018C9C
-#define D_80044214 D_80044214__func_80019758
-#define D_8008EC18 D_8008EC18__func_80019758
-#define func_8001800C_Struct func_8001800C_Struct__func_80019758
-#define func_8001800C_Struct5 func_8001800C_Struct5__func_80019758
-#define func_80018C9C func_80018C9C__func_80019758
+#undef msgMain
+#undef msgParseTextWord_Struct
+#undef msgParseTextWord_Struct5
+#undef msgBeginLine
+#define D_80044214 D_80044214__msgScrollWait
+#define D_8008EC18 D_8008EC18__msgScrollWait
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgScrollWait
+#define msgParseTextWord_Struct5 msgParseTextWord_Struct5__msgScrollWait
+#define msgBeginLine msgBeginLine__msgScrollWait
 #undef n
 #undef D_80044214
 #undef D_8008EC18
-#undef func_8001800C_Struct
-#undef func_8001800C_Struct5
-#undef func_80018C9C
+#undef msgParseTextWord_Struct
+#undef msgParseTextWord_Struct5
+#undef msgBeginLine
 #define e (&D_8008EC18[D_8008EBC2])
 
-#define D_8008EC18 D_8008EC18__func_80019898
-#define func_8001800C_Struct func_8001800C_Struct__func_80019898
-#define func_80018C9C func_80018C9C__func_80019898
-#define func_80019CB4 func_80019CB4__func_80019898
-typedef struct func_8001800C_Struct {
+#define D_8008EC18 D_8008EC18__msgWinOpen
+#define msgParseTextWord_Struct msgParseTextWord_Struct__msgWinOpen
+#define msgBeginLine msgBeginLine__msgWinOpen
+#define msgWinFadeIn msgWinFadeIn__msgWinOpen
+typedef struct msgParseTextWord_Struct {
     s16 unk0;
     s16 unk2;
     u8 unk4;
@@ -3503,27 +3503,27 @@ typedef struct func_8001800C_Struct {
     u16 unkC;
     u16 unkE;
     u8 pad10[0x16];
-} func_8001800C_Struct;
-extern func_8001800C_Struct D_8008EC18[];
-extern void func_80018C9C(u8);
-void func_80019CB4(s32 arg0, s32 arg1);
+} msgParseTextWord_Struct;
+extern msgParseTextWord_Struct D_8008EC18[];
+extern void msgBeginLine(u8);
+void msgWinFadeIn(s32 arg0, s32 arg1);
 
 
-typedef struct func_80019898_Struct {
+typedef struct msgWinOpen_Struct {
     u8 pad[0xC];
     s16 x, y;
     u8 wa, fa;
     u16 sx, sy, sf;
     u8 pad18[0xE];
-} func_80019898_Struct;
-#define E ((func_80019898_Struct *)&D_8008EC18[D_8008EBC2])
+} msgWinOpen_Struct;
+#define E ((msgWinOpen_Struct *)&D_8008EC18[D_8008EBC2])
 #define SET_PARAMS func_8001A804
 
-void func_80019898(s32 arg0, s32 arg1) {
+void msgWinOpen(s32 arg0, s32 arg1) {
 extern void func_8001A804();
     u8 wr, wg, wb, fr, fg, fb;
     if ((s32)D_8008EBC2 < 8) {
-        func_80018C9C(D_8008EE81);
+        msgBeginLine(D_8008EE81);
     }
     switch (D_8008EBD0) {
     case 0:
@@ -3590,17 +3590,17 @@ extern void func_8001A804();
         SET_PARAMS(D_8008EBC2 & 0xFF, "px py sx sy sf wr wg wb fr fg fb wa fa", E->x,E->y,E->sx,E->sy,E->sf,wr,wg,wb,fr,fg,fb,(u8)E->wa,(u8)E->fa);
         break;
     }
-    gobjSetMidProc(arg0, (void *)func_80019CB4);
+    gobjSetMidProc(arg0, (void *)msgWinFadeIn);
 }
 #undef E
 #undef SET_PARAMS
 #undef D_8008EC18
-#undef func_8001800C_Struct
-#undef func_80018C9C
-#undef func_80019CB4
+#undef msgParseTextWord_Struct
+#undef msgBeginLine
+#undef msgWinFadeIn
 
 
-typedef struct func_80019CB4_Struct {
+typedef struct msgWinFadeIn_Struct {
     u8 pad0[0x10];
     u8 unk10;
     u8 unk11;
@@ -3608,9 +3608,9 @@ typedef struct func_80019CB4_Struct {
     s16 unk1C;
     s16 unk1E;
     u8 pad20[6];
-} func_80019CB4_Struct;
+} msgWinFadeIn_Struct;
 
-void func_80019CB4(s32 arg0, s32 arg1) {
+void msgWinFadeIn(s32 arg0, s32 arg1) {
     extern void func_8001A804();
     s16 temp_t1;
     s16 temp_v1_2;
@@ -3619,12 +3619,12 @@ void func_80019CB4(s32 arg0, s32 arg1) {
     s32 temp_a2;
     s32 temp_a3;
     s32 index;
-    func_80019CB4_Struct *temp_v0;
+    msgWinFadeIn_Struct *temp_v0;
 
     switch ((u16)D_8008EBD2) {
     case 0:
         index = D_8008EBC2;
-        temp_v0 = (func_80019CB4_Struct *)&D_8008EC18[index];
+        temp_v0 = (msgWinFadeIn_Struct *)&D_8008EC18[index];
         temp_a2 = temp_v0->unk10;
         temp_a3 = temp_v0->unk11;
         temp_v1 = temp_a2 * 0x10;
@@ -3634,38 +3634,38 @@ void func_80019CB4(s32 arg0, s32 arg1) {
         temp_t1 = temp_v0->unk1C;
         if ((temp_t1 >= temp_v1) || (temp_v1_2 = temp_v0->unk1E, temp_v1_2 >= temp_a0)) {
             func_8001A804(index & 0xFF, "wa fa", temp_a2, temp_a3);
-            gobjSetMidProc(arg0, func_80017BB8);
+            gobjSetMidProc(arg0, msgMain);
             return;
         }
         func_8001A804(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
         return;
     case 1:
-        gobjSetMidProc(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, msgMain);
         return;
     }
 }
 
-#define func_80019E7C func_80019E7C__func_80019E0C
+#define msgWinFadeOut msgWinFadeOut__msgWinClose
 
-extern void func_80019E7C();
+extern void msgWinFadeOut();
 
-void func_80019E0C(s32 arg0, s32 arg1) {
+void msgWinClose(s32 arg0, s32 arg1) {
     if ((s32) D_8008EBC2 < 8) {
-        if (func_80018BD8() == 0) {
-            func_80018AB4();
-            gobjSetMidProc(arg0, func_80019E7C);
+        if (msgIsTextAnimating() == 0) {
+            msgResetWinLines();
+            gobjSetMidProc(arg0, msgWinFadeOut);
         }
     } else {
-        gobjSetMidProc(arg0, func_80019E7C);
+        gobjSetMidProc(arg0, msgWinFadeOut);
     }
 }
-#undef func_80019E7C
+#undef msgWinFadeOut
 
-#define D_8008EC18 D_8008EC18__func_80019E7C
+#define D_8008EC18 D_8008EC18__msgWinFadeOut
 
 extern u8 D_8008EBC3;
 
-typedef struct func_80019E7C_Struct {
+typedef struct msgWinFadeOut_Struct {
     u8 pad0[0x10];
     u8 unk10;
     u8 unk11;
@@ -3676,12 +3676,12 @@ typedef struct func_80019E7C_Struct {
     s16 unk22;
     s16 unk24;
     u8 pad26[0x26 - 0x26];
-} func_80019E7C_Struct;
+} msgWinFadeOut_Struct;
 
-extern func_80019E7C_Struct D_8008EC18[];
+extern msgWinFadeOut_Struct D_8008EC18[];
 
-void func_80019E7C(s32 arg0, s32 arg1) {
-    func_80019E7C_Struct *p;
+void msgWinFadeOut(s32 arg0, s32 arg1) {
+    msgWinFadeOut_Struct *p;
     s16 a;
     s16 b;
     u16 i;
@@ -3701,7 +3701,7 @@ void func_80019E7C(s32 arg0, s32 arg1) {
             p->unk22 = 0;
             p->unk24 = 0;
             func_8001A804(i & 0xFF, "sx sy sf wa fa", 0, 0, 0, 0, 0);
-            gobjSetMidProc(arg0, func_80017BB8);
+            gobjSetMidProc(arg0, msgMain);
             return;
         }
         {
@@ -3711,43 +3711,43 @@ void func_80019E7C(s32 arg0, s32 arg1) {
         return;
     case 1:
         func_8001A804(D_8008EBC3, "sx sy sf wa fa", 0, 0, 0, 0, 0);
-        gobjSetMidProc(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, msgMain);
         return;
     }
 }
 #undef D_8008EC18
 
 
-typedef struct func_8001A01C_Struct {
+typedef struct msgChoiceStart_Struct {
     u8 pad0[2];
     u8 unk2;
     u8 pad3;
     u16 unk4;
     u8 pad6[6];
-} func_8001A01C_Struct;
+} msgChoiceStart_Struct;
 
 extern u8 D_8008ED28[];
-extern void func_8001A0A4();
+extern void msgChoiceMain();
 
-void func_8001A01C(s32 arg0, s32 arg1) {
-    if (func_80018BD8() == 0) {
+void msgChoiceStart(s32 arg0, s32 arg1) {
+    if (msgIsTextAnimating() == 0) {
         D_8008EE80 = 0;
-        func_8001C0B0(((func_8001A01C_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk2,
-                      ((func_8001A01C_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk4,
-                      D_8008EBE7, (u16)func_8001D394(D_8008EBE7, 0xA1FC));
-        gobjSetMidProc(arg0, &func_8001A0A4);
+        msgBlitGlyph(((msgChoiceStart_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk2,
+                      ((msgChoiceStart_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk4,
+                      D_8008EBE7, (u16)fontGlyphIndex(D_8008EBE7, 0xA1FC));
+        gobjSetMidProc(arg0, &msgChoiceMain);
     }
 }
 
-#define func_80017014 func_80017014__func_8001A0A4
-#define func_80017384 func_80017384__func_8001A0A4
+#define func_80017014 func_80017014__msgChoiceMain
+#define resSetFile resSetFile__msgChoiceMain
 #ifndef LP
 unsigned short func_80017014(int);
-int func_80017384(int, unsigned short);
+int resSetFile(int, unsigned short);
 #endif
 
 
-typedef struct func_8001A0A4_Struct {
+typedef struct msgChoiceMain_Struct {
     u8 b0;
     u8 b1;
     u8 b2;
@@ -3755,15 +3755,15 @@ typedef struct func_8001A0A4_Struct {
     u16 unk4;
     u8 pad6[2];
     s32 unk8;
-} func_8001A0A4_Struct;
+} msgChoiceMain_Struct;
 
-#define TAB ((func_8001A0A4_Struct *)D_8008ED28)
+#define TAB ((msgChoiceMain_Struct *)D_8008ED28)
 #define CUR (*(u8 *)&D_8008EE80)
 #define CH (((u8 *)&D_8008EBE6)[1])
 #define PG ((u8 *)D_80044124[D_8008EBC0])
 #define FL (*(u16 *)(PG + 0xC))
 
-void func_8001A0A4(s32 arg0, s32 arg1) {
+void msgChoiceMain(s32 arg0, s32 arg1) {
     u8 sp2F;
     u8 sp2E;
     u8 sp2D;
@@ -3774,24 +3774,24 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
     sp2D = TAB[CUR].b1;
     if (TAB[CUR].b2 == TAB[sp2D].b2) {
         if (FL & 0x200) {
-            func_8001C0B0(TAB[sp2E].b2, TAB[sp2E].unk4, CH, func_8001D394(CH, 0xA1A1) & 0xFFFF);
-            func_8001C0B0(TAB[sp2F].b2, TAB[sp2F].unk4, CH, func_8001D394(CH, 0xA1FC) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2E].b2, TAB[sp2E].unk4, CH, fontGlyphIndex(CH, 0xA1A1) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2F].b2, TAB[sp2F].unk4, CH, fontGlyphIndex(CH, 0xA1FC) & 0xFFFF);
             CUR = sp2F;
         }
         if (FL & 0x100) {
-            func_8001C0B0(TAB[sp2E].b2, TAB[sp2E].unk4, CH, func_8001D394(CH, 0xA1A1) & 0xFFFF);
-            func_8001C0B0(TAB[sp2D].b2, TAB[sp2D].unk4, CH, func_8001D394(CH, 0xA1FC) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2E].b2, TAB[sp2E].unk4, CH, fontGlyphIndex(CH, 0xA1A1) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2D].b2, TAB[sp2D].unk4, CH, fontGlyphIndex(CH, 0xA1FC) & 0xFFFF);
             CUR = sp2D;
         }
     } else {
         if (FL & 0x800) {
-            func_8001C0B0(TAB[sp2E].b2, TAB[sp2E].unk4, CH, func_8001D394(CH, 0xA1A1) & 0xFFFF);
-            func_8001C0B0(TAB[sp2F].b2, TAB[sp2F].unk4, CH, func_8001D394(CH, 0xA1FC) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2E].b2, TAB[sp2E].unk4, CH, fontGlyphIndex(CH, 0xA1A1) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2F].b2, TAB[sp2F].unk4, CH, fontGlyphIndex(CH, 0xA1FC) & 0xFFFF);
             CUR = sp2F;
         }
         if (FL & 0x400) {
-            func_8001C0B0(TAB[sp2E].b2, TAB[sp2E].unk4, CH, func_8001D394(CH, 0xA1A1) & 0xFFFF);
-            func_8001C0B0(TAB[sp2D].b2, TAB[sp2D].unk4, CH, func_8001D394(CH, 0xA1FC) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2E].b2, TAB[sp2E].unk4, CH, fontGlyphIndex(CH, 0xA1A1) & 0xFFFF);
+            msgBlitGlyph(TAB[sp2D].b2, TAB[sp2D].unk4, CH, fontGlyphIndex(CH, 0xA1FC) & 0xFFFF);
             CUR = sp2D;
         }
     }
@@ -3802,7 +3802,7 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
             D_8008EBEC = 1;
         }
         D_8008EE78 = TAB[CUR].unk8;
-        gobjSetMidProc(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, msgMain);
     }
 }
 #undef TAB
@@ -3811,7 +3811,7 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
 #undef PG
 #undef FL
 #undef func_80017014
-#undef func_80017384
+#undef resSetFile
 
 
-#undef func_800170C8
+#undef resFree

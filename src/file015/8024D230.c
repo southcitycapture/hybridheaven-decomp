@@ -1,47 +1,47 @@
 #include "common.h"
 
-#define func_8024D2A4 func_8024D2A4__func_8024D230
-#define func_8024D898 func_8024D898__func_8024D230
+#define obj067Message1 obj067Message1__func_8024D230
+#define obj067Idle obj067Idle__func_8024D230
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(s32);
-void func_8024D2A4(void *arg0, void *arg1);
+void obj067Message1(void *arg0, void *arg1);
 
-/* Forward declarations needed because this function sits before func_8024D2A4 in the file. */
-struct func_8024D2A4_Arg;
+/* Forward declarations needed because this function sits before obj067Message1 in the file. */
+struct obj067Message1_Arg;
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_80126EAC(void *, s32);
-extern void func_8024D898();
+extern void obj067Idle();
 
 typedef struct func_8024D230_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
 } func_8024D230_Arg0;
-void func_8024D230(struct func_8024D2A4_Arg *arg0, s32 arg1) {
+void func_8024D230(struct obj067Message1_Arg *arg0, s32 arg1) {
     if (func_80126CC0(arg0, (void *)func_80126EAC) != 0) {
         if (func_80133A24(0x7E) != 0) {
-            gobjSetMidProc(arg0, (void *)func_8024D898);
+            gobjSetMidProc(arg0, (void *)obj067Idle);
             return;
         }
         ((func_8024D230_Arg0 *)arg0)->unk3C = 0;
-        gobjSetMidProc(arg0, (void *)func_8024D2A4);
+        gobjSetMidProc(arg0, (void *)obj067Message1);
     }
 }
-#undef func_8024D2A4
-#undef func_8024D898
+#undef obj067Message1
+#undef obj067Idle
 
-#define func_8024D384 func_8024D384__func_8024D2A4
+#define obj067PlayerAct2 obj067PlayerAct2__obj067Message1
 
-struct func_8024D2A4_Sub {
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
 
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
 
 extern s32 gobjCreateChild(void *, void *);
@@ -52,17 +52,17 @@ extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FBB30(void);
-extern void func_8024D384(s32 arg0, s32 arg1);
-extern struct func_8024D2A4_Top D_801BBBF0;
+extern void obj067PlayerAct2(s32 arg0, s32 arg1);
+extern struct obj067Message1_Top D_801BBBF0;
 extern u8 D_802541F4[];
 extern u8 D_802542B0[];
 extern s32 D_8025A2E0;
 
-typedef struct func_8024D2A4_Arg0 {
+typedef struct obj067Message1_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_8024D2A4_Arg0;
-void func_8024D2A4(func_8024D2A4_Arg0 *arg0, void *arg1) {
+} obj067Message1_Arg0;
+void obj067Message1(obj067Message1_Arg0 *arg0, void *arg1) {
     if ((func_801C3D20(540.0f, -60.0f, 25.0f) != 0) || (func_801C3D20(560.0f, -100.0f, 25.0f) != 0)) {
         func_80133980(0x7E);
         func_801339D0(0x73);
@@ -75,18 +75,18 @@ void func_8024D2A4(func_8024D2A4_Arg0 *arg0, void *arg1) {
         func_800179B0(D_802542B0);
         arg0->unk3C = 0;
         func_801FBB30();
-        gobjSetMidProc(arg0, func_8024D384);
+        gobjSetMidProc(arg0, obj067PlayerAct2);
     }
 }
-#undef func_8024D384
+#undef obj067PlayerAct2
 
 /* Readonly diagnostics, formerly D_80259830.s. */
 const u8 D_80259830[0x20] =
     "\245\250\245\352\245\242\243\263\241\335\243\270\245\261\245\323\245\363\304\251\310\257\243\265\245\307\245\342\n\000\000";
 
-#define func_8024D424 func_8024D424__func_8024D384
+#define obj067PlayerAct5 obj067PlayerAct5__obj067PlayerAct2
 
-typedef struct func_8024D384_Struct {
+typedef struct obj067PlayerAct2_Struct {
     f32 v[3];
     s16 a;
     s32 b;
@@ -94,16 +94,16 @@ typedef struct func_8024D384_Struct {
     s16 d;
     s16 e;
     u8 pad[4];
-} func_8024D384_Struct;
+} obj067PlayerAct2_Struct;
 
 s32 func_800178E8();
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C2FF8();
 
-extern u8 func_8024D424[];
+extern u8 obj067PlayerAct5[];
 
-void func_8024D384(s32 arg0, s32 arg1) {
-    func_8024D384_Struct sp18;
+void obj067PlayerAct2(s32 arg0, s32 arg1) {
+    obj067PlayerAct2_Struct sp18;
 
     if ((func_801C2FF8() != 0) && (func_800178E8() != 0)) {
         sp18.v[0] = 593.099976f;
@@ -115,45 +115,45 @@ void func_8024D384(s32 arg0, s32 arg1) {
         sp18.d = 0;
         sp18.e = 0xFA;
         func_801C2F0C(2, (f32 *)&sp18);
-        gobjSetMidProc(arg0, func_8024D424);
+        gobjSetMidProc(arg0, obj067PlayerAct5);
     }
 }
-#undef func_8024D424
+#undef obj067PlayerAct5
 
-/* Readonly diagnostics, formerly _ro_func_8024D424.s. */
+/* Readonly diagnostics, formerly _ro_obj067PlayerAct5.s. */
 const u8 D_80259850[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__func_8024D424
-#define func_801C2F0C func_801C2F0C__func_8024D424
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024D424
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024D424
-#define func_8024D564 func_8024D564__func_8024D424
-struct func_8024D2A4_Sub {
+#define D_801BBBF0 D_801BBBF0__obj067PlayerAct5
+#define func_801C2F0C func_801C2F0C__obj067PlayerAct5
+#define obj067Message1_Sub obj067Message1_Sub__obj067PlayerAct5
+#define obj067Message1_Top obj067Message1_Top__obj067PlayerAct5
+#define obj067WaitCue obj067WaitCue__obj067PlayerAct5
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
+extern struct obj067Message1_Top D_801BBBF0;
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-void func_8024D564(void *arg0, void *arg1);
+void obj067WaitCue(void *arg0, void *arg1);
 
 extern s32 func_801C2F0C(s32, void *);
 
-typedef struct func_8024D424_Struct {
+typedef struct obj067PlayerAct5_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
     u8 pad[0x12];
-} func_8024D424_Struct;
+} obj067PlayerAct5_Struct;
 
-typedef struct func_8024D424_Struct2 {
+typedef struct obj067PlayerAct5_Struct2 {
     u8 pad[0x1E8];
     f32 unk1E8;
     f32 unk1EC;
@@ -161,12 +161,12 @@ typedef struct func_8024D424_Struct2 {
     f32 unk1F4;
     f32 unk1F8;
     f32 unk1FC;
-} func_8024D424_Struct2;
+} obj067PlayerAct5_Struct2;
 extern s32 func_801C3044();
 extern const u8 D_80259850[];
 
-void func_8024D424(void *arg0, s32 arg1) {
-    func_8024D424_Struct sp50;
+void obj067PlayerAct5(void *arg0, s32 arg1) {
+    obj067PlayerAct5_Struct sp50;
 
     if (func_801C3044() == 0) {
         sp50.a = 0x1100;
@@ -174,91 +174,91 @@ void func_8024D424(void *arg0, s32 arg1) {
         sp50.d = 0x14;
         sp50.c = 10.0f;
         func_801C2F0C(5, (f32 *)&sp50);
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1E8 = 577.5f;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1EC = -117.0f;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F0 = (-118.199997f);
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F4 = 592.400024f;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F8 = (-123.599998f);
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1FC = (-41.5999985f);
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1E8 = 577.5f;
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1EC = -117.0f;
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F0 = (-118.199997f);
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F4 = 592.400024f;
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F8 = (-123.599998f);
+        ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1FC = (-41.5999985f);
         func_8011AAF4(D_80259850, 0x14B, arg0, 0, 1, 0.0f,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1E8,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1EC,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F0, 0.0f,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F4,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F8,
-                      ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1FC, 0.0f, 35.0f, -1, -1);
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1E8,
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1EC,
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F0, 0.0f,
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F4,
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1F8,
+                      ((obj067PlayerAct5_Struct2 *)&D_801BBBF0)->unk1FC, 0.0f, 35.0f, -1, -1);
         func_80133980(0x73);
-        gobjSetMidProc(arg0, func_8024D564);
+        gobjSetMidProc(arg0, obj067WaitCue);
     }
 }
 #undef D_801BBBF0
 #undef func_801C2F0C
-#undef func_8024D2A4_Sub
-#undef func_8024D2A4_Top
-#undef func_8024D564
+#undef obj067Message1_Sub
+#undef obj067Message1_Top
+#undef obj067WaitCue
 
-#define func_8024D5DC func_8024D5DC__func_8024D564
+#define obj067PlayerAct1 obj067PlayerAct1__obj067WaitCue
 
-struct func_8024D564_Inner {
+struct obj067WaitCue_Inner {
     u8 pad[0x12];
     s16 unk12;
 };
-struct func_8024D564_Struct {
+struct obj067WaitCue_Struct {
     u8 pad[0x2C];
-    struct func_8024D564_Inner *unk2C;
+    struct obj067WaitCue_Inner *unk2C;
 };
 extern s16 func_801FD284(s16, s32, f32);
-extern void func_8024D5DC();
-extern struct func_8024D564_Struct *D_801BBCD0;
+extern void obj067PlayerAct1();
+extern struct obj067WaitCue_Struct *D_801BBCD0;
 
-void func_8024D564(void *arg0, void *arg1) {
+void obj067WaitCue(void *arg0, void *arg1) {
     D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, 0, 0.05f);
     if (func_80133A24(0x77) != 0) {
         func_801339D0(0x77);
-        gobjSetMidProc(arg0, (void *)func_8024D5DC);
+        gobjSetMidProc(arg0, (void *)obj067PlayerAct1);
     }
 }
-#undef func_8024D5DC
+#undef obj067PlayerAct1
 
-/* Readonly diagnostics, formerly _ro_func_8024D5DC.s. */
+/* Readonly diagnostics, formerly _ro_obj067PlayerAct1.s. */
 const u8 D_80259890[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 const u8 D_802598D0[0x58] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000\000"
     "\245\261\245\323\245\363\245\321\245\351\245\341\241\274\245\277\245\273\245\303\245\310\n";
 
-#define D_801BBBF0 D_801BBBF0__func_8024D5DC
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024D5DC
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024D5DC
-#define func_8024D898 func_8024D898__func_8024D5DC
-struct func_8024D2A4_Sub {
+#define D_801BBBF0 D_801BBBF0__obj067PlayerAct1
+#define obj067Message1_Sub obj067Message1_Sub__obj067PlayerAct1
+#define obj067Message1_Top obj067Message1_Top__obj067PlayerAct1
+#define obj067Idle obj067Idle__obj067PlayerAct1
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
-extern void func_8024D898();
+extern struct obj067Message1_Top D_801BBBF0;
+extern void obj067Idle();
 
 extern const u8 D_80259890[];
 extern const u8 D_802598D0[];
 
 extern void func_801FBB20();
-struct func_8024D5DC_Struct_P { u8 pad[0x2C]; struct func_8024D5DC_Struct_T *unk2C; };
-struct func_8024D5DC_Struct_T { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_8024D5DC_Struct_G {
+struct obj067PlayerAct1_Struct_P { u8 pad[0x2C]; struct obj067PlayerAct1_Struct_T *unk2C; };
+struct obj067PlayerAct1_Struct_T { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct obj067PlayerAct1_Struct_G {
     u8 pad[0xE0];
-    struct func_8024D5DC_Struct_P *unkE0;
+    struct obj067PlayerAct1_Struct_P *unkE0;
     u8 pad2[0x104];
     f32 unk1E8, unk1EC, unk1F0, unk1F4, unk1F8, unk1FC;
 };
-#define G (*(struct func_8024D5DC_Struct_G *)&D_801BBBF0)
+#define G (*(struct obj067PlayerAct1_Struct_G *)&D_801BBBF0)
 
-void func_8024D5DC(void *arg0, s32 arg1) {
+void obj067PlayerAct1(void *arg0, s32 arg1) {
     G.unk1E8 += (G.unkE0->unk2C->unk4 - G.unk1E8) * 0.2;
     G.unk1EC += ((G.unkE0->unk2C->unk8 + 20.0f) - G.unk1EC) * 0.2;
     G.unk1F0 += ((G.unkE0->unk2C->unkC - 40.0f) - G.unk1F0) * 0.2;
@@ -270,27 +270,27 @@ void func_8024D5DC(void *arg0, s32 arg1) {
         func_8011AAF4(D_802598D0, 0x175, arg0, 2, 1, 0.0f, G.unk1E8, G.unk1EC, G.unk1F0, 0.0f, G.unk1F4, G.unk1F8, G.unk1FC, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
         func_801FBB20();
-        gobjSetMidProc(arg0, func_8024D898);
+        gobjSetMidProc(arg0, obj067Idle);
     }
 }
 #undef D_801BBBF0
-#undef func_8024D2A4_Sub
-#undef func_8024D2A4_Top
-#undef func_8024D898
+#undef obj067Message1_Sub
+#undef obj067Message1_Top
+#undef obj067Idle
 
 
-void func_8024D898(s32 arg0, s32 arg1) {
+void obj067Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8024DA04 func_8024DA04__func_8024D8A4
+#define obj067ChildAModelPlay obj067ChildAModelPlay__obj067ChildACreateModels
 extern s32 D_8025A2E4;
-void func_8024DA04(void *arg0, s32 arg1);
+void obj067ChildAModelPlay(void *arg0, s32 arg1);
 
-struct func_8024D8A4_Sub {
+struct obj067ChildACreateModels_Sub {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
@@ -309,27 +309,27 @@ struct func_8024D8A4_Sub {
     u8 unk4B;
 };
 
-struct func_8024D8A4_Top {
+struct obj067ChildACreateModels_Top {
     u8 pad[0x30];
-    struct func_8024D8A4_Sub *unk30;
+    struct obj067ChildACreateModels_Sub *unk30;
 };
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8015105C(s32);
-struct func_8024D8A4_Words {
+struct obj067ChildACreateModels_Words {
     s32 w0;
     s32 w1;
     s32 w2;
     s32 w3;
 };
 
-extern struct func_8024D8A4_Words D_80164F40;
+extern struct obj067ChildACreateModels_Words D_80164F40;
 extern u8 D_80254260[];
 
-void func_8024D8A4(s32 arg0, struct func_8024D8A4_Top **arg1) {
-    struct func_8024D8A4_Words sp20;
+void obj067ChildACreateModels(s32 arg0, struct obj067ChildACreateModels_Top **arg1) {
+    struct obj067ChildACreateModels_Words sp20;
 
     sp20 = D_80164F40;
     sp20.w1 = 0x80000C00;
@@ -349,99 +349,99 @@ void func_8024D8A4(s32 arg0, struct func_8024D8A4_Top **arg1) {
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
     D_8025A2E4 = func_8015105C(0x30);
-    gobjSetMidProc((void *) arg0, (void *) func_8024DA04);
+    gobjSetMidProc((void *) arg0, (void *) obj067ChildAModelPlay);
 }
-#undef func_8024DA04
+#undef obj067ChildAModelPlay
 
-#define func_8024DA8C func_8024DA8C__func_8024DA04
+#define obj067ChildAWaitCue obj067ChildAWaitCue__obj067ChildAModelPlay
 /* context.h declaration lines this function uses, needed before the file's own declarations. */
 extern s32 func_8015115C(void *, void *);
 extern s32 func_801512CC(void *, f32, f32, f32);
-extern void func_8024DA8C();
+extern void obj067ChildAWaitCue();
 
 extern s32 func_801517CC(s32);
 extern s32 func_80151430(void *, u16);
 extern u8 D_80254208[];
 
-typedef struct func_8024DA04_Arg0 {
+typedef struct obj067ChildAModelPlay_Arg0 {
     u8 pad0[0x90];
     s16 unk90;
-} func_8024DA04_Arg0;
-void func_8024DA04(func_8024DA04_Arg0 *arg0, s32 arg1) {
+} obj067ChildAModelPlay_Arg0;
+void obj067ChildAModelPlay(obj067ChildAModelPlay_Arg0 *arg0, s32 arg1) {
     if (func_801517CC(D_8025A2E4) != 0) {
         func_801512CC(D_8025A2E4, 590.8f, 3.7e+02f, 110.7f);
         func_80151430(D_8025A2E4, 0x1000);
         func_8015115C(D_8025A2E4, D_80254208);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, &func_8024DA8C);
+        gobjSetMidProc(arg0, &obj067ChildAWaitCue);
     }
 }
-#undef func_8024DA8C
+#undef obj067ChildAWaitCue
 
-#define func_8024DB10 func_8024DB10__func_8024DA8C
+#define obj067ChildAMessage1 obj067ChildAMessage1__obj067ChildAWaitCue
 
-struct func_8024DA8C_Struct {
+struct obj067ChildAWaitCue_Struct {
     u8 pad[0x90];
     s16 unk90;
 };
 
 extern s32 func_801511C4(void *, void *, u16);
-extern void func_8024DB10();
+extern void obj067ChildAMessage1();
 extern u8 D_80254214[];
 
-void func_8024DA8C(struct func_8024DA8C_Struct *arg0, s32 arg1) {
+void obj067ChildAWaitCue(struct obj067ChildAWaitCue_Struct *arg0, s32 arg1) {
     if (func_80133A24(0x73) != 0) {
         func_801339D0(0x73);
         func_801511C4(D_8025A2E4, D_80254214, 0x14);
         func_801512CC(D_8025A2E4, 590.8f, -1.3e+02f, 110.7f);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_8024DB10);
+        gobjSetMidProc(arg0, obj067ChildAMessage1);
     }
 }
-#undef func_8024DB10
+#undef obj067ChildAMessage1
 
-/* Readonly diagnostics, formerly _ro_func_8024DB10.s. */
+/* Readonly diagnostics, formerly _ro_obj067ChildAMessage1.s. */
 const u8 D_80259928[0x80] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000\000"
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__func_8024DB10
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DB10
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024DB10
-#define func_8024D5DC_Struct_G func_8024D5DC_Struct_G__func_8024DB10
-#define func_8024D5DC_Struct_P func_8024D5DC_Struct_P__func_8024DB10
-#define func_8024D5DC_Struct_T func_8024D5DC_Struct_T__func_8024DB10
-#define func_8024DFA4 func_8024DFA4__func_8024DB10
+#define D_801BBBF0 D_801BBBF0__obj067ChildAMessage1
+#define obj067Message1_Sub obj067Message1_Sub__obj067ChildAMessage1
+#define obj067Message1_Top obj067Message1_Top__obj067ChildAMessage1
+#define obj067PlayerAct1_Struct_G obj067PlayerAct1_Struct_G__obj067ChildAMessage1
+#define obj067PlayerAct1_Struct_P obj067PlayerAct1_Struct_P__obj067ChildAMessage1
+#define obj067PlayerAct1_Struct_T obj067PlayerAct1_Struct_T__obj067ChildAMessage1
+#define obj067ChildAMessage2 obj067ChildAMessage2__obj067ChildAMessage1
 extern u8 D_8025422C[];
 extern u8 D_802545D4[];
-struct func_8024D2A4_Sub {
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
-struct func_8024D5DC_Struct_T { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_8024D5DC_Struct_P { u8 pad[0x2C]; struct func_8024D5DC_Struct_T *unk2C; };
-struct func_8024D5DC_Struct_G {
+extern struct obj067Message1_Top D_801BBBF0;
+struct obj067PlayerAct1_Struct_T { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct obj067PlayerAct1_Struct_P { u8 pad[0x2C]; struct obj067PlayerAct1_Struct_T *unk2C; };
+struct obj067PlayerAct1_Struct_G {
     u8 pad[0xE0];
-    struct func_8024D5DC_Struct_P *unkE0;
+    struct obj067PlayerAct1_Struct_P *unkE0;
     u8 pad2[0x104];
     f32 unk1E8, unk1EC, unk1F0, unk1F4, unk1F8, unk1FC;
 };
-#define G (*(struct func_8024D5DC_Struct_G *)&D_801BBBF0)
+#define G (*(struct obj067PlayerAct1_Struct_G *)&D_801BBBF0)
 extern s32 func_80151790(s32);
-extern void func_8024DFA4();
+extern void obj067ChildAMessage2();
 
 
-typedef struct func_8024DB10_Struct {
+typedef struct obj067ChildAMessage1_Struct {
     u8 pad[0x90];
     u16 unk90;
-} func_8024DB10_Struct;
+} obj067ChildAMessage1_Struct;
 extern void func_80017990(void *);
 extern u8 D_80254220[];
 extern u8 D_80254238[];
@@ -451,7 +451,7 @@ extern u8 D_80254470[];
 extern u8 D_802544D4[];
 extern const u8 D_80259928[];
 
-void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
+void obj067ChildAMessage1(obj067ChildAMessage1_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2E4) == 0 && func_800178E8() != 0) {
         switch (arg0->unk90++) {
         case 0:
@@ -484,18 +484,18 @@ void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
             func_800179B0(D_802545D4);
             func_8015115C(D_8025A2E4, D_8025422C);
             arg0->unk90 = 0;
-            gobjSetMidProc(arg0, func_8024DFA4);
+            gobjSetMidProc(arg0, obj067ChildAMessage2);
             break;
         }
     }
 }
 #undef D_801BBBF0
-#undef func_8024D2A4_Sub
-#undef func_8024D2A4_Top
-#undef func_8024D5DC_Struct_G
-#undef func_8024D5DC_Struct_P
-#undef func_8024D5DC_Struct_T
-#undef func_8024DFA4
+#undef obj067Message1_Sub
+#undef obj067Message1_Top
+#undef obj067PlayerAct1_Struct_G
+#undef obj067PlayerAct1_Struct_P
+#undef obj067PlayerAct1_Struct_T
+#undef obj067ChildAMessage2
 
 void func_8024DD1C(void) {}
 
@@ -535,20 +535,20 @@ const u8 D_802599A8[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
 #define D_801BBBF0 D_801BBBF0__func_8024DDA0
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DDA0
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024DDA0
+#define obj067Message1_Sub obj067Message1_Sub__func_8024DDA0
+#define obj067Message1_Top obj067Message1_Top__func_8024DDA0
 #define func_8024DF34 func_8024DF34__func_8024DDA0
-struct func_8024D2A4_Sub {
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
+extern struct obj067Message1_Top D_801BBBF0;
 struct func_8024DF34_Struct {
     u8 pad[0x90];
     u16 unk90;
@@ -593,65 +593,65 @@ void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
     }
 }
 #undef D_801BBBF0
-#undef func_8024D2A4_Sub
-#undef func_8024D2A4_Top
+#undef obj067Message1_Sub
+#undef obj067Message1_Top
 #undef func_8024DF34
 
 #define func_8024DF34_Struct func_8024DF34_Struct__func_8024DF34
-#define func_8024DFA4 func_8024DFA4__func_8024DF34
+#define obj067ChildAMessage2 obj067ChildAMessage2__func_8024DF34
 
 struct func_8024DF34_Struct {
     u8 pad[0x90];
     u16 unk90;
 };
 
-extern void func_8024DFA4();
+extern void obj067ChildAMessage2();
 
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x1C) {
         func_800179B0(D_802545D4);
         func_8015115C(D_8025A2E4, D_8025422C);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_8024DFA4);
+        gobjSetMidProc(arg0, obj067ChildAMessage2);
     }
 }
 #undef func_8024DF34_Struct
-#undef func_8024DFA4
+#undef obj067ChildAMessage2
 
-/* Readonly diagnostics, formerly _ro_func_8024DFA4.s. */
+/* Readonly diagnostics, formerly _ro_obj067ChildAMessage2.s. */
 const u8 D_802599E8[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 const u8 D_80259A28[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__func_8024DFA4
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DFA4
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024DFA4
-#define func_8024E2BC func_8024E2BC__func_8024DFA4
-struct func_8024D2A4_Sub {
+#define D_801BBBF0 D_801BBBF0__obj067ChildAMessage2
+#define obj067Message1_Sub obj067Message1_Sub__obj067ChildAMessage2
+#define obj067Message1_Top obj067Message1_Top__obj067ChildAMessage2
+#define obj067ChildAModelPlay2 obj067ChildAModelPlay2__obj067ChildAMessage2
+struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
 };
-struct func_8024D2A4_Top {
+struct obj067Message1_Top {
     u8 pad[0xDC];
-    struct func_8024D2A4_Sub *unkDC;
+    struct obj067Message1_Sub *unkDC;
 };
-extern struct func_8024D2A4_Top D_801BBBF0;
+extern struct obj067Message1_Top D_801BBBF0;
 extern u8 D_80254250[];
-typedef struct func_8024E2BC_Struct {
+typedef struct obj067ChildAModelPlay2_Struct {
     u8 pad[0x90];
     s16 unk90;
-} func_8024E2BC_Struct;
-void func_8024E2BC(func_8024E2BC_Struct *arg0, s32 arg1);
+} obj067ChildAModelPlay2_Struct;
+void obj067ChildAModelPlay2(obj067ChildAModelPlay2_Struct *arg0, s32 arg1);
 
 
-struct func_8024DFA4_StructArg {
+struct obj067ChildAMessage2_StructArg {
     u8 pad[0x90];
     u16 state;
 };
-struct func_8024DFA4_StructCamera {
+struct obj067ChildAMessage2_StructCamera {
     u8 pad[0x1E8];
     f32 x, y, z, a, b, c;
 };
@@ -665,7 +665,7 @@ extern u8 D_80254244[];
 extern const u8 D_802599E8[];
 extern const u8 D_80259A28[];
 
-void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
+void obj067ChildAMessage2(struct obj067ChildAMessage2_StructArg *arg0, s32 arg1)
 {
     if (func_80151790(D_8025A2E4) != 0) return;
     if (func_800178E8() == 0) return;
@@ -691,71 +691,71 @@ void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
         func_80017990(D_80254940);
         return;
     case 5:
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = 591.0f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y = (-117.699997f);
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = 91.6999969f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = 590.799988f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = (-115.400002f);
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c = 110.0f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->x = 591.0f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->y = (-117.699997f);
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->z = 91.6999969f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->a = 590.799988f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->b = (-115.400002f);
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->c = 110.0f;
         func_8011AAF4(D_802599E8, 0x2BB, arg0, 0, 1, 0.0f,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z, 0.0f,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c, 0.0f, 35.0f, -1, -1);
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->x,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->y,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->z, 0.0f,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->a,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->b,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->c, 0.0f, 35.0f, -1, -1);
         func_8015115C(D_8025A2E4, D_80254238);
         func_800179B0(D_802549F0);
         return;
     case 6:
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = 577.5f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y = -117.0f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = (-118.199997f);
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = 592.400024f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = (-123.599998f);
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c = (-41.5999985f);
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->x = 577.5f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->y = -117.0f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->z = (-118.199997f);
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->a = 592.400024f;
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->b = (-123.599998f);
+        ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->c = (-41.5999985f);
         func_8011AAF4(D_80259A28, 0x2CD, arg0, 0, 1, 0.0f,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z, 0.0f,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b,
-            ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c, 0.0f, 35.0f, -1, -1);
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->x,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->y,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->z, 0.0f,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->a,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->b,
+            ((struct obj067ChildAMessage2_StructCamera *)&D_801BBBF0)->c, 0.0f, 35.0f, -1, -1);
         func_801511C4(D_8025A2E4, D_80254250, 10);
-        gobjSetMidProc(arg0, func_8024E2BC);
+        gobjSetMidProc(arg0, obj067ChildAModelPlay2);
         break;
     }
 }
 #undef D_801BBBF0
-#undef func_8024D2A4_Sub
-#undef func_8024D2A4_Top
-#undef func_8024E2BC
+#undef obj067Message1_Sub
+#undef obj067Message1_Top
+#undef obj067ChildAModelPlay2
 
-#define func_8024E2BC_Struct func_8024E2BC_Struct__func_8024E2BC
-#define func_8024E324 func_8024E324__func_8024E2BC
+#define obj067ChildAModelPlay2_Struct obj067ChildAModelPlay2_Struct__obj067ChildAModelPlay2
+#define obj067ChildACue obj067ChildACue__obj067ChildAModelPlay2
 
-typedef struct func_8024E2BC_Struct {
+typedef struct obj067ChildAModelPlay2_Struct {
     u8 pad[0x90];
     s16 unk90;
-} func_8024E2BC_Struct;
+} obj067ChildAModelPlay2_Struct;
 
-extern void func_8024E324();
+extern void obj067ChildACue();
 extern s32 func_801514B0(void *, s16);
 
-void func_8024E2BC(func_8024E2BC_Struct *arg0, s32 arg1) {
+void obj067ChildAModelPlay2(obj067ChildAModelPlay2_Struct *arg0, s32 arg1) {
     func_801514B0(D_8025A2E4, 0x71);
     if (func_80151790(D_8025A2E4) == 0) {
         func_8015115C(D_8025A2E4, D_80254250);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_8024E324);
+        gobjSetMidProc(arg0, obj067ChildACue);
     }
 }
-#undef func_8024E2BC_Struct
-#undef func_8024E324
+#undef obj067ChildAModelPlay2_Struct
+#undef obj067ChildACue
 
-#define func_8024E3B0 func_8024E3B0__func_8024E324
+#define obj067ChildAIdle obj067ChildAIdle__obj067ChildACue
 
-struct func_8024E324_Struct {
+struct obj067ChildACue_Struct {
     u8 pad[0x90];
     u16 unk90;
 };
@@ -763,9 +763,9 @@ struct func_8024E324_Struct {
 extern void gobjDestroy(void *);
 extern s32 func_80151114();
 extern s32 func_80151478(s32);
-extern void func_8024E3B0(s32, s32);
+extern void obj067ChildAIdle(s32, s32);
 
-void func_8024E324(struct func_8024E324_Struct *arg0, s32 arg1) {
+void obj067ChildACue(struct obj067ChildACue_Struct *arg0, s32 arg1) {
     if (func_80151478(D_8025A2E4) < 0x1800) {
         func_801514B0(D_8025A2E4, 0x71);
     }
@@ -773,13 +773,13 @@ void func_8024E324(struct func_8024E324_Struct *arg0, s32 arg1) {
         func_80151114(D_8025A2E4);
         func_80133980(0x77);
         gobjDestroy(arg0);
-        gobjSetMidProc(arg0, (void *)func_8024E3B0);
+        gobjSetMidProc(arg0, (void *)obj067ChildAIdle);
     }
 }
-#undef func_8024E3B0
+#undef obj067ChildAIdle
 
 
-void func_8024E3B0(s32 arg0, s32 arg1) {
+void obj067ChildAIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

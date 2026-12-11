@@ -14,8 +14,8 @@ extern void battleCreatureSoundTimer();
 extern void battleExitReleaseFiles();
 extern void battleGaugeInit();
 extern void battleItemManDropInit();
+extern void battleMgrCountTime();
 extern void battleMgrStart();
-extern void func_8021B150();
 extern u32 D_8023C2E0[];
 extern u32 D_8023C378[];
 extern u32 D_8023C410[];
@@ -29,7 +29,7 @@ extern u32 D_8023C838[];
 
 u32 D_8023C250[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)battleMgrStart,
-    (u32)func_8021B150,
+    (u32)battleMgrCountTime,
 };
 
 u8 D_8023C264[0x4] = {

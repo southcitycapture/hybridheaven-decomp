@@ -1,5 +1,5 @@
 #include "common.h"
-typedef struct func_801CC660_Struct {
+typedef struct itemUseFxEnd_Struct {
     u8 pad[0x34];
     u8 unk34;
     u8 unk35;
@@ -7,8 +7,8 @@ typedef struct func_801CC660_Struct {
     u8 pad37[0x15];
     u16 unk4C;
     u16 unk4E;
-} func_801CC660_Struct;
-extern func_801CC660_Struct *D_801E4080;
+} itemUseFxEnd_Struct;
+extern itemUseFxEnd_Struct *D_801E4080;
 extern void *gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
 struct func_801CBE04_Inner {
@@ -30,7 +30,7 @@ extern void *D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801E0CE8[];
-extern void func_801CCA44();
+extern void itemUsePlayerLoad();
 
 void func_801CC9B0(struct func_801CC9B0_Struct *arg0, void **arg1) {
     u8 saved[8];
@@ -46,5 +46,5 @@ void func_801CC9B0(struct func_801CC9B0_Struct *arg0, void **arg1) {
     ((u8 *)D_801E4080)[0x30] = saved[3];
     arg0->unk2C = arg0->unk2C & ~0x80;
     func_801CBE04((void *)arg0, arg1);
-    gobjSetMidProc(arg0, func_801CCA44);
+    gobjSetMidProc(arg0, itemUsePlayerLoad);
 }

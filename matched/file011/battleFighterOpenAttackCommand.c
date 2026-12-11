@@ -52,7 +52,7 @@ extern void *func_80242E58(void *);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_8023E3C4[];
 extern u8 battleFighterRunCommand[];
-extern struct func_802253B8_Struct D_801BBBF0;
+extern struct battleFighterRumblePort_Struct D_801BBBF0;
 
 void battleFighterOpenAttackCommand(battleFighterOpenAttackCommand_P *arg0) {
     struct func_802237B0_Struct *sp34;

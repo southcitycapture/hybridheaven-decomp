@@ -1,8 +1,8 @@
 #include "common.h"
 
 
-#define func_8038B838 func_8038B838__func_8038B7E0
-#define func_8038B8FC func_8038B8FC__func_8038B7E0
+#define demoGroundObjWaitStart demoGroundObjWaitStart__demoGroundObjInit
+#define demoGroundReset demoGroundReset__demoGroundObjInit
 
 extern s32 D_8038D850;
 extern s32 D_8038D854;
@@ -10,166 +10,166 @@ extern s32 D_8038DD60;
 
 extern s32 demoTaskInit(s32);
 void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_8038B838(s32 arg0, s32 arg1);
-void func_8038B8FC(void);
+extern void demoGroundObjWaitStart(s32 arg0, s32 arg1);
+void demoGroundReset(void);
 
-void func_8038B7E0(s32 arg0, s32 arg1) {
+void demoGroundObjInit(s32 arg0, s32 arg1) {
     D_8038DD60 = 0;
     D_8038D850 = 0;
     D_8038D854 = 0;
     demoTaskInit(2);
-    func_8038B8FC();
-    gobjSetMidProc(arg0, func_8038B838);
+    demoGroundReset();
+    gobjSetMidProc(arg0, demoGroundObjWaitStart);
 }
-#undef func_8038B838
-#undef func_8038B8FC
+#undef demoGroundObjWaitStart
+#undef demoGroundReset
 
-#define func_8038B87C func_8038B87C__func_8038B838
+#define demoGroundObjRun demoGroundObjRun__demoGroundObjWaitStart
 
-extern s32 func_801BF968(void);
-extern void func_8038B87C(s32 arg0, s32 arg1);
+extern s32 demoIsRunning(void);
+extern void demoGroundObjRun(s32 arg0, s32 arg1);
 
-void func_8038B838(s32 arg0, s32 arg1) {
+void demoGroundObjWaitStart(s32 arg0, s32 arg1) {
     D_8038DD60 = 1;
-    if (func_801BF968() != 0) {
-        gobjSetMidProc(arg0, func_8038B87C);
+    if (demoIsRunning() != 0) {
+        gobjSetMidProc(arg0, demoGroundObjRun);
     }
 }
-#undef func_8038B87C
+#undef demoGroundObjRun
 
 
-extern s32 func_801BF850(void (**)(), s32, void *);
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
 extern u8 D_8038D810[];
 extern u8 D_8038DD80[];
 
-void func_8038B87C(s32 arg0, s32 arg1) {
+void demoGroundObjRun(s32 arg0, s32 arg1) {
     D_8038D850 = arg0;
     D_8038D854 = arg1;
-    func_801BF850(D_8038D810, 2, D_8038DD80);
+    demoTaskDispatch(D_8038D810, 2, D_8038DD80);
 }
 
 
 
-s32 func_8038B8C0(void) {
+s32 demoGroundReady(void) {
     return D_8038DD60;
 }
 
-#define func_8038B8FC func_8038B8FC__func_8038B8CC
+#define demoGroundReset demoGroundReset__demoGroundFree
 extern u8 D_8038DD68[];
-extern s32 func_801C250C(void *);
-void func_8038B8FC(void);
+extern s32 demoFreeKindFiles(void *);
+void demoGroundReset(void);
 
-s32 func_8038B8CC(void) {
-    func_801C250C(D_8038DD68);
-    func_8038B8FC();
+s32 demoGroundFree(void) {
+    demoFreeKindFiles(D_8038DD68);
+    demoGroundReset();
     return 1;
 }
-#undef func_8038B8FC
+#undef demoGroundReset
 
 
-extern void func_801C2608(s32 arg0, void *arg1);
+extern void demoKindFilesSlotsInit(s32 arg0, void *arg1);
 
-void func_8038B8FC(void) {
-    func_801C2608(1, D_8038DD68);
+void demoGroundReset(void) {
+    demoKindFilesSlotsInit(1, D_8038DD68);
 }
 
 
-void func_8038B924(s32 arg0, s32 arg1) {
+void demoGroundState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8038B838 func_8038B838__func_8038B930
-extern void func_8038B838(s32 arg0, s32 arg1);
+#define demoGroundObjWaitStart demoGroundObjWaitStart__demoGroundState6Restart
+extern void demoGroundObjWaitStart(s32 arg0, s32 arg1);
 
-void func_8038B930(s32 arg0, s32 arg1) {
+void demoGroundState6Restart(s32 arg0, s32 arg1) {
     s32 temp = D_8038D850;
 
-    gobjSetMidProc(temp, (void *) func_8038B838);
+    gobjSetMidProc(temp, (void *) demoGroundObjWaitStart);
 }
-#undef func_8038B838
+#undef demoGroundObjWaitStart
 
 
-void func_8038B964(s32 arg0, s32 arg1) {
+void demoGroundState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8038B9DC func_8038B9DC__func_8038B970
-#define func_8038BB6C func_8038BB6C__func_8038B970
+#define demoMeshObjWaitStart demoMeshObjWaitStart__demoMeshObjInit
+#define demoMeshReset demoMeshReset__demoMeshObjInit
 
-extern void func_8038BB6C(void);
-extern void func_8038B9DC(s32 arg0, s32 arg1);
+extern void demoMeshReset(void);
+extern void demoMeshObjWaitStart(s32 arg0, s32 arg1);
 extern s32 D_8038D86C;
 extern s32 D_8038D870;
 extern s32 D_8038D874;
 extern s32 D_8038D8CC;
 extern s32 D_8038D8D0;
 
-void func_8038B970(s32 arg0, s32 arg1) {
+void demoMeshObjInit(s32 arg0, s32 arg1) {
     D_8038D86C = 0;
     D_8038D8CC = 0;
     D_8038D8D0 = 0;
     D_8038D870 = D_8038D874 = 0;
     demoTaskInit(3);
-    func_8038BB6C();
-    gobjSetMidProc(arg0, &func_8038B9DC);
+    demoMeshReset();
+    gobjSetMidProc(arg0, &demoMeshObjWaitStart);
 }
-#undef func_8038B9DC
-#undef func_8038BB6C
+#undef demoMeshObjWaitStart
+#undef demoMeshReset
 
-#define func_8038BA20 func_8038BA20__func_8038B9DC
+#define demoMeshObjRun demoMeshObjRun__demoMeshObjWaitStart
 
-extern void func_8038BA20(s32 arg0, s32 arg1);
+extern void demoMeshObjRun(s32 arg0, s32 arg1);
 
-void func_8038B9DC(s32 arg0, s32 arg1) {
+void demoMeshObjWaitStart(s32 arg0, s32 arg1) {
     D_8038D86C = 1;
-    if (func_801BF968() != 0) {
-        gobjSetMidProc(arg0, func_8038BA20);
+    if (demoIsRunning() != 0) {
+        gobjSetMidProc(arg0, demoMeshObjRun);
     }
 }
-#undef func_8038BA20
+#undef demoMeshObjRun
 
 
 extern u8 D_8038D860[];
 extern u8 D_8038E060[];
 
-void func_8038BA20(s32 arg0, s32 arg1) {
+void demoMeshObjRun(s32 arg0, s32 arg1) {
     D_8038D8CC = arg0;
     D_8038D8D0 = arg1;
-    func_801BF850(D_8038D860, 3, D_8038E060);
+    demoTaskDispatch(D_8038D860, 3, D_8038E060);
 }
 
 
 
-s32 func_8038BA64(void) {
+s32 demoMeshReady(void) {
     return D_8038D86C;
 }
 
 
 
-s32 func_8038BA70(void) {
+s32 demoMeshCountObj(void) {
     return ++D_8038D870 < 0x14;
 }
 
 
 
-s32 func_8038BA8C(void) {
+s32 demoMeshCountTex(void) {
     return ++D_8038D874 < 0x14;
 }
 
-#define func_8038BB6C func_8038BB6C__func_8038BAA8
+#define demoMeshReset demoMeshReset__demoMeshFree
 
-extern s32 func_801C25B0(void *);
-void func_8038BB6C(void);
+extern s32 demoFreeKindFile(void *);
+void demoMeshReset(void);
 extern u8 D_8038DD90[];
 extern u8 D_8038DF70[];
 
-s32 func_8038BAA8(void) {
+s32 demoMeshFree(void) {
     s32 i;
     u8 *p;
 
@@ -178,7 +178,7 @@ s32 func_8038BAA8(void) {
         if (D_8038D870 > 0) {
             p = D_8038DD90;
             do {
-                func_801C250C(p);
+                demoFreeKindFiles(p);
                 i += 1;
                 p += 0x18;
             } while (i < D_8038D870);
@@ -190,62 +190,62 @@ s32 func_8038BAA8(void) {
         if (D_8038D874 > 0) {
             p = D_8038DF70;
             do {
-                func_801C25B0(p);
+                demoFreeKindFile(p);
                 i += 1;
                 p += 0xC;
             } while (i < D_8038D874);
         }
         D_8038D874 = 0;
     }
-    func_8038BB6C();
+    demoMeshReset();
     return 1;
 }
-#undef func_8038BB6C
+#undef demoMeshReset
 
 
-extern void func_801C26C4(s32, void *);
+extern void demoKindFileSlotsInit(s32, void *);
 
-void func_8038BB6C(void) {
+void demoMeshReset(void) {
     D_8038D870 = 0;
     D_8038D874 = 0;
-    func_801C2608(0x14, D_8038DD90);
-    func_801C26C4(0x14, D_8038DF70);
+    demoKindFilesSlotsInit(0x14, D_8038DD90);
+    demoKindFileSlotsInit(0x14, D_8038DF70);
 }
 
 
-void func_8038BBB4(s32 arg0, s32 arg1) {
+void demoMeshState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8038B9DC func_8038B9DC__func_8038BBC0
-extern void func_8038B9DC(s32 arg0, s32 arg1);
-void func_8038B9DC(s32 arg0, s32 arg1);
+#define demoMeshObjWaitStart demoMeshObjWaitStart__demoMeshState6Restart
+extern void demoMeshObjWaitStart(s32 arg0, s32 arg1);
+void demoMeshObjWaitStart(s32 arg0, s32 arg1);
 
-void func_8038BBC0(s32 arg0, s32 arg1) {
+void demoMeshState6Restart(s32 arg0, s32 arg1) {
     s32 temp = D_8038D8CC;
 
-    gobjSetMidProc(temp, (void *) func_8038B9DC);
+    gobjSetMidProc(temp, (void *) demoMeshObjWaitStart);
 }
-#undef func_8038B9DC
+#undef demoMeshObjWaitStart
 
 
-void func_8038BBF4(s32 arg0, s32 arg1) {
+void demoMeshState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8038BE98 func_8038BE98__func_8038BC00
-#define func_8038C548 func_8038C548__func_8038BC00
-extern struct func_8038BDC0_Glob D_801BBBF0;
+#define demoCamSetFov demoCamSetFov__demoCamInit
+#define demoCamChange demoCamChange__demoCamInit
+extern struct demoCamAddEye_Glob D_801BBBF0;
 extern s32 D_8038DB50;
 extern s32 D_8038DB54;
-void func_8038BE98(f32 arg0);
-s32 func_8038C548(s32 arg0, s32 arg1);
+void demoCamSetFov(f32 arg0);
+s32 demoCamChange(s32 arg0, s32 arg1);
 
 extern s32 D_8038D8EC;
 extern s32 D_8038D8F0;
@@ -254,24 +254,24 @@ extern s32 D_8038DB4C;
 
 extern s32 D_8038E070;
 
-#undef func_8038BE98
-#undef func_8038C548
-#define D_801BBBF0 D_801BBBF0__func_8038BC00_3d84507e
-#define func_8038BE98 func_8038BE98__func_8038BC00_3d84507e
-#define func_8038C548 func_8038C548__func_8038BC00_3d84507e
+#undef demoCamSetFov
+#undef demoCamChange
+#define D_801BBBF0 D_801BBBF0__demoCamInit_3d84507e
+#define demoCamSetFov demoCamSetFov__demoCamInit_3d84507e
+#define demoCamChange demoCamChange__demoCamInit_3d84507e
 extern u8 D_801BBBF0[];
-void func_8038BE98(f32 arg0);
-s32 func_8038C548(s32 arg0, s32 arg1);
+void demoCamSetFov(f32 arg0);
+s32 demoCamChange(s32 arg0, s32 arg1);
 
 
 
-void func_8038BC00(void) {
+void demoCamInit(void) {
     s32 i;
 
     D_8038D8EC = 0;
     D_8038DB48 = 0;
     D_8038DB4C = 0;
-    func_8038C548(D_8038DB50, D_8038DB54);
+    demoCamChange(D_8038DB50, D_8038DB54);
     demoTaskInit(0);
     D_8038D8F0 = 0;
     for (i = 0; i < 2; i++) {
@@ -294,40 +294,40 @@ void func_8038BC00(void) {
     }
     *(f32 *)(D_801BBBF0 + 0x29C) = 10.0f;
     *(f32 *)(D_801BBBF0 + 0x2A0) = 2000.0f;
-    func_8038BE98(33.3f);
+    demoCamSetFov(33.3f);
     D_8038D8EC = 1;
 }
 #undef D_801BBBF0
-#undef func_8038BE98
-#undef func_8038C548
-#define func_8038BE98 func_8038BE98__func_8038BC00
-#define func_8038C548 func_8038C548__func_8038BC00
-#undef func_8038BE98
-#undef func_8038C548
+#undef demoCamSetFov
+#undef demoCamChange
+#define demoCamSetFov demoCamSetFov__demoCamInit
+#define demoCamChange demoCamChange__demoCamInit
+#undef demoCamSetFov
+#undef demoCamChange
 
-#define func_8038C5D4 func_8038C5D4__func_8038BCE0
-#define func_8038C600 func_8038C600__func_8038BCE0
+#define func_8038C5D4 func_8038C5D4__demoCamRun
+#define demoCamShakeUpdate demoCamShakeUpdate__demoCamRun
 
 extern s32 func_8038C5D4(void);
-void func_8038C600(void);
+void demoCamShakeUpdate(void);
 extern u8 D_8038D8E0[];
 extern u8 D_8038E0F0[];
 
-void func_8038BCE0(void) {
-    if (func_801BF968() != 0) {
+void demoCamRun(void) {
+    if (demoIsRunning() != 0) {
         D_8038DB50 = 0;
         D_8038DB54 = 0;
-        func_801BF850(D_8038D8E0, 0, D_8038E0F0);
-        func_8038C600();
+        demoTaskDispatch(D_8038D8E0, 0, D_8038E0F0);
+        demoCamShakeUpdate();
         func_8038C5D4();
     }
 }
 #undef func_8038C5D4
-#undef func_8038C600
+#undef demoCamShakeUpdate
 
 
 
-s32 func_8038BD3C(void) {
+s32 demoCamReady(void) {
     return D_8038D8EC;
 }
 
@@ -361,50 +361,50 @@ void demoCamSetEye(f32 arg0, f32 arg1, f32 arg2) {
 }
 
 
-struct func_8038BD88_Inner {
+struct demoCamSetAt_Inner {
     u8 pad[0x3C];
     f32 unk3C;
     f32 unk40;
     f32 unk44;
 };
 
-struct func_8038BD88_Outer {
+struct demoCamSetAt_Outer {
     u8 pad[0x2C];
-    struct func_8038BD88_Inner *unk2C;
+    struct demoCamSetAt_Inner *unk2C;
 };
 
-struct func_8038BD88_Glob {
+struct demoCamSetAt_Glob {
     u8 pad[0xE8];
-    struct func_8038BD88_Outer *unkE8;
+    struct demoCamSetAt_Outer *unkE8;
 };
 
-void func_8038BD88(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct func_8038BD88_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C = arg0;
-    ((struct func_8038BD88_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 = arg1;
-    ((struct func_8038BD88_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 = arg2;
+void demoCamSetAt(f32 arg0, f32 arg1, f32 arg2) {
+    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C = arg0;
+    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 = arg1;
+    ((struct demoCamSetAt_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 = arg2;
 }
 
 
-struct func_8038BDC0_Inner {
+struct demoCamAddEye_Inner {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
 };
 
-struct func_8038BDC0_Outer {
+struct demoCamAddEye_Outer {
     u8 pad[0x2C];
-    struct func_8038BDC0_Inner *unk2C;
+    struct demoCamAddEye_Inner *unk2C;
 };
 
-struct func_8038BDC0_Glob {
+struct demoCamAddEye_Glob {
     u8 pad[0xE8];
-    struct func_8038BDC0_Outer *unkE8;
+    struct demoCamAddEye_Outer *unkE8;
 };
 
 
-void func_8038BDC0(f32 arg0, f32 arg1, f32 arg2) {
-    struct func_8038BDC0_Inner *temp_v0;
+void demoCamAddEye(f32 arg0, f32 arg1, f32 arg2) {
+    struct demoCamAddEye_Inner *temp_v0;
 
     temp_v0 = D_801BBBF0.unkE8->unk2C;
     temp_v0->unk30 = temp_v0->unk30 + arg0;
@@ -415,157 +415,157 @@ void func_8038BDC0(f32 arg0, f32 arg1, f32 arg2) {
 }
 
 
-struct func_8038BE10_Inner {
+struct demoCamAddAt_Inner {
     u8 pad[0x3C];
     f32 unk3C;
     f32 unk40;
     f32 unk44;
 };
 
-void func_8038BE10(f32 arg0, f32 arg1, f32 arg2) {
-    struct func_8038BE10_Inner *temp_v0;
+void demoCamAddAt(f32 arg0, f32 arg1, f32 arg2) {
+    struct demoCamAddAt_Inner *temp_v0;
 
-    temp_v0 = (struct func_8038BE10_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
     temp_v0->unk3C = temp_v0->unk3C + arg0;
-    temp_v0 = (struct func_8038BE10_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
     temp_v0->unk40 = temp_v0->unk40 + arg1;
-    temp_v0 = (struct func_8038BE10_Inner *) D_801BBBF0.unkE8->unk2C;
+    temp_v0 = (struct demoCamAddAt_Inner *) D_801BBBF0.unkE8->unk2C;
     temp_v0->unk44 = temp_v0->unk44 + arg2;
 }
 
 
-struct func_8038BE60_Inner {
+struct demoCamSetVec48_Inner {
     u8 pad[0x48];
     f32 unk48;
     f32 unk4C;
     f32 unk50;
 };
 
-void func_8038BE60(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct func_8038BE60_Inner *) D_801BBBF0.unkE8->unk2C)->unk48 = arg0;
-    ((struct func_8038BE60_Inner *) D_801BBBF0.unkE8->unk2C)->unk4C = arg1;
-    ((struct func_8038BE60_Inner *) D_801BBBF0.unkE8->unk2C)->unk50 = arg2;
+void demoCamSetVec48(f32 arg0, f32 arg1, f32 arg2) {
+    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk48 = arg0;
+    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk4C = arg1;
+    ((struct demoCamSetVec48_Inner *) D_801BBBF0.unkE8->unk2C)->unk50 = arg2;
 }
 
 
-struct func_8038BE98_Inner {
+struct demoCamSetFov_Inner {
     u8 pad[0x1C];
     f32 unk1C;
 };
 
-struct func_8038BE98_Outer {
+struct demoCamSetFov_Outer {
     u8 pad[0x2C];
-    struct func_8038BE98_Inner *unk2C;
+    struct demoCamSetFov_Inner *unk2C;
 };
 
-extern struct func_8038BE98_Outer *D_801BBCD8;
+extern struct demoCamSetFov_Outer *D_801BBCD8;
 
-void func_8038BE98(f32 arg0) {
+void demoCamSetFov(f32 arg0) {
     D_801BBCD8->unk2C->unk1C = arg0;
 }
 
 
-struct func_8038BEAC_Inner {
+struct demoCamResetFov_Inner {
     u8 pad[0x1C];
     f32 unk1C;
 };
 
-struct func_8038BEAC_Outer {
+struct demoCamResetFov_Outer {
     u8 pad[0x2C];
-    struct func_8038BEAC_Inner *unk2C;
+    struct demoCamResetFov_Inner *unk2C;
 };
 
 
-void func_8038BEAC(void) {
+void demoCamResetFov(void) {
     D_801BBCD8->unk2C->unk1C = 33.0f;
 }
 
 
 extern f32 D_801BBE8C;
 
-void func_8038BEC8(f32 arg0) {
+void demoCamSetNear(f32 arg0) {
     D_801BBE8C = arg0;
 }
 
 
-void func_801C0D04(s32 a, s32 b);
+void demoTimerStart(s32 a, s32 b);
 
-void func_8038BED4(void) {
-    func_801C0D04(0, 0x1F40);
+void demoCamMoveStart(void) {
+    demoTimerStart(0, 0x1F40);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038BEF8
-#define func_80034C24 func_80034C24__func_8038BEF8
-#define func_801C0DE4 func_801C0DE4__func_8038BEF8
-#define func_801C0EB0 func_801C0EB0__func_8038BEF8
-#define func_801C0F18 func_801C0F18__func_8038BEF8
+#define D_801BBBF0 D_801BBBF0__demoCamMove
+#define func_80034C24 func_80034C24__demoCamMove
+#define demoTimerElapsed demoTimerElapsed__demoCamMove
+#define demoTimerStop demoTimerStop__demoCamMove
+#define demoTimerGetMicros demoTimerGetMicros__demoCamMove
 
 extern u8 D_801BBBF0[];
 
-struct func_8038BEF8_Struct {
+struct demoCamMove_Struct {
     u8 pad[0x30];
     f32 f[6];
 };
-struct func_8038BEF8_StructO {
+struct demoCamMove_StructO {
     u8 pad[0x2C];
-    struct func_8038BEF8_Struct *p;
+    struct demoCamMove_Struct *p;
 };
-struct func_8038BEF8_StructG {
+struct demoCamMove_StructG {
     u8 pad[0xE8];
-    struct func_8038BEF8_StructO *o;
+    struct demoCamMove_StructO *o;
 };
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a, s32 b, f32 c);
-extern void func_801C0EB0(s32 a, s32 b);
-extern u64 func_801C0F18(s32 a, s32 b);
+extern s32 demoTimerElapsed(s32 a, s32 b, f32 c);
+extern void demoTimerStop(s32 a, s32 b);
+extern u64 demoTimerGetMicros(s32 a, s32 b);
 
-s32 func_8038BEF8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13) {
+s32 demoCamMove(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13) {
     f64 new_var;
 
-    if (func_801C0DE4(0, 0x1F40, arg1) != 0) {
-        func_801C0EB0(0, 0x1F40);
+    if (demoTimerElapsed(0, 0x1F40, arg1) != 0) {
+        demoTimerStop(0, 0x1F40);
         return 1;
     }
-    if (func_801C0DE4(0, 0x1F40, arg0) != 0) {
-        new_var = func_80034C24(func_801C0F18(0, 0x1F40)) / 1000000.0;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+    if (demoTimerElapsed(0, 0x1F40, arg0) != 0) {
+        new_var = func_80034C24(demoTimerGetMicros(0, 0x1F40)) / 1000000.0;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct demoCamMove_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
     }
     return 0;
 }
 #undef D_801BBBF0
 #undef func_80034C24
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_801C0F18
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTimerGetMicros
 
 
 
-void func_8038C068(void) {
-    func_801C0D04(0, 0x2328);
+void demoCamFovMoveStart(void) {
+    demoTimerStart(0, 0x2328);
 }
 
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
-extern void func_801C0EB0(s32 arg0, s32 arg1);
-extern u64 func_801C0F18(s32 arg0, s32 arg1);
+extern s32 demoTimerElapsed(s32 arg0, s32 arg1, f32 arg2);
+extern void demoTimerStop(s32 arg0, s32 arg1);
+extern u64 demoTimerGetMicros(s32 arg0, s32 arg1);
 
-s32 func_8038C08C(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
+s32 demoCamFovMove(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
 {
   f64 new_var;
-  if (func_801C0DE4(0, 9000, arg1) != 0)
+  if (demoTimerElapsed(0, 9000, arg1) != 0)
   {
-    func_801C0EB0(0, 9000);
+    demoTimerStop(0, 9000);
     return 1;
   }
-  if (func_801C0DE4(0, 9000, arg0) != 0)
+  if (demoTimerElapsed(0, 9000, arg0) != 0)
   {
-    new_var = func_80034C24(func_801C0F18(0, 9000));
+    new_var = func_80034C24(demoTimerGetMicros(0, 9000));
     D_801BBCD8->unk2C->unk1C = ((arg3 - arg2) * (((f32) ((new_var / 1000000.0) - ((f64) arg0))) / (arg1 - arg0))) + arg2;
   }
   return 0;
@@ -573,78 +573,78 @@ s32 func_8038C08C(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
 
 
 
-void func_8038C158(void) {
-    func_801C0D04(0, 0x1F40);
+void demoCamMoveFovStart(void) {
+    demoTimerStart(0, 0x1F40);
 }
 
 
 
-#define D_801BBBF0 D_801BBBF0__func_8038C17C
-#define func_801C0DE4 func_801C0DE4__func_8038C17C
-#define func_801C0EB0 func_801C0EB0__func_8038C17C
-#define func_801C0F18 func_801C0F18__func_8038C17C
-#define func_8038BDC0_Glob func_8038BDC0_Glob__func_8038C17C
-#define func_8038BDC0_Inner func_8038BDC0_Inner__func_8038C17C
-#define func_8038BDC0_Outer func_8038BDC0_Outer__func_8038C17C
-struct func_8038BDC0_Inner {
+#define D_801BBBF0 D_801BBBF0__demoCamMoveFov
+#define demoTimerElapsed demoTimerElapsed__demoCamMoveFov
+#define demoTimerStop demoTimerStop__demoCamMoveFov
+#define demoTimerGetMicros demoTimerGetMicros__demoCamMoveFov
+#define demoCamAddEye_Glob demoCamAddEye_Glob__demoCamMoveFov
+#define demoCamAddEye_Inner demoCamAddEye_Inner__demoCamMoveFov
+#define demoCamAddEye_Outer demoCamAddEye_Outer__demoCamMoveFov
+struct demoCamAddEye_Inner {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
 };
-struct func_8038BDC0_Outer {
+struct demoCamAddEye_Outer {
     u8 pad[0x2C];
-    struct func_8038BDC0_Inner *unk2C;
+    struct demoCamAddEye_Inner *unk2C;
 };
-struct func_8038BDC0_Glob {
+struct demoCamAddEye_Glob {
     u8 pad[0xE8];
-    struct func_8038BDC0_Outer *unkE8;
+    struct demoCamAddEye_Outer *unkE8;
 };
-extern struct func_8038BDC0_Glob D_801BBBF0;
-extern s32 func_801C0DE4(s32 a, s32 b, f32 c);
-extern void func_801C0EB0(s32 a, s32 b);
-extern u64 func_801C0F18(s32 a, s32 b);
+extern struct demoCamAddEye_Glob D_801BBBF0;
+extern s32 demoTimerElapsed(s32 a, s32 b, f32 c);
+extern void demoTimerStop(s32 a, s32 b);
+extern u64 demoTimerGetMicros(s32 a, s32 b);
 
 
-struct func_8038C17C_Struct { u8 pad[0x1C]; f32 unk1C; u8 pad2[0x10]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
-struct func_8038C17C_Outer { u8 pad[0x2C]; struct func_8038C17C_Struct *unk2C; };
+struct demoCamMoveFov_Struct { u8 pad[0x1C]; f32 unk1C; u8 pad2[0x10]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
+struct demoCamMoveFov_Outer { u8 pad[0x2C]; struct demoCamMoveFov_Struct *unk2C; };
 
-s32 func_8038C17C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
+s32 demoCamMoveFov(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
     f64 new_var;
 
-    if (func_801C0DE4(0, 0x1F40, arg1) != 0) {
-        func_801C0EB0(0, 0x1F40);
+    if (demoTimerElapsed(0, 0x1F40, arg1) != 0) {
+        demoTimerStop(0, 0x1F40);
         return 1;
     }
-    if (func_801C0DE4(0, 0x1F40, arg0) != 0) {
-        new_var = func_80034C24(func_801C0F18(0, 0x1F40)) / 1000000.0;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk30 = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk34 = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk38 = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk3C = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk40 = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk44 = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk1C = (arg15 - arg14) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg14;
+    if (demoTimerElapsed(0, 0x1F40, arg0) != 0) {
+        new_var = func_80034C24(demoTimerGetMicros(0, 0x1F40)) / 1000000.0;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk30 = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk34 = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk38 = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk3C = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk40 = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk44 = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+        ((struct demoCamMoveFov_Outer *)D_801BBBF0.unkE8)->unk2C->unk1C = (arg15 - arg14) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg14;
     }
     return 0;
 }
 #undef D_801BBBF0
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_801C0F18
-#undef func_8038BDC0_Glob
-#undef func_8038BDC0_Inner
-#undef func_8038BDC0_Outer
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTimerGetMicros
+#undef demoCamAddEye_Glob
+#undef demoCamAddEye_Inner
+#undef demoCamAddEye_Outer
 
 
-void func_801C1000(s32 a, s32 b);
+void demoFrameTimerStart(s32 a, s32 b);
 
-void func_8038C30C(void) {
-    func_801C1000(0, 0x20FC);
+void demoCamMoveFramesStart(void) {
+    demoFrameTimerStart(0, 0x20FC);
 }
 
 
-struct func_8038C330_StructB {
+struct demoCamMoveFrames_StructB {
     u8 pad[0x1C];
     f32 unk1C;
     u8 pad2[0x10];
@@ -655,23 +655,23 @@ struct func_8038C330_StructB {
     f32 unk40;
     f32 unk44;
 };
-struct func_8038C330_StructA {
+struct demoCamMoveFrames_StructA {
     u8 pad[0x2C];
-    struct func_8038C330_StructB *unk2C;
+    struct demoCamMoveFrames_StructB *unk2C;
 };
-struct func_8038C330_StructG {
+struct demoCamMoveFrames_StructG {
     u8 pad[0xE8];
-    struct func_8038C330_StructA *unkE8;
+    struct demoCamMoveFrames_StructA *unkE8;
 };
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 
-s32 func_8038C330(u32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
+s32 demoCamMoveFrames(u32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
     f32 t;
-#define G ((struct func_8038C330_StructG *)&D_801BBBF0)
-    if (func_801C1088(0, 0x20FC, arg0) != 0) {
-        t = (f32)(u32)(func_801C1134(0, 0x20FC) - arg0) / (f32)(arg1 - arg0);
+#define G ((struct demoCamMoveFrames_StructG *)&D_801BBBF0)
+    if (demoFrameTimerElapsed(0, 0x20FC, arg0) != 0) {
+        t = (f32)(u32)(demoFrameTimerGet(0, 0x20FC) - arg0) / (f32)(arg1 - arg0);
         G->unkE8->unk2C->unk30 = (arg5 - arg2) * t + arg2;
         G->unkE8->unk2C->unk34 = (arg6 - arg3) * t + arg3;
         G->unkE8->unk2C->unk38 = (arg7 - arg4) * t + arg4;
@@ -680,8 +680,8 @@ s32 func_8038C330(u32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         G->unkE8->unk2C->unk44 = (arg13 - arg10) * t + arg10;
         G->unkE8->unk2C->unk1C = (arg15 - arg14) * t + arg14;
     }
-    if (func_801C1088(0, 0x20FC, arg1) != 0) {
-        func_801C10D8(0, 0x20FC);
+    if (demoFrameTimerElapsed(0, 0x20FC, arg1) != 0) {
+        demoFrameTimerStop(0, 0x20FC);
         return 1;
     }
     return 0;
@@ -698,17 +698,17 @@ typedef struct {
     s32 b;
     s32 c;
     s32 d;
-} func_8038C4D8_Struct;
+} demoCamShakeStart_Struct;
 
-void func_8038C4D8(s32 arg0, s32 arg1) {
+void demoCamShakeStart(s32 arg0, s32 arg1) {
     if (D_8038D8F0 < 8) {
         if (D_8038D8F0 != 0) {
-            ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].c = ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].a;
-            ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].d = ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].b;
+            ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].c = ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].a;
+            ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].d = ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].b;
         }
         D_8038D8F0++;
-        ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].a = arg0;
-        ((func_8038C4D8_Struct *)&D_8038E070)[D_8038D8F0 - 1].b = 0;
+        ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].a = arg0;
+        ((demoCamShakeStart_Struct *)&D_8038E070)[D_8038D8F0 - 1].b = 0;
     }
     D_8038DB48 = arg1;
 }
@@ -723,7 +723,7 @@ void func_8038C53C(s32 arg0) {
 extern s32 func_8011AAF4(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, s32 s15, s32 s16);
 extern s32 D_8038DCB8[];
 
-s32 func_8038C548(s32 arg0, s32 arg1) {
+s32 demoCamChange(s32 arg0, s32 arg1) {
     func_8011AAF4(D_8038DCB8, 0x16E, arg0, 0, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -4.0f, 0.0f, 35.0f, -1, -1);
     return 1;
 }
@@ -734,7 +734,7 @@ s32 func_8038C5D4(void) {
 }
 
 
-void func_8038C5DC(s32 arg0, s32 arg1) {
+void demoCamState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -742,7 +742,7 @@ void func_8038C5DC(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038C5E8(s32 arg0, s32 arg1) {
+void demoCamState6(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -750,23 +750,23 @@ void func_8038C5E8(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038C5F4(s32 arg0, s32 arg1) {
+void demoCamState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8038C778 func_8038C778__func_8038C600
+#define demoCamShakeStep demoCamShakeStep__demoCamShakeUpdate
 
-struct func_8038C600_StructC {
+struct demoCamShakeUpdate_StructC {
     u8 pad[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
 };
 
-struct func_8038C600_StructB {
+struct demoCamShakeUpdate_StructB {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
@@ -776,32 +776,32 @@ struct func_8038C600_StructB {
     f32 unk44;
 };
 
-struct func_8038C600_StructA {
+struct demoCamShakeUpdate_StructA {
     u8 pad[0x2C];
-    struct func_8038C600_StructB *unk2C;
+    struct demoCamShakeUpdate_StructB *unk2C;
 };
 
-struct func_8038C600_StructG {
+struct demoCamShakeUpdate_StructG {
     u8 pad[0xE8];
-    struct func_8038C600_StructA *unkE8;
+    struct demoCamShakeUpdate_StructA *unkE8;
 };
 
-struct func_8038C600_StructC *func_8038C778(void);
+struct demoCamShakeUpdate_StructC *demoCamShakeStep(void);
 
-void func_8038C600(void) {
-    struct func_8038C600_StructC *temp_v0;
-    struct func_8038C600_StructB *temp_v1;
-    struct func_8038C600_StructG *glob;
+void demoCamShakeUpdate(void) {
+    struct demoCamShakeUpdate_StructC *temp_v0;
+    struct demoCamShakeUpdate_StructB *temp_v1;
+    struct demoCamShakeUpdate_StructG *glob;
     f32 var_fv0;
     f32 temp_fv1;
     f32 temp_fa0;
     f32 temp_fa1;
 
     if ((D_8038D8F0 != 0) && (D_8038D8F0 < 9)) {
-        temp_v0 = func_8038C778();
+        temp_v0 = demoCamShakeStep();
         var_fv0 = 1.0f;
         if (D_8038DB48 != 0) {
-            glob = (struct func_8038C600_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
             temp_v1 = glob->unkE8->unk2C;
             temp_fv1 = temp_v1->unk3C - temp_v1->unk30;
             temp_fa0 = temp_v1->unk40 - temp_v1->unk34;
@@ -809,7 +809,7 @@ void func_8038C600(void) {
             var_fv0 = ((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1)) / 400.0f;
         }
         if (temp_v0 != NULL) {
-            glob = (struct func_8038C600_StructG *) &D_801BBBF0;
+            glob = (struct demoCamShakeUpdate_StructG *) &D_801BBBF0;
             glob->unkE8->unk2C->unk30 = glob->unkE8->unk2C->unk30 + (temp_v0->unk4 * var_fv0);
             glob->unkE8->unk2C->unk34 = glob->unkE8->unk2C->unk34 + (temp_v0->unk8 * var_fv0);
             glob->unkE8->unk2C->unk38 = glob->unkE8->unk2C->unk38 + (temp_v0->unkC * var_fv0);
@@ -820,38 +820,38 @@ void func_8038C600(void) {
         }
     }
 }
-#undef func_8038C778
+#undef demoCamShakeStep
 
 
-extern s32 func_8038C824(s32, s32);
+extern s32 demoCamShakeValid(s32, s32);
 extern s32 *D_8038DB34[];
 
-struct func_8038C778_StructEntry {
+struct demoCamShakeStep_StructEntry {
     s32 a;
     s32 b;
     u8 pad[8];
 };
 
-struct func_8038C600_StructC *func_8038C778(void)
+struct demoCamShakeUpdate_StructC *demoCamShakeStep(void)
 {
   s32 a;
   s32 b;
   s32 offset;
   s32 *base;
-  struct func_8038C778_StructEntry *entry;
+  struct demoCamShakeStep_StructEntry *entry;
   if ((D_8038D8F0 > 0) && (D_8038D8F0 < 9))
   {
-    entry = ((struct func_8038C778_StructEntry *) (&D_8038E070)) + D_8038D8F0;
+    entry = ((struct demoCamShakeStep_StructEntry *) (&D_8038E070)) + D_8038D8F0;
     a = entry[-1].a;
     b = entry[-1].b;
-    if (func_8038C824(a, b))
+    if (demoCamShakeValid(a, b))
     {
       base = D_8038DB34[a];
       offset = b * 0x10;
       if ((*((s32 *) (((u8 *) base) + offset))) == 0)
       {
         base = D_8038DB34[a];
-        return (struct func_8038C600_StructC *) (((u8 *) base) + offset);
+        return (struct demoCamShakeUpdate_StructC *) (((u8 *) base) + offset);
       }
       D_8038D8F0--;
       return 0;
@@ -866,7 +866,7 @@ struct func_8038C600_StructC *func_8038C778(void)
 
 
 
-s32 func_8038C824(s32 arg0, s32 arg1) {
+s32 demoCamShakeValid(s32 arg0, s32 arg1) {
     s32 count;
 
     count = 0;
@@ -892,4 +892,4 @@ void func_8038C8BC(void) {
 void func_8038C8C4(void) {
 }
 
-/* hh-placed-function func_8038C824 */
+/* hh-placed-function demoCamShakeValid */

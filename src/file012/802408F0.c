@@ -278,7 +278,7 @@ typedef struct func_80240DA4_SF { u8 pad[0xE8]; func_80240DA4_SG *pE8; u8 padEC[
 extern func_80240DA4_SD *gobjCreateChild();
 extern f32 func_8001EAD0();
 extern f32 func_8001EB64();
-extern s32 func_80374E48();
+extern s32 battleMotionCamCheckTrack();
 extern u8 D_80248DA8[];
 
 #define G ((func_80240DA4_SF *)D_801BBBF0)
@@ -286,7 +286,7 @@ extern u8 D_80248DA8[];
 void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
     func_80240DA4_SD *v;
     func_80240DA4_SB *t;
-    if (G->p1118 == NULL && func_80374E48(arg0, arg1, 0) != 0) {
+    if (G->p1118 == NULL && battleMotionCamCheckTrack(arg0, arg1, 0) != 0) {
         t = arg0->p24->p2C;
         v = gobjCreateChild(arg0, D_80248DA8);
         G->p1118 = v;
@@ -317,7 +317,7 @@ void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
 }
 
 
-extern void func_8037488C();
+extern void battleMotionCamSetCursor();
 extern void func_80240FA0();
 
 void func_80240F44(s32 arg0, s32 arg1) {
@@ -326,17 +326,17 @@ void func_80240F44(s32 arg0, s32 arg1) {
     temp_v0 = *(u16 **) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x58);
     *(u16 *) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x30) = temp_v0[0];
     *(u16 *) (*(u8 **) (D_801BBBF0 + 0x1118) + 0x32) = temp_v0[1];
-    func_8037488C(arg0, D_801BBBF0);
+    battleMotionCamSetCursor(arg0, D_801BBBF0);
     gobjSetMidProc(arg0, func_80240FA0);
 }
 
 void func_80240FE4(s32 arg0, s32 arg1);
 
-s32 func_80374994();
+s32 battleMotionCamApplyFrame();
 extern u8 *D_801BCD08;
 
 void func_80240FA0(s32 arg0, s32 arg1) {
-    if (func_80374994() != 0) {
+    if (battleMotionCamApplyFrame() != 0) {
         *(s16 *)(D_801BCD08 + 0x5E) = 0;
         gobjSetMidProc((void *)arg0, &func_80240FE4);
     }

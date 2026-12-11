@@ -31,9 +31,9 @@ typedef struct demo18Cut0Task4Thread1Act53_StructB { u8 pad[0x24]; demo18Cut0Tas
 typedef struct demo18Cut0Task4Thread1Act53_StructC { u8 pad[8]; demo18Cut0Task4Thread1Act53_StructB *unk8; } demo18Cut0Task4Thread1Act53_StructC;
 typedef struct demo18Cut0Task4Thread1Act53_StructR { u8 pad[8]; demo18Cut0Task4Thread1Act53_StructC *unk8; } demo18Cut0Task4Thread1Act53_StructR;
 #define ROOT (*(demo18Cut0Task4Thread1Act53_StructR **)D_801DAB14)
-extern void func_801C1000(s32 arg0, s32 arg1);
-extern void func_801C80C8(f32, f32, f32, f32, f32, f32, f32, s32);
-extern s32 func_801C815C(f32, f32, f32, f32, f32, f32, f32, u16);
+extern void demoFrameTimerStart(s32 arg0, s32 arg1);
+extern void demo18Sprite733ACreate(f32, f32, f32, f32, f32, f32, f32, s32);
+extern s32 demo18Sprite733BCreate(f32, f32, f32, f32, f32, f32, f32, u16);
 
 
 struct demo18Cut0Task4Thread0Act29_StructB
@@ -69,9 +69,9 @@ struct demo18Cut0Task4Thread0Act29_StructD
   struct demo18Cut0Task4Thread0Act29_StructC *unk14;
   struct demo18Cut0Task4Thread0Act29_StructC *unk18;
 };
-extern s32 func_801C0DE4(s32, s32, s32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, s32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 extern f64 func_80034C24(u64);
 #define ROOT (*(struct demo18Cut0Task4Thread0Act29_StructE **)D_801DAB14)
 
@@ -80,23 +80,23 @@ s32 demo18Cut0Task4Thread0Act29(s32 arg0, s32 arg1)
   struct demo18Cut0Task4Thread0Act29_StructB *new_var;
   f64 t;
   struct demo18Cut0Task4Thread0Act29_StructB *b;
-  if (func_801C0DE4(4, 0, 0x3E2E1480) != 0)
+  if (demoTimerElapsed(4, 0, 0x3E2E1480) != 0)
   {
     ((struct demo18Cut0Task4Thread0Act29_StructD *) D_8038D8D0)->unk14->unk22 = 0;
     ((struct demo18Cut0Task4Thread0Act29_StructD *) D_8038D8D0)->unk18->unk22 = 1;
-    func_801C0EB0(4, 0);
-    func_801C1000(4, 0);
+    demoTimerStop(4, 0);
+    demoFrameTimerStart(4, 0);
     D_801ECEE8 = 0;
     D_801ECEEC = 0;
     return 0x1E;
   }
-  t = ((f32) (func_80034C24(func_801C0F18(4, 0)) / (1e+06))) / (0.17000008f);
+  t = ((f32) (func_80034C24(demoTimerGetMicros(4, 0)) / (1e+06))) / (0.17000008f);
   ROOT->unk8->unk24->unk2C->unk4 = (t * (3.5999999999999943)) + (114.7);
   ROOT->unk8->unk24->unk2C->unk8 = (t * (3.3000000000000007)) + 13.5;
   ROOT->unk8->unk24->unk2C->unkC = (t * (-3.700000000000003)) + (-72.8);
   b = ROOT->unk8->unk24->unk2C;
-  func_801C80C8(b->unk4, b->unk8 + 10.5f, b->unkC, 1.0f, 1.0f, 1.0f, 1.0f, 0x14);
+  demo18Sprite733ACreate(b->unk4, b->unk8 + 10.5f, b->unkC, 1.0f, 1.0f, 1.0f, 1.0f, 0x14);
   b = new_var = ROOT->unk8->unk24->unk2C;
-  func_801C815C(b->unk4, ROOT->unk8->unk24->unk2C->unk8 + 8.0f, new_var->unkC, 1.0f, 1.0f, 1.0f, 1.0f, 0x14);
+  demo18Sprite733BCreate(b->unk4, ROOT->unk8->unk24->unk2C->unk8 + 8.0f, new_var->unkC, 1.0f, 1.0f, 1.0f, 1.0f, 0x14);
   return 0x1D;
 }

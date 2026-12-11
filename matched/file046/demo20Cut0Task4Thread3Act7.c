@@ -1,8 +1,8 @@
 #include "context.h"
 
 extern s32 D_801EAA54;
-extern s32 func_801D20AC();
-extern s32 func_801D20BC(void);
+extern s32 demo01Actor31IsBlending();
+extern s32 demo01Actor31IsMotionEnded(void);
 
 s32 demo20Cut0Task4Thread3Act7(s32 arg0, s32 arg1) {
     s32 state;
@@ -17,16 +17,16 @@ s32 demo20Cut0Task4Thread3Act7(s32 arg0, s32 arg1) {
     return 7;
 
 case0:
-    if (func_801D20BC() != 0) {
-        func_801CC4D8(3, 0x019100FD, 0, 0, 5.0f);
+    if (demo01Actor31IsMotionEnded() != 0) {
+        demoMotionBlend(3, 0x019100FD, 0, 0, 5.0f);
         D_801EAA54 = 1;
     }
     goto ret7;
 
 case1:
-    if (func_801D20AC() == 0) {
-        func_801CC470(3, 0x019100FD, 0, 0x100, 10.0f);
-        func_801D2034(0);
+    if (demo01Actor31IsBlending() == 0) {
+        demoMotionSet(3, 0x019100FD, 0, 0x100, 10.0f);
+        demo01Actor31SetFaceAnim(0);
         return 8;
     }
 

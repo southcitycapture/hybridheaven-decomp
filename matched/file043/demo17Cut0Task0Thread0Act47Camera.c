@@ -26,7 +26,7 @@ struct demo17Cut0Task0Thread0Act47Camera_StructC {
     s32 unkC;
 };
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 s32 demo17Cut0Task0Thread0Act47Camera(s32 arg0, s32 arg1) {
     struct demo17Cut0Task0Thread0Act47Camera_StructE *e;
 
@@ -36,7 +36,7 @@ s32 demo17Cut0Task0Thread0Act47Camera(s32 arg0, s32 arg1) {
     e = ((struct demo17Cut0Task0Thread0Act47Camera_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C;
     e->unk8 = e->unk8 + 1.0f;
     ((struct demo17Cut0Task0Thread0Act47Camera_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0xC71;
-    func_8038BE98(16.3999996f);
+    demoCamSetFov(16.3999996f);
     demoCamSetEye((-75.9000015f), 14.3000002f, 100.6f);
     D_8038BD88((-87.8000031f), 17.0f, 118.9f);
     D_8038C158();

@@ -77,7 +77,7 @@ extern void camBattleStepSwitchStub(void), camBattleActionSwitchStub(void);
 extern f32 func_8002FC20(f32);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EB64(s16), func_8001EAD0(s16);
-extern void func_8001DFFC(s32, s32, s32, char *, ...);
+extern void dbgPrintf(s32, s32, s32, char *, ...);
 extern s32 D_801636F4;
 extern s32 D_80163C9C;
 extern f32 D_80163C8C;
@@ -144,7 +144,7 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             G.unkE8->p2C->f3C = D_80163C20 + (((D_801BBB44 + D_801BBB50) * 0.5 - D_80163C20) * 0.25);
             G.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
             G.unkE8->p2C->f44 = D_80163C28 + (((D_801BBB4C + D_801BBB58) * 0.5 - D_80163C28) * 0.25);
-            func_8001DFFC(8, 20, 110, "PEdr %d.%d", (s32)sp48, (s32)(dist * 10.0) % 10);
+            dbgPrintf(8, 20, 110, "PEdr %d.%d", (s32)sp48, (s32)(dist * 10.0) % 10);
             (void)"b_c_Hnrad,    c_Hnrad = %x, %x : %s%x\n";
             (void)"-";
             (void)"";

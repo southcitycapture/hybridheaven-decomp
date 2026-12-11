@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern struct demo07Cut0Task0Thread0Act35_Struct *demoGetTask(s32 arg0);
-extern void func_8038D28C();
+extern void demoSoundPlay();
 extern s32 D_801F2A58;
 
 s32 demo07Cut0Task0Thread0Act33Camera(s32 arg0, s32 arg1) {
@@ -9,7 +9,7 @@ s32 demo07Cut0Task0Thread0Act33Camera(s32 arg0, s32 arg1) {
         return 0x21;
     }
     D_801F2A58 = 0;
-    func_8038D28C(0x217);
-    func_8038BED4();
+    demoSoundPlay(0x217);
+    demoCamMoveStart();
     return 0x22;
 }

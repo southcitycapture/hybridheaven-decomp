@@ -7,11 +7,11 @@ typedef struct demo22Cut0Task3Thread5Act3_Top { demo22Cut0Task3Thread5Act3_Obj *
 s32 demo22Cut0Task3Thread5Act3(s32 arg0, s32 arg1) {
     u32 v;
     f32 q;
-    if (func_801C1088(3, 5, 0x3C) != 0) {
-        func_801C10D8(3, 5);
+    if (demoFrameTimerElapsed(3, 5, 0x3C) != 0) {
+        demoFrameTimerStop(3, 5);
         return 4;
     }
-    q = (f32)func_801C1134(3, 5) / 60.0f;
+    q = (f32)demoFrameTimerGet(3, 5) / 60.0f;
     v = (u32)(127.0f * q);
 #define U ((demo22Cut0Task3Thread5Act3_Top *)D_8038D8D0)
     U->e[6]->unk30->unk4B = v;

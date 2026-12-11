@@ -31,14 +31,14 @@ extern s32 battleCmdCButtonReadCode(void *);
 void battleCmdCButtonTechListCancelFade(void *, s32);
 void battleCmdCButtonCodeTechChosen(void *arg0, s32 arg1);
 
-extern void func_8023B148(void *, s32);
+extern void battleCmdCButtonPrintLabels(void *, s32);
 void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
     battleCmdCButtonTechList_Sub *sp1C;
     u8 flag;
 
     flag = 0;
     sp1C = arg0->unk94;
-    func_8023AD74();
+    battleCmdCButtonPulseCursor();
     if ((sp1C->unkC & 0x200) && (G->unk20 > 0)) {
         G->unk20--;
         flag = 1;
@@ -50,12 +50,12 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
     if (flag) {
         func_80020744(0x300);
         dobjListDestroy(D_80240888);
-        func_8023B2E8();
-        func_8023A790((s32)arg0);
+        battleCmdCButtonSetPageLabels();
+        battleCmdCButtonCreateCodeRows((s32)arg0);
     }
-    func_8023AC94();
-    func_8023A9D8(0xFF);
-    func_8023B3CC(0xFF);
+    battleCmdCButtonUpdatePageArrows();
+    battleCmdCButtonPrintZMarks(0xFF);
+    battleCmdCButtonPrintTechRows(0xFF);
     if (battleCmdCButtonReadCode(arg0) != 0) {
         func_80020744(0x104);
         gobjSetMidProc(arg0, battleCmdCButtonCodeTechChosen);
@@ -69,9 +69,9 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
         msgClearLines(8);
         dobjListDestroy(G->unk0->unk10);
         D_802408A0 = 0;
-        func_8023A5D4((s32)arg0);
+        battleCmdCButtonCreateIcons((s32)arg0);
         battleCmdCButtonSetLabels(D_802408A0);
-        func_8023B148(arg0, 0xFF);
+        battleCmdCButtonPrintLabels(arg0, 0xFF);
         gobjSetMidProc(arg0, battleCmdCButtonMenu);
     }
 }

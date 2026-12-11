@@ -1,24 +1,24 @@
 #include "common.h"
 
 
-typedef struct func_801DC250_Struct {
+typedef struct footstepFrameKind_Struct {
     u32 key;
     u8 b[4];
-} func_801DC250_Struct;
-typedef struct func_801DC250_Arg {
+} footstepFrameKind_Struct;
+typedef struct footstepFrameKind_Arg {
     u32 key;
     u16 unk4;
     u8 pad[2];
     f32 unk8;
-} func_801DC250_Arg;
+} footstepFrameKind_Arg;
 
 extern u16 func_80011590();
-extern func_801DC250_Struct D_801E17C0[];
+extern footstepFrameKind_Struct D_801E17C0[];
 
-s32 func_801DC250(arg0)
-    func_801DC250_Arg *arg0;
+s32 footstepFrameKind(arg0)
+    footstepFrameKind_Arg *arg0;
 {
-    func_801DC250_Struct *p = D_801E17C0;
+    footstepFrameKind_Struct *p = D_801E17C0;
     u32 k = arg0->key;
     u16 a = arg0->unk4;
     f32 f = arg0->unk8;
@@ -40,13 +40,13 @@ ret:
     return 0;
 }
 
-#define func_80011590 func_80011590__func_801DC510
+#define func_80011590 func_80011590__motionFrameSound
 
-typedef struct func_801DC510_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } func_801DC510_StructA;
-typedef struct func_801DC510_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } func_801DC510_StructB;
+typedef struct motionFrameSound_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } motionFrameSound_StructA;
+typedef struct motionFrameSound_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } motionFrameSound_StructB;
 extern u16 func_80011590();
 
-u16 func_801DC510(func_801DC510_StructA *arg0, func_801DC510_StructB *arg1) {
+u16 motionFrameSound(motionFrameSound_StructA *arg0, motionFrameSound_StructB *arg1) {
     s32 id = arg0->id;
     u16 k = arg0->k;
     f32 s = arg0->scale;
@@ -67,25 +67,25 @@ u16 func_801DC510(func_801DC510_StructA *arg0, func_801DC510_StructB *arg1) {
 
 
 
-typedef struct func_801DC700_Struct0 {
+typedef struct motionFrameIndex_Struct0 {
     s32 unk0;
     u16 unk4;
     u8 pad6[2];
     f32 unk8;
-} func_801DC700_Struct0;
+} motionFrameIndex_Struct0;
 
-typedef struct func_801DC700_Struct1 {
+typedef struct motionFrameIndex_Struct1 {
     s32 unk0;
     u8 unk4;
     u8 unk5;
     u8 unk6;
     u8 pad7;
-} func_801DC700_Struct1;
+} motionFrameIndex_Struct1;
 
-#define arg0 ((func_801DC700_Struct0 *)a0)
-#define E ((func_801DC700_Struct1 *)a1)
+#define arg0 ((motionFrameIndex_Struct0 *)a0)
+#define E ((motionFrameIndex_Struct1 *)a1)
 
-s32 func_801DC700(s32 a0, void *a1) {
+s32 motionFrameIndex(s32 a0, void *a1) {
     s32 key = arg0->unk0;
     u16 id = arg0->unk4;
     f32 scale = arg0->unk8;
@@ -119,27 +119,27 @@ const u8 D_801E3D20[0xC] =
 
 extern f32 func_8001EAD0(s16);
 
-typedef struct func_801DC9C4_StructPos {
+typedef struct sndPlayPositionalScaled_StructPos {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_801DC9C4_StructPos;
-typedef struct func_801DC9C4_StructMid {
+} sndPlayPositionalScaled_StructPos;
+typedef struct sndPlayPositionalScaled_StructMid {
     u8 pad[0x2C];
-    func_801DC9C4_StructPos *unk2C;
-} func_801DC9C4_StructMid;
-extern func_801DC9C4_StructMid *D_801BBCD8;
+    sndPlayPositionalScaled_StructPos *unk2C;
+} sndPlayPositionalScaled_StructMid;
+extern sndPlayPositionalScaled_StructMid *D_801BBCD8;
 extern s32 func_8001EF38(f32, f32);
 extern void func_800207D0(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
-void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4) {
+void sndPlayPositionalScaled(Vec3f pos, u16 arg3, f32 arg4) {
     u8 pan;
     s16 angle;
     f32 d;
     f32 m;
     f32 dx, dy, dz;
     u32 v;
-    func_801DC9C4_StructPos *p;
+    sndPlayPositionalScaled_StructPos *p;
     s32 other;
 
     if (arg3 != 0) {
@@ -177,7 +177,7 @@ void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4) {
 
 
 
-s32 func_801DCC50(arg0, arg1, arg2)
+s32 footstepSoundClass(arg0, arg1, arg2)
 u16 arg0;
 s32 arg1;
 u16 *arg2;
@@ -208,27 +208,27 @@ u16 *arg2;
     }
 }
 
-typedef struct func_801DE464_Struct {
+typedef struct footstepSoundOther_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[0x35B - 6];
     u8 unk35B;
-} func_801DE464_Struct;
-extern func_801DE464_Struct D_801BBBF0;
+} footstepSoundOther_Struct;
+extern footstepSoundOther_Struct D_801BBBF0;
 
 
-typedef struct func_801DCCB0_Struct {
+typedef struct footstepSoundPlayer_Struct {
     u16 v;
-} func_801DCCB0_Struct;
+} footstepSoundPlayer_Struct;
 
-typedef struct func_801DCCB0_StructG {
+typedef struct footstepSoundPlayer_StructG {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[0x35B - 6];
     u8 unk35B;
-} func_801DCCB0_StructG;
+} footstepSoundPlayer_StructG;
 
-#define G801DCCB0 ((func_801DCCB0_StructG *)&D_801BBBF0)
+#define G801DCCB0 ((footstepSoundPlayer_StructG *)&D_801BBBF0)
 
 extern u8 D_801E15E0[];
 extern u8 D_801E16A0[];
@@ -237,8 +237,8 @@ extern u8 D_801E177C[];
 extern s32 D_801DC250(s32);
 extern s32 D_801DCC50(u16, s32, u16 *, f32 *);
 
-void func_801DCCB0(s32 a0, s32 a1, s32 arg2) {
-    func_801DCCB0_Struct tmp;
+void footstepSoundPlayer(s32 a0, s32 a1, s32 arg2) {
+    footstepSoundPlayer_Struct tmp;
     s32 v;
     s32 r;
     f32 *scale;
@@ -273,44 +273,44 @@ def:
 end:;
 }
 
-#define func_801DCCB0 func_801DCCB0__func_801DCDBC_5c91b75e
+#define footstepSoundPlayer footstepSoundPlayer__playerFieldMotionSound_5c91b75e
 extern u16 D_801BBBF4;
 extern u8 D_801BBF44[];
 extern u16 D_801E15E8[][8];
 extern f32 func_8001EB64(s16);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-void func_801DCCB0(s32 a0, s32 a1, s32 arg2);
+void footstepSoundPlayer(s32 a0, s32 a1, s32 arg2);
 
 
-typedef struct func_801DCDBC_StructA {
+typedef struct playerFieldMotionSound_StructA {
     s32 id;
     u16 k;
     u16 flags;
     f32 scale;
-} func_801DCDBC_StructA;
-typedef struct func_801DCDBC_StructPos {
+} playerFieldMotionSound_StructA;
+typedef struct playerFieldMotionSound_StructPos {
     u8 pad0[0x12];
     s16 angle;
-} func_801DCDBC_StructPos;
-typedef struct func_801DCDBC_StructObj {
+} playerFieldMotionSound_StructPos;
+typedef struct playerFieldMotionSound_StructObj {
     u8 pad0[0x2C];
-    func_801DCDBC_StructPos *pos;
-} func_801DCDBC_StructObj;
-typedef struct func_801DCDBC_StructG {
+    playerFieldMotionSound_StructPos *pos;
+} playerFieldMotionSound_StructObj;
+typedef struct playerFieldMotionSound_StructG {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0xE0 - 6];
-    func_801DCDBC_StructObj *unkE0;
+    playerFieldMotionSound_StructObj *unkE0;
     u8 padE4[0x35B - 0xE4];
     u8 unk35B;
-} func_801DCDBC_StructG;
+} playerFieldMotionSound_StructG;
 
-extern func_801DCDBC_StructG D_801BBBF0__func_801DCDBC;
-extern func_801DCDBC_StructObj *D_801BBCD0__func_801DCDBC;
-#define G2 D_801BBBF0__func_801DCDBC
-extern func_801DCDBC_StructG D_801BBBF0__func_801DCDBC2;
+extern playerFieldMotionSound_StructG D_801BBBF0__playerFieldMotionSound;
+extern playerFieldMotionSound_StructObj *D_801BBCD0__playerFieldMotionSound;
+#define G2 D_801BBBF0__playerFieldMotionSound
+extern playerFieldMotionSound_StructG D_801BBBF0__func_801DCDBC2;
 #define E8TAB2 (D_801E15E8[D_801E16A0[D_801BBBF0__func_801DCDBC2.unk4]][D_801BBBF0__func_801DCDBC2.unk35B])
-#define OBJ D_801BBCD0__func_801DCDBC
+#define OBJ D_801BBCD0__playerFieldMotionSound
 #define F(n) func_80011590((u32)((n) * f) & 0xFFFF)
 #define I(n) func_80011590(n)
 #define E0TAB (*(u16 *)(D_801E15E0 + (D_801E16A0[G2.unk4] * 16 + G2.unk35B * 2)))
@@ -328,7 +328,7 @@ extern func_801DCDBC_StructG D_801BBBF0__func_801DCDBC2;
         break;                                          \
     }
 
-void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos) {
+void playerFieldMotionSound(playerFieldMotionSound_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos) {
     f32 f = anim->scale;
     f32 d, c, b, a;
 
@@ -473,7 +473,7 @@ void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos)
         }
         break;
     default:
-        func_801DCCB0((s32)anim, (s32)arg1, (s32)arg2);
+        footstepSoundPlayer((s32)anim, (s32)arg1, (s32)arg2);
         break;
     }
 }
@@ -487,40 +487,40 @@ void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos)
 #undef ANGLE
 #undef RAY10
 #undef SETHIT
-#undef func_801DCCB0
+#undef footstepSoundPlayer
 
-#define D_801BBBF0 D_801BBBF0__func_801DE464
-#define func_801DC250 func_801DC250__func_801DE464
-#define func_801DCC50 func_801DCC50__func_801DE464
-#define func_801DE464_Struct func_801DE464_Struct__func_801DE464
+#define D_801BBBF0 D_801BBBF0__footstepSoundOther
+#define footstepFrameKind footstepFrameKind__footstepSoundOther
+#define footstepSoundClass footstepSoundClass__footstepSoundOther
+#define footstepSoundOther_Struct footstepSoundOther_Struct__footstepSoundOther
 
-s32 func_801DC250();                                /* extern */
-s32 func_801DCC50(u16, u8, u16 *);                  /* extern */
+s32 footstepFrameKind();                                /* extern */
+s32 footstepSoundClass(u16, u8, u16 *);                  /* extern */
 
-typedef struct func_801DE464_Struct {
+typedef struct footstepSoundOther_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[0x35B - 6];
     u8 unk35B;
-} func_801DE464_Struct;
+} footstepSoundOther_Struct;
 
-extern func_801DE464_Struct D_801BBBF0;
+extern footstepSoundOther_Struct D_801BBBF0;
 
-void func_801DE464(s32 arg0, s32 arg1, s32 arg2) {
+void footstepSoundOther(s32 arg0, s32 arg1, s32 arg2) {
     u8 temp_a1;
     u8 var_a1;
     u16 temp_a0;
     s32 temp_v0;
     s32 temp_v0_2;
-    func_801DE464_Struct *var_v0;
+    footstepSoundOther_Struct *var_v0;
 
-    temp_v0 = func_801DC250();
+    temp_v0 = footstepFrameKind();
     temp_a1 = temp_v0;
     if (temp_v0 == 1 || temp_v0 == 2 || temp_v0 == 3) {
         var_v0 = &D_801BBBF0;
         temp_a0 = *(u16 *)(D_801E15E0 + ((D_801E16A0[var_v0->unk4] * 0x10) + (var_v0->unk35B * 2)));
         var_a1 = temp_a1;
-        temp_v0_2 = func_801DCC50(temp_a0, temp_a1, (u16 *)arg1);
+        temp_v0_2 = footstepSoundClass(temp_a0, temp_a1, (u16 *)arg1);
         if (temp_a1 == 2) {
             *(f32 *)arg2 = 0.75f;
         }
@@ -540,46 +540,46 @@ void func_801DE464(s32 arg0, s32 arg1, s32 arg2) {
     *(u16 *)arg1 = 0;
 }
 #undef D_801BBBF0
-#undef func_801DC250
-#undef func_801DCC50
-#undef func_801DE464_Struct
+#undef footstepFrameKind
+#undef footstepSoundClass
+#undef footstepSoundOther_Struct
 
-#define func_801DCCB0 func_801DCCB0__func_801DE590
-#define func_801DE464 func_801DE464__func_801DE590
+#define footstepSoundPlayer footstepSoundPlayer__footstepSoundBySide
+#define footstepSoundOther footstepSoundOther__footstepSoundBySide
 
-extern void func_801DCCB0(s32, s32, s32);
-extern void func_801DE464(s32, s32, s32);
+extern void footstepSoundPlayer(s32, s32, s32);
+extern void footstepSoundOther(s32, s32, s32);
 extern s32 D_801BBCCC;
 
-void func_801DE590(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void footstepSoundBySide(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == D_801BBCCC) {
-        func_801DCCB0(arg1, arg2, arg3);
+        footstepSoundPlayer(arg1, arg2, arg3);
         return;
     }
-    func_801DE464(arg1, arg2, arg3);
+    footstepSoundOther(arg1, arg2, arg3);
 }
-#undef func_801DCCB0
-#undef func_801DE464
+#undef footstepSoundPlayer
+#undef footstepSoundOther
 
-#define func_801DC250 func_801DC250__func_801DE5E4
-#define func_801DC250_Arg func_801DC250_Arg__func_801DE5E4
-typedef struct func_801DC250_Arg {
+#define footstepFrameKind footstepFrameKind__footstepSoundVariant
+#define footstepFrameKind_Arg footstepFrameKind_Arg__footstepSoundVariant
+typedef struct footstepFrameKind_Arg {
     u32 key;
     u16 unk4;
     u8 pad[2];
     f32 unk8;
-} func_801DC250_Arg;
+} footstepFrameKind_Arg;
 
 
-/* func_801DC250 returns a byte (p->b[3]); this file still defines it as s32, so the u8 prototype is private here */
-extern u8 func_801DC250(func_801DC250_Arg *);
+/* footstepFrameKind returns a byte (p->b[3]); this file still defines it as s32, so the u8 prototype is private here */
+extern u8 footstepFrameKind(footstepFrameKind_Arg *);
 extern u16 D_801E179E[][4][2];
 
-void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
+void footstepSoundVariant(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
     u8 kind;
     s32 row;
 
-    kind = func_801DC250((func_801DC250_Arg *)arg1);
+    kind = footstepFrameKind((footstepFrameKind_Arg *)arg1);
     row = 1;
     if (arg0 == D_801BBCCC) {
         row = 0;
@@ -600,108 +600,108 @@ void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
         *arg2 = 0;
     }
 }
-#undef func_801DC250
-#undef func_801DC250_Arg
+#undef footstepFrameKind
+#undef footstepFrameKind_Arg
 
-#define func_801DC700 func_801DC700__func_801DE6F4
-#define func_801DC9C4 func_801DC9C4__func_801DE6F4
+#define motionFrameIndex motionFrameIndex__motionFrameSoundSet
+#define sndPlayPositionalScaled sndPlayPositionalScaled__motionFrameSoundSet
 
-typedef struct func_801DE6F4_StructTable {
+typedef struct motionFrameSoundSet_StructTable {
     u16 values[2][2];
-} func_801DE6F4_StructTable;
+} motionFrameSoundSet_StructTable;
 
-extern s32 func_801DC700(s32, void *);
-extern void func_801DC9C4(Vec3f, u16, f32);
+extern s32 motionFrameIndex(s32, void *);
+extern void sndPlayPositionalScaled(Vec3f, u16, f32);
 extern u8 D_801E1FD0[];
-extern func_801DE6F4_StructTable D_801E2008;
+extern motionFrameSoundSet_StructTable D_801E2008;
 
-u16 func_801DE6F4(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5) {
-    func_801DE6F4_StructTable table = D_801E2008;
+u16 motionFrameSoundSet(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5) {
+    motionFrameSoundSet_StructTable table = D_801E2008;
     u8 result;
 
-    result = func_801DC700(arg0, D_801E1FD0);
+    result = motionFrameIndex(arg0, D_801E1FD0);
     if (result == 0) {
         return 0;
     }
     arg5 &= 1;
     if (result == 3) {
-        func_801DC9C4(arg1, table.values[arg5][0], *arg4);
+        sndPlayPositionalScaled(arg1, table.values[arg5][0], *arg4);
     }
     *arg4 = (f64)*arg4 * 1.5;
     return table.values[arg5][result - 1];
 }
-#undef func_801DC700
-#undef func_801DC9C4
+#undef motionFrameIndex
+#undef sndPlayPositionalScaled
 
-#define D_801BBBF0 D_801BBBF0__func_801DE7EC
-#define D_801E1F58 D_801E1F58__func_801DE7EC
-#define D_801E1F7C D_801E1F7C__func_801DE7EC
-#define func_801DC510 func_801DC510__func_801DE7EC
-#define func_801DC510_StructA func_801DC510_StructA__func_801DE7EC
-#define func_801DC510_StructB func_801DC510_StructB__func_801DE7EC
-#define func_801DC9C4 func_801DC9C4__func_801DE7EC
-#define func_801DCDBC func_801DCDBC__func_801DE7EC
-#define func_801DCDBC_StructA func_801DCDBC_StructA__func_801DE7EC
-#define func_801DE590 func_801DE590__func_801DE7EC
-#define func_801DE5E4 func_801DE5E4__func_801DE7EC
-#define func_801DE6F4 func_801DE6F4__func_801DE7EC
-#define func_801DFE28 func_801DFE28__func_801DE7EC
-typedef struct func_801DC510_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } func_801DC510_StructA;
-typedef struct func_801DC510_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } func_801DC510_StructB;
-u16 func_801DC510(func_801DC510_StructA *arg0, func_801DC510_StructB *arg1);
-typedef struct func_801DCDBC_StructA {
+#define D_801BBBF0 D_801BBBF0__humanoidMotionSound
+#define D_801E1F58 D_801E1F58__humanoidMotionSound
+#define D_801E1F7C D_801E1F7C__humanoidMotionSound
+#define motionFrameSound motionFrameSound__humanoidMotionSound
+#define motionFrameSound_StructA motionFrameSound_StructA__humanoidMotionSound
+#define motionFrameSound_StructB motionFrameSound_StructB__humanoidMotionSound
+#define sndPlayPositionalScaled sndPlayPositionalScaled__humanoidMotionSound
+#define playerFieldMotionSound playerFieldMotionSound__humanoidMotionSound
+#define playerFieldMotionSound_StructA playerFieldMotionSound_StructA__humanoidMotionSound
+#define footstepSoundBySide footstepSoundBySide__humanoidMotionSound
+#define footstepSoundVariant footstepSoundVariant__humanoidMotionSound
+#define motionFrameSoundSet motionFrameSoundSet__humanoidMotionSound
+#define func_801DFE28 func_801DFE28__humanoidMotionSound
+typedef struct motionFrameSound_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } motionFrameSound_StructA;
+typedef struct motionFrameSound_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } motionFrameSound_StructB;
+u16 motionFrameSound(motionFrameSound_StructA *arg0, motionFrameSound_StructB *arg1);
+typedef struct playerFieldMotionSound_StructA {
     s32 id;
     u16 k;
     u16 flags;
     f32 scale;
-} func_801DCDBC_StructA;
-void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos);
-u16 func_801DE6F4(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5);
+} playerFieldMotionSound_StructA;
+void playerFieldMotionSound(playerFieldMotionSound_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos);
+u16 motionFrameSoundSet(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5);
 
 extern u8 D_801BBBF0[];
-extern void func_801DC9C4(Vec3f, u16, f32);
-void func_801DE590(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4);
+extern void sndPlayPositionalScaled(Vec3f, u16, f32);
+void footstepSoundBySide(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void footstepSoundVariant(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4);
 u8 func_801DFE28(s32 arg0);
 
 
-typedef struct func_801DE7EC_StructPos {
+typedef struct humanoidMotionSound_StructPos {
     u8 pad0[4]; f32 x, y, z; u8 pad10[2]; s16 angle;
     u8 pad14[0x1C]; f32 px, py, pz;
-} func_801DE7EC_StructPos;
-typedef struct func_801DE7EC_StructObj {
-    u8 pad0[0x2C]; func_801DE7EC_StructPos *pos;
-} func_801DE7EC_StructObj;
-typedef struct func_801DE7EC_StructActor {
-    u8 pad0[0x24]; func_801DE7EC_StructObj *obj;
+} humanoidMotionSound_StructPos;
+typedef struct humanoidMotionSound_StructObj {
+    u8 pad0[0x2C]; humanoidMotionSound_StructPos *pos;
+} humanoidMotionSound_StructObj;
+typedef struct humanoidMotionSound_StructActor {
+    u8 pad0[0x24]; humanoidMotionSound_StructObj *obj;
     u8 pad28[0x44]; s32 key; u16 frame;
-} func_801DE7EC_StructActor;
-typedef struct func_801DE7EC_StructArg {
+} humanoidMotionSound_StructActor;
+typedef struct humanoidMotionSound_StructArg {
     u8 pad0[0xE]; u16 id; u8 pad10[0xC];
-    func_801DC510_StructA anim;
+    motionFrameSound_StructA anim;
     u8 pad28[0x4C]; u8 mode;
-} func_801DE7EC_StructArg;
-typedef struct func_801DE7EC_StructG {
+} humanoidMotionSound_StructArg;
+typedef struct humanoidMotionSound_StructG {
     u8 pad0[4]; u16 unk4; u8 pad6[0x26]; u16 unk2C; u8 pad2E[0xBA];
-    func_801DE7EC_StructObj *unkE8;
-} func_801DE7EC_StructG;
-extern func_801DE7EC_StructObj *D_801BBCD0;
-extern func_801DC510_StructB D_801E1F7C[];
-extern func_801DC510_StructB D_801E1F58[];
+    humanoidMotionSound_StructObj *unkE8;
+} humanoidMotionSound_StructG;
+extern humanoidMotionSound_StructObj *D_801BBCD0;
+extern motionFrameSound_StructB D_801E1F7C[];
+extern motionFrameSound_StructB D_801E1F58[];
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944(void);
-#define DCDBC() func_801DCDBC((func_801DCDBC_StructA *)anim, &sound, &volume, *(Vec3f *)&pos)
+#define DCDBC() playerFieldMotionSound((playerFieldMotionSound_StructA *)anim, &sound, &volume, *(Vec3f *)&pos)
 
-#define G ((func_801DE7EC_StructG *)D_801BBBF0)
+#define G ((humanoidMotionSound_StructG *)D_801BBBF0)
 #define FRAME(n) func_80011590((u32)(anim->scale * (n)) & 0xFFFF)
-#define NORMAL() func_801DE590((s32)actor, (s32)anim, (s32)&sound, (s32)&volume)
-#define SPECIAL(n) func_801DE5E4((s32)actor, (s32 *)anim, &sound, &volume, (n))
+#define NORMAL() footstepSoundBySide((s32)actor, (s32)anim, (s32)&sound, (s32)&volume)
+#define SPECIAL(n) footstepSoundVariant((s32)actor, (s32 *)anim, &sound, &volume, (n))
 
-void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *arg)
+void humanoidMotionSound(humanoidMotionSound_StructActor *actor, humanoidMotionSound_StructArg *arg)
 {
     s32 hit;
     f32 scale;
-    func_801DC510_StructA *anim = &arg->anim;
+    motionFrameSound_StructA *anim = &arg->anim;
     u16 sound = 0;
     f32 volume;
     Vec3f pos;
@@ -726,12 +726,12 @@ void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *ar
     if (anim->id == 0x168000F) {
         if (anim->k == func_80011590((u32)(12.0f * scale) & 0xFFFF) ||
             anim->k == func_80011590((u32)(32.0f * scale) & 0xFFFF)) sound = 0x68E;
-        func_801DC9C4(pos, sound, volume);
+        sndPlayPositionalScaled(pos, sound, volume);
         return;
     }
     if (anim->id == 0x168000D) {
         if (anim->k == 0) sound = 0x1FD;
-        func_801DC9C4(pos, sound, volume);
+        sndPlayPositionalScaled(pos, sound, volume);
         return;
     }
     if (!func_801C5A1C(pos.x, pos.y + 20.0, pos.z, pos.x, pos.y - 10.0, pos.z)) {
@@ -762,17 +762,17 @@ void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *ar
         break;
     case 0xF8:
         if (D_801BBBF4 < 20) {
-            sound = func_801DC510(anim, D_801E1F7C);
+            sound = motionFrameSound(anim, D_801E1F7C);
             volume *= 1.5;
-        } else sound = func_801DE6F4((s32)anim, pos, &volume, 0);
+        } else sound = motionFrameSoundSet((s32)anim, pos, &volume, 0);
         break;
     case 0x80F8:
-        sound = func_801DE6F4((s32)anim, pos, &volume, 1);
+        sound = motionFrameSoundSet((s32)anim, pos, &volume, 1);
         break;
     case 0x51:
         if (func_80126944() == 1) SPECIAL(2);
         else {
-            sound = func_801DC510(anim, D_801E1F58);
+            sound = motionFrameSound(anim, D_801E1F58);
             if (sound == 0) SPECIAL(2);
         }
         break;
@@ -832,20 +832,20 @@ void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *ar
         SPECIAL(2);
         break;
     }
-    if (sound) func_801DC9C4(pos, sound, volume);
+    if (sound) sndPlayPositionalScaled(pos, sound, volume);
 }
 #undef D_801BBBF0
 #undef D_801E1F58
 #undef D_801E1F7C
-#undef func_801DC510
-#undef func_801DC510_StructA
-#undef func_801DC510_StructB
-#undef func_801DC9C4
-#undef func_801DCDBC
-#undef func_801DCDBC_StructA
-#undef func_801DE590
-#undef func_801DE5E4
-#undef func_801DE6F4
+#undef motionFrameSound
+#undef motionFrameSound_StructA
+#undef motionFrameSound_StructB
+#undef sndPlayPositionalScaled
+#undef playerFieldMotionSound
+#undef playerFieldMotionSound_StructA
+#undef footstepSoundBySide
+#undef footstepSoundVariant
+#undef motionFrameSoundSet
 #undef func_801DFE28
 
 
@@ -877,7 +877,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
     v.y = arg0->unk24->unk2C[2];
     v.z = arg0->unk24->unk2C[3];
     if (arg1 == 2) {
-        func_801DC9C4(v, 0x30F, 1.0f);
+        sndPlayPositionalScaled(v, 0x30F, 1.0f);
         return 0;
     }
     p = G801DFAA4->unkE0->unk2C;
@@ -891,7 +891,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
         } else {
             if (arg1 == 0) id = 0x309; else id = 0x30D;
         }
-        func_801DC9C4(v, id, 1.0f);
+        sndPlayPositionalScaled(v, id, 1.0f);
         return 1;
     }
     return 0;
@@ -899,7 +899,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
 
 
 
-void func_801DFCAC(s32 arg0, u8 *arg1, u8 *arg2) {
+void floorSoundFlags(s32 arg0, u8 *arg1, u8 *arg2) {
     f32 *p;
     u16 v;
 
@@ -917,41 +917,41 @@ void func_801DFCAC(s32 arg0, u8 *arg1, u8 *arg2) {
     }
 }
 
-#define func_801DFCAC func_801DFCAC__func_801DFE00
+#define floorSoundFlags floorSoundFlags__floorSoundFlagA
 
-extern void func_801DFCAC(s32, u8 *, u8 *);
+extern void floorSoundFlags(s32, u8 *, u8 *);
 
-u8 func_801DFE00(s32 arg0) {
+u8 floorSoundFlagA(s32 arg0) {
     u8 sp1F;
     u8 sp1E;
 
-    func_801DFCAC(arg0, &sp1F, &sp1E);
+    floorSoundFlags(arg0, &sp1F, &sp1E);
     return sp1F;
 }
-#undef func_801DFCAC
+#undef floorSoundFlags
 
-#define func_801DFCAC func_801DFCAC__func_801DFE28
+#define floorSoundFlags floorSoundFlags__func_801DFE28
 
-extern void func_801DFCAC(s32, u8 *, u8 *);
+extern void floorSoundFlags(s32, u8 *, u8 *);
 
 u8 func_801DFE28(s32 arg0) {
     u8 sp1F;
     u8 sp1E;
 
-    func_801DFCAC(arg0, &sp1F, &sp1E);
+    floorSoundFlags(arg0, &sp1F, &sp1E);
     return sp1E;
 }
-#undef func_801DFCAC
+#undef floorSoundFlags
 
-#define func_801DC9C4 func_801DC9C4__func_801DFE50
+#define sndPlayPositionalScaled sndPlayPositionalScaled__func_801DFE50
 #define func_801DFAA4_StructB func_801DFAA4_StructB__func_801DFE50
-#define func_801DFE00 func_801DFE00__func_801DFE50
-void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4);
+#define floorSoundFlagA floorSoundFlagA__func_801DFE50
+void sndPlayPositionalScaled(Vec3f pos, u16 arg3, f32 arg4);
 typedef struct func_801DFAA4_StructB {
     u8 pad0[0x2C];
     f32 *unk2C;
 } func_801DFAA4_StructB;
-u8 func_801DFE00(s32 arg0);
+u8 floorSoundFlagA(s32 arg0);
 
 
 typedef struct func_801DFE50_StructInfo {
@@ -983,7 +983,7 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     pos.y = arg0->unk24->unk2C[2];
     pos.z = arg0->unk24->unk2C[3];
     if (arg1 != 6) {
-        variant = func_801DFE00((s32)arg0);
+        variant = floorSoundFlagA((s32)arg0);
     } else {
         scale = 1.5f;
         if (D_801BBBF4 == 0x29) {
@@ -998,18 +998,18 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     switch (info->id) {
     case 0x29:
     case 0x2C:
-    func_801DC9C4(pos, D_801E202C[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E202C[arg1][variant], scale);
     return;
     case 0x50:
-    func_801DC9C4(pos, D_801E2048[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E2048[arg1][variant], scale);
     return;
     case 0x11B:
     case 0x11C:
     default:
-    func_801DC9C4(pos, D_801E2010[arg1][variant], scale);
+    sndPlayPositionalScaled(pos, D_801E2010[arg1][variant], scale);
     }
 }
-#undef func_801DC9C4
+#undef sndPlayPositionalScaled
 #undef func_801DFAA4_StructB
-#undef func_801DFE00
+#undef floorSoundFlagA
 

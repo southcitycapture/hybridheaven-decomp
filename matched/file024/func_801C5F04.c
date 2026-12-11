@@ -30,7 +30,7 @@ void func_801C5F04(void *arg0) {
             if (i == 3 && D_801CFDB8[((u8 *)arg0)[0x90]] != 0) {
                 dobjSetRGBA(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0x70);
                 dobjSetRGBA2(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0xFF);
-            } else if (i == 3 && func_801C5AD4(((u8 *)arg0)[0x90])) {
+            } else if (i == 3 && vsSelectTakenByOther(((u8 *)arg0)[0x90])) {
                 dobjSetRGBA(node, 0x38, 0x38, 0x38, 0xC0);
                 dobjSetRGBA2(node, 0x38, 0x38, 0x38, 0xFF);
             } else {
@@ -46,7 +46,7 @@ void func_801C5F04(void *arg0) {
             if (i == 3 && D_801CFDB8[id] != 0) {
                 dobjSetRGBA(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0xFF);
                 dobjSetRGBA2(node, 0, 0, 0, 0xFF);
-            } else if (i == 3 && func_801C5AD4(id)) {
+            } else if (i == 3 && vsSelectTakenByOther(id)) {
                 dobjSetRGBA(node, 0x50, 0x50, 0x50, 0xFF);
                 dobjSetRGBA2(node, 0, 0, 0, 0xFF);
             } else {
@@ -59,7 +59,7 @@ void func_801C5F04(void *arg0) {
         }
         node = node->next;
     }
-    if (func_801C5AD4(((u8 *)arg0)[0x90])) {
+    if (vsSelectTakenByOther(((u8 *)arg0)[0x90])) {
         id = ((u8 *)arg0)[0x90];
         if (D_801CFDA6[id] == 3) {
             dobjSetRGBA(D_801CFD98[id], 0, 0, 0, 0x80);

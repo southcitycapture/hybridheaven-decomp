@@ -13,7 +13,7 @@ typedef struct func_80247FA8_Struct {
     u8 pad60[0x34];
     s16 unk94;
 } func_80247FA8_Struct;
-extern void func_8024564C();
+extern void obj114BlendMotion3();
 
 void func_80247FA8(func_80247FA8_Struct *arg0, s32 arg1)
 {
@@ -22,5 +22,5 @@ void func_80247FA8(func_80247FA8_Struct *arg0, s32 arg1)
         return;
     }
     temp_a2->unk78 = 1;
-    gobjSetMidProc(arg0, func_8024564C);
+    gobjSetMidProc(arg0, obj114BlendMotion3);
 }

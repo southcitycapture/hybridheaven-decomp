@@ -9,7 +9,7 @@ s32 demo02Cut1Task4Thread3Act1(s32 arg0, s32 arg1) {
         *(f32 *)(*(u8 **)(FUNC_801EE680_OBJ + 0x2C) + 0x8) = 3.0f;
         *(f32 *)(*(u8 **)(FUNC_801EE680_OBJ + 0x2C) + 0xC) = -28.0f;
         *(s16 *)(*(u8 **)(FUNC_801EE680_OBJ + 0x2C) + 0x12) = 0;
-        func_801CC470(3, 0x03480011, 0, 1, 1.0f);
+        demoMotionSet(3, 0x03480011, 0, 1, 1.0f);
         return 2;
     }
     return 1;

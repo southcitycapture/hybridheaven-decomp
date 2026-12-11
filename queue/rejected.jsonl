@@ -1102,11 +1102,11 @@
 {"segment": "file013", "func": "func_80240E7C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file022", "func": "func_80241708", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file021", "func": "func_80242BE8", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file025", "func": "func_801C61C4", "why": "compile error in file context", "was_registered": false}
+{"segment": "file025", "func": "func_801C61C4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file056", "func": "func_80376160", "why": "compile error in file context", "was_registered": true}
 {"segment": "file056", "func": "func_8037BB4C", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_8038005C", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_80381230", "why": "compile error in file context", "was_registered": false}
+{"segment": "file057", "func": "func_8038005C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80381230", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file044", "func": "func_801E86F0", "why": "compile error in file context", "was_registered": false}
 {"segment": "file044", "func": "func_801E98D4", "why": "compile error in file context", "was_registered": false}
 {"segment": "file026", "func": "func_801ED6B4", "why": "no unique source unit in the asm layout", "was_registered": false}
@@ -1455,7 +1455,7 @@
 {"segment": "file057", "func": "func_80359DAC", "why": "compile error in file context", "was_registered": true}
 {"segment": "file057", "func": "func_8035F544", "why": "compile error in file context", "was_registered": false}
 {"segment": "file024", "func": "func_801C70E8", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_8037BEA4", "why": "compile error in file context", "was_registered": false}
+{"segment": "file057", "func": "func_8037BEA4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file028", "func": "func_801F6F28", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file008", "func": "func_8014C138", "why": "compile error in file context", "was_registered": false}
 {"segment": "file020", "func": "func_8024363C", "why": "compile error in file context", "was_registered": false}
@@ -1484,7 +1484,7 @@
 {"segment": "file048", "func": "func_801E7F74", "why": "does not match in file context (instructions or addresses)", "was_registered": false}
 {"segment": "file035", "func": "func_801E58F8", "why": "compile error in file context", "was_registered": false}
 {"segment": "file008", "func": "func_80145014", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file056", "func": "func_803803E4", "why": "compile error in file context", "was_registered": false}
+{"segment": "file056", "func": "func_803803E4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_800161A0", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file014", "func": "func_80245F30", "why": "compile error in file context", "was_registered": true}
 {"segment": "file015", "func": "func_80243FA8", "why": "compile error in file context", "was_registered": true}
@@ -1544,7 +1544,7 @@
 {"segment": "file032", "func": "func_801E33C0", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file057", "func": "func_8035AF30", "why": "compile error in file context", "was_registered": true}
 {"segment": "file057", "func": "func_80360AA8", "why": "compile error in file context", "was_registered": true}
-{"segment": "file057", "func": "func_8035991C", "why": "compile error in file context", "was_registered": false}
+{"segment": "file057", "func": "func_8035991C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file017", "func": "func_80246B40", "why": "compile error in file context", "was_registered": false}
 {"segment": "file009", "func": "func_801C2494", "why": "compile error in file context", "was_registered": true}
 {"segment": "file009", "func": "func_801C1F40", "why": "compile error in file context", "was_registered": false}
@@ -1736,8 +1736,8 @@
 {"segment": "file045", "func": "func_801E66FC", "why": "does not match in file context (instructions or addresses)", "was_registered": true}
 {"segment": "file012", "func": "func_802415D8", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file018", "func": "func_802425AC", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file015", "func": "func_80246760", "why": "compile error in file context", "was_registered": false}
-{"segment": "file056", "func": "func_80376ADC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file015", "func": "func_80246760", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80376ADC", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file022", "func": "func_802428B8", "why": "compile error in file context", "was_registered": false}
 {"segment": "file038", "func": "func_801E1C34", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file015", "func": "func_80250814", "why": "no unique source unit in the asm layout", "was_registered": false}
@@ -1797,7 +1797,7 @@
 {"segment": "file025", "func": "func_801C9194", "why": "compile error in file context", "was_registered": false}
 {"segment": "file025", "func": "func_801BF7A0", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file025", "func": "func_801C0760", "why": "compile error in file context", "was_registered": false}
-{"segment": "file015", "func": "func_8024F188", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file015", "func": "func_8024F188", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file039", "func": "func_801E2908", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file017", "func": "func_802583FC", "why": "compile error in file context", "was_registered": false}
 {"segment": "file055", "func": "func_80383AD4", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
@@ -1841,7 +1841,7 @@
 {"segment": "file008", "func": "func_801366BC", "why": "compile error in file context", "was_registered": false}
 {"segment": "file025", "func": "func_801CDD3C", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file008", "func": "func_80150DB4", "why": "compile error in file context", "was_registered": false}
-{"segment": "file017", "func": "func_80240F50", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file017", "func": "func_80240F50", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file037", "func": "func_801E1FA8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file013", "func": "func_80242B00", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file057", "func": "func_80373BB0", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
@@ -1851,7 +1851,7 @@
 {"segment": "file009", "func": "func_801CDCE4", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file011", "func": "func_8023644C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file015", "func": "func_802472D4", "why": "compile error in file context", "was_registered": false}
-{"segment": "file015", "func": "func_8024F818", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file015", "func": "func_8024F818", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_8001559C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "main", "func": "func_80016340", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file024", "func": "func_801C08D4", "why": "compile error in file context", "was_registered": false}
@@ -1876,8 +1876,8 @@
 {"segment": "file025", "func": "func_801CF180", "why": "compile error in file context", "was_registered": false}
 {"segment": "file025", "func": "func_801CFAC8", "why": "compile error in file context", "was_registered": false}
 {"segment": "file013", "func": "func_802412FC", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file015", "func": "func_80246920", "why": "compile error in file context", "was_registered": false}
-{"segment": "file056", "func": "func_803818A4", "why": "compile error in file context", "was_registered": false}
+{"segment": "file015", "func": "func_80246920", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_803818A4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file057", "func": "func_8037073C", "why": "compile error in file context", "was_registered": false}
 {"segment": "file017", "func": "func_80241358", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file017", "func": "func_80243E48", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -1885,11 +1885,11 @@
 {"segment": "file014", "func": "func_80243E38", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file057", "func": "func_80383414", "why": "does not match in file context (instructions or addresses)", "was_registered": false}
 {"segment": "file057", "func": "func_80383A60", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file057", "func": "func_80384AB4", "why": "file frozen: adding it would evict registered functions (reconcile: plain: does not match: func_80385060, func_803840A4, func_80384948, func_80381D48; isolate: does not match: func_80385060, func_803840A4, func_80384948, func_80381D48; shield: does not match: func_80385060, func_803840A4, func_80384948, func_80381D48; hoist-own: does not match: func_80385060, func_8)", "was_registered": false}
-{"segment": "file054", "func": "func_80241128", "why": "file frozen: adding it would evict registered functions (reconcile: plain: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; isolate: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; shield: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; hoist-own: does not match: func_802434E0, func_8)", "was_registered": false}
-{"segment": "file054", "func": "func_80241638", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 523: redeclaration of 'func_80241638'; previous declaration at line 236 in file '/tmp/tmp5t096v8m/f.c' | line 556: redeclaration of 'func_80241844'; previous declaration at line 520 in file '/tmp/tmp5t096v8m/f.c' | line 556: Incompatible type for the function parameter; al)", "was_registered": false}
-{"segment": "file054", "func": "func_80241B98", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 602: redeclaration of 'func_80241D14'; previous declaration at line 580 in file '/tmp/tmp5t096v8m/f.c' | line 602: Incompatible type for the function parameter; alias: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; isolate: does not match: func)", "was_registered": false}
-{"segment": "file054", "func": "func_80242758", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 698: redeclaration of 'func_802428BC'; previous declaration at line 670 in file '/tmp/tmp5t096v8m/f.c' | line 698: Incompatible type for the function parameter; alias: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; isolate: does not match: func)", "was_registered": false}
+{"segment": "file057", "func": "func_80384AB4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80241128", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80241638", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80241B98", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80242758", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file025", "func": "func_801C46D0", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file025", "func": "func_801CAC78", "why": "compile error in file context", "was_registered": false}
 {"segment": "file025", "func": "func_801CBC50", "why": "compile error in file context", "was_registered": false}
@@ -1904,7 +1904,7 @@
 {"segment": "file046", "func": "func_801E40BC", "why": "compile error in file context", "was_registered": false}
 {"segment": "file045", "func": "func_801E4060", "why": "conflicts with earlier-registered functions in this file", "was_registered": false}
 {"segment": "file045", "func": "func_801E4318", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_8035B650", "why": "compile error in file context", "was_registered": false}
+{"segment": "file057", "func": "func_8035B650", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file057", "func": "func_8035D3C8", "why": "compile error in file context", "was_registered": false}
 {"segment": "file057", "func": "func_80363018", "why": "compile error in file context", "was_registered": false}
 {"segment": "file018", "func": "func_80245D78", "why": "compile error in file context", "was_registered": false}
@@ -1930,11 +1930,11 @@
 {"segment": "file009", "func": "func_801CE3F8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801CE7A8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801C2090", "why": "compile error in file context", "was_registered": false}
-{"segment": "file015", "func": "func_8024F3D8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file015", "func": "func_8024F3D8", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file015", "func": "func_802515AC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file015", "func": "func_80251884", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file015", "func": "func_8024F334", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file015", "func": "func_80250C58", "why": "file frozen: adding it would evict registered functions (reconcile: plain: does not match: func_8024FFF4, func_80250110, func_8024F9F0, func_802501F4; isolate: does not match: func_8024FFF4, func_80250110, func_8024F9F0, func_802501F4; shield: does not match: func_8024FFF4, func_80250110, func_8024F9F0, func_802501F4; hoist-own: does not match: func_8024FFF4, func_8)", "was_registered": false}
+{"segment": "file015", "func": "func_80251884", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_8024F334", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_80250C58", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file015", "func": "func_8024EE60", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file015", "func": "func_8024F24C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file020", "func": "func_802435B8", "why": "compile error in file context", "was_registered": false}
@@ -1954,7 +1954,7 @@
 {"segment": "file017", "func": "func_80240DEC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file017", "func": "func_80242D80", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file017", "func": "func_802428B8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file017", "func": "func_8024278C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file017", "func": "func_8024278C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file025", "func": "func_801D29C4", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file037", "func": "func_801E22AC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file037", "func": "func_801E2BD8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -1968,7 +1968,7 @@
 {"segment": "file025", "func": "func_801CA274", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file025", "func": "func_801CA9DC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file025", "func": "func_801CAE5C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file025", "func": "func_801C95AC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file025", "func": "func_801C95AC", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file018", "func": "func_80242A5C", "why": "compile error in file context", "was_registered": false}
 {"segment": "file012", "func": "func_80243538", "why": "compile error in file context", "was_registered": false}
 {"segment": "file038", "func": "func_801E24A0", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -1977,8 +1977,8 @@
 {"segment": "file038", "func": "func_801E2BBC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file054", "func": "func_80242D38", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file054", "func": "func_802434E0", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file054", "func": "func_80241304", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 512: redeclaration of 'func_802414E8'; previous declaration at line 492 in file '/tmp/tmp5t096v8m/f.c' | line 512: Incompatible type for the function parameter; alias: does not match: func_802434E0, func_802461AC, func_80244874, func_80241A88; isolate: does not match: func)", "was_registered": false}
-{"segment": "file054", "func": "func_80241FD8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file054", "func": "func_80241304", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80241FD8", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file049", "func": "func_801E5018", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file049", "func": "func_801E3DD0", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file049", "func": "func_801E1D9C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -2035,7 +2035,7 @@
 {"segment": "file025", "func": "func_801CDBF0", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file025", "func": "func_801CD098", "why": "compile error in file context", "was_registered": false}
 {"segment": "file025", "func": "func_801D24D8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file025", "func": "func_801C1088", "why": "compile error in file context", "was_registered": false}
+{"segment": "file025", "func": "func_801C1088", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file021", "func": "func_80241544", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file021", "func": "func_80241D58", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file021", "func": "func_80240968", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -2076,18 +2076,18 @@
 {"segment": "file028", "func": "func_801EBB64", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801D58B8", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801D1918", "why": "file frozen: adding it would evict registered functions (reconcile: plain: does not match: func_801D5664, func_801D5FE0, func_801D18BC, func_801CE6F8; alias: does not match: func_801D5664, func_801D5FE0, func_801D18BC, func_801CE6F8; isolate: does not match: func_801D5664, func_801D5FE0, func_801D18BC, func_801CE6F8; shield: does not match: func_801D5664, func_801D5)", "was_registered": false}
-{"segment": "file015", "func": "func_80247DA0", "why": "compile error in file context", "was_registered": false}
+{"segment": "file015", "func": "func_80247DA0", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file025", "func": "func_801D2D3C", "why": "compile error in file context", "was_registered": false}
-{"segment": "file025", "func": "func_801C4220", "why": "compile error in file context", "was_registered": false}
+{"segment": "file025", "func": "func_801C4220", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file016", "func": "func_802427D0", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 338: Selector requires struct/union pointer as left hand side | line 430: redeclaration of 'D_801BBCD0'; previous declaration at line 330 in file '/tmp/tmp26znqic0/f.c' | line 434: Selector requires struct/union pointer as left hand side; alias: compile error: line 339: Se)", "was_registered": false}
 {"segment": "file025", "func": "func_801CEA50", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file086", "func": "func_8038CFC0", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
-{"segment": "file014", "func": "func_80243B88", "why": "file frozen: adding it would evict registered functions (reconcile: plain: does not match: func_80245244, func_80244F98, func_802433EC, func_802433E0; isolate: does not match: func_80245244, func_80244F98, func_802433EC, func_802433E0; shield: does not match: func_80245244, func_80244F98, func_802433EC, func_802433E0; hoist-own: does not match: func_80245244, func_8)", "was_registered": false}
+{"segment": "file014", "func": "func_80243B88", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file010", "func": "func_801F62DC", "why": "compile error in file context", "was_registered": false}
 {"segment": "file009", "func": "func_801CE4D4", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file025", "func": "func_801D1E08", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file008", "func": "func_8011BAEC", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_80362820", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
+{"segment": "file057", "func": "func_80362820", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file009", "func": "func_801D2200", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801D2AA4", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file009", "func": "func_801CDF5C", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -2120,7 +2120,7 @@
 {"segment": "file010", "func": "func_801ECF58", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file011", "func": "func_80235EB4", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file013", "func": "func_80242780", "why": "compile error in file context", "was_registered": false}
-{"segment": "file057", "func": "func_80366BF4", "why": "compile error in file context", "was_registered": true}
+{"segment": "file057", "func": "func_80366BF4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_80005270", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file018", "func": "func_8024B2FC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
 {"segment": "file048", "func": "func_801E25DC", "why": "file frozen: adding it would evict registered functions", "was_registered": false}
@@ -2213,11 +2213,11 @@
 {"segment": "file010", "func": "func_801F73F0", "why": "compile error in file context", "was_registered": false}
 {"segment": "file008", "func": "func_8013225C", "why": "compile error in file context", "was_registered": false}
 {"segment": "file015", "func": "func_80244A04", "why": "compile error in file context", "was_registered": false}
-{"segment": "file015", "func": "func_8024ADE0", "why": "named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/8024A3C0/_ro_named_83748fac7a3a9000.s; named-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/8024A3C0/_ro_named_83748fac7a3a9000.s; named-plain: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/8024A3C0/_ro_named_83748fac7a3a9000.s; named-plain-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/8024A3C0/_ro_named_83748fac7a3a9000.s; named-alias: compile error: Error: too short .text block\nwithin asm/no ...", "was_registered": false}
+{"segment": "file015", "func": "func_8024ADE0", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file018", "func": "func_80242FE0", "why": "compile error in file context", "was_registered": false}
 {"segment": "file057", "func": "func_8037B23C", "why": "compile error in file context", "was_registered": false}
-{"segment": "file024", "func": "func_801C220C", "why": "compile error in file context", "was_registered": false}
-{"segment": "file024", "func": "func_801C28E4", "why": "compile error in file context", "was_registered": false}
+{"segment": "file024", "func": "func_801C220C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C28E4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file014", "func": "func_80245048", "why": "compile error in file context", "was_registered": false}
 {"segment": "file020", "func": "func_802416EC", "why": "file frozen: adding it would evict registered functions (reconcile: plain: compile error: line 850: redeclaration of 'func_801505AC'; previous declaration at line 643 in file '/tmp/tmp6m4tnxwy/f.c' | line 850: Incompatible function return type for this function.; isolate: compile error: line 852: redeclaration of 'func_801505AC'; previous declaration at line 644 in )", "was_registered": false}
 {"segment": "file015", "func": "func_80241550", "why": "isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/80241550/_ro_named_9453067ef6671005.s; plain: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/80241550/_ro_named_9453067ef6671005.s; alias: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/80241550/_ro_named_9453067ef6671005.s; hoist-own: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/80241550/_ro_named_9453067ef6671005.s; file-alias-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file015/80241550/_ ...", "was_registered": false}
@@ -2377,8 +2377,8 @@
 {"segment": "file010", "func": "func_802093AC", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file034", "func": "func_801E5C9C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file010", "func": "func_80208CA4", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file025", "func": "func_801CCAB0", "why": "file 25 no longer fits its ROM slot with this cycle's additions"}
-{"segment": "file054", "func": "func_80242488", "why": "named-isolate: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-isolate-before: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-plain: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-plain-before: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-hoist-own: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-hoist-own-before: does not match: func_802434E0, func_80244874, func_8024506C, func_80243CD4; named-isolate+alias-later: does n ...", "was_registered": false}
+{"segment": "file025", "func": "func_801CCAB0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80242488", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file028", "func": "func_801F4264", "why": "file028/801E1C00: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file028", "func": "func_801FB690", "why": "file028/801E1C00: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file066", "func": "func_8038CFF4", "why": "isolate: compile error: line 122: 'D_801BBBF0' undefined; reoccurrences will not be reported.; plain: compile error: line 326: redeclaration of 'func_8038D7F0_Struct0'; previous declaration at line 13 in file '/tmp/tmpj06afzjd/f.c' | line 327: Duplicate member 'pad0' | line 328: Duplicate member 'unkDC'; alias: compile error: line 111: 'D_801BBBF0' undefined; reoccurrences will not be reported.; hoist-own: compile error: line 2: Syntax Error | line 2: Empty declaration specifiers; isolate+alias-later: compile error: line 124: 'D_801BBBF0' undefined; reoccurrences will not be reported.; plain+a ...", "was_registered": false}
@@ -2411,19 +2411,19 @@
 {"segment": "main", "func": "func_80034400", "why": "unit main/80034400 is already built from verified libultra C (tools/hh/libultra.json)", "was_registered": false}
 {"segment": "main", "func": "func_80034EE0", "why": "unit main/80034EE0 is already built from verified libultra C (tools/hh/libultra.json)", "was_registered": false}
 {"segment": "file010", "func": "func_8020C61C", "why": "named-isolate: compile error: line 4546: redeclaration of 'D_80181A84'; previous declaration at line 2542 in file '/tmp/tmp0ekoitsm/f.c'; named-isolate-before: compile error: line 4546: redeclaration of 'D_80181A84'; previous declaration at line 2542 in file '/tmp/tmp0ekoitsm/f.c'; named-plain: compile error: line 2521: redeclaration of 'func_8020C39C_StructInner'; previous declaration at line 2440 in file '/tmp/tmp0ekoitsm/f.c' | line 2522: Duplicate member 'pad0' | line 2523: Duplicate member 'x'; named-plain-before: compile error: line 2521: redeclaration of 'func_8020C39C_StructInner'; pre ...", "was_registered": false}
-{"segment": "file025", "func": "func_801CD71C", "why": "isolate: unplaced writable storage: .bss=0x3500; isolate-before: unplaced writable storage: .bss=0x3500; plain: compile error: line 363: redeclaration of 'func_801CD5C8_Struct'; previous declaration at line 317 in file '/tmp/tmpm0xyy0v4/f.c' | line 364: Duplicate member 'f' | line 365: Duplicate member 'b0'; plain-before: compile error: line 363: redeclaration of 'func_801CD5C8_Struct'; previous declaration at line 317 in file '/tmp/tmpm0xyy0v4/f.c' | line 364: Duplicate member 'f' | line 365: Duplicate member 'b0'; isolate+alias-later: unplaced writable storage: .bss=0x3500; isolate+alias-lat ...", "was_registered": false}
+{"segment": "file025", "func": "func_801CD71C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file028", "func": "func_801F4F48", "why": "file028/801E1C00: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file048", "func": "func_801E1EAC", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file011", "func": "func_8023748C", "why": "isolate: compile error: line 2348: redeclaration of 'func_80234724__func_802378DC'; previous declaration at line 2142 in file '/tmp/tmp7r6n6gk_/f.c' | line 2348: Incompatible function return type for this function.; isolate-before: compile error: line 2348: redeclaration of 'func_80234724__func_802378DC'; previous declaration at line 2142 in file '/tmp/tmp7r6n6gk_/f.c' | line 2348: Incompatible function return type for this function.; plain: compile error: line 2037: redeclaration of 'func_80235D48_Inner'; previous declaration at line 830 in file '/tmp/tmp7r6n6gk_/f.c' | line 2038: Duplicate m ...", "was_registered": false}
 {"segment": "file026", "func": "func_801E3B30", "why": "named-isolate: does not match: func_801ED4EC, func_801F2D68, func_801F7B54, func_801F9270; named-isolate-before: does not match: func_801ED4EC, func_801F2D68, func_801F7B54, func_801F9270; named-plain: compile error: line 8435: redeclaration of 'func_801F6914_Struct3'; previous declaration at line 1032 in file '/tmp/tmp9oou84ae/f.c' | line 8436: Duplicate member 'pad0' | line 8437: Duplicate member 'unk4'; named-plain-before: compile error: line 8435: redeclaration of 'func_801F6914_Struct3'; previous declaration at line 1032 in file '/tmp/tmp9oou84ae/f.c' | line 8436: Duplicate member 'pad0'  ...", "was_registered": false}
-{"segment": "file017", "func": "func_8024EA0C", "why": "named-isolate-orphan-lates: compile error: line 609: Incompatible pointer type assignment | line 609: illegal combination of pointer and integer | line 828: illegal combination of pointer and integer; named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/8024D030/_ro_named_c80a3ccac5dc2047.s; named-isolate-c-lates: compile error: line 609: Incompatible pointer type assignment | line 609: illegal combination of pointer and integer | line 828: illegal combination of pointer and integer; named-isolate-before: compile error: line 609: Incompatible pointer type  ...", "was_registered": false}
-{"segment": "file017", "func": "func_80253220", "why": "named-isolate-orphan-lates: compile error: line 783: illegal combination of pointer and integer | line 799: illegal combination of pointer and integer | line 1231: illegal combination of pointer and integer; named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/80251820/_ro_named_59d09bcda37de730.s; named-isolate-c-lates: compile error: line 783: illegal combination of pointer and integer | line 799: illegal combination of pointer and integer | line 1231: illegal combination of pointer and integer; named-isolate-before: compile error: Error: too short .text ...", "was_registered": false}
-{"segment": "file017", "func": "func_8024BF7C", "why": "named-isolate-orphan-lates: does not match: func_8024AF30, func_8024C5B4, func_8024C8F4, func_8024CCC4; named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/8024A610/_ro_named_78993242e1ec033e.s; named-isolate-c-lates: does not match: func_8024AF30, func_8024C5B4, func_8024C8F4, func_8024CCC4; named-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/8024A610/_ro_named_78993242e1ec033e.s; named-isolate-before-c-lates: does not match: func_8024AF30, func_8024C5B4, func_8024C8F4, func_8024CCC4; named-plain-orphan-lates ...", "was_registered": false}
+{"segment": "file017", "func": "func_8024EA0C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_80253220", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_8024BF7C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file008", "func": "func_8014BC78", "why": "named-isolate-orphan-lates: compile error: line 829: redeclaration of 's8'; previous declaration at line 3 in file 'include/common.h' | line 829: redeclaration of 'u8'; previous declaration at line 3 in file 'include/common.h' | line 830: redeclaration of 's16'; previous declaration at line 4 in file 'include/common.h'; named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file008/8014AC60/_ro_named_func_8014BC78.s; named-isolate-c-lates: compile error: line 829: redeclaration of 's8'; previous declaration at line 3 in file 'include/common.h' | line 829: redeclarat ...", "was_registered": false}
-{"segment": "file025", "func": "func_801D6AB8", "why": "isolate: unplaced writable storage: .bss=0xAC40; isolate-before: unplaced writable storage: .bss=0xAC40; plain: unplaced writable storage: .bss=0xAC40; plain-before: unplaced writable storage: .bss=0xAC40; hoist-own: unplaced writable storage: .bss=0xAC40; hoist-own-before: unplaced writable storage: .bss=0xAC40; file-alias-isolate: unplaced writable storage: .bss=0xAC40; file-alias-isolate-before: unplaced writable storage: .bss=0xAC40; file-alias-plain: unplaced writable storage: .bss=0xAC40; file-alias-plain-before: unplaced writable storage: .bss=0xAC40; file-alias-hoist-own: unplaced writ ...", "was_registered": false}
+{"segment": "file025", "func": "func_801D6AB8", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file028", "func": "func_801EBE14", "why": "file028/801E1C00: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file028", "func": "func_801EABD4", "why": "file028/801E1C00: its registered functions cannot all be rebuilt with this function added"}
-{"segment": "file025", "func": "func_801D6B48", "why": "named-isolate: unplaced writable storage: .bss=0x4180; named-isolate-before: unplaced writable storage: .bss=0x4180; named-plain: unplaced writable storage: .bss=0x4180; named-plain-before: unplaced writable storage: .bss=0x4180; named-hoist-own: compile error: line 6: Syntax Error | line 6: Empty declaration specifiers; named-hoist-own-before: compile error: line 6: Syntax Error | line 6: Empty declaration specifiers; named-isolate+alias-later: unplaced writable storage: .bss=0x4180; named-isolate+alias-later-before: unplaced writable storage: .bss=0x4180; named-plain+alias-later: unplaced wr ...", "was_registered": false}
+{"segment": "file025", "func": "func_801D6B48", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file026", "func": "func_801E6950", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file026", "func": "func_801E6C80", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file026", "func": "func_801E53C0", "why": "no unique source unit in the asm layout", "was_registered": false}
@@ -2436,7 +2436,7 @@
 {"segment": "file010", "func": "func_80211E34", "why": "named-isolate-orphan-lates: does not match: func_80208E30, func_8020FB98, func_80209698, func_8020CBC0; named-isolate: does not match: func_802113B4, func_80212A50, func_802119A8, func_80214D20; named-isolate-before: does not match: func_8020FB98, func_802113B4, func_80212A50, func_802119A8; named-plain-orphan-lates: compile error: line 4547: redeclaration of 'func_8020C39C_StructInner'; previous declaration at line 2819 in file '/tmp/tmp9rfysu28/f.c' | line 4548: Duplicate member 'pad0' | line 4549: Duplicate member 'x'; named-plain: compile error: line 4548: redeclaration of 'func_8020C39C_S ...", "was_registered": false}
 {"segment": "main", "func": "func_80010D08", "why": "context-isolate: compile error: line 1302: Syntax Error | line 1302: Empty declaration specifiers | line 1304: Syntax Error; context-isolate-before: compile error: line 1302: Syntax Error | line 1302: Empty declaration specifiers | line 1304: Syntax Error; context-plain: compile error: line 1288: Syntax Error | line 1288: Empty declaration specifiers | line 1290: Syntax Error; context-plain-before: compile error: line 1288: Syntax Error | line 1288: Empty declaration specifiers | line 1290: Syntax Error; context-alias: compile error: line 1296: Syntax Error | line 1296: Empty declaration speci ...", "was_registered": false}
 {"segment": "file009", "func": "func_801C5A5C", "why": "named-isolate: compile error: line 1569: redeclaration of 'func_801C5A1C__func_801C7B18'; previous declaration at line 1031 in file '/tmp/tmpp4nu1u5x/f.c' | line 1569: prototype and non-prototype declaration found for func_801C5A1C__func_801C7B18, the type of this parameter is not compatible with the type after applying default ; named-isolate-before: compile error: line 1569: redeclaration of 'func_801C5A1C__func_801C7B18'; previous declaration at line 1031 in file '/tmp/tmpp4nu1u5x/f.c' | line 1569: prototype and non-prototype declaration found for func_801C5A1C__func_801C7B18, the type of t ...", "was_registered": false}
-{"segment": "file025", "func": "func_801D0528", "why": "named-isolate-orphan-lates: source-owned .bss size differs; named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801CE760/_ro_named_func_801D0528.s; named-isolate-c-lates: source-owned .bss size differs; named-isolate-before: source-owned .bss size differs; named-plain-orphan-lates: source-owned .bss size differs; named-plain: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801CE760/_ro_named_func_801D0528.s; named-plain-c-lates: source-owned .bss size differs; named-plain-before: source-owned .bss size differs; named-hoist-own- ...", "was_registered": false}
+{"segment": "file025", "func": "func_801D0528", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file008", "func": "func_80114728", "why": "named-isolate: does not match: func_801149C4, func_80114728; named-isolate-before: does not match: func_801149C4, func_80114728; named-plain: does not match: func_801149C4, func_80114728; named-plain-before: does not match: func_801149C4, func_80114728; named-hoist-own: does not match: func_801149C4, func_80114728; named-hoist-own-before: does not match: func_801149C4, func_80114728; named-isolate+alias-later: compile error: line 344: redeclaration of 'func_80114728'; previous declaration at line 247 in file '/tmp/tmpi9o9kvb0/f.c' | line 344: Incompatible function return type for this function ...", "was_registered": false}
 {"segment": "file057", "func": "func_80382B2C", "why": "named-isolate: unplaced writable storage: .data=0x10; named-isolate-before: unplaced writable storage: .data=0x10; named-plain: compile error: line 839: redeclaration of 'func_803822F0_StructInner'; previous declaration at line 567 in file '/tmp/tmp_js3700i/f.c' | line 840: Duplicate member 'pad' | line 841: Duplicate member 'unk38'; named-plain-before: compile error: line 839: redeclaration of 'func_803822F0_StructInner'; previous declaration at line 567 in file '/tmp/tmp_js3700i/f.c' | line 840: Duplicate member 'pad' | line 841: Duplicate member 'unk38'; named-alias: unplaced writable stora ...", "was_registered": false}
 {"segment": "file017", "func": "func_802552E4", "why": "named-isolate-orphan-lates: does not match: func_80256BC4, func_802577B4, func_80254D48, func_80256314; named-isolate: does not match: func_80256BC4, func_802577B4, func_80254D48, func_80256314; named-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/80253A80/_ro_named_e9ef431ec1c18a21.s; named-isolate-before-c-lates: does not match: func_80256BC4, func_802577B4, func_80254D48, func_80256314; named-plain-orphan-lates: compile error: line 958: redeclaration of 'func_80253C20_Inner'; previous declaration at line 97 in file '/tmp/tmp07wl_1zh/f.c' | line 9 ...", "was_registered": false}
@@ -2458,19 +2458,19 @@
 {"segment": "file057", "func": "func_8035FFA8", "why": "render-False: compile error: line 348: Type struct func_80360EF8_Struct__func_8035F6B4  of this argument  is incompatible with type struct func_80360EF8_Struct  of function prototype description | line 533: Type struct func_80360EF8_Struct__func_8035F994  of this argument  is incompatible with type struct func_80360EF8_Struct  ; render-True: compile error: line 433: Type struct func_80360EF8_Struct__func_8035F6B4  of this argument  is incompatible with type struct func_80360EF8_Struct  of function prototype description | line 613: Type struct func_80360EF8_Struct__func_8035F994  of this argume ...", "was_registered": false}
 {"segment": "file013", "func": "func_802419B4", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file016", "func": "func_8024216C", "why": "no unique source unit in the asm layout", "was_registered": false}
-{"segment": "file018", "func": "func_80247B20", "why": "isolate: compile error: readonly layout: frozen unit rodata_80244AB0_8025BF90 split or not placed; isolate-before: compile error: readonly layout: frozen unit rodata_80244AB0_8025BF90 split or not placed; plain: compile error: line 3296: redeclaration of 'func_802472C8_StructB'; previous declaration at line 2985 in file '/tmp/tmpcc5r61r3/f.c' | line 3297: Duplicate member 'pad0' | line 3298: Duplicate member 'f'; plain-before: compile error: line 3296: redeclaration of 'func_802472C8_StructB'; previous declaration at line 2985 in file '/tmp/tmpcc5r61r3/f.c' | line 3297: Duplicate member 'pad0' ...", "was_registered": false}
-{"segment": "file025", "func": "func_801C1DBC", "why": "isolate: unplaced writable storage: .bss=0x16FE0; isolate-before: unplaced writable storage: .bss=0x16FE0; file-alias-isolate: unplaced writable storage: .bss=0x16FE0; file-alias-isolate-before: unplaced writable storage: .bss=0x16FE0", "was_registered": false}
-{"segment": "file057", "func": "func_80361910", "why": "file057/8035EF60: its registered functions cannot all be rebuilt with this function added"}
-{"segment": "file057", "func": "func_8035E89C", "why": "named-context-isolate: compile error: line 2156: Syntax Error | line 2157: Syntax Error | line 2158: Syntax Error; named-context-isolate-before: compile error: line 2156: Syntax Error | line 2157: Syntax Error | line 2158: Syntax Error; named-context-plain: compile error: line 2138: Syntax Error | line 2139: Syntax Error | line 2140: Syntax Error; named-context-plain-before: compile error: line 2138: Syntax Error | line 2139: Syntax Error | line 2140: Syntax Error; named-context-alias: compile error: line 2155: Syntax Error | line 2156: Syntax Error | line 2157: Syntax Error; named-context-ali ...", "was_registered": false}
+{"segment": "file018", "func": "func_80247B20", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C1DBC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80361910", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035E89C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_8000C768", "why": "main/8000AFE0: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file017", "func": "func_80250F04", "why": "named-context-isolate-orphan-lates: compile error: line 1318: Syntax Error | line 1318: Empty declaration specifiers | line 1355: Syntax Error; named-context-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/8024F4F0/_ro_named_36422d00e587f1a8.s; named-context-isolate-c-lates: compile error: line 1318: Syntax Error | line 1318: Empty declaration specifiers | line 1355: Syntax Error; named-context-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file017/8024F4F0/_ro_named_36422d00e587f1a8.s; named-context-isolate-before-c-lat ...", "was_registered": false}
-{"segment": "file100", "func": "func_8038C824", "why": "isolate-orphan-lates: does not match: func_8038C08C; isolate: compile error: too short .text block; isolate-c-lates: does not match: func_8038C08C; isolate-before: compile error: too short .text block; isolate-before-c-lates: does not match: func_8038C08C; isolate+alias-later-orphan-lates: does not match: func_8038C08C; isolate+alias-later: compile error: too short .text block; isolate+alias-later-c-lates: does not match: func_8038C08C; isolate+alias-later-before: compile error: too short .text block; isolate+alias-later-before-c-lates: does not match: func_8038C08C; isolate+drop-decl-orphan-l ...", "was_registered": true}
+{"segment": "file100", "func": "func_8038C824", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file057", "func": "func_803622EC", "why": "file057/8035EF60: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file057", "func": "func_8035F994", "why": "file057/8035EF60: its registered functions cannot all be rebuilt with this function added"}
 {"segment": "file008", "func": "func_801166C8", "why": "named-context-isolate-orphan-lates: does not match: func_80116150; named-context-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file008/80115F10/_ro_named_func_801166C8.s; named-context-isolate-c-lates: does not match: func_80116150; named-context-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file008/80115F10/_ro_named_func_801166C8.s; named-context-isolate-before-c-lates: does not match: func_80116150; named-context-plain-orphan-lates: compile error: line 396: redeclaration of 'func_80115F10_StructC'; previous declaration at  ...", "was_registered": false}
 {"segment": "file014", "func": "func_80242A90", "why": "named-context-isolate: compile error: readonly layout: readonly span ends at +0x510, inside a unit; named-context-isolate-before: compile error: readonly layout: readonly span ends at +0x510, inside a unit; named-context-plain: compile error: line 749: redeclaration of 'func_80246478_Child'; previous declaration at line 494 in file '/tmp/tmpif7u5bhc/f.c' | line 750: Duplicate member 'pad0' | line 751: Duplicate member 'unk78'; named-context-plain-before: compile error: line 749: redeclaration of 'func_80246478_Child'; previous declaration at line 494 in file '/tmp/tmpif7u5bhc/f.c' | line 750:  ...", "was_registered": false}
 {"segment": "file025", "func": "func_801C9E80", "why": "named-isolate: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801C78C0/_ro_named_09f032c0b2356aa0.s; named-isolate-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801C78C0/_ro_named_09f032c0b2356aa0.s; named-plain: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801C78C0/_ro_named_09f032c0b2356aa0.s; named-plain-before: compile error: Error: too short .text block\nwithin asm/nonmatchings/file025/801C78C0/_ro_named_09f032c0b2356aa0.s; named-hoist-own: compile error: Error: too short .text block\nwithin as ...", "was_registered": false}
-{"segment": "file057", "func": "func_80368374", "why": "named-isolate: compile error: line 744: 'func_80368374' undefined; reoccurrences will not be reported.; named-isolate-before: compile error: line 744: 'func_80368374' undefined; reoccurrences will not be reported.; named-plain: compile error: line 642: redeclaration of 'func_80368284_Struct'; previous declaration at line 599 in file '/tmp/tmpu2e9gh1f/f.c' | line 643: Duplicate member 'unk0' | line 644: Duplicate member 'unk4'; named-plain-before: compile error: line 642: redeclaration of 'func_80368284_Struct'; previous declaration at line 599 in file '/tmp/tmpu2e9gh1f/f.c' | line 643: Duplica ...", "was_registered": false}
+{"segment": "file057", "func": "func_80368374", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_80027D04", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_800331B8", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "main", "func": "func_800031EC", "why": "no unique source unit in the asm layout", "was_registered": false}
@@ -2685,3 +2685,117 @@
 {"segment": "file053", "func": "func_801E2E38", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file053", "func": "func_801E691C", "why": "no unique source unit in the asm layout", "was_registered": false}
 {"segment": "file026", "func": "func_801E2074", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801BF630", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_8024C5B4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_80248F7C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C4960", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C4C7C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C18FC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file018", "func": "func_80248D34", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_8024C794", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C5108", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801C2684", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file024", "func": "func_801CAA68", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file018", "func": "func_802453E0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_80246EB8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file018", "func": "func_80247EB0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_8024DB10", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_802567F0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file100", "func": "func_8038C778", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_80244D1C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_80251B6C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file014", "func": "func_80245E80", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file100", "func": "func_8038C08C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_80248CAC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_802521D0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file015", "func": "func_802470E0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file017", "func": "func_802425DC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8036FB74", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803845BC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035A120", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80370E90", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file055", "func": "func_80383F34", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80374260", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035E290", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80370884", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C039C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035D9FC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803698D0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80378E3C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037D93C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80363204", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035C11C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803690F8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80378190", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801BF2AC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803825CC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80363904", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803840A4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035C7E8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037D088", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037AED8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801BFD00", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_8037FCF8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035C4C0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80381204", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80382410", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80369994", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80245AF4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037A884", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803605E4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80358820", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C27BC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CB048", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D4148", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CC6F4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80380E4C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8036E960", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C0914", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C0A30", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C0A68", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C11B0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C11F4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C117C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_8037D598", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D7798", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803596BC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D38B4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80358A80", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C1D60", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C1E00", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D4390", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file054", "func": "func_80241844", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C6D5C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80377BA0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035FF0C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CA1EC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C7F10", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8035C910", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_8037769C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_803846EC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D766C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80376BE4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80386FE0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80375688", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C144C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C1AB4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037AAC0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80376708", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file056", "func": "func_80375F98", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80367914", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_8037BBCC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80379904", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_803693E4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CED5C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CF450", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801CF4B0", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D0B04", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D1258", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D637C", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801D7044", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C0DE4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C82A4", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file025", "func": "func_801C89DC", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80367CE8", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80373D14", "why": "no unique source unit in the asm layout", "was_registered": false}
+{"segment": "file057", "func": "func_80360090", "why": "no unique source unit in the asm layout", "was_registered": false}

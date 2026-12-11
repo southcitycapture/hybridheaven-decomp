@@ -2,6 +2,6 @@
 
 s32 demo07Cut0Task4Thread2Act30(s32 arg0, s32 arg1) {
     D_801F2DB4 = 0;
-    func_801D5938(1);
+    demo07Actor34SetFaceAnim(1);
     return 0x1F;
 }

@@ -25,13 +25,13 @@ struct demo18Cut0Task4Thread0Act12_StructA {
     struct demo18Cut0Task4Thread0Act12_StructB *unk24;
 };
 
-extern s32 func_801CE284(void);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoActor29MotionDone(void);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 s32 demo18Cut0Task4Thread0Act12(s32 arg0, s32 arg1) {
-    if (func_801CE284() != 0) {
+    if (demoActor29MotionDone() != 0) {
         ((struct demo18Cut0Task4Thread0Act12_StructA *)func_801DAAF0)->unk24->unk8->unk24->unk2C->unk12 = 0x1C00;
-        func_801CC470(0, 0x04100026, 0, 0x100, 3.0f);
+        demoMotionSet(0, 0x04100026, 0, 0x100, 3.0f);
         return 0xD;
     }
     return 0xC;

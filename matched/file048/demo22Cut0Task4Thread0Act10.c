@@ -1,9 +1,9 @@
 #include "context.h"
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
-extern s32 func_801CE2D0(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
+extern s32 demoActor29IsMotion(s32, s32);
 extern s32 D_801E9FFC;
 extern f64 D_801EA598;
 extern f32 D_801EA5A0;
@@ -22,18 +22,18 @@ typedef struct demo22Cut0Task4Thread0Act10_S { u8 pad[0x24]; demo22Cut0Task4Thre
 s32 demo22Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     f32 t;
     u64 r;
-    r = func_801C0F18(4, 0);
+    r = demoTimerGetMicros(4, 0);
     t = (f32)(func_80034C24(r) / 1000000.0) / 3.0f;
     CH->a = t * (-4.30000019f) + 4.5f;
     CH->c = t * (-35.8000031f) + 85.8000031f;
-    if (func_801C0DE4(4, 0, 3.0f) != 0) {
-        func_801C0EB0(4, 0);
-        func_801CC4D8(0, 0x0348005E, 0, 0, 3.0f);
+    if (demoTimerElapsed(4, 0, 3.0f) != 0) {
+        demoTimerStop(4, 0);
+        demoMotionBlend(0, 0x0348005E, 0, 0, 3.0f);
         D_801E9FFC = 0;
         return 0xB;
     }
-    if (func_801CE2D0(0x01B8001B, 0xC) != 0 || func_801CE2D0(0x01B8001B, 0x1E) != 0) {
-        func_8038D33C(CH->a, CH->b, *(s32 *)&CH->c, 0x67C, 1.20000005f, 1.0f);
+    if (demoActor29IsMotion(0x01B8001B, 0xC) != 0 || demoActor29IsMotion(0x01B8001B, 0x1E) != 0) {
+        demoSoundPlayAt(CH->a, CH->b, *(s32 *)&CH->c, 0x67C, 1.20000005f, 1.0f);
     }
     return 0xA;
 }

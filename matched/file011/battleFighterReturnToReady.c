@@ -37,8 +37,8 @@ struct battleFighterReturnToReady_Actor {
     u8 pad38[0x5C - 0x38];
     s32 unk5C;
 };
-extern void func_80366B30(void *, s32);
-extern void func_803667C4(void *, s32);
+extern void battleIceFreezeStart(void *, s32);
+extern void battleDizzyStart(void *, s32);
 extern void humanoidSetNode19Motion(s32, s32, s32);
 extern void humanoidSetNode22To24Motion(s32, s32, s32);
 extern void battleFighterWaitControlPhase();
@@ -71,11 +71,11 @@ void battleFighterReturnToReady(s32 arg0, s32 arg1, u16 arg2) {
         }
         t = v1->u30.f.nib;
         if (t == 4 && a2->unk2 > 0 && a2->u30.f.b == 0) {
-            func_80366B30(arg0, arg1);
+            battleIceFreezeStart(arg0, arg1);
             return;
         }
         if (t == 1 && a2->unk2 > 0 && a2->u30.f.b == 0) {
-            func_803667C4(arg0, arg1);
+            battleDizzyStart(arg0, arg1);
             return;
         }
         if (t == 2) {

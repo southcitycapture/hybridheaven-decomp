@@ -18,19 +18,19 @@ c0:
         P->u8->u24->u2C->u8 = 0.0f;
         P->u8->u24->u2C->uC = 5.62270021f;
         P->u8->u24->u2C->u12 = 0xC71;
-        func_801CC470(0, 0x0190002F, 0, 0, 3.0f);
+        demoMotionSet(0, 0x0190002F, 0, 0, 3.0f);
         D_801FB9C8 = 1;
     }
     goto end;
 c1:
-    if (func_801CFD50() != 0) {
-        func_801CC470(0, 0x01900026, 0, 0, 3.0f);
+    if (demoActor11CMotionDone() != 0) {
+        demoMotionSet(0, 0x01900026, 0, 0, 3.0f);
         D_801FB9C8 = 2;
     }
     goto end;
 c2:
-    if (func_801CFD50() != 0) {
-        func_801CC470(0, 0x01900026, 0, 1, 1.0f);
+    if (demoActor11CMotionDone() != 0) {
+        demoMotionSet(0, 0x01900026, 0, 1, 1.0f);
         return 0xE;
     }
 end:

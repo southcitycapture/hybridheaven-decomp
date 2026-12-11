@@ -13,18 +13,18 @@ s32 demo19Cut1Task4Thread2Act23(s32 arg0, s32 arg1) {
     return 0x17;
 
 case0:
-    if (func_801D2C10() == 0) {
+    if (demo02Actor2FIsMotionEnded() == 0) {
         goto fail;
     }
-    func_801CC4D8(2, 0x0320001A, 0, 0, 30.0f);
+    demoMotionBlend(2, 0x0320001A, 0, 0, 30.0f);
     D_801E8500 = 1;
     goto fail;
 
 case1:
-    if (func_801D2C00() != 0) {
+    if (demo02Actor2FIsBlending() != 0) {
         goto fail;
     }
-    func_801CC470(2, 0x0320001A, 0, 0x100, 7.0f);
+    demoMotionSet(2, 0x0320001A, 0, 0x100, 7.0f);
     return 0x18;
 
 fail:

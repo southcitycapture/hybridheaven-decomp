@@ -34,12 +34,12 @@ extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_80133A24(u16);
-struct func_80240AA8_Struct {
+struct a05DemoWaitBattle_Struct {
     u8 pad[0x3C];
     s16 unk3C;
 };
-void func_80240AA8(struct func_80240AA8_Struct *arg0, void *arg1);
-void func_802411EC(s32 arg0, s32 arg1);
+void a05DemoWaitBattle(struct a05DemoWaitBattle_Struct *arg0, void *arg1);
+void a05DemoIdle(s32 arg0, s32 arg1);
 
 
 
@@ -99,10 +99,10 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     func_8012C89C(arg0, 0, 0x305, 0);
     if (func_80133A24(arg0->unk9E) == 0) {
         func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
-        gobjSetMidProc(arg0, (void *)func_80240AA8);
+        gobjSetMidProc(arg0, (void *)a05DemoWaitBattle);
         return;
     }
     func_8012D918(arg0, 0x2F8, 9, 0, 0);
     (*arg1)->unk30->unk12 = (s16)((*arg1)->unk30->unk12 + 0x1000) & 0x1FFF;
-    gobjSetMidProc(arg0, (void *)func_802411EC);
+    gobjSetMidProc(arg0, (void *)a05DemoIdle);
 }

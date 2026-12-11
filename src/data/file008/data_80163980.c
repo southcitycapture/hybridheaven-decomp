@@ -311,114 +311,113 @@ extern void doorOpenSlideNoPassCamera();
 extern void doorOpenTripleLift();
 extern void doorPassCamInit();
 extern void doorPlaceArrivingPlayer();
+extern void doorType08AfterOpen();
+extern void doorType08Setup();
+extern void doorType09AfterOpen();
+extern void doorType09Setup();
+extern void doorType10AfterOpen();
+extern void doorType10Setup();
+extern void doorType11Setup();
+extern void doorType12AfterOpen();
+extern void doorType12Idle();
+extern void doorType13Idle();
+extern void doorType15Idle();
+extern void doorType15Open();
+extern void doorType15Setup();
+extern void doorType16Idle();
+extern void doorType17Setup();
+extern void doorType18Setup();
+extern void doorType19Setup();
+extern void doorType20AfterOpen();
+extern void doorType20Setup();
+extern void doorType21Setup();
+extern void doorType22Setup();
+extern void doorType23Open();
+extern void doorType23Setup();
+extern void doorType24AfterOpen();
+extern void doorType24Setup();
+extern void doorType25AfterOpen();
+extern void doorType25Setup();
+extern void doorType26AfterOpen();
+extern void doorType26Setup();
+extern void doorType27Setup();
+extern void doorType28Setup();
+extern void doorType29Setup();
+extern void doorType30AfterOpen();
+extern void doorType31Open();
+extern void doorType31Setup();
+extern void doorType32Approach();
+extern void doorType32Open();
+extern void doorType33Setup();
+extern void doorType34Setup();
+extern void doorType35Approach();
+extern void doorType35Open();
+extern void doorType36AfterOpen();
+extern void doorType36Setup();
+extern void doorType37Setup();
+extern void doorType38Setup();
+extern void doorType39Setup();
+extern void doorType40Setup();
+extern void doorType41Setup();
+extern void doorType42Setup();
+extern void doorType43Setup();
+extern void doorType44Setup();
+extern void doorType45Setup();
+extern void doorType46AfterOpen();
+extern void doorType46Setup();
+extern void doorType47Setup();
+extern void doorType48AfterOpen();
+extern void doorType48Open();
+extern void doorType48Setup();
+extern void doorType49Open();
+extern void doorType50AfterOpen();
+extern void doorType50Setup();
+extern void doorType52AfterOpen();
+extern void doorType52Setup();
+extern void doorType53AfterOpen();
+extern void doorType53Open();
+extern void doorType53Setup();
+extern void doorType55Setup();
+extern void doorType56Setup();
+extern void doorType57Setup();
+extern void doorType58Setup();
+extern void doorType59Setup();
+extern void doorType60Setup();
+extern void doorType61Setup();
+extern void doorType62Setup();
+extern void doorType63Setup();
+extern void doorType64Setup();
+extern void doorType65Idle();
+extern void doorType66Idle();
+extern void doorType67Idle();
+extern void doorType68Idle();
+extern void doorType69AfterOpen();
+extern void doorType70AfterOpen();
+extern void doorType71AfterOpen();
+extern void doorType72AfterOpen();
+extern void doorType73Open();
+extern void doorType75AfterOpen();
+extern void doorType75Setup();
+extern void doorType76AfterOpen();
+extern void doorType76Setup();
+extern void doorType77AfterOpen();
+extern void doorType77Setup();
+extern void doorType78Setup();
+extern void doorType79Setup();
+extern void doorType80Setup();
+extern void doorType81Setup();
+extern void doorType82Setup();
+extern void doorType83AfterOpen();
+extern void doorType84Open();
+extern void doorType86AfterOpen();
+extern void doorType86Setup();
+extern void doorType87Setup();
+extern void doorType88Setup();
 extern void func_80123934();
 extern void func_8012E584();
 extern void func_8012E5B0();
 extern void func_8012E654();
 extern void func_8012E6BC();
-extern void func_801CC830();
-extern void func_801D6AD0();
-extern void func_801D6BC4();
-extern void func_801D6C98();
-extern void func_801D6D48();
-extern void func_801D6D70();
-extern void func_801D6DC4();
-extern void func_801D6E18();
-extern void func_801D6E6C();
-extern void func_801D6EC0();
-extern void func_801D6F80();
-extern void func_801D7040();
-extern void func_801D7078();
-extern void func_801D70BC();
-extern void func_801D7108();
-extern void func_801D714C();
-extern void func_801D7174();
-extern void func_801D71E4();
-extern void func_801D7218();
-extern void func_801D725C();
-extern void func_801D7294();
-extern void func_801D72D4();
-extern void func_801D7308();
-extern void func_801D7330();
-extern void func_801D7364();
-extern void func_801D7398();
-extern void func_801D73DC();
-extern void func_801D7420();
-extern void func_801D7464();
-extern void func_801D74B0();
-extern void func_801D74C0();
-extern void func_801D750C();
-extern void func_801D7558();
-extern void func_801D758C();
-extern void func_801D75D0();
-extern void func_801D7614();
-extern void func_801D7658();
-extern void func_801D769C();
-extern void func_801D770C();
-extern void func_801D7740();
-extern void func_801D778C();
-extern void func_801D77D0();
-extern void func_801D7824();
-extern void func_801D784C();
-extern void func_801D78A0();
-extern void func_801D78F4();
-extern void func_801D791C();
-extern void func_801D7960();
-extern void func_801D79DC();
-extern void func_801D7A20();
-extern void func_801D7A64();
-extern void func_801D7A98();
-extern void func_801D7ADC();
-extern void func_801D7B20();
-extern void func_801D7B64();
-extern void func_801D7BA8();
-extern void func_801D7BEC();
-extern void func_801D7C30();
-extern void func_801D7C64();
-extern void func_801D7CA8();
-extern void func_801D7CEC();
-extern void func_801D7D30();
-extern void func_801D7D7C();
-extern void func_801D7DB0();
-extern void func_801D7DE4();
-extern void func_801D7E28();
-extern void func_801D7E6C();
-extern void func_801D7EA0();
-extern void func_801D7EE4();
-extern void func_801D7F18();
-extern void func_801D8250();
-extern void func_801D84F4();
-extern void func_801D8948();
-extern void func_801D8D8C();
-extern void func_801D91D0();
-extern void func_801D95C0();
-extern void func_801D996C();
-extern void func_801D9F00();
-extern void func_801DA304();
-extern void func_801DA758();
-extern void func_801DA790();
-extern void func_801DA7C8();
-extern void func_801DA800();
-extern void func_801DA858();
-extern void func_801DA890();
-extern void func_801DA8C4();
-extern void func_801DA8F8();
-extern void func_801DA92C();
-extern void func_801DA954();
-extern void func_801DA988();
-extern void func_801DA9C0();
-extern void func_801DA9E8();
-extern void func_801DAA10();
-extern void func_801DAA44();
-extern void func_801DAA78();
-extern void func_801DAAA0();
-extern void func_801DAAC8();
-extern void func_801DAAF0();
-extern void func_801DAB18();
-extern void func_801DAB4C();
-extern void func_801DAB80();
-extern void func_801DABB4();
-extern void func_801DABDC();
 extern void func_802408F0();
 extern void func_802475F0();
 extern void func_80248108();
@@ -439,6 +438,7 @@ extern void itemHighlightMain();
 extern void itemMenuBattleInit();
 extern void itemMenuReleaseBattleKinds();
 extern void itemMenuReleaseModels();
+extern void itemUseFxBurstB();
 extern void lightObjInit();
 extern void modelBuildProc();
 extern void motionModelLoad();
@@ -19275,7 +19275,7 @@ u8 gHiResVariant[0xC] = {
 
 u32 gPlacementTypeDescs[0xB8] = {
     (u32)D_8017604C, (u32)D_80176074, (u32)D_80176060, (u32)D_80216B70,
-    (u32)D_801CC7E0, 0x801CC7F4, (u32)func_801CC830, (u32)D_8017BC30,
+    (u32)D_801CC7E0, 0x801CC7F4, (u32)itemUseFxBurstB, (u32)D_8017BC30,
     (u32)D_80178BF0, 0x801CC81C, (u32)D_80178C10, 0x80216CB0,
     (u32)D_80182698, 0x00000000, 0x00000000, 0x00000000,
     0x80216CE0, (u32)D_80245D68, 0x80245D90, (u32)D_80245D7C,
@@ -23878,8 +23878,8 @@ u32 gDoorIdleProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_801D6AD0, (u32)func_801D6BC4, (u32)func_801D6BC4, (u32)func_801D6C98,
-    (u32)func_801D6D48, 0x00000000, 0x00000000, 0x00000000,
+    (u32)doorType12Idle, (u32)doorType13Idle, (u32)doorType13Idle, (u32)doorType15Idle,
+    (u32)doorType16Idle, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -23891,8 +23891,8 @@ u32 gDoorIdleProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (u32)func_801D6D70, (u32)func_801D6DC4, (u32)func_801D6E18,
-    (u32)func_801D6E6C, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, (u32)doorType65Idle, (u32)doorType66Idle, (u32)doorType67Idle,
+    (u32)doorType68Idle, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -23909,7 +23909,7 @@ u32 gDoorApproachProcs[0x59] = {
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, 0x00000000,
-    (u32)func_801D6EC0, (u32)doorApproachFrontCamera, 0x00000000, (u32)func_801D6F80,
+    (u32)doorType32Approach, (u32)doorApproachFrontCamera, 0x00000000, (u32)doorType35Approach,
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
     (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
@@ -23929,78 +23929,78 @@ u32 gDoorApproachProcs[0x59] = {
 u32 gDoorSetupProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, (u32)doorElevatorSetup, 0x00000000, 0x00000000,
-    (u32)func_801D7040, (u32)func_801D7078, (u32)func_801D70BC, (u32)func_801D7108,
-    0x00000000, 0x00000000, 0x00000000, (u32)func_801D714C,
-    0x00000000, (u32)func_801D7174, (u32)func_801D71E4, (u32)func_801D7218,
-    (u32)func_801D725C, (u32)func_801D7294, (u32)func_801D72D4, (u32)func_801D7308,
-    (u32)func_801D7330, (u32)func_801D7364, (u32)func_801D7398, (u32)func_801D73DC,
-    (u32)func_801D7420, (u32)func_801D7464, 0x00000000, (u32)func_801D74B0,
-    0x00000000, (u32)func_801D74C0, (u32)func_801D750C, 0x00000000,
-    (u32)func_801D7558, (u32)func_801D7740, (u32)func_801D758C, (u32)func_801D75D0,
-    (u32)func_801D7614, (u32)func_801D7658, (u32)func_801D769C, (u32)func_801D770C,
-    (u32)func_801D778C, (u32)func_801D77D0, (u32)func_801D7824, (u32)func_801D784C,
-    (u32)func_801D78A0, 0x00000000, (u32)func_801D78F4, 0x00000000,
-    (u32)func_801D7960, (u32)func_801D7A64, 0x00000000, (u32)func_801D791C,
-    (u32)func_801D79DC, (u32)func_801D7A20, (u32)func_801D7A98, (u32)func_801D7ADC,
-    (u32)func_801D7B20, (u32)func_801D7B64, (u32)func_801D7BA8, (u32)func_801D7BEC,
-    (u32)func_801D7C30, 0x00000000, 0x00000000, 0x00000000,
+    (u32)doorType08Setup, (u32)doorType09Setup, (u32)doorType10Setup, (u32)doorType11Setup,
+    0x00000000, 0x00000000, 0x00000000, (u32)doorType15Setup,
+    0x00000000, (u32)doorType17Setup, (u32)doorType18Setup, (u32)doorType19Setup,
+    (u32)doorType20Setup, (u32)doorType21Setup, (u32)doorType22Setup, (u32)doorType23Setup,
+    (u32)doorType24Setup, (u32)doorType25Setup, (u32)doorType26Setup, (u32)doorType27Setup,
+    (u32)doorType28Setup, (u32)doorType29Setup, 0x00000000, (u32)doorType31Setup,
+    0x00000000, (u32)doorType33Setup, (u32)doorType34Setup, 0x00000000,
+    (u32)doorType36Setup, (u32)doorType37Setup, (u32)doorType38Setup, (u32)doorType39Setup,
+    (u32)doorType40Setup, (u32)doorType41Setup, (u32)doorType42Setup, (u32)doorType43Setup,
+    (u32)doorType44Setup, (u32)doorType45Setup, (u32)doorType46Setup, (u32)doorType47Setup,
+    (u32)doorType48Setup, 0x00000000, (u32)doorType50Setup, 0x00000000,
+    (u32)doorType52Setup, (u32)doorType53Setup, 0x00000000, (u32)doorType55Setup,
+    (u32)doorType56Setup, (u32)doorType57Setup, (u32)doorType58Setup, (u32)doorType59Setup,
+    (u32)doorType60Setup, (u32)doorType61Setup, (u32)doorType62Setup, (u32)doorType63Setup,
+    (u32)doorType64Setup, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, (u32)func_801D7D30,
-    (u32)func_801D7D7C, (u32)func_801D7DB0, (u32)func_801D7C64, (u32)func_801D7CA8,
-    (u32)func_801D7CEC, (u32)func_801D7DE4, (u32)func_801D7E28, 0x00000000,
-    0x00000000, 0x00000000, (u32)func_801D7E6C, (u32)func_801D7EA0,
-    (u32)func_801D7EE4,
+    0x00000000, 0x00000000, 0x00000000, (u32)doorType75Setup,
+    (u32)doorType76Setup, (u32)doorType77Setup, (u32)doorType78Setup, (u32)doorType79Setup,
+    (u32)doorType80Setup, (u32)doorType81Setup, (u32)doorType82Setup, 0x00000000,
+    0x00000000, 0x00000000, (u32)doorType86Setup, (u32)doorType87Setup,
+    (u32)doorType88Setup,
 };
 
 u32 gDoorOpenProcs[0x59] = {
     0x00000000, (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenDoubleSlide,
     (u32)doorOpenTripleLift, (u32)doorElevatorRun, (u32)doorOpenSlideNoPassCamera, (u32)doorOpenLiftWaitEvent,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
-    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D7F18,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorType15Open,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
-    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D8250,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorType23Open,
     (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenSlide, (u32)doorOpenSlide,
-    (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenLift, (u32)func_801D84F4,
-    (u32)func_801D8948, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D8D8C,
+    (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorType31Open,
+    (u32)doorType32Open, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorType35Open,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenDoubleSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
-    (u32)func_801D91D0, (u32)func_801D95C0, (u32)doorOpenSlide, (u32)func_8024B758,
-    (u32)doorOpenSlide, (u32)func_801D996C, (u32)func_801D996C, (u32)doorOpenSlide,
+    (u32)doorType48Open, (u32)doorType49Open, (u32)doorOpenSlide, (u32)func_8024B758,
+    (u32)doorOpenSlide, (u32)doorType53Open, (u32)doorType53Open, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift,
-    (u32)doorOpenLift, (u32)func_801D9F00, (u32)func_801D9F00, (u32)doorOpenSlide,
+    (u32)doorOpenLift, (u32)doorType73Open, (u32)doorType73Open, (u32)doorOpenSlide,
     (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift,
     (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenSlide,
-    (u32)func_801DA304, (u32)func_801DA304, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorType84Open, (u32)doorType84Open, (u32)doorOpenSlide, (u32)doorOpenSlide,
     (u32)doorOpenSlide,
 };
 
 u32 gDoorAfterOpenProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_801DA758, (u32)func_801DA790, (u32)func_801DA7C8, 0x00000000,
-    (u32)func_801DA800, 0x00000000, 0x00000000, 0x00000000,
+    (u32)doorType08AfterOpen, (u32)doorType09AfterOpen, (u32)doorType10AfterOpen, 0x00000000,
+    (u32)doorType12AfterOpen, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_801DA858, (u32)func_801DA858, 0x00000000, 0x00000000,
-    (u32)func_801DA890, (u32)func_801DA8C4, (u32)func_801DA8F8, 0x00000000,
-    0x00000000, 0x00000000, (u32)func_801DA92C, 0x00000000,
+    (u32)doorType20AfterOpen, (u32)doorType20AfterOpen, 0x00000000, 0x00000000,
+    (u32)doorType24AfterOpen, (u32)doorType25AfterOpen, (u32)doorType26AfterOpen, 0x00000000,
+    0x00000000, 0x00000000, (u32)doorType30AfterOpen, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_801DA954, 0x00000000, 0x00000000, 0x00000000,
+    (u32)doorType36AfterOpen, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (u32)func_801DA988, 0x00000000,
-    (u32)func_801DA9C0, 0x00000000, (u32)func_801DA9E8, 0x00000000,
-    (u32)func_801DAA10, (u32)func_801DAA44, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, (u32)doorType46AfterOpen, 0x00000000,
+    (u32)doorType48AfterOpen, 0x00000000, (u32)doorType50AfterOpen, 0x00000000,
+    (u32)doorType52AfterOpen, (u32)doorType53AfterOpen, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (u32)func_801DAA78, (u32)func_801DAAA0, (u32)func_801DAAC8,
-    (u32)func_801DAAF0, 0x00000000, 0x00000000, (u32)func_801DAB18,
-    (u32)func_801DAB4C, (u32)func_801DAB80, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, (u32)func_801DABB4,
-    0x00000000, 0x00000000, (u32)func_801DABDC, 0x00000000,
+    0x00000000, (u32)doorType69AfterOpen, (u32)doorType70AfterOpen, (u32)doorType71AfterOpen,
+    (u32)doorType72AfterOpen, 0x00000000, 0x00000000, (u32)doorType75AfterOpen,
+    (u32)doorType76AfterOpen, (u32)doorType77AfterOpen, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, (u32)doorType83AfterOpen,
+    0x00000000, 0x00000000, (u32)doorType86AfterOpen, 0x00000000,
     0x00000000,
 };
 

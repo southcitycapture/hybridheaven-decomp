@@ -2,7 +2,7 @@
 extern u32 D_8025C708;
 extern u8 D_8025C7E8;
 extern void gobjSetMidProc(void *, void *);
-extern void func_8024564C();
+extern void obj114BlendMotion3();
 
 
 typedef struct func_80248860_StructInner {
@@ -35,6 +35,6 @@ void func_80248860(func_80248860_Struct *arg0, s32 arg1)
             return;
         }
         D_8025C708 = 1;
-        gobjSetMidProc(arg0, &func_8024564C);
+        gobjSetMidProc(arg0, &obj114BlendMotion3);
     }
 }

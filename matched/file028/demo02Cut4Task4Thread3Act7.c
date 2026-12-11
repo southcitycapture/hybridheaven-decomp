@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
-extern void func_801D271C(s32);
+extern s32 demoMotionSet(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern void demo01Actor32SetFaceAnim(s32);
 
 s32 demo02Cut4Task4Thread3Act7(s32 arg0, s32 arg1) {
-    func_801CC470(3, 0x03200008, 0, 0, 5.0f);
-    func_801D271C(1);
+    demoMotionSet(3, 0x03200008, 0, 0, 5.0f);
+    demo01Actor32SetFaceAnim(1);
     return 8;
 }

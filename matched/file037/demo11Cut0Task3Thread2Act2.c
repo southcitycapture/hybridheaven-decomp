@@ -3,9 +3,9 @@
 extern f32 D_801E69B0;
 extern void *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
-extern void func_801C0EB0(s32 arg0, s32 arg1);
-extern u64 func_801C0F18(s32 arg0, s32 arg1);
+extern s32 demoTimerElapsed(s32 arg0, s32 arg1, f32 arg2);
+extern void demoTimerStop(s32 arg0, s32 arg1);
+extern u64 demoTimerGetMicros(s32 arg0, s32 arg1);
 struct demo11Cut0Task3Thread2Act2_Struct1 {
     u8 pad0[0x8];
     f32 unk8;
@@ -21,11 +21,11 @@ struct demo11Cut0Task3Thread2Act2_Struct3 {
 s32 demo11Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
     f64 temp_f0;
 
-    if (func_801C0DE4(3, 2, 10.0f) != 0) {
-        func_801C0EB0(3, 2);
+    if (demoTimerElapsed(3, 2, 10.0f) != 0) {
+        demoTimerStop(3, 2);
         return 3;
     }
-    temp_f0 = func_80034C24(func_801C0F18(3, 2));
+    temp_f0 = func_80034C24(demoTimerGetMicros(3, 2));
     ((struct demo11Cut0Task3Thread2Act2_Struct3 *) D_8038D8D0)->unk8->unk30->unk8 = (f32) ((((D_801E69B0 + 121.0f) - D_801E69B0) * ((f32) (temp_f0 / 1000000.0) / 10.0f)) + D_801E69B0);
     return 2;
 }

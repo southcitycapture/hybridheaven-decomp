@@ -58,20 +58,20 @@ typedef struct battleMgrExecAction_Glob {
     u8 pad7[0x1030 - 0xAD1]; u8 unk1030; u8 unk1031;
 } battleMgrExecAction_Glob;
 #define GL ((battleMgrExecAction_Glob *)D_801BBBF0)
-extern void func_8022F558();
-extern void func_80379054();
-extern s32 func_80378B48();
-extern void func_8037F410();
-extern s32 func_8022B66C();
-extern s32 func_8022BBB0(void *);
-extern s32 func_8022BA44();
-extern s32 func_8022BB28();
-extern s32 func_8022C1B4();
-extern u8 func_80378764();
-extern void func_8022F680();
+extern void battleSetStaminaDeficitPct();
+extern void battleLowerItemVulnerability();
+extern s32 battleGrowTechSkillOnUse();
+extern void battleKeepComboMenuOpen();
+extern s32 battleHitCheckStrike();
+extern s32 battleWallHitDamage(void *);
+extern s32 battleHitCheckTech();
+extern s32 battleHitCheckItem();
+extern s32 battleHitCheckDefenseAnswer();
+extern u8 battleLearnOpponentTechnique();
+extern void battleCheckPartBreaks();
 extern u8 func_8037797C();
-extern u8 func_80378020();
-extern void func_8022F424();
+extern u8 battleGainDefensePartExp();
+extern void battleCountPartUse();
 extern u8 D_803896A0[];
 extern u8 D_803896C8[];
 
@@ -102,13 +102,13 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         GL->unk734 = GL->unkAC6;
         GL->unk72A = GL->unk734;
         if (arg0->unk9C != 0) {
-            func_8022F558(b);
+            battleSetStaminaDeficitPct(b);
             v = a->unk2FD;
             if (v < 0xFF) {
                 a->unk2FD = v + 1;
             }
             if (a->unk2D8 == 0xC || a->unk2D8 == 0x13) {
-                func_80379054(a);
+                battleLowerItemVulnerability(a);
             }
         } else {
             b->unk312 = 0;
@@ -117,14 +117,14 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         }
         if (a->unk2D8 >= 2 && a->unk2D8 < 8 && a->unk2DA == 0) {
             b->unk312 = 0;
-            func_80378B48();
+            battleGrowTechSkillOnUse();
         }
         arg0->unkA0 = GL->unk448->unk0->unk24->unk2C->unk4;
         arg0->unkA4 = GL->unk448->unk0->unk24->unk2C->unk8;
         arg0->unkA8 = GL->unk448->unk0->unk24->unk2C->unkC;
         arg0->unkAC = GL->unk448->unk0->unk24->unk2C->unk12;
         if (a->unk2D8 == 9 && a->unk375 > 0) {
-            func_8037F410();
+            battleKeepComboMenuOpen();
             gobjSetMidProc(arg0, battleMgrWaitTechList);
             return;
         }
@@ -133,14 +133,14 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         return;
     }
     if (a->unk2D8 < 2 || a->unk2D8 == 8 || a->unk2D8 == 9 || a->unk2D8 == 0xA) {
-        ret = (battleMgrExecAction_Ret *)func_8022B66C(arg0);
-        func_8022BBB0(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckStrike(arg0);
+        battleWallHitDamage(arg0);
     } else if (a->unk2D8 == 2 || (a->unk2D8 >= 4 && a->unk2D8 < 8)) {
-        ret = (battleMgrExecAction_Ret *)func_8022BA44(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckTech(arg0);
     } else if (a->unk2D8 == 0xC || a->unk2D8 == 0x13) {
-        ret = (battleMgrExecAction_Ret *)func_8022BB28(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckItem(arg0);
     } else if (a->unk2D8 == 0xF) {
-        ret = (battleMgrExecAction_Ret *)func_8022C1B4(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckDefenseAnswer(arg0);
     }
     if (ret != NULL) {
         arg0->unk9C = (s32)ret;
@@ -148,27 +148,27 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
             ret = (battleMgrExecAction_Ret *)gobjCreateChild(arg0, D_803896C8);
         }
         if (GL->unk1030 != 0 && arg0->unkB3 == 0 && a->unk2D8 < 9) {
-            ret->unk96 = func_80378764(arg0, ret);
+            ret->unk96 = battleLearnOpponentTechnique(arg0, ret);
         }
         if (a->unk2D8 < 9 || a->unk2D8 >= 0xB) {
             arg0->unkB3++;
         }
         if (a->unk2D8 < 0xB || a->unk2D8 == 0xF) {
-            func_8022F680(arg0, a);
-            func_8022F680(arg0, b);
+            battleCheckPartBreaks(arg0, a);
+            battleCheckPartBreaks(arg0, b);
             if (GL->unk1030 == 0) {
                 val = func_8037797C(a);
             } else {
                 func_8037797C(a);
                 if (b->unk9A != 0) {
-                    val = func_80378020();
+                    val = battleGainDefensePartExp();
                 }
             }
             if (val != 0) {
                 ((battleMgrExecAction_Ret2 *)gobjCreateChild(arg0, D_803896A0))->unkAC = val;
             }
-            func_8022F424();
-            func_80378B48();
+            battleCountPartUse();
+            battleGrowTechSkillOnUse();
             for (i = 0; i < 8; i++) {
                 b->unk2E0[i] = 0;
                 a->unk2E0[i] = b->unk2E0[i];

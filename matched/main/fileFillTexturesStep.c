@@ -1,16 +1,16 @@
 #include "common.h"
 #define ZQ(p,l) p##_##l
 #define ZP(p,l) ZQ(p,l)
-#define zA_36 func_80004EE8_ctx36
-#define zA_51 func_80004EE8
+#define zA_36 fileLoadOrSubFile_ctx36
+#define zA_51 fileLoadOrSubFile
 extern u16 gFileSegmentRanges[];
-typedef struct func_80004310_Struct {
+typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
-} func_80004310_Struct;
-extern func_80004310_Struct D_800892B0;
+} fileQueueLoadList_Struct;
+extern fileQueueLoadList_Struct D_800892B0;
 u8 resDecodeSubFile(s32 arg0, u8 *arg1);
-extern u8 *func_80004EE8(s32, u8 *);
+extern u8 *fileLoadOrSubFile(s32, u8 *);
 
 
 typedef struct fileFillTexturesStep_StructEntry {

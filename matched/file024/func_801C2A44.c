@@ -1,6 +1,6 @@
 #include "common.h"
-typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
-extern func_801C2DB8_V D_80164F40;
+typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
+extern titleIntroPartsInit_V D_80164F40;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_8000C3B0(void *);
@@ -75,7 +75,7 @@ extern u8 D_801CC8D8[];
 
 extern void *dobjCreate(s32, void *);
 void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
-    func_801C2DB8_V sp28;
+    titleIntroPartsInit_V sp28;
 
     sp28 = D_80164F40;
     dobjCreate(arg0, &sp28);

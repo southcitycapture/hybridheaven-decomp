@@ -70,11 +70,11 @@ struct battleFighterLookAround_Pair {
     } u;
 };
 extern struct battleFighterLookAround_Pair D_8023C290;
-extern s32 func_8021DEA8();
+extern s32 battleOpponentAttackingNear();
 extern s32 func_801DFE00();
 extern void func_80226710(s32, u16, f32, u8);
 extern void modelPlayVoiceResetExtra();
-extern void func_80371930();
+extern void battleNoticeFlash();
 
 #define ACT ((struct battleFighterLookAround_Actor *)arg0)
 
@@ -129,7 +129,7 @@ void battleFighterLookAround(s32 arg0, s32 arg1) {
         func_80010550(arg1, (s32)sp44);
         sp34 = -t0->unk6 / 20.0;
         sp30 = t0->unk8 / 20.0;
-        if (func_802242D0(arg0) != 0 || func_8021DEA8((struct func_8021DEA8_Actor *)arg0) != 0) {
+        if (func_802242D0(arg0) != 0 || battleOpponentAttackingNear((struct battleOpponentAttackingNear_Actor *)arg0) != 0) {
             if (ACT->unk36 == 0x29 || ACT->unk36 == 0x2B || ACT->unk36 == 0x2C || ACT->unk36 == 0x11B || ACT->unk36 == 0x11C) {
                 sp20 = D_8023C290;
                 a3 = 0;
@@ -145,7 +145,7 @@ void battleFighterLookAround(s32 arg0, s32 arg1) {
             } else {
                 modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
-            func_80371930(arg0, arg1, 1);
+            battleNoticeFlash(arg0, arg1, 1);
             sp2B = 1;
         }
         if (((v1->unk30.w << 3) >> 28) != 3 && D_801BBCCC == arg0 && sp34 * sp34 + sp30 * sp30 > 1.0) {

@@ -791,7 +791,7 @@ typedef struct func_80241A00_G {
     u8 unk1D;
 } func_80241A00_G;
 extern void sndPlay(s32);
-extern void func_8037BB4C(s16, f32, f32, s16);
+extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern u16 D_80249988[];
 
 void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
@@ -825,7 +825,7 @@ void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
     if (t >= 0x24 && t < 0x3D) {
         if (arg0->unk90 - 9.0 <= D_801BBBF0.unkE0->unk2C->unk4 && D_801BBBF0.unkE0->unk2C->unk4 <= arg0->unk90 + 9.0) {
             b = D_80249988[((func_80241A00_G *)&D_801BBBF0)->unk1D];
-            func_8037BB4C(arg0->unk9C == 0 ? 0 : 0x1000, 0.3f, 0.8f, b);
+            playerDamageRequestAngle(arg0->unk9C == 0 ? 0 : 0x1000, 0.3f, 0.8f, b);
         }
     }
     if (t >= 0x3C) {

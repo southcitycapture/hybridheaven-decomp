@@ -29,8 +29,8 @@ typedef struct battleCmdTopMenu_Struct {
 } battleCmdTopMenu_Struct;
 
 extern void dobjArraySetVisible(s32, s32, s32, s32);
-extern void func_8023644C(void *, s32);
-extern void func_802364E8(void *, s32);
+extern void battleCmdBuildItemMenu(void *, s32);
+extern void battleCmdBuildAttackMenu(void *, s32);
 extern u8 D_801BCC20;
 extern void battleCmdItemMenu();
 struct battleCmdTopMenuFadeOut_Arg0;
@@ -49,11 +49,11 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
             func_80020744(0x300);
             arg0->unkA2 = 1;
             arg0->unkA1 = -1;
-            func_8023644C(arg0, arg1);
+            battleCmdBuildItemMenu(arg0, arg1);
         } else if (((p94->unkC & 0x100) || (p94->unk4 & 0x8000)) && (arg0->unkA9 & 1)) {
             func_80020744(0x300);
             arg0->unkA2 = -1;
-            func_802364E8(arg0, arg1);
+            battleCmdBuildAttackMenu(arg0, arg1);
         } else if (p94->unk4 & 0x4000) {
             if ((p98->unk38 >> 0x1F) != 0) {
                 p98->unk44 = 0xA;
@@ -61,16 +61,16 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
                 p98->unk44 = 0x14;
             }
             gobjSetMidProc(arg0, battleCmdTopMenuFadeOut);
-        } else if (func_80234D2C((void *)arg0) != 0) {
+        } else if (battleCmdIsPowerFull((void *)arg0) != 0) {
             dobjPulseColors(((s32 *)D_8024086C)[1], 0, D_801BCC20, 1, 0x1B, 7, 0x1B);
         }
-        func_80234828((void *)arg0, (void *)arg1);
+        battleCmdTopMenuColorEntries((void *)arg0, (void *)arg1);
         dobjArraySetVisible(arg1, 0, 2, 1);
         v = arg0->unkA2;
     }
     if (v == 1) {
         dobjArraySetVisible(arg1, 0, 2, 0);
-        func_80235394((void *)arg0, arg1, 0);
+        battleCmdSlideWindow((void *)arg0, arg1, 0);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = 0;
             arg0->unkAB = 0;
@@ -78,7 +78,7 @@ void battleCmdTopMenu(battleCmdTopMenu_Struct *arg0, s32 arg1) {
         }
     } else if (v == -1) {
         dobjArraySetVisible(arg1, 0, 2, 0);
-        func_80235394((void *)arg0, arg1, 0);
+        battleCmdSlideWindow((void *)arg0, arg1, 0);
         if (arg0->unkA2 == 0) {
             arg0->unkA5 = (arg0->unkA3 - 1) / 2;
             gobjSetMidProc(arg0, battleCmdAttackMenu);

@@ -15,7 +15,7 @@ typedef struct battleCmdDefenseMenuInit_Struct {
     s8 unkA5;
 } battleCmdDefenseMenuInit_Struct;
 
-extern s32 func_80226980(u8);
+extern s32 battleGaugePowerLow(u8);
 extern void battleCmdDefenseMenu();
 
 void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) {
@@ -48,7 +48,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         arg0->unkA4 = 3;
     }
     for (i = 0; i < arg0->unkA4; i++) {
-        if (i == 1 && func_80226980(sp4F) != 0) {
+        if (i == 1 && battleGaugePowerLow(sp4F) != 0) {
             D_802407E0[i] = 1;
         } else {
             D_802407E0[i] = 0;
@@ -64,12 +64,12 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
     }
     sp5A = gobjCollectDobjs(arg0);
     if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0, 2, 4);
     } else {
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0x14, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0x14, 2, 4);
-        func_8023448C((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, -0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0x14, 2, 4);
+        battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0, -0x14, 2, 4);
     }
     a = 0xD;
     b = 0xE;
@@ -84,17 +84,17 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         c = 0xC;
     }
     if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
-        func_802345B0((s32)arg0, arg1, 0xF, -0x46, 0, 2);
-        func_802345B0((s32)arg0, arg1, 0xE, 0x46, 0, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, 0xF, -0x46, 0, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, 0xE, 0x46, 0, 2);
     } else {
-        func_802345B0((s32)arg0, arg1, a, -0x46, 0x14, 2);
-        func_802345B0((s32)arg0, arg1, b, 0x46, 0x14, 2);
-        func_802345B0((s32)arg0, arg1, c, 0, -0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, a, -0x46, 0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, b, 0x46, 0x14, 2);
+        battleCmdCreateLabelSprite((s32)arg0, arg1, c, 0, -0x14, 2);
     }
     D_8024086C = (s32)(arg1 + sp5A);
     D_80240870 = (s32)(arg1 + (arg0->unkA4 + sp5A));
     arg0->unkA2 = 0;
     arg0->unkA5 = 3;
-    func_80235C1C((func_80235C1C_Struct *)arg0);
+    battleCmdHighlightDefense((battleCmdHighlightDefense_Struct *)arg0);
     gobjSetMidProc(arg0, battleCmdDefenseMenu);
 }

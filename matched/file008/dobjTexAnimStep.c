@@ -16,7 +16,7 @@ typedef struct func_8012C784_StructE {
     s32 *unk4;
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
 typedef struct dobjTexAnimSet_Elem {
     s32 unk0;
@@ -132,11 +132,11 @@ block:
                     if ((sp2C & 0x0F000000) == 0x0D000000) {
                         sp2A = t->unk0[1];
                         resFindFile(sp2A, a1, (u8 *)idx, a3);
-                        *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
+                        *state.out = (resFileAddr(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     } else {
                         sp2A = t->unk0[0];
                         resFindFile(sp2A, a1, (u8 *)idx, a3);
-                        *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
+                        *state.out = (resFileAddr(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     }
                 }
             }

@@ -83,13 +83,13 @@ typedef struct battleFighterInit_StructWordFlags {
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern u8 D_80089474[];
-extern void func_80374254(void);
+extern void battleMotionCamClear(void);
 extern void func_801C4A5C(void *, s32);
-extern s32 func_80225410(s32);
+extern s32 battleFighterRumbleReset(s32);
 extern void humanoidSetHandModels(void *, void *, s32);
-extern void func_80226780(void *);
-extern void func_803704DC(void *);
-extern void func_8037573C(void *, void *);
+extern void battleCreatureSoundCreate(void *);
+extern void battleEspSoundCreate(void *);
+extern void battleStatusLightCreate(void *, void *);
 extern void battleFighterStartLookAround(s32, s32);
 #define G ((battleFighterInit_StructDev *)&D_801BBBF0)
 #define B(o) (*(u8 *)(p+(o)))
@@ -128,13 +128,13 @@ void battleFighterInit(battleFighterInit_StructActor *arg0, battleFighterInit_St
     arg0->flags &= ~0x80;
     if (G->phase >= 3) {
         if (data->unk74 == 0) {
-            func_80374254();
+            battleMotionCamClear();
             arg0->state = 0x1F;
             func_801C4A5C(arg0, 0);
-            func_80225410(arg0);
+            battleFighterRumbleReset(arg0);
         } else {
             arg0->state = 0x1E1;
-            if (data->unk74 == 1) func_80225410(arg0);
+            if (data->unk74 == 1) battleFighterRumbleReset(arg0);
         }
         humanoidSetHandModels(arg0, arg1, 0);
         H(0x32E) = 0;
@@ -169,12 +169,12 @@ void battleFighterInit(battleFighterInit_StructActor *arg0, battleFighterInit_St
         if (G->mode != 10 && data->unk74 == 3) {
             if (arg0->id == 0x11B) {
                 D_80226710((s32)arg0, 0x506, 1.0);
-                func_80226780(arg0);
+                battleCreatureSoundCreate(arg0);
             } else if (arg0->id == 0x148) {
-                func_803704DC(arg0);
+                battleEspSoundCreate(arg0);
             }
         }
-        func_8037573C(arg0, arg1);
+        battleStatusLightCreate(arg0, arg1);
         if (G->id == 0x8D) G->selected = 2;
         func_80011198((s32)arg1, data);
         if ((G->selected == 1 && arg0 == G->actor) ||

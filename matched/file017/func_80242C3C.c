@@ -28,24 +28,24 @@ struct func_802441AC_Struct {
     u8 unkF35;
 };
 extern struct func_802441AC_Struct D_801BBBF0;
-typedef struct func_80241C34_StructCam {
+typedef struct obj082CamLine214_StructCam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad1[0x2];
     s16 unk12;
-} func_80241C34_StructCam;
-typedef struct func_80241C34_StructCamOwner {
+} obj082CamLine214_StructCam;
+typedef struct obj082CamLine214_StructCamOwner {
     u8 pad0[0x2C];
-    func_80241C34_StructCam *unk2C;
-} func_80241C34_StructCamOwner;
-#define CAM (((func_80241C34_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
+    obj082CamLine214_StructCam *unk2C;
+} obj082CamLine214_StructCamOwner;
+#define CAM (((obj082CamLine214_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
 extern void gobjSetMidProc(void *, void *);
-struct func_80242D80_SB { u8 pad[8]; f32 f8; };
-struct func_80242D80_SA { u8 pad[0x30]; struct func_80242D80_SB *p30; };
-struct func_80242D80_SC { u8 pad[0x3C]; s16 s3C; u8 pad2[0x56]; f32 f94; };
-void func_80242D80(struct func_80242D80_SC *arg0, struct func_80242D80_SA **arg1);
+struct obj082CamLine34C_SB { u8 pad[8]; f32 f8; };
+struct obj082CamLine34C_SA { u8 pad[0x30]; struct obj082CamLine34C_SB *p30; };
+struct obj082CamLine34C_SC { u8 pad[0x3C]; s16 s3C; u8 pad2[0x56]; f32 f94; };
+void obj082CamLine34C(struct obj082CamLine34C_SC *arg0, struct obj082CamLine34C_SA **arg1);
 extern void func_80243CC0(void *, s32);
 
 
@@ -97,7 +97,7 @@ void func_80242C3C(struct func_80242C3C_StructSelf *arg0, struct func_80242C3C_S
         D_801BBBF0.unkF35 = 0xB9;
         D_801BBBF0.unk29C = 5.0f;
         D_801BBBF0.unk2A0 = 1535.0f;
-        gobjSetMidProc(arg0, func_80242D80);
+        gobjSetMidProc(arg0, obj082CamLine34C);
         var_fv0 = (*arg1)->unk30->unk8;
     }
     CAM->unk8 = var_fv0;

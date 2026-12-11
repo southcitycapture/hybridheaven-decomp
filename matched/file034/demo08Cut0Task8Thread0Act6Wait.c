@@ -17,21 +17,21 @@ case0:
     if (demoTimeElapsed(0xCF8500) == 0) {
         goto ret6;
     }
-    func_8038D28C(0x1B1);
+    demoSoundPlay(0x1B1);
     D_801E9148 = 1;
     goto ret6;
 case1:
     if (demoTimeElapsed(0xE66860) == 0) {
         goto ret6;
     }
-    func_8038D28C(0x1B2);
+    demoSoundPlay(0x1B2);
     D_801E9148 = 2;
     goto ret6;
 case2:
     if (demoTimeElapsed(0xF5AAA0) == 0) {
         goto ret6;
     }
-    func_8038D28C(0x1B3);
+    demoSoundPlay(0x1B3);
     return 7;
 ret6:
     return 6;

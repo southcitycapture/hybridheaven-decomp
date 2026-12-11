@@ -1,12 +1,12 @@
 #include "common.h"
 extern s16 D_80089356;
-typedef struct func_8021B150_Struct {
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 extern u8 D_801BC3D8[];
 extern s8 D_801BCC21;
 extern void joyResetRepeatAll();

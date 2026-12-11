@@ -1,19 +1,19 @@
 #include "common.h"
 extern void (*D_80047E0C[])(void);
 extern void *D_800CBDA4;
-typedef struct func_80021EB8_StructEvent {
+typedef struct sndStartMusic_StructEvent {
     u8 a, b;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructEvent;
-#define event ((func_80021EB8_StructEvent *) entry)
+} sndStartMusic_StructEvent;
+#define event ((sndStartMusic_StructEvent *) entry)
 extern s16 D_800CBAD8[];
-typedef struct func_80021EB8_StructState {
+typedef struct sndStartMusic_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
     s32 value;
-} func_80021EB8_StructState;
-#define state ((func_80021EB8_StructState *) D_800CBAD8)
+} sndStartMusic_StructState;
+#define state ((sndStartMusic_StructState *) D_800CBAD8)
 
 
 

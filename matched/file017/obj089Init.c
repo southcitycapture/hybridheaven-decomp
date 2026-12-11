@@ -41,16 +41,16 @@ typedef struct obj089Init_StructO {
 } obj089Init_StructO;
 
 extern u8 func_80126EAC[];
-extern u8 func_80247530[];
+extern u8 a05S06DemoCamLine14E[];
 extern u8 D_8017AF38[];
 extern s32 func_80126CC0();
 extern void func_801339D0();
 extern f32 func_8001EB64();
 extern f32 func_8001EAD0();
-extern s32 func_80241790(f32, f32, f32, s32, s32, s32, s32, s32);
-struct func_80247978_StructGlobal;
-extern struct func_80247978_StructGlobal *D_8025DDC0;
-extern void func_802479E8(s32 arg0, s32 arg1);
+extern s32 a05DemoCreateChild(f32, f32, f32, s32, s32, s32, s32, s32);
+struct a05S06DemoWaitBattle_StructGlobal;
+extern struct a05S06DemoWaitBattle_StructGlobal *D_8025DDC0;
+extern void a05S06DemoIdle(s32 arg0, s32 arg1);
 
 #define GG (*(obj089Init_StructG *)&D_801BBBF0)
 
@@ -107,11 +107,11 @@ void obj089Init(obj089Init_StructO *arg0, obj089Init_StructP *arg1) {
         GG.unk2A0 = 200.0f;
         arg0->unkA4 = 0.0f;
         arg0->unkA8 = 408.0f;
-        *(s32 *)&D_8025DDC0 = func_80241790(0.0f, -100.0f, 529.0f, 0, 0x120, 0x128, 0x11E, 0x2C);
+        *(s32 *)&D_8025DDC0 = a05DemoCreateChild(0.0f, -100.0f, 529.0f, 0, 0x120, 0x128, 0x11E, 0x2C);
         if (func_80133A24(0x120) == 0) {
-            gobjSetMidProc(arg0, func_80247530);
+            gobjSetMidProc(arg0, a05S06DemoCamLine14E);
             return;
         }
-        gobjSetMidProc(arg0, func_802479E8);
+        gobjSetMidProc(arg0, a05S06DemoIdle);
     }
 }

@@ -32,7 +32,7 @@ s32 demo25Cut0Task0Thread0Act23CameraWait(s32 arg0, s32 arg1)
   demo25Cut0Task0Thread0Act23CameraWait_Node **new_var2;
   if (demoTimeElapsed(0x2E0FFDF) != 0)
   {
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-3.9000001f), (-3.20000005f), 3.9f);
     D_8038BD88((-4.0999999f), 15.3999996f, 45.7f);
     new_var2 = (demo25Cut0Task0Thread0Act23CameraWait_Node **)&D_801DAB14;

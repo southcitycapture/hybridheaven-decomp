@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800268C0(s32, void *);
+extern void alLink(s32, void *);
 
 
 struct alSynNew_StructB {
@@ -103,7 +103,7 @@ void alSynNew(struct alSynNew_StructA *arg0, struct alSynNew_StructB *arg1) {
     s0 = n;
     for (s4 = 0; s4 < arg1->unk4; s4++) {
         e = &((struct alSynNew_StructN *)s0)[s4];
-        func_800268C0((s32)e, &arg0->unk4);
+        alLink((s32)e, &arg0->unk4);
         e->unk8 = 0;
         alLoadNew(e->unk10, arg0->unk24, s7);
         alLoadParam(e->unk10, 1, 0);

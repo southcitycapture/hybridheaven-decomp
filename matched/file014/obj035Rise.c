@@ -6,8 +6,8 @@ extern void func_80010550(s32, void *);
 extern void obj035WaitFlag48();
 
 extern const f64 D_8024AAD0__load_obj035Rise;
-void obj035Rise(struct func_80246478_Obj *arg0, s32 arg1) {
-    struct func_80246478_Child *temp_a1;
+void obj035Rise(struct obj035Motion3_Obj *arg0, s32 arg1) {
+    struct obj035Motion3_Child *temp_a1;
     s16 temp_v0;
 
     temp_a1 = arg0->unk5C;

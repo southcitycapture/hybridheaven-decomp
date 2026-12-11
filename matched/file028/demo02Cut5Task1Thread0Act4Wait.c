@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_80207908;
 extern s32 demoTimeElapsed(u64);
-extern void func_801CCE88(s32, s32, s32, s32);
+extern void demoLightSetColor(s32, s32, s32, s32);
 
 
 extern s32 D_8020790C;
@@ -28,44 +28,44 @@ s32 demo02Cut5Task1Thread0Act4Wait(s32 arg0, s32 arg1)
     }
     switch ((u32)D_80207908) {
     case 0:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 3:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 6:
-        func_801CCE88(0, 0, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 0, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 9:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 0, 0, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 0, 0, 0);
         break;
     case 12:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 15:
-        func_801CCE88(0, 0, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 0, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 18:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 21:
-        func_801CCE88(0, 0, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 0, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     case 24:
-        func_801CCE88(0, 255, 0, 0);
-        func_801CCE88(1, 0, 0, 0);
+        demoLightSetColor(0, 255, 0, 0);
+        demoLightSetColor(1, 0, 0, 0);
         break;
     case 27:
-        func_801CCE88(0, 0, 0, 0);
-        func_801CCE88(1, 229, 76, 0);
+        demoLightSetColor(0, 0, 0, 0);
+        demoLightSetColor(1, 229, 76, 0);
         break;
     default:
         break;

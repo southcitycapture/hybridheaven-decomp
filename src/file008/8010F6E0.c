@@ -349,7 +349,7 @@ void camDanjonSmoothSwitch(void *arg0, s32 arg1) {
 #define D_801BBAEE D_801BBAEE__cam_danjon_main
 #define D_801BBBF0 D_801BBBF0__cam_danjon_main
 #define D_801BBE22 D_801BBE22__cam_danjon_main
-#define func_8001DFFC func_8001DFFC__cam_danjon_main
+#define dbgPrintf dbgPrintf__cam_danjon_main
 #define func_8001EAD0 func_8001EAD0__cam_danjon_main
 #define func_8001EB64 func_8001EB64__cam_danjon_main
 #define func_8001EF38 func_8001EF38__cam_danjon_main
@@ -508,7 +508,7 @@ extern cam_danjon_main_G D_801BBBF0;
 #define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
-extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
+extern void dbgPrintf(u8, s16, s16, u8 *, ...);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -601,7 +601,7 @@ u32 D_801638FC[4] = {
 #undef SQ
 #undef TY
 #undef WRAP
-#undef func_8001DFFC
+#undef dbgPrintf
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
@@ -636,7 +636,7 @@ u32 D_801638FC[4] = {
 #define D_801BBBF0 D_801BBBF0__cam_danjon_main_5bff46c7
 #define D_801BBE22 D_801BBE22__cam_danjon_main_5bff46c7
 #define X X__cam_danjon_main_5bff46c7
-#define func_8001DFFC func_8001DFFC__cam_danjon_main_5bff46c7
+#define dbgPrintf dbgPrintf__cam_danjon_main_5bff46c7
 #define func_8001EAD0 func_8001EAD0__cam_danjon_main_5bff46c7
 #define func_8001EB64 func_8001EB64__cam_danjon_main_5bff46c7
 #define func_8001EF38 func_8001EF38__cam_danjon_main_5bff46c7
@@ -765,7 +765,7 @@ extern cam_danjon_main_G D_801BBBF0;
 #define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
-extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
+extern void dbgPrintf(u8, s16, s16, u8 *, ...);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -1138,7 +1138,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                                 CAM->unk34 = ((((f64) PL->unk8 + 25.0 + 10.0) - (f64) arg0->unk94) * 0.25) + (f64) arg0->unk94;
                             }
                         }
-                        func_8001DFFC(8, 0x14, 0x6E, "HIGH %d LOW %d", (s32) D_80163948, (s32) D_8016394C);
+                        dbgPrintf(8, 0x14, 0x6E, "HIGH %d LOW %d", (s32) D_80163948, (s32) D_8016394C);
                     } else if (D_80163870 == 0) {
                         sp100 = (f64) CAM->unk34 - ((f64) PL->unk8 + 25.0 + (f64) GG->unk320);
                         if ((f64) sp100 > 1.0) {
@@ -1581,7 +1581,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
 #undef D_801BBBF0
 #undef D_801BBE22
 #undef X
-#undef func_8001DFFC
+#undef dbgPrintf
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
@@ -1781,7 +1781,7 @@ const u8 D_80186844[0xBDC] =
 #define SQ(x) ((x) * (x))
 #define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
 #define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
-#define func_8001DFFC func_8001DFFC__cam_danjon_main
+#define dbgPrintf dbgPrintf__cam_danjon_main
 #define func_8001EAD0 func_8001EAD0__cam_danjon_main
 #define func_8001EB64 func_8001EB64__cam_danjon_main
 #define func_8001EF38 func_8001EF38__cam_danjon_main
@@ -2096,7 +2096,7 @@ const u8 D_80186844[0xBDC] =
 #undef D_801BBAEE
 #undef D_801BBBF0
 #undef D_801BBE22
-#undef func_8001DFFC
+#undef dbgPrintf
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38

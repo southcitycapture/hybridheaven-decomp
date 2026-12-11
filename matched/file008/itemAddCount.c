@@ -5,7 +5,7 @@ extern s32 D_8013D4A0(u8, u8);
 extern u8 gItemInventory[];
 
 s32 itemAddCount(u8 arg0, s8 arg1, u8 arg2) {
-    func_8013D4A0_Struct *p;
+    itemGetCount_Struct *p;
 
     if (arg2 == 0) {
         p = D_801BC03C;

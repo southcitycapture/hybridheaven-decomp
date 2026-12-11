@@ -188,3 +188,19 @@ class Names(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ForeignTestRefs(unittest.TestCase):
+    """--apply must be idempotent: test data naming another segment's symbol by a globally renamed address name
+    would be rewritten by every run (test_srcbuild spelled file028's function at 0x801FC490 by its address name, which file010's musicTaskInit row renames)"""
+    def test_flags_other_segments_token(self):
+        rows = [row("func_80001234", "fooBar", 0x80001234)]
+        errs = rename.foreign_test_refs(rows, {"t": "allow = 'file028:func_80001234,file028 func_80001234'"})
+        self.assertEqual(len(errs), 2)
+
+    def test_own_segment_and_placeholders_pass(self):
+        rows = [row("func_80001234", "fooBar", 0x80001234)]
+        self.assertEqual(rename.foreign_test_refs(rows, {"t": "'main func_80001234', 'file028 func_801FFFF0'"}), [])
+
+    def test_tree_fixtures_are_immune(self):
+        self.assertEqual(rename.foreign_test_refs(rename.load()), [])

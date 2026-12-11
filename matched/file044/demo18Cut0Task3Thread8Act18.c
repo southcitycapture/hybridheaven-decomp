@@ -22,9 +22,9 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 typedef struct demo18Cut0Task3Thread8Act17Wait_Leaf {
     u8 pad0[0x4];
     f32 unk4;
@@ -55,12 +55,12 @@ s32 demo18Cut0Task3Thread8Act18(s32 arg0, s32 arg1) {
     f32 scale;
     f32 alpha;
 
-    if (func_801C1088(3, 8, 10) != 0) {
-        func_801C10D8(3, 8);
+    if (demoFrameTimerElapsed(3, 8, 10) != 0) {
+        demoFrameTimerStop(3, 8);
         ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk22 = 0;
         return 0x13;
     }
-    ratio = (f32)(u32)func_801C1134(3, 8) / 10.0f;
+    ratio = (f32)(u32)demoFrameTimerGet(3, 8) / 10.0f;
     scale = 19.0f * ratio + 1.0f;
     alpha = -255.0f * ratio + 255.0f;
     ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk30->unk18 = scale;

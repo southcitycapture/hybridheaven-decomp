@@ -1,8 +1,8 @@
 #include "context.h"
 extern s32 D_801EA990;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
-extern s32 func_801D3620(void);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, s32, s32, f32);
+extern s32 demo02Actor2F148IsBlending(void);
 
 s32 demo20Cut0Task4Thread2Act25(s32 arg0, s32 arg1) {
     s32 state;
@@ -19,14 +19,14 @@ s32 demo20Cut0Task4Thread2Act25(s32 arg0, s32 arg1) {
     }
     return 0x19;
 case0:
-    if (func_801D3630() != 0) {
-        func_801CC4D8(2, 0x03200056, 0, 0, 5.0f);
+    if (demo02Actor2F148IsMotionEnded() != 0) {
+        demoMotionBlend(2, 0x03200056, 0, 0, 5.0f);
         D_801EA990 = 1;
     }
     goto block_9;
 case1:
-    if (func_801D3620() == 0) {
-        func_801CC470(2, 0x03200056, 0, 0x100, 20.0f);
+    if (demo02Actor2F148IsBlending() == 0) {
+        demoMotionSet(2, 0x03200056, 0, 0x100, 20.0f);
         D_801EA990 = 2;
     }
     goto block_9;

@@ -3,11 +3,11 @@ extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012CF8C(void *, s32, s32, s32);
-typedef struct func_802490C4_Struct {
+typedef struct obj114Sound2_Struct {
     u8 pad[0x98];
     u16 unk98;
-} func_802490C4_Struct;
-void func_802490C4(func_802490C4_Struct *arg0);
+} obj114Sound2_Struct;
+void obj114Sound2(obj114Sound2_Struct *arg0);
 typedef struct func_80249A58_StructArg0 {
     u8 pad0[0x90];
     s16 unk90;
@@ -56,7 +56,7 @@ extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern u8 D_80258FE0[];
 extern u8 D_80259098[];
 extern func_80249A58_StructTbl D_8025C728[];
-extern void func_8024A168();
+extern void obj114ChildAEnd2();
 extern f32 D_8025C5E8;
 
 void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg1) {
@@ -174,6 +174,6 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     arg0->unk92 = 0x40;
     D_8025C728[arg0->unk90].unk0 = 2;
     arg0->unk96 = 6;
-    func_802490C4((func_802490C4_Struct *)arg0);
-    gobjSetMidProc(arg0, func_8024A168);
+    obj114Sound2((obj114Sound2_Struct *)arg0);
+    gobjSetMidProc(arg0, obj114ChildAEnd2);
 }

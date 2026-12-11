@@ -7,7 +7,7 @@ struct func_80245244_Child {
 
 
 extern u8 D_801BBFAC[];
-extern void func_80245290();
+extern void obj035CamLine457();
 
 void func_80245244(struct func_80245244_Obj *arg0, s32 arg1) {
     struct func_80245244_Child *child;
@@ -16,6 +16,6 @@ void func_80245244(struct func_80245244_Obj *arg0, s32 arg1) {
     if (D_801BBFAC[0x78] != 2) {
         child->unk78 = 1;
         arg0->unk94 = arg0->unkA4;
-        gobjSetMidProc(arg0, func_80245290);
+        gobjSetMidProc(arg0, obj035CamLine457);
     }
 }

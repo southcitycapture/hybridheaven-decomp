@@ -16,7 +16,7 @@ extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_800295D0(s32 a0);
 
 typedef struct mainSchedGfxThread_Msg {
@@ -67,7 +67,7 @@ loop_1:
     }
     arg0->unk88C = (s32)task;
     func_80026B0C(task->unk10);
-    func_80026C9C(task->unk10);
+    osSpTaskStartGo(task->unk10);
     osRecvMesg(arg0->unkE8, &msg, 1);
     arg0->unk88C = 0;
     osRecvMesg(arg0->unk120, &msg, 1);

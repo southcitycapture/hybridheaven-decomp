@@ -1,11 +1,11 @@
 #include "common.h"
 
-#define D_80172570 D_80172570__func_801FEAE0
-#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0
-#define func_80146088 func_80146088__func_801FEAE0
+#define D_80172570 D_80172570__hudHpPopupDigit
+#define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit
+#define func_80146088 func_80146088__hudHpPopupDigit
 
 
-typedef struct func_801FEAE0_Struct {
+typedef struct hudHpPopupDigit_Struct {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 r2, g2, b2, a2;
@@ -17,32 +17,32 @@ typedef struct func_801FEAE0_Struct {
     s32 unk1C;
     u8 pad20[8];
     s16 unk28, unk2A, unk2C, unk2E, unk30, unk32;
-} func_801FEAE0_Struct;
-typedef struct func_801FEAE0_StructData {
+} hudHpPopupDigit_Struct;
+typedef struct hudHpPopupDigit_StructData {
     u16 *unk0;
     s32 *unk4;
-} func_801FEAE0_StructData;
-typedef struct func_801FEAE0_StructDesc {
+} hudHpPopupDigit_StructData;
+typedef struct hudHpPopupDigit_StructDesc {
     u8 pad[12];
-    func_801FEAE0_Struct *unkC;
-} func_801FEAE0_StructDesc;
-extern func_801FEAE0_StructData *D_80172570;
-extern func_801FEAE0_StructDesc gSpriteDobjDesc;
-extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
+    hudHpPopupDigit_Struct *unkC;
+} hudHpPopupDigit_StructDesc;
+extern hudHpPopupDigit_StructData *D_80172570;
+extern hudHpPopupDigit_StructDesc gSpriteDobjDesc;
+extern s32 func_80146088(void *, hudHpPopupDigit_StructDesc *, s8 *);
 
 #undef D_80172570
 #undef gSpriteDobjDesc
 #undef func_80146088
-#define D_80172570 D_80172570__func_801FEAE0_e9f301c7
-#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0_e9f301c7
-#define func_80146088 func_80146088__func_801FEAE0_e9f301c7
-#define func_801FEAE0_Struct func_801FEAE0_Struct__func_801FEAE0_e9f301c7
-#define func_801FEAE0_StructData func_801FEAE0_StructData__func_801FEAE0_e9f301c7
-#define func_801FEAE0_StructDesc func_801FEAE0_StructDesc__func_801FEAE0_e9f301c7
+#define D_80172570 D_80172570__hudHpPopupDigit_e9f301c7
+#define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit_e9f301c7
+#define func_80146088 func_80146088__hudHpPopupDigit_e9f301c7
+#define hudHpPopupDigit_Struct hudHpPopupDigit_Struct__hudHpPopupDigit_e9f301c7
+#define hudHpPopupDigit_StructData hudHpPopupDigit_StructData__hudHpPopupDigit_e9f301c7
+#define hudHpPopupDigit_StructDesc hudHpPopupDigit_StructDesc__hudHpPopupDigit_e9f301c7
 
 
 
-typedef struct func_801FEAE0_Struct {
+typedef struct hudHpPopupDigit_Struct {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 r2, g2, b2, a2;
@@ -55,20 +55,20 @@ typedef struct func_801FEAE0_Struct {
     u8 pad20[8];
     s16 unk28, unk2A, unk2C, unk2E, unk30, unk32;
     u8 pad34[8];
-} func_801FEAE0_Struct;
-typedef struct func_801FEAE0_StructData {
+} hudHpPopupDigit_Struct;
+typedef struct hudHpPopupDigit_StructData {
     u16 *unk0;
     s32 *unk4;
-} func_801FEAE0_StructData;
-typedef struct func_801FEAE0_StructDesc {
+} hudHpPopupDigit_StructData;
+typedef struct hudHpPopupDigit_StructDesc {
     u8 pad[12];
-    func_801FEAE0_Struct *unkC;
-} func_801FEAE0_StructDesc;
-extern func_801FEAE0_StructData *D_80172570;
-extern func_801FEAE0_StructDesc gSpriteDobjDesc;
-extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
+    hudHpPopupDigit_Struct *unkC;
+} hudHpPopupDigit_StructDesc;
+extern hudHpPopupDigit_StructData *D_80172570;
+extern hudHpPopupDigit_StructDesc gSpriteDobjDesc;
+extern s32 func_80146088(void *, hudHpPopupDigit_StructDesc *, s8 *);
 
-s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
+s32 hudHpPopupDigit(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     void *arg0;
     u8 arg1;
     s16 arg2;
@@ -77,8 +77,8 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     s8 *arg5;
     volatile u8 arg6;
 {
-    func_801FEAE0_Struct sp24;
-    func_801FEAE0_StructData **dataRef = &D_80172570;
+    hudHpPopupDigit_Struct sp24;
+    hudHpPopupDigit_StructData **dataRef = &D_80172570;
 
     sp24.x = arg2;
     sp24.y = arg3;
@@ -123,30 +123,30 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
 #undef D_80172570
 #undef gSpriteDobjDesc
 #undef func_80146088
-#undef func_801FEAE0_Struct
-#undef func_801FEAE0_StructData
-#undef func_801FEAE0_StructDesc
-#define D_80172570 D_80172570__func_801FEAE0
-#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0
-#define func_80146088 func_80146088__func_801FEAE0
+#undef hudHpPopupDigit_Struct
+#undef hudHpPopupDigit_StructData
+#undef hudHpPopupDigit_StructDesc
+#define D_80172570 D_80172570__hudHpPopupDigit
+#define gSpriteDobjDesc gSpriteDobjDesc__hudHpPopupDigit
+#define func_80146088 func_80146088__hudHpPopupDigit
 #undef D_80172570
 #undef gSpriteDobjDesc
 #undef func_80146088
 
-#define gobjCollectDobjs gobjCollectDobjs__func_801FEC58
-#define func_801FEAE0 func_801FEAE0__func_801FEC58
+#define gobjCollectDobjs gobjCollectDobjs__hudHpPopupDigits
+#define hudHpPopupDigit hudHpPopupDigit__hudHpPopupDigits
 
-typedef struct func_801FEC58_Struct {
+typedef struct hudHpPopupDigits_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[0xAB - 0x91];
     u8 unkAB;
-} func_801FEC58_Struct;
+} hudHpPopupDigits_Struct;
 extern s8 gobjCollectDobjs(void *);
-extern s32 func_801FEAE0(void *, u8, s16, s16, s32, s8 *, u8);
+extern s32 hudHpPopupDigit(void *, u8, s16, s16, s32, s8 *, u8);
 
-void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
-    func_801FEC58_Struct *arg0;
+void hudHpPopupDigits(arg0, arg1, arg2, arg3, arg4)
+    hudHpPopupDigits_Struct *arg0;
     s16 arg1;
     s16 arg2;
     s16 arg3;
@@ -159,7 +159,7 @@ void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
     var_t0 = 0;
     arg0->unk90 = 0;
     if (arg1 >= 1000) {
-        func_801FEAE0(arg0, arg1 / 1000, arg2 - 0x24, arg3, 0x20, &sp37, arg4);
+        hudHpPopupDigit(arg0, arg1 / 1000, arg2 - 0x24, arg3, 0x20, &sp37, arg4);
         arg1 -= (arg1 / 1000) * 1000;
         if (arg1 < 0) {
             arg1 = 0;
@@ -168,7 +168,7 @@ void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
         arg0->unk90++;
     }
     if ((arg1 >= 100) || (var_t0 != 0)) {
-        func_801FEAE0(arg0, arg1 / 100, arg2 - 0x18, arg3, 0x20, &sp37, arg4);
+        hudHpPopupDigit(arg0, arg1 / 100, arg2 - 0x18, arg3, 0x20, &sp37, arg4);
         var_t0 = 1;
         arg1 -= (arg1 / 100) * 100;
         if (arg1 < 0) {
@@ -177,27 +177,27 @@ void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
         arg0->unk90++;
     }
     if ((arg1 >= 10) || (var_t0 != 0)) {
-        func_801FEAE0(arg0, arg1 / 10, arg2 - 0xC, arg3, 0x20, &sp37, arg4);
+        hudHpPopupDigit(arg0, arg1 / 10, arg2 - 0xC, arg3, 0x20, &sp37, arg4);
         arg1 -= (arg1 / 10) * 10;
         if (arg1 < 0) {
             arg1 = 0;
         }
         arg0->unk90++;
     }
-    func_801FEAE0(arg0, arg1, arg2, arg3, 0x20, &sp37, arg4);
+    hudHpPopupDigit(arg0, arg1, arg2, arg3, 0x20, &sp37, arg4);
     arg0->unkAB = gobjCollectDobjs(arg0);
     arg0->unk90++;
 }
 #undef gobjCollectDobjs
-#undef func_801FEAE0
+#undef hudHpPopupDigit
 
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_801FEC58();
-#define func_801FEF20 func_801FEF20__decl150
-extern s32 func_801FEF20;
+extern void hudHpPopupDigits();
+#define hudHpPopupFly hudHpPopupFly__decl150
+extern s32 hudHpPopupFly;
 
-typedef struct func_801FEE94_Struct {
+typedef struct hudHpPopupInit_Struct {
     u8 pad0[0x94];
     s16 unk94;
     u8 unk96;
@@ -208,9 +208,9 @@ typedef struct func_801FEE94_Struct {
     s16 unkA6;
     u8 padA8[0xB0 - 0xA8];
     s16 unkB0;
-} func_801FEE94_Struct;
+} hudHpPopupInit_Struct;
 
-void func_801FEE94(func_801FEE94_Struct *arg0, s32 arg1) {
+void hudHpPopupInit(hudHpPopupInit_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk98;
@@ -223,12 +223,12 @@ void func_801FEE94(func_801FEE94_Struct *arg0, s32 arg1) {
             arg0->unkA4 = 0xC8;
             arg0->unkA6 = 0x64;
         }
-        func_801FEC58(arg0, arg0->unk94, arg0->unkA4, arg0->unkA6, arg0->unk97);
+        hudHpPopupDigits(arg0, arg0->unk94, arg0->unkA4, arg0->unkA6, arg0->unk97);
         arg0->unkB0 = -0x14;
-        gobjSetMidProc(arg0, &func_801FEF20);
+        gobjSetMidProc(arg0, &hudHpPopupFly);
     }
 }
-#undef func_801FEF20
+#undef hudHpPopupFly
 
 /* Readonly diagnostics, formerly D_80219230.s. */
 const u8 D_80219230[0x110] =
@@ -247,12 +247,12 @@ const u8 D_80219230[0x110] =
     "gover_main8\n\000\000\000\000"
     "\000\000\000";
 
-#define D_80219340 D_80219340__func_801FEF20
-#define D_80219348 D_80219348__func_801FEF20
-#define gobjDestroy gobjDestroy__func_801FEF20
+#define D_80219340 D_80219340__hudHpPopupFly
+#define D_80219348 D_80219348__hudHpPopupFly
+#define gobjDestroy gobjDestroy__hudHpPopupFly
 
 
-typedef struct func_801FEF20_StructC {
+typedef struct hudHpPopupFly_StructC {
     s16 unk0;
     s16 unk2;
     u8 pad4[0xB - 0x4];
@@ -260,14 +260,14 @@ typedef struct func_801FEF20_StructC {
     u8 padC[0x34 - 0xC];
     f32 unk34;
     f32 unk38;
-} func_801FEF20_StructC;
+} hudHpPopupFly_StructC;
 
-typedef struct func_801FEF20_StructB {
+typedef struct hudHpPopupFly_StructB {
     u8 pad0[0x30];
-    func_801FEF20_StructC *unk30;
-} func_801FEF20_StructB;
+    hudHpPopupFly_StructC *unk30;
+} hudHpPopupFly_StructB;
 
-typedef struct func_801FEF20_Struct {
+typedef struct hudHpPopupFly_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[0x96 - 0x91];
@@ -278,12 +278,12 @@ typedef struct func_801FEF20_Struct {
     s16 unkA6;
     u8 padA8[0xB0 - 0xA8];
     s16 unkB0;
-} func_801FEF20_Struct;
+} hudHpPopupFly_Struct;
 extern void gobjDestroy();
 extern f64 D_80219340;
 extern f64 D_80219348;
 
-void func_801FEF20(func_801FEF20_Struct *arg0, func_801FEF20_StructB **arg1) {
+void hudHpPopupFly(hudHpPopupFly_Struct *arg0, hudHpPopupFly_StructB **arg1) {
     f32 k;
     f32 f;
     s32 m;

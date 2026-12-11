@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801EC9D4;
 extern s32 D_801EC9D8;
-extern void func_801CCE50(s32, s32, s32);
+extern void demoLightSetAmbient(s32, s32, s32);
 
 
 s32 func_801E2E34(void)
@@ -18,7 +18,7 @@ s32 func_801E2E34(void)
     }
     t = (f32)v / 30.0f;
     green = (u32)(215.0f * t + 40.0f) & 0xFF;
-    func_801CCE50((u32)(87.0f * t + 40.0f) & 0xFF,
+    demoLightSetAmbient((u32)(87.0f * t + 40.0f) & 0xFF,
                   green, (u8)green);
     n = (D_801EC9D8 = D_801EC9D8 + 1);
     if (n >= 0x1E) {

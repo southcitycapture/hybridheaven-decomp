@@ -1,7 +1,7 @@
 #include "context.h"
 u8 pakReadDir(u8 arg0, s32 arg1);
 
-extern u8 func_80142350();
+extern u8 pakWriteDir();
 
 s32 pakReadDirByPort(u8 arg0, u8 *arg1) {
     if (arg0 == 1) goto a;

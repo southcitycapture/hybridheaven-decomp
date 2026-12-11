@@ -15,7 +15,7 @@
 #define osSetEventMesg osSetEventMesg__mainSchedCreate
 #define osCreateMesgQueue osCreateMesgQueue__mainSchedCreate
 #define func_800329F0 func_800329F0__mainSchedCreate
-#define func_800346C0 func_800346C0__mainSchedCreate
+#define osCreateViManager osCreateViManager__mainSchedCreate
 #define func_80034C90 func_80034C90__mainSchedCreate
 
 
@@ -25,7 +25,7 @@ extern void func_80029FA0(void *);
 extern void osSetEventMesg(s32, void *, s32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void func_800329F0(void *, s32, u8);
-extern void func_800346C0(s32);
+extern void osCreateViManager(s32);
 extern void func_80034C90(void *);
 extern u8 D_80049990[];
 extern u8 D_8004FBD0[];
@@ -61,7 +61,7 @@ void mainSchedCreate(Sched *arg0, u8 arg1, u8 arg2) {
     osCreateMesgQueue(&arg0->audioQ, arg0->audioMsgs, 8);
     osCreateMesgQueue(&arg0->audioDoneQ, arg0->audioDoneMsgs, 8);
     osCreateMesgQueue(&arg0->unk190, arg0->unk190Msgs, 8);
-    func_800346C0(0xFE);
+    osCreateViManager(0xFE);
     func_80029FA0(D_80049990 + arg1 * 0x50);
     func_800295D0(1);
     func_800329F0(&arg0->interruptQ, 0x29A, arg2);
@@ -93,7 +93,7 @@ void mainSchedCreate(Sched *arg0, u8 arg1, u8 arg2) {
 #undef osSetEventMesg
 #undef osCreateMesgQueue
 #undef func_800329F0
-#undef func_800346C0
+#undef osCreateViManager
 #undef func_80034C90
 
 
@@ -131,31 +131,31 @@ void mainSchedStopThreads(u8 *arg0) {
 #define D_80037358 D_80037358__mainSchedEventThread
 #define mainSchedStopThreads mainSchedStopThreads__mainSchedEventThread
 #define mainSchedBroadcast mainSchedBroadcast__mainSchedEventThread
-#define func_80000F9C func_80000F9C__mainSchedEventThread
-#define func_80000F9C_Struct func_80000F9C_Struct__mainSchedEventThread
-#define func_80000F9C_StructSub func_80000F9C_StructSub__mainSchedEventThread
+#define mainFaultPrintData mainFaultPrintData__mainSchedEventThread
+#define mainFaultPrintData_Struct mainFaultPrintData_Struct__mainSchedEventThread
+#define mainFaultPrintData_StructSub mainFaultPrintData_StructSub__mainSchedEventThread
 #define contPakRumbleStop contPakRumbleStop__mainSchedEventThread
 #define osRecvMesg osRecvMesg__mainSchedEventThread
 #define func_800295D0 func_800295D0__mainSchedEventThread
 #define osAfterPreNMI osAfterPreNMI__mainSchedEventThread
-#define func_80034A70 func_80034A70__mainSchedEventThread
+#define __osGetCurrFaultedThread __osGetCurrFaultedThread__mainSchedEventThread
 #define osViSetYScale osViSetYScale__mainSchedEventThread
 extern u8 D_80037358[];
 void mainSchedStopThreads(u8 *arg0);
 void mainSchedBroadcast(u8 *arg0, void *arg1);
-typedef struct func_80000F9C_StructSub {
+typedef struct mainFaultPrintData_StructSub {
     u8 pad[0xF8];
     s32 unkF8;
     u8 pad2[0x10];
     s32 unk10C;
-} func_80000F9C_StructSub;
-typedef struct func_80000F9C_Struct {
+} mainFaultPrintData_StructSub;
+typedef struct mainFaultPrintData_Struct {
     u8 pad[0x20];
-    func_80000F9C_StructSub sub;
-    u8 pad2[0x120 - 0x20 - sizeof(func_80000F9C_StructSub)];
+    mainFaultPrintData_StructSub sub;
+    u8 pad2[0x120 - 0x20 - sizeof(mainFaultPrintData_StructSub)];
     s32 unk120;
-} func_80000F9C_Struct;
-void func_80000F9C(func_80000F9C_Struct *arg0);
+} mainFaultPrintData_Struct;
+void mainFaultPrintData(mainFaultPrintData_Struct *arg0);
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
 
 
@@ -163,7 +163,7 @@ extern s32 D_80037354;
 extern s32 D_80037350;
 extern s32 contPakRumbleStop(s32);
 extern void osViSetYScale(f32);
-extern func_80000F9C_Struct *func_80034A70(void);
+extern mainFaultPrintData_Struct *__osGetCurrFaultedThread(void);
 extern s32 osAfterPreNMI();
 extern void func_800295D0(u8);
 
@@ -171,7 +171,7 @@ extern void func_800295D0(u8);
 #define DPRINTF(args)
 
 void mainSchedEventThread(u8 *arg0) {
-    func_80000F9C_Struct *task;
+    mainFaultPrintData_Struct *task;
     s32 sp60;
     s32 i;
 
@@ -205,9 +205,9 @@ void mainSchedEventThread(u8 *arg0) {
             mainSchedBroadcast(arg0, arg0 + 2);
             break;
         case 0x29E:
-            task = func_80034A70();
+            task = __osGetCurrFaultedThread();
             if (task != NULL) {
-                func_80000F9C(task);
+                mainFaultPrintData(task);
                 mainSchedBroadcast(arg0, arg0 + 4);
             }
             break;
@@ -220,14 +220,14 @@ void mainSchedEventThread(u8 *arg0) {
 #undef D_80037358
 #undef mainSchedStopThreads
 #undef mainSchedBroadcast
-#undef func_80000F9C
-#undef func_80000F9C_Struct
-#undef func_80000F9C_StructSub
+#undef mainFaultPrintData
+#undef mainFaultPrintData_Struct
+#undef mainFaultPrintData_StructSub
 #undef contPakRumbleStop
 #undef osRecvMesg
 #undef func_800295D0
 #undef osAfterPreNMI
-#undef func_80034A70
+#undef __osGetCurrFaultedThread
 #undef osViSetYScale
 
 
@@ -309,7 +309,7 @@ void mainSchedBroadcast(u8 *arg0, void *arg1) {
 #define D_800374A8 D_800374A8__mainSchedAudioThread
 #define osRecvMesg osRecvMesg__mainSchedAudioThread
 #define func_80026B0C func_80026B0C__mainSchedAudioThread
-#define func_80026C9C func_80026C9C__mainSchedAudioThread
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedAudioThread
 #define func_80029690 func_80029690__mainSchedAudioThread
 #define func_80030FF0 func_80030FF0__mainSchedAudioThread
 #define func_800349E0 func_800349E0__mainSchedAudioThread
@@ -317,7 +317,7 @@ extern u8 D_80037358[];
 extern u8 D_800374A8[];
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_80029690();
 extern s32 func_80030FF0(void *a0);
 extern void func_800349E0();
@@ -333,7 +333,7 @@ typedef struct mainSchedAudioThread_Struct {
 #undef D_800374A8
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80029690
 #undef func_80030FF0
 #undef func_800349E0
@@ -342,7 +342,7 @@ typedef struct mainSchedAudioThread_Struct {
 #define mainSchedAudioThread_Struct mainSchedAudioThread_Struct__mainSchedAudioThread_9aecd73e
 #define osRecvMesg osRecvMesg__mainSchedAudioThread_9aecd73e
 #define func_80026B0C func_80026B0C__mainSchedAudioThread_9aecd73e
-#define func_80026C9C func_80026C9C__mainSchedAudioThread_9aecd73e
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedAudioThread_9aecd73e
 #define func_80029690 func_80029690__mainSchedAudioThread_9aecd73e
 #define func_80030FF0 func_80030FF0__mainSchedAudioThread_9aecd73e
 #define func_800349E0 func_800349E0__mainSchedAudioThread_9aecd73e
@@ -351,7 +351,7 @@ extern u8 D_800374A8[];
 
 extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_80029690();
 extern s32 func_80030FF0(void *a0);
 extern void func_800349E0();
@@ -391,7 +391,7 @@ void mainSchedAudioThread(u8 *arg0) {
         }
         *(void **)(arg0 + 0x890) = sp60;
         func_80026B0C(sp60->unk10);
-        func_80026C9C(sp60->unk10);
+        osSpTaskStartGo(sp60->unk10);
         osRecvMesg(arg0 + 0xE8, &sp64, 1);
         *(s32 *)(arg0 + 0x890) = 0;
         if (*(s32 *)(arg0 + 0x894) != 0) {
@@ -400,7 +400,7 @@ void mainSchedAudioThread(u8 *arg0) {
         if (s1 == 1) {
             u8 *task = s3 + 0x10;
             func_80026B0C(task);
-            func_80026C9C(task);
+            osSpTaskStartGo(task);
         } else if (s1 == 2) {
             func_80026300(arg0 + 0xE8, &sp64, 1);
         }
@@ -414,7 +414,7 @@ void mainSchedAudioThread(u8 *arg0) {
 #undef mainSchedAudioThread_Struct
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80029690
 #undef func_80030FF0
 #undef func_800349E0
@@ -422,7 +422,7 @@ void mainSchedAudioThread(u8 *arg0) {
 #define D_800374A8 D_800374A8__mainSchedAudioThread
 #define osRecvMesg osRecvMesg__mainSchedAudioThread
 #define func_80026B0C func_80026B0C__mainSchedAudioThread
-#define func_80026C9C func_80026C9C__mainSchedAudioThread
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedAudioThread
 #define func_80029690 func_80029690__mainSchedAudioThread
 #define func_80030FF0 func_80030FF0__mainSchedAudioThread
 #define func_800349E0 func_800349E0__mainSchedAudioThread
@@ -430,7 +430,7 @@ void mainSchedAudioThread(u8 *arg0) {
 #undef D_800374A8
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80029690
 #undef func_80030FF0
 #undef func_800349E0
@@ -438,7 +438,7 @@ void mainSchedAudioThread(u8 *arg0) {
 #define D_80037358 D_80037358__mainSchedGfxThread
 #define osRecvMesg osRecvMesg__mainSchedGfxThread
 #define func_80026B0C func_80026B0C__mainSchedGfxThread
-#define func_80026C9C func_80026C9C__mainSchedGfxThread
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedGfxThread
 #define func_80028F20 func_80028F20__mainSchedGfxThread
 #define func_800295D0 func_800295D0__mainSchedGfxThread
 #define func_80035050 func_80035050__mainSchedGfxThread
@@ -447,7 +447,7 @@ extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_800295D0(s32 a0);
 
 typedef struct mainSchedGfxThread_Msg {
@@ -477,7 +477,7 @@ typedef struct mainSchedGfxThread_Obj {
 #undef D_80037358
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80028F20
 #undef func_800295D0
 #undef func_80035050
@@ -490,7 +490,7 @@ typedef struct mainSchedGfxThread_Obj {
 #define mainSchedGfxThread_Obj mainSchedGfxThread_Obj__mainSchedGfxThread_c083146b
 #define osRecvMesg osRecvMesg__mainSchedGfxThread_c083146b
 #define func_80026B0C func_80026B0C__mainSchedGfxThread_c083146b
-#define func_80026C9C func_80026C9C__mainSchedGfxThread_c083146b
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedGfxThread_c083146b
 #define func_80028F20 func_80028F20__mainSchedGfxThread_c083146b
 #define func_800295D0 func_800295D0__mainSchedGfxThread_c083146b
 #define func_80035050 func_80035050__mainSchedGfxThread_c083146b
@@ -510,7 +510,7 @@ extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
 extern void func_80026B0C(void *a0);
-extern void func_80026C9C(void *a0);
+extern void osSpTaskStartGo(void *a0);
 extern void func_800295D0(s32 a0);
 
 typedef struct mainSchedGfxThread_Msg {
@@ -561,7 +561,7 @@ loop_1:
     }
     arg0->unk88C = (s32)task;
     func_80026B0C(task->unk10);
-    func_80026C9C(task->unk10);
+    osSpTaskStartGo(task->unk10);
     osRecvMesg(arg0->unkE8, &msg, 1);
     arg0->unk88C = 0;
     osRecvMesg(arg0->unk120, &msg, 1);
@@ -585,21 +585,21 @@ loop_1:
 #undef mainSchedGfxThread_Obj
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80028F20
 #undef func_800295D0
 #undef func_80035050
 #define D_80037358 D_80037358__mainSchedGfxThread
 #define osRecvMesg osRecvMesg__mainSchedGfxThread
 #define func_80026B0C func_80026B0C__mainSchedGfxThread
-#define func_80026C9C func_80026C9C__mainSchedGfxThread
+#define osSpTaskStartGo osSpTaskStartGo__mainSchedGfxThread
 #define func_80028F20 func_80028F20__mainSchedGfxThread
 #define func_800295D0 func_800295D0__mainSchedGfxThread
 #define func_80035050 func_80035050__mainSchedGfxThread
 #undef D_80037358
 #undef osRecvMesg
 #undef func_80026B0C
-#undef func_80026C9C
+#undef osSpTaskStartGo
 #undef func_80028F20
 #undef func_800295D0
 #undef func_80035050
@@ -752,8 +752,8 @@ void mainUnusedStub(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
-struct func_80001010_Struct;
-void func_80001010(s32 arg0, s32 arg1, struct func_80001010_Struct *arg2);
+struct mainFaultPrintFlags_Struct;
+void mainFaultPrintFlags(s32 arg0, s32 arg1, struct mainFaultPrintFlags_Struct *arg2);
 
 extern u8 D_80037358[];
 extern u8 D_800374A8[];
@@ -762,37 +762,37 @@ extern u8 D_8004B414[];
 extern u8 D_8004B41C[];
 extern u8 D_8004B5B8[];
 
-typedef struct func_80000F9C_StructSub {
+typedef struct mainFaultPrintData_StructSub {
     u8 pad[0xF8];
     s32 unkF8;
     u8 pad2[0x10];
     s32 unk10C;
-} func_80000F9C_StructSub;
+} mainFaultPrintData_StructSub;
 
-typedef struct func_80000F9C_Struct {
+typedef struct mainFaultPrintData_Struct {
     u8 pad[0x20];
-    func_80000F9C_StructSub sub;
-    u8 pad2[0x120 - 0x20 - sizeof(func_80000F9C_StructSub)];
+    mainFaultPrintData_StructSub sub;
+    u8 pad2[0x120 - 0x20 - sizeof(mainFaultPrintData_StructSub)];
     s32 unk120;
-} func_80000F9C_Struct;
+} mainFaultPrintData_Struct;
 
-void func_80000F9C(func_80000F9C_Struct *arg0) {
-    func_80000F9C_StructSub *p;
+void mainFaultPrintData(mainFaultPrintData_Struct *arg0) {
+    mainFaultPrintData_StructSub *p;
 
     p = &arg0->sub;
-    func_80001010(arg0->unk120, (s32)D_8004B414, (struct func_80001010_Struct *)D_80037358);
-    func_80001010(p->unkF8, (s32)D_8004B41C, (struct func_80001010_Struct *)D_800374A8);
-    func_80001010(p->unk10C, (s32)D_8004B5B8, (struct func_80001010_Struct *)D_8003761C);
+    mainFaultPrintFlags(arg0->unk120, (s32)D_8004B414, (struct mainFaultPrintFlags_Struct *)D_80037358);
+    mainFaultPrintFlags(p->unkF8, (s32)D_8004B41C, (struct mainFaultPrintFlags_Struct *)D_800374A8);
+    mainFaultPrintFlags(p->unk10C, (s32)D_8004B5B8, (struct mainFaultPrintFlags_Struct *)D_8003761C);
 }
 
 
-typedef struct func_80001010_Struct {
+typedef struct mainFaultPrintFlags_Struct {
     s32 mask;
     s32 value;
     s32 unused;
-} func_80001010_Struct;
+} mainFaultPrintFlags_Struct;
 
-void func_80001010(s32 arg0, s32 arg1, func_80001010_Struct *arg2) {
+void mainFaultPrintFlags(s32 arg0, s32 arg1, mainFaultPrintFlags_Struct *arg2) {
     s32 mask;
     s32 result;
 

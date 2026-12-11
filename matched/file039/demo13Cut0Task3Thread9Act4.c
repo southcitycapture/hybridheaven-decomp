@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern void func_801C7DB4(void);
+extern void demoScriptSpriteReset(void);
 extern s32 D_801EA65C;
 
 s32 demo13Cut0Task3Thread9Act4(s32 arg0, s32 arg1) {
     D_801EA65C = 0;
-    func_801C7DB4();
+    demoScriptSpriteReset();
     return 5;
 }

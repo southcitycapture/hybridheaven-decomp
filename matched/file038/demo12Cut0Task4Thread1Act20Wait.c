@@ -9,7 +9,7 @@ s32 demo12Cut0Task4Thread1Act20Wait(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk8->unk24->unk2C->unkC = (42.79999923706055f);
         D_801DAB14->unk8->unk8->unk24->unk2C->unk12 = 0xC66;
-        func_801CC470(1, 0x02A80033, 0, 0x100, 6.0f);
+        demoMotionSet(1, 0x02A80033, 0, 0x100, 6.0f);
         return 0x15;
     }
     return 0x14;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#define func_8038D7D4 func_8038D7D4__func_8038D1E0
+#define func_8038D7D4 func_8038D7D4__demoSoundInit
 
 extern s32 demoTaskInit(s32);
 extern s32 func_8038D7D4(s32 arg0, s32 arg1);
@@ -8,7 +8,7 @@ extern s32 D_8038E150;
 extern s32 D_8038DBFC;
 extern s32 D_8038DC00;
 
-void func_8038D1E0(void) {
+void demoSoundInit(void) {
     D_8038E150 = 0;
     func_8038D7D4(D_8038DBFC, D_8038DC00);
     demoTaskInit(8);
@@ -16,19 +16,19 @@ void func_8038D1E0(void) {
 }
 #undef func_8038D7D4
 
-#define func_8038D7E4 func_8038D7E4__func_8038D224
+#define func_8038D7E4 func_8038D7E4__demoSoundRun
 
-extern s32 func_801BF968(void);
-extern s32 func_801BF850(void (**)(), s32, void *);
+extern s32 demoIsRunning(void);
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
 extern s32 func_8038D7E4(void);
 extern u8 D_8038DBF0[];
 extern u8 D_8038E190[];
 
-void func_8038D224(void) {
-    if (func_801BF968() != 0) {
+void demoSoundRun(void) {
+    if (demoIsRunning() != 0) {
         D_8038DBFC = 0;
         D_8038DC00 = 0;
-        func_801BF850(D_8038DBF0, 8, D_8038E190);
+        demoTaskDispatch(D_8038DBF0, 8, D_8038E190);
         func_8038D7E4();
     }
 }
@@ -36,7 +36,7 @@ void func_8038D224(void) {
 
 
 
-s32 func_8038D278(void) {
+s32 demoSoundReady(void) {
     return D_8038E150;
 }
 
@@ -48,7 +48,7 @@ s32 func_8038D284(void) {
 
 extern void sndPlay(s32);
 
-void func_8038D28C(s32 arg0) {
+void demoSoundPlay(s32 arg0) {
     s32 *p = &arg0;
     sndPlay(arg0 & 0xFFFF);
 }
@@ -56,7 +56,7 @@ void func_8038D28C(s32 arg0) {
 
 extern void func_80020BF8(s32);
 
-void func_8038D2B0(s32 arg0) {
+void demoSoundQueue(s32 arg0) {
     s32 *p = &arg0;
     func_80020BF8(arg0 & 0xFFFF);
 }
@@ -65,7 +65,7 @@ void func_8038D2B0(s32 arg0) {
 s32 func_80020DAC(s32);                             /* extern */
 
 
-s32 func_8038D2D4(s32 arg0) {
+s32 demoSoundIsPlaying(s32 arg0) {
     s32 var_v1;
     s32 *value = &arg0;
 
@@ -80,7 +80,7 @@ s32 func_8038D2D4(s32 arg0) {
 
 s32 func_80020D3C();
 
-s32 func_8038D308(s32 arg0) {
+s32 demoSoundQueueBusy(s32 arg0) {
     s32 var_v1;
 
     if (func_80020D3C(0) != 0) {
@@ -99,7 +99,7 @@ const u8 D_8038DD10[0x3C] =
     "\000\000\000\000"
     "\t[SetDemoSound() ... %X]\n\000\000";
 
-struct func_8038D33C_StructB {
+struct demoSoundPlayAt_StructB {
     u8 pad0[0x30];
     f32 x;
     f32 y;
@@ -108,23 +108,23 @@ struct func_8038D33C_StructB {
     f32 u40;
     f32 u44;
 };
-struct func_8038D33C_StructA {
+struct demoSoundPlayAt_StructA {
     u8 pad0[0x2C];
-    struct func_8038D33C_StructB *p;
+    struct demoSoundPlayAt_StructB *p;
 };
-extern struct func_8038D33C_StructA *D_801BBCD8;
+extern struct demoSoundPlayAt_StructA *D_801BBCD8;
 
 extern f32 func_8002FC20(f32);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EAD0(s16, s32);
 extern void func_800207D0(u16, s32, u8);
 
-void func_8038D33C(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
+void demoSoundPlayAt(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
     s32 close_volume;
     u8 volume;
     f32 maximum_volume;
     s16 bearing;
-    struct func_8038D33C_StructB *p;
+    struct demoSoundPlayAt_StructB *p;
     s16 relative_angle;
     s32 a;
     f32 dx, dy, dz, distance, level;
@@ -159,7 +159,7 @@ void func_8038D33C(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
 }
 
 
-struct func_8038D5F4_Struct {
+struct demoSoundMoveStart_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -175,9 +175,9 @@ struct func_8038D5F4_Struct {
     s32 unk30;
 };
 
-extern struct func_8038D5F4_Struct D_8038E158;
+extern struct demoSoundMoveStart_Struct D_8038E158;
 
-void func_8038D5F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+void demoSoundMoveStart(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
     D_8038E158.unk0 = arg0;
     D_8038E158.unk4 = arg1;
     D_8038E158.unk2C = 0;
@@ -193,9 +193,9 @@ void func_8038D5F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     D_8038E158.unk28 = arg10;
 }
 
-#define func_8038D33C func_8038D33C__func_8038D660
-#define func_8038D5F4_Struct func_8038D5F4_Struct__func_8038D660
-struct func_8038D5F4_Struct {
+#define demoSoundPlayAt demoSoundPlayAt__demoSoundMoveUpdate
+#define demoSoundMoveStart_Struct demoSoundMoveStart_Struct__demoSoundMoveUpdate
+struct demoSoundMoveStart_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -211,17 +211,17 @@ struct func_8038D5F4_Struct {
     s32 unk30;
 };
 
-extern void func_8038D33C(f32 a, f32 b, f32 c, u16 d, f32 e, f32 f);
+extern void demoSoundPlayAt(f32 a, f32 b, f32 c, u16 d, f32 e, f32 f);
 
-struct func_8038D660_Interpolation {
+struct demoSoundMoveUpdate_Interpolation {
     f32 x;
     f32 y;
     f32 fraction;
     u16 angle;
 };
 
-s32 func_8038D660(void) {
-    struct func_8038D660_Interpolation interpolation;
+s32 demoSoundMoveUpdate(void) {
+    struct demoSoundMoveUpdate_Interpolation interpolation;
     f32 z;
 
     if ((u32)D_8038E158.unk18 >= (u32)D_8038E158.unk2C) {
@@ -230,10 +230,10 @@ s32 func_8038D660(void) {
         interpolation.y = (D_8038E158.unk10 - D_8038E158.unk4) * interpolation.fraction + D_8038E158.unk4;
         z = (D_8038E158.unk14 - D_8038E158.unk8) * interpolation.fraction + D_8038E158.unk8;
         if (D_8038E158.unk30 == D_8038E158.unk20) {
-            func_8038D33C(interpolation.x, interpolation.y, z, *(u16 *)((u8 *)&D_8038E158 + 0x1E), 1.20000005f, 1.0f);
+            demoSoundPlayAt(interpolation.x, interpolation.y, z, *(u16 *)((u8 *)&D_8038E158 + 0x1E), 1.20000005f, 1.0f);
         } else if (D_8038E158.unk30 == D_8038E158.unk24) {
             interpolation.angle = *(u16 *)((u8 *)&D_8038E158 + 0x1E);
-            func_8038D33C(interpolation.x, interpolation.y, z, interpolation.angle, 1.20000005f, 1.0f);
+            demoSoundPlayAt(interpolation.x, interpolation.y, z, interpolation.angle, 1.20000005f, 1.0f);
         }
         D_8038E158.unk30++;
         if ((u32)D_8038E158.unk28 < (u32)D_8038E158.unk30) {
@@ -244,8 +244,8 @@ s32 func_8038D660(void) {
     }
     return 1;
 }
-#undef func_8038D33C
-#undef func_8038D5F4_Struct
+#undef demoSoundPlayAt
+#undef demoSoundMoveStart_Struct
 
 
 s32 func_8038D7D4(s32 arg0, s32 arg1) {
@@ -258,7 +258,7 @@ s32 func_8038D7E4(void) {
 }
 
 
-void func_8038D7EC(s32 arg0, s32 arg1) {
+void demoSoundState5(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -266,7 +266,7 @@ void func_8038D7EC(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038D7F8(s32 arg0, s32 arg1) {
+void demoSoundState6(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -274,7 +274,7 @@ void func_8038D7F8(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038D804(s32 arg0, s32 arg1) {
+void demoSoundState7(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

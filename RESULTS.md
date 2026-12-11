@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-11: **100.00% of the code** (15938 of 15938 functions, including duplicates).
 
-**27809 model runs, $10070.41 API-equivalent in total** (local and cloud). Of the **15765 functions now in C**, **2711 were matched by AI workers** (≈ $3.715 per function, failures included), **659 were placed by propagation** (a match copied onto identical-shape code), 117 came from decomp-permuter and 12278 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27809 model runs, $10070.41 API-equivalent in total** (local and cloud). Of the **15765 functions now in C**, **486 were matched by AI workers** (≈ $20.721 per function, failures included), **128 were placed by propagation** (a match copied onto identical-shape code), 23 came from decomp-permuter and 15128 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -829,7 +829,6 @@ Progress as of 2026-12-11: **100.00% of the code** (15938 of 15938 functions, in
 | `unify_loop0499` | unify_loop0499 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `blastAstraHonest` | blastAstraHonest | openai/gpt-6.2-astra | 96 | 10 | 10% | $0.00 | – |  |
 | `unify_loop0500` | unify_loop0500 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
-| `blastFableStruct` | blastFableStruct | fable-5-2 | 19 | 11 | 58% | $205.09 | $18.645 |  |
 | `unify_loop0501` | unify_loop0501 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0502` | unify_loop0502 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `blastLand17` | blastLand17 | fable-5-2 | 1 | 1 | 100% | $11.32 | $11.321 |  |
@@ -971,5 +970,6 @@ Progress as of 2026-12-11: **100.00% of the code** (15938 of 15938 functions, in
 | `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 377 | 246 | 65% | $168.45 | $0.685 |  |
 | `blastOpusRepair` | blastOpusRepair | opus-5-5 | 299 | 236 | 79% | $191.94 | $0.813 |  |
 | `blastFableSix` | blastFableSix | fable-5-2 | 29 | 29 | 100% | $85.62 | $2.953 |  |
+| `blastFableStruct` | blastFableStruct | fable-5-2 | 19 | 11 | 58% | $205.09 | $18.645 |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

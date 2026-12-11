@@ -19,7 +19,7 @@ s32 demo02Cut2Task0Thread0Act1CameraWait(s32 arg0, s32 arg1) {
     goto case1;
 
 case0:
-    func_8038D28C(0x92);
+    demoSoundPlay(0x92);
     D_80206D30 = 1;
     goto ret1;
 

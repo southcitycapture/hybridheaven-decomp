@@ -3,7 +3,7 @@
 
 extern s32 D_800892B0;
 
-void func_8001F6D0(void) {
+void gobjPauseInit(void) {
     s32 *p = (s32 *) ((u8 *) &D_800892B0 + 0x429C);
     *p = *p;
 }
@@ -26,7 +26,7 @@ void func_8001F6FC(void) {
 
 extern s32 D_8008D54C;
 
-s32 func_8001F718(void) {
+s32 gobjIsPaused(void) {
 
     return (D_8008D54C & 1) ? 1 : 0;
 }
@@ -62,12 +62,12 @@ void func_8001F75C(struct func_8001F75C_Struct *arg0) {
 }
 
 
-struct func_8001F76C_Struct {
+struct gobjIsPausable_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-s32 func_8001F76C(struct func_8001F76C_Struct *arg0) {
+s32 gobjIsPausable(struct gobjIsPausable_Struct *arg0) {
     s32 result;
 
     if (arg0->unk28 & 1) {
@@ -79,31 +79,31 @@ s32 func_8001F76C(struct func_8001F76C_Struct *arg0) {
 }
 
 
-typedef struct func_8001F790_Arg0 {
+typedef struct gobjSetFlag2_Arg0 {
     u8 pad0[0x28];
     u16 unk28;
-} func_8001F790_Arg0;
-void func_8001F790(func_8001F790_Arg0 *arg0) {
+} gobjSetFlag2_Arg0;
+void gobjSetFlag2(gobjSetFlag2_Arg0 *arg0) {
     arg0->unk28 |= 2;
 }
 
 
-struct func_8001F7A0_Struct {
+struct gobjClearFlag2_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-void func_8001F7A0(struct func_8001F7A0_Struct *arg0) {
+void gobjClearFlag2(struct gobjClearFlag2_Struct *arg0) {
     arg0->unk28 &= 0xFFFD;
 }
 
 
-struct func_8001F7B0_Struct {
+struct gobjTestFlag2_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-s32 func_8001F7B0(struct func_8001F7B0_Struct *arg0) {
+s32 gobjTestFlag2(struct gobjTestFlag2_Struct *arg0) {
     s32 result = 0;
 
     if (arg0->unk28 & 2) {
@@ -116,27 +116,27 @@ end:
 }
 
 
-struct func_8001F7D4_Struct {
+struct gobjSetFlag4_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-void func_8001F7D4(struct func_8001F7D4_Struct *arg0) {
+void gobjSetFlag4(struct gobjSetFlag4_Struct *arg0) {
     arg0->unk28 = arg0->unk28 | 4;
 }
 
 
-void func_8001F7E4(u8 *arg0) {
+void gobjClearFlag4(u8 *arg0) {
     *(u16 *)(arg0 + 0x28) = *(u16 *)(arg0 + 0x28) & 0xFFFB;
 }
 
 
-struct func_8001F7F4_Struct {
+struct gobjTestFlag4_Struct {
     u8 pad[0x28];
     u16 unk28;
 };
 
-s32 func_8001F7F4(struct func_8001F7F4_Struct *arg0) {
+s32 gobjTestFlag4(struct gobjTestFlag4_Struct *arg0) {
     s32 result;
 
     if (arg0->unk28 & 4) {

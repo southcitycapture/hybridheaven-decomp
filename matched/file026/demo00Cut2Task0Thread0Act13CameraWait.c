@@ -28,9 +28,9 @@ c2:
         *(f32 *)(E8044_NODE + 8) = 0.0f;
         *(f32 *)(E8044_NODE + 0xC) = 4.4f;
         *(s16 *)(E8044_NODE + 0x12) = 0x1000;
-        func_801CC470(3, 0x1B8001F, 0, 0, 10.0f);
+        demoMotionSet(3, 0x1B8001F, 0, 0, 10.0f);
         D_801FB394 = 0;
-        func_8038BE98(39.6f);
+        demoCamSetFov(39.6f);
         demoCamSetEye(-191.6f, 6.9f, -18.2f);
         D_8038BD88(-194.3f, 13.9f, -5.3f);
         D_8038C158();

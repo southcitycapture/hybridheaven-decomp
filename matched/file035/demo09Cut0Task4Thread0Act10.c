@@ -1,10 +1,10 @@
 #include "context.h"
 extern s32 D_801E85F4;
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern s32 func_801CE274();
-s32 func_801CE284(void);
-extern void func_801CE3D0(s32 arg0);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending();
+s32 demoActor29MotionDone(void);
+extern void demoActor29TalkAnim(s32 arg0);
 
 s32 demo09Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     s32 state = D_801E85F4;
@@ -18,19 +18,19 @@ s32 demo09Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     return 0xA;
 
 case0:
-    if (func_801CE284() == 0) {
+    if (demoActor29MotionDone() == 0) {
         goto ret10;
     }
-    func_801CE3D0(0);
-    func_801CC4D8(0, 0x03480053, 0, 0, 5.0f);
+    demoActor29TalkAnim(0);
+    demoMotionBlend(0, 0x03480053, 0, 0, 5.0f);
     D_801E85F4 = 1;
     goto ret10;
 
 case1:
-    if (func_801CE274() != 0) {
+    if (demoActor29IsBlending() != 0) {
         goto ret10;
     }
-    func_801CC470(0, 0x03480053, 0, 0x100, 9.0f);
+    demoMotionSet(0, 0x03480053, 0, 0x100, 9.0f);
     return 0xB;
 
 ret10:

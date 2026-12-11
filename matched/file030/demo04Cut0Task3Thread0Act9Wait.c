@@ -21,8 +21,8 @@ s32 demo04Cut0Task3Thread0Act9Wait(s32 arg0, s32 arg1) {
     temp_v0 = ((demo04Cut0Task3Thread0Act9Wait_Struct1 *) D_8038D8D0)->unk0->unk30;
     temp_v0->unk12 = (s16) (temp_v0->unk12 + 0x222);
     if (demoTimeElapsed(0x2625A0) != 0) {
-        func_8038D28C(0x652);
-        func_801C0D04(3, 0);
+        demoSoundPlay(0x652);
+        demoTimerStart(3, 0);
         return 0xA;
     }
     return 9;

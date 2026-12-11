@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801D04F8();
+extern void demoActor57AHideNode19();
 
 #ifndef FN_GET
 #define FN_GET(p, off) (*(u8 **)((u8 *)(p) + (off)))
@@ -19,8 +19,8 @@ s32 demo09Cut0Task4Thread4Act1(s32 arg0, s32 arg1) {
         *(f32 *)(FN_OBJ_BASE + 8) = 0.0f;
         *(f32 *)(FN_OBJ_BASE + 0xC) = -45.0f;
         *(s16 *)(FN_OBJ_BASE + 0x12) = 0;
-        func_801D04F8();
-        func_801CC470(4, 0x03480090, 0, 1, 1.0f);
+        demoActor57AHideNode19();
+        demoMotionSet(4, 0x03480090, 0, 1, 1.0f);
         return 2;
     }
     return 1;

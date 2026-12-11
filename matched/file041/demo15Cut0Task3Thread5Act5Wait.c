@@ -3,8 +3,8 @@ extern u8 D_801E8960[];
 extern u8 D_801E89D0[];
 extern s32 demoTimeElapsed(u64);
 
-extern s32 func_801C7B3C(void);
-extern void func_801C7BE4();
+extern s32 demo15Model1095Create(void);
+extern void demo15Model1095TweenStart();
 extern f32 D_801E8898;
 #define A(o) (*(f32 *)(D_801E8960 + (o)))
 #define B(o) (*(f32 *)(D_801E89D0 + (o)))
@@ -14,8 +14,8 @@ s32 demo15Cut0Task3Thread5Act5Wait(s32 arg0, s32 arg1)
   f32 v;
   if (demoTimeElapsed(0) != 0)
   {
-    func_801C7B3C();
-    func_801C7BE4();
+    demo15Model1095Create();
+    demo15Model1095TweenStart();
     v = 359.0f;
     A(0x10) = v;
     A(0x30) = v;

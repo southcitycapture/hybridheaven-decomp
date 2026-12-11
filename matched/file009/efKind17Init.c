@@ -1,0 +1,72 @@
+#include "common.h"
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 randInt(s32);
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind17Main_StructD {
+    u8 pad0[0x4C];
+    u16 unk4C;
+} efKind17Main_StructD;
+typedef struct efKind17Main_Struct {
+    u8 pad0[0xC];
+    efKind17Main_StructD *unkC;
+    u8 pad10[0x5C];
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    u8 pad78[0x18];
+    u16 unk90;
+    u16 unk92;
+    u8 unk94;
+} efKind17Main_Struct;
+typedef struct efKind17Main_StructB {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[4];
+    s16 unk14;
+} efKind17Main_StructB;
+typedef struct efKind17Main_StructC {
+    u8 pad0[0x30];
+    efKind17Main_StructB *unk30;
+} efKind17Main_StructC;
+void efKind17Main(efKind17Main_Struct *arg0, efKind17Main_StructC **arg1);
+
+
+extern const f64 D_801E35F0;
+
+typedef struct efKind17Init_Struct {
+    u8 pad[0x94];
+    u8 unk94;
+} efKind17Init_Struct;
+
+typedef struct efKind17Init_StructData {
+    u8 pad[4];
+    f32 unk4, unk8, unkC;
+} efKind17Init_StructData;
+
+typedef struct efKind17Init_StructEntry {
+    u8 pad[0x30];
+    efKind17Init_StructData *unk30;
+} efKind17Init_StructEntry;
+
+void efKind17Init(efKind17Init_Struct *arg0, efKind17Init_StructEntry **arg1) {
+    efKind17Init_StructData *data;
+    s8 sp3B;
+    u8 i;
+
+    sp3B = 0;
+    if (efSetupDobjs(arg0, &sp3B) == 0) {
+        i = 0;
+        if ((s32)arg0->unk94 > 0) {
+            do {
+            data = arg1[i]->unk30;
+            data->unk4 += (f64)(randInt(200) - 100) / 500.0;
+            data->unk8 += (f64)(randInt(200) - 100) / 500.0;
+            data->unkC += (f64)(randInt(200) - 100) / 500.0;
+            i++;
+            } while (i < (s32)arg0->unk94);
+        }
+        gobjSetMidProc(arg0, (s32)efKind17Main);
+    }
+}

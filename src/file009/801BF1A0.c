@@ -19,47 +19,47 @@ void func_801BF1B0(u8 arg0) {
 const u8 D_801E2560[0xC] =
     "demo_cam.c\000";
 
-#define B_801E4012 B_801E4012__func_801BF1C0
-#define D_801BBBF0 D_801BBBF0__func_801BF1C0
-#define D_801BBCD8 D_801BBCD8__func_801BF1C0
-#define D_801E0974 D_801E0974__func_801BF1C0
-#define D_801E09B0 D_801E09B0__func_801BF1C0
-#define D_801E09E0 D_801E09E0__func_801BF1C0
-#define D_801E2170 D_801E2170__func_801BF1C0
-#define D_801E21B4 D_801E21B4__func_801BF1C0
-#define D_801E21F8 D_801E21F8__func_801BF1C0
-#define D_801E223C D_801E223C__func_801BF1C0
-#define D_801E2280 D_801E2280__func_801BF1C0
-#define D_801E22C4 D_801E22C4__func_801BF1C0
-#define D_801E2308 D_801E2308__func_801BF1C0
-#define D_801E234C D_801E234C__func_801BF1C0
-#define D_801E2390 D_801E2390__func_801BF1C0
-#define D_801E23D4 D_801E23D4__func_801BF1C0
-#define D_801E2418 D_801E2418__func_801BF1C0
-#define D_801E245C D_801E245C__func_801BF1C0
-#define D_801E24A0 D_801E24A0__func_801BF1C0
-#define D_801E24E4 D_801E24E4__func_801BF1C0
-#define D_801E2528 D_801E2528__func_801BF1C0
-#define D_801E4011 D_801E4011__func_801BF1C0
-#define D_801E4012 D_801E4012__func_801BF1C0
-#define D_801E4013 D_801E4013__func_801BF1C0
-#define D_801E4014 D_801E4014__func_801BF1C0
-#define D_801E4018 D_801E4018__func_801BF1C0
-#define D_801E401C D_801E401C__func_801BF1C0
-#define D_8021AFC8 D_8021AFC8__func_801BF1C0
-#define func_8001EAD0 func_8001EAD0__func_801BF1C0
-#define func_8001EB64 func_8001EB64__func_801BF1C0
-#define func_8002FC20 func_8002FC20__func_801BF1C0
-#define func_801084C4 func_801084C4__func_801BF1C0
-#define func_8011AAF4 func_8011AAF4__func_801BF1C0
-#define camGetEventId camGetEventId__func_801BF1C0
-#define func_80126944 func_80126944__func_801BF1C0
-#define func_801BF1A0 func_801BF1A0__func_801BF1C0
-#define func_801C5A1C func_801C5A1C__func_801BF1C0
+#define B_801E4012 B_801E4012__playerDemoCamMain
+#define D_801BBBF0 D_801BBBF0__playerDemoCamMain
+#define D_801BBCD8 D_801BBCD8__playerDemoCamMain
+#define D_801E0974 D_801E0974__playerDemoCamMain
+#define D_801E09B0 D_801E09B0__playerDemoCamMain
+#define D_801E09E0 D_801E09E0__playerDemoCamMain
+#define D_801E2170 D_801E2170__playerDemoCamMain
+#define D_801E21B4 D_801E21B4__playerDemoCamMain
+#define D_801E21F8 D_801E21F8__playerDemoCamMain
+#define D_801E223C D_801E223C__playerDemoCamMain
+#define D_801E2280 D_801E2280__playerDemoCamMain
+#define D_801E22C4 D_801E22C4__playerDemoCamMain
+#define D_801E2308 D_801E2308__playerDemoCamMain
+#define D_801E234C D_801E234C__playerDemoCamMain
+#define D_801E2390 D_801E2390__playerDemoCamMain
+#define D_801E23D4 D_801E23D4__playerDemoCamMain
+#define D_801E2418 D_801E2418__playerDemoCamMain
+#define D_801E245C D_801E245C__playerDemoCamMain
+#define D_801E24A0 D_801E24A0__playerDemoCamMain
+#define D_801E24E4 D_801E24E4__playerDemoCamMain
+#define D_801E2528 D_801E2528__playerDemoCamMain
+#define D_801E4011 D_801E4011__playerDemoCamMain
+#define D_801E4012 D_801E4012__playerDemoCamMain
+#define D_801E4013 D_801E4013__playerDemoCamMain
+#define D_801E4014 D_801E4014__playerDemoCamMain
+#define D_801E4018 D_801E4018__playerDemoCamMain
+#define D_801E401C D_801E401C__playerDemoCamMain
+#define D_8021AFC8 D_8021AFC8__playerDemoCamMain
+#define func_8001EAD0 func_8001EAD0__playerDemoCamMain
+#define func_8001EB64 func_8001EB64__playerDemoCamMain
+#define func_8002FC20 func_8002FC20__playerDemoCamMain
+#define func_801084C4 func_801084C4__playerDemoCamMain
+#define func_8011AAF4 func_8011AAF4__playerDemoCamMain
+#define camGetEventId camGetEventId__playerDemoCamMain
+#define func_80126944 func_80126944__playerDemoCamMain
+#define func_801BF1A0 func_801BF1A0__playerDemoCamMain
+#define func_801C5A1C func_801C5A1C__playerDemoCamMain
 void func_801BF1A0(s32 arg0);
 
 
-typedef struct func_801BF1C0_Struct2C {
+typedef struct playerDemoCamMain_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -73,23 +73,23 @@ typedef struct func_801BF1C0_Struct2C {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801BF1C0_Struct2C;
+} playerDemoCamMain_Struct2C;
 
-typedef struct func_801BF1C0_StructObj {
+typedef struct playerDemoCamMain_StructObj {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[4];
-    func_801BF1C0_Struct2C *unk2C;
-} func_801BF1C0_StructObj;
+    playerDemoCamMain_Struct2C *unk2C;
+} playerDemoCamMain_StructObj;
 
-typedef struct func_801BF1C0_Struct {
+typedef struct playerDemoCamMain_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0xD6];
-    func_801BF1C0_StructObj *unkDC;
-    func_801BF1C0_StructObj *unkE0;
+    playerDemoCamMain_StructObj *unkDC;
+    playerDemoCamMain_StructObj *unkE0;
     u8 padE4[4];
-    func_801BF1C0_StructObj *unkE8;
+    playerDemoCamMain_StructObj *unkE8;
     u8 padEC[9];
     u8 unkF5;
     u8 padF6[0x264];
@@ -103,18 +103,18 @@ typedef struct func_801BF1C0_Struct {
     u8 unkBA3;
     u8 padBA4[0x34C];
     u16 unkEF0;
-} func_801BF1C0_Struct;
+} playerDemoCamMain_Struct;
 
 
-typedef struct func_801BF1C0_Spl {
+typedef struct playerDemoCamMain_Spl {
     f32 ex, ey, ez;
     f32 tx, ty, tz;
-} func_801BF1C0_Spl;
+} playerDemoCamMain_Spl;
 
-typedef struct func_801BF1C0_SplH {
+typedef struct playerDemoCamMain_SplH {
     u16 unk0;
     u16 unk2;
-} func_801BF1C0_SplH;
+} playerDemoCamMain_SplH;
 
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
@@ -124,11 +124,11 @@ s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f
 s32 camGetEventId(void);
 s32 func_80126944(void);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern func_801BF1C0_Struct D_801BBBF0[];
-extern func_801BF1C0_StructObj *D_801BBCD8;
+extern playerDemoCamMain_Struct D_801BBBF0[];
+extern playerDemoCamMain_StructObj *D_801BBCD8;
 extern Vec3f D_801E0974[];
-extern func_801BF1C0_SplH D_801E09B0[];
-extern func_801BF1C0_Spl D_801E09E0[];
+extern playerDemoCamMain_SplH D_801E09B0[];
+extern playerDemoCamMain_Spl D_801E09E0[];
 extern char D_801E2170[];
 extern char D_801E21B4[];
 extern char D_801E21F8[];
@@ -198,53 +198,53 @@ extern u8 D_8021AFC8;
 #undef func_80126944
 #undef func_801BF1A0
 #undef func_801C5A1C
-#define B_801E4012 B_801E4012__func_801BF1C0_a34c3a16
-#define D_801BBBF0 D_801BBBF0__func_801BF1C0_a34c3a16
-#define D_801BBCD8 D_801BBCD8__func_801BF1C0_a34c3a16
-#define D_801E0974 D_801E0974__func_801BF1C0_a34c3a16
-#define D_801E09B0 D_801E09B0__func_801BF1C0_a34c3a16
-#define D_801E09E0 D_801E09E0__func_801BF1C0_a34c3a16
-#define D_801E2170 D_801E2170__func_801BF1C0_a34c3a16
-#define D_801E21B4 D_801E21B4__func_801BF1C0_a34c3a16
-#define D_801E21F8 D_801E21F8__func_801BF1C0_a34c3a16
-#define D_801E223C D_801E223C__func_801BF1C0_a34c3a16
-#define D_801E2280 D_801E2280__func_801BF1C0_a34c3a16
-#define D_801E22C4 D_801E22C4__func_801BF1C0_a34c3a16
-#define D_801E2308 D_801E2308__func_801BF1C0_a34c3a16
-#define D_801E234C D_801E234C__func_801BF1C0_a34c3a16
-#define D_801E2390 D_801E2390__func_801BF1C0_a34c3a16
-#define D_801E23D4 D_801E23D4__func_801BF1C0_a34c3a16
-#define D_801E2418 D_801E2418__func_801BF1C0_a34c3a16
-#define D_801E245C D_801E245C__func_801BF1C0_a34c3a16
-#define D_801E24A0 D_801E24A0__func_801BF1C0_a34c3a16
-#define D_801E24E4 D_801E24E4__func_801BF1C0_a34c3a16
-#define D_801E2528 D_801E2528__func_801BF1C0_a34c3a16
-#define D_801E4011 D_801E4011__func_801BF1C0_a34c3a16
-#define D_801E4012 D_801E4012__func_801BF1C0_a34c3a16
-#define D_801E4013 D_801E4013__func_801BF1C0_a34c3a16
-#define D_801E4014 D_801E4014__func_801BF1C0_a34c3a16
-#define D_801E4018 D_801E4018__func_801BF1C0_a34c3a16
-#define D_801E401C D_801E401C__func_801BF1C0_a34c3a16
-#define D_8021AFC8 D_8021AFC8__func_801BF1C0_a34c3a16
-#define func_8001EAD0 func_8001EAD0__func_801BF1C0_a34c3a16
-#define func_8001EB64 func_8001EB64__func_801BF1C0_a34c3a16
-#define func_8002FC20 func_8002FC20__func_801BF1C0_a34c3a16
-#define func_801084C4 func_801084C4__func_801BF1C0_a34c3a16
-#define func_8011AAF4 func_8011AAF4__func_801BF1C0_a34c3a16
-#define camGetEventId camGetEventId__func_801BF1C0_a34c3a16
-#define func_80126944 func_80126944__func_801BF1C0_a34c3a16
-#define func_801BF1A0 func_801BF1A0__func_801BF1C0_a34c3a16
-#define func_801BF1C0_Spl func_801BF1C0_Spl__func_801BF1C0_a34c3a16
-#define func_801BF1C0_SplH func_801BF1C0_SplH__func_801BF1C0_a34c3a16
-#define func_801BF1C0_Struct func_801BF1C0_Struct__func_801BF1C0_a34c3a16
-#define func_801BF1C0_Struct2C func_801BF1C0_Struct2C__func_801BF1C0_a34c3a16
-#define func_801BF1C0_StructObj func_801BF1C0_StructObj__func_801BF1C0_a34c3a16
-#define func_801C5A1C func_801C5A1C__func_801BF1C0_a34c3a16
+#define B_801E4012 B_801E4012__playerDemoCamMain_a34c3a16
+#define D_801BBBF0 D_801BBBF0__playerDemoCamMain_a34c3a16
+#define D_801BBCD8 D_801BBCD8__playerDemoCamMain_a34c3a16
+#define D_801E0974 D_801E0974__playerDemoCamMain_a34c3a16
+#define D_801E09B0 D_801E09B0__playerDemoCamMain_a34c3a16
+#define D_801E09E0 D_801E09E0__playerDemoCamMain_a34c3a16
+#define D_801E2170 D_801E2170__playerDemoCamMain_a34c3a16
+#define D_801E21B4 D_801E21B4__playerDemoCamMain_a34c3a16
+#define D_801E21F8 D_801E21F8__playerDemoCamMain_a34c3a16
+#define D_801E223C D_801E223C__playerDemoCamMain_a34c3a16
+#define D_801E2280 D_801E2280__playerDemoCamMain_a34c3a16
+#define D_801E22C4 D_801E22C4__playerDemoCamMain_a34c3a16
+#define D_801E2308 D_801E2308__playerDemoCamMain_a34c3a16
+#define D_801E234C D_801E234C__playerDemoCamMain_a34c3a16
+#define D_801E2390 D_801E2390__playerDemoCamMain_a34c3a16
+#define D_801E23D4 D_801E23D4__playerDemoCamMain_a34c3a16
+#define D_801E2418 D_801E2418__playerDemoCamMain_a34c3a16
+#define D_801E245C D_801E245C__playerDemoCamMain_a34c3a16
+#define D_801E24A0 D_801E24A0__playerDemoCamMain_a34c3a16
+#define D_801E24E4 D_801E24E4__playerDemoCamMain_a34c3a16
+#define D_801E2528 D_801E2528__playerDemoCamMain_a34c3a16
+#define D_801E4011 D_801E4011__playerDemoCamMain_a34c3a16
+#define D_801E4012 D_801E4012__playerDemoCamMain_a34c3a16
+#define D_801E4013 D_801E4013__playerDemoCamMain_a34c3a16
+#define D_801E4014 D_801E4014__playerDemoCamMain_a34c3a16
+#define D_801E4018 D_801E4018__playerDemoCamMain_a34c3a16
+#define D_801E401C D_801E401C__playerDemoCamMain_a34c3a16
+#define D_8021AFC8 D_8021AFC8__playerDemoCamMain_a34c3a16
+#define func_8001EAD0 func_8001EAD0__playerDemoCamMain_a34c3a16
+#define func_8001EB64 func_8001EB64__playerDemoCamMain_a34c3a16
+#define func_8002FC20 func_8002FC20__playerDemoCamMain_a34c3a16
+#define func_801084C4 func_801084C4__playerDemoCamMain_a34c3a16
+#define func_8011AAF4 func_8011AAF4__playerDemoCamMain_a34c3a16
+#define camGetEventId camGetEventId__playerDemoCamMain_a34c3a16
+#define func_80126944 func_80126944__playerDemoCamMain_a34c3a16
+#define func_801BF1A0 func_801BF1A0__playerDemoCamMain_a34c3a16
+#define playerDemoCamMain_Spl playerDemoCamMain_Spl__playerDemoCamMain_a34c3a16
+#define playerDemoCamMain_SplH playerDemoCamMain_SplH__playerDemoCamMain_a34c3a16
+#define playerDemoCamMain_Struct playerDemoCamMain_Struct__playerDemoCamMain_a34c3a16
+#define playerDemoCamMain_Struct2C playerDemoCamMain_Struct2C__playerDemoCamMain_a34c3a16
+#define playerDemoCamMain_StructObj playerDemoCamMain_StructObj__playerDemoCamMain_a34c3a16
+#define func_801C5A1C func_801C5A1C__playerDemoCamMain_a34c3a16
 
 void func_801BF1A0(s32 arg0);
 
 
-typedef struct func_801BF1C0_Struct2C {
+typedef struct playerDemoCamMain_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -258,23 +258,23 @@ typedef struct func_801BF1C0_Struct2C {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801BF1C0_Struct2C;
+} playerDemoCamMain_Struct2C;
 
-typedef struct func_801BF1C0_StructObj {
+typedef struct playerDemoCamMain_StructObj {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[4];
-    func_801BF1C0_Struct2C *unk2C;
-} func_801BF1C0_StructObj;
+    playerDemoCamMain_Struct2C *unk2C;
+} playerDemoCamMain_StructObj;
 
-typedef struct func_801BF1C0_Struct {
+typedef struct playerDemoCamMain_Struct {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[0xD6];
-    func_801BF1C0_StructObj *unkDC;
-    func_801BF1C0_StructObj *unkE0;
+    playerDemoCamMain_StructObj *unkDC;
+    playerDemoCamMain_StructObj *unkE0;
     u8 padE4[4];
-    func_801BF1C0_StructObj *unkE8;
+    playerDemoCamMain_StructObj *unkE8;
     u8 padEC[9];
     u8 unkF5;
     u8 padF6[0x264];
@@ -288,18 +288,18 @@ typedef struct func_801BF1C0_Struct {
     u8 unkBA3;
     u8 padBA4[0x34C];
     u16 unkEF0;
-} func_801BF1C0_Struct;
+} playerDemoCamMain_Struct;
 
 
-typedef struct func_801BF1C0_Spl {
+typedef struct playerDemoCamMain_Spl {
     f32 ex, ey, ez;
     f32 tx, ty, tz;
-} func_801BF1C0_Spl;
+} playerDemoCamMain_Spl;
 
-typedef struct func_801BF1C0_SplH {
+typedef struct playerDemoCamMain_SplH {
     u16 unk0;
     u16 unk2;
-} func_801BF1C0_SplH;
+} playerDemoCamMain_SplH;
 
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
@@ -309,11 +309,11 @@ s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f
 s32 camGetEventId(void);
 s32 func_80126944(void);
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern func_801BF1C0_Struct D_801BBBF0[];
-extern func_801BF1C0_StructObj *D_801BBCD8;
+extern playerDemoCamMain_Struct D_801BBBF0[];
+extern playerDemoCamMain_StructObj *D_801BBCD8;
 extern Vec3f D_801E0974[];
-extern func_801BF1C0_SplH D_801E09B0[];
-extern func_801BF1C0_Spl D_801E09E0[];
+extern playerDemoCamMain_SplH D_801E09B0[];
+extern playerDemoCamMain_Spl D_801E09E0[];
 extern char D_801E2170[];
 extern char D_801E21B4[];
 extern char D_801E21F8[];
@@ -342,7 +342,7 @@ extern u8 D_8021AFC8;
 #define CM (D_801BBBF0->unkE8->unk2C)
 #define DPRINT(args)
 
-void func_801BF1C0(void *arg0, s32 arg1) {
+void playerDemoCamMain(void *arg0, s32 arg1) {
     s16 ang;
     f32 side;
     f32 z;
@@ -353,8 +353,8 @@ void func_801BF1C0(void *arg0, s32 arg1) {
     f32 tx;
     f32 ty;
     f32 tz;
-    func_801BF1C0_Struct2C *cam;
-    func_801BF1C0_Struct2C *pl;
+    playerDemoCamMain_Struct2C *cam;
+    playerDemoCamMain_Struct2C *pl;
     f32 d;
     f32 dx, dy, dz;
     f32 dx2, dy2, dz2;
@@ -835,51 +835,51 @@ void func_801BF1C0(void *arg0, s32 arg1) {
 #undef camGetEventId
 #undef func_80126944
 #undef func_801BF1A0
-#undef func_801BF1C0_Spl
-#undef func_801BF1C0_SplH
-#undef func_801BF1C0_Struct
-#undef func_801BF1C0_Struct2C
-#undef func_801BF1C0_StructObj
+#undef playerDemoCamMain_Spl
+#undef playerDemoCamMain_SplH
+#undef playerDemoCamMain_Struct
+#undef playerDemoCamMain_Struct2C
+#undef playerDemoCamMain_StructObj
 #undef func_801C5A1C
-#define B_801E4012 B_801E4012__func_801BF1C0
+#define B_801E4012 B_801E4012__playerDemoCamMain
 #define CM (D_801BBBF0->unkE8->unk2C)
-#define D_801BBBF0 D_801BBBF0__func_801BF1C0
-#define D_801BBCD8 D_801BBCD8__func_801BF1C0
-#define D_801E0974 D_801E0974__func_801BF1C0
-#define D_801E09B0 D_801E09B0__func_801BF1C0
-#define D_801E09E0 D_801E09E0__func_801BF1C0
-#define D_801E2170 D_801E2170__func_801BF1C0
-#define D_801E21B4 D_801E21B4__func_801BF1C0
-#define D_801E21F8 D_801E21F8__func_801BF1C0
-#define D_801E223C D_801E223C__func_801BF1C0
-#define D_801E2280 D_801E2280__func_801BF1C0
-#define D_801E22C4 D_801E22C4__func_801BF1C0
-#define D_801E2308 D_801E2308__func_801BF1C0
-#define D_801E234C D_801E234C__func_801BF1C0
-#define D_801E2390 D_801E2390__func_801BF1C0
-#define D_801E23D4 D_801E23D4__func_801BF1C0
-#define D_801E2418 D_801E2418__func_801BF1C0
-#define D_801E245C D_801E245C__func_801BF1C0
-#define D_801E24A0 D_801E24A0__func_801BF1C0
-#define D_801E24E4 D_801E24E4__func_801BF1C0
-#define D_801E2528 D_801E2528__func_801BF1C0
-#define D_801E4011 D_801E4011__func_801BF1C0
-#define D_801E4012 D_801E4012__func_801BF1C0
-#define D_801E4013 D_801E4013__func_801BF1C0
-#define D_801E4014 D_801E4014__func_801BF1C0
-#define D_801E4018 D_801E4018__func_801BF1C0
-#define D_801E401C D_801E401C__func_801BF1C0
-#define D_8021AFC8 D_8021AFC8__func_801BF1C0
+#define D_801BBBF0 D_801BBBF0__playerDemoCamMain
+#define D_801BBCD8 D_801BBCD8__playerDemoCamMain
+#define D_801E0974 D_801E0974__playerDemoCamMain
+#define D_801E09B0 D_801E09B0__playerDemoCamMain
+#define D_801E09E0 D_801E09E0__playerDemoCamMain
+#define D_801E2170 D_801E2170__playerDemoCamMain
+#define D_801E21B4 D_801E21B4__playerDemoCamMain
+#define D_801E21F8 D_801E21F8__playerDemoCamMain
+#define D_801E223C D_801E223C__playerDemoCamMain
+#define D_801E2280 D_801E2280__playerDemoCamMain
+#define D_801E22C4 D_801E22C4__playerDemoCamMain
+#define D_801E2308 D_801E2308__playerDemoCamMain
+#define D_801E234C D_801E234C__playerDemoCamMain
+#define D_801E2390 D_801E2390__playerDemoCamMain
+#define D_801E23D4 D_801E23D4__playerDemoCamMain
+#define D_801E2418 D_801E2418__playerDemoCamMain
+#define D_801E245C D_801E245C__playerDemoCamMain
+#define D_801E24A0 D_801E24A0__playerDemoCamMain
+#define D_801E24E4 D_801E24E4__playerDemoCamMain
+#define D_801E2528 D_801E2528__playerDemoCamMain
+#define D_801E4011 D_801E4011__playerDemoCamMain
+#define D_801E4012 D_801E4012__playerDemoCamMain
+#define D_801E4013 D_801E4013__playerDemoCamMain
+#define D_801E4014 D_801E4014__playerDemoCamMain
+#define D_801E4018 D_801E4018__playerDemoCamMain
+#define D_801E401C D_801E401C__playerDemoCamMain
+#define D_8021AFC8 D_8021AFC8__playerDemoCamMain
 #define PL (D_801BBBF0->unkE0->unk2C)
-#define func_8001EAD0 func_8001EAD0__func_801BF1C0
-#define func_8001EB64 func_8001EB64__func_801BF1C0
-#define func_8002FC20 func_8002FC20__func_801BF1C0
-#define func_801084C4 func_801084C4__func_801BF1C0
-#define func_8011AAF4 func_8011AAF4__func_801BF1C0
-#define camGetEventId camGetEventId__func_801BF1C0
-#define func_80126944 func_80126944__func_801BF1C0
-#define func_801BF1A0 func_801BF1A0__func_801BF1C0
-#define func_801C5A1C func_801C5A1C__func_801BF1C0
+#define func_8001EAD0 func_8001EAD0__playerDemoCamMain
+#define func_8001EB64 func_8001EB64__playerDemoCamMain
+#define func_8002FC20 func_8002FC20__playerDemoCamMain
+#define func_801084C4 func_801084C4__playerDemoCamMain
+#define func_8011AAF4 func_8011AAF4__playerDemoCamMain
+#define camGetEventId camGetEventId__playerDemoCamMain
+#define func_80126944 func_80126944__playerDemoCamMain
+#define func_801BF1A0 func_801BF1A0__playerDemoCamMain
+#define func_801C5A1C func_801C5A1C__playerDemoCamMain
 #undef PL
 #undef CM
 #undef B_801E4012

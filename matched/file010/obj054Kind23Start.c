@@ -11,7 +11,7 @@ extern u8 D_801BBBF0[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
 typedef struct obj054Kind23Start_StructInner {
@@ -84,5 +84,5 @@ void obj054Kind23Start(obj054Kind23Start_StructArg0 *arg0, obj054Kind23Start_Str
     arg0->unk92 = 0;
     x = arg0->unk94;
     y = arg0->unk98;
-    func_801FC830(x, y, arg0->unk9C, 400.0f, 0x316);
+    sndPlayAtRange(x, y, arg0->unk9C, 400.0f, 0x316);
 }

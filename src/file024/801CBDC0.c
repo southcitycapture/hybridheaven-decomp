@@ -133,56 +133,56 @@ c4:
 #define ST (*(u8 *)&D_801CFE02)
 #define TMR (*(u16 *)&D_801CFE00)
 
-#define func_801CC2CC func_801CC2CC__obj182Main
-struct func_801CC2CC_Struct2 {
+#define obj182Start obj182Start__obj182Main
+struct obj182Start_Struct2 {
     u8 pad[0x78];
     s16 unk78;
 };
-struct func_801CC2CC_Struct1 {
+struct obj182Start_Struct1 {
     u8 pad[0x5C];
-    struct func_801CC2CC_Struct2 *unk5C;
+    struct obj182Start_Struct2 *unk5C;
 };
-void func_801CC2CC(struct func_801CC2CC_Struct1 *arg0, s32 arg1);
+void obj182Start(struct obj182Start_Struct1 *arg0, s32 arg1);
 
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 
 void obj182Main(void *arg0, s32 arg1) {
-    func_8013B570(arg0, 0x50, 2, 3, func_801CC2CC);
+    func_8013B570(arg0, 0x50, 2, 3, obj182Start);
 }
-#undef func_801CC2CC
+#undef obj182Start
 
-#define func_801CC344 func_801CC344__func_801CC2CC
+#define obj182Motion2 obj182Motion2__obj182Start
 
-struct func_801CC2CC_Struct3 {
+struct obj182Start_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
 
-extern void func_8013A28C(s32, struct func_801CC2CC_Struct3);
+extern void func_8013A28C(s32, struct obj182Start_Struct3);
 extern s32 func_80010550();
-extern struct func_801CC2CC_Struct3 D_801CE688;
-extern void func_801CC344();
+extern struct obj182Start_Struct3 D_801CE688;
+extern void obj182Motion2();
 
-void func_801CC2CC(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_v0;
+void obj182Start(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_v0;
 
     temp_v0 = arg0->unk5C;
     temp_v0->unk78 = 1;
     func_8013A28C(arg1, D_801CE688);
     func_80010550(arg1, temp_v0);
-    gobjSetMidProc((s32)arg0, (void *)func_801CC344);
+    gobjSetMidProc((s32)arg0, (void *)obj182Motion2);
 }
-#undef func_801CC344
+#undef obj182Motion2
 
-#define func_801CC3DC func_801CC3DC__func_801CC344
+#define obj182Motion3 obj182Motion3__obj182Motion2
 
 extern void func_80127014();
-extern void func_801CC3DC();
-extern struct func_801CC2CC_Struct3 D_801CE6AC;
+extern void obj182Motion3();
+extern struct obj182Start_Struct3 D_801CE6AC;
 
-void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion2(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
@@ -192,20 +192,20 @@ void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     }
     if (sp1A != 0) {
         func_8013A28C(arg1, D_801CE6AC);
-        gobjSetMidProc((s32) arg0, func_801CC3DC);
+        gobjSetMidProc((s32) arg0, obj182Motion3);
     }
 }
-#undef func_801CC3DC
+#undef obj182Motion3
 
-#define func_801CC484 func_801CC484__func_801CC3DC
+#define obj182Hop obj182Hop__obj182Motion3
 extern f32 D_801CFE04;
 
-extern struct func_801CC2CC_Struct3 D_801CE6B8;
-struct func_801CC484_Struct1;
-void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 volatile arg1);
+extern struct obj182Start_Struct3 D_801CE6B8;
+struct obj182Hop_Struct1;
+void obj182Hop(struct obj182Hop_Struct1 *arg0, s32 volatile arg1);
 
-void func_801CC3DC(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion3(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
@@ -216,76 +216,76 @@ void func_801CC3DC(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     if (sp1A != 0) {
         func_8013A28C(arg1, D_801CE6B8);
         D_801CFE04 = 3.0f;
-        gobjSetMidProc((s32) arg0, func_801CC484);
+        gobjSetMidProc((s32) arg0, obj182Hop);
     }
 }
-#undef func_801CC484
+#undef obj182Hop
 
-#define func_801CC574 func_801CC574__func_801CC484
-void func_801CC574(struct func_801CC2CC_Struct1 *arg0, s32 arg1);
+#define obj182Motion5 obj182Motion5__obj182Hop
+void obj182Motion5(struct obj182Start_Struct1 *arg0, s32 arg1);
 
-struct func_801CC484_Struct3 {
+struct obj182Hop_Struct3 {
     u8 pad[8];
     f32 unk8;
 };
-struct func_801CC484_Struct2 {
+struct obj182Hop_Struct2 {
     u8 pad[0x2C];
-    struct func_801CC484_Struct3 *unk2C;
+    struct obj182Hop_Struct3 *unk2C;
 };
-struct func_801CC484_Struct1 {
+struct obj182Hop_Struct1 {
     u8 pad[0x24];
-    struct func_801CC484_Struct2 *unk24;
+    struct obj182Hop_Struct2 *unk24;
     u8 pad2[0x5C - 0x28];
     void *unk5C;
 };
 
-extern struct func_801CC2CC_Struct3 D_801CE6C4;
+extern struct obj182Start_Struct3 D_801CE6C4;
 extern f64 D_801CFCE8;
 
-#undef func_801CC574
-#define D_801CE6C4 D_801CE6C4__func_801CC484_f871d1cc
-#define func_8013A28C func_8013A28C__func_801CC484_f871d1cc
-#define func_801CC2CC_Struct1 func_801CC2CC_Struct1__func_801CC484_f871d1cc
-#define func_801CC2CC_Struct2 func_801CC2CC_Struct2__func_801CC484_f871d1cc
-#define func_801CC2CC_Struct3 func_801CC2CC_Struct3__func_801CC484_f871d1cc
-#define func_801CC484_Struct1 func_801CC484_Struct1__func_801CC484_f871d1cc
-#define func_801CC484_Struct2 func_801CC484_Struct2__func_801CC484_f871d1cc
-#define func_801CC484_Struct3 func_801CC484_Struct3__func_801CC484_f871d1cc
-#define func_801CC574 func_801CC574__func_801CC484_f871d1cc
-struct func_801CC2CC_Struct2 {
+#undef obj182Motion5
+#define D_801CE6C4 D_801CE6C4__obj182Hop_f871d1cc
+#define func_8013A28C func_8013A28C__obj182Hop_f871d1cc
+#define obj182Start_Struct1 obj182Start_Struct1__obj182Hop_f871d1cc
+#define obj182Start_Struct2 obj182Start_Struct2__obj182Hop_f871d1cc
+#define obj182Start_Struct3 obj182Start_Struct3__obj182Hop_f871d1cc
+#define obj182Hop_Struct1 obj182Hop_Struct1__obj182Hop_f871d1cc
+#define obj182Hop_Struct2 obj182Hop_Struct2__obj182Hop_f871d1cc
+#define obj182Hop_Struct3 obj182Hop_Struct3__obj182Hop_f871d1cc
+#define obj182Motion5 obj182Motion5__obj182Hop_f871d1cc
+struct obj182Start_Struct2 {
     u8 pad[0x78];
     s16 unk78;
 };
-struct func_801CC2CC_Struct1 {
+struct obj182Start_Struct1 {
     u8 pad[0x5C];
-    struct func_801CC2CC_Struct2 *unk5C;
+    struct obj182Start_Struct2 *unk5C;
 };
-struct func_801CC2CC_Struct3 {
+struct obj182Start_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-void func_801CC574(struct func_801CC2CC_Struct1 *arg0, s32 arg1);
+void obj182Motion5(struct obj182Start_Struct1 *arg0, s32 arg1);
 
-struct func_801CC484_Struct3 {
+struct obj182Hop_Struct3 {
     u8 pad[8];
     f32 unk8;
 };
-struct func_801CC484_Struct2 {
+struct obj182Hop_Struct2 {
     u8 pad[0x2C];
-    struct func_801CC484_Struct3 *unk2C;
+    struct obj182Hop_Struct3 *unk2C;
 };
-struct func_801CC484_Struct1 {
+struct obj182Hop_Struct1 {
     u8 pad[0x24];
-    struct func_801CC484_Struct2 *unk24;
+    struct obj182Hop_Struct2 *unk24;
     u8 pad2[0x5C - 0x28];
     void *unk5C;
 };
-extern void func_8013A28C(s32, struct func_801CC2CC_Struct3);
-extern struct func_801CC2CC_Struct3 D_801CE6C4;
+extern void func_8013A28C(s32, struct obj182Start_Struct3);
+extern struct obj182Start_Struct3 D_801CE6C4;
 
-void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 arg1) {
-    struct func_801CC484_Struct3 *temp_v0;
+void obj182Hop(struct obj182Hop_Struct1 *arg0, s32 arg1) {
+    struct obj182Hop_Struct3 *temp_v0;
     void *temp_a1;
 
     temp_a1 = arg0->unk5C;
@@ -298,28 +298,28 @@ void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 arg1) {
     }
     if ((f64) D_801CFE04 <= 0.0) {
         func_8013A28C(arg1, D_801CE6C4);
-        gobjSetMidProc((s32) arg0, func_801CC574);
+        gobjSetMidProc((s32) arg0, obj182Motion5);
     }
 }
 #undef D_801CE6C4
 #undef func_8013A28C
-#undef func_801CC2CC_Struct1
-#undef func_801CC2CC_Struct2
-#undef func_801CC2CC_Struct3
-#undef func_801CC484_Struct1
-#undef func_801CC484_Struct2
-#undef func_801CC484_Struct3
-#undef func_801CC574
-#define func_801CC574 func_801CC574__func_801CC484
-#undef func_801CC574
+#undef obj182Start_Struct1
+#undef obj182Start_Struct2
+#undef obj182Start_Struct3
+#undef obj182Hop_Struct1
+#undef obj182Hop_Struct2
+#undef obj182Hop_Struct3
+#undef obj182Motion5
+#define obj182Motion5 obj182Motion5__obj182Hop
+#undef obj182Motion5
 
-#define func_801CC618 func_801CC618__func_801CC574
+#define obj182Motion6 obj182Motion6__obj182Motion5
 
-extern void func_801CC618();
-extern struct func_801CC2CC_Struct3 D_801CE6D0;
+extern void obj182Motion6();
+extern struct obj182Start_Struct3 D_801CE6D0;
 
-void func_801CC574(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion5(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 temp_v1;
 
     temp_a1 = arg0->unk5C;
@@ -330,21 +330,21 @@ void func_801CC574(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     if (temp_v1 != 0) {
         func_8013A28C(arg1, D_801CE6D0);
         D_801CFE02 = 1;
-        gobjSetMidProc((s32) arg0, func_801CC618);
+        gobjSetMidProc((s32) arg0, obj182Motion6);
     }
 }
-#undef func_801CC618
+#undef obj182Motion6
 
-#define func_801CC3DC func_801CC3DC__func_801CC618
-#define func_801CC6B0 func_801CC6B0__func_801CC618
-/* starting point: func_801CC344 (file024), whose assembly is 100% the same as this function's */
+#define obj182Motion3 obj182Motion3__obj182Motion6
+#define obj182Motion7 obj182Motion7__obj182Motion6
+/* starting point: obj182Motion2 (file024), whose assembly is 100% the same as this function's */
 
-extern void func_801CC3DC();
-extern void func_801CC6B0();
-extern struct func_801CC2CC_Struct3 D_801CE6DC;
+extern void obj182Motion3();
+extern void obj182Motion7();
+extern struct obj182Start_Struct3 D_801CE6DC;
 
-void func_801CC618(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion6(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
@@ -354,19 +354,19 @@ void func_801CC618(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     }
     if (sp1A != 0) {
         func_8013A28C(arg1, D_801CE6DC);
-        gobjSetMidProc((s32) arg0, func_801CC6B0);
+        gobjSetMidProc((s32) arg0, obj182Motion7);
     }
 }
-#undef func_801CC3DC
-#undef func_801CC6B0
+#undef obj182Motion3
+#undef obj182Motion7
 
-#define func_801CC748 func_801CC748__func_801CC6B0
+#define obj182Motion8 obj182Motion8__obj182Motion7
 
-extern void func_801CC748();
-extern struct func_801CC2CC_Struct3 D_801CE6E8;
+extern void obj182Motion8();
+extern struct obj182Start_Struct3 D_801CE6E8;
 
-void func_801CC6B0(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion7(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
@@ -376,16 +376,16 @@ void func_801CC6B0(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     }
     if (sp1A != 0) {
         func_8013A28C(arg1, D_801CE6E8);
-        gobjSetMidProc((s32) arg0, func_801CC748);
+        gobjSetMidProc((s32) arg0, obj182Motion8);
     }
 }
-#undef func_801CC748
+#undef obj182Motion8
 
 
-extern struct func_801CC2CC_Struct3 D_801CE694;
+extern struct obj182Start_Struct3 D_801CE694;
 
-void func_801CC748(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
-    struct func_801CC2CC_Struct2 *temp_a1;
+void obj182Motion8(struct obj182Start_Struct1 *arg0, s32 arg1) {
+    struct obj182Start_Struct2 *temp_a1;
     u16 sp1A;
 
     temp_a1 = arg0->unk5C;
@@ -590,4 +590,4 @@ const u8 D_801CFC80[0x5C] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/expansionram.c\000\000\000\000"
     "\245\242\245\244\245\306\245\340\303\313\244\362\306\260\244\253\244\267\244\306\244\244\244\336\244\271\241\243\n\000\000";
 /* hh-owned-pool obj181Main 801CFCDC 801CFCE8 */
-/* hh-owned-pool func_801CC484 801CFCE8 801CFCF0 */
+/* hh-owned-pool obj182Hop 801CFCE8 801CFCF0 */

@@ -3,21 +3,21 @@
 
 extern u16 D_801BBE08[];
 extern void gobjSetMidProc(s32 arg0, void *arg1);
-extern void func_801FC4C0();
+extern void musicTaskMain();
 
-void func_801FC490(s32 arg0, s32 arg1) {
+void musicTaskInit(s32 arg0, s32 arg1) {
     D_801BBE08[2] = 0;
-    gobjSetMidProc(arg0, func_801FC4C0);
+    gobjSetMidProc(arg0, musicTaskMain);
 }
 
 
 extern void (*D_80217120[])(void);
 
-typedef struct func_801FC4C0_Struct0 {
+typedef struct musicTaskMain_Struct0 {
     u8 pad[0];
-} func_801FC4C0_Struct0;
+} musicTaskMain_Struct0;
 
-void func_801FC4C0(func_801FC4C0_Struct0 arg0, s32 arg1) {
+void musicTaskMain(musicTaskMain_Struct0 arg0, s32 arg1) {
     void (*temp_v0)(void);
 
     temp_v0 = D_80217120[D_801BBE08[2]];
@@ -27,7 +27,7 @@ void func_801FC4C0(func_801FC4C0_Struct0 arg0, s32 arg1) {
 }
 
 
-struct func_801FC504_Struct {
+struct musicTaskDelaySndPlay_Struct {
     u8 pad0[0x21C];
     s16 unk21C;
     u8 pad1[6];
@@ -37,9 +37,9 @@ struct func_801FC504_Struct {
 };
 
 extern void sndPlay(s32);
-extern struct func_801FC504_Struct D_801BBBF0;
+extern struct musicTaskDelaySndPlay_Struct D_801BBBF0;
 
-void func_801FC504(s32 arg0) {
+void musicTaskDelaySndPlay(s32 arg0) {
     D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
     if (D_801BBBF0.unk226 == 0) {
         sndPlay(D_801BBBF0.unk228);
@@ -71,9 +71,9 @@ extern f32 func_8002FC20(f32);
 extern f32 D_80218F5C;
 extern f32 D_80218F60;
 
-#define D_801BBCD8 D_801BBCD8__func_801FC558
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__func_801FC558
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__func_801FC558
+#define D_801BBCD8 D_801BBCD8__musicTaskGearSound
+#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound
+#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
@@ -91,9 +91,9 @@ extern func_801FCAE0_Struct1 *D_801BBCD8;
 #undef D_801BBCD8
 #undef func_801FCAE0_Struct1
 #undef func_801FCAE0_Struct2
-#define D_801BBCD8 D_801BBCD8__func_801FC558_d0fed423
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__func_801FC558_d0fed423
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__func_801FC558_d0fed423
+#define D_801BBCD8 D_801BBCD8__musicTaskGearSound_d0fed423
+#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound_d0fed423
+#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound_d0fed423
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
@@ -109,7 +109,7 @@ typedef struct func_801FCAE0_Struct1 {
 } func_801FCAE0_Struct1;
 extern func_801FCAE0_Struct1 *D_801BBCD8;
 
-void func_801FC558(s32 arg0) {
+void musicTaskGearSound(s32 arg0) {
     s32 angle;
     f32 targetX;
     f32 targetZ;
@@ -131,15 +131,15 @@ void func_801FC558(s32 arg0) {
 #undef D_801BBCD8
 #undef func_801FCAE0_Struct1
 #undef func_801FCAE0_Struct2
-#define D_801BBCD8 D_801BBCD8__func_801FC558
-#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__func_801FC558
-#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__func_801FC558
+#define D_801BBCD8 D_801BBCD8__musicTaskGearSound
+#define func_801FCAE0_Struct1 func_801FCAE0_Struct1__musicTaskGearSound
+#define func_801FCAE0_Struct2 func_801FCAE0_Struct2__musicTaskGearSound
 #undef D_801BBCD8
 #undef func_801FCAE0_Struct1
 #undef func_801FCAE0_Struct2
 
 
-struct func_801FC6AC_Struct {
+struct musicTaskDelayPlay_Struct {
     u8 pad0[0x21C];
     s16 unk21C;
     u8 pad1[6];
@@ -150,7 +150,7 @@ struct func_801FC6AC_Struct {
 
 extern void func_800208C4(u16);
 
-void func_801FC6AC(s32 arg0) {
+void musicTaskDelayPlay(s32 arg0) {
     D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
     if (D_801BBBF0.unk226 == 0) {
         func_800208C4(D_801BBBF0.unk228);
@@ -160,7 +160,7 @@ void func_801FC6AC(s32 arg0) {
 }
 
 
-void func_801FC700(void) {
+void musicTaskClear(void) {
     D_801BBBF0.unk21C = 0;
     *(s32 *)&D_801BBBF0.pad1[2] = 0;
     D_801BBBF0.unk224 = 0;
@@ -168,7 +168,7 @@ void func_801FC700(void) {
     D_801BBBF0.unk228 = 0;
 }
 
-s32 func_801FC720(u16 arg0, u16 arg1, s32 arg2) {
+s32 musicTaskSet(u16 arg0, u16 arg1, s32 arg2) {
     u32 s;
 
     if (arg1 >= 6) {
@@ -213,7 +213,7 @@ end:
 }
 
 
-u16 func_801FC824(void) {
+u16 musicTaskGetMode(void) {
     return D_801BBE08[2];
 }
 
@@ -222,23 +222,23 @@ extern void func_800207D0(u16, u8, u8);
 extern f32 D_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern f64 D_80218F68;
 
-typedef struct func_801FC830_Struct {
+typedef struct sndPlayAtRange_Struct {
     s16 angle;
     u8 pad[6];
     s32 vol;
     u8 pad2[4];
-} func_801FC830_Struct;
+} sndPlayAtRange_Struct;
 
-#define func_801FC830_Struct func_801FC830_Struct__func_801FC830
-typedef struct func_801FC830_Struct {
+#define sndPlayAtRange_Struct sndPlayAtRange_Struct__sndPlayAtRange
+typedef struct sndPlayAtRange_Struct {
     s16 angle;
     u8 pad[6];
     s32 vol;
     u8 pad2[4];
-} func_801FC830_Struct;
+} sndPlayAtRange_Struct;
 
-void func_801FC830(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
-    func_801FC830_Struct s;
+void sndPlayAtRange(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
+    sndPlayAtRange_Struct s;
     f32 fv0;
     f32 fv1;
 
@@ -257,18 +257,18 @@ void func_801FC830(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
         func_800207D0(arg4, s.vol, (s32)(255.0f - fv1 * fv0));
     }
 }
-#undef func_801FC830_Struct
+#undef sndPlayAtRange_Struct
 
 extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern void sndPlayVol(u16, s32);
 extern f64 D_80218F70;
-typedef struct func_801FC9C0_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } func_801FC9C0_Struct;
+typedef struct sndPlayVolByDist_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } sndPlayVolByDist_Struct;
 
-#define func_801FC9C0_Struct func_801FC9C0_Struct__func_801FC9C0
-typedef struct func_801FC9C0_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } func_801FC9C0_Struct;
+#define sndPlayVolByDist_Struct sndPlayVolByDist_Struct__sndPlayVolByDist
+typedef struct sndPlayVolByDist_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } sndPlayVolByDist_Struct;
 
-void func_801FC9C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
-    func_801FC9C0_Struct *p = (func_801FC9C0_Struct *)D_801BBCD8->unk2C;
+void sndPlayVolByDist(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
+    sndPlayVolByDist_Struct *p = (sndPlayVolByDist_Struct *)D_801BBCD8->unk2C;
     f32 r;
     s32 t;
     r = func_8012FFDC(arg0, arg1, arg2, p->a, p->b, p->c);
@@ -277,7 +277,7 @@ void func_801FC9C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
         sndPlayVol(arg4, t & 0xFF);
     }
 }
-#undef func_801FC9C0_Struct
+#undef sndPlayVolByDist_Struct
 
 
 extern f64 D_80218F78;
@@ -333,7 +333,7 @@ void func_801FCAE0(f32 arg0, f32 arg1, f32 arg2, u16 arg3) {
 
 s32 func_80020DAC(u16);
 
-void func_801FCBA8(u16 arg0) {
+void musicPlayIfNotPlaying(u16 arg0) {
     if (func_80020DAC(arg0) == 0) {
         func_800208C4(arg0);
     }
@@ -358,7 +358,7 @@ const u8 D_80218E60[0xFC] =
     "\275\351\264\374\262\275 : \245\250\245\352\245\242\243\261\241\274\243\265\244\316\273\365\274\326\262\273\304\264\300\341\n\000\000"
     "\275\351\264\374\262\275 : \260\354\304\352\273\376\264\326\267\320\262\341\270\345BgmX\261\351\301\325\n\000\000\000\000"
     "\306\261\244\270\266\312\244\254\244\312\244\303\244\306\244\244\244\353\244\316\244\307\261\351\301\325\244\267\244\336\244\273\244\363\n";
-/* hh-owned-pool func_801FC558 80218F5C 80218F64 */
-/* hh-owned-pool func_801FC830 80218F68 80218F70 */
-/* hh-owned-pool func_801FC9C0 80218F70 80218F78 */
+/* hh-owned-pool musicTaskGearSound 80218F5C 80218F64 */
+/* hh-owned-pool sndPlayAtRange 80218F68 80218F70 */
+/* hh-owned-pool sndPlayVolByDist 80218F70 80218F78 */
 /* hh-owned-pool func_801FCA4C 80218F78 80218F80 */

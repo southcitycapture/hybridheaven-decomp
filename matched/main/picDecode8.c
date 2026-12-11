@@ -27,7 +27,7 @@ typedef struct picDecodeSkips_Struct {
 } picDecodeSkips_Struct;
 extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
 s32 picIsWritten(s32 arg0, s32 arg1);
-s32 *func_80016BA0(u32 arg0, s32 *arg1);
+s32 *picScratchAlloc(u32 arg0, s32 *arg1);
 extern s32 heapFree();
 /* GGA: picDecode8 */
 s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
@@ -43,7 +43,7 @@ s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
         arg2->unk20 = (arg2->unk1C + arg2->unk0 * arg2->unk4 + 7) & ~7;
         picReadPalette(0x100, (void *)arg2);
     }
-    D_8008DFB4 = (s32)func_80016BA0(n / 8 + 1, &sp3C);
+    D_8008DFB4 = (s32)picScratchAlloc(n / 8 + 1, &sp3C);
     picDecodeSkips((void *)arg2);
     {
         s32 v;

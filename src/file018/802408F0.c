@@ -1101,7 +1101,7 @@ void obj071LightFlicker(obj071LightSetup_StructC *arg0, obj071LightSetup_StructA
 
 extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
 
-void func_80241B70(void) {
+void obj069ChildAFade(void) {
     func_8001E978(D_801BCC78, 0, 0, 0, 0xF, 0, 2, 0);
 }
 
@@ -1365,8 +1365,8 @@ void func_80241F48(s32 arg0, func_80241F48_Struct0 *arg1) {
 }
 #undef func_80242048
 
-#define func_80242080 func_80242080__func_80242048
-extern void func_80242080();
+#define obj070ChildDChangeRoom obj070ChildDChangeRoom__func_80242048
+extern void obj070ChildDChangeRoom();
 
 typedef struct func_80242048_Struct {
     u8 pad[0x90];
@@ -1377,31 +1377,31 @@ typedef struct func_80242048_Struct {
 void func_80242048(func_80242048_Struct *arg0, s32 arg1) {
     if (arg0->unk90 != 0) {
         arg0->unk92 = 8;
-        gobjSetMidProc((s32)arg0, (void *)func_80242080);
+        gobjSetMidProc((s32)arg0, (void *)obj070ChildDChangeRoom);
     }
 }
-#undef func_80242080
+#undef obj070ChildDChangeRoom
 
 
 extern s16 D_801BBBF6;
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
-typedef struct func_80242080_Struct2 {
+typedef struct obj070ChildDChangeRoom_Struct2 {
     u8 pad0[0x10];
     s16 unk10;
-} func_80242080_Struct2;
+} obj070ChildDChangeRoom_Struct2;
 
-typedef struct func_80242080_Struct1 {
+typedef struct obj070ChildDChangeRoom_Struct1 {
     u8 pad0[0x30];
-    func_80242080_Struct2 *unk30;
-} func_80242080_Struct1;
+    obj070ChildDChangeRoom_Struct2 *unk30;
+} obj070ChildDChangeRoom_Struct1;
 
-typedef struct func_80242080_Struct0 {
+typedef struct obj070ChildDChangeRoom_Struct0 {
     u8 pad0[0x92];
     u16 unk92;
-} func_80242080_Struct0;
+} obj070ChildDChangeRoom_Struct0;
 
-void func_80242080(func_80242080_Struct0 *arg0, func_80242080_Struct1 **arg1) {
+void obj070ChildDChangeRoom(obj070ChildDChangeRoom_Struct0 *arg0, obj070ChildDChangeRoom_Struct1 **arg1) {
     s32 temp_a2;
 
     temp_a2 = arg0->unk92;

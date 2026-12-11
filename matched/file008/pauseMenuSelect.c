@@ -15,9 +15,9 @@ typedef struct pauseMenuSelect_Struct {
     pauseMenuSelect_Inner *unkA4;
 } pauseMenuSelect_Struct;
 
-extern u8 func_8037FE88[];
-extern u8 func_8037F42C[];
-extern u8 func_803809A4[];
+extern u8 pauseTechInit[];
+extern u8 pauseStatusInit[];
+extern u8 pauseOptionsInit[];
 extern void pauseMenuClose();
 
 void pauseMenuSelect(pauseMenuSelect_Struct *arg0, s32 arg1) {
@@ -55,16 +55,16 @@ void pauseMenuSelect(pauseMenuSelect_Struct *arg0, s32 arg1) {
         if (arg0->unkA2 != 3) goto end;
         goto c3;
 c0:
-        gobjSetMidProc(arg0, func_8037FE88);
+        gobjSetMidProc(arg0, pauseTechInit);
         return;
 c1:
         gobjSetMidProc(arg0, itemMenuInit);
         return;
 c2:
-        gobjSetMidProc(arg0, func_8037F42C);
+        gobjSetMidProc(arg0, pauseStatusInit);
         return;
 c3:
-        gobjSetMidProc(arg0, func_803809A4);
+        gobjSetMidProc(arg0, pauseOptionsInit);
         return;
     } else if ((f & 0x4000) || (f & 0x1000)) {
         itemMenuClear((s32)arg0);

@@ -32,7 +32,7 @@ s32 demo00Cut2Task4Thread2Act10Wait(s32 arg0, s32 arg1)
     ((demo00Cut2Task4Thread2Act10Wait_StructA *) (*((demo00Cut2Task4Thread2Act10Wait_StructA **) ((u8 *) &func_801DAAF0 + new_var))))->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     ((demo00Cut2Task4Thread2Act10Wait_StructA *) (*((demo00Cut2Task4Thread2Act10Wait_StructA **) ((u8 *) &func_801DAAF0 + new_var))))->unk8->unk8->unk8->unk24->unk2C->unkC = (-5.5999999f);
     ((demo00Cut2Task4Thread2Act10Wait_StructA *) (*((demo00Cut2Task4Thread2Act10Wait_StructA **) ((u8 *) &func_801DAAF0 + new_var))))->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x800;
-    func_801CC470(2, 0x02A8001D, 0x2D, 0x1000, 9.0f);
+    demoMotionSet(2, 0x02A8001D, 0x2D, 0x1000, 9.0f);
     return 0xB;
   }
   return 0xA;

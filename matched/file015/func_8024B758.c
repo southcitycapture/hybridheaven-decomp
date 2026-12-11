@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_8024C5B4_Struct {
+struct obj066ChildACamReturn_Struct {
     u8 pad[0x1E8];
     s32 unk1E8;
     s32 unk1EC;
@@ -8,7 +8,7 @@ struct func_8024C5B4_Struct {
     f32 unk1F8;
     f32 unk1FC;
 };
-extern struct func_8024C5B4_Struct D_801BBBF0;
+extern struct obj066ChildACamReturn_Struct D_801BBBF0;
 typedef struct obj100Descend_S2 { u8 pad[8]; f32 unk8; } obj100Descend_S2;
 typedef struct obj100Descend_G { u8 pad[0x2C]; obj100Descend_S2 *unk2C; } obj100Descend_G;
 extern obj100Descend_G *D_801BBCD0;

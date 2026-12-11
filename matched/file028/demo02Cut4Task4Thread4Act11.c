@@ -4,8 +4,8 @@ extern f32 D_80208C30;
 extern f32 D_80208C34;
 extern f32 D_80208E14;
 extern f32 D_80208E18;
-extern s32 func_801D03F8();
-extern s32 func_801D0454(s32, s32);
+extern s32 demoActor57AIsBlending();
+extern s32 demoActor57AIsMotion(s32, s32);
 
 typedef struct demo02Cut4Task4Thread4Act11_Struct {
     u8 pad0[4];
@@ -30,35 +30,35 @@ s32 demo02Cut4Task4Thread4Act11(s32 arg0, s32 arg1) {
     if (D_80207438 == 3) goto c3;
     return 0xB;
 c0:
-    func_801CC4D8(4, 0x01680003, 0, 0, 15.0f);
+    demoMotionBlend(4, 0x01680003, 0, 0, 15.0f);
     D_80207438 = 1;
     goto end;
 c1:
-    if (func_801D03F8() == 0) {
+    if (demoActor57AIsBlending() == 0) {
         p = P801F8F14;
         d = (u32)(time * 30.0f);
         D_80208E14 = ((-19.2999992f) - p->unk4) / d;
         D_80208E18 = (35.5f - p->unkC) / d;
-        func_801CC470(4, 0x01680003, 0, 0x1100, 1.0f);
-        func_801C0D04(4, 4);
+        demoMotionSet(4, 0x01680003, 0, 0x1100, 1.0f);
+        demoTimerStart(4, 4);
         D_80207438 = 2;
     }
     goto end;
 c2:
-    if (func_801C0DE4(4, 4, time) != 0) {
-        func_801C0EB0(4, 4);
-        func_801CC4D8(4, 0x03480000, 0, 0, 15.0f);
+    if (demoTimerElapsed(4, 4, time) != 0) {
+        demoTimerStop(4, 4);
+        demoMotionBlend(4, 0x03480000, 0, 0, 15.0f);
         D_80207438 = 3;
     }
     Q801F8F14->unk4 = Q801F8F14->unk4 + D_80208E14;
     Q801F8F14->unkC = Q801F8F14->unkC + D_80208E18;
-    if (func_801D0454(0x01680003, 0x14) != 0 || func_801D0454(0x01680003, 0x28) != 0) {
-        func_8038D33C(P801F8F14->unk4, P801F8F14->unk8, *(s32 *)&P801F8F14->unkC, 0x676, 1.20000005f, 1.0f);
+    if (demoActor57AIsMotion(0x01680003, 0x14) != 0 || demoActor57AIsMotion(0x01680003, 0x28) != 0) {
+        demoSoundPlayAt(P801F8F14->unk4, P801F8F14->unk8, *(s32 *)&P801F8F14->unkC, 0x676, 1.20000005f, 1.0f);
         return 0xB;
     }
     goto end;
 c3:
-    if (func_801D03F8() == 0) {
+    if (demoActor57AIsBlending() == 0) {
         return 0xC;
     }
 end:

@@ -24,7 +24,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
 };
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
 extern void *demoGetTask();
-extern void func_801C1000(s32, s32);                       /* extern */
+extern void demoFrameTimerStart(s32, s32);                       /* extern */
 struct demo18Cut0Task3Thread8Act5_Leaf {
     u8 pad0[0x4];
     f32 unk4;
@@ -62,7 +62,7 @@ s32 demo18Cut0Task3Thread8Act5(s32 arg0, s32 arg1) {
         ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk1C = 1.0f;
         ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk4B = 0xFF;
         ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk22 = 1;
-        func_801C1000(3, 8);
+        demoFrameTimerStart(3, 8);
         return 6;
     }
     return 5;

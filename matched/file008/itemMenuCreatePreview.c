@@ -45,7 +45,7 @@ struct itemMenuCreatePreview_Inner {
 typedef struct itemMenuCreatePreview_Blk {
     u8 pad[0x44C];
 } itemMenuCreatePreview_Blk;
-extern u8 func_8013D4A0(u8, s32);
+extern u8 itemGetCount(u8, s32);
 extern s32 itemMenuCreateIcon(void *, u16, u8, f32, f32, f32, s32);
 
 void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0) {
@@ -60,7 +60,7 @@ void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0) {
     } else {
         var_v0 = 1;
     }
-    sp33 = func_8013D4A0(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], var_v0 & 0xFF);
+    sp33 = itemGetCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], var_v0 & 0xFF);
     gItemPreviewDobj = itemMenuCreateIcon(arg0, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk4, 225.0f, 88.0f, 0.0f, 1);
     gItemPreviewHiDobj = itemMenuCreateIcon(arg0, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk5, 225.0f, 88.0f, 0.0f, 2);
     h = arg0->unkA0;

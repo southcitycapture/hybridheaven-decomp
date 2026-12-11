@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801E580C;
 extern s32 D_801E5810;
-extern void func_801CCE50(s32 a0, s32 a1, s32 a2);
+extern void demoLightSetAmbient(s32 a0, s32 a1, s32 a2);
 
 
 extern f32 D_801E5814;
@@ -23,7 +23,7 @@ s32 func_801E376C(void)
         *red = (u8)(-215.0f * t + 255.0f);
         *blue = *green = (u8)(40 * t);
     }
-    func_801CCE50((u8)*red, (u8)*green, (u8)*blue);
+    demoLightSetAmbient((u8)*red, (u8)*green, (u8)*blue);
     if (++D_801E580C >= 31) {
         if (D_801E5810 != 0) {
             D_801E5810 = 0;

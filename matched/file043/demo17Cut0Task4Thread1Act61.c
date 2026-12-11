@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 func_801CEDE4(void);
-extern void func_801CED5C(s32);
+extern s32 demoActor2DMotionDone(void);
+extern void demoActor2DTalkAnim(s32);
 extern s32 D_801E9800;
 s32 demo17Cut0Task4Thread1Act61(s32 arg0, s32 arg1) {
     s32 state;
@@ -13,7 +13,7 @@ s32 demo17Cut0Task4Thread1Act61(s32 arg0, s32 arg1) {
         }
         goto state1;
     }
-    state = func_801CEDE4() != 0;
+    state = demoActor2DMotionDone() != 0;
 state0:
     if (state) {
         D_801E9800 = 1;
@@ -24,7 +24,7 @@ state1:
     D_801E9800 = 2;
     goto done;
 state2:
-    func_801CED5C(0);
+    demoActor2DTalkAnim(0);
     return 0x3E;
 done:
     return 0x3D;

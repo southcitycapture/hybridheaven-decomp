@@ -46,8 +46,8 @@ typedef struct battleCmdTechChosen_StructGlobal {
     u8 unk2D8;
     u8 unk2D9;
 } battleCmdTechChosen_StructGlobal;
-extern void func_80376BE4(void *);
-extern void func_80231CE4(void *);
+extern void battleSetCommandFromTech(void *);
+extern void battleCmdChosenNop(void *);
 
 void battleCmdTechChosen(battleCmdTechChosen_StructArg *arg0, s32 arg1) {
     struct battleCmdComboSlotChosen_Inner *inner;
@@ -65,8 +65,8 @@ void battleCmdTechChosen(battleCmdTechChosen_StructArg *arg0, s32 arg1) {
         index = arg0->unkA5 + arg0->unkA1 * 5 - 5;
         global->unk2D4 = table[index + 1].data;
         global->unk2D9 = global->unk2D4->unkA;
-        func_80376BE4(global);
-        func_80231CE4(global);
+        battleSetCommandFromTech(global);
+        battleCmdChosenNop(global);
         gobjSetMidProc(arg0, battleCmdDecide);
     }
 }

@@ -20,7 +20,7 @@ void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1) {
         return;
     }
     if (D_801BBD86 == 1) {
-        if (func_8013D4A0(0x27, 0) == 0) {
+        if (itemGetCount(0x27, 0) == 0) {
             D_801BBD82 = 1;
             func_800179B0(&D_80217F5C);
             func_80020744(0x3DB);

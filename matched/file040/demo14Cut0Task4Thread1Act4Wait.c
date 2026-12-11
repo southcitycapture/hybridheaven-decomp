@@ -4,8 +4,8 @@ extern s32 D_801E8468;
 extern f32 D_801E846C;
 extern f64 func_80034C24();
 extern s32 demoTimeElapsed(u64 time);
-extern void func_801C0EB0(s32 a0, s32 a1);
-extern u64 func_801C0F18(s32 a0, s32 a1);
+extern void demoTimerStop(s32 a0, s32 a1);
+extern u64 demoTimerGetMicros(s32 a0, s32 a1);
 extern s32 func_801DAAF0[];
 struct demo14Cut0Task4Thread1Act6Wait_StructE { u8 pad[8]; f32 unk8; };
 struct demo14Cut0Task4Thread1Act6Wait_StructD { u8 pad[0x2C]; struct demo14Cut0Task4Thread1Act6Wait_StructE *unk2C; };
@@ -42,11 +42,11 @@ s32 demo14Cut0Task4Thread1Act4Wait(s32 arg0, s32 arg1) {
         D_801E8468 = 7;
         break;
     case 7:
-        func_801C0EB0(4, 1);
+        demoTimerStop(4, 1);
         return 5;
     }
     if (D_801E8468 < 6) {
-        elapsed = func_80034C24(func_801C0F18(4, 1));
+        elapsed = func_80034C24(demoTimerGetMicros(4, 1));
         ((struct demo14Cut0Task4Thread1Act6Wait_StructA **)func_801DAAF0)[9]->unk8->unk8->unk24->unk2C->unk8 =
             (25.0f - D_801E846C) * ((f32)(elapsed / 1000000.0) / 9.03333282f) + D_801E846C;
     }

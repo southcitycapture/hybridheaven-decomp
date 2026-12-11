@@ -52,7 +52,7 @@ typedef struct {
     s32 unk5C;
 } battleFighterWaitControlPhase_Actor;
 
-extern void func_8036F528(s32, s32);
+extern void battleMiGoaProneEnter(s32, s32);
 extern void D_80226710(s32, u16, f32);
 
 void battleFighterWaitControlPhase(s32 arg0, s32 arg1) {
@@ -105,7 +105,7 @@ void battleFighterWaitControlPhase(s32 arg0, s32 arg1) {
         p->u30.b.b32_m = 0;
     }
     if (p->u30.f.e != 0 && ((battleFighterWaitControlPhase_Actor *)arg0)->unk36 == 0x11D && p->unk390 == 2) {
-        func_8036F528(arg0, arg1);
+        battleMiGoaProneEnter(arg0, arg1);
         return;
     }
     func_80010550(arg1, sp24);

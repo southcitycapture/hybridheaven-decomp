@@ -7,11 +7,11 @@ extern void gobjSetMidProc(void *, void *);
 extern void hudGaugeSetColor(s16, s32);
 extern void hudGaugeSetDial(s16, s32);
 extern s32 gameIsBattleMode();
-void func_802269B0(s32 arg0);
-void func_802269D8(void);
-void func_80226A2C(s32 arg0);
-u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p);
-void func_80228298(void *arg0);
+void battleGaugeSetShown(s32 arg0);
+void battleGaugeUpdateOpponentVisible(void);
+void battleGaugeSetOpponentPartsVisible(s32 arg0);
+u8 battleGaugeCreateParts(void *arg0p, s32 arg1p, s8 *arg2p);
+void battleGaugeSyncPowerStocks(void *arg0);
 struct battleGaugeDelay_Struct { u8 pad[0x3C]; u16 unk3C; };
 void battleGaugeDelay(struct battleGaugeDelay_Struct *arg0, s32 arg1);
 
@@ -57,20 +57,20 @@ void battleGaugeInit(u8 *arg0, s32 arg1)
   *((u16 *) (arg0 + 0x94)) = (*((u16 *) (arg0 + 0x96)) = 0);
   arg0[0x98] = (arg0[0x99] = 0);
   arg0[0x9A] = (arg0[0x9B] = 0);
-  func_80228298(D_801BC03C);
-  func_80228298(D_801BC3D8);
+  battleGaugeSyncPowerStocks(D_801BC03C);
+  battleGaugeSyncPowerStocks(D_801BC3D8);
   arg0[0x90] = 0;
   STR->f0 = (f32) BS->fighter[0].unk46;
   STR->f4 = (f32) BS->fighter[1].unk46;
-  func_802269B0(0);
-  func_802269D8();
+  battleGaugeSetShown(0);
+  battleGaugeUpdateOpponentVisible();
   hudGaugeSetAlarmOn(0);
   hudGaugeSetAlarmMute(0);
   camera_create(0x200);
   camera_create(0x400);
   camera_create(0x800);
-  sp2F = func_80226AA4(arg0, arg1, &sp2E);
-  func_80226A2C(arg1);
+  sp2F = battleGaugeCreateParts(arg0, arg1, &sp2E);
+  battleGaugeSetOpponentPartsVisible(arg1);
   if (gameIsBattleMode() != 0)
   {
     max0 = BS->fighter[0].max;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8038C4D8(s32 a0, s32 a1);
+extern void demoCamShakeStart(s32 a0, s32 a1);
 extern f32 D_801FC468;
 extern f32 D_801FC46C;
 extern f32 D_801FC470;
@@ -20,7 +20,7 @@ s32 demo00Cut2Task0Thread0Act17Wait(s32 arg0, s32 arg1) {
     return 0x11;
 case0:
     if (demoTimeElapsed(0x5482EDA) != 0) {
-        func_8038C4D8(2, 0);
+        demoCamShakeStart(2, 0);
         D_801FB394 = 1;
         return 0x11;
     }

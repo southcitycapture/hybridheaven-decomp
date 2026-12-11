@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo15Cut0Task4Thread1Act34Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xC65D40) != 0) {
-        func_801CC4D8(1, 0x02A8003A, 0, 0, 20.0f);
+        demoMotionBlend(1, 0x02A8003A, 0, 0, 20.0f);
         return 0x23;
     }
     return 0x22;

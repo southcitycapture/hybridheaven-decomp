@@ -11,13 +11,13 @@ s32 demo01Cut2Task4Thread2Act26(s32 arg0, s32 arg1) {
     }
     return 0x1A;
 case0:
-    func_801D271C(1);
-    func_801CC470(2, 0x03200015, 0, 0, 5.0f);
+    demo01Actor32SetFaceAnim(1);
+    demoMotionSet(2, 0x03200015, 0, 0, 5.0f);
     D_801F488C = 1;
     goto done;
 case1:
-    if (func_801D278C() != 0) {
-        func_801D271C(0);
+    if (demo01Actor32IsMotionEnded() != 0) {
+        demo01Actor32SetFaceAnim(0);
         return 0x1B;
     }
 done:

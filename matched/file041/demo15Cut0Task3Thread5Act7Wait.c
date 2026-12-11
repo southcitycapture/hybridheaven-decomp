@@ -4,14 +4,14 @@ extern u8 D_801E8960[];
 extern u8 D_801E89D0[];
 #define B(o) (*(f32 *)(D_801E89D0 + (o)))
 extern s32 demoTimeElapsed(u64);
-extern void func_801C7BE4();
+extern void demo15Model1095TweenStart();
 
 
 s32 demo15Cut0Task3Thread5Act7Wait(s32 arg0, s32 arg1)
 {
   if (demoTimeElapsed(0x6ACFC0) != 0)
   {
-    func_801C7BE4();
+    demo15Model1095TweenStart();
 
     A(0x1C) = -151.0f;
     A(0x4) = 18.0f;

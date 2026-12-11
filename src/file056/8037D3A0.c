@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-f32 func_8037D3A0(u8 *arg0) {
+f32 pauseTextWidth(u8 *arg0) {
     f32 var_fv1;
     u8 *var_v0;
 
@@ -20,12 +20,12 @@ f32 func_8037D3A0(u8 *arg0) {
 }
 
 
-void func_8037D418(u8 *arg0, u8 *arg1, s32 arg2) {
+void pauseTextPadRight(u8 *arg0, u8 *arg1, s32 arg2) {
     s16 temp_a0;
     s16 var_v1;
     u8 var_v0;
 
-    temp_a0 = 0xF5 - (s16) (s32) (func_8037D3A0(arg1) * 10.0f);
+    temp_a0 = 0xF5 - (s16) (s32) (pauseTextWidth(arg1) * 10.0f);
     var_v1 = temp_a0;
     var_v0 = *arg1;
     if (var_v0 != 0) {
@@ -53,18 +53,18 @@ void func_8037D418(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 
 
-typedef struct func_8037D508_Struct {
+typedef struct pauseMenuOpen_Struct {
     s32 unk0[5];
-} func_8037D508_Struct;
+} pauseMenuOpen_Struct;
 
-extern s32 func_8012C4D0(s32, func_8037D508_Struct, s32);
-extern s32 D_80388C60;
-extern func_8037D508_Struct D_80388C64;
+extern s32 func_8012C4D0(s32, pauseMenuOpen_Struct, s32);
+extern s32 gPauseHolder;
+extern pauseMenuOpen_Struct gPauseHolderDesc;
 
-s32 func_8037D508(void) {
-    if (D_80388C60 == 0) {
-        D_80388C60 = func_8012C4D0(0, D_80388C64, 3);
-        if (D_80388C60 != 0) {
+s32 pauseMenuOpen(void) {
+    if (gPauseHolder == 0) {
+        gPauseHolder = func_8012C4D0(0, gPauseHolderDesc, 3);
+        if (gPauseHolder != 0) {
             return 1;
         }
     }
@@ -73,8 +73,8 @@ s32 func_8037D508(void) {
 
 
 
-s32 func_8037D598(void) {
-    if (D_80388C60 == 0) {
+s32 pauseMenuIsClosed(void) {
+    if (gPauseHolder == 0) {
         return 1;
     }
     return 0;
@@ -88,9 +88,9 @@ extern u8 gobjCollectDobjs(void);
 extern void gobjSetLastDobjColors(s32, s32, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
-typedef struct func_8037D5C4_StructB { u8 pad[0x22]; u8 f22; } func_8037D5C4_StructB;
+typedef struct pauseDrawNumber_StructB { u8 pad[0x22]; u8 f22; } pauseDrawNumber_StructB;
 
-void func_8037D5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+void pauseDrawNumber(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
     s32 arg0;
     s32 arg1;
     u16 arg2;
@@ -123,93 +123,93 @@ void func_8037D5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
     }
     for (i = 0; i < 3; i++) {
         if (digits[3 - i] == 0 && leadingDone == 0) {
-            ((func_8037D5C4_StructB **)arg1 + sp72)[3 - i]->f22 = 0;
+            ((pauseDrawNumber_StructB **)arg1 + sp72)[3 - i]->f22 = 0;
         } else {
             leadingDone = 1;
         }
     }
 }
 
-#define func_8037D5C4 func_8037D5C4__func_8037D82C
-extern void func_8037D5C4(s32, s32, u16, s32, s32, s32, s32, s32);
+#define pauseDrawNumber pauseDrawNumber__pauseStatusDrawStats
+extern void pauseDrawNumber(s32, s32, u16, s32, s32, s32, s32, s32);
 
 
-typedef struct func_8037D82C_Struct {
+typedef struct pauseStatusDrawStats_Struct {
     u16 *ptr[4];
-} func_8037D82C_Struct;
+} pauseStatusDrawStats_Struct;
 
-extern func_8037D82C_Struct D_80388C78;
+extern pauseStatusDrawStats_Struct D_80388C78;
 
-void func_8037D82C(s32 arg0, s32 arg1) {
+void pauseStatusDrawStats(s32 arg0, s32 arg1) {
     u8 row;
     u8 bytes[4];
-    func_8037D82C_Struct sp40;
+    pauseStatusDrawStats_Struct sp40;
 
     sp40 = D_80388C78;
-    func_8037D5C4(arg0, arg1, *sp40.ptr[0], 0x82, 0x45, 0x17, 0, 1);
-    func_8037D5C4(arg0, arg1, *sp40.ptr[2], 0x82, 0x55, 0x19, 0, 1);
+    pauseDrawNumber(arg0, arg1, *sp40.ptr[0], 0x82, 0x45, 0x17, 0, 1);
+    pauseDrawNumber(arg0, arg1, *sp40.ptr[2], 0x82, 0x55, 0x19, 0, 1);
     dobjCreateSprite(arg0, &bytes[3], 0x26, 0x62, 0x55, 8, 0xC, 0x50, 0, 0xFF, 0x21D, 9);
     gobjSetLastDobjColors(arg0, 0x19, 0);
     row = 1;
     if (row == 1) {
-    func_8037D5C4(arg0, arg1, *sp40.ptr[1], 0x5A, 0x55, 0x19, 0, row++);
+    pauseDrawNumber(arg0, arg1, *sp40.ptr[1], 0x5A, 0x55, 0x19, 0, row++);
     }
-    func_8037D5C4(arg0, arg1, *sp40.ptr[3], 0x82, (row * 0x10) + 0x45, 0x14, 0, 1);
+    pauseDrawNumber(arg0, arg1, *sp40.ptr[3], 0x82, (row * 0x10) + 0x45, 0x14, 0, 1);
 }
-#undef func_8037D5C4
+#undef pauseDrawNumber
 
-#define func_8037D5C4 func_8037D5C4__func_8037D9BC
+#define pauseDrawNumber pauseDrawNumber__pauseStatusDrawCounters
 
-typedef struct func_8037D9BC_Struct {
+typedef struct pauseStatusDrawCounters_Struct {
     s32 unk0[4];
-} func_8037D9BC_Struct;
+} pauseStatusDrawCounters_Struct;
 
-extern void func_8037D5C4(s32, s32, u16, s32, s32, s32, s32, s32);
-extern func_8037D9BC_Struct D_80388C88;
+extern void pauseDrawNumber(s32, s32, u16, s32, s32, s32, s32, s32);
+extern pauseStatusDrawCounters_Struct D_80388C88;
 
-void func_8037D9BC(s32 arg0, s32 arg1) {
+void pauseStatusDrawCounters(s32 arg0, s32 arg1) {
     s32 var_s0;
-    func_8037D9BC_Struct sp44;
+    pauseStatusDrawCounters_Struct sp44;
     s32 var_s1;
 
     sp44 = D_80388C88;
     var_s0 = 0;
     var_s1 = 0;
     do {
-        func_8037D5C4(arg0, arg1, *(u16 *) sp44.unk0[var_s0], 0x7C, (var_s1 * 0x10) + 0x86, 1, 0, 0);
+        pauseDrawNumber(arg0, arg1, *(u16 *) sp44.unk0[var_s0], 0x7C, (var_s1 * 0x10) + 0x86, 1, 0, 0);
         var_s0 = (var_s0 + 1) & 0xFF;
         var_s1 = var_s0;
     } while (var_s0 < 4);
 }
-#undef func_8037D5C4
+#undef pauseDrawNumber
 
-#define func_8037D5C4 func_8037D5C4__func_8037DA84
+#define pauseDrawNumber pauseDrawNumber__pauseStatusDrawPage
 extern s32 D_8038A9A4;
-extern void func_8037D5C4(s32, s32, u16, s32, s32, s32, s32, s32);
+extern void pauseDrawNumber(s32, s32, u16, s32, s32, s32, s32, s32);
 
 
-typedef struct { s16 x, y; } func_8037DA84_P;
-typedef struct { func_8037DA84_P v[6]; } func_8037DA84_SA;
-typedef struct { u16 *p[4]; } func_8037DA84_SB;
-typedef struct { u8 v[4][2]; } func_8037DA84_SC;
-typedef struct { u8 pad[0x91]; s8 k; } func_8037DA84_S;
-extern func_8037DA84_SA D_80388C98;
-extern func_8037DA84_SB D_80388CB0;
-extern func_8037DA84_SB D_80388CC0;
-extern func_8037DA84_SC D_80388CD0;
+typedef struct { s16 x, y; } pauseStatusDrawPage_P;
+typedef struct { pauseStatusDrawPage_P v[6]; } pauseStatusDrawPage_SA;
+typedef struct { u16 *p[4]; } pauseStatusDrawPage_SB;
+typedef struct { u8 v[4][2]; } pauseStatusDrawPage_SC;
+typedef struct { u8 pad[0x91]; s8 k; } pauseStatusDrawPage_S;
+extern pauseStatusDrawPage_SA D_80388C98;
+extern pauseStatusDrawPage_SB D_80388CB0;
+extern pauseStatusDrawPage_SB D_80388CC0;
+extern pauseStatusDrawPage_SC D_80388CD0;
 
-#define arg0 ((func_8037DA84_S *)a0)
+#define arg0 ((pauseStatusDrawPage_S *)a0)
 #define arg1 ((s32 *)a1)
-void func_8037DA84(void *a0, void *a1) {
-    func_8037DA84_SA a;
+void pauseStatusDrawPage(void *a0, void *a1) {
+    pauseStatusDrawPage_SA a;
     s16 x;
     s16 s74;
     u8 k;
     u8 r;
     s32 i;
-    func_8037DA84_SB b;
-    func_8037DA84_SB c;
-    func_8037DA84_SC d;
+    pauseStatusDrawPage_SB b;
+    pauseStatusDrawPage_SB c;
+    pauseStatusDrawPage_SC d;
     u16 *q;
 
     a = D_80388C98;
@@ -224,19 +224,19 @@ void func_8037DA84(void *a0, void *a1) {
     q = c.p[arg0->k];
     for (i = 0; i < 6; i = (i + 1) & 0xFF) {
         x = a.v[i].x + 0x1B;
-        func_8037D5C4((s32)arg0, (s32)arg1, *q, x, a.v[i].y + 0x23, d.v[arg0->k][0], d.v[arg0->k][1], k);
+        pauseDrawNumber((s32)arg0, (s32)arg1, *q, x, a.v[i].y + 0x23, d.v[arg0->k][0], d.v[arg0->k][1], k);
         q += 1;
     }
     D_8038A9A4 = arg1[r];
 }
 #undef arg0
 #undef arg1
-#undef func_8037D5C4
+#undef pauseDrawNumber
 
 
 extern s32 D_8008DA88[];
 
-s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2) {
+s32 pauseTechCursorCreate(s32 arg0, s16 arg1, s16 arg2) {
     s8 sp3F;
     u8 sp3E;
 
@@ -249,11 +249,11 @@ s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2) {
 
 extern u8 D_80388C00[];
 
-typedef struct func_8037DCC8_Arg0 {
+typedef struct pauseTechLabelCreate_Arg0 {
     u8 pad0[0x97];
     s8 unk97;
-} func_8037DCC8_Arg0;
-s32 func_8037DCC8(func_8037DCC8_Arg0 *arg0, s16 arg1, s16 arg2) {
+} pauseTechLabelCreate_Arg0;
+s32 pauseTechLabelCreate(pauseTechLabelCreate_Arg0 *arg0, s16 arg1, s16 arg2) {
     u8 sp3F;
     u8 sp3E;
 
@@ -263,30 +263,30 @@ s32 func_8037DCC8(func_8037DCC8_Arg0 *arg0, s16 arg1, s16 arg2) {
     return D_8008DA88[sp3E];
 }
 
-#define func_8037DC30 func_8037DC30__func_8037DD6C
-#define func_8037DCC8 func_8037DCC8__func_8037DD6C
+#define pauseTechCursorCreate pauseTechCursorCreate__pauseTechSlide
+#define pauseTechLabelCreate pauseTechLabelCreate__pauseTechSlide
 extern s32 D_8038A9B0;
 extern s32 D_8038A9B4;
-typedef struct func_8037DD6C_StructSub {
+typedef struct pauseTechSlide_StructSub {
     s16 unk0;
     s16 unk2;
-} func_8037DD6C_StructSub;
-typedef struct func_8037DD6C_Struct {
+} pauseTechSlide_StructSub;
+typedef struct pauseTechSlide_Struct {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad1[0x1C];
-    func_8037DD6C_StructSub *unk30;
-} func_8037DD6C_Struct;
-extern func_8037DD6C_Struct *D_8038A9C4;
+    pauseTechSlide_StructSub *unk30;
+} pauseTechSlide_Struct;
+extern pauseTechSlide_Struct *D_8038A9C4;
 extern void dobjDestroy();
-s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2);
-s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2);
+s32 pauseTechCursorCreate(s32 arg0, s16 arg1, s16 arg2);
+s32 pauseTechLabelCreate(void *arg0, s16 arg1, s16 arg2);
 
 extern void dobjListFadeOut(void *);
 
-#define func_8037DD6C_ABS(x) ((x) < 0.0f ? -(x) : (x))
+#define pauseTechSlide_ABS(x) ((x) < 0.0f ? -(x) : (x))
 
-s32 func_8037DD6C(arg0, arg1, arg2, arg3)
+s32 pauseTechSlide(arg0, arg1, arg2, arg3)
     void *arg0;
     s32 arg1;
     s32 arg2;
@@ -300,49 +300,49 @@ s32 func_8037DD6C(arg0, arg1, arg2, arg3)
 
     sp22 = 0;
     speed = 0x78;
-    sp20 = ((func_8037DD6C_Struct *)arg1)->unk30->unk2;
+    sp20 = ((pauseTechSlide_Struct *)arg1)->unk30->unk2;
     sp1C = (f32)((f64)((f32)arg3 - sp20) * 0.5);
-    if (func_8037DD6C_ABS(sp1C) < 1.0f) {
-        if (func_8037DD6C_ABS(sp1C) > 0.0f) {
-            sp1C = sp1C / func_8037DD6C_ABS(sp1C);
+    if (pauseTechSlide_ABS(sp1C) < 1.0f) {
+        if (pauseTechSlide_ABS(sp1C) > 0.0f) {
+            sp1C = sp1C / pauseTechSlide_ABS(sp1C);
         }
     }
     sp20 = sp20 + sp1C;
     dobjDestroy(arg1);
     dobjDestroy(arg2);
-    if (func_8037DD6C_ABS(sp1C) > 2.0f) {
-        func_8037DC30((s32)arg0, speed, sp20);
-        func_8037DCC8(arg0, speed, sp20);
+    if (pauseTechSlide_ABS(sp1C) > 2.0f) {
+        pauseTechCursorCreate((s32)arg0, speed, sp20);
+        pauseTechLabelCreate(arg0, speed, sp20);
     }
     handle = D_8038A9C4->unk10;
     if (handle != 0) {
         dobjListFadeOut(handle);
         sp22 = 1;
     }
-    D_8038A9B0 = func_8037DC30((s32)arg0, speed, sp20);
-    D_8038A9B4 = func_8037DCC8(arg0, speed, sp20);
+    D_8038A9B0 = pauseTechCursorCreate((s32)arg0, speed, sp20);
+    D_8038A9B4 = pauseTechLabelCreate(arg0, speed, sp20);
     return sp22;
 }
-#undef func_8037DC30
-#undef func_8037DCC8
+#undef pauseTechCursorCreate
+#undef pauseTechLabelCreate
 
 
-typedef struct func_8037DF24_Struct {
+typedef struct pauseTechHighlight_Struct {
     u8 pad0[0x10];
-    struct func_8037DF24_Struct *unk10;
+    struct pauseTechHighlight_Struct *unk10;
     u8 pad1[0x83];
     s8 unk97;
-} func_8037DF24_Struct;
+} pauseTechHighlight_Struct;
 
 extern void dobjSetPaletteColors(void *, s32, s32);
 
-void func_8037DF24(func_8037DF24_Struct *arg0) {
+void pauseTechHighlight(pauseTechHighlight_Struct *arg0) {
     s8 var_s2;
-    func_8037DF24_Struct *var_s0;
-    func_8037DF24_Struct *var_s1;
+    pauseTechHighlight_Struct *var_s0;
+    pauseTechHighlight_Struct *var_s1;
 
-    var_s0 = (func_8037DF24_Struct *)D_8038A9B0;
-    var_s1 = (func_8037DF24_Struct *)D_8038A9B4;
+    var_s0 = (pauseTechHighlight_Struct *)D_8038A9B0;
+    var_s1 = (pauseTechHighlight_Struct *)D_8038A9B4;
     var_s2 = 0;
     do {
         if (var_s2 == arg0->unk97) {
@@ -359,32 +359,32 @@ void func_8037DF24(func_8037DF24_Struct *arg0) {
 }
 
 
-struct func_8037DFDC_Sub {
+struct pauseComboHighlight_Sub {
     s16 unk0;
     s16 unk2;
 };
 
-struct func_8037DFDC_Obj {
+struct pauseComboHighlight_Obj {
     u8 pad0[0x10];
-    struct func_8037DFDC_Obj *unk10;
+    struct pauseComboHighlight_Obj *unk10;
     u8 pad1[0x1C];
-    struct func_8037DFDC_Sub *unk30;
+    struct pauseComboHighlight_Sub *unk30;
     u8 pad2[0x63];
     s8 unk97;
 };
 
 extern s32 func_8001B204(s32, s32, s16, void *, ...);
-extern s32 D_80388C04[];
+extern s32 gPauseComboNames[];
 extern u8 D_803899D0[];
 extern u8 D_803899D8[];
-extern struct func_8037DFDC_Obj *D_8038A9B8;
-extern struct func_8037DFDC_Obj *D_8038A9BC;
+extern struct pauseComboHighlight_Obj *D_8038A9B8;
+extern struct pauseComboHighlight_Obj *D_8038A9BC;
 
-void func_8037DFDC(struct func_8037DFDC_Obj *arg0) {
+void pauseComboHighlight(struct pauseComboHighlight_Obj *arg0) {
     s8 var_s0;
-    struct func_8037DFDC_Obj *var_s2;
-    struct func_8037DFDC_Obj *var_s3;
-    struct func_8037DFDC_Sub *temp_s1;
+    struct pauseComboHighlight_Obj *var_s2;
+    struct pauseComboHighlight_Obj *var_s3;
+    struct pauseComboHighlight_Sub *temp_s1;
 
     var_s2 = D_8038A9B8;
     var_s3 = D_8038A9BC;
@@ -392,31 +392,31 @@ void func_8037DFDC(struct func_8037DFDC_Obj *arg0) {
         temp_s1 = var_s3->unk30;
         if (var_s0 == arg0->unk97) {
             dobjSetPaletteColors(var_s2, 0x10, 0x11);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, D_80388C04[var_s0]);
+            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, gPauseComboNames[var_s0]);
         } else {
             dobjSetPaletteColors(var_s2, 2, 0);
-            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, D_80388C04[var_s0]);
+            func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, gPauseComboNames[var_s0]);
         }
         var_s2 = var_s2->unk10;
         var_s3 = var_s3->unk10;
     }
 }
 
-#define func_8037DF24 func_8037DF24__func_8037E118
-#define func_8037DF24_Struct func_8037DF24_Struct__func_8037E118
+#define pauseTechHighlight pauseTechHighlight__pauseTechCategoryInit
+#define pauseTechHighlight_Struct pauseTechHighlight_Struct__pauseTechCategoryInit
 extern s32 D_8038A99C;
-typedef struct func_8037DF24_Struct {
+typedef struct pauseTechHighlight_Struct {
     u8 pad0[0x10];
-    struct func_8037DF24_Struct *unk10;
+    struct pauseTechHighlight_Struct *unk10;
     u8 pad1[0x83];
     s8 unk97;
-} func_8037DF24_Struct;
-void func_8037DF24(func_8037DF24_Struct *arg0);
+} pauseTechHighlight_Struct;
+void pauseTechHighlight(pauseTechHighlight_Struct *arg0);
 
 
 extern u8 D_80006214(void *);
 
-s32 func_8037E118(void *arg0, s32 arg1) {
+s32 pauseTechCategoryInit(void *arg0, s32 arg1) {
     s16 sp5E;
     s32 *table;
     u8 r;
@@ -440,14 +440,14 @@ s32 func_8037E118(void *arg0, s32 arg1) {
         gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B4 = table[r];
-    func_8037DF24(arg0);
+    pauseTechHighlight(arg0);
 }
-#undef func_8037DF24
-#undef func_8037DF24_Struct
+#undef pauseTechHighlight
+#undef pauseTechHighlight_Struct
 
 
 #define arg1 ((u8 **)a1)
-void func_8037E38C(void *arg0, s32 a1) {
+void pauseComboListInit(void *arg0, s32 a1) {
     s16 sp5E;
     u8 sp5D;
     u8 i;
@@ -471,23 +471,23 @@ void func_8037E38C(void *arg0, s32 a1) {
         (*(u8 **)(a1 + gobjCollectDobjs(arg0) * 4 - 4))[0x22] = 0;
     }
     D_8038A9BC = (void *)arg1[sp5D];
-    func_8037DFDC(arg0);
+    pauseComboHighlight(arg0);
 }
 #undef arg1
 
-#define D_80006214 D_80006214__func_8037E630
+#define D_80006214 D_80006214__pauseComboDrawPreset
 
-typedef struct func_8037E630_Struct {
+typedef struct pauseComboDrawPreset_Struct {
     u8 pad0[0x91];
     s8 unk91;
     u8 pad92[5];
     u8 unk97;
-} func_8037E630_Struct;
+} pauseComboDrawPreset_Struct;
 
-typedef struct func_8037E630_Struct2 {
+typedef struct pauseComboDrawPreset_Struct2 {
     u8 pad0[0x22];
     u8 unk22;
-} func_8037E630_Struct2;
+} pauseComboDrawPreset_Struct2;
 
 extern s32 dobjCreateFillRect();
 extern s32 battleComboTechName(u8, u8, u8);
@@ -495,9 +495,9 @@ extern u8 D_803899E0[];
 extern u8 D_803899EC[];
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_80006214();
-extern struct func_8037EABC_Struct *D_8038A9C0;
+extern struct pauseTechScrollArrows_Struct *D_8038A9C0;
 
-void func_8037E630(func_8037E630_Struct *arg0, func_8037E630_Struct2 **arg1) {
+void pauseComboDrawPreset(pauseComboDrawPreset_Struct *arg0, pauseComboDrawPreset_Struct2 **arg1) {
     s16 sp6E;
     s32 temp_s1;
     u8 j;
@@ -505,7 +505,7 @@ void func_8037E630(func_8037E630_Struct *arg0, func_8037E630_Struct2 **arg1) {
     D_8001B204(3, 0x7D0, 0x3B, D_803899E0, 1, arg0->unk91);
     dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x7E, 0x3F, 8, 8, 8, 0, 0xFF, 0x209, 6);
     gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
-    D_8038A9C0 = (struct func_8037EABC_Struct *)arg1[D_80006214(arg0) - 1];
+    D_8038A9C0 = (struct pauseTechScrollArrows_Struct *)arg1[D_80006214(arg0) - 1];
     if (arg0->unk91 == 2) {
         arg1[D_80006214(arg0) - 1]->unk22 = 0;
     }
@@ -528,7 +528,7 @@ void func_8037E630(func_8037E630_Struct *arg0, func_8037E630_Struct2 **arg1) {
 
 extern u8 D_803899F4[];
 
-void func_8037E920(void *arg0, s32 arg1) {
+void pauseComboDrawCustom(void *arg0, s32 arg1) {
     s16 sp6E;
     u8 i;
     s32 s1;
@@ -536,18 +536,18 @@ void func_8037E920(void *arg0, s32 arg1) {
     dobjCreateFillRect(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
     for (i = 0; i < 5; i++) {
         s1 = i * 0x1A + 0x3C;
-        func_8001B204((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, battleComboTechName(5, ((func_8037E630_Struct *)arg0)->unk97, i));
+        func_8001B204((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, battleComboTechName(5, ((pauseComboDrawPreset_Struct *)arg0)->unk97, i));
         dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x9C, s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
         gobjSetLastDobjColors((s32)arg0, 0x19, 0xD);
-        if (battleComboTechName(5, ((func_8037E630_Struct *)arg0)->unk97, i + 1) == 0) break;
+        if (battleComboTechName(5, ((pauseComboDrawPreset_Struct *)arg0)->unk97, i + 1) == 0) break;
     }
-    ((func_8037E630_Struct2 **)arg1)[D_80006214(arg0) - 1]->unk22 = 0;
+    ((pauseComboDrawPreset_Struct2 **)arg1)[D_80006214(arg0) - 1]->unk22 = 0;
 }
 
 
-struct func_8037EABC_Struct {
+struct pauseTechScrollArrows_Struct {
     u8 pad0[0x10];
-    struct func_8037EABC_Struct *unk10;
+    struct pauseTechScrollArrows_Struct *unk10;
     u8 pad1[0xE];
     u8 unk22;
     u8 pad2[0x72];
@@ -557,8 +557,8 @@ struct func_8037EABC_Struct {
 
 extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 
-void func_8037EABC(struct func_8037EABC_Struct *arg0) {
-    struct func_8037EABC_Struct *temp_s0;
+void pauseTechScrollArrows(struct pauseTechScrollArrows_Struct *arg0) {
+    struct pauseTechScrollArrows_Struct *temp_s0;
 
     temp_s0 = D_8038A9C0;
     temp_s0->unk22 = 1;
@@ -576,33 +576,33 @@ void func_8037EABC(struct func_8037EABC_Struct *arg0) {
     }
 }
 
-#define func_8037D418 func_8037D418__func_8037EBB0
-typedef struct func_8037ED08_StructEnt {
+#define pauseTextPadRight pauseTextPadRight__pauseTechDrawList
+typedef struct pauseTechListBuild_StructEnt {
     u8 unk0;
     u8 pad[5];
-} func_8037ED08_StructEnt;
-extern func_8037ED08_StructEnt D_80183CE0[];
+} pauseTechListBuild_StructEnt;
+extern pauseTechListBuild_StructEnt D_80183CE0[];
 extern u8 D_8038A960[];
-void func_8037D418(u8 *arg0, u8 *arg1, s32 arg2);
+void pauseTextPadRight(u8 *arg0, u8 *arg1, s32 arg2);
 
 
-typedef struct func_8037EBB0_StructEntry {
+typedef struct pauseTechDrawList_StructEntry {
     u8 pad0[3];
     u8 unk3;
     u8 pad4[2];
-} func_8037EBB0_StructEntry;
+} pauseTechDrawList_StructEntry;
 
 extern u8 *gTechNames[];
 extern u8 D_803899FC[];
 extern u8 D_80389A08[];
 extern void B_8001B204(u8, ...);
 
-typedef struct func_8037EBB0_Struct {
+typedef struct pauseTechDrawList_Struct {
     u8 pad0[0x96];
     u8 unk96;
-} func_8037EBB0_Struct;
+} pauseTechDrawList_Struct;
 
-void func_8037EBB0(void *arg0) {
+void pauseTechDrawList(void *arg0) {
     u32 v;
     u8 sp60[0x24];
     s32 s1;
@@ -615,10 +615,10 @@ void func_8037EBB0(void *arg0) {
     done = 0;
     y = 0x46;
     j = 2;
-    for (i = 0, idx = ((func_8037EBB0_Struct *)arg0)->unk96; i < 10; idx++, i++) {
+    for (i = 0, idx = ((pauseTechDrawList_Struct *)arg0)->unk96; i < 10; idx++, i++) {
         v = D_8038A960[idx];
         if ((s32)v < 0xFF && done == 0) {
-            func_8037D418(sp60, gTechNames[v], (u8)(s1 = ((func_8037EBB0_StructEntry *)D_80183CE0)[v].unk3));
+            pauseTextPadRight(sp60, gTechNames[v], (u8)(s1 = ((pauseTechDrawList_StructEntry *)D_80183CE0)[v].unk3));
             B_8001B204(j++, 0x37, (y << 16) >> 16, D_803899FC, 0xFF, 0, sp60, s1);
         } else {
             done = 1;
@@ -628,71 +628,71 @@ void func_8037EBB0(void *arg0) {
         if (j >= 0x1C) break;
     }
 }
-#undef func_8037D418
+#undef pauseTextPadRight
 
-#define D_80183CE0 D_80183CE0__func_8037ED08
-#define func_8037EBB0 func_8037EBB0__func_8037ED08
-#define func_8037ED08_StructEnt func_8037ED08_StructEnt__func_8037ED08
-void func_8037EBB0(void *arg0);
-typedef struct func_8037ED08_StructTable {
+#define D_80183CE0 D_80183CE0__pauseTechListBuild
+#define pauseTechDrawList pauseTechDrawList__pauseTechListBuild
+#define pauseTechListBuild_StructEnt pauseTechListBuild_StructEnt__pauseTechListBuild
+void pauseTechDrawList(void *arg0);
+typedef struct pauseTechListBuild_StructTable {
     u8 data[4];
-} func_8037ED08_StructTable;
-typedef struct func_8037ED08_StructObj {
+} pauseTechListBuild_StructTable;
+typedef struct pauseTechListBuild_StructObj {
     u8 pad[0x96];
     s8 unk96;
     s8 unk97;
-} func_8037ED08_StructObj;
-typedef struct func_8037ED08_StructEnt {
+} pauseTechListBuild_StructObj;
+typedef struct pauseTechListBuild_StructEnt {
     u8 unk0;
     u8 pad[5];
-} func_8037ED08_StructEnt;
+} pauseTechListBuild_StructEnt;
 
-extern func_8037ED08_StructEnt D_80183CE0[];
-extern func_8037ED08_StructTable D_80388CD8;
-extern func_8037ED08_StructTable D_80388CDC;
+extern pauseTechListBuild_StructEnt D_80183CE0[];
+extern pauseTechListBuild_StructTable D_80388CD8;
+extern pauseTechListBuild_StructTable D_80388CDC;
 
-u8 func_8037ED08(void *arg0) {
-    func_8037ED08_StructTable sp34 = D_80388CD8;
-    func_8037ED08_StructTable sp30 = D_80388CDC;
+u8 pauseTechListBuild(void *arg0) {
+    pauseTechListBuild_StructTable sp34 = D_80388CD8;
+    pauseTechListBuild_StructTable sp30 = D_80388CDC;
     u8 saved;
     u8 count;
     u8 i;
 
     count = 0;
-    for (i = sp34.data[((func_8037ED08_StructObj *)arg0)->unk97];
-         i < sp30.data[((func_8037ED08_StructObj *)arg0)->unk97]; i++) {
+    for (i = sp34.data[((pauseTechListBuild_StructObj *)arg0)->unk97];
+         i < sp30.data[((pauseTechListBuild_StructObj *)arg0)->unk97]; i++) {
         if (D_80183CE0[i].unk0 != 0) {
             D_8038A960[count] = i;
             count++;
         }
     }
     D_8038A960[count] = 0xFF;
-    ((func_8037ED08_StructObj *)arg0)->unk96 = 0;
+    ((pauseTechListBuild_StructObj *)arg0)->unk96 = 0;
     saved = count;
-    func_8037EBB0(arg0);
+    pauseTechDrawList(arg0);
     return saved;
 }
 #undef D_80183CE0
-#undef func_8037EBB0
-#undef func_8037ED08_StructEnt
+#undef pauseTechDrawList
+#undef pauseTechListBuild_StructEnt
 
 extern u8 D_8038A950[];
 extern s32 D_8038A9C8;
 
-struct func_8037EDF4_Struct {
+struct pauseOptionsDrawMarks_Struct {
     u8 pad0[0x10];
-    struct func_8037EDF4_Struct *unk10;
-    struct func_8037EDF4_Struct *unk14;
+    struct pauseOptionsDrawMarks_Struct *unk10;
+    struct pauseOptionsDrawMarks_Struct *unk14;
     u8 pad1[0x18];
     u8 *unk30;
 };
 
-void func_8037EDF4(void *arg0) {
+void pauseOptionsDrawMarks(void *arg0) {
     u8 i;
     u8 v;
-    struct func_8037EDF4_Struct *s;
-    struct func_8037EDF4_Struct *t;
-    s = (struct func_8037EDF4_Struct *)D_8038A9C8;
+    struct pauseOptionsDrawMarks_Struct *s;
+    struct pauseOptionsDrawMarks_Struct *t;
+    s = (struct pauseOptionsDrawMarks_Struct *)D_8038A9C8;
     for (i = 0; i < 6; i++) {
         if (D_8038A950[i] == 1) {
             dobjSetPaletteColors(s, 0x10, 0x11);
@@ -718,14 +718,14 @@ void func_8037EDF4(void *arg0) {
 }
 
 
-struct func_8037EF2C_Struct { u8 pad[0x96]; s8 unk96; };
-extern s32 D_80388C18[][3];
+struct pauseOptionsDrawText_Struct { u8 pad[0x96]; s8 unk96; };
+extern s32 gPauseOptionTexts[][3];
 extern u8 D_80389A0C[];
 extern u8 D_80389A14[];
 extern u8 D_80389A1C[];
 
-void func_8037EF2C(void *arg) {
-    struct func_8037EF2C_Struct *arg0 = arg;
+void pauseOptionsDrawText(void *arg) {
+    struct pauseOptionsDrawText_Struct *arg0 = arg;
     u8 s0 = 2;
     s32 s1 = 0;
     u8 s4 = 0;
@@ -737,7 +737,7 @@ void func_8037EF2C(void *arg) {
         s5 = 0x6E;
         s6 = 0x6E;
         if (s1 == arg0->unk96) v = 0xFF; else v = 0x6E;
-        p = D_80388C18[s4];
+        p = gPauseOptionTexts[s4];
         y = s1 * 0x14 + 0x46;
         func_8001B204(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
         if (s1 == arg0->unk96) {
@@ -752,30 +752,30 @@ void func_8037EF2C(void *arg) {
 }
 
 
-struct func_8037F0C8_Sub {
+struct pauseOptionsMoveCursor_Sub {
     u8 pad0[0x2];
     s16 unk2;
 };
 
-struct func_8037F0C8_Inner {
+struct pauseOptionsMoveCursor_Inner {
     u8 pad0[0x30];
-    struct func_8037F0C8_Sub *unk30;
+    struct pauseOptionsMoveCursor_Sub *unk30;
 };
 
-struct func_8037F0C8_Struct {
+struct pauseOptionsMoveCursor_Struct {
     u8 pad0[0x96];
     s8 unk96;
 };
 
-void func_8037F0C8(struct func_8037F0C8_Struct *arg0) {
-    ((struct func_8037F0C8_Inner *) D_8038A9C0)->unk30->unk2 = (s16) ((arg0->unk96 * 0x14) + 0x4A);
+void pauseOptionsMoveCursor(struct pauseOptionsMoveCursor_Struct *arg0) {
+    ((struct pauseOptionsMoveCursor_Inner *) D_8038A9C0)->unk30->unk2 = (s16) ((arg0->unk96 * 0x14) + 0x4A);
     dobjPulseColors(D_8038A9C0, 0x180, 0, 0x1A, 1, 3, 0x1A);
 }
 
 
 extern u8 D_801BBC06[];
 
-s32 func_8037F138(void) {
+s32 pauseOptGetMap(void) {
     if (D_801BBC06[1] == 0) {
         return 1;
     }
@@ -783,7 +783,7 @@ s32 func_8037F138(void) {
 }
 
 
-s32 func_8037F15C(void) {
+s32 pauseOptGetCamera(void) {
     if ((s8) D_801BBC06[2] == 1) {
         return 1;
     }
@@ -791,7 +791,7 @@ s32 func_8037F15C(void) {
 }
 
 
-s32 func_8037F184(void) {
+s32 pauseOptGetDefuser(void) {
     if ((s8) D_801BBC06[3] == 1) {
         return 1;
     }
@@ -801,7 +801,7 @@ s32 func_8037F184(void) {
 
 extern u8 D_8017DCCC;
 
-s32 func_8037F1AC(void) {
+s32 pauseOptGetStance(void) {
     if (D_8017DCCC == 0) {
         return 1;
     }
@@ -809,7 +809,7 @@ s32 func_8037F1AC(void) {
 }
 
 
-s32 func_8037F1D0(void) {
+s32 pauseOptGetBattleCam(void) {
     if (D_801BBC06[5] == 1) {
         return 1;
     }
@@ -817,7 +817,7 @@ s32 func_8037F1D0(void) {
 }
 
 
-s32 func_8037F1F8(void) {
+s32 pauseOptGetBattleDisp(void) {
     if (D_801BBC06[6] == 1) {
         return 1;
     }
@@ -827,7 +827,7 @@ s32 func_8037F1F8(void) {
 
 
 
-void func_8037F220(u8 arg0) {
+void pauseOptSetMap(u8 arg0) {
     if (arg0 == 1) {
         D_801BBC06[1] = 0;
         return;
@@ -838,7 +838,7 @@ void func_8037F220(u8 arg0) {
 }
 
 
-void func_8037F258(u8 arg0) {
+void pauseOptSetCamera(u8 arg0) {
     u8 v = arg0;
 
     if (v == 1) {
@@ -849,7 +849,7 @@ void func_8037F258(u8 arg0) {
 }
 
 
-void func_8037F290(u8 arg0) {
+void pauseOptSetDefuser(u8 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0;
@@ -864,7 +864,7 @@ void func_8037F290(u8 arg0) {
 
 
 
-void func_8037F2C8(u8 arg0) {
+void pauseOptSetStance(u8 arg0) {
     if (arg0 == 1) {
         D_8017DCCC = 0;
         return;
@@ -875,7 +875,7 @@ void func_8037F2C8(u8 arg0) {
 }
 
 
-void func_8037F300(u8 arg0) {
+void pauseOptSetBattleCam(u8 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0;
@@ -888,9 +888,9 @@ void func_8037F300(u8 arg0) {
     }
 }
 
-/* starting point: func_8037F300 (file056), whose assembly is 100% the same as this function's */
+/* starting point: pauseOptSetBattleCam (file056), whose assembly is 100% the same as this function's */
 
-void func_8037F338(u8 arg0) {
+void pauseOptSetBattleDisp(u8 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0;
@@ -904,103 +904,103 @@ void func_8037F338(u8 arg0) {
 }
 
 
-extern s32 D_80388BE8[];
+extern s32 gPauseOptionSetters[];
 
-void func_8037F370(u8 *arg0) {
+void pauseOptionsApply(u8 *arg0) {
     void (*temp_v1)(u8);
     s8 temp_v0;
 
     temp_v0 = arg0[0x96];
-    temp_v1 = (void (*)(u8)) D_80388BE8[temp_v0];
+    temp_v1 = (void (*)(u8)) gPauseOptionSetters[temp_v0];
     if (temp_v1 != NULL) {
         temp_v1(D_8038A950[temp_v0]);
     }
 }
 
 
-extern s32 D_80388BD0[];
+extern s32 gPauseOptionGetters[];
 
-void func_8037F3B4(void) {
+void pauseOptionsRead(void) {
     u8 i;
     s8 (*fn)();
 
     for (i = 0; i < 6; i++) {
-        fn = (s8 (*)())D_80388BD0[i];
+        fn = (s8 (*)())gPauseOptionGetters[i];
         if (fn != NULL) {
             D_8038A950[i] = fn();
         }
     }
 }
 
-#define func_8037D82C func_8037D82C__func_8037F42C
-#define func_8037D9BC func_8037D9BC__func_8037F42C
-#define func_8037DA84 func_8037DA84__func_8037F42C
-#define func_8037FCF8 func_8037FCF8__func_8037F42C
+#define pauseStatusDrawStats pauseStatusDrawStats__pauseStatusInit
+#define pauseStatusDrawCounters pauseStatusDrawCounters__pauseStatusInit
+#define pauseStatusDrawPage pauseStatusDrawPage__pauseStatusInit
+#define pauseStatusMain pauseStatusMain__pauseStatusInit
 extern s32 D_8038A9A0;
 extern void *D_8038A9A8;
 extern void gobjSetMidProc(void *a0, void (*a1)());
 extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
-void func_8037D9BC(s32 arg0, s32 arg1);
-void func_8037DA84(void *a0, void *a1);
-struct func_8037FCF8_Sub {
+void pauseStatusDrawCounters(s32 arg0, s32 arg1);
+void pauseStatusDrawPage(void *a0, void *a1);
+struct pauseStatusMain_Sub {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
 };
-struct func_8037FCF8_Obj {
+struct pauseStatusMain_Obj {
     u8 pad0[0x91];
     s8 unk91;
     u8 pad92[2];
     s8 unk94;
     u8 pad95[0xF];
-    struct func_8037FCF8_Sub *unkA4;
+    struct pauseStatusMain_Sub *unkA4;
 };
-void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1);
+void pauseStatusMain(struct pauseStatusMain_Obj *arg0, u8 *arg1);
 
 
-typedef struct { s16 v[6]; } func_8037F42C_E;
-typedef union { func_8037F42C_E e[6]; s32 w[18]; } func_8037F42C_S48;
-typedef struct { s16 v[3]; } func_8037F42C_S6;
-typedef struct { s16 v[4]; } func_8037F42C_S8;
-typedef struct { u16 v[3][2]; } func_8037F42C_S12;
-typedef struct { u8 v[4]; } func_8037F42C_B4;
-typedef struct { u8 v[6]; } func_8037F42C_B6;
-typedef struct { u8 v[3][2]; } func_8037F42C_B32;
-typedef struct { u8 v[4][2]; } func_8037F42C_B8;
-typedef struct { u8 pad[0x22]; u8 unk22; } func_8037F42C_T;
-typedef struct { u8 pad[0x91]; s8 unk91; u8 pad92[2]; s8 unk94; } func_8037F42C_A;
+typedef struct { s16 v[6]; } pauseStatusInit_E;
+typedef union { pauseStatusInit_E e[6]; s32 w[18]; } pauseStatusInit_S48;
+typedef struct { s16 v[3]; } pauseStatusInit_S6;
+typedef struct { s16 v[4]; } pauseStatusInit_S8;
+typedef struct { u16 v[3][2]; } pauseStatusInit_S12;
+typedef struct { u8 v[4]; } pauseStatusInit_B4;
+typedef struct { u8 v[6]; } pauseStatusInit_B6;
+typedef struct { u8 v[3][2]; } pauseStatusInit_B32;
+typedef struct { u8 v[4][2]; } pauseStatusInit_B8;
+typedef struct { u8 pad[0x22]; u8 unk22; } pauseStatusInit_T;
+typedef struct { u8 pad[0x91]; s8 unk91; u8 pad92[2]; s8 unk94; } pauseStatusInit_A;
 
-extern func_8037F42C_S48 D_80388CE0;
-extern func_8037F42C_S6 D_80388D28;
-extern func_8037F42C_S8 D_80388D30;
-extern func_8037F42C_S12 D_80388D38;
-extern func_8037F42C_B4 D_80388D44;
-extern func_8037F42C_B4 D_80388D48;
-extern func_8037F42C_B6 D_80388D4C;
-extern func_8037F42C_B32 D_80388D54;
-extern func_8037F42C_B8 D_80388D5C;
+extern pauseStatusInit_S48 D_80388CE0;
+extern pauseStatusInit_S6 D_80388D28;
+extern pauseStatusInit_S8 D_80388D30;
+extern pauseStatusInit_S12 D_80388D38;
+extern pauseStatusInit_B4 D_80388D44;
+extern pauseStatusInit_B4 D_80388D48;
+extern pauseStatusInit_B6 D_80388D4C;
+extern pauseStatusInit_B32 D_80388D54;
+extern pauseStatusInit_B8 D_80388D5C;
 extern u8 D_801BBCDC[];
 extern void dobjSetPaletteColor(void *, s32);
-extern void func_8037D82C(void *, void *);
+extern void pauseStatusDrawStats(void *, void *);
 extern void D_80145348(s32, u8, u8);
 extern s32 D_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_8037F42C(func_8037F42C_A *arg0, func_8037F42C_T **arg1) {
+void pauseStatusInit(pauseStatusInit_A *arg0, pauseStatusInit_T **arg1) {
     s16 spE6;
     u8 i;
     u8 spE4;
     u8 v;
 
-    func_8037F42C_S48 sp98;
-    func_8037F42C_S6 sp90;
-    func_8037F42C_S8 sp88;
-    func_8037F42C_S12 sp7C;
-    func_8037F42C_B4 sp78;
-    func_8037F42C_B4 sp74;
-    func_8037F42C_B6 sp6C;
-    func_8037F42C_B32 sp64;
-    func_8037F42C_B8 sp5C;
+    pauseStatusInit_S48 sp98;
+    pauseStatusInit_S6 sp90;
+    pauseStatusInit_S8 sp88;
+    pauseStatusInit_S12 sp7C;
+    pauseStatusInit_B4 sp78;
+    pauseStatusInit_B4 sp74;
+    pauseStatusInit_B6 sp6C;
+    pauseStatusInit_B32 sp64;
+    pauseStatusInit_B8 sp5C;
 
 
     sp98 = D_80388CE0;
@@ -1059,50 +1059,50 @@ void func_8037F42C(func_8037F42C_A *arg0, func_8037F42C_T **arg1) {
             }
         }
         D_8038A9A0 = (s32)arg1[spE4];
-        func_8037D82C(arg0, arg1);
-        func_8037D9BC((s32)arg0, (s32)arg1);
-        func_8037DA84(arg0, arg1);
+        pauseStatusDrawStats(arg0, arg1);
+        pauseStatusDrawCounters((s32)arg0, (s32)arg1);
+        pauseStatusDrawPage(arg0, arg1);
         arg0->unk91 = 0;
         arg0->unk94 = 0;
-        gobjSetMidProc(arg0, func_8037FCF8);
+        gobjSetMidProc(arg0, pauseStatusMain);
     }
 }
-#undef func_8037D82C
-#undef func_8037D9BC
-#undef func_8037DA84
-#undef func_8037FCF8
+#undef pauseStatusDrawStats
+#undef pauseStatusDrawCounters
+#undef pauseStatusDrawPage
+#undef pauseStatusMain
 
-#define func_8037DA84 func_8037DA84__func_8037FCF8
-#define func_8037FCF8_Obj func_8037FCF8_Obj__func_8037FCF8
-#define func_8037FCF8_Sub func_8037FCF8_Sub__func_8037FCF8
-#define func_8037FED4 func_8037FED4__func_8037FCF8
+#define pauseStatusDrawPage pauseStatusDrawPage__pauseStatusMain
+#define pauseStatusMain_Obj pauseStatusMain_Obj__pauseStatusMain
+#define pauseStatusMain_Sub pauseStatusMain_Sub__pauseStatusMain
+#define pauseTechCategoryMain pauseTechCategoryMain__pauseStatusMain
 
-struct func_8037FCF8_Sub {
+struct pauseStatusMain_Sub {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
 };
-struct func_8037FCF8_Obj {
+struct pauseStatusMain_Obj {
     u8 pad0[0x91];
     s8 unk91;
     u8 pad92[2];
     s8 unk94;
     u8 pad95[0xF];
-    struct func_8037FCF8_Sub *unkA4;
+    struct pauseStatusMain_Sub *unkA4;
 };
 extern void func_80020744(s32);
 extern void itemMenuShowPageTabs(void *, s32, s32);
-extern void func_8037DA84(void *, void *);
+extern void pauseStatusDrawPage(void *, void *);
 extern void pauseMenuBuild();
 extern void pauseMenuClose();
 extern void itemMenuClear(void *a0);
 extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
-extern s32 func_8037FED4;
+extern s32 pauseTechCategoryMain;
 extern void dobjListDestroy(s32 a0);
 
-void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
-    struct func_8037FCF8_Sub *sub = arg0->unkA4;
+void pauseStatusMain(struct pauseStatusMain_Obj *arg0, u8 *arg1) {
+    struct pauseStatusMain_Sub *sub = arg0->unkA4;
     s8 old = arg0->unk91;
     u16 f = sub->unkC;
 
@@ -1124,7 +1124,7 @@ void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
     dobjPulseColors(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
     if (arg0->unk94 != 0) {
         dobjListDestroy(D_8038A9A4);
-        func_8037DA84(arg0, arg1);
+        pauseStatusDrawPage(arg0, arg1);
         arg0->unk94 = 0;
     }
     if (sub->unk4 & 0x4000) {
@@ -1137,77 +1137,77 @@ void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
         itemMenuSetProcDelayed(arg0, pauseMenuClose, 3, 1);
     }
 }
-#undef func_8037DA84
-#undef func_8037FCF8_Obj
-#undef func_8037FCF8_Sub
-#undef func_8037FED4
+#undef pauseStatusDrawPage
+#undef pauseStatusMain_Obj
+#undef pauseStatusMain_Sub
+#undef pauseTechCategoryMain
 
-#define func_8037E118 func_8037E118__func_8037FE88
-#define func_8037FED4 func_8037FED4__func_8037FE88
-extern s32 func_8037E118(void *, s32);
-extern s32 func_8037FED4;
+#define pauseTechCategoryInit pauseTechCategoryInit__pauseTechInit
+#define pauseTechCategoryMain pauseTechCategoryMain__pauseTechInit
+extern s32 pauseTechCategoryInit(void *, s32);
+extern s32 pauseTechCategoryMain;
 
 
-void func_8037FE88(void *arg0, s32 arg1) {
+void pauseTechInit(void *arg0, s32 arg1) {
     if (func_80126A0C(arg0, 0x123, 0) != 0) {
-        func_8037E118(arg0, arg1);
-        gobjSetMidProc(arg0, (void (*)())&func_8037FED4);
+        pauseTechCategoryInit(arg0, arg1);
+        gobjSetMidProc(arg0, (void (*)())&pauseTechCategoryMain);
     }
 }
-#undef func_8037E118
-#undef func_8037FED4
+#undef pauseTechCategoryInit
+#undef pauseTechCategoryMain
 
-#define D_8038A9C4 D_8038A9C4__func_8037FED4
-#define func_8037DD6C_Struct func_8037DD6C_Struct__func_8037FED4
-#define func_8037DD6C_StructSub func_8037DD6C_StructSub__func_8037FED4
-#define func_8037DF24 func_8037DF24__func_8037FED4
-#define func_8037DF24_Struct func_8037DF24_Struct__func_8037FED4
-#define func_803800C4 func_803800C4__func_8037FED4
-typedef struct func_8037DD6C_StructSub {
+#define D_8038A9C4 D_8038A9C4__pauseTechCategoryMain
+#define pauseTechSlide_Struct pauseTechSlide_Struct__pauseTechCategoryMain
+#define pauseTechSlide_StructSub pauseTechSlide_StructSub__pauseTechCategoryMain
+#define pauseTechHighlight pauseTechHighlight__pauseTechCategoryMain
+#define pauseTechHighlight_Struct pauseTechHighlight_Struct__pauseTechCategoryMain
+#define pauseTechChosen pauseTechChosen__pauseTechCategoryMain
+typedef struct pauseTechSlide_StructSub {
     s16 unk0;
     s16 unk2;
-} func_8037DD6C_StructSub;
-typedef struct func_8037DD6C_Struct {
+} pauseTechSlide_StructSub;
+typedef struct pauseTechSlide_Struct {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad1[0x1C];
-    func_8037DD6C_StructSub *unk30;
-} func_8037DD6C_Struct;
-extern func_8037DD6C_Struct *D_8038A9C4;
-typedef struct func_8037DF24_Struct {
+    pauseTechSlide_StructSub *unk30;
+} pauseTechSlide_Struct;
+extern pauseTechSlide_Struct *D_8038A9C4;
+typedef struct pauseTechHighlight_Struct {
     u8 pad0[0x10];
-    struct func_8037DF24_Struct *unk10;
+    struct pauseTechHighlight_Struct *unk10;
     u8 pad1[0x83];
     s8 unk97;
-} func_8037DF24_Struct;
-void func_8037DF24(func_8037DF24_Struct *arg0);
+} pauseTechHighlight_Struct;
+void pauseTechHighlight(pauseTechHighlight_Struct *arg0);
 
 
-typedef struct func_8037FED4_Sub {
+typedef struct pauseTechCategoryMain_Sub {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
-} func_8037FED4_Sub;
+} pauseTechCategoryMain_Sub;
 
-typedef struct func_8037FED4_Obj {
+typedef struct pauseTechCategoryMain_Obj {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x59];
     s8 unk97;
     u8 pad98[0xC];
-    func_8037FED4_Sub *unkA4;
-} func_8037FED4_Obj;
+    pauseTechCategoryMain_Sub *unkA4;
+} pauseTechCategoryMain_Obj;
 
 extern void D_801471DC();
 extern void D_80148E44();
-extern void func_803800C4();
+extern void pauseTechChosen();
 
-void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
+void pauseTechCategoryMain(pauseTechCategoryMain_Obj *arg0, s32 arg1) {
     s32 var_s0;
     s8 i;
     u16 temp_a1;
-    func_8037FED4_Sub *temp_v1;
+    pauseTechCategoryMain_Sub *temp_v1;
     s32 var_s1;
     s32 var_s2;
 
@@ -1236,7 +1236,7 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
                 dobjDestroy(var_s1);
                 dobjDestroy(var_s2);
             } else {
-                D_8038A9C4 = ((func_8037DD6C_Struct **)var_s1)[5];
+                D_8038A9C4 = ((pauseTechSlide_Struct **)var_s1)[5];
                 D_8038A9B0 = var_s1;
                 D_8038A9B4 = var_s2;
             }
@@ -1245,7 +1245,7 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
         }
         arg0->unk3C = 0;
         func_80020744(0x104);
-        gobjSetMidProc(arg0, (void (*)())func_803800C4);
+        gobjSetMidProc(arg0, (void (*)())pauseTechChosen);
         return;
     }
     if (temp_v1->unk4 & 0x4000) {
@@ -1263,58 +1263,58 @@ block_17:
         func_80020744(0x300);
     }
     arg0->unk97 = arg0->unk97 + var_s0;
-    func_8037DF24((func_8037DF24_Struct *)arg0);
+    pauseTechHighlight((pauseTechHighlight_Struct *)arg0);
 }
 #undef D_8038A9C4
-#undef func_8037DD6C_Struct
-#undef func_8037DD6C_StructSub
-#undef func_8037DF24
-#undef func_8037DF24_Struct
-#undef func_803800C4
+#undef pauseTechSlide_Struct
+#undef pauseTechSlide_StructSub
+#undef pauseTechHighlight
+#undef pauseTechHighlight_Struct
+#undef pauseTechChosen
 
-#define func_8037DD6C func_8037DD6C__func_803800C4
-#define func_8037E38C func_8037E38C__func_803800C4
-#define func_80380168 func_80380168__func_803800C4
-#define func_80380584 func_80380584__func_803800C4
+#define pauseTechSlide pauseTechSlide__pauseTechChosen
+#define pauseComboListInit pauseComboListInit__pauseTechChosen
+#define pauseTechListInit pauseTechListInit__pauseTechChosen
+#define pauseComboSelect pauseComboSelect__pauseTechChosen
 
-struct func_803800C4_Struct {
+struct pauseTechChosen_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x59];
     s8 unk97;
 };
 
-extern void func_80380168();
-extern void func_80380584();
-extern s32 func_8037DD6C(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_8037E38C(void *a0, s32 a1);
+extern void pauseTechListInit();
+extern void pauseComboSelect();
+extern s32 pauseTechSlide(void *a0, s32 a1, s32 a2, s32 a3);
+extern void pauseComboListInit(void *a0, s32 a1);
 
-void func_803800C4(struct func_803800C4_Struct *arg0, s32 arg1) {
+void pauseTechChosen(struct pauseTechChosen_Struct *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
-    if (func_8037DD6C(arg0, D_8038A9B0, D_8038A9B4, 0x28) == 0) {
+    if (pauseTechSlide(arg0, D_8038A9B0, D_8038A9B4, 0x28) == 0) {
         if (arg0->unk97 == 3) {
             arg0->unk97 = 0;
             dobjListDestroy(D_8038A9B0);
-            func_8037E38C(arg0, arg1);
-            gobjSetMidProc(arg0, func_80380584);
+            pauseComboListInit(arg0, arg1);
+            gobjSetMidProc(arg0, pauseComboSelect);
             return;
         }
-        gobjSetMidProc(arg0, func_80380168);
+        gobjSetMidProc(arg0, pauseTechListInit);
     }
 }
-#undef func_8037DD6C
-#undef func_8037E38C
-#undef func_80380168
-#undef func_80380584
+#undef pauseTechSlide
+#undef pauseComboListInit
+#undef pauseTechListInit
+#undef pauseComboSelect
 
-#define func_8037ED08 func_8037ED08__func_80380168
-#define func_803803E4 func_803803E4__func_80380168
+#define pauseTechListBuild pauseTechListBuild__pauseTechListInit
+#define pauseTechListMain pauseTechListMain__pauseTechListInit
 
 extern s32 D_8038A9AC;
-extern s8 func_8037ED08(void *);
-extern void func_803803E4();
+extern s8 pauseTechListBuild(void *);
+extern void pauseTechListMain();
 
-void func_80380168(s32 arg0, s32 *arg1) {
+void pauseTechListInit(s32 arg0, s32 *arg1) {
     s16 sp46;
     u8 sp45;
     extern u8 gobjCollectDobjs();
@@ -1332,42 +1332,42 @@ void func_80380168(s32 arg0, s32 *arg1) {
     gobjSetLastDobjColors(arg0, 0, 1);
     dobjCreateSprite(arg0, &sp46, 0xE6, 0x29, 0xBE, 8, 8, 0, 8, 0xFF, 0x209, 5);
     gobjSetLastDobjColors(arg0, 0, 1);
-    D_8038A9C0 = (struct func_8037EABC_Struct *) arg1[sp45];
+    D_8038A9C0 = (struct pauseTechScrollArrows_Struct *) arg1[sp45];
     D_8038A9C0->unk10->unk22 = 0;
     D_8038A9C0->unk22 = D_8038A9C0->unk10->unk22;
-    ((struct func_8037EABC_Struct *) arg0)->unk95 = func_8037ED08((void *) arg0);
-    gobjSetMidProc((void *) arg0, func_803803E4);
+    ((struct pauseTechScrollArrows_Struct *) arg0)->unk95 = pauseTechListBuild((void *) arg0);
+    gobjSetMidProc((void *) arg0, pauseTechListMain);
 }
-#undef func_8037ED08
-#undef func_803803E4
+#undef pauseTechListBuild
+#undef pauseTechListMain
 
-#define func_8037EABC func_8037EABC__func_803803E4
-#define func_8037EBB0 func_8037EBB0__func_803803E4
-#define func_803804F0 func_803804F0__func_803803E4
-void func_8037EABC(struct func_8037EABC_Struct *arg0);
-typedef struct func_803804F0_Struct {
+#define pauseTechScrollArrows pauseTechScrollArrows__pauseTechListMain
+#define pauseTechDrawList pauseTechDrawList__pauseTechListMain
+#define pauseTechReturn pauseTechReturn__pauseTechListMain
+void pauseTechScrollArrows(struct pauseTechScrollArrows_Struct *arg0);
+typedef struct pauseTechReturn_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x97 - 0x3E];
     s8 unk97;
-} func_803804F0_Struct;
-void func_803804F0(func_803804F0_Struct *arg0, s32 arg1);
+} pauseTechReturn_Struct;
+void pauseTechReturn(pauseTechReturn_Struct *arg0, s32 arg1);
 extern void msgClearLinesFrom(s32 a0);
 
-typedef struct func_803803E4_Struct {
+typedef struct pauseTechListMain_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x57];
     u8 unk95;
     s8 unk96;
     u8 pad2[0xD];
-    struct func_8037FCF8_Sub *unkA4;
-} func_803803E4_Struct;
+    struct pauseStatusMain_Sub *unkA4;
+} pauseTechListMain_Struct;
 
-extern void func_8037EBB0(void *);
+extern void pauseTechDrawList(void *);
 
-void func_803803E4(func_803803E4_Struct *arg0, s32 arg1) {
-    struct func_8037FCF8_Sub *sp24;
+void pauseTechListMain(pauseTechListMain_Struct *arg0, s32 arg1) {
+    struct pauseStatusMain_Sub *sp24;
     s32 temp_a2;
     s32 var_v0;
     u16 temp_a1;
@@ -1386,15 +1386,15 @@ void func_803803E4(func_803803E4_Struct *arg0, s32 arg1) {
     }
     if (temp_a2 != var_v0) {
         func_80020744(0x300);
-        func_8037EBB0(arg0);
+        pauseTechDrawList(arg0);
     }
-    func_8037EABC((struct func_8037EABC_Struct *)arg0);
+    pauseTechScrollArrows((struct pauseTechScrollArrows_Struct *)arg0);
     var_v0 = sp24->unk4;
     if (var_v0 & 0x4000) {
         msgClearLinesFrom(2);
         arg0->unk3C = 0;
         dobjListDestroy(D_8038A9AC);
-        gobjSetMidProc(arg0, func_803804F0);
+        gobjSetMidProc(arg0, pauseTechReturn);
         return;
     }
     if (var_v0 & 0x1000) {
@@ -1402,49 +1402,49 @@ void func_803803E4(func_803803E4_Struct *arg0, s32 arg1) {
         itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
     }
 }
-#undef func_8037EABC
-#undef func_8037EBB0
-#undef func_803804F0
+#undef pauseTechScrollArrows
+#undef pauseTechDrawList
+#undef pauseTechReturn
 
-#define gobjSetMidProc gobjSetMidProc__func_803804F0
-#define dobjListDestroy dobjListDestroy__func_803804F0
-#define func_8037DD6C func_8037DD6C__func_803804F0
-#define func_8037E118 func_8037E118__func_803804F0
-#define func_8037FED4 func_8037FED4__func_803804F0
+#define gobjSetMidProc gobjSetMidProc__pauseTechReturn
+#define dobjListDestroy dobjListDestroy__pauseTechReturn
+#define pauseTechSlide pauseTechSlide__pauseTechReturn
+#define pauseTechCategoryInit pauseTechCategoryInit__pauseTechReturn
+#define pauseTechCategoryMain pauseTechCategoryMain__pauseTechReturn
 
 
 extern void gobjSetMidProc(void *, s32);
 extern void dobjListDestroy(void *);
-extern s32 func_8037DD6C(void *, s32, s32, s16);
-extern s32 func_8037E118(void *, s32);
-extern s32 func_8037FED4;
+extern s32 pauseTechSlide(void *, s32, s32, s16);
+extern s32 pauseTechCategoryInit(void *, s32);
+extern s32 pauseTechCategoryMain;
 
-void func_803804F0(func_803804F0_Struct *arg0, s32 arg1) {
+void pauseTechReturn(pauseTechReturn_Struct *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
-    if (func_8037DD6C(arg0, D_8038A9B0, D_8038A9B4, (s16) ((arg0->unk97 * 0x1E) + 0x4B)) == 0) {
+    if (pauseTechSlide(arg0, D_8038A9B0, D_8038A9B4, (s16) ((arg0->unk97 * 0x1E) + 0x4B)) == 0) {
         dobjListDestroy(D_8038A9B0);
-        func_8037E118(arg0, arg1);
-        gobjSetMidProc(arg0, &func_8037FED4);
+        pauseTechCategoryInit(arg0, arg1);
+        gobjSetMidProc(arg0, &pauseTechCategoryMain);
     }
 }
 #undef gobjSetMidProc
 #undef dobjListDestroy
-#undef func_8037DD6C
-#undef func_8037E118
-#undef func_8037FED4
+#undef pauseTechSlide
+#undef pauseTechCategoryInit
+#undef pauseTechCategoryMain
 
-#define func_8037E630 func_8037E630__func_80380584
-#define func_8037E920 func_8037E920__func_80380584
-#define func_80380778 func_80380778__func_80380584
-#define func_80380908 func_80380908__func_80380584
+#define pauseComboDrawPreset pauseComboDrawPreset__pauseComboSelect
+#define pauseComboDrawCustom pauseComboDrawCustom__pauseComboSelect
+#define pauseComboShowPreset pauseComboShowPreset__pauseComboSelect
+#define pauseComboShowCustom pauseComboShowCustom__pauseComboSelect
 
-struct func_80380584_Sub {
+struct pauseComboSelect_Sub {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
 };
-struct func_80380584_Obj {
+struct pauseComboSelect_Obj {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x53];
@@ -1452,16 +1452,16 @@ struct func_80380584_Obj {
     u8 pad92[5];
     s8 unk97;
     u8 pad98[0xC];
-    struct func_80380584_Sub *unkA4;
+    struct pauseComboSelect_Sub *unkA4;
 };
-extern void func_8037E630(void *, s32);
-extern void func_8037E920(void *, s32);
+extern void pauseComboDrawPreset(void *, s32);
+extern void pauseComboDrawCustom(void *, s32);
 extern u8 D_80389A24[];
-extern void func_80380778();
-struct func_80380908_Obj;
-void func_80380908(struct func_80380908_Obj *arg0, s32 arg1);
+extern void pauseComboShowPreset();
+struct pauseComboShowCustom_Obj;
+void pauseComboShowCustom(struct pauseComboShowCustom_Obj *arg0, s32 arg1);
 
-void func_80380584(struct func_80380584_Obj *arg0, s32 arg1) {
+void pauseComboSelect(struct pauseComboSelect_Obj *arg0, s32 arg1) {
     s32 g;
     u16 f;
     s8 sp;
@@ -1484,18 +1484,18 @@ void func_80380584(struct func_80380584_Obj *arg0, s32 arg1) {
     if (g & 0x8000) {
         dobjListDestroy(D_8038A9B0);
         msgClearLinesFrom(2);
-        D_8038A9B8 = (void *)func_8037DC30((s32)arg0, 0x78, 0x28);
-        func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, D_80388C04[arg0->unk97]);
+        D_8038A9B8 = (void *)pauseTechCursorCreate((s32)arg0, 0x78, 0x28);
+        func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, gPauseComboNames[arg0->unk97]);
         if (arg0->unk97 < 2) {
             arg0->unk91 = 2;
-            func_8037E630(arg0, arg1);
+            pauseComboDrawPreset(arg0, arg1);
             func_80020744(0x104);
-            gobjSetMidProc(arg0, func_80380778);
+            gobjSetMidProc(arg0, pauseComboShowPreset);
             return;
         }
-        func_8037E920(arg0, arg1);
+        pauseComboDrawCustom(arg0, arg1);
         func_80020744(0x104);
-        gobjSetMidProc(arg0, func_80380908);
+        gobjSetMidProc(arg0, pauseComboShowCustom);
         return;
     }
     if (g & 0x4000) {
@@ -1503,7 +1503,7 @@ void func_80380584(struct func_80380584_Obj *arg0, s32 arg1) {
         arg0->unk3C = 0;
         arg0->unk97 = 3;
         dobjListDestroy((s32)D_8038A9B8);
-        gobjSetMidProc(arg0, func_803804F0);
+        gobjSetMidProc(arg0, pauseTechReturn);
         return;
     }
     if (g & 0x1000) {
@@ -1516,22 +1516,22 @@ end:
         func_80020744(0x300);
     }
     arg0->unk97 = arg0->unk97 + sp;
-    func_8037DFDC((void *)arg0);
+    pauseComboHighlight((void *)arg0);
 }
-#undef func_8037E630
-#undef func_8037E920
-#undef func_80380778
-#undef func_80380908
+#undef pauseComboDrawPreset
+#undef pauseComboDrawCustom
+#undef pauseComboShowPreset
+#undef pauseComboShowCustom
 
 
-struct func_80380778_Struct { u8 pad0[0x4]; u16 unk4; u8 pad6[6]; u16 unkC; };
-struct func_80380778_Obj { u8 pad0[0x91]; s8 unk91; u8 pad92[0x12]; struct func_80380778_Struct *unkA4; };
+struct pauseComboShowPreset_Struct { u8 pad0[0x4]; u16 unk4; u8 pad6[6]; u16 unkC; };
+struct pauseComboShowPreset_Obj { u8 pad0[0x91]; s8 unk91; u8 pad92[0x12]; struct pauseComboShowPreset_Struct *unkA4; };
 
-void func_80380778(struct func_80380778_Obj *arg0, s32 arg1) {
-    struct func_80380778_Struct *sp3C;
+void pauseComboShowPreset(struct pauseComboShowPreset_Obj *arg0, s32 arg1) {
+    struct pauseComboShowPreset_Struct *sp3C;
     u16 temp_v1;
     s8 var_a2;
-    struct func_8037EABC_Struct *temp_a0;
+    struct pauseTechScrollArrows_Struct *temp_a0;
 
     sp3C = arg0->unkA4;
     var_a2 = 0;
@@ -1548,7 +1548,7 @@ void func_80380778(struct func_80380778_Obj *arg0, s32 arg1) {
         arg0->unk91 = arg0->unk91 + var_a2;
         msgClearLinesFrom(3);
         dobjListDestroy((s32)D_8038A9C0);
-        func_8037E630((func_8037E630_Struct *)arg0, (func_8037E630_Struct2 **)arg1);
+        pauseComboDrawPreset((pauseComboDrawPreset_Struct *)arg0, (pauseComboDrawPreset_Struct2 **)arg1);
     }
     temp_a0 = D_8038A9C0;
     dobjPulseColors(temp_a0, 0x180, 0, 0x1A, 1, 3, 0x1A);
@@ -1557,8 +1557,8 @@ void func_80380778(struct func_80380778_Obj *arg0, s32 arg1) {
     if (sp3C->unk4 & 0x4000) {
         dobjListDestroy((s32)D_8038A9B8);
         msgClearLinesFrom(2);
-        func_8037E38C(arg0, arg1);
-        gobjSetMidProc(arg0, func_80380584);
+        pauseComboListInit(arg0, arg1);
+        gobjSetMidProc(arg0, pauseComboSelect);
         return;
     }
     if (sp3C->unk4 & 0x1000) {
@@ -1568,18 +1568,18 @@ void func_80380778(struct func_80380778_Obj *arg0, s32 arg1) {
 }
 
 
-struct func_80380908_Sub {
+struct pauseComboShowCustom_Sub {
     u8 pad0[0x4];
     u16 unk4;
 };
-struct func_80380908_Obj {
+struct pauseComboShowCustom_Obj {
     u8 pad0[0xA4];
-    struct func_80380908_Sub *unkA4;
+    struct pauseComboShowCustom_Sub *unkA4;
 };
 
 
-void func_80380908(struct func_80380908_Obj *arg0, s32 arg1) {
-    struct func_80380908_Sub *temp_v0;
+void pauseComboShowCustom(struct pauseComboShowCustom_Obj *arg0, s32 arg1) {
+    struct pauseComboShowCustom_Sub *temp_v0;
     s32 temp_v1;
 
     temp_v0 = arg0->unkA4;
@@ -1587,8 +1587,8 @@ void func_80380908(struct func_80380908_Obj *arg0, s32 arg1) {
     if (temp_v1 & 0x4000) {
         dobjListDestroy((s32)D_8038A9B8);
         msgClearLinesFrom(2);
-        func_8037E38C(arg0, arg1);
-        gobjSetMidProc(arg0, func_80380584);
+        pauseComboListInit(arg0, arg1);
+        gobjSetMidProc(arg0, pauseComboSelect);
         return;
     }
     if (temp_v1 & 0x1000) {
@@ -1597,41 +1597,41 @@ void func_80380908(struct func_80380908_Obj *arg0, s32 arg1) {
     }
 }
 
-#define D_8038A9C0 D_8038A9C0__func_803809A4
-#define func_8037EABC_Struct func_8037EABC_Struct__func_803809A4
-#define func_8037EDF4 func_8037EDF4__func_803809A4
-#define func_8037EF2C func_8037EF2C__func_803809A4
-#define func_8037F3B4 func_8037F3B4__func_803809A4
-#define func_80380C5C func_80380C5C__func_803809A4
-struct func_8037EABC_Struct {
+#define D_8038A9C0 D_8038A9C0__pauseOptionsInit
+#define pauseTechScrollArrows_Struct pauseTechScrollArrows_Struct__pauseOptionsInit
+#define pauseOptionsDrawMarks pauseOptionsDrawMarks__pauseOptionsInit
+#define pauseOptionsDrawText pauseOptionsDrawText__pauseOptionsInit
+#define pauseOptionsRead pauseOptionsRead__pauseOptionsInit
+#define pauseOptionsMain pauseOptionsMain__pauseOptionsInit
+struct pauseTechScrollArrows_Struct {
     u8 pad0[0x10];
-    struct func_8037EABC_Struct *unk10;
+    struct pauseTechScrollArrows_Struct *unk10;
     u8 pad1[0xE];
     u8 unk22;
     u8 pad2[0x72];
     u8 unk95;
     s8 unk96;
 };
-extern struct func_8037EABC_Struct *D_8038A9C0;
-void func_8037F3B4(void);
-typedef struct func_80380C5C_Struct {
+extern struct pauseTechScrollArrows_Struct *D_8038A9C0;
+void pauseOptionsRead(void);
+typedef struct pauseOptionsMain_Struct {
     u8 pad0[0x4];
     u16 unk4;
     u8 pad1[6];
     u16 unkC;
-} func_80380C5C_Struct;
-typedef struct func_80380C5C_Obj {
+} pauseOptionsMain_Struct;
+typedef struct pauseOptionsMain_Obj {
     u8 pad0[0x96];
     s8 unk96;
     u8 pad1[0xD];
-    func_80380C5C_Struct *unkA4;
-} func_80380C5C_Obj;
-void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1);
+    pauseOptionsMain_Struct *unkA4;
+} pauseOptionsMain_Obj;
+void pauseOptionsMain(pauseOptionsMain_Obj *arg0, s32 arg1);
 
-extern void func_8037EDF4(void *);
-extern void func_8037EF2C(void *);
+extern void pauseOptionsDrawMarks(void *);
+extern void pauseOptionsDrawText(void *);
 
-void func_803809A4(u8 *arg0, s32 *arg1)
+void pauseOptionsInit(u8 *arg0, s32 *arg1)
 {
     s16 sp5E;
     u8 sp5D;
@@ -1659,51 +1659,51 @@ loop:
         gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
         D_8038A9C0 = (void *)arg1[gobjCollectDobjs(arg0) - 1];
         arg0[0x96] = 0;
-        func_8037F3B4();
-        func_8037EDF4(arg0);
-        func_8037EF2C(arg0);
-        gobjSetMidProc(arg0, func_80380C5C);
+        pauseOptionsRead();
+        pauseOptionsDrawMarks(arg0);
+        pauseOptionsDrawText(arg0);
+        gobjSetMidProc(arg0, pauseOptionsMain);
     }
 }
 #undef D_8038A9C0
-#undef func_8037EABC_Struct
-#undef func_8037EDF4
-#undef func_8037EF2C
-#undef func_8037F3B4
-#undef func_80380C5C
+#undef pauseTechScrollArrows_Struct
+#undef pauseOptionsDrawMarks
+#undef pauseOptionsDrawText
+#undef pauseOptionsRead
+#undef pauseOptionsMain
 
-#define func_8037EDF4 func_8037EDF4__func_80380C5C
-#define func_8037EF2C func_8037EF2C__func_80380C5C
-#define func_8037F0C8 func_8037F0C8__func_80380C5C
-#define func_8037F0C8_Struct func_8037F0C8_Struct__func_80380C5C
-#define func_8037F370 func_8037F370__func_80380C5C
-#define func_80380C5C_Obj func_80380C5C_Obj__func_80380C5C
-#define func_80380C5C_Struct func_80380C5C_Struct__func_80380C5C
-void func_8037EDF4(void *arg0);
-void func_8037EF2C(void *arg);
-struct func_8037F0C8_Struct {
+#define pauseOptionsDrawMarks pauseOptionsDrawMarks__pauseOptionsMain
+#define pauseOptionsDrawText pauseOptionsDrawText__pauseOptionsMain
+#define pauseOptionsMoveCursor pauseOptionsMoveCursor__pauseOptionsMain
+#define pauseOptionsMoveCursor_Struct pauseOptionsMoveCursor_Struct__pauseOptionsMain
+#define pauseOptionsApply pauseOptionsApply__pauseOptionsMain
+#define pauseOptionsMain_Obj pauseOptionsMain_Obj__pauseOptionsMain
+#define pauseOptionsMain_Struct pauseOptionsMain_Struct__pauseOptionsMain
+void pauseOptionsDrawMarks(void *arg0);
+void pauseOptionsDrawText(void *arg);
+struct pauseOptionsMoveCursor_Struct {
     u8 pad0[0x96];
     s8 unk96;
 };
-void func_8037F0C8(struct func_8037F0C8_Struct *arg0);
-void func_8037F370(u8 *arg0);
-typedef struct func_80380C5C_Struct {
+void pauseOptionsMoveCursor(struct pauseOptionsMoveCursor_Struct *arg0);
+void pauseOptionsApply(u8 *arg0);
+typedef struct pauseOptionsMain_Struct {
     u8 pad0[0x4];
     u16 unk4;
     u8 pad1[6];
     u16 unkC;
-} func_80380C5C_Struct;
-typedef struct func_80380C5C_Obj {
+} pauseOptionsMain_Struct;
+typedef struct pauseOptionsMain_Obj {
     u8 pad0[0x96];
     s8 unk96;
     u8 pad1[0xD];
-    func_80380C5C_Struct *unkA4;
-} func_80380C5C_Obj;
+    pauseOptionsMain_Struct *unkA4;
+} pauseOptionsMain_Obj;
 
 
 
-void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
-    func_80380C5C_Struct *sp24;
+void pauseOptionsMain(pauseOptionsMain_Obj *arg0, s32 arg1) {
+    pauseOptionsMain_Struct *sp24;
     u16 f;
     s8 sp21;
 
@@ -1728,10 +1728,10 @@ void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
     if (sp21 != arg0->unk96) {
         func_80020744(0x300);
     }
-    func_8037EDF4(arg0);
-    func_8037EF2C(arg0);
-    func_8037F0C8((void *)arg0);
-    func_8037F370((u8 *)arg0);
+    pauseOptionsDrawMarks(arg0);
+    pauseOptionsDrawText(arg0);
+    pauseOptionsMoveCursor((void *)arg0);
+    pauseOptionsApply((u8 *)arg0);
     if (sp24->unk4 & 0x4000) {
         msgClearLinesFrom(2);
         dobjListDestroy(D_8038A99C);
@@ -1741,37 +1741,37 @@ void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
         itemMenuSetProcDelayed(arg0, pauseMenuClose, 5, 1);
     }
 }
-#undef func_8037EDF4
-#undef func_8037EF2C
-#undef func_8037F0C8
-#undef func_8037F0C8_Struct
-#undef func_8037F370
-#undef func_80380C5C_Obj
-#undef func_80380C5C_Struct
+#undef pauseOptionsDrawMarks
+#undef pauseOptionsDrawText
+#undef pauseOptionsMoveCursor
+#undef pauseOptionsMoveCursor_Struct
+#undef pauseOptionsApply
+#undef pauseOptionsMain_Obj
+#undef pauseOptionsMain_Struct
 
-#define func_80380E4C func_80380E4C__func_80380E10
+#define pauseHolderWait pauseHolderWait__pauseHolderInit
 
 extern void *gobjCreateChild(void *, s32 *);
 extern u8 gPauseMenuDesc[];
-extern void func_80380E4C(s32 arg0, s32 arg1);
+extern void pauseHolderWait(s32 arg0, s32 arg1);
 
-void func_80380E10(s32 arg0, s32 arg1) {
+void pauseHolderInit(s32 arg0, s32 arg1) {
     gobjCreateChild(arg0, gPauseMenuDesc);
-    gobjSetMidProc(arg0, func_80380E4C);
+    gobjSetMidProc(arg0, pauseHolderWait);
 }
-#undef func_80380E4C
+#undef pauseHolderWait
 
 
 extern void gobjDestroy();
 
-typedef struct func_80380E4C_Struct {
+typedef struct pauseHolderWait_Struct {
     u8 pad[8];
     s32 unk8;
-} func_80380E4C_Struct;
+} pauseHolderWait_Struct;
 
-void func_80380E4C(s32 arg0, s32 arg1) {
-    if (((func_80380E4C_Struct *)arg0)->unk8 == 0) {
-        D_80388C60 = 0;
+void pauseHolderWait(s32 arg0, s32 arg1) {
+    if (((pauseHolderWait_Struct *)arg0)->unk8 == 0) {
+        gPauseHolder = 0;
         gobjDestroy();
         return;
     }

@@ -32,7 +32,7 @@ extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern void func_802237B0(s32, s32);
 
 extern void gobjDestroy();
-extern s32 func_8037FFF0();
+extern s32 battleRobotExplodeStep();
 extern s32 func_80129554();
 extern u8 func_80127014[];
 typedef struct {
@@ -75,7 +75,7 @@ extern void func_802237B0();
         func_802237B0(arg0, 0, &D_801BBBF0, a3);
         if ((v0[0x30] & 1) != 1) {
             if (t == 0xF4 || t == 0xF5 || t == 0xF6) {
-                r = func_8037FFF0(arg0);
+                r = battleRobotExplodeStep(arg0);
             } else {
                 r = func_80129554(arg0, 0xFF, 0x40, a3);
             }

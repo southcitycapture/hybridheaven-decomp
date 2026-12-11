@@ -8,7 +8,7 @@ s32 demoTimeElapsed(u64 arg0) {
     u64 temp_ret_2;
     u64 temp_ret_3;
 
-    temp_ret = func_801C0C08();
+    temp_ret = demoClockNow();
     temp_ret_2 = func_80026F58(temp_ret - gDemoStartTime, 0x40);
     temp_ret_3 = func_80026E58(temp_ret_2, 0xBB8);
     return arg0 <= temp_ret_3;

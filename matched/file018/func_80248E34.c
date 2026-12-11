@@ -1,27 +1,27 @@
 #include "common.h"
-typedef struct func_802472C8_StructB {
+typedef struct obj114CamLine47F_StructB {
     u8 pad0[0x30];
     f32 f[6];
-} func_802472C8_StructB;
-typedef struct func_802472C8_StructA {
+} obj114CamLine47F_StructB;
+typedef struct obj114CamLine47F_StructA {
     u8 pad0[0x2C];
-    func_802472C8_StructB *unk2C;
-} func_802472C8_StructA;
-extern func_802472C8_StructA *D_801BBCD8;
+    obj114CamLine47F_StructB *unk2C;
+} obj114CamLine47F_StructA;
+extern obj114CamLine47F_StructA *D_801BBCD8;
 extern s32 func_8001EF38(f32, f32);
-typedef struct func_802474E4_StructNode {
+typedef struct obj114BlendMotion20_StructNode {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_802474E4_StructNode;
+} obj114BlendMotion20_StructNode;
 
 
 typedef struct func_80248E34_StructB {
     u8 pad0[0x30];
-    func_802474E4_StructNode *unk30;
+    obj114BlendMotion20_StructNode *unk30;
 } func_80248E34_StructB;
 typedef struct func_80248E34_StructA {
     u8 pad0[0x24];
@@ -34,8 +34,8 @@ extern void sndSetParam(s32, s32, s16);
 
 void func_80248E34(func_80248E34_StructA *arg0) {
     s32 angle;
-    func_802472C8_StructB *p;
-    func_802474E4_StructNode *n;
+    obj114CamLine47F_StructB *p;
+    obj114BlendMotion20_StructNode *n;
     f32 dx;
     f32 dz;
     s32 angle2;

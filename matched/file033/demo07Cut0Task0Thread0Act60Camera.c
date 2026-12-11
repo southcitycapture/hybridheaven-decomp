@@ -11,9 +11,9 @@ s32 demo07Cut0Task0Thread0Act60Camera(s32 arg0, s32 arg1)
   
   new_var = m5;
   m5 = m2;
-  if (func_8038BEF8(0.0f, 1.0f, -9.6f, 52.6f, (-86.3f), (1.2f), (41.7f), (-96.9f), new_var, m1, m2, new_var, m1, m5) != 0)
+  if (demoCamMove(0.0f, 1.0f, -9.6f, 52.6f, (-86.3f), (1.2f), (41.7f), (-96.9f), new_var, m1, m2, new_var, m1, m5) != 0)
   {
-    func_8038BED4();
+    demoCamMoveStart();
     return 0x3D;
   }
   return 0x3C;

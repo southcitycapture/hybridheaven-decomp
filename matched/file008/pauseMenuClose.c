@@ -12,7 +12,7 @@ extern void gobjDestroy(s32);
 extern void func_8001F6FC(void);
 extern void func_80020744();
 extern s32 func_80126944(void);
-extern s32 func_80148044();
+extern s32 gameIsMode11();
 extern void func_801FBB20();
 
 void pauseMenuClose(s32 arg0, s32 arg1) {
@@ -28,7 +28,7 @@ void pauseMenuClose(s32 arg0, s32 arg1) {
     D_801BBD58 = 0;
     func_8001F6FC();
     func_80020744(4);
-    if (func_80148044() == 0) {
+    if (gameIsMode11() == 0) {
         func_801FBB20();
     }
     gobjDestroy(arg0);

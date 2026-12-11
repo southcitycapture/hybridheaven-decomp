@@ -31,22 +31,22 @@ typedef struct demo25Cut0Task3Thread0Act1_Struct1 {
 } demo25Cut0Task3Thread0Act1_Struct1;
 #define O(i) (((demo25Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)[i]->unk30)
 
-extern u32 func_801C1134(s32, s32);
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
+extern u32 demoFrameTimerGet(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
 
 s32 demo25Cut0Task3Thread1Act6(s32 arg0, s32 arg1) {
     f32 t;
     f32 a;
     f32 b;
 
-    t = (f32)func_801C1134(3, 1) / 10.0f;
+    t = (f32)demoFrameTimerGet(3, 1) / 10.0f;
     a = 15.0f * t;
     b = -15.0f * t;
     O(2)->unk4 = a;
     O(3)->unk4 = b;
-    if (func_801C1088(3, 1, 10) != 0) {
-        func_801C10D8(3, 1);
+    if (demoFrameTimerElapsed(3, 1, 10) != 0) {
+        demoFrameTimerStop(3, 1);
         D_801E72AC = 0;
         return 7;
     }

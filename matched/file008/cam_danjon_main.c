@@ -118,7 +118,7 @@ extern cam_danjon_main_G D_801BBBF0;
 #define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
-extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
+extern void dbgPrintf(u8, s16, s16, u8 *, ...);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -491,7 +491,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                                 CAM->unk34 = ((((f64) PL->unk8 + 25.0 + 10.0) - (f64) arg0->unk94) * 0.25) + (f64) arg0->unk94;
                             }
                         }
-                        func_8001DFFC(8, 0x14, 0x6E, "HIGH %d LOW %d", (s32) D_80163948, (s32) D_8016394C);
+                        dbgPrintf(8, 0x14, 0x6E, "HIGH %d LOW %d", (s32) D_80163948, (s32) D_8016394C);
                     } else if (D_80163870 == 0) {
                         sp100 = (f64) CAM->unk34 - ((f64) PL->unk8 + 25.0 + (f64) GG->unk320);
                         if ((f64) sp100 > 1.0) {

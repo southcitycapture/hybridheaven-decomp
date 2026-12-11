@@ -1,7 +1,7 @@
 #include "context.h"
 s32 resCount();                                /* extern */
 u16 func_80017014(s32 arg0);
-s32 func_800170C8(s32);                             /* extern */
+s32 resFree(s32);                             /* extern */
 
 
 /* GGA: resFreeAllBut */
@@ -17,7 +17,7 @@ loop_1:
         temp_v0 = func_80017014(var_s0);
         if (temp_v0 != 0) {
             if (temp_v0 != arg0) {
-                var_s1 = func_800170C8(temp_v0 & 0xFFFF);
+                var_s1 = resFree(temp_v0 & 0xFFFF);
             } else {
                 var_s0 += 1;
             }

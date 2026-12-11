@@ -4,14 +4,14 @@ extern s32 D_801BBC2C;
 extern s32 func_80010550(s32, s32);
 extern s32 func_80011140();
 extern void func_8001F74C(void *);
-extern s32 func_8001F7B0();
+extern s32 gobjTestFlag2();
 extern s32 func_8013A1B4();
 extern s32 func_801517CC();
 extern void *D_8008D5D4;
 extern void gobjDestroy();
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8001F790(void *);
+extern void gobjSetFlag2(void *);
 extern void func_80126EAC(void *, s32);
 extern void motionModelSetup();
 
@@ -293,7 +293,7 @@ func_8015105C_Struct *func_8015105C(u16 arg0) {
 
     temp_v0 = func_8012C4D0(D_801BBC2C, gMotionModelDesc, 1);
     if (temp_v0 != NULL) {
-        func_8001F790(temp_v0);
+        gobjSetFlag2(temp_v0);
         temp_v0->unk2C = temp_v0->unk2C | 0x20;
         temp_v0->unk90 = 1;
         temp_v0->unk91 = 0;
@@ -314,7 +314,7 @@ typedef struct func_80151114_Struct {
 
 
 s32 func_80151114(func_80151114_Struct *arg0) {
-    if ((arg0 != NULL) && (func_8001F7B0() != 0)) {
+    if ((arg0 != NULL) && (gobjTestFlag2() != 0)) {
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, motionModelWaitDestroy);
         return 1;
@@ -540,14 +540,14 @@ s32 func_801514B0(func_801514B0_Struct *arg0, s16 arg1)
 }
 
 
-typedef struct func_80151504_Struct {
+typedef struct motionModelSetVec_Struct {
     u8 pad[0x40];
     f32 unk40;
     f32 unk44;
     f32 unk48;
-} func_80151504_Struct;
+} motionModelSetVec_Struct;
 
-s32 func_80151504(func_80151504_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
+s32 motionModelSetVec(motionModelSetVec_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (func_801517CC() != 0) {
         arg0->unk40 = arg1;
         arg0->unk44 = arg2;
@@ -559,20 +559,20 @@ s32 func_80151504(func_80151504_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 
 
-struct func_8015155C_Struct {
+struct motionModelGetVec_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
     f32 unk48;
 };
 
-struct func_8015155C_Dst {
+struct motionModelGetVec_Dst {
     f32 unk0;
     f32 unk4;
     f32 unk8;
 };
 
-s32 func_8015155C(struct func_8015155C_Struct *arg0, struct func_8015155C_Dst *arg1) {
+s32 motionModelGetVec(struct motionModelGetVec_Struct *arg0, struct motionModelGetVec_Dst *arg1) {
     if (func_801517CC() != 0) {
         arg1->unk0 = arg0->unk40;
         arg1->unk4 = arg0->unk44;
@@ -729,7 +729,7 @@ typedef struct func_801517CC_Struct {
 } func_801517CC_Struct;
 
 s32 func_801517CC(func_801517CC_Struct *arg0) {
-    return arg0 != NULL && func_8001F7B0() != 0 && (arg0->unk90 & 1) == 0;
+    return arg0 != NULL && gobjTestFlag2() != 0 && (arg0->unk90 & 1) == 0;
 }
 
 
@@ -758,7 +758,7 @@ typedef struct func_8015180C_Struct {
 s32 func_8015180C(func_8015180C_Struct *arg0, func_8015180C_Struct *arg1)
 {
     void *temp_t0;
-    if (func_8001F7B0() != 0) {
+    if (gobjTestFlag2() != 0) {
         arg0->unk2C = arg0->unk2C | 0x8000;
         temp_t0 = (void *) func_80126EAC;
         arg0->unk72 = arg1->unk72;

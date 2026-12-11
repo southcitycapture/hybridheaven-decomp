@@ -29,7 +29,7 @@ case0:
     goto ret5;
 case1:
     if (demoTimeElapsed(0x2C60AD4) != 0) {
-        func_801CC4D8(2, 0x03480042, 0, 0, 5.0f);
+        demoMotionBlend(2, 0x03480042, 0, 0, 5.0f);
         return 6;
     }
     goto ret5;

@@ -20,12 +20,12 @@ extern u8 D_801BC3D8[];
 extern s8 D_8023C264;
 extern u8 D_8023C924[];
 extern u8 battleMgrLoadEffectsAndCpu[];
-extern void func_8022C7A4(void *);
-extern void func_8022CABC();
-extern void func_8022CAFC(void *);
-extern s16 func_8022D954(void *);
-extern void func_80232820();
-extern void func_80232FEC(void *);
+extern void battleFighterInitFromSave(void *);
+extern void battleCopyPlayerFighterToOpponent();
+extern void battleFighterInitEnemy(void *);
+extern s16 battleFighterSineInit(void *);
+extern void battleApplyStatBonus();
+extern void battleFindDominantTechGroup(void *);
 extern s32 func_80236C9C();
 extern void func_80244410(void *);
 
@@ -54,19 +54,19 @@ void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1) {
     } else if ((G->unkDC->unk63 != 0) && (G->unkEC->unk63 != 0) && (v == 3)) {
         arg0->unk9C = gobjCreateChild(arg0, D_8023C924);
         if ((G->unk2C == 0xA) || (G->unk2C == 0xB)) {
-            func_8022C7A4(D_801BC3D8);
+            battleFighterInitFromSave(D_801BC3D8);
             func_80244410(D_801BC03C);
             func_80244410(D_801BC3D8);
-            func_80232FEC(G->unkDC);
-            func_80232FEC(G->unkEC);
+            battleFindDominantTechGroup(G->unkDC);
+            battleFindDominantTechGroup(G->unkEC);
         } else {
-            func_80232FEC(G->unkDC);
-            func_8022CABC();
-            func_8022CAFC(G->unkEC);
-            func_80232820();
+            battleFindDominantTechGroup(G->unkDC);
+            battleCopyPlayerFighterToOpponent();
+            battleFighterInitEnemy(G->unkEC);
+            battleApplyStatBonus();
         }
-        G->unk4A2 = func_8022D954(D_801BC03C);
-        G->unk83E = func_8022D954(D_801BC3D8);
+        G->unk4A2 = battleFighterSineInit(D_801BC03C);
+        G->unk83E = battleFighterSineInit(D_801BC3D8);
         v = G->unk1034;
         if (v == 1) {
             G->unk7EE = G->unk7EC;

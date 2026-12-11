@@ -10,14 +10,14 @@ extern s32 mainSchedGetGfxQ(void *);
 extern void mainSchedAddClient(void *, void *, void *);
 extern void mainGameFrame(void);
 extern void mainPreNmiFrame(void);
-extern void func_80001BC0(void);
+extern void mainInitGfxTasks(void);
 extern void dmaInitHandles(void);
 extern void joyInitControllers(void);
 extern void contPakRumbleUpdate(void);
 extern s32 fileLoad(s32, s32);
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(s32);
-extern void func_80007B70(void);
+extern void mainInitWork(void);
 extern void resClearTable(void);
 extern void heapInit(void *, s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
@@ -49,8 +49,8 @@ void mainBootThread(s32 arg0) {
 
     sp30 = NULL;
     dmaInitHandles();
-    func_80007B70();
-    func_80001BC0();
+    mainInitWork();
+    mainInitGfxTasks();
     osCreateMesgQueue(D_8005C268, D_8005C280, 1);
     osCreateMesgQueue(D_8005C288, D_8005C2A0, 0x40);
     mainIsHiRes();

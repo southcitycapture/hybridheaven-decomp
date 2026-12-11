@@ -4,7 +4,7 @@ extern u16 itemObjNewId();
 extern u8 *itemObjAlloc(void);
 extern void *itemObjFind(u16 arg0);
 extern s32 itemObjFindSaved(u16);
-s32 func_801FF180(f32, f32, s32, s16, void *, u8, u16);
+s32 itemObjCreate(f32, f32, s32, s16, void *, u8, u16);
 
 struct func_8014ADB4_Struct {
     u8 unk0;
@@ -45,7 +45,7 @@ u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16
         }
         p->unk8 = arg5;
         p->unk9 = arg6;
-        p->unk4 = func_801FF180(arg0, arg1, arg2, arg3, p, arg5, arg6);
+        p->unk4 = itemObjCreate(arg0, arg1, arg2, arg3, p, arg5, arg6);
         if (p->unk4 == 0) {
             return 0;
         }

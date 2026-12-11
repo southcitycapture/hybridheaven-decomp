@@ -209,7 +209,7 @@ class PreservationTests(unittest.TestCase):
     def test_blocklist_change_in_another_unit_keeps_snapshot(self):
         # removing two file028 lines once sent every unit through the rebuild path (file016 raised "cannot rebuild")
         self.assertTrue(self.snapshot(blocklist="file028 func_801F8008\n",
-                                      head_blocklist="file028 func_801F8008\nfile028 func_801FC490\n"))
+                                      head_blocklist="file028 func_801F8008\nfile028 func_801FFFF0\n"))
 
     def test_comment_only_blocklist_change_keeps_snapshot(self):
         self.assertTrue(self.snapshot(blocklist="# a note\n"))

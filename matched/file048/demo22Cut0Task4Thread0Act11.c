@@ -16,20 +16,20 @@ s32 demo22Cut0Task4Thread0Act11(s32 arg0, s32 arg1) {
     if (v == 2) goto c2;
     return 0xB;
 c0:
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         p = ((demo22Cut0Task4Thread0Act11_StructV *)D_801DAB14)->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67C, 1.20000005f, 1.0f);
-        func_801CC470(0, 0x0348005E, 0, 0, 6.0f);
+        demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67C, 1.20000005f, 1.0f);
+        demoMotionSet(0, 0x0348005E, 0, 0, 6.0f);
         D_801E9FFC = 1;
     }
     goto out;
 c1:
-    func_801CC4D8(0, 0x04100034, 0, 0, 5.0f);
+    demoMotionBlend(0, 0x04100034, 0, 0, 5.0f);
     D_801E9FFC = 2;
     goto out;
 c2:
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x04100034, 0, 0, 5.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x04100034, 0, 0, 5.0f);
         return 0xC;
     }
 out:

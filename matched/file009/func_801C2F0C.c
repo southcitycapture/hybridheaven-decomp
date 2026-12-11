@@ -21,8 +21,8 @@ struct func_801C2F0C_Struct20 {
     s32 unk1C;
 };
 extern u16 func_801C3B5C(void);
-extern void func_801C3BAC(u16);
-extern s32 func_801C3BBC();
+extern void playerSetAct(u16);
+extern s32 playerGetAct();
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
 extern u8 D_801BBDA0[];
 struct playerAct6Turn_Struct10 {
@@ -42,13 +42,13 @@ s32 func_801C2F0C(u16 arg0, void *arg1) {
             *(struct func_801C2F0C_Struct20 *) (D_801BBDA0 + 8) = *src;
         }
         D_801BBBF0.unk1B4 = 0;
-        if (func_801C3BBC() != 0) {
+        if (playerGetAct() != 0) {
             D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 | 1;
         }
         D_801BBBF0.unk1E0 = D_801E0B10.unk8;
-        func_801C3BAC(arg0);
+        playerSetAct(arg0);
         func_801C3B5C();
-        func_801C3BBC();
+        playerGetAct();
         return 1;
     }
     return 0;

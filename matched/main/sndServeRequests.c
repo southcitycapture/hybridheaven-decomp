@@ -2,13 +2,13 @@
 extern u8 D_800CBB22;
 extern s32 D_800CBB48;
 extern void (*D_80047E0C[])(void);
-void func_80021EB8(void);
+void sndStartMusic(void);
 
 
 extern u32 D_800CBB28[];
 extern u8 D_800CBB20;
-void func_80021094(void);
-void func_80021968(s32);
+void sndServeQueue(void);
+void sndStartSound(s32);
 void sndAddSlot(void);
 void sndApplyParam(s32);
 
@@ -25,16 +25,16 @@ void sndServeRequests(void) {
             if (id < 0x10) {
                 D_80047E0C[id - 1]();
             } else {
-                func_80021EB8();
+                sndStartMusic();
             }
         } else if (id < 0x8000) {
-            func_80021968(0);
+            sndStartSound(0);
         } else {
             sndAddSlot();
         }
     }
     i = 0;
-    func_80021094();
+    sndServeQueue();
     while (D_800CBB20 != 0) {
         sndApplyParam(i);
         i++;

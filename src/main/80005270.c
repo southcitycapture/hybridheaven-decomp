@@ -28,8 +28,8 @@ struct gobjCollectDobjs_Struct {
 };
 s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0);
 
-extern s32 func_8001F718();
-extern s32 func_8001F76C(void *);
+extern s32 gobjIsPaused();
+extern s32 gobjIsPausable(void *);
 extern u32 D_8008D5D8[];
 
 typedef struct gobjRunAll_Struct {
@@ -60,7 +60,7 @@ void gobjRunAll(void) {
             D_8008D5D0 = (s32)s0->unk0;
             gobjCollectDobjs((void *)s0);
             s3 = (gobjRunAll_Struct *)D_8008D5D4;
-            if (func_8001F718() == 0 || func_8001F76C(D_8008D5D4) == 0) {
+            if (gobjIsPaused() == 0 || gobjIsPausable(D_8008D5D4) == 0) {
                 s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 f = s0->unk18;
                 if (f != 0 && !(f & 0x800000)) {
@@ -817,7 +817,7 @@ void *func_80005F6C(s32 arg0, struct dobjCreate_Struct *arg1) {
 }
 
 
-void func_80005F8C(s32 arg0, void *arg1, s32 arg2) {
+void dobjCreateWithPriorityWrapper(s32 arg0, void *arg1, s32 arg2) {
     dobjCreateWithPriority(arg0, arg1, arg2);
 }
 
@@ -1375,19 +1375,19 @@ struct dobjInit_Struct1 {
     u16 unkA;
     s32 unkC;
 };
-extern void func_80007BD0(void *, s32);
-extern void func_800080D4(void *, s32);
-extern void func_800085A0(void *, s32);
-extern void func_80008A0C(void *, s32);
-extern void func_80008E60(void *, s32);
-extern void func_80009190(void *, s32);
-extern void func_8000A060(void *, s32);
-extern void func_8000A780(void *, s32);
-extern void func_8000B960(void *, s32);
-extern void func_8000BAD8(void *, s32);
-extern void func_8000D100(void *, s32);
-extern void func_80011900(void *, s32);
-extern void func_80013730(void *, s32);
+extern void dobjCamPerspLookAtInit(void *, s32);
+extern void dobjCamPerspAnglesInit(void *, s32);
+extern void dobjCamFrustumLookAtInit(void *, s32);
+extern void dobjCamFrustumAnglesInit(void *, s32);
+extern void dobjCamScreenInit(void *, s32);
+extern void dobjTextLineInit(void *, s32);
+extern void dobjFontTextInit(void *, s32);
+extern void dobjBoxInit(void *, s32);
+extern void dobjModelInit(void *, s32);
+extern void dobjModelSmallInit(void *, s32);
+extern void dobjSprite2DInit(void *, s32);
+extern void dobjScreenRectInit(void *, s32);
+extern void dobjTileMapInit(void *, s32);
 
 s32 dobjInit(void *a0, void *a1) {
     struct dobjInit_Struct *arg0 = a0;
@@ -1398,19 +1398,19 @@ s32 dobjInit(void *a0, void *a1) {
     arg0->unk24 = arg1->unk4;
     arg0->unk28 = arg1->unk8;
     switch (arg0->unk2A) {
-    case 1: func_80007BD0(arg0, arg1->unkC); break;
-    case 2: func_800080D4(arg0, arg1->unkC); break;
-    case 3: func_800085A0(arg0, arg1->unkC); break;
-    case 4: func_80008A0C(arg0, arg1->unkC); break;
-    case 5: func_80008E60(arg0, arg1->unkC); break;
-    case 6: func_8000B960(arg0, arg1->unkC); break;
-    case 12: func_8000BAD8(arg0, arg1->unkC); break;
-    case 7: func_8000D100(arg0, arg1->unkC); break;
-    case 13: func_80011900(arg0, arg1->unkC); break;
-    case 8: func_8000A780(arg0, arg1->unkC); break;
-    case 9: func_80009190(arg0, arg1->unkC); break;
-    case 10: func_8000A060(arg0, arg1->unkC); break;
-    case 11: func_80013730(arg0, arg1->unkC); break;
+    case 1: dobjCamPerspLookAtInit(arg0, arg1->unkC); break;
+    case 2: dobjCamPerspAnglesInit(arg0, arg1->unkC); break;
+    case 3: dobjCamFrustumLookAtInit(arg0, arg1->unkC); break;
+    case 4: dobjCamFrustumAnglesInit(arg0, arg1->unkC); break;
+    case 5: dobjCamScreenInit(arg0, arg1->unkC); break;
+    case 6: dobjModelInit(arg0, arg1->unkC); break;
+    case 12: dobjModelSmallInit(arg0, arg1->unkC); break;
+    case 7: dobjSprite2DInit(arg0, arg1->unkC); break;
+    case 13: dobjScreenRectInit(arg0, arg1->unkC); break;
+    case 8: dobjBoxInit(arg0, arg1->unkC); break;
+    case 9: dobjTextLineInit(arg0, arg1->unkC); break;
+    case 10: dobjFontTextInit(arg0, arg1->unkC); break;
+    case 11: dobjTileMapInit(arg0, arg1->unkC); break;
     }
     return 0;
 }

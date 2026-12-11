@@ -37,10 +37,10 @@ extern f32 D_801CD094[];
 extern u8 D_801CCC40[];
 extern u8 D_801CCCA8[];
 extern u16 D_801CFDAC[];
-extern s32 func_801C5AD4(u8);
+extern s32 vsSelectTakenByOther(u8);
 extern void gobjOverrideDobjDls(void *, s32);
 extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
-extern u8 func_801C8568[];
+extern u8 vsModelMain[];
 
 void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     func_801C8328_Src *sp2C;
@@ -59,7 +59,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     if (arg0->unk90 == 0) {
         arg0->unk24->unk2C->unk12 = 0;
     }
-    if (func_801C5AD4(arg0->unk90) != 0) {
+    if (vsSelectTakenByOther(arg0->unk90) != 0) {
         gobjOverrideDobjDls(arg0, (s32)D_801CCC40 | 0x40000000);
         gobjSetDobjsRGBA(arg0, 0, 0, 0, 0);
     } else {
@@ -84,6 +84,6 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
         extern void gobjSetMidProc();
-        gobjSetMidProc(arg0, func_801C8568);
+        gobjSetMidProc(arg0, vsModelMain);
     }
 }

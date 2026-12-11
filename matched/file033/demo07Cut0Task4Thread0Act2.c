@@ -1,7 +1,7 @@
 #include "common.h"
 
-void func_801C0D04(s32, s32);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+void demoTimerStart(s32, s32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern u8 *D_801DAB14;
 
 #define FIELD_P(p, off) (*(u8**)((u8*)(p) + (off)))
@@ -15,8 +15,8 @@ s32 demo07Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         *(f32 *)(FIELD_P(FIELD_P(FIELD_P(D_801DAB14, 0x8), 0x24), 0x2C) + 0x8) = 0.0f;
         *(f32 *)(FIELD_P(FIELD_P(FIELD_P(D_801DAB14, 0x8), 0x24), 0x2C) + 0xC) = (38.9f);
         *(s16 *)(FIELD_P(FIELD_P(FIELD_P(D_801DAB14, 0x8), 0x24), 0x2C) + 0x12) = 0x1000;
-        func_801CC470(0, 0x0168003E, 0, 0x1100, 1.0f);
-        func_801C0D04(4, 0);
+        demoMotionSet(0, 0x0168003E, 0, 0x1100, 1.0f);
+        demoTimerStart(4, 0);
         return 3;
     }
     return 2;

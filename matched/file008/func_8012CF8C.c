@@ -4,7 +4,7 @@ typedef struct func_8012C97C_Struct {
     s32 *unk4;
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *gKindTable[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 
 
 extern s32 resFindFile(u16);
@@ -25,10 +25,10 @@ s32 arg3;
     if ((sp20 & 0x0F000000) == 0x0D000000) {
         sp1E = t->unk0[1];
         resFindFile(sp1E);
-        *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
+        *arg1 = (resFileAddr(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     } else {
         sp1E = t->unk0[0];
         resFindFile(sp1E);
-        *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
+        *arg1 = (resFileAddr(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     }
 }

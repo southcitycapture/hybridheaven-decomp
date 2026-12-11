@@ -12,9 +12,9 @@ typedef struct demo22Cut0Task3Thread7Act1Wait_Obj {
 
 s32 demo22Cut0Task3Thread7Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed((u64)0x01EB553C) != 0) {
-        func_801C1000(3, 7);
+        demoFrameTimerStart(3, 7);
         ((demo22Cut0Task3Thread7Act1Wait_Obj *)D_8038D8D0)->unk28->unk22 = 1;
-        func_8038D28C(0x20A);
+        demoSoundPlay(0x20A);
         return 2;
     }
     return 1;

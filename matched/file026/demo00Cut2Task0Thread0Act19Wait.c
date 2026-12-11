@@ -15,7 +15,7 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
 };
 extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
 struct demo00Cut0Task0Thread0Act1CameraWait_Struct {
     u8 pad[0x30];
@@ -36,7 +36,7 @@ s32 demo00Cut2Task0Thread0Act19Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x05990DFA) != 0) {
         return 0x14;
     }
-    t = (f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 91.91666674613951) / (93.91666674613951 - 91.91666674613951);
+    t = (f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 91.91666674613951) / (93.91666674613951 - 91.91666674613951);
     D_801BBBF0.unkE8->unk2C->unk30 = LERP(t, -164.8, -164.0);
     D_801BBBF0.unkE8->unk2C->unk34 = LERP(t, 11.8, 12.0);
     ((struct demo00Cut0Task0Thread0Act1CameraWait_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = LERP(t, -3.7, -4.8);

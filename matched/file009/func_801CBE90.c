@@ -26,12 +26,12 @@ struct func_801CBE90_Top {
     struct func_801CBE90_Mid *unk5C;
 };
 
-extern void func_801CBDBC(void *, void **, s32);
+extern void objSetDobjCameraBits(void *, void **, s32);
 void func_801CBE90(struct func_801CBE90_Top *arg0, struct func_801CBE90_Node **arg1) {
     struct func_801CBE90_Mid *sp1C;
 
     sp1C = arg0->unk5C;
-    func_801CBDBC(arg0, arg1, 0x1000);
+    objSetDobjCameraBits(arg0, arg1, 0x1000);
     camera_delete(0x40);
     arg0->unk24->unk2C->unk34 = 0;
     arg1[sp1C->unkC - 1]->unk2C->unk34 = 0;

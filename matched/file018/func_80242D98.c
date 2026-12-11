@@ -35,8 +35,8 @@ typedef struct func_80242D98_Struct {
     func_80242D98_StructInner *unk5C;
 } func_80242D98_Struct;
 
-extern struct func_80242C60_Cfg D_80258DA4;
-extern void func_80242E5C();
+extern struct obj113WaitFlag140_Cfg D_80258DA4;
+extern void obj113BlendMotion4();
 extern void func_801FBB20(void);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 
@@ -59,5 +59,5 @@ void func_80242D98(func_80242D98_Struct *arg0, s32 *arg1) {
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
     func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
-    gobjSetMidProc(arg0, func_80242E5C);
+    gobjSetMidProc(arg0, obj113BlendMotion4);
 }

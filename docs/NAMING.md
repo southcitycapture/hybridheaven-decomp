@@ -566,6 +566,121 @@ Size checks pin the fixed sizes. The snippets do not use the types yet.
   are dropped and `rename.py` now refuses such a row (`overlapping`). Those five file010 functions stay unnamed
   until rows can be scoped by address range rather than by slot.
 
+
+## 6i. Round 7 (branch `names-c`): cutscene tasks, the title overlay, five more area overlays
+
+696 rows in three batches (557 semantic, 133 structural functions; 6 data): file100 77, file024 150, file014 36,
+file015 176, file016 4, file017 180, file018 73.
+
+- **file100** (slot 0x8038B7E0, users file025-053): the six task modules a cutscene script drives, named
+  `demoGround*`, `demoMesh*`, `demoCam*`, `demoFade*`, `demoTalk*`, `demoSound*` from what each call fills or
+  steps ("FREE GROUND MODEL." names the ground task). Numbered state procs whose role is not visible stay
+  structural (`...State5`). The `gw+0x352` sequences (0x8038CD78-0x8038D174) are not named.
+- **file024** (slot 0x801BF1A0): the debug menu, the title state machine (`titleShowLogo` ..
+  `titleMenuMain`), its menus (`titleNewGame*`, `titleContinue*`, `titleBattleMenu*`, `titleCreature*`,
+  `titleDataEdit*`, `titleSoundMenu*`, `titleDifficultyMenu*`, `titleResolutionMenu*`), VS select (`vsSelect*`,
+  `vsPanel*`, `vsStageSelect*`), credits/results (`obj172*`, `result*`), the demo select and the costume code
+  (`costumeCodeStep`: the pad sequences at D_801CE604). Names come from the menu strings each state draws and the
+  room or state it requests. The asset survey's leads on this file (ARENA_V1_PLAN, ARENA_STUDY) held in the C,
+  with one correction: `func_801C1340` reads `Joy.stickPressed` (+0xC, the stick as D-pad bits), not a
+  button-repeat word.
+- **file014-018**: the state chains of the area objects. A state is found from who installs it
+  (`gobjSetMidProc`, a child descriptor in `src/data`, or a plain call) and named `obj<NNN>[Child<A>]<What>`,
+  where What is the first thing the state does that the vocabulary of section 6g knows: `CamLine<hex>` (the
+  source line passed to camera_changeEX), `PlayerAct<N>`, `Message<N>`, `ChangeRoom`, `StartBattle`,
+  `WaitBattle`, `WaitFlag<hex>`, `SetFlag<hex>`, `WaitCue`/`Cue`, `Idle`. The evidence column lists every such
+  fact and the next state. States that only step a motion, play sounds or spawn effects are structural. Chains
+  shared by several objects in file017 take the source file from their debug strings (`a05Demo*`,
+  `a05S04Demo*`, `a05S06Demo*`, `a05S08Demo*`).
+- Left unnamed: states with no known call (file016's switch-driven objects, file018's obj114 children), empty
+  stubs, and functions also named from file008 or file011 (deferred by the tool's scope rule).
+- `data_to_c.py` must run after `make setup` when a rename touches a symbol that a generated `src/data` file
+  names (three blobs each batch); `test_data_to_c` fails otherwise.
+
+## 6j. Branch `names-a`: main, file008-011 (2026-12-11)
+
+1,144 rows: 981 applied (701 semantic, 280 structural) and 163 deferred, over five gated commits. Nine read-only
+passes each wrote rows for one slice (`seg, address, old, new, kind, status, evidence`); every row was checked
+for unique names, and the rows were applied by `rename.py --apply`, `make setup`, `data_to_c.py` (in that order),
+then `tools/hh/gates.sh` on the commit.
+
+| Seg | Applied (semantic + structural) | Deferred | What |
+|---|---|---|---|
+| main | 260 + 9 | 41 | boot and file loading, the DObj kinds (`dobjCam*`, `dobjSprite2D*`, `dobjTextLine*`, `dobjFontText*`, `dobjTileMap*`, `dobjScreenRect*`: dobjInit's 13 kinds with their draw functions in `dobjDrawKind`), motion requests and blending (`motion*`), math, GGA's pic.c/fileres.c leftovers (`res*`, `pic*`), HH's own `resRef*` list, the message-script interpreter and windows (`msg*`, `win*`), fonts (`font*`), the fade object, `gobjPause*`, the sound driver's audio.c layer (`snd*`, request table D_80047E0C) and 7 ultralib objects (`ultralib:` rows) |
+| file008 | 15 + 2 | 7 | leftovers of 6g |
+| file009 | 102 + 180 | 43 | player script control (`playerAct*`, `playerSetScriptState`, ...), collision probes (`playerProbe*`), the demo camera (`playerDemoCam*`), item-use effects; Konami's `ef` effect system (`ef*`; the per-kind procs of D_801E1200 are `efKindNN*`, structural); door_demo.c's entries in file008's five door-type tables (`doorTypeNN*`, structural) |
+| file010 | 166 + 86 | 25 | player_move.c (`playerMove*`: idle, walk, jog, run, jumps, ledge, crawl, climb, fall, slide, aim; `playerFireShot`), wanderer.c (obj022, the field enemy whose touch starts a battle: `obj022Kind<k>...` structural, the contact checks and cameras semantic), the item object's 38 model procs (`itemObjKindNNModel`, structural), kugutu.c's script (deferred) |
+| file011 | 158 + 3 | 47 | fighter movement and quick step, push-apart by ellipses (rodata "daen"), hit widths ("Bwsx/Bwsz"), the hit checks and damage maths, guard/evade/reply rolls, per-frame status updates, gauge drawing, CPU helpers, command-window helpers |
+
+**Structural** here means a table position plus a verb read from the body: `efKind14Init`, `doorType08Setup`,
+`itemObjKind31Model`, `obj022Kind1Sub2Wait`. The kind numbers say nothing yet about what each kind is.
+
+**Deferred** rows: the old name also appears in a file of a segment outside main/file008-011 (another engineer's
+area this round: file012-025, the cutscenes, file056/057, the CPU overlays). For file009 the cutscene overlays
+(file024-053) were not counted, since they share its RAM and their same-address names are other functions.
+Apply them with `rename.py --apply` once those areas are free.
+
+Found on the way:
+- A file010 row renames everywhere, and tests that spell another overlay's old name as data follow it:
+  `test_srcbuild`/`test_switch_check` wrote file028's old `func_801FC490`, which file010's `musicTaskInit` row
+  renamed. The fixtures now use a placeholder (`func_801FFFF0`), and `--check` catches the pattern (below).
+- A proc address referenced as data under a D_ name in another segment (`D_801EFBEC` in file009) loses its
+  `undefined_syms_auto.txt` line once the address has a name: written as the function by hand
+  (`playerResumeStart`), as 6f did for `battleFighterInit`.
+- `cosf` (0x80032720) was not named: `libultra_syms.ld` already defines it from guPerspectiveF's relocation, the
+  double definition 6b warns about.
+- Three earlier file008 names were wrong and are renamed (tree-wide, file056's callers included): the box slot's
+  bit 8 is "open or opening" and bit 4 "lid moving" (itemObjBoxStartOpen sets 0xC, the style procs set 8 and clear
+  4 at open and clear 0xC at shut, itemObjBoxStartClose sets 4 and clears 8), so `itemObjBoxIsOpened` (tests 4) is
+  `itemObjBoxIsMoving`, `itemObjBoxIsOpening` (tests 8) is `itemObjBoxIsOpen`, and `itemObjBoxFinishOpen` (calls
+  itemObjBoxStartClose) is `itemObjBoxClose`. `battleCreatureSoundTimer`/`End` stay: they fire only for kind 0x11B,
+  and the only hint that this is Diaz's voice is an unreferenced file011 text.
+- `rename.py --check` now fails on test data that spells another segment's symbol (`fileNNN func_X`) by an address
+  name an unscoped row renames everywhere (`foreign_test_refs`, test_rename), so `--apply` stays idempotent.
+- Code oddities: `dobjTreeSetMotionFlags` falls through every case to an assignment, so the motionClear* helpers set
+  the model's bits instead of clearing them; `fadeEndHold`/`fadeEndHoldNow` test `(x & 0x70) == 0x80`, never true.
+- ASSET_SURVEY.md's guess that bit 0x8000 of a motion's nFrames means "loop" is not what the code does: with it the
+  motion ends one frame early and root motion wraps at the last key (the last key repeats the first); looping is
+  the request flag 0x100.
+## 6k. Branch `names-b`: the cutscene engine (file025), file054-057
+
+About 1,330 functions and 117 data symbols, in six gated commits. Rows were proposed by read-only passes (one per
+unit range, each with the call/reference summary of its segment) and applied by `rename.py`; every row carries its
+one-line reason.
+
+| Segment | Functions named (semantic + structural) | Data | Not named |
+|---|---|---|---|
+| file025 (cutscene engine) | 612 (371 + 241) | 107 (53 room records) | 15: empty stubs, two setters nothing reads |
+| file054 (area6to8demo.c) | 53 | - | obj165Init stays deferred |
+| file055 | 10 | 1 | - |
+| file056 | 196 (139 + 57) | 9 | 3 empty, 2 whose address name file057 also defines |
+| file057 | 446 (429 + 17) | - | 2 empty, 2 whose address name file056 also defines |
+
+- **Rooms 240-269** are file025's: `gRoom<N>Placements` / `gRoom<N>Script` as in 6g (rooms 248/249 have no record;
+  the last room of each group keeps its address name, its symbol also holds the record table). Every placement list
+  starts with an obj036, the cutscene object.
+- **The engine (`demo*`)**: obj036's state chain (`obj036WaitTasksReady` .. `obj036Done`), task events
+  (`demoTaskPostEvent`/`demoTaskDispatch`: 0x10000 run, 0x20000 pause, 0x30000 resume, 0x40000 idle), the cut
+  timeline and step tables (`gDemoTimelines`, `gDemoActTables`, `gDemoStepTables`: indexed by `gDemoNumber`, which
+  room-script opcode 12 sets through `demoSetNumber`), the clock and the per-(task, thread) timers, the
+  DEMOTIMER/DEMOTALK waits, the model-file slots, the fade and cross-fade boards (placed by the order of their
+  compiled-out prints in rodata), and the motion requests every actor applies (`demoMotionSet`/`demoMotionBlend`,
+  called by thousands of acts: re-running the act classifier of 6e should now give many more acts a verb).
+- **Per-scene families are structural**: `demo<NN>Sprite<kind>` (sprite objects, texture kind in decimal) and
+  `demo<NN>Actor<kind>` / `demoActor<kind>` (actors, model kind in hex, after `obj128Model32`), NN the lowest scene
+  that creates the descriptor; the shared pattern is described once with `code:` evidence and copied.
+- **file057 (`battle*`)**: items, shots and element hit effects, grabs/grapples, strikes/combos/counters, damage and
+  get-up, ground and down attacks, levelling (`battleGain*Exp`, the hh-assets ARENA_STUDY leads hold in the C; the
+  defence thresholds start at D_803891FA, not D_80388D56), result screens and menus named from their EUC-JP texts,
+  the technique camera tracks (`battleMotionCam*`). `battlePullUp*` is structural: the reading comes from motions.
+- **file056**: messenger (obj055), the save point/life station, the aura effect, item pickup, player damage, the
+  pause pages (from their strings), and the field effect pool `fxPoolType<N>Init/Step` (structural, by table index).
+- **file055** is more than the boot logo: unit 803837E0 is the item-box placement table that base load adds.
+
+Tooling notes: a scoped row does not reach `tools/hh/overlay_graph.json`'s `"table"` names or tools that hard-code an
+address name (`symfix.py`'s func_801CCAB0); both were updated by hand. After `make setup`, `data_to_c.py SEG`
+re-sorts a data file's externs under the new names.
+
 ## 7. Estimate for the whole game
 
 Counts: 15,938 functions (7,522 unique shapes, 2.4 MB of code), about 12,900 distinct `func_` names and 17,500 distinct

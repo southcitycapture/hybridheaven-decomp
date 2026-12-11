@@ -10,10 +10,10 @@ s32 demo02Cut5Task0Thread0Act14Camera(s32 arg0, s32 arg1) {
     f32 x = 4.0f;
     f32 y = 24.4f;
     f32 z = -37.4f;
-    if (func_8038BEF8(0.0f, 7.0f, -7.9f, 19.3f,
+    if (demoCamMove(0.0f, 7.0f, -7.9f, 19.3f,
             -18.0f, 13.8000002f, 16.3999996f, (-17.7000008f),
             x, y, z, x, y, z) != 0) {
-        func_8038BED4();
+        demoCamMoveStart();
         return 0xF;
     }
     return 0xE;

@@ -31,13 +31,13 @@ struct demo19Cut0Task4Thread0Act8_StructHead {
     struct demo19Cut0Task4Thread0Act8_StructMid *unk8;
 };
 #define H ((struct demo19Cut0Task4Thread0Act8_StructHead *)func_801DAAF0.unk24)
-extern s32 func_801CE274();
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern s32 demoActor29IsBlending();
+extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 s32 demo19Cut0Task4Thread0Act8(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
+    if (demoActor29IsBlending() == 0) {
         H->unk8->unk24->unk2C->unk12 = 0x1800;
         D_801CC470(0, 0x0168003F, 0, 0x100, 1.0f);
-        func_8038D33C(H->unk8->unk24->unk2C->unk4, H->unk8->unk24->unk2C->unk8, H->unk8->unk24->unk2C->unkC, 0x677, 1.20000005f, 1.0f);
+        demoSoundPlayAt(H->unk8->unk24->unk2C->unk4, H->unk8->unk24->unk2C->unk8, H->unk8->unk24->unk2C->unkC, 0x677, 1.20000005f, 1.0f);
         return 9;
     }
     return 8;

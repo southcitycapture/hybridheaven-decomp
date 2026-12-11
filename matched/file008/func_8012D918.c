@@ -16,7 +16,7 @@ typedef struct func_8012C97C_Struct {
     s32 *unk4;
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *gKindTable[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
 
 
@@ -29,7 +29,7 @@ typedef struct func_8012D918_StructSlots {
 } func_8012D918_StructSlots;
 
 #define STORE_RESOURCE_ADDRESS(field, bank, address) do { \
-    *(field) = (func_80005204(bank) + (address) + 0x80000000) & 0xFFFFFF; \
+    *(field) = (resFileAddr(bank) + (address) + 0x80000000) & 0xFFFFFF; \
 } while (0)
 
 void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4) {

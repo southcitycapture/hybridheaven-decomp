@@ -50,9 +50,9 @@ struct __amHandleFrameMsg_Struct {
 
 extern void __clearAudioDMA(void);
 extern s32 func_80028A10(s32);
-extern u32 func_80033C60(void);
+extern u32 osAiGetLength(void);
 extern void func_80034F70(s32, s32);
-extern s32 func_8002C4D0(s32, s32 *, s32, s16);
+extern s32 alAudioFrame(s32, s32 *, s32, s16);
 extern void func_80026300(s32, void *, s32);
 extern void func_800350D0(void);
 extern u8 D_800351A0[];
@@ -94,12 +94,12 @@ s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandle
     if (arg1 != NULL) {
         func_80034F70((s32) arg1->unk0, arg1->unk4 * 4);
     }
-    samplesLeft = func_80033C60() >> 2;
+    samplesLeft = osAiGetLength() >> 2;
     arg0->unk4 = (D_80096340 - samplesLeft + 0x100) & 0xFFF0;
     if ((u32) arg0->unk4 < D_8009633C) {
         arg0->unk4 = D_8009633C;
     }
-    cmdp = func_8002C4D0((s32) D_80091BD8.ACMDList[D_80047958], &cmdLen, audioPtr, arg0->unk4);
+    cmdp = alAudioFrame((s32) D_80091BD8.ACMDList[D_80047958], &cmdLen, audioPtr, arg0->unk4);
     if (cmdLen == 0) {
         return 0;
     }

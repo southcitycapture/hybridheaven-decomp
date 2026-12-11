@@ -28,7 +28,7 @@ struct func_802237B0_Arg {
     struct func_802237B0_Struct *unk5C;
 };
 void func_802237B0(struct func_802237B0_Arg *arg0, u8 arg1);
-s32 func_80224B64(s32 arg0);
+s32 battleFighterOpponentTurnClass(s32 arg0);
 struct func_80224F5C_Arg0 {
     u8 pad0[0x5C];
     u8 *unk5C;
@@ -75,7 +75,7 @@ s32 func_80224BEC(struct func_80224F5C_Arg0 *arg0, struct func_80224F5C_Arg1 *ar
     } else {
         bits = (struct func_80224F5C_Bits *)&D_801BC3D8;
     }
-    switch (func_80224B64((s32)arg0)) {
+    switch (battleFighterOpponentTurnClass((s32)arg0)) {
     case 1:
         mode = bits->f == 3 ? 2 : 3;
         local = D_802256E4((s32)arg0, (u8)mode);

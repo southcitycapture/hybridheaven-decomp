@@ -11,14 +11,14 @@ s32 demo04Cut0Task4Thread2Act24Wait(s32 arg0, s32 arg1) {
 
 case0:
     if (demoTimeElapsed(0x632EA0) != 0) {
-        func_801CC470(2, 0x03200037, 0, 0, 4.0f);
+        demoMotionSet(2, 0x03200037, 0, 0, 4.0f);
         D_801EB9FC = 1;
     }
     goto ret18;
 
 case1:
-    if (func_801D2C10() != 0) {
-        func_801CC470(2, 0x03200032, 0, 0x100, 3.0f);
+    if (demo02Actor2FIsMotionEnded() != 0) {
+        demoMotionSet(2, 0x03200032, 0, 0x100, 3.0f);
         return 0x19;
     }
     goto ret18;

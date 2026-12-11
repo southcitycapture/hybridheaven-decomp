@@ -1,19 +1,19 @@
 #include "common.h"
 
 
-extern void func_8038BEC8(f32 arg0);
-extern void func_8038BE98(f32 arg0);
+extern void demoCamSetNear(f32 arg0);
+extern void demoCamSetFov(f32 arg0);
 extern void demoCamSetEye(f32 arg0, f32 arg1, f32 arg2);
 extern void D_8038BD88(f32 arg0, f32 arg1, f32 arg2);
 extern void D_8038C158(void);
 
 s32 demo21Cut0Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
-    func_8038BEC8(5.0f);
+    demoCamSetNear(5.0f);
     if (demoTimeElapsed(0x419CE0) != 0) {
         D_8038C158();
         return 1;
     }
-    func_8038BE98(33.2999992f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye(78.0999985f, 11.3000002f, -96.9f);
     D_8038BD88(-212.0f, 152.899994f, 68.6f);
     return 0;
@@ -36,13 +36,13 @@ s32 demo21Cut0Task0Thread0Act2Hold(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801CD044(void);
+extern void demoRoomLightsClear(void);
 extern s32 D_801CCF48(s32, void *);
 extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 
 s32 demo21Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
-    func_801CD044();
+    demoRoomLightsClear();
     D_801CCF48(D_801DABB8, D_801DABBC);
     return 1;
 }
@@ -52,10 +52,10 @@ s32 demo21Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 #define D_801E3C34 D_801E3C34__func_801E1D74
 #define D_801E3C38 D_801E3C38__func_801E1D74
 #define D_801E3C3C D_801E3C3C__func_801E1D74
-#define func_801CCE50 func_801CCE50__func_801E1D74
+#define demoLightSetAmbient demoLightSetAmbient__func_801E1D74
 extern s32 D_801E3C2C;
 extern s32 D_801E3C30;
-extern void func_801CCE50(s32 arg0, s32 arg1, s32 arg2);
+extern void demoLightSetAmbient(s32 arg0, s32 arg1, s32 arg2);
 
 
 extern f32 D_801E3C34;
@@ -164,7 +164,7 @@ s32 func_801E1D74(void) {
             break;
     }
 
-    func_801CCE50(((u32) D_801E3C34) & 0xFF, ((u32) D_801E3C38) & 0xFF,
+    demoLightSetAmbient(((u32) D_801E3C34) & 0xFF, ((u32) D_801E3C38) & 0xFF,
                   ((u32) D_801E3C3C) & 0xFF);
     D_801E3C2C = D_801E3C2C + 1;
 }
@@ -173,25 +173,25 @@ s32 func_801E1D74(void) {
 #undef D_801E3C34
 #undef D_801E3C38
 #undef D_801E3C3C
-#undef func_801CCE50
+#undef demoLightSetAmbient
 
 
-extern s32 func_801CCE0C(s32);
-extern void func_801CCE50(s32 arg0, s32 arg1, s32 arg2);
-extern void func_801CCE88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 demoLightSetCount(s32);
+extern void demoLightSetAmbient(s32 arg0, s32 arg1, s32 arg2);
+extern void demoLightSetColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 D_801E3C2C;
 extern s32 D_801E3C30;
 
 s32 demo21Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
-    func_801CCE0C(3);
-    func_801CCE88(0, 0x50, 0x46, 0x5A);
-    func_801CCEC8(0, -0x40, -0x40, 0xF);
-    func_801CCE88(1, 0x50, 0x46, 0x5A);
-    func_801CCEC8(1, 0x40, 0x40, 0xF);
-    func_801CCE88(2, 0, 0, 0);
-    func_801CCEC8(2, 0, 0x40, -0x20);
-    func_801CCE50(0x28, 0x28, 0x28);
+    demoLightSetCount(3);
+    demoLightSetColor(0, 0x50, 0x46, 0x5A);
+    demoLightSetDir(0, -0x40, -0x40, 0xF);
+    demoLightSetColor(1, 0x50, 0x46, 0x5A);
+    demoLightSetDir(1, 0x40, 0x40, 0xF);
+    demoLightSetColor(2, 0, 0, 0);
+    demoLightSetDir(2, 0, 0x40, -0x20);
+    demoLightSetAmbient(0x28, 0x28, 0x28);
     D_801E3C2C = 0;
     D_801E3C30 = 0;
     return 2;
@@ -224,31 +224,31 @@ s32 demo21Cut0Task1Thread1Act0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801C1000(s32, s32);
+extern void demoFrameTimerStart(s32, s32);
 
 s32 demo21Cut0Task1Thread1Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x602160) != 0) {
-        func_801C1000(1, 1);
+        demoFrameTimerStart(1, 1);
         return 2;
     }
     return 1;
 }
 
 
-extern s32 func_801C1088(u32, s32, u32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(u32, s32, u32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 s32 demo21Cut0Task1Thread1Act2(s32 arg0, s32 arg1) {
     f32 t;
     s32 c;
 
-    if (func_801C1088(1, 1, 0x3C) != 0) {
-        func_801C10D8(1, 1);
+    if (demoFrameTimerElapsed(1, 1, 0x3C) != 0) {
+        demoFrameTimerStop(1, 1);
         return 3;
     }
-    t = (f32)(u32)func_801C1134(1, 1) / 60.0f;
+    t = (f32)(u32)demoFrameTimerGet(1, 1) / 60.0f;
     c = (u32)(255.0f * t) & 0xFF;
-    func_801CCE88(2, (u32)(127.0f * t) & 0xFF, c, c & 0xFF);
+    demoLightSetColor(2, (u32)(127.0f * t) & 0xFF, c, c & 0xFF);
     return 2;
 }
 
@@ -257,12 +257,12 @@ s32 demo21Cut0Task1Thread1Act3Hold(s32 arg0, s32 arg1) {
     return 3;
 }
 
-extern s32 func_801C2420(s32, void *);
+extern s32 demoLoadKindFiles(s32, void *);
 
 extern u8 func_8038DD54[];
 
 s32 demo21Cut0Task2Thread0Act0(s32 arg0, s32 arg1) {
-    func_801C2420(0x466, func_8038DD54 + 0x14);
+    demoLoadKindFiles(0x466, func_8038DD54 + 0x14);
     return 1;
 }
 
@@ -324,9 +324,9 @@ extern u8 D_8038DD90[];
 extern u8 D_8038DDA8[];
 
 s32 demo21Cut0Task3Thread0Act0(s32 arg0, s32 arg1) {
-    func_801C2420(0x468, D_8038DD90);
+    demoLoadKindFiles(0x468, D_8038DD90);
     D_8038BA70();
-    func_801C2420(0x465, D_8038DDA8);
+    demoLoadKindFiles(0x465, D_8038DDA8);
     D_8038BA70();
     return 1;
 }
@@ -523,12 +523,12 @@ s32 demo21Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
 #undef func_801E2D58
 
 
-extern s32 func_801BF628(s32, void *);
+extern s32 demoCopyTask(s32, void *);
 
 s32 demo21Cut0Task3Thread1Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -597,7 +597,7 @@ s32 demo21Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
 s32 demo21Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -659,7 +659,7 @@ s32 demo21Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
 s32 demo21Cut0Task3Thread3Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -735,7 +735,7 @@ s32 demo21Cut0Task3Thread3Act2(s32 arg0, s32 arg1) {
 s32 demo21Cut0Task3Thread4Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
-    func_801BF628(3, buf);
+    demoCopyTask(3, buf);
     if (buf[3] >= 2) {
         return 1;
     }
@@ -743,7 +743,7 @@ s32 demo21Cut0Task3Thread4Act0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_8038D28C(s32 arg0);
+extern void demoSoundPlay(s32 arg0);
 extern s32 D_801E3D38;
 extern s32 D_801E3D3C;
 extern s32 D_801E3D40;
@@ -755,17 +755,17 @@ s32 demo21Cut0Task3Thread4Act1Wait(s32 arg0, s32 arg1) {
         D_801E3D40 = 0;
         *(*(u8 **)(*(u8 **)(D_8038D8D0 + 0x10) + 0x30) + 0x4B) = 0;
         *(*(u8 **)(D_8038D8D0 + 0x10) + 0x22) = 1;
-        func_801C1000(3, 9);
-        func_8038D28C(0x261);
+        demoFrameTimerStart(3, 9);
+        demoSoundPlay(0x261);
         return 2;
     }
     return 1;
 }
 
 #undef OBJ
-#define func_801C1088 func_801C1088__demo21Cut0Task3Thread4Act2
-#define func_801C10D8 func_801C10D8__demo21Cut0Task3Thread4Act2
-#define func_801C1134 func_801C1134__demo21Cut0Task3Thread4Act2
+#define demoFrameTimerElapsed demoFrameTimerElapsed__demo21Cut0Task3Thread4Act2
+#define demoFrameTimerStop demoFrameTimerStop__demo21Cut0Task3Thread4Act2
+#define demoFrameTimerGet demoFrameTimerGet__demo21Cut0Task3Thread4Act2
 #define demo21Cut0Task3Thread0Act1_Struct1 demo21Cut0Task3Thread0Act1_Struct1__demo21Cut0Task3Thread4Act2
 #define demo21Cut0Task3Thread0Act1_Struct2 demo21Cut0Task3Thread0Act1_Struct2__demo21Cut0Task3Thread4Act2
 #define OBJ ((demo21Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
@@ -800,20 +800,20 @@ typedef struct demo21Cut0Task3Thread0Act1_Struct1 {
     demo21Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo21Cut0Task3Thread0Act1_Struct1;
 #define OBJ ((demo21Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
-extern s32 func_801C1088();
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134();
+extern s32 demoFrameTimerElapsed();
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet();
 s32 demo21Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     static s32 D_801E3E50;
     u32 v;
     u32 n;
     f32 f;
 
-    if (func_801C1088(3, 9, 0x96) != 0) {
-        func_801C10D8(3, 9);
+    if (demoFrameTimerElapsed(3, 9, 0x96) != 0) {
+        demoFrameTimerStop(3, 9);
         return 3;
     }
-    v = func_801C1134(3, 9);
+    v = demoFrameTimerGet(3, 9);
     switch (D_801E3D38) {
     case 0:
         if (v >= 0x3D) {
@@ -829,7 +829,7 @@ s32 demo21Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     }
     switch (D_801E3D3C) {
     case 0:
-        if (func_801C1088(3, 9, 0xF, v) != 0) {
+        if (demoFrameTimerElapsed(3, 9, 0xF, v) != 0) {
             D_801E3E50 = 1;
             D_801E3D3C = 1;
         } else {
@@ -858,9 +858,9 @@ s32 demo21Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
     return 2;
 }
 #undef OBJ
-#undef func_801C1088
-#undef func_801C10D8
-#undef func_801C1134
+#undef demoFrameTimerElapsed
+#undef demoFrameTimerStop
+#undef demoFrameTimerGet
 #undef demo21Cut0Task3Thread0Act1_Struct1
 #undef demo21Cut0Task3Thread0Act1_Struct2
 #define OBJ ((demo21Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
@@ -881,33 +881,33 @@ s32 demo21Cut0Task3Thread4Act5Hold(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_801CC318(void);
-extern s32 func_801CC458(s32, s32);
-extern s32 func_801CC4C0(s32, s32);
+extern s32 demoTask4ModelsAdd(void);
+extern s32 demoMotionBindSet(s32, s32);
+extern s32 demoMotionBindBlend(s32, s32);
 extern u8 D_801E0A48[];
 extern u8 func_801DAC30[];
 
 s32 demo21Cut0Task4Thread0Act0(s32 arg0, s32 arg1) {
-    func_801C2420(0x29, D_801E0A48);
-    func_801CC318();
-    func_801CC458(0, func_801DAC30 + 0x40);
-    func_801CC4C0(0, func_801DAC30 + 0x44);
+    demoLoadKindFiles(0x29, D_801E0A48);
+    demoTask4ModelsAdd();
+    demoMotionBindSet(0, func_801DAC30 + 0x40);
+    demoMotionBindBlend(0, func_801DAC30 + 0x44);
     return 1;
 }
 
 
 extern s32 gobjCreateChild(s32, void *);
-extern void func_801CC530(void);
+extern void demoActorsStart(void);
 extern s32 func_801DAAF0[];
 
 s32 demo21Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(((s32 *)func_801DAAF0)[9], func_801DAC30 + 0x2C);
-    func_801CC530();
+    demoActorsStart();
     return 2;
 }
 
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 typedef struct demo21Cut0Task4Thread0Act2_StructS {
     u8 pad0[0x4];
@@ -944,7 +944,7 @@ s32 demo21Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
         D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
         D_801DAB14->unk8->unk24->unk2C->unkC = 100.0f;
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x03480062, 0, 1, 1.0f);
+        demoMotionSet(0, 0x03480062, 0, 1, 1.0f);
         return 3;
     }
     return 2;
@@ -954,36 +954,36 @@ s32 demo21Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
 
 s32 demo21Cut0Task4Thread0Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x419CE0) != 0) {
-        func_801CC470(0, 0x03480062, 0, 0x100, 6.0f);
+        demoMotionSet(0, 0x03480062, 0, 0x100, 6.0f);
         return 4;
     }
     return 3;
 }
 
 
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 s32 demo21Cut0Task4Thread0Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x6F63A0) != 0) {
-        func_801CC4D8(0, 0x03480051, 0, 0, 10.0f);
+        demoMotionBlend(0, 0x03480051, 0, 0, 10.0f);
         return 5;
     }
     return 4;
 }
 
-#define func_801CC470 func_801CC470__demo21Cut0Task4Thread0Act5
+#define demoMotionSet demoMotionSet__demo21Cut0Task4Thread0Act5
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CE274(void);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoActor29IsBlending(void);
 
 s32 demo21Cut0Task4Thread0Act5(s32 arg0, s32 arg1) {
-    if (func_801CE274() == 0) {
-        func_801CC470(0, 0x03480051, 0, 0, 8.0f);
+    if (demoActor29IsBlending() == 0) {
+        demoMotionSet(0, 0x03480051, 0, 0, 8.0f);
         return 6;
     }
     return 5;
 }
-#undef func_801CC470
+#undef demoMotionSet
 
 
 s32 demo21Cut0Task4Thread0Act6Goto7(s32 arg0, s32 arg1) {
@@ -1030,14 +1030,14 @@ s32 demo21Cut0Task6Thread0Act2Goto3(s32 arg0, s32 arg1) {
 
 
 extern s32 demoTimeElapsed(u64 time);
-extern void func_8038C97C();
+extern void demoFadeStart();
 extern s16 D_80089354;
-extern s32 D_801D8D60;
+extern s32 gDemoObj;
 
 s32 demo21Cut0Task6Thread0Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x8DE820) != 0) {
         D_80089354 = 0;
-        func_8038C97C(D_801D8D60, 0xFF, 0xFF, 0xFF, 0x3C, 0, 1);
+        demoFadeStart(gDemoObj, 0xFF, 0xFF, 0xFF, 0x3C, 0, 1);
         return 4;
     }
     return 3;

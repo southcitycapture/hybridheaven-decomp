@@ -27,8 +27,8 @@ struct gobjCollectDobjs_Struct {
 };
 s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0);
 
-extern s32 func_8001F718();
-extern s32 func_8001F76C(void *);
+extern s32 gobjIsPaused();
+extern s32 gobjIsPausable(void *);
 extern u32 D_8008D5D8[];
 
 typedef struct gobjRunAll_Struct {
@@ -59,7 +59,7 @@ void gobjRunAll(void) {
             D_8008D5D0 = (s32)s0->unk0;
             gobjCollectDobjs((void *)s0);
             s3 = (gobjRunAll_Struct *)D_8008D5D4;
-            if (func_8001F718() == 0 || func_8001F76C(D_8008D5D4) == 0) {
+            if (gobjIsPaused() == 0 || gobjIsPausable(D_8008D5D4) == 0) {
                 s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 f = s0->unk18;
                 if (f != 0 && !(f & 0x800000)) {

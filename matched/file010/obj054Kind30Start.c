@@ -12,7 +12,7 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
-extern void func_801FC830(f32, f32, f32, f32, s32);
+extern void sndPlayAtRange(f32, f32, f32, f32, s32);
 
 
 typedef struct {
@@ -120,5 +120,5 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     arg1->unk8->unk30->unk4E = 0x4C;
     arg0->unk3C = 0;
     arg0->unk92 = 0;
-    func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x317);
+    sndPlayAtRange(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x317);
 }

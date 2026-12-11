@@ -10,10 +10,10 @@ struct func_801E66F4_Struct {
     struct func_801E66F4_Struct *unk2C;
 };
 
-extern void func_801C78C0(void);
+extern void demoRandReset(void);
 extern f32 D_801E9990;
 
 void func_801E66F4(void) {
-    func_801C78C0();
+    demoRandReset();
     D_801E9990 = ((struct func_801E66F4_Struct *)func_801DAAF0)->unk24->unk8->unk8->unk8->unk24->unk2C->unk4;
 }

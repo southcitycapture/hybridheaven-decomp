@@ -24,11 +24,11 @@ s32 demo11Cut0Task4Thread0Act17(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 0xC) {
         D_801E6A58 = 0;
         D_801E6A60 = (*(struct demo11Cut0Task4Thread0Act17_Struct_Node **)D_801DAB14)->unk8->unk24->unk2C->unk8;
-        func_801C0D04(4, 0);
+        demoTimerStart(4, 0);
         return 0x12;
     }
     if (D_801E6A5C == 0x12) {
-        func_8038D28C(0x677);
+        demoSoundPlay(0x677);
     }
     D_801E6A5C = D_801E6A5C + 1;
     return 0x11;

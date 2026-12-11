@@ -16,17 +16,17 @@ extern u8 D_801DE630[];
 extern u8 D_8038C974[];
 extern void demo01Cut0Task3Thread2Act11();
 extern void demo01Cut0Task4Thread2Act54Hold();
+extern void demoGroundFree();
+extern void demoMeshFree();
+extern void demoTask1Cleanup();
+extern void demoTask4Cleanup();
+extern void demoTask5Cleanup();
 extern void func_801BF1A0();
-extern void func_801CC350();
-extern void func_801CD03C();
-extern void func_801CDD3C();
 extern void func_801E4F60();
-extern void func_8038B8CC();
-extern void func_8038BAA8();
 extern void func_8038BD48();
 extern void func_8038CAEC();
 
-u32 D_801D8C00[0x1D] = {
+u32 gDemoTimelines[0x1D] = {
     0x801FAEF8, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x801E8360, 0x801E4C38, 0x801E68D8,
@@ -37,7 +37,7 @@ u32 D_801D8C00[0x1D] = {
     0x00000000,
 };
 
-u32 D_801D8C74[0x1C] = {
+u32 gDemoActTables[0x1C] = {
     0x801FBB90, 0x801F4EDC, 0x80207DB0, 0x801E6560,
     0x801EBF64, 0x801E2CC4, 0x801EB5A0, 0x801F3F20,
     0x801E9198, 0x801E88C4, 0x801E4EC8, 0x801E6B3C,
@@ -47,7 +47,7 @@ u32 D_801D8C74[0x1C] = {
     0x801E3AF4, (u32)demo01Cut0Task4Thread2Act54Hold, 0x801E5924, 0x801E96C8,
 };
 
-u32 D_801D8CE4[0x1] = {
+u32 gDemoNumber[0x1] = {
     0x00000000,
 };
 
@@ -55,11 +55,11 @@ u32 gDemoCut[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8CEC[0x1] = {
+u32 gDemoRunning[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8CF0[0x1] = {
+u32 gDemoTimelinePos[0x1] = {
     0x00000000,
 };
 
@@ -67,11 +67,11 @@ u32 D_801D8CF4[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8CF8[0x1] = {
+u32 gDemoFinished[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8CFC[0x1] = {
+u32 gDemoSkipped[0x1] = {
     0x00000000,
 };
 
@@ -85,14 +85,14 @@ u32 gDemoTasks[0x9] = {
     (u32)D_801DE630,
 };
 
-u32 D_801D8D28[0xE] = {
-    (u32)func_8038BD48, (u32)func_801CD03C, (u32)func_8038B8CC, (u32)func_8038BAA8,
-    (u32)func_801CC350, (u32)func_801CDD3C, (u32)D_8038C974, (u32)func_8038CAEC,
+u32 gDemoTaskEndProcs[0xE] = {
+    (u32)func_8038BD48, (u32)demoTask1Cleanup, (u32)demoGroundFree, (u32)demoMeshFree,
+    (u32)demoTask4Cleanup, (u32)demoTask5Cleanup, (u32)D_8038C974, (u32)func_8038CAEC,
     0x8038D284, 0x00006969, (u32)D_80000000, 0x00000000,
     (u32)func_801BF1A0, 0x00000000,
 };
 
-u32 D_801D8D60[0x1] = {
+u32 gDemoObj[0x1] = {
     0x00000000,
 };
 
@@ -100,7 +100,7 @@ u32 D_801D8D64[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8D68[0x6] = {
+u32 gDemoRunEvent[0x6] = {
     0x80010000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000,
 };

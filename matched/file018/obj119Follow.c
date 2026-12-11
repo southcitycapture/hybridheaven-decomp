@@ -1,17 +1,17 @@
 #include "common.h"
-typedef struct func_802474E4_StructNode {
+typedef struct obj114BlendMotion20_StructNode {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_802474E4_StructNode;
-typedef struct func_802474E4_StructMid {
+} obj114BlendMotion20_StructNode;
+typedef struct obj114BlendMotion20_StructMid {
     u8 pad0[0x2C];
-    func_802474E4_StructNode *unk2C;
-} func_802474E4_StructMid;
-extern func_802474E4_StructMid *D_801BBCD0;
+    obj114BlendMotion20_StructNode *unk2C;
+} obj114BlendMotion20_StructMid;
+extern obj114BlendMotion20_StructMid *D_801BBCD0;
 extern u8 *D_8025C6F0;
 extern u32 D_8025C708;
 extern s32 func_8012A564(void *, f32);
@@ -51,7 +51,7 @@ typedef struct obj119Follow_StructO {
 void obj119Follow(obj119Follow_StructA *arg0, obj119Follow_StructO **arg1) {
     if (D_8025C6F0 != 0) {
         if (func_8012A564(arg0, 2e+01f) == 0) {
-            func_802474E4_StructNode *n = D_801BBCD0->unk2C;
+            obj114BlendMotion20_StructNode *n = D_801BBCD0->unk2C;
             func_8012A7F4(arg0, n->unk4, n->unkC, 0x100);
             func_8012AEE0(arg0, 3.0f);
         }

@@ -17,7 +17,7 @@ struct demo00Cut3Task3Thread5Act2Wait_Struct1 {
 };
 
 extern f64 func_80034C24();
-u64 func_801C0B2C();                                /* extern */
+u64 demoTimeGetMicros();                                /* extern */
 extern f64 D_801FD390;
 extern f64 D_801FD398;
 extern f64 D_801FD3A0;
@@ -29,7 +29,7 @@ s32 demo00Cut3Task3Thread5Act2Wait(s32 arg0, s32 arg1) {
         ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) D_8038D8D0)->unk14->unk30->unk4 = 5120.0f;
         return 3;
     }
-    temp_ret = func_801C0B2C();
+    temp_ret = demoTimeGetMicros();
     ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) D_8038D8D0)->unk14->unk30->unk8 = (f32) ((((f64) (f32) ((func_80034C24(temp_ret) / 1000000.0) - 9.1) / 3.9999999999999982) * 13.0) + 5.0);
     return 2;
 }

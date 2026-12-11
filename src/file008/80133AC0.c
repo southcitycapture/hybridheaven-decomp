@@ -925,7 +925,7 @@ typedef struct obj023WaitBattleEnd_Obj {
     obj023WaitBattleEnd_Struct24 *unk24;
 } obj023WaitBattleEnd_Obj;
 
-s32 func_801FC720(s32, s32, s32);
+s32 musicTaskSet(s32, s32, s32);
 extern void obj023WaitBattleStart(obj023WaitBattleStart_Obj *arg0, s32 arg1);
 
 extern s32 func_80126944();
@@ -935,7 +935,7 @@ void obj023WaitBattleEnd(obj023WaitBattleEnd_Obj *arg0, s32 arg1) {
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk10 = temp_v0->unk10 - 4;
     if (func_80126944() == 0) {
-        func_801FC720(0x1F9, 3, 0);
+        musicTaskSet(0x1F9, 3, 0);
         gobjSetMidProc((s32) arg0, &obj023WaitBattleStart);
     }
 }

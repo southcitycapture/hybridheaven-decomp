@@ -5,6 +5,6 @@ s32 demo08Cut0Task6Thread0Act6(s32 arg0, s32 arg1) {
         return 6;
     }
     D_80089354 = 0;
-    D_8038C97C(D_801D8D60, 0, 0, 0, 0x1E, 0, 1);
+    D_8038C97C(gDemoObj, 0, 0, 0, 0x1E, 0, 1);
     return 7;
 }

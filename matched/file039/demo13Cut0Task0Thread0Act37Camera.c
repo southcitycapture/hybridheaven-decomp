@@ -17,7 +17,7 @@ s32 demo13Cut0Task0Thread0Act37Camera(s32 arg0, s32 arg1) {
     if (D_8038C17C(0.0f, 0.199999809f, -47.1f, 1.6f,
                    56.5f, -52.5f, 3.0999999f, 57.5999985f,
                    a, b, c, a, b, c, d, d) != 0) {
-        func_8038C4D8(2, 1);
+        demoCamShakeStart(2, 1);
         return 0x26;
     }
     return 0x25;

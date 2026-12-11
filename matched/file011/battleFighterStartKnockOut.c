@@ -1,6 +1,6 @@
 #include "context.h"
 void battleFighterKnockOutBlend(s32 arg0, s32 arg1);
-extern void func_80366F88(s32, s32);
+extern void battleMiGoaKnockOut(s32, s32);
 s32 battleFighterStartKnockOut(s32 arg0, s32 arg1) {
     battleFighterControl_Struct3C *s;
     battleFighterControl_Player *p0;
@@ -32,7 +32,7 @@ s32 battleFighterStartKnockOut(s32 arg0, s32 arg1) {
         humanoidSetNode22To24Motion(arg0, arg1, 0);
         modelPlayVoiceResetExtra(arg0, arg1, 2);
         if (A->unk36 == 0x11D) {
-            func_80366F88(arg0, arg1);
+            battleMiGoaKnockOut(arg0, arg1);
             return;
         }
         gobjSetMidProc(arg0, battleFighterKnockOutBlend);

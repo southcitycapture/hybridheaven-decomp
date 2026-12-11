@@ -9,7 +9,7 @@ struct __amDmaNew_Struct {
 
 extern struct __amDmaNew_Struct dmaState;
 extern u8 dmaBuffs[];
-extern s32 func_8001FEFC(s32, s32, void *);
+extern s32 __amDma(s32, s32, void *);
 
 /* GGA: __amDmaNew */
 void *__amDmaNew(void **arg0) {
@@ -19,5 +19,5 @@ void *__amDmaNew(void **arg0) {
         dmaState.unk0 = 1;
     }
     *arg0 = &dmaState;
-    return func_8001FEFC;
+    return __amDma;
 }

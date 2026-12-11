@@ -11,7 +11,7 @@ struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
-extern void func_801FC830(f32, f32, f32, f32, u16);
+extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
     u8 sp2F;
@@ -41,7 +41,7 @@ extern s32 func_80133A24();
     arg0->unk3C = arg0->unk3C + 1;
     if (func_80133A24(arg0->unk38->unk10 >> 16)) {
         struct obj169Glow_Pos *q = (void *)(*arg1)->unk30;
-        func_801FC830(q->x, q->y, q->z, 600.0f, 0x154);
+        sndPlayAtRange(q->x, q->y, q->z, 600.0f, 0x154);
         gobjSetMidProc(arg0, (void *)obj169FadeOut);
     }
 }

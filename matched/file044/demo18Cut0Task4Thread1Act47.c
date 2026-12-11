@@ -9,18 +9,18 @@ typedef struct demo18Cut0Task4Thread1Act47_StructR { u8 pad[8]; demo18Cut0Task4T
 #define ROOT (*(demo18Cut0Task4Thread1Act47_StructR **)D_801DAB14)
 #define CH ROOT->unk8->unk8->unk24->unk2C
 extern f32 D_801ECFF8;
-extern s32 func_801C1088(s32, s32, s32);
-extern void func_801C10D8(s32, s32);
-extern s32 func_801C1134(s32, s32);
+extern s32 demoFrameTimerElapsed(s32, s32, s32);
+extern void demoFrameTimerStop(s32, s32);
+extern s32 demoFrameTimerGet(s32, s32);
 s32 demo18Cut0Task4Thread1Act47(s32 arg0, s32 arg1) {
     f32 t;
 
-    t = (f32)(u32)func_801C1134(4, 1) / 25.0f;
+    t = (f32)(u32)demoFrameTimerGet(4, 1) / 25.0f;
     CH->unk4 = 3.40000916f * t + (-134.300003f);
     CH->unk8 = ((-18.7000008f) - D_801ECFF8) * t + D_801ECFF8;
     CH->unkC = (-1.80000114f) * t + 31.2000008f;
-    if (func_801C1088(4, 1, 0x19) != 0) {
-        func_801C10D8(4, 1);
+    if (demoFrameTimerElapsed(4, 1, 0x19) != 0) {
+        demoFrameTimerStop(4, 1);
         return 0x30;
     }
     return 0x2F;

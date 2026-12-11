@@ -7,7 +7,7 @@ struct demo22Cut0Task3Thread9Act1Wait_Ptr {
 
 s32 demo22Cut0Task3Thread9Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x02191BFC) != 0) {
-        func_801C1000(3, 9);
+        demoFrameTimerStart(3, 9);
         ((struct demo22Cut0Task3Thread9Act1Wait_Ptr *)D_8038D8D0)->unk30->unk22 = 1;
         return 2;
     }

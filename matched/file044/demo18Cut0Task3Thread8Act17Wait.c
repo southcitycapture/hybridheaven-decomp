@@ -23,7 +23,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
-extern void func_801C1000(s32, s32);                       /* extern */
+extern void demoFrameTimerStart(s32, s32);                       /* extern */
 typedef struct demo18Cut0Task3Thread8Act17Wait_Leaf {
     u8 pad0[0x4];
     f32 unk4;
@@ -57,7 +57,7 @@ s32 demo18Cut0Task3Thread8Act17Wait(s32 arg0, s32 arg1) {
         ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk1C = 1.0f;
         ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk4B = 0xFF;
         ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk22 = 1;
-        func_801C1000(3, 8);
+        demoFrameTimerStart(3, 8);
         return 0x12;
     }
     return 0x11;

@@ -10,6 +10,6 @@ s32 demo02Cut1Task0Thread0Act42Camera(s32 arg0, s32 arg1) {
 ret22:
     return 0x2A;
 call:
-    func_8038BED4();
+    demoCamMoveStart();
     return 0x2B;
 }

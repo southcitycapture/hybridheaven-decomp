@@ -15,7 +15,7 @@ extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern void func_8012D918(s32, s32, s32, s32, s32);
 extern s32 func_80133A24(s32);
-extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
+extern void *a05DemoCreateChild2(f32, f32, f32, u16, u16, u16, u16);
 typedef struct obj091Init_StructT {
     u8 pad0[4];
     f32 unk4;
@@ -66,8 +66,8 @@ typedef struct obj091Init_StructO {
     s16 unk90;
     u8 unk92;
 } obj091Init_StructO;
-void func_802482A0(struct func_802482A0_StructObj *arg0, s32 arg1);
-void func_8024836C(struct func_8024836C_Struct *arg0, s32 *arg1);
+void obj091WaitFlag124(struct obj091WaitFlag124_StructObj *arg0, s32 arg1);
+void obj091ChangeRoom(struct obj091ChangeRoom_Struct *arg0, s32 *arg1);
 void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     obj091Init_StructV sp40;
     s32 t;
@@ -174,8 +174,8 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     arg1->n[7]->unk30->unk4D = D_801BBBF0[0xF33];
     arg1->n[7]->unk30->unk4E = D_801BBBF0[0xF34];
     arg1->n[7]->unk30->unk4F = D_801BBBF0[0xF35];
-    func_80241854((-385.0f), -200.0f, 20.0f, 0x1000, 0x2FF, 9, 0x122);
-    func_80241854((-385.0f), -200.0f, -20.0f, 0, 0x2FF, 8, 0x123);
+    a05DemoCreateChild2((-385.0f), -200.0f, 20.0f, 0x1000, 0x2FF, 9, 0x122);
+    a05DemoCreateChild2((-385.0f), -200.0f, -20.0f, 0, 0x2FF, 8, 0x123);
     sp34 = func_80133A24(0x126) == 0;
     t = (func_80133A24(0x127) == 0) + sp34;
     arg0->unk92 = t;
@@ -206,8 +206,8 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     }
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0) {
         arg1->n[3 - arg0->unk92]->unk22 = 1;
-        gobjSetMidProc(arg0, (void *)func_8024836C);
+        gobjSetMidProc(arg0, (void *)obj091ChangeRoom);
         return;
     }
-    gobjSetMidProc(arg0, (void *)func_802482A0);
+    gobjSetMidProc(arg0, (void *)obj091WaitFlag124);
 }

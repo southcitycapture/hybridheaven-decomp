@@ -13,7 +13,7 @@ typedef struct demo01Cut0Task3Thread0Act10_Struct1 {
 } demo01Cut0Task3Thread0Act10_Struct1;
 extern struct demo01Cut0Task3Thread0Act10_Struct1 *D_8038D8D0;
 extern f64 func_80034C24();
-extern u64 func_801C0B2C();
+extern u64 demoTimeGetMicros();
 extern s32 demoTimeElapsed(u64);
 struct demo01Cut0Task3Thread3Act9Wait_StructB {
     u8 pad[4];
@@ -34,7 +34,7 @@ s32 demo01Cut0Task3Thread3Act9Wait(s32 arg0, s32 arg1) {
         return 0xA;
     }
     if (demoTimeElapsed(0x3D0900) != 0) {
-        temp = func_801C0B2C();
+        temp = demoTimeGetMicros();
         ((struct demo01Cut0Task3Thread3Act9Wait_StructC *) D_8038D8D0)->unkC->unk30->unk4 =
             ((f32) ((func_80034C24(temp) / 1000000.0) - 4.0) / 18.0f) * 8.0f;
     }

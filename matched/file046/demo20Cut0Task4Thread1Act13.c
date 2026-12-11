@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern void func_801CED5C(s32);
-s32 func_801CEDE4(void);
+extern void demoActor2DTalkAnim(s32);
+s32 demoActor2DMotionDone(void);
 
 s32 demo20Cut0Task4Thread1Act13(s32 arg0, s32 arg1) {
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
         return 14;
     }
     return 13;

@@ -36,8 +36,8 @@ struct obj100Main_Struct;
 void obj100Main(struct obj100Main_Struct *arg0, s32 arg1);
 struct obj066Init_Struct4;
 extern struct obj066Init_Struct4 D_80164F40;
-struct func_8024C5B4_Struct;
-extern struct func_8024C5B4_Struct D_801BBBF0;
+struct obj066ChildACamReturn_Struct;
+extern struct obj066ChildACamReturn_Struct D_801BBBF0;
 extern u8 D_8017AF90[];
 
 void obj100Init(obj100Init_A0 *arg0, obj100Init_SA **arg1) {
@@ -162,7 +162,7 @@ void obj100DescendSlow(obj100Main_Struct *arg0, obj100Descend_S1 *arg1) {
 }
 #undef obj100ChangeRoom
 
-struct func_8024C5B4_Struct {
+struct obj066ChildACamReturn_Struct {
     u8 pad[0x1E8];
     s32 unk1E8;
     s32 unk1EC;
@@ -226,8 +226,8 @@ const u8 D_802593A0[0x38] =
 
 #define obj100Descend_G obj100Descend_G__func_8024B758
 #define obj100Descend_S2 obj100Descend_S2__func_8024B758
-#define func_8024C5B4_Struct func_8024C5B4_Struct__func_8024B758
-struct func_8024C5B4_Struct {
+#define obj066ChildACamReturn_Struct obj066ChildACamReturn_Struct__func_8024B758
+struct obj066ChildACamReturn_Struct {
     u8 pad[0x1E8];
     s32 unk1E8;
     s32 unk1EC;
@@ -337,5 +337,5 @@ s32 func_8024B758(func_8024B758_Struct *arg0, s32 arg1) {
 }
 #undef obj100Descend_G
 #undef obj100Descend_S2
-#undef func_8024C5B4_Struct
+#undef obj066ChildACamReturn_Struct
 

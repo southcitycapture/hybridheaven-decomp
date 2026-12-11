@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-struct func_80007B70_Struct {
+struct mainInitWork_Struct {
     u8 pad0[0x98];
     s16 unk98;
     s16 unk9A;
@@ -12,16 +12,16 @@ struct func_80007B70_Struct {
 };
 
 extern void heapMemClear(void *a0, s32 a1);
-extern void func_8001F6D0(void);
+extern void gobjPauseInit(void);
 extern u8 D_800692B0[];
-extern struct func_80007B70_Struct D_800892B0;
+extern struct mainInitWork_Struct D_800892B0;
 
-void func_80007B70(void) {
+void mainInitWork(void) {
     heapMemClear(D_800692B0, 0x24308);
     D_800892B0.unk98 = 1;
     D_800892B0.unk9A = 2;
     D_800892B0.unkDC = -1;
     D_800892B0.unk1A0 = -1;
-    func_8001F6D0();
+    gobjPauseInit();
 }
 

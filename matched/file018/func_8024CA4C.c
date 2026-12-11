@@ -2,18 +2,18 @@
 extern u8 D_80258FE0[];
 extern void dobjSetPriority(void *, s32);
 extern s32 randInt(s32);
-s32 func_80245010(s32 arg0);
-typedef struct func_802474E4_StructNode {
+s32 obj114ChildCCamLine18D(s32 arg0);
+typedef struct obj114BlendMotion20_StructNode {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} func_802474E4_StructNode;
+} obj114BlendMotion20_StructNode;
 typedef struct func_80248E34_StructB {
     u8 pad0[0x30];
-    func_802474E4_StructNode *unk30;
+    obj114BlendMotion20_StructNode *unk30;
 } func_80248E34_StructB;
 typedef struct func_80248E34_StructA {
     u8 pad0[0x24];
@@ -65,7 +65,7 @@ extern void D_8012D8C8(void *, s32, s32, f32, s32, s32);
 void func_8024CA4C(func_8024CA4C_Arg0 *arg0, func_8024CA4C_Obj **arg1) {
     s32 i;
 
-    if (func_80245010((s32)arg0) != 0) {
+    if (obj114ChildCCamLine18D((s32)arg0) != 0) {
         return;
     }
     func_80248E34((void *)arg0);

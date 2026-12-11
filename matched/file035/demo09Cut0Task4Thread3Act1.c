@@ -14,7 +14,7 @@ s32 demo09Cut0Task4Thread3Act1(s32 arg0, s32 arg1) {
         F7218_SEC()->unk8 = 0.0f;
         F7218_SEC()->unkC = (981.0f);
         F7218_SEC()->unk12 = 0;
-        func_801CC470(3, 0x01B80016, 0, 1, 1.0f);
+        demoMotionSet(3, 0x01B80016, 0, 1, 1.0f);
         return 2;
     }
     return 1;

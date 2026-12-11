@@ -58,11 +58,11 @@ extern struct baseWaitFadeIn_Struct D_801BBBF0;
 extern s32 D_8008D5D4;
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
-extern s32 func_80004484();
+extern s32 fileLoadAtHeapTop();
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(void *);
 extern void resClearTable(void);
-extern s32 func_80016E40(s32);
+extern s32 resAllocTop(s32);
 extern void heapInit(void *, s32);
 extern void func_80020744(s32);
 extern u8 gBaseLoadStageDesc[];
@@ -119,8 +119,8 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk20 = 0;
     heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
     initobj(0x64, 0xC8, 0x190, 0xC8, 0x64);
-    func_80016E40(0xC000);
-    func_80004484(0x37);
+    resAllocTop(0xC000);
+    fileLoadAtHeapTop(0x37);
     itemObjClearSaved();
     G.unkEF2 = 0;
     func_8012FFCC(0);
@@ -147,8 +147,8 @@ void baseInitFromSelect(s32 arg0, s32 arg1) {
     D_801BBC10 = 0;
     heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
     initobj(0x64, 0xC8, 0x190, 0xC8, 0x64);
-    func_80016E40(0x4000);
-    func_80004484(0x63);
+    resAllocTop(0x4000);
+    fileLoadAtHeapTop(0x63);
     D_800892B0.unk92 = 0;
     D_800892B0.unk94 = 0;
     D_800892B0.unk96 = 0;
@@ -199,8 +199,8 @@ void baseSelectSetup(s32 arg0, s32 arg1) {
 #define gOverlayLoadPtr gOverlayLoadPtr__func_80123934
 #define gBaseInitStageDesc gBaseInitStageDesc__func_80123934
 #define D_801BBBF0 D_801BBBF0__func_80123934
-#define func_800172F4 func_800172F4__func_80123934
-#define func_8001EA74 func_8001EA74__func_80123934
+#define resFreeTop resFreeTop__func_80123934
+#define fadeEndHoldNow fadeEndHoldNow__func_80123934
 #define osWritebackDCache osWritebackDCache__func_80123934
 #define osInvalICache osInvalICache__func_80123934
 #define osInvalDCache osInvalDCache__func_80123934
@@ -208,7 +208,7 @@ void baseSelectSetup(s32 arg0, s32 arg1) {
 #define roomLoadStageOverlays roomLoadStageOverlays__func_80123934
 #define roomLoadStageExtraFile roomLoadStageExtraFile__func_80123934
 #define func_8012FF4C func_8012FF4C__func_80123934
-#define func_80383888 func_80383888__func_80123934
+#define itemBoxTableAddArea itemBoxTableAddArea__func_80123934
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -235,9 +235,9 @@ extern void osWritebackDCache(void *, s32);
 extern void osInvalDCache(void *, s32);
 extern void osInvalICache(void *, s32);
 extern void roomLoadStageOverlays(u16);
-extern s32 func_800172F4(void);
-extern void func_8001EA74(void);
-extern void func_80383888(s32);
+extern s32 resFreeTop(void);
+extern void fadeEndHoldNow(void);
+extern void itemBoxTableAddArea(s32);
 extern s32 roomLoadStageExtraFile(void);
 extern u8 *gOverlayLoadPtr;
 extern s16 D_80089354;
@@ -258,15 +258,15 @@ extern s32 func_8012FF4C();
     roomLoadStageOverlays(S.unk4);
     heapInit(gOverlayLoadPtr, (s32)D_8038F800 - (s32)gOverlayLoadPtr);
     S.unk1150 = 0;
-    func_800172F4();
-    func_80016E40(0xC000);
-    func_80004484(0x37);
+    resFreeTop();
+    resAllocTop(0xC000);
+    fileLoadAtHeapTop(0x37);
     switch (S.unk4) {
     case 20:
         D_80089354 = 2;
         break;
     case 24:
-        func_8001EA74();
+        fadeEndHoldNow();
         break;
     case 21: case 22: case 23: case 25: case 26: case 27:
         break;
@@ -277,69 +277,69 @@ extern s32 func_8012FF4C();
             S.unk2 = 1;
         case 0x1: case 0x2: case 0x3: case 0x4: case 0x5:
             itemObjClearSaved();
-            func_80383888(0);
+            itemBoxTableAddArea(0);
             break;
         case 0xA:
             S.unk2 = 1;
         case 0xB: case 0xC: case 0xD: case 0xE: case 0xF:
         case 0x10: case 0x11: case 0x12: case 0x13:
             itemObjClearSaved();
-            func_80383888(1);
+            itemBoxTableAddArea(1);
             break;
         case 0x14:
             S.unk2 = 1;
         case 0x15: case 0x18: case 0x19: case 0x1A: case 0x1B:
             itemObjClearSaved();
-            func_80383888(2);
+            itemBoxTableAddArea(2);
             break;
         case 0x1E:
             S.unk2 = 1;
         case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23:
         case 0x24: case 0x25:
             itemObjClearSaved();
-            func_80383888(3);
+            itemBoxTableAddArea(3);
             break;
         case 0x28:
             S.unk2 = 1;
         case 0x29: case 0x2A: case 0x2B: case 0x2C: case 0x2D:
         case 0x2E: case 0x2F: case 0x30: case 0x31:
             itemObjClearSaved();
-            func_80383888(4);
+            itemBoxTableAddArea(4);
             break;
         case 0x32:
             S.unk2 = 1;
         case 0x33: case 0x34: case 0x35: case 0x36: case 0x37: case 0x38:
             itemObjClearSaved();
-            func_80383888(5);
+            itemBoxTableAddArea(5);
             break;
         case 0x3C:
         case 0x3F:
             S.unk2 = 1;
             itemObjClearSaved();
-            func_80383888(6);
+            itemBoxTableAddArea(6);
             break;
         case 0x4C:
             S.unk2 = 1;
         case 0x46: case 0x47: case 0x48: case 0x4B: case 0x4D:
             itemObjClearSaved();
-            func_80383888(7);
+            itemBoxTableAddArea(7);
             break;
         case 0x50:
             S.unk2 = 1;
         case 0x51: case 0x52:
             itemObjClearSaved();
-            func_80383888(8);
+            itemBoxTableAddArea(8);
             break;
         case 0x5A:
             S.unk2 = 1;
         case 0x5B: case 0x5C: case 0x5D:
             itemObjClearSaved();
-            func_80383888(9);
+            itemBoxTableAddArea(9);
             break;
         }
     }
     func_8012FF4C();
-    func_800172F4();
+    resFreeTop();
     roomLoadStageExtraFile();
     initobj(150, 500, 400, 250, 300);
     D_8008D5D4 = gobjCreate(gBaseInitStageDesc);
@@ -349,8 +349,8 @@ extern s32 func_8012FF4C();
 #undef gOverlayLoadPtr
 #undef gBaseInitStageDesc
 #undef D_801BBBF0
-#undef func_800172F4
-#undef func_8001EA74
+#undef resFreeTop
+#undef fadeEndHoldNow
 #undef osWritebackDCache
 #undef osInvalICache
 #undef osInvalDCache
@@ -358,7 +358,7 @@ extern s32 func_8012FF4C();
 #undef roomLoadStageOverlays
 #undef roomLoadStageExtraFile
 #undef func_8012FF4C
-#undef func_80383888
+#undef itemBoxTableAddArea
 
 #undef G
 #define D_800892B0 D_800892B0__baseInitStage
@@ -386,7 +386,7 @@ extern s32 func_8012FF4C();
 #define D_801BCD48 D_801BCD48__baseInitStage
 #define D_801BCD4C D_801BCD4C__baseInitStage
 #define D_801BCD50 D_801BCD50__baseInitStage
-#define func_80017608 func_80017608__baseInitStage
+#define resRefFreeAll resRefFreeAll__baseInitStage
 #define func_8001F6FC func_8001F6FC__baseInitStage
 #define func_8002FC20 func_8002FC20__baseInitStage
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage
@@ -449,7 +449,7 @@ typedef struct baseInitFromStart_Struct {
 } baseInitFromStart_Struct;
 #define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
 extern f32 func_8002FC20(f32);
-extern s32 func_80017608(void);
+extern s32 resRefFreeAll(void);
 extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
@@ -541,7 +541,7 @@ typedef struct baseInitStage_StructM {
 #undef G
 #undef L
 #undef M
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -573,7 +573,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD48 D_801BCD48__baseInitStage_b5f1fb44
 #define D_801BCD4C D_801BCD4C__baseInitStage_b5f1fb44
 #define D_801BCD50 D_801BCD50__baseInitStage_b5f1fb44
-#define func_80017608 func_80017608__baseInitStage_b5f1fb44
+#define resRefFreeAll resRefFreeAll__baseInitStage_b5f1fb44
 #define func_8001F6FC func_8001F6FC__baseInitStage_b5f1fb44
 #define func_8002FC20 func_8002FC20__baseInitStage_b5f1fb44
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_b5f1fb44
@@ -640,7 +640,7 @@ typedef struct baseInitFromStart_Struct {
 } baseInitFromStart_Struct;
 #define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
 extern f32 func_8002FC20(f32);
-extern s32 func_80017608(void);
+extern s32 resRefFreeAll(void);
 extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
@@ -726,7 +726,7 @@ typedef struct baseInitStage_StructM {
 #undef G
 #undef L
 #undef M
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -762,7 +762,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD48 D_801BCD48__baseInitStage_6120cf0f
 #define D_801BCD4C D_801BCD4C__baseInitStage_6120cf0f
 #define D_801BCD50 D_801BCD50__baseInitStage_6120cf0f
-#define func_80017608 func_80017608__baseInitStage_6120cf0f
+#define resRefFreeAll resRefFreeAll__baseInitStage_6120cf0f
 #define func_8001F6FC func_8001F6FC__baseInitStage_6120cf0f
 #define func_8002FC20 func_8002FC20__baseInitStage_6120cf0f
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_6120cf0f
@@ -829,7 +829,7 @@ typedef struct baseInitFromStart_Struct {
 } baseInitFromStart_Struct;
 #define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
 extern f32 func_8002FC20(f32);
-extern s32 func_80017608(void);
+extern s32 resRefFreeAll(void);
 extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
@@ -915,7 +915,7 @@ typedef struct baseInitStage_StructM {
 #undef G
 #undef L
 #undef M
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -951,7 +951,7 @@ typedef struct baseInitStage_StructM {
 #define D_801BCD48 D_801BCD48__baseInitStage_3aafdcc8
 #define D_801BCD4C D_801BCD4C__baseInitStage_3aafdcc8
 #define D_801BCD50 D_801BCD50__baseInitStage_3aafdcc8
-#define func_80017608 func_80017608__baseInitStage_3aafdcc8
+#define resRefFreeAll resRefFreeAll__baseInitStage_3aafdcc8
 #define func_8001F6FC func_8001F6FC__baseInitStage_3aafdcc8
 #define func_8002FC20 func_8002FC20__baseInitStage_3aafdcc8
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_3aafdcc8
@@ -1018,7 +1018,7 @@ typedef struct baseInitFromStart_Struct {
 } baseInitFromStart_Struct;
 #define G (*(baseInitFromStart_Struct *)&D_801BBBF0)
 extern f32 func_8002FC20(f32);
-extern s32 func_80017608(void);
+extern s32 resRefFreeAll(void);
 extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
@@ -1295,7 +1295,7 @@ loop5:
     D_801BBE08 = 0;
     demoJoyInit();
     func_8001F6FC();
-    func_80017608();
+    resRefFreeAll();
     roomResetFrameFlags();
     F(s16, 0x18C) = 0;
     F(u8, 0x1035) = 0;
@@ -1338,7 +1338,7 @@ done:
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -1378,7 +1378,7 @@ done:
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 #define L ((baseInitStage_StructL *)&D_801BBBF0)
 #define M ((baseInitStage_StructM *)&D_801BBBF0)
-#define func_80017608 func_80017608__baseInitStage_6120cf0f
+#define resRefFreeAll resRefFreeAll__baseInitStage_6120cf0f
 #define func_8001F6FC func_8001F6FC__baseInitStage_6120cf0f
 #define func_8002FC20 func_8002FC20__baseInitStage_6120cf0f
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_6120cf0f
@@ -1417,7 +1417,7 @@ done:
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -1457,7 +1457,7 @@ done:
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 #define L ((baseInitStage_StructL *)&D_801BBBF0)
 #define M ((baseInitStage_StructM *)&D_801BBBF0)
-#define func_80017608 func_80017608__baseInitStage_b5f1fb44
+#define resRefFreeAll resRefFreeAll__baseInitStage_b5f1fb44
 #define func_8001F6FC func_8001F6FC__baseInitStage_b5f1fb44
 #define func_8002FC20 func_8002FC20__baseInitStage_b5f1fb44
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage_b5f1fb44
@@ -1496,7 +1496,7 @@ done:
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -1536,7 +1536,7 @@ done:
 #define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
 #define L ((baseInitStage_StructL *)&D_801BBBF0)
 #define M ((baseInitStage_StructM *)&D_801BBBF0)
-#define func_80017608 func_80017608__baseInitStage
+#define resRefFreeAll resRefFreeAll__baseInitStage
 #define func_8001F6FC func_8001F6FC__baseInitStage
 #define func_8002FC20 func_8002FC20__baseInitStage
 #define baseInitFromStart_Struct baseInitFromStart_Struct__baseInitStage
@@ -1577,7 +1577,7 @@ done:
 #undef D_801BCD48
 #undef D_801BCD4C
 #undef D_801BCD50
-#undef func_80017608
+#undef resRefFreeAll
 #undef func_8001F6FC
 #undef func_8002FC20
 #undef baseInitFromStart_Struct
@@ -1858,7 +1858,7 @@ typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fiel
 } T_bootSoundInit_a0;
 typedef struct T_cam_fix_init1_a0 { /* size >= 0xB4; compacted: the 1 of 45 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801FA248_a0 *unk24; /* 23 uses */
+    /* 0x024 */ struct T_dobjListFadeAlpha_a0 *unk24; /* 23 uses */
     /* 0x028 */ u8 pad28[0x8C];
 } T_cam_fix_init1_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields this function uses (full type: include/types/main.h) */
@@ -1874,7 +1874,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 14 of 458 fields
     /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
     /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ struct T_cam_fix_init1_a0 *unkE4; /* 10 uses */
-    /* 0x0E8 */ struct T_func_801FA248_a0 *unkE8; /* 1116 uses */
+    /* 0x0E8 */ struct T_dobjListFadeAlpha_a0 *unkE8; /* 1116 uses */
     /* 0x0EC */ u8 padEC[0x7C];
     /* 0x168 */ u16 unk168; /* 6 uses */
     /* 0x16A */ u8 pad16A[0x10];

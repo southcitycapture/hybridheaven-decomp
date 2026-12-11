@@ -46,7 +46,7 @@ struct __amHandleFrameMsg_Struct {
     void *unk5C;
 };
 s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1);
-void func_8001FEBC(s32 arg0);
+void __amHandleDoneMsg(s32 arg0);
 
 typedef struct GgaOSScClient { struct GgaOSScClient *next; void *msgQ; } GgaOSScClient;
 extern u8 gMainSched[];          /* GGA gMainSched */
@@ -72,7 +72,7 @@ void __amMain(void *arg) {
             case 1:
                 if (__amHandleFrameMsg((void *) D_80091BD8.audioInfo[D_80047950 % 3], (void *) lastInfo)) {
                     osRecvMesg(D_80091BD8.audioReplyMsgQ, msgs, 1);
-                    func_8001FEBC((s32) msgs[0]->done.info);
+                    __amHandleDoneMsg((s32) msgs[0]->done.info);
                     lastInfo = msgs[0]->done.info;
                 }
                 break;

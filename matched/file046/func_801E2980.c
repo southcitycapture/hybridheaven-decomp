@@ -5,7 +5,7 @@ extern s32 D_801EA628;
 extern s32 D_801EA62C;
 extern s32 D_801EA630;
 void *demoGetTask(s32 arg0);
-extern void func_801CCE88(s32, s32, s32, s32);
+extern void demoLightSetColor(s32, s32, s32, s32);
 
 
 typedef struct func_801E2980_StructB {
@@ -60,11 +60,11 @@ s32 func_801E2980() {
         r = CH(0.0f, 255.0f, f);
         g = CH(0.0f, 103.0f, f);
         b = CH(0.0f, 128.0f, f);
-        func_801CCE88(0, r, g, b);
+        demoLightSetColor(0, r, g, b);
         r = CH(0.0f, 113.0f, f);
         g = CH(0.0f, 0.0f, f);
         b = CH(0.0f, 246.0f, f);
-        func_801CCE88(1, r, g, b);
+        demoLightSetColor(1, r, g, b);
         if ((t = ++D_801EA62C) >= 25) {
             D_801EA62C = 0;
             D_801EA628 = 2;
@@ -79,11 +79,11 @@ s32 func_801E2980() {
         r = CH(255.0f, 0.0f, f2);
         g = CH(103.0f, 0.0f, f2);
         b = CH(128.0f, 0.0f, f2);
-        func_801CCE88(0, r, g, b);
+        demoLightSetColor(0, r, g, b);
         r = CH(113.0f, 0.0f, f2);
         g = CH(0.0f, 0.0f, f2);
         b = CH(246.0f, 0.0f, f2);
-        func_801CCE88(1, r, g, b);
+        demoLightSetColor(1, r, g, b);
         if ((t = ++D_801EA62C) >= 25) {
             D_801EA62C = 0;
             D_801EA628 = 0;

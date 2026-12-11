@@ -1,5 +1,5 @@
 #include "context.h"
-void func_801C5910(s32 arg0, s32 arg1);
+void obj167WaitFadeIn(s32 arg0, s32 arg1);
 
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void pakBattleLoadInit();
@@ -8,11 +8,11 @@ extern const u8 D_801CF190[];
 extern s32 D_801CC8B4;
 
 void obj167Main(s32 arg0, s32 arg1) {
-    if (D_801CC8CC == 2) {
+    if (gTitleFadeState == 2) {
         func_8011AAF4(&D_801CF190, 0x833, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
         pakBattleLoadInit();
         D_801CC8B4 = gobjCreateChild(arg0, D_801CC9F8);
-        func_801C125C(-0x14);
-        gobjSetMidProc(arg0, (void *)func_801C5910);
+        titleFadeInStart(-0x14);
+        gobjSetMidProc(arg0, (void *)obj167WaitFadeIn);
     }
 }

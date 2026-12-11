@@ -11,7 +11,7 @@ struct battleFighterStartCommand11_Struct {
 
 extern struct battleFighterStartCommand11_Struct D_801BBBF0;
 extern void gobjSetMidProc(s32, void *);
-extern void func_80359560(s32);
+extern void battleItemUseStart(s32);
 extern void battleFighterWaitResume();
 
 void battleFighterStartCommand11(s32 arg0) {
@@ -23,7 +23,7 @@ void battleFighterStartCommand11(s32 arg0) {
         sp1C = D_801BBBF0.unkEC;
     }
     if (D_801BBBF0.unk1031 != 0xF) {
-        func_80359560(arg0);
+        battleItemUseStart(arg0);
         gobjSetMidProc(sp1C, battleFighterWaitResume);
     }
 }

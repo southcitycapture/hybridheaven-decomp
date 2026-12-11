@@ -119,7 +119,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
 
 #define D_802179D8 D_802179D8__obj169Glow
 #define func_8001EAD0 func_8001EAD0__obj169Glow
-#define func_801FC830 func_801FC830__obj169Glow
+#define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
 extern void obj169FadeOut(void *arg0, void **arg1);
 
@@ -130,15 +130,15 @@ struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
-extern void func_801FC830(f32, f32, f32, f32, u16);
+extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 #undef D_802179D8
 #undef func_8001EAD0
-#undef func_801FC830
+#undef sndPlayAtRange
 #undef obj169FadeOut
 #define D_802179D8 D_802179D8__obj169Glow_7938ba68
 #define func_8001EAD0 func_8001EAD0__obj169Glow_7938ba68
-#define func_801FC830 func_801FC830__obj169Glow_7938ba68
+#define sndPlayAtRange sndPlayAtRange__obj169Glow_7938ba68
 #define obj169Glow_Inner obj169Glow_Inner__obj169Glow_7938ba68
 #define obj169Glow_Mid obj169Glow_Mid__obj169Glow_7938ba68
 #define obj169Glow_Obj obj169Glow_Obj__obj169Glow_7938ba68
@@ -155,7 +155,7 @@ struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
-extern void func_801FC830(f32, f32, f32, f32, u16);
+extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
     u8 sp2F;
@@ -185,13 +185,13 @@ extern s32 func_80133A24();
     arg0->unk3C = arg0->unk3C + 1;
     if (func_80133A24(arg0->unk38->unk10 >> 16)) {
         struct obj169Glow_Pos *q = (void *)(*arg1)->unk30;
-        func_801FC830(q->x, q->y, q->z, 600.0f, 0x154);
+        sndPlayAtRange(q->x, q->y, q->z, 600.0f, 0x154);
         gobjSetMidProc(arg0, (void *)obj169FadeOut);
     }
 }
 #undef D_802179D8
 #undef func_8001EAD0
-#undef func_801FC830
+#undef sndPlayAtRange
 #undef obj169Glow_Inner
 #undef obj169Glow_Mid
 #undef obj169Glow_Obj
@@ -200,11 +200,11 @@ extern s32 func_80133A24();
 #undef obj169FadeOut
 #define D_802179D8 D_802179D8__obj169Glow
 #define func_8001EAD0 func_8001EAD0__obj169Glow
-#define func_801FC830 func_801FC830__obj169Glow
+#define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
 #undef D_802179D8
 #undef func_8001EAD0
-#undef func_801FC830
+#undef sndPlayAtRange
 #undef obj169FadeOut
 
 

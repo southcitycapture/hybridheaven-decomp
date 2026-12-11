@@ -72,7 +72,7 @@ typedef struct cam_free2_main_StructD {
 } cam_free2_main_StructD;
 
 #define X (*(cam_free2_main_StructG *)&D_801BBBF0)
-extern void func_8001DFFC();
+extern void dbgPrintf();
 extern void D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern cam_free2_main_StructD D_80163A90;
 extern u8 D_80163800[];
@@ -156,16 +156,16 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         }
     }
     camGetRoll(&D_80163A18);
-    func_8001DFFC(0, 0x14, 0x14, D_8018828C);
-    func_8001DFFC(1, 0x14, 0x1E, D_801882AC);
-    func_8001DFFC(2, 0x14, 0x1E, D_801882B0);
-    func_8001DFFC(3, 0x14, 0x1E, D_801882B4);
-    func_8001DFFC(4, 0x14, 0x1E, D_801882B8);
-    func_8001DFFC(5, 0x14, 0x1E, D_801882BC);
-    func_8001DFFC(6, 0x14, 0x1E, D_801882C0);
-    func_8001DFFC(7, 0x14, 0x1E, D_801882C4);
-    func_8001DFFC(8, 0x14, 0x1E, D_801882C8);
-    func_8001DFFC(9, 0x14, 0x1E, D_801882CC);
+    dbgPrintf(0, 0x14, 0x14, D_8018828C);
+    dbgPrintf(1, 0x14, 0x1E, D_801882AC);
+    dbgPrintf(2, 0x14, 0x1E, D_801882B0);
+    dbgPrintf(3, 0x14, 0x1E, D_801882B4);
+    dbgPrintf(4, 0x14, 0x1E, D_801882B8);
+    dbgPrintf(5, 0x14, 0x1E, D_801882BC);
+    dbgPrintf(6, 0x14, 0x1E, D_801882C0);
+    dbgPrintf(7, 0x14, 0x1E, D_801882C4);
+    dbgPrintf(8, 0x14, 0x1E, D_801882C8);
+    dbgPrintf(9, 0x14, 0x1E, D_801882CC);
     if ((X.unk80 & 0x800) || (X.unk88 & 0x800)) {
         if ((*(u8 *)&D_80163800[700]) <= 0) {
             (*(u8 *)&D_80163804[696]) = 3;
@@ -206,21 +206,21 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     } else {
         (*(u8 *)&D_8016385C[604]) = (*(u8 *)&D_80163860[608]);
     }
-    func_8001DFFC(1, (s16)(((*(u8 *)&D_80163864[596]) * 0x32) + 0x2D), (s16)((abc * 0xA) + 0x1E), D_801882D0);
+    dbgPrintf(1, (s16)(((*(u8 *)&D_80163864[596]) * 0x32) + 0x2D), (s16)((abc * 0xA) + 0x1E), D_801882D0);
     if (X.unk7E & 0x20) {
         (*(s32 *)&D_80163868[604]) = (*(s32 *)&D_8016386C[600]) - 1;
     }
     if (X.unk7E & 0x10) {
         (*(s32 *)&D_80163870[596]) = (*(s32 *)&D_80163874[592]) + 1;
     }
-    func_8001DFFC(2, 0x14, 0x1E, D_801882D4, (s32)X.unkE8->unk2C->unk30);
-    func_8001DFFC(3, 0x66, 0x1E, D_801882DC, (s32)X.unkE8->unk2C->unk34);
-    func_8001DFFC(4, 0x98, 0x1E, D_801882E0, (s32)X.unkE8->unk2C->unk38);
-    func_8001DFFC(5, 0x14, 0x28, D_801882E4, (s32)X.unkE8->unk2C->unk3C);
-    func_8001DFFC(6, 0x66, 0x28, D_801882EC, (s32)X.unkE8->unk2C->unk40);
-    func_8001DFFC(7, 0x98, 0x28, D_801882F0, (s32)X.unkE8->unk2C->unk44);
-    func_8001DFFC(8, 0x14, 0x32, D_801882F4, (s32)X.unkE8->unk2C->unk1C);
-    func_8001DFFC(9, 0x14, 0x3C, D_801882FC, arg1->unk4->unk22 != 0 ? D_80188304 : D_80188308);
+    dbgPrintf(2, 0x14, 0x1E, D_801882D4, (s32)X.unkE8->unk2C->unk30);
+    dbgPrintf(3, 0x66, 0x1E, D_801882DC, (s32)X.unkE8->unk2C->unk34);
+    dbgPrintf(4, 0x98, 0x1E, D_801882E0, (s32)X.unkE8->unk2C->unk38);
+    dbgPrintf(5, 0x14, 0x28, D_801882E4, (s32)X.unkE8->unk2C->unk3C);
+    dbgPrintf(6, 0x66, 0x28, D_801882EC, (s32)X.unkE8->unk2C->unk40);
+    dbgPrintf(7, 0x98, 0x28, D_801882F0, (s32)X.unkE8->unk2C->unk44);
+    dbgPrintf(8, 0x14, 0x32, D_801882F4, (s32)X.unkE8->unk2C->unk1C);
+    dbgPrintf(9, 0x14, 0x3C, D_801882FC, arg1->unk4->unk22 != 0 ? D_80188304 : D_80188308);
     if (X.unk7E & 0x10) {
         var_fv0 = 10.0f;
     } else {

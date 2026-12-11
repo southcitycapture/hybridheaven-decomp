@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct demo04Cut0Task3Thread3Act13_StructC *D_8038D8D0;
-extern void func_801C0D04(s32, s32);
+extern void demoTimerStart(s32, s32);
 
 typedef struct demo04Cut0Task3Thread1Act11Wait_Struct3 {
     u8 pad0[0x48];
@@ -24,7 +24,7 @@ s32 demo04Cut0Task3Thread1Act11Wait(s32 arg0, s32 arg1) {
         ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk48 = 0xFF;
         ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk49 = 0xFF;
         ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk4A = 0;
-        func_801C0D04(3, 1);
+        demoTimerStart(3, 1);
         return 0xC;
     }
     return 0xB;

@@ -1,56 +1,56 @@
 /* The file's .data: nine handler records (the third names two handlers), then func_8037D320's `tab` image. */
 extern u8 D_80000000[];
-extern void func_8037AC58();
-extern void func_8037ADF8();
-extern void func_8037B188();
-extern void func_8037B680();
-extern void func_8037BA70();
-extern void func_8037BD64();
-extern void func_8037C554();
-extern void func_8037D68C();
-extern void func_8037D724();
-extern void func_8037E780();
+extern void battleHitTimingMarkInit();
+extern void battleDownMarkInit();
+extern void battleLowPowerMarkInit();
+extern void battleVsBlinkMarkInit();
+extern void battleStatusPopupInit();
+extern void battlePartLevelUpInit();
+extern void battleBodyStatusInit();
+extern void battleActionBannerCheckEnd();
+extern void battleActionBannerInit();
+extern void battleVsWinnerInit();
 u32 D_803896A0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037BD64,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battlePartLevelUpInit,
     0x00000000,
 };
 
 u32 D_803896B4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037C554,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleBodyStatusInit,
     0x00000000,
 };
 
 u32 D_803896C8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037D724,
-    (u32)func_8037D68C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleActionBannerInit,
+    (u32)battleActionBannerCheckEnd,
 };
 
 u32 D_803896DC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037BA70,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStatusPopupInit,
     0x00000000,
 };
 
 u32 D_803896F0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037B680,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleVsBlinkMarkInit,
     0x00000000,
 };
 
 u32 D_80389704[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037B188,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleLowPowerMarkInit,
     0x00000000,
 };
 
 u32 D_80389718[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037ADF8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleDownMarkInit,
     0x00000000,
 };
 
 u32 D_8038972C[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037AC58,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleHitTimingMarkInit,
     0x00000000,
 };
 
 u32 D_80389740[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037E780,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleVsWinnerInit,
     0x00000000,
 };

@@ -96,7 +96,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 3;
     }
     if (demoTimeElapsed(0xC4D69F) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         a = ((f64) (f32) ((func_80034C24(t) / 1000000.0) - 12.899999999999999) / 0.1999999999999993) * 0.0f;
         f = (f32) (a + 10.3);
         G->unkE8->unk2C->unk30 = f;
@@ -105,11 +105,11 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         G->unkE8->unk2C->unk3C = (f32) (a + (-4.3));
         G->unkE8->unk2C->unk40 = (f32) (a + 16.7);
         G->unkE8->unk2C->unk44 = (f32) (a + 2.4);
-        func_8038BE98(15.6999998f);
+        demoCamSetFov(15.6999998f);
         return 2;
     }
     if (demoTimeElapsed(0xC1C960) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         a = ((f64) (f32) ((func_80034C24(t) / 1000000.0) - 12.7) / 0.1999999999999993) * 0.0f;
         G->unkE8->unk2C->unk30 = (f32) (a + 10.2);
         G->unkE8->unk2C->unk34 = (f32) (a + 10.0);
@@ -117,11 +117,11 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         G->unkE8->unk2C->unk3C = (f32) (a + -4.5);
         G->unkE8->unk2C->unk40 = (f32) (a + 16.3);
         G->unkE8->unk2C->unk44 = (f32) (a + 2.5);
-        func_8038BE98(26.7999992f);
+        demoCamSetFov(26.7999992f);
         return 2;
     }
     if (demoTimeElapsed(0xBEBC20) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         a = ((f64) (f32) ((func_80034C24(t) / 1000000.0) - 12.5) / 0.1999999999999993) * 0.0f;
         G->unkE8->unk2C->unk30 = (f32) (a + 11.8);
         G->unkE8->unk2C->unk34 = (f32) (a + 8.9);
@@ -132,7 +132,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 2;
     }
     if (demoTimeElapsed(0xBA2840) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         a = (f64) (f32) ((func_80034C24(t) / 1000000.0) - 12.2) / 0.3000000000000007;
         G->unkE8->unk2C->unk30 = (f32) ((a * (-4.299999999999999)) + 17.7);
         G->unkE8->unk2C->unk34 = (f32) ((a * 3.2) + 4.3);
@@ -144,7 +144,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 2;
     }
     if (demoTimeElapsed(0xB10080) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         b = (f64) (f32) ((func_80034C24(t) / 1000000.0) - 11.6) / 0.5999999999999996;
         a = b * 0.0f;
         G->unkE8->unk2C->unk30 = (f32) ((b * 6.6) + 7.6);
@@ -156,7 +156,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         return 2;
     }
     if (demoTimeElapsed(0xA1BE40) != 0) {
-        t = func_801C0B2C();
+        t = demoTimeGetMicros();
         a = (f64) (f32) ((func_80034C24(t) / 1000000.0) - 10.6) / (11.6 - 10.6);
         G->unkE8->unk2C->unk30 = (f32) ((a * 4.4) + 9.6);
         G->unkE8->unk2C->unk34 = (f32) ((a * 0.10000000000000009) + 1.9);
@@ -167,7 +167,7 @@ s32 demo00Cut3Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
         G->unkE8->unk2C->unk44 = (f32) (b + 2.3);
         return 2;
     }
-    t = func_801C0B2C();
+    t = demoTimeGetMicros();
     a = (f64) (f32) ((func_80034C24(t) / 1000000.0) - 9.1) / 1.5;
     G->unkE8->unk2C->unk30 = (f32) ((a * (-4.399999999999999)) + 17.7);
     G->unkE8->unk2C->unk34 = (f32) ((a * 3.1000000000000005) + 4.3);

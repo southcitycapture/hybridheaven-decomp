@@ -19,7 +19,7 @@ func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 a
     func_801CE1C8_StructB *r;
     func_801CE1C8_StructC *sp18;
 
-    sp18 = (func_801CE1C8_StructC *)func_801CE170(arg1);
+    sp18 = (func_801CE1C8_StructC *)efKindLookup(arg1);
     *(s32 *)(D_801E1398 + 0xC) = sp18->unk0;
     r = gobjCreateChild(arg0, &D_801E1398);
     if (r != NULL) {

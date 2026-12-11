@@ -3,7 +3,7 @@
 
 extern u16 gPlayerParams;
 
-s32 func_803879D0(u8 arg0, u16 arg1) {
+s32 itemUseHealAmount(u8 arg0, u16 arg1) {
     s32 temp_lo;
 
     temp_lo = (gPlayerParams * arg0) / 100;
@@ -13,14 +13,14 @@ s32 func_803879D0(u8 arg0, u16 arg1) {
     return temp_lo & 0xFFFF;
 }
 
-#define D_80388F00 D_80388F00__func_80387A20
-#define gobjCreateChild gobjCreateChild__func_80387A20
-#define battleRand battleRand__func_80387A20
-#define func_803879D0 func_803879D0__func_80387A20
-s32 func_803879D0(u8 arg0, u16 arg1);
+#define D_80388F00 D_80388F00__itemUse
+#define gobjCreateChild gobjCreateChild__itemUse
+#define battleRand battleRand__itemUse
+#define itemUseHealAmount itemUseHealAmount__itemUse
+s32 itemUseHealAmount(u8 arg0, u16 arg1);
 
 
-typedef struct func_80387A20_Struct {
+typedef struct itemUse_Struct {
     u8 pad[0x90];
     u16 amount;
     u16 kind;
@@ -28,9 +28,9 @@ typedef struct func_80387A20_Struct {
     u8 boost;
     u8 pad99[1];
     u16 duration;
-} func_80387A20_Struct;
+} itemUse_Struct;
 
-typedef struct func_80387A20_StructStats {
+typedef struct itemUse_StructStats {
     u16 maximum;
     u16 current;
     u8 pad04[0x3C];
@@ -38,16 +38,16 @@ typedef struct func_80387A20_StructStats {
     u16 boost42;
     u16 pad44;
     u16 boost46;
-} func_80387A20_StructStats;
+} itemUse_StructStats;
 
-#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
+#define STATS ((itemUse_StructStats *)&gPlayerParams)
 
 extern u8 D_80388F00[];
-extern func_80387A20_Struct *gobjCreateChild(s32, s32);
+extern itemUse_Struct *gobjCreateChild(s32, s32);
 extern s32 battleRand(s32);
 
 #define HEALTH_CASE(n, percent, limit) \
-    amount = func_803879D0(percent, limit); \
+    amount = itemUseHealAmount(percent, limit); \
     ptr = gobjCreateChild(arg0, (s32)D_80388F00); \
     if (amount < STATS->maximum - STATS->current) { ptr->amount = amount; } \
     else { ptr->amount = STATS->maximum - STATS->current; } \
@@ -64,18 +64,18 @@ extern s32 battleRand(s32);
 #undef STATS
 #undef gobjCreateChild
 #undef battleRand
-#undef func_803879D0
-#define D_80388F00 D_80388F00__func_80387A20_51d8be94
-#define gobjCreateChild gobjCreateChild__func_80387A20_51d8be94
-#define battleRand battleRand__func_80387A20_51d8be94
-#define func_803879D0 func_803879D0__func_80387A20_51d8be94
-#define func_80387A20_Struct func_80387A20_Struct__func_80387A20_51d8be94
-#define func_80387A20_StructStats func_80387A20_StructStats__func_80387A20_51d8be94
+#undef itemUseHealAmount
+#define D_80388F00 D_80388F00__itemUse_51d8be94
+#define gobjCreateChild gobjCreateChild__itemUse_51d8be94
+#define battleRand battleRand__itemUse_51d8be94
+#define itemUseHealAmount itemUseHealAmount__itemUse_51d8be94
+#define itemUse_Struct itemUse_Struct__itemUse_51d8be94
+#define itemUse_StructStats itemUse_StructStats__itemUse_51d8be94
 
-s32 func_803879D0(u8 arg0, u16 arg1);
+s32 itemUseHealAmount(u8 arg0, u16 arg1);
 
 
-typedef struct func_80387A20_Struct {
+typedef struct itemUse_Struct {
     u8 pad[0x90];
     u16 amount;
     u16 kind;
@@ -83,9 +83,9 @@ typedef struct func_80387A20_Struct {
     u8 boost;
     u8 pad99[1];
     u16 duration;
-} func_80387A20_Struct;
+} itemUse_Struct;
 
-typedef struct func_80387A20_StructStats {
+typedef struct itemUse_StructStats {
     u16 maximum;
     u16 current;
     u8 pad04[0x3C];
@@ -93,21 +93,21 @@ typedef struct func_80387A20_StructStats {
     u16 boost42;
     u16 pad44;
     u16 boost46;
-} func_80387A20_StructStats;
+} itemUse_StructStats;
 
-#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
+#define STATS ((itemUse_StructStats *)&gPlayerParams)
 
 extern u8 D_80388F00[];
-extern func_80387A20_Struct *gobjCreateChild(s32, s32);
+extern itemUse_Struct *gobjCreateChild(s32, s32);
 extern s32 battleRand(s32);
 
-void func_80387A20(s32 arg0, u8 arg1) {
-    func_80387A20_Struct *ptr;
+void itemUse(s32 arg0, u8 arg1) {
+    itemUse_Struct *ptr;
     u16 amount;
 
     switch (arg1) {
     case 1:
-        amount = func_803879D0(25, 100);
+        amount = itemUseHealAmount(25, 100);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -117,7 +117,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 1;
         break;
     case 2:
-        amount = func_803879D0(50, 500);
+        amount = itemUseHealAmount(50, 500);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -127,7 +127,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 2;
         break;
     case 3:
-        amount = func_803879D0(75, 1000);
+        amount = itemUseHealAmount(75, 1000);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -142,7 +142,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 4;
         break;
     case 9:
-        amount = func_803879D0(25, 100);
+        amount = itemUseHealAmount(25, 100);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -152,7 +152,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 9;
         break;
     case 10:
-        amount = func_803879D0(50, 500);
+        amount = itemUseHealAmount(50, 500);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -162,7 +162,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 10;
         break;
     case 11:
-        amount = func_803879D0(75, 1000);
+        amount = itemUseHealAmount(75, 1000);
         ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
@@ -202,23 +202,23 @@ void func_80387A20(s32 arg0, u8 arg1) {
 #undef D_80388F00
 #undef gobjCreateChild
 #undef battleRand
-#undef func_803879D0
-#undef func_80387A20_Struct
-#undef func_80387A20_StructStats
-#define D_80388F00 D_80388F00__func_80387A20
-#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
-#define gobjCreateChild gobjCreateChild__func_80387A20
-#define battleRand battleRand__func_80387A20
-#define func_803879D0 func_803879D0__func_80387A20
+#undef itemUseHealAmount
+#undef itemUse_Struct
+#undef itemUse_StructStats
+#define D_80388F00 D_80388F00__itemUse
+#define STATS ((itemUse_StructStats *)&gPlayerParams)
+#define gobjCreateChild gobjCreateChild__itemUse
+#define battleRand battleRand__itemUse
+#define itemUseHealAmount itemUseHealAmount__itemUse
 #undef STATS
 #undef HEALTH_CASE
 #undef BOOST_CASE
 #undef D_80388F00
 #undef gobjCreateChild
 #undef battleRand
-#undef func_803879D0
+#undef itemUseHealAmount
 
-typedef struct func_80387DDC_Struct {
+typedef struct itemUseWindowPart_Struct {
     u8 pad0[8];
     s16 x, y, w, h;
     u8 c0[4];
@@ -231,20 +231,20 @@ typedef struct func_80387DDC_Struct {
     u8 pad44[8];
     s16 s4C, s4E, s50, s52, s54, s56;
     u8 pad58[8];
-} func_80387DDC_Struct;
+} itemUseWindowPart_Struct;
 typedef struct {
     u8 pad[0xC];
     void *unkC;
-} func_80387DDC_Struct2;
+} itemUseWindowPart_Struct2;
 typedef struct {
     u16 *unk0;
     s32 *unk4;
-} func_80387DDC_Struct3;
-extern void func_80146088(s32, func_80387DDC_Struct2 *, s32, u8);
-extern func_80387DDC_Struct3 *D_80172594;
-extern func_80387DDC_Struct2 D_80388F14;
-void func_80387DDC(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
-    func_80387DDC_Struct s;
+} itemUseWindowPart_Struct3;
+extern void func_80146088(s32, itemUseWindowPart_Struct2 *, s32, u8);
+extern itemUseWindowPart_Struct3 *D_80172594;
+extern itemUseWindowPart_Struct2 D_80388F14;
+void itemUseWindowPart(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
+    itemUseWindowPart_Struct s;
     s.x = arg1;
     s.y = arg2;
     s.w = 0x10;
@@ -264,23 +264,23 @@ void func_80387DDC(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
 }
 
 extern void gobjSetMidProc(s32, void *);
-void func_80387F10(s32 arg1, s32 arg2);
+void itemUseMsgWait(s32 arg1, s32 arg2);
 
 s32 func_80126A0C(s32, s32, s32);
 
-void func_80387ED0(s32 arg0, void *arg1) {
+void itemUseMsgLoad(s32 arg0, void *arg1) {
     if (func_80126A0C(arg0, 0x12F, 0) != 0) {
-        gobjSetMidProc(arg0, &func_80387F10);
+        gobjSetMidProc(arg0, &itemUseMsgWait);
     }
 }
 
 
 extern u8 D_801BCC25;
-extern void func_80387F48();
+extern void itemUseMsgShow();
 
-void func_80387F10(s32 arg1, s32 arg2) {
+void itemUseMsgWait(s32 arg1, s32 arg2) {
     if (D_801BCC25 == 1) {
-        gobjSetMidProc(arg1, func_80387F48);
+        gobjSetMidProc(arg1, itemUseMsgShow);
     }
 }
 
@@ -320,33 +320,33 @@ const u8 D_80389E4C[0x24] =
 const u8 D_80389E70[0x20] =
     "%m\243\310\243\320\241\270\243\322\243\305\243\306\243\322\243\305\243\323\243\310\241\270%p%d\000\000\000";
 
-#define D_8001B204 D_8001B204__func_80387F48
-#define D_80387DDC D_80387DDC__func_80387F48
-#define D_80389DD0 D_80389DD0__func_80387F48
-#define D_80389DD8 D_80389DD8__func_80387F48
-#define D_80389DF8 D_80389DF8__func_80387F48
-#define D_80389E00 D_80389E00__func_80387F48
-#define D_80389E20 D_80389E20__func_80387F48
-#define D_80389E28 D_80389E28__func_80387F48
-#define D_80389E44 D_80389E44__func_80387F48
-#define D_80389E4C D_80389E4C__func_80387F48
-#define D_80389E70 D_80389E70__func_80387F48
-#define gobjCollectDobjs gobjCollectDobjs__func_80387F48
-#define camera_create camera_create__func_80387F48
-#define itemGetName itemGetName__func_80387F48
-#define func_80388388 func_80388388__func_80387F48
-void func_80388388(void *arg0, s32 *arg1);
+#define D_8001B204 D_8001B204__itemUseMsgShow
+#define D_80387DDC D_80387DDC__itemUseMsgShow
+#define D_80389DD0 D_80389DD0__itemUseMsgShow
+#define D_80389DD8 D_80389DD8__itemUseMsgShow
+#define D_80389DF8 D_80389DF8__itemUseMsgShow
+#define D_80389E00 D_80389E00__itemUseMsgShow
+#define D_80389E20 D_80389E20__itemUseMsgShow
+#define D_80389E28 D_80389E28__itemUseMsgShow
+#define D_80389E44 D_80389E44__itemUseMsgShow
+#define D_80389E4C D_80389E4C__itemUseMsgShow
+#define D_80389E70 D_80389E70__itemUseMsgShow
+#define gobjCollectDobjs gobjCollectDobjs__itemUseMsgShow
+#define camera_create camera_create__itemUseMsgShow
+#define itemGetName itemGetName__itemUseMsgShow
+#define itemUseMsgHold itemUseMsgHold__itemUseMsgShow
+void itemUseMsgHold(void *arg0, s32 *arg1);
 
 
-typedef union func_80387F48_Unk92 {
+typedef union itemUseMsgShow_Unk92 {
     u16 h;
     u8 b[2];
-} func_80387F48_Unk92;
+} itemUseMsgShow_Unk92;
 
-typedef struct func_80387F48_Struct {
+typedef struct itemUseMsgShow_Struct {
     u8 pad0[0x90];
     u16 unk90;
-    func_80387F48_Unk92 unk92;
+    itemUseMsgShow_Unk92 unk92;
     u8 pad94[4];
     u8 unk98;
     u8 pad99;
@@ -354,7 +354,7 @@ typedef struct func_80387F48_Struct {
     u8 unk9C;
     u8 pad9D[0x13];
     s32 unkB0;
-} func_80387F48_Struct;
+} itemUseMsgShow_Struct;
 extern s32 camera_create(u16);
 extern s32 itemGetName(u8);
 extern s32 gobjCollectDobjs(void *);
@@ -370,7 +370,7 @@ extern const u8 D_80389E44[];
 extern const u8 D_80389E4C[];
 extern const u8 D_80389E70[];
 
-void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
+void itemUseMsgShow(itemUseMsgShow_Struct *arg0, s32 arg1) {
     s8 sp47;
     s32 k;
     s32 v;
@@ -439,7 +439,7 @@ zero:
     }
 end:
     arg0->unkB0 = 0x3C;
-    gobjSetMidProc((s32)arg0, func_80388388);
+    gobjSetMidProc((s32)arg0, itemUseMsgHold);
 }
 #undef D_8001B204
 #undef D_80387DDC
@@ -455,24 +455,24 @@ end:
 #undef gobjCollectDobjs
 #undef camera_create
 #undef itemGetName
-#undef func_80388388
+#undef itemUseMsgHold
 
 
-void func_80388444();
+void itemUseMsgEnd();
 
 extern void dobjDestroy(s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_80389E90[];
 extern u8 D_80389E94[];
 
-#define func_80388444 func_80388444__func_80388388
+#define itemUseMsgEnd itemUseMsgEnd__itemUseMsgHold
 
-void func_80388444();
-typedef struct func_80388388_Arg0 {
+void itemUseMsgEnd();
+typedef struct itemUseMsgHold_Arg0 {
     u8 pad0[0xB0];
     s32 unkB0;
-} func_80388388_Arg0;
-void func_80388388(func_80388388_Arg0 *arg0, s32 *arg1) {
+} itemUseMsgHold_Arg0;
+void itemUseMsgHold(itemUseMsgHold_Arg0 *arg0, s32 *arg1) {
     s32 temp_v0;
     s8 var_s0;
 
@@ -487,21 +487,21 @@ void func_80388388(func_80388388_Arg0 *arg0, s32 *arg1) {
             var_s0 -= 1;
         } while (var_s0 >= 0);
         arg0->unkB0 = 5;
-        gobjSetMidProc((s32) arg0, (void *) func_80388444);
+        gobjSetMidProc((s32) arg0, (void *) itemUseMsgEnd);
     }
 }
-#undef func_80388444
+#undef itemUseMsgEnd
 
 
-typedef struct func_80388444_Struct {
+typedef struct itemUseMsgEnd_Struct {
     u8 pad[0xB0];
     s32 unkB0;
-} func_80388444_Struct;
+} itemUseMsgEnd_Struct;
 
 extern void gobjDestroy(void *);
 extern s32 func_80126E88();
 
-void func_80388444(func_80388444_Struct *arg0, s32 arg1) {
+void itemUseMsgEnd(itemUseMsgEnd_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unkB0;
@@ -514,7 +514,7 @@ void func_80388444(func_80388444_Struct *arg0, s32 arg1) {
 
 
 
-/* hh-owned-pool func_80387A20 80389E98 80389EE0 */
+/* hh-owned-pool itemUse 80389E98 80389EE0 */
 
 /* hh-layout-unit file056/803879D0 */
-/* hh-placed-function func_80388388 */
+/* hh-placed-function itemUseMsgHold */

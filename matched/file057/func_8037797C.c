@@ -4,7 +4,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-u16 func_80376D10();
+u16 battleLevelCapByDifficulty();
 
 extern u8 D_80240730[];
 extern u16 D_80388D56[];
@@ -99,7 +99,7 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
         }
     }
     level = (*argp)->level;
-    if (exp[0] >= D_80388D56[level[0]] && level[0] < func_80376D10() + 1) {
+    if (exp[0] >= D_80388D56[level[0]] && level[0] < battleLevelCapByDifficulty() + 1) {
         result.value = 1;
         level[0]++;
         if (base == D_801BBBF0) {
@@ -109,7 +109,7 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
         goto check1;
     }
 check1:
-    if (exp[1] >= D_80388E1C[level[1]] && !((*argp)->locked & 0x2) && level[1] < func_80376D10() + 1) {
+    if (exp[1] >= D_80388E1C[level[1]] && !((*argp)->locked & 0x2) && level[1] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x2;
         level[1]++;
         if (base == D_801BBBF0) {
@@ -119,7 +119,7 @@ check1:
         goto check2;
     }
 check2:
-    if (exp[2] >= D_80388EE2[level[2]] && !((*argp)->locked & 0x4) && level[2] < func_80376D10() + 1) {
+    if (exp[2] >= D_80388EE2[level[2]] && !((*argp)->locked & 0x4) && level[2] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x4;
         level[2]++;
         if (base == D_801BBBF0) {
@@ -129,7 +129,7 @@ check2:
         goto check3;
     }
 check3:
-    if (exp[3] >= D_80388FA8[level[3]] && !((*argp)->locked & 0x8) && level[3] < func_80376D10() + 1) {
+    if (exp[3] >= D_80388FA8[level[3]] && !((*argp)->locked & 0x8) && level[3] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x8;
         level[3]++;
         if (base == D_801BBBF0) {
@@ -139,7 +139,7 @@ check3:
         goto check4;
     }
 check4:
-    if (exp[4] >= D_8038906E[level[4]] && !((*argp)->locked & 0x10) && level[4] < func_80376D10() + 1) {
+    if (exp[4] >= D_8038906E[level[4]] && !((*argp)->locked & 0x10) && level[4] < battleLevelCapByDifficulty() + 1) {
         result.value |= 0x10;
         level[4]++;
         if (base == D_801BBBF0) {
@@ -150,7 +150,7 @@ check4:
     }
 check5:
     if (exp[5] >= D_80389134[level[5]] && !((*argp)->locked & 0x20)) {
-        s32 maximum = func_80376D10() + 1;
+        s32 maximum = battleLevelCapByDifficulty() + 1;
         if (level[5] < maximum) {
             result.value |= 0x20;
             level[5]++;

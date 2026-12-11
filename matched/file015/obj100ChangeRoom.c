@@ -1,6 +1,6 @@
 #include "context.h"
-extern struct func_8024C5B4_Struct D_801BBBF0;
-struct func_8024C5B4_Struct {
+extern struct obj066ChildACamReturn_Struct D_801BBBF0;
+struct obj066ChildACamReturn_Struct {
     u8 pad[0x1E8];
     s32 unk1E8;
     s32 unk1EC;

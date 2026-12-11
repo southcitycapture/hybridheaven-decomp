@@ -12,17 +12,17 @@ s32 demo17Cut0Task4Thread1Act66(s32 arg0, s32 arg1) {
     }
     return 0x42;
 case0:
-    if (func_801CEDE4() != 0) {
+    if (demoActor2DMotionDone() != 0) {
         D_801E9800 = 1;
     }
     goto block_9;
 case1:
-    func_801CC470(1, 0x02A80045, 0, 0, 10.0f);
+    demoMotionSet(1, 0x02A80045, 0, 0, 10.0f);
     D_801E9800 = 2;
     goto block_9;
 case2:
-    if (func_801CEDE4() != 0) {
-        func_801CED5C(0);
+    if (demoActor2DMotionDone() != 0) {
+        demoActor2DTalkAnim(0);
         return 0x43;
     }
 block_9:

@@ -60,10 +60,10 @@ struct demo27Cut0Task0Thread0Act3Camera_StructR {
     s32 unkC;
 };
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 s32 demo27Cut0Task0Thread0Act3Camera(s32 arg0, s32 arg1) {
     if (((struct demo27Cut0Task0Thread0Act3Camera_StructR *) demoGetTask(3))->unkC >= 4) {
-        func_8038BE98(33.2999992f);
+        demoCamSetFov(33.2999992f);
         demoCamSetEye(-18.0f, 17.3999996f, -462.4f);
         D_8038BD88(3.0999999f, 13.3999996f, -481.2f);
         ((struct demo27Cut0Task0Thread0Act3Camera_Struct0 *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = 4.80000019f;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 D_801DAB14[];
-extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 demoMotionBlend(s32, s32, s32, s32, f32);
 struct demo18Cut0Task4Thread0Act40Wait_StructE {
     u8 pad0[4];
     f32 unk4;
@@ -28,7 +28,7 @@ s32 demo18Cut0Task4Thread0Act40Wait(s32 arg0, s32 arg1) {
         (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unkC = (-72.4000015f);
         (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1800;
-        func_801CC4D8(0, 0x01B8003B, 0, 0, 3.0f);
+        demoMotionBlend(0, 0x01B8003B, 0, 0, 3.0f);
         return 0x29;
     }
     return 0x28;

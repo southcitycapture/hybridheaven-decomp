@@ -10,7 +10,7 @@ extern void func_8001F75C();
 extern void gobjDestroy();
 extern u16 D_801BCAE0;
 
-typedef struct func_801E0040_StructB {
+typedef struct playerFxGrowMain_StructB {
     u8 pad0[4];
     f32 f4;
     f32 f8;
@@ -21,9 +21,9 @@ typedef struct func_801E0040_StructB {
     f32 f20;
     u8 pad24[0x27];
     u8 b4B;
-} func_801E0040_StructB;
+} playerFxGrowMain_StructB;
 
-typedef struct func_801E0040_StructA {
+typedef struct playerFxGrowMain_StructA {
     u8 pad0[0x30];
     u32 flags;
     u8 pad34[0xC];
@@ -33,14 +33,14 @@ typedef struct func_801E0040_StructA {
     u8 pad4C[0x46];
     s16 s92;
     f32 f94;
-} func_801E0040_StructA;
+} playerFxGrowMain_StructA;
 
-typedef struct func_801E0040_StructC {
+typedef struct playerFxGrowMain_StructC {
     u8 pad0[0x30];
-    func_801E0040_StructB *p;
-} func_801E0040_StructC;
+    playerFxGrowMain_StructB *p;
+} playerFxGrowMain_StructC;
 
-void func_801E0040(func_801E0040_StructA *arg0, func_801E0040_StructC **arg1) {
+void playerFxGrowMain(playerFxGrowMain_StructA *arg0, playerFxGrowMain_StructC **arg1) {
     s32 v;
     f64 k;
     if (D_801BCAE0 & 0x10) {
@@ -74,12 +74,12 @@ typedef struct {
     f32 z;
     u8 pad10[0x3B];
     u8 b;
-} func_801E0198_Sub;
+} playerFxMain_Sub;
 
 typedef struct {
     u8 pad0[0x30];
-    func_801E0198_Sub *sub;
-} func_801E0198_Outer;
+    playerFxMain_Sub *sub;
+} playerFxMain_Outer;
 
 typedef struct {
     u8 pad0[0x30];
@@ -91,10 +91,10 @@ typedef struct {
     u8 pad4C[0x46];
     s16 s92;
     f32 f94;
-} func_801E0198_Obj;
+} playerFxMain_Obj;
 
 
-void func_801E0198(func_801E0198_Obj *arg0, func_801E0198_Outer **arg1) {
+void playerFxMain(playerFxMain_Obj *arg0, playerFxMain_Outer **arg1) {
     s32 var_v1;
 
     if (D_801BCAE0 & 0x10) {
@@ -130,7 +130,7 @@ extern u8 D_801E210C;
 extern u8 D_801E2110;
 extern u8 D_801E2114;
 
-void func_801E0294(void) {
+void playerFxResetColor(void) {
     D_801E20F8 = 0xFF;
     D_801E20FC = 0xFF;
     D_801E2100 = 0xFF;
@@ -141,41 +141,41 @@ void func_801E0294(void) {
     D_801E2114 = 0;
 }
 
-typedef struct { s32 a[4]; } func_801E0648_S4;
-extern func_801E0648_S4 D_80164F40;
+typedef struct { s32 a[4]; } playerFxSpawnLastColor_S4;
+extern playerFxSpawnLastColor_S4 D_80164F40;
 extern s32 D_801BBC2C;
-typedef struct { s32 a[5]; } func_801E0648_S5;
-extern func_801E0648_S5 D_801E2070;
-typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_801E0648_E;
-extern func_801E0648_E D_801E2118[];
+typedef struct { s32 a[5]; } playerFxSpawnLastColor_S5;
+extern playerFxSpawnLastColor_S5 D_801E2070;
+typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } playerFxSpawnLastColor_E;
+extern playerFxSpawnLastColor_E D_801E2118[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern s32 resFindFile(u16);
-extern void *func_8012C4D0(s32, func_801E0648_S5, s32);
+extern void *func_8012C4D0(s32, playerFxSpawnLastColor_S5, s32);
 extern void func_8012C89C(void *, s32, u16, u16);
 extern void func_8012D814(s32, s32, s32, f32, s32);
 
 
-typedef struct { u16 u0,u2,u4,u6,u8,uA,uC; u8 pad[2]; s32 u10,u14,u18; } func_801E02DC_StructEntry;
+typedef struct { u16 u0,u2,u4,u6,u8,uA,uC; u8 pad[2]; s32 u10,u14,u18; } playerFxSpawn_StructEntry;
 typedef struct {
     u8 pad0[4]; f32 f4,f8,fC; s16 s10,s12,s14; u8 pad16[2];
     f32 f18,f1C,f20; s32 i24; u8 pad28[8]; s32 i30; u8 pad34[0xC];
     s32 unk40;
     u8 pad44[0x4];
     u8 b48,b49,b4A,b4B,b4C,b4D,b4E;
-} func_801E02DC_StructInner;
-typedef struct { u8 pad0[0x30]; func_801E02DC_StructInner *inner; } func_801E02DC_StructMid;
-typedef struct { u8 pad0[0x24]; func_801E02DC_StructMid *mid; u8 pad28[0x14]; s16 s3C; u8 pad3E[2]; f32 f40,f44,f48; u8 pad4C[0x44]; u8 b90,b91; s16 s92; f32 f94; } func_801E02DC_StructObj;
-typedef struct { u8 pad[0xF32]; u8 r,g,b; } func_801E02DC_StructColors;
-extern func_801E02DC_StructColors D_801BBBF0;
-extern func_801E0648_S5 D_801E2084;
+} playerFxSpawn_StructInner;
+typedef struct { u8 pad0[0x30]; playerFxSpawn_StructInner *inner; } playerFxSpawn_StructMid;
+typedef struct { u8 pad0[0x24]; playerFxSpawn_StructMid *mid; u8 pad28[0x14]; s16 s3C; u8 pad3E[2]; f32 f40,f44,f48; u8 pad4C[0x44]; u8 b90,b91; s16 s92; f32 f94; } playerFxSpawn_StructObj;
+typedef struct { u8 pad[0xF32]; u8 r,g,b; } playerFxSpawn_StructColors;
+extern playerFxSpawn_StructColors D_801BBBF0;
+extern playerFxSpawnLastColor_S5 D_801E2084;
 extern void func_8012CF8C(void *, s32 *, u16, u16);
 
-s32 func_801E02DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u8 arg7, u8 arg8, u8 arg9, func_801E02DC_StructEntry *entry, s32 arg11, u8 arg12, u8 arg13, s8 arg14, f32 arg15, u8 arg16, u8 arg17) {
-    func_801E02DC_StructObj *obj;
-    func_801E0648_S4 sp3C;
-    func_801E0648_S5 *var_v0;
-    entry = (func_801E02DC_StructEntry *)&D_801E2118[arg16];
+s32 playerFxSpawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u8 arg7, u8 arg8, u8 arg9, playerFxSpawn_StructEntry *entry, s32 arg11, u8 arg12, u8 arg13, s8 arg14, f32 arg15, u8 arg16, u8 arg17) {
+    playerFxSpawn_StructObj *obj;
+    playerFxSpawnLastColor_S4 sp3C;
+    playerFxSpawnLastColor_S5 *var_v0;
+    entry = (playerFxSpawn_StructEntry *)&D_801E2118[arg16];
     if (resFindFile(entry->u0) == -1) return 0;
     if (arg16 != 0) var_v0 = &D_801E2084;
     else var_v0 = &D_801E2070;
@@ -224,32 +224,32 @@ s32 func_801E02DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     return 0;
 }
 
-#define D_80164F40 D_80164F40__func_801E0648
-#define D_801E2070 D_801E2070__func_801E0648
-#define D_801E2118 D_801E2118__func_801E0648
-#define func_8012C4D0 func_8012C4D0__func_801E0648
-#define func_801E0648_E func_801E0648_E__func_801E0648
-#define func_801E0648_S4 func_801E0648_S4__func_801E0648
-#define func_801E0648_S5 func_801E0648_S5__func_801E0648
-typedef struct { s32 a[4]; } func_801E0648_S4;
-extern func_801E0648_S4 D_80164F40;
-typedef struct { s32 a[5]; } func_801E0648_S5;
-extern func_801E0648_S5 D_801E2070;
-typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_801E0648_E;
-extern func_801E0648_E D_801E2118[];
-extern void *func_8012C4D0(s32, func_801E0648_S5, s32);
+#define D_80164F40 D_80164F40__playerFxSpawnLastColor
+#define D_801E2070 D_801E2070__playerFxSpawnLastColor
+#define D_801E2118 D_801E2118__playerFxSpawnLastColor
+#define func_8012C4D0 func_8012C4D0__playerFxSpawnLastColor
+#define playerFxSpawnLastColor_E playerFxSpawnLastColor_E__playerFxSpawnLastColor
+#define playerFxSpawnLastColor_S4 playerFxSpawnLastColor_S4__playerFxSpawnLastColor
+#define playerFxSpawnLastColor_S5 playerFxSpawnLastColor_S5__playerFxSpawnLastColor
+typedef struct { s32 a[4]; } playerFxSpawnLastColor_S4;
+extern playerFxSpawnLastColor_S4 D_80164F40;
+typedef struct { s32 a[5]; } playerFxSpawnLastColor_S5;
+extern playerFxSpawnLastColor_S5 D_801E2070;
+typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } playerFxSpawnLastColor_E;
+extern playerFxSpawnLastColor_E D_801E2118[];
+extern void *func_8012C4D0(s32, playerFxSpawnLastColor_S5, s32);
 
-typedef struct { u8 pad[4]; f32 f4, f8, fC; s16 s10,s12,s14; u8 pad16[2]; f32 f18,f1C,f20; s32 i24; u8 pad28[8]; u32 flags; u8 pad34[0x14]; u8 b48,b49,b4A,b4B,b4C,b4D,b4E,b4F; } func_801E0648_StructInner;
-typedef struct { u8 pad[0x30]; func_801E0648_StructInner *in; } func_801E0648_StructMid;
-typedef struct { u8 pad[0x24]; func_801E0648_StructMid *m; u8 p28[4]; u32 f2C; u8 p30[12]; u16 h3C; u8 p3E[2]; f32 f40,f44,f48; u8 p4C[0x44]; u8 b90,b91; s16 s92; f32 f94; } func_801E0648_StructObj;
+typedef struct { u8 pad[4]; f32 f4, f8, fC; s16 s10,s12,s14; u8 pad16[2]; f32 f18,f1C,f20; s32 i24; u8 pad28[8]; u32 flags; u8 pad34[0x14]; u8 b48,b49,b4A,b4B,b4C,b4D,b4E,b4F; } playerFxSpawnLastColor_StructInner;
+typedef struct { u8 pad[0x30]; playerFxSpawnLastColor_StructInner *in; } playerFxSpawnLastColor_StructMid;
+typedef struct { u8 pad[0x24]; playerFxSpawnLastColor_StructMid *m; u8 p28[4]; u32 f2C; u8 p30[12]; u16 h3C; u8 p3E[2]; f32 f40,f44,f48; u8 p4C[0x44]; u8 b90,b91; s16 s92; f32 f94; } playerFxSpawnLastColor_StructObj;
 
-s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u8 arg8, u8 arg9) {
-    func_801E0648_E *e;
+s32 playerFxSpawnLastColor(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u8 arg8, u8 arg9) {
+    playerFxSpawnLastColor_E *e;
     e = &D_801E2118[arg8];
     if (resFindFile(e->u0) == -1) return 0;
     {
-        func_801E0648_S4 sp3C;
-        func_801E0648_StructObj *o;
+        playerFxSpawnLastColor_S4 sp3C;
+        playerFxSpawnLastColor_StructObj *o;
         o = func_8012C4D0(D_801BBC2C, D_801E2070, 4);
         if (o != NULL) {
             o->f40 = arg3;
@@ -301,7 +301,7 @@ s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 #undef D_801E2070
 #undef D_801E2118
 #undef func_8012C4D0
-#undef func_801E0648_E
-#undef func_801E0648_S4
-#undef func_801E0648_S5
+#undef playerFxSpawnLastColor_E
+#undef playerFxSpawnLastColor_S4
+#undef playerFxSpawnLastColor_S5
 

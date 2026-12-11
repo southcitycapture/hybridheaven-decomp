@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801D0408();
+extern s32 demoActor57AMotionDone();
 extern f32 D_801FC8EC;
 struct demo00Cut2Task4Thread3Act6Wait_S2 {
     u8 pad0[4];
@@ -31,13 +31,13 @@ c0:
         P->unk8 = 0.0f;
         P->unkC = 4.4000001f;
         P->unk12 = 0x1000;
-        func_801CC470(3, 0x01B8001F, 9, 0, 1.0f);
+        demoMotionSet(3, 0x01B8001F, 9, 0, 1.0f);
         D_801FB5FC = 1;
     }
     goto end;
 c1:
-    if (func_801D0408() != 0) {
-        func_801CC470(3, 0x01B8001D, 0, 0, 4.0f);
+    if (demoActor57AMotionDone() != 0) {
+        demoMotionSet(3, 0x01B8001D, 0, 0, 4.0f);
         return 7;
     }
 end:

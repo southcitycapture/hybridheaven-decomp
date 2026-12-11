@@ -6,16 +6,16 @@ u64 D_80240758;
 
 extern s8 D_801BCC21;
 
-typedef struct func_8021B150_Struct {
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
+} battleMgrCountTime_Struct;
 
-extern func_8021B150_Struct gBattleModeRecord;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 
-void func_8021B150(s32 arg0, s32 arg1) {
+void battleMgrCountTime(s32 arg0, s32 arg1) {
     if ((gBattleModeRecord.unk16 != 0 || (u8) D_801BCC21 == 5 || (u8) D_801BCC21 == 6 || (u8) D_801BCC21 == 7) && gBattleModeRecord.unk24 < 0xFFFFFFFFU) {
         gBattleModeRecord.unk24 = gBattleModeRecord.unk24 + 1;
     }
@@ -39,14 +39,14 @@ void battleMgrStart(s32 arg0, s32 arg1) {
 
 #define battleMgrLoadMotionOverlay battleMgrLoadMotionOverlay__battleMgrAllocMotionSlot
 
-extern s32 func_800172F4(void);
-extern s32 func_80016E40(s32);
+extern s32 resFreeTop(void);
+extern s32 resAllocTop(s32);
 extern void gobjSetMidProc(void *obj, void *fn);
 extern void battleMgrLoadMotionOverlay(s32 arg0, s32 arg1);
 
 void battleMgrAllocMotionSlot(s32 arg0, s32 arg1) {
-    func_800172F4();
-    func_80016E40(0x36FC0);
+    resFreeTop();
+    resAllocTop(0x36FC0);
     gobjSetMidProc((void *)arg0, battleMgrLoadMotionOverlay);
 }
 #undef battleMgrLoadMotionOverlay
@@ -68,25 +68,25 @@ void battleMgrLoadMotionOverlay(s32 arg0, s32 arg1) {
 #define D_80240730 D_80240730__battleMgrInitBattle
 #define demoGetMode demoGetMode__battleMgrInitBattle
 #define battleModeCountCreatures battleModeCountCreatures__battleMgrInitBattle
-#define func_8021B150_Struct func_8021B150_Struct__battleMgrInitBattle
+#define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleMgrInitBattle
 #define battleMgrSetupGauge battleMgrSetupGauge__battleMgrInitBattle
 #define battleMgrSetupGauge_StructO battleMgrSetupGauge_StructO__battleMgrInitBattle
 #define battleMgrRequestNextRoom_Struct battleMgrRequestNextRoom_Struct__battleMgrInitBattle
-#define func_8022C7A4 func_8022C7A4__battleMgrInitBattle
+#define battleFighterInitFromSave battleFighterInitFromSave__battleMgrInitBattle
 #define s ((battleMgrRequestNextRoom_Struct *)&gBattleModeRecord)
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern s32 demoGetMode(void);
 typedef struct battleMgrSetupGauge_StructO { u8 pad[0x90]; u8 unk90; u8 pad2[0x9C-0x91]; s32 unk9C; } battleMgrSetupGauge_StructO;
 void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1);
-extern void func_8022C7A4(void *);
-typedef struct func_8021B150_Struct {
+extern void battleFighterInitFromSave(void *);
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 typedef struct battleMgrRequestNextRoom_Struct {
     u8 pad0[0x12];
     u16 unk12;
@@ -141,7 +141,7 @@ reset:
     arg0->unkAE = 0;
     arg0->unkB2 = 0;
     arg0->unk90 = 0;
-    func_8022C7A4(D_801BC03C);
+    battleFighterInitFromSave(D_801BC03C);
     if (s->unk22 == 0 && s->unk16 != 0) gg->unk44E = gg->unk44C;
     gg->unk47C.a = 0;
     gg->unk47C.b = 0;
@@ -188,11 +188,11 @@ reset:
 #undef D_80240730
 #undef demoGetMode
 #undef battleModeCountCreatures
-#undef func_8021B150_Struct
+#undef battleMgrCountTime_Struct
 #undef battleMgrSetupGauge
 #undef battleMgrSetupGauge_StructO
 #undef battleMgrRequestNextRoom_Struct
-#undef func_8022C7A4
+#undef battleFighterInitFromSave
 
 extern u8 D_801BBBF0[];
 
@@ -216,12 +216,12 @@ extern s8 D_8023C264;
 extern u8 D_8023C924[];
 #define battleMgrLoadEffectsAndCpu battleMgrLoadEffectsAndCpu__decl67
 extern u8 battleMgrLoadEffectsAndCpu[];
-extern void func_8022C7A4(void *);
-extern void func_8022CABC();
-extern void func_8022CAFC(void *);
-extern s16 func_8022D954(void *);
-extern void func_80232820();
-extern void func_80232FEC(void *);
+extern void battleFighterInitFromSave(void *);
+extern void battleCopyPlayerFighterToOpponent();
+extern void battleFighterInitEnemy(void *);
+extern s16 battleFighterSineInit(void *);
+extern void battleApplyStatBonus();
+extern void battleFindDominantTechGroup(void *);
 extern s32 func_80236C9C();
 extern void func_80244410(void *);
 
@@ -251,19 +251,19 @@ void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1) {
     } else if ((G->unkDC->unk63 != 0) && (G->unkEC->unk63 != 0) && (v == 3)) {
         arg0->unk9C = gobjCreateChild(arg0, D_8023C924);
         if ((G->unk2C == 0xA) || (G->unk2C == 0xB)) {
-            func_8022C7A4(D_801BC3D8);
+            battleFighterInitFromSave(D_801BC3D8);
             func_80244410(D_801BC03C);
             func_80244410(D_801BC3D8);
-            func_80232FEC(G->unkDC);
-            func_80232FEC(G->unkEC);
+            battleFindDominantTechGroup(G->unkDC);
+            battleFindDominantTechGroup(G->unkEC);
         } else {
-            func_80232FEC(G->unkDC);
-            func_8022CABC();
-            func_8022CAFC(G->unkEC);
-            func_80232820();
+            battleFindDominantTechGroup(G->unkDC);
+            battleCopyPlayerFighterToOpponent();
+            battleFighterInitEnemy(G->unkEC);
+            battleApplyStatBonus();
         }
-        G->unk4A2 = func_8022D954(D_801BC03C);
-        G->unk83E = func_8022D954(D_801BC3D8);
+        G->unk4A2 = battleFighterSineInit(D_801BC03C);
+        G->unk83E = battleFighterSineInit(D_801BC3D8);
         v = G->unk1034;
         if (v == 1) {
             G->unk7EE = G->unk7EC;
@@ -462,7 +462,7 @@ extern u64 func_80026E58(u64, u64);
 extern f64 func_80034C24();
 extern u64 func_80034AB8(f64);
 extern s32 demoGetMode(void);
-extern void func_802332D8(void);
+extern void battlePlayBgm(void);
 
 extern u64 D_80240758;
 
@@ -480,7 +480,7 @@ void battleMgrWaitStartTime(s32 arg0, s32 arg1) {
     if (temp_ret_4 >= 0x1F) {
         if ((D_801BBBF0[0x181] == 0) && (D_801BBBF0[0x182] == 0)) {
             if (demoGetMode() != 2) {
-                func_802332D8();
+                battlePlayBgm();
             }
             gobjSetMidProc((void *) arg0, (void *) battleMgrWaitCamera);
         }
@@ -555,15 +555,15 @@ void battleMgrStartFight(battleMgrStartFight_StructA *arg0, s32 arg1) {
 #define battleMgrJudgeKo battleMgrJudgeKo__battleMgrStepMain
 #define battleMgrPaused battleMgrPaused__battleMgrStepMain
 
-extern void func_8022BD28();
-extern void func_8022BECC();
-extern void func_8022C010();
-extern void func_8022D9EC();
-extern void func_8022F850();
-extern void func_8022F99C();
-extern void func_8022FC38();
-extern void func_8022FFFC();
-extern void func_802300F0();
+extern void battleCalcAttack();
+extern void battleCalcDefense();
+extern void battleCalcDelayRate();
+extern void battleFighterSineUpdate();
+extern void battleUpdatePartBreakTimers();
+extern void battleUpdateStaminaRecovery();
+extern void battleUpdatePowerCharge();
+extern void battleUpdatePoison();
+extern void battleUpdateStunTimer();
 extern u8 D_80089474[];
 extern u8 D_80389AE8[];
 #define battleMgrStepSelect battleMgrStepSelect__decl415
@@ -587,24 +587,24 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
         D_801BBBF0[0x1031] = 5;
     }
     func_8021B790();
-    func_8022C010(D_801BC03C);
-    func_8022C010(D_801BC3D8);
-    func_8022F850(D_801BC03C);
-    func_8022F850(D_801BC3D8);
-    func_8022FC38(D_801BC03C);
-    func_8022FC38(D_801BC3D8);
-    func_8022F99C(D_801BC03C);
-    func_8022F99C(D_801BC3D8);
-    func_8022D9EC(D_801BC03C);
-    func_8022D9EC(D_801BC3D8);
-    func_8022BD28(D_801BC03C);
-    func_8022BD28(D_801BC3D8);
-    func_8022BECC(D_801BC03C);
-    func_8022BECC(D_801BC3D8);
-    func_8022FFFC(D_801BC03C);
-    func_8022FFFC(D_801BC3D8);
-    func_802300F0(D_801BC03C);
-    func_802300F0(D_801BC3D8);
+    battleCalcDelayRate(D_801BC03C);
+    battleCalcDelayRate(D_801BC3D8);
+    battleUpdatePartBreakTimers(D_801BC03C);
+    battleUpdatePartBreakTimers(D_801BC3D8);
+    battleUpdatePowerCharge(D_801BC03C);
+    battleUpdatePowerCharge(D_801BC3D8);
+    battleUpdateStaminaRecovery(D_801BC03C);
+    battleUpdateStaminaRecovery(D_801BC3D8);
+    battleFighterSineUpdate(D_801BC03C);
+    battleFighterSineUpdate(D_801BC3D8);
+    battleCalcAttack(D_801BC03C);
+    battleCalcAttack(D_801BC3D8);
+    battleCalcDefense(D_801BC03C);
+    battleCalcDefense(D_801BC3D8);
+    battleUpdatePoison(D_801BC03C);
+    battleUpdatePoison(D_801BC3D8);
+    battleUpdateStunTimer(D_801BC03C);
+    battleUpdateStunTimer(D_801BC3D8);
     if (*(s16 *)&D_801BBBF0[0x44E] <= 0 || *(s16 *)&D_801BBBF0[0x7EA] <= 0) {
         if (*(s16 *)&D_801BBBF0[0x44E] <= 0) {
             D_801BBBF0[0x744] = 5;
@@ -641,11 +641,11 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
 #define battleMgrExecAction battleMgrExecAction__battleMgrStepSelect
 #define battleMgrPaused battleMgrPaused__battleMgrStepSelect
 #define func_8022C0A0 func_8022C0A0__battleMgrStepSelect
-#define func_80231B28 func_80231B28__battleMgrStepSelect
+#define battleResolveDefense battleResolveDefense__battleMgrStepSelect
 #define func_80231CEC func_80231CEC__battleMgrStepSelect
-#define func_802321FC func_802321FC__battleMgrStepSelect
+#define battleSetTechSkillTier battleSetTechSkillTier__battleMgrStepSelect
 #define func_80236788 func_80236788__battleMgrStepSelect
-#define func_8037C50C func_8037C50C__battleMgrStepSelect
+#define battleHideStatusMarks battleHideStatusMarks__battleMgrStepSelect
 void battleMgrStepMain(u8 *arg0, s32 arg1);
 void battleMgrPaused(s32 arg0, s32 arg1);
 
@@ -685,10 +685,10 @@ extern battleMgrStepSelect_StructGlobal B_801BBBF0;
 #define H (&B_801BBBF0)
 extern u8 gTechTable[];
 extern void battleMgrExecAction();
-extern void func_8037C50C();
-extern void func_802321FC();
+extern void battleHideStatusMarks();
+extern void battleSetTechSkillTier();
 extern void func_80231CEC();
-extern void func_80231B28();
+extern void battleResolveDefense();
 extern void func_8022C0A0();
 extern s32 func_80236788();
 extern void D_800058DC();
@@ -707,11 +707,11 @@ typedef struct battleMgrStepSelect_StructS2 { u8 pad[0x819]; s8 f:1; } battleMgr
 #undef battleMgrExecAction
 #undef battleMgrPaused
 #undef func_8022C0A0
-#undef func_80231B28
+#undef battleResolveDefense
 #undef func_80231CEC
-#undef func_802321FC
+#undef battleSetTechSkillTier
 #undef func_80236788
-#undef func_8037C50C
+#undef battleHideStatusMarks
 #define B_801BBBF0 B_801BBBF0__battleMgrStepSelect_83c3397c
 #define D_800058DC D_800058DC__battleMgrStepSelect_83c3397c
 #define gTechTable gTechTable__battleMgrStepSelect_83c3397c
@@ -725,11 +725,11 @@ typedef struct battleMgrStepSelect_StructS2 { u8 pad[0x819]; s8 f:1; } battleMgr
 #define battleMgrExecAction battleMgrExecAction__battleMgrStepSelect_83c3397c
 #define battleMgrPaused battleMgrPaused__battleMgrStepSelect_83c3397c
 #define func_8022C0A0 func_8022C0A0__battleMgrStepSelect_83c3397c
-#define func_80231B28 func_80231B28__battleMgrStepSelect_83c3397c
+#define battleResolveDefense battleResolveDefense__battleMgrStepSelect_83c3397c
 #define func_80231CEC func_80231CEC__battleMgrStepSelect_83c3397c
-#define func_802321FC func_802321FC__battleMgrStepSelect_83c3397c
+#define battleSetTechSkillTier battleSetTechSkillTier__battleMgrStepSelect_83c3397c
 #define func_80236788 func_80236788__battleMgrStepSelect_83c3397c
-#define func_8037C50C func_8037C50C__battleMgrStepSelect_83c3397c
+#define battleHideStatusMarks battleHideStatusMarks__battleMgrStepSelect_83c3397c
 
 void battleMgrStepMain(u8 *arg0, s32 arg1);
 void battleMgrPaused(s32 arg0, s32 arg1);
@@ -769,10 +769,10 @@ extern battleMgrStepSelect_StructGlobal B_801BBBF0;
 #define H (&B_801BBBF0)
 extern u8 gTechTable[];
 extern void battleMgrExecAction();
-extern void func_8037C50C();
-extern void func_802321FC();
+extern void battleHideStatusMarks();
+extern void battleSetTechSkillTier();
 extern void func_80231CEC();
-extern void func_80231B28();
+extern void battleResolveDefense();
 extern void func_8022C0A0();
 extern s32 func_80236788();
 extern void D_800058DC();
@@ -795,7 +795,7 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         if (a->unk2D4 == NULL) a->unk2D4 = gTechTable;
         if (b->unk2D4 == NULL) b->unk2D4 = gTechTable;
         if (a->unk2D8 == 11) {
-            func_8037C50C(a, b);
+            battleHideStatusMarks(a, b);
             b->unk2D9 = b->unk2D8;
             b->unk2D8 = 20;
         }
@@ -812,12 +812,12 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
         a->unk304 = b->unk304 = 0;
         a->unk2FA = b->unk2FA = 0;
         a->unk375 = b->unk375 = 0;
-        func_802321FC(a, b);
+        battleSetTechSkillTier(a, b);
         for (i = 0; i < 8; i++) {
             a->unk2E0[i] = b->unk2E0[i] = 0;
         }
         func_80231CEC(a, b);
-        func_80231B28();
+        battleResolveDefense();
         func_8022C0A0();
         arg0->unkB3 = 0;
         arg0->unk9C = 0;
@@ -859,11 +859,11 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
 #undef battleMgrExecAction
 #undef battleMgrPaused
 #undef func_8022C0A0
-#undef func_80231B28
+#undef battleResolveDefense
 #undef func_80231CEC
-#undef func_802321FC
+#undef battleSetTechSkillTier
 #undef func_80236788
-#undef func_8037C50C
+#undef battleHideStatusMarks
 #define B_801BBBF0 B_801BBBF0__battleMgrStepSelect
 #define D_800058DC D_800058DC__battleMgrStepSelect
 #define gTechTable gTechTable__battleMgrStepSelect
@@ -874,11 +874,11 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
 #define battleMgrExecAction battleMgrExecAction__battleMgrStepSelect
 #define battleMgrPaused battleMgrPaused__battleMgrStepSelect
 #define func_8022C0A0 func_8022C0A0__battleMgrStepSelect
-#define func_80231B28 func_80231B28__battleMgrStepSelect
+#define battleResolveDefense battleResolveDefense__battleMgrStepSelect
 #define func_80231CEC func_80231CEC__battleMgrStepSelect
-#define func_802321FC func_802321FC__battleMgrStepSelect
+#define battleSetTechSkillTier battleSetTechSkillTier__battleMgrStepSelect
 #define func_80236788 func_80236788__battleMgrStepSelect
-#define func_8037C50C func_8037C50C__battleMgrStepSelect
+#define battleHideStatusMarks battleHideStatusMarks__battleMgrStepSelect
 #undef H
 #undef F1
 #undef F2
@@ -889,11 +889,11 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
 #undef battleMgrExecAction
 #undef battleMgrPaused
 #undef func_8022C0A0
-#undef func_80231B28
+#undef battleResolveDefense
 #undef func_80231CEC
-#undef func_802321FC
+#undef battleSetTechSkillTier
 #undef func_80236788
-#undef func_8037C50C
+#undef battleHideStatusMarks
 
 #define D_803896A0 D_803896A0__battleMgrExecAction
 #define D_803896C8 D_803896C8__battleMgrExecAction
@@ -904,20 +904,20 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
 #define battleMgrJudgeKo_Struct3 battleMgrJudgeKo_Struct3__battleMgrExecAction
 #define battleMgrJudgeKo_Struct4 battleMgrJudgeKo_Struct4__battleMgrExecAction
 #define battleMgrJudgeKo_Struct5 battleMgrJudgeKo_Struct5__battleMgrExecAction
-#define func_8022B66C func_8022B66C__battleMgrExecAction
-#define func_8022BA44 func_8022BA44__battleMgrExecAction
-#define func_8022BB28 func_8022BB28__battleMgrExecAction
-#define func_8022BBB0 func_8022BBB0__battleMgrExecAction
-#define func_8022C1B4 func_8022C1B4__battleMgrExecAction
-#define func_8022F424 func_8022F424__battleMgrExecAction
-#define func_8022F558 func_8022F558__battleMgrExecAction
-#define func_8022F680 func_8022F680__battleMgrExecAction
+#define battleHitCheckStrike battleHitCheckStrike__battleMgrExecAction
+#define battleHitCheckTech battleHitCheckTech__battleMgrExecAction
+#define battleHitCheckItem battleHitCheckItem__battleMgrExecAction
+#define battleWallHitDamage battleWallHitDamage__battleMgrExecAction
+#define battleHitCheckDefenseAnswer battleHitCheckDefenseAnswer__battleMgrExecAction
+#define battleCountPartUse battleCountPartUse__battleMgrExecAction
+#define battleSetStaminaDeficitPct battleSetStaminaDeficitPct__battleMgrExecAction
+#define battleCheckPartBreaks battleCheckPartBreaks__battleMgrExecAction
 #define func_8037797C func_8037797C__battleMgrExecAction
-#define func_80378020 func_80378020__battleMgrExecAction
-#define func_80378764 func_80378764__battleMgrExecAction
-#define func_80378B48 func_80378B48__battleMgrExecAction
-#define func_80379054 func_80379054__battleMgrExecAction
-#define func_8037F410 func_8037F410__battleMgrExecAction
+#define battleGainDefensePartExp battleGainDefensePartExp__battleMgrExecAction
+#define battleLearnOpponentTechnique battleLearnOpponentTechnique__battleMgrExecAction
+#define battleGrowTechSkillOnUse battleGrowTechSkillOnUse__battleMgrExecAction
+#define battleLowerItemVulnerability battleLowerItemVulnerability__battleMgrExecAction
+#define battleKeepComboMenuOpen battleKeepComboMenuOpen__battleMgrExecAction
 void func_8021B790(void);
 void battleMgrWaitTechList(s32 arg0, s32 arg1);
 void battleMgrJudgeAction(u8 *arg0, s32 arg1);
@@ -971,20 +971,20 @@ typedef struct battleMgrExecAction_Glob {
     u8 pad7[0x1030 - 0xAD1]; u8 unk1030; u8 unk1031;
 } battleMgrExecAction_Glob;
 #define GL ((battleMgrExecAction_Glob *)D_801BBBF0)
-extern void func_8022F558();
-extern void func_80379054();
-extern s32 func_80378B48();
-extern void func_8037F410();
-extern s32 func_8022B66C();
-extern s32 func_8022BBB0(void *);
-extern s32 func_8022BA44();
-extern s32 func_8022BB28();
-extern s32 func_8022C1B4();
-extern u8 func_80378764();
-extern void func_8022F680();
+extern void battleSetStaminaDeficitPct();
+extern void battleLowerItemVulnerability();
+extern s32 battleGrowTechSkillOnUse();
+extern void battleKeepComboMenuOpen();
+extern s32 battleHitCheckStrike();
+extern s32 battleWallHitDamage(void *);
+extern s32 battleHitCheckTech();
+extern s32 battleHitCheckItem();
+extern s32 battleHitCheckDefenseAnswer();
+extern u8 battleLearnOpponentTechnique();
+extern void battleCheckPartBreaks();
 extern u8 func_8037797C();
-extern u8 func_80378020();
-extern void func_8022F424();
+extern u8 battleGainDefensePartExp();
+extern void battleCountPartUse();
 extern u8 D_803896A0[];
 extern u8 D_803896C8[];
 
@@ -998,20 +998,20 @@ extern u8 D_803896C8[];
 #undef battleMgrJudgeKo_Struct3
 #undef battleMgrJudgeKo_Struct4
 #undef battleMgrJudgeKo_Struct5
-#undef func_8022B66C
-#undef func_8022BA44
-#undef func_8022BB28
-#undef func_8022BBB0
-#undef func_8022C1B4
-#undef func_8022F424
-#undef func_8022F558
-#undef func_8022F680
+#undef battleHitCheckStrike
+#undef battleHitCheckTech
+#undef battleHitCheckItem
+#undef battleWallHitDamage
+#undef battleHitCheckDefenseAnswer
+#undef battleCountPartUse
+#undef battleSetStaminaDeficitPct
+#undef battleCheckPartBreaks
 #undef func_8037797C
-#undef func_80378020
-#undef func_80378764
-#undef func_80378B48
-#undef func_80379054
-#undef func_8037F410
+#undef battleGainDefensePartExp
+#undef battleLearnOpponentTechnique
+#undef battleGrowTechSkillOnUse
+#undef battleLowerItemVulnerability
+#undef battleKeepComboMenuOpen
 #define D_803896A0 D_803896A0__battleMgrExecAction_589977fe
 #define D_803896C8 D_803896C8__battleMgrExecAction_589977fe
 #define func_8021B790 func_8021B790__battleMgrExecAction_589977fe
@@ -1026,20 +1026,20 @@ extern u8 D_803896C8[];
 #define battleMgrJudgeKo_Struct3 battleMgrJudgeKo_Struct3__battleMgrExecAction_589977fe
 #define battleMgrJudgeKo_Struct4 battleMgrJudgeKo_Struct4__battleMgrExecAction_589977fe
 #define battleMgrJudgeKo_Struct5 battleMgrJudgeKo_Struct5__battleMgrExecAction_589977fe
-#define func_8022B66C func_8022B66C__battleMgrExecAction_589977fe
-#define func_8022BA44 func_8022BA44__battleMgrExecAction_589977fe
-#define func_8022BB28 func_8022BB28__battleMgrExecAction_589977fe
-#define func_8022BBB0 func_8022BBB0__battleMgrExecAction_589977fe
-#define func_8022C1B4 func_8022C1B4__battleMgrExecAction_589977fe
-#define func_8022F424 func_8022F424__battleMgrExecAction_589977fe
-#define func_8022F558 func_8022F558__battleMgrExecAction_589977fe
-#define func_8022F680 func_8022F680__battleMgrExecAction_589977fe
+#define battleHitCheckStrike battleHitCheckStrike__battleMgrExecAction_589977fe
+#define battleHitCheckTech battleHitCheckTech__battleMgrExecAction_589977fe
+#define battleHitCheckItem battleHitCheckItem__battleMgrExecAction_589977fe
+#define battleWallHitDamage battleWallHitDamage__battleMgrExecAction_589977fe
+#define battleHitCheckDefenseAnswer battleHitCheckDefenseAnswer__battleMgrExecAction_589977fe
+#define battleCountPartUse battleCountPartUse__battleMgrExecAction_589977fe
+#define battleSetStaminaDeficitPct battleSetStaminaDeficitPct__battleMgrExecAction_589977fe
+#define battleCheckPartBreaks battleCheckPartBreaks__battleMgrExecAction_589977fe
 #define func_8037797C func_8037797C__battleMgrExecAction_589977fe
-#define func_80378020 func_80378020__battleMgrExecAction_589977fe
-#define func_80378764 func_80378764__battleMgrExecAction_589977fe
-#define func_80378B48 func_80378B48__battleMgrExecAction_589977fe
-#define func_80379054 func_80379054__battleMgrExecAction_589977fe
-#define func_8037F410 func_8037F410__battleMgrExecAction_589977fe
+#define battleGainDefensePartExp battleGainDefensePartExp__battleMgrExecAction_589977fe
+#define battleLearnOpponentTechnique battleLearnOpponentTechnique__battleMgrExecAction_589977fe
+#define battleGrowTechSkillOnUse battleGrowTechSkillOnUse__battleMgrExecAction_589977fe
+#define battleLowerItemVulnerability battleLowerItemVulnerability__battleMgrExecAction_589977fe
+#define battleKeepComboMenuOpen battleKeepComboMenuOpen__battleMgrExecAction_589977fe
 typedef struct battleMgrJudgeKo_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -1094,20 +1094,20 @@ typedef struct battleMgrExecAction_Glob {
     u8 pad7[0x1030 - 0xAD1]; u8 unk1030; u8 unk1031;
 } battleMgrExecAction_Glob;
 #define GL ((battleMgrExecAction_Glob *)D_801BBBF0)
-extern void func_8022F558();
-extern void func_80379054();
-extern s32 func_80378B48();
-extern void func_8037F410();
-extern s32 func_8022B66C();
-extern s32 func_8022BBB0(void *);
-extern s32 func_8022BA44();
-extern s32 func_8022BB28();
-extern s32 func_8022C1B4();
-extern u8 func_80378764();
-extern void func_8022F680();
+extern void battleSetStaminaDeficitPct();
+extern void battleLowerItemVulnerability();
+extern s32 battleGrowTechSkillOnUse();
+extern void battleKeepComboMenuOpen();
+extern s32 battleHitCheckStrike();
+extern s32 battleWallHitDamage(void *);
+extern s32 battleHitCheckTech();
+extern s32 battleHitCheckItem();
+extern s32 battleHitCheckDefenseAnswer();
+extern u8 battleLearnOpponentTechnique();
+extern void battleCheckPartBreaks();
 extern u8 func_8037797C();
-extern u8 func_80378020();
-extern void func_8022F424();
+extern u8 battleGainDefensePartExp();
+extern void battleCountPartUse();
 extern u8 D_803896A0[];
 extern u8 D_803896C8[];
 
@@ -1138,13 +1138,13 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         GL->unk734 = GL->unkAC6;
         GL->unk72A = GL->unk734;
         if (arg0->unk9C != 0) {
-            func_8022F558(b);
+            battleSetStaminaDeficitPct(b);
             v = a->unk2FD;
             if (v < 0xFF) {
                 a->unk2FD = v + 1;
             }
             if (a->unk2D8 == 0xC || a->unk2D8 == 0x13) {
-                func_80379054(a);
+                battleLowerItemVulnerability(a);
             }
         } else {
             b->unk312 = 0;
@@ -1153,14 +1153,14 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         }
         if (a->unk2D8 >= 2 && a->unk2D8 < 8 && a->unk2DA == 0) {
             b->unk312 = 0;
-            func_80378B48();
+            battleGrowTechSkillOnUse();
         }
         arg0->unkA0 = GL->unk448->unk0->unk24->unk2C->unk4;
         arg0->unkA4 = GL->unk448->unk0->unk24->unk2C->unk8;
         arg0->unkA8 = GL->unk448->unk0->unk24->unk2C->unkC;
         arg0->unkAC = GL->unk448->unk0->unk24->unk2C->unk12;
         if (a->unk2D8 == 9 && a->unk375 > 0) {
-            func_8037F410();
+            battleKeepComboMenuOpen();
             gobjSetMidProc(arg0, battleMgrWaitTechList);
             return;
         }
@@ -1169,14 +1169,14 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
         return;
     }
     if (a->unk2D8 < 2 || a->unk2D8 == 8 || a->unk2D8 == 9 || a->unk2D8 == 0xA) {
-        ret = (battleMgrExecAction_Ret *)func_8022B66C(arg0);
-        func_8022BBB0(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckStrike(arg0);
+        battleWallHitDamage(arg0);
     } else if (a->unk2D8 == 2 || (a->unk2D8 >= 4 && a->unk2D8 < 8)) {
-        ret = (battleMgrExecAction_Ret *)func_8022BA44(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckTech(arg0);
     } else if (a->unk2D8 == 0xC || a->unk2D8 == 0x13) {
-        ret = (battleMgrExecAction_Ret *)func_8022BB28(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckItem(arg0);
     } else if (a->unk2D8 == 0xF) {
-        ret = (battleMgrExecAction_Ret *)func_8022C1B4(arg0);
+        ret = (battleMgrExecAction_Ret *)battleHitCheckDefenseAnswer(arg0);
     }
     if (ret != NULL) {
         arg0->unk9C = (s32)ret;
@@ -1184,27 +1184,27 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
             ret = (battleMgrExecAction_Ret *)gobjCreateChild(arg0, D_803896C8);
         }
         if (GL->unk1030 != 0 && arg0->unkB3 == 0 && a->unk2D8 < 9) {
-            ret->unk96 = func_80378764(arg0, ret);
+            ret->unk96 = battleLearnOpponentTechnique(arg0, ret);
         }
         if (a->unk2D8 < 9 || a->unk2D8 >= 0xB) {
             arg0->unkB3++;
         }
         if (a->unk2D8 < 0xB || a->unk2D8 == 0xF) {
-            func_8022F680(arg0, a);
-            func_8022F680(arg0, b);
+            battleCheckPartBreaks(arg0, a);
+            battleCheckPartBreaks(arg0, b);
             if (GL->unk1030 == 0) {
                 val = func_8037797C(a);
             } else {
                 func_8037797C(a);
                 if (b->unk9A != 0) {
-                    val = func_80378020();
+                    val = battleGainDefensePartExp();
                 }
             }
             if (val != 0) {
                 ((battleMgrExecAction_Ret2 *)gobjCreateChild(arg0, D_803896A0))->unkAC = val;
             }
-            func_8022F424();
-            func_80378B48();
+            battleCountPartUse();
+            battleGrowTechSkillOnUse();
             for (i = 0; i < 8; i++) {
                 b->unk2E0[i] = 0;
                 a->unk2E0[i] = b->unk2E0[i];
@@ -1227,20 +1227,20 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
 #undef battleMgrJudgeKo_Struct3
 #undef battleMgrJudgeKo_Struct4
 #undef battleMgrJudgeKo_Struct5
-#undef func_8022B66C
-#undef func_8022BA44
-#undef func_8022BB28
-#undef func_8022BBB0
-#undef func_8022C1B4
-#undef func_8022F424
-#undef func_8022F558
-#undef func_8022F680
+#undef battleHitCheckStrike
+#undef battleHitCheckTech
+#undef battleHitCheckItem
+#undef battleWallHitDamage
+#undef battleHitCheckDefenseAnswer
+#undef battleCountPartUse
+#undef battleSetStaminaDeficitPct
+#undef battleCheckPartBreaks
 #undef func_8037797C
-#undef func_80378020
-#undef func_80378764
-#undef func_80378B48
-#undef func_80379054
-#undef func_8037F410
+#undef battleGainDefensePartExp
+#undef battleLearnOpponentTechnique
+#undef battleGrowTechSkillOnUse
+#undef battleLowerItemVulnerability
+#undef battleKeepComboMenuOpen
 #define D_803896A0 D_803896A0__battleMgrExecAction
 #define D_803896C8 D_803896C8__battleMgrExecAction
 #define GL ((battleMgrExecAction_Glob *)D_801BBBF0)
@@ -1251,20 +1251,20 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
 #define battleMgrJudgeKo_Struct3 battleMgrJudgeKo_Struct3__battleMgrExecAction
 #define battleMgrJudgeKo_Struct4 battleMgrJudgeKo_Struct4__battleMgrExecAction
 #define battleMgrJudgeKo_Struct5 battleMgrJudgeKo_Struct5__battleMgrExecAction
-#define func_8022B66C func_8022B66C__battleMgrExecAction
-#define func_8022BA44 func_8022BA44__battleMgrExecAction
-#define func_8022BB28 func_8022BB28__battleMgrExecAction
-#define func_8022BBB0 func_8022BBB0__battleMgrExecAction
-#define func_8022C1B4 func_8022C1B4__battleMgrExecAction
-#define func_8022F424 func_8022F424__battleMgrExecAction
-#define func_8022F558 func_8022F558__battleMgrExecAction
-#define func_8022F680 func_8022F680__battleMgrExecAction
+#define battleHitCheckStrike battleHitCheckStrike__battleMgrExecAction
+#define battleHitCheckTech battleHitCheckTech__battleMgrExecAction
+#define battleHitCheckItem battleHitCheckItem__battleMgrExecAction
+#define battleWallHitDamage battleWallHitDamage__battleMgrExecAction
+#define battleHitCheckDefenseAnswer battleHitCheckDefenseAnswer__battleMgrExecAction
+#define battleCountPartUse battleCountPartUse__battleMgrExecAction
+#define battleSetStaminaDeficitPct battleSetStaminaDeficitPct__battleMgrExecAction
+#define battleCheckPartBreaks battleCheckPartBreaks__battleMgrExecAction
 #define func_8037797C func_8037797C__battleMgrExecAction
-#define func_80378020 func_80378020__battleMgrExecAction
-#define func_80378764 func_80378764__battleMgrExecAction
-#define func_80378B48 func_80378B48__battleMgrExecAction
-#define func_80379054 func_80379054__battleMgrExecAction
-#define func_8037F410 func_8037F410__battleMgrExecAction
+#define battleGainDefensePartExp battleGainDefensePartExp__battleMgrExecAction
+#define battleLearnOpponentTechnique battleLearnOpponentTechnique__battleMgrExecAction
+#define battleGrowTechSkillOnUse battleGrowTechSkillOnUse__battleMgrExecAction
+#define battleLowerItemVulnerability battleLowerItemVulnerability__battleMgrExecAction
+#define battleKeepComboMenuOpen battleKeepComboMenuOpen__battleMgrExecAction
 #undef GL
 #undef D_803896A0
 #undef D_803896C8
@@ -1275,20 +1275,20 @@ void battleMgrExecAction(battleMgrExecAction_Obj *arg0, s32 arg1) {
 #undef battleMgrJudgeKo_Struct3
 #undef battleMgrJudgeKo_Struct4
 #undef battleMgrJudgeKo_Struct5
-#undef func_8022B66C
-#undef func_8022BA44
-#undef func_8022BB28
-#undef func_8022BBB0
-#undef func_8022C1B4
-#undef func_8022F424
-#undef func_8022F558
-#undef func_8022F680
+#undef battleHitCheckStrike
+#undef battleHitCheckTech
+#undef battleHitCheckItem
+#undef battleWallHitDamage
+#undef battleHitCheckDefenseAnswer
+#undef battleCountPartUse
+#undef battleSetStaminaDeficitPct
+#undef battleCheckPartBreaks
 #undef func_8037797C
-#undef func_80378020
-#undef func_80378764
-#undef func_80378B48
-#undef func_80379054
-#undef func_8037F410
+#undef battleGainDefensePartExp
+#undef battleLearnOpponentTechnique
+#undef battleGrowTechSkillOnUse
+#undef battleLowerItemVulnerability
+#undef battleKeepComboMenuOpen
 
 
 void battleMgrWaitTechList(s32 arg0, s32 arg1) {
@@ -1303,7 +1303,7 @@ void battleMgrWaitTechList(s32 arg0, s32 arg1) {
 #define D_802176D0 D_802176D0__battleMgrJudgeAction
 #define func_800208C4 func_800208C4__battleMgrJudgeAction
 #define hudGaugeStopAlarm hudGaugeStopAlarm__battleMgrJudgeAction
-#define func_8021B150_Struct func_8021B150_Struct__battleMgrJudgeAction
+#define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleMgrJudgeAction
 #define battleMgrStepMain battleMgrStepMain__battleMgrJudgeAction
 #define battleMgrBackToMain battleMgrBackToMain__battleMgrJudgeAction
 #define battleMgrWaitStepD battleMgrWaitStepD__battleMgrJudgeAction
@@ -1313,17 +1313,17 @@ void battleMgrWaitTechList(s32 arg0, s32 arg1) {
 #define battleVsResultMenu_Struct battleVsResultMenu_Struct__battleMgrJudgeAction
 #define battleVsExitScene battleVsExitScene__battleMgrJudgeAction
 #define battleSeriesLossStart battleSeriesLossStart__battleMgrJudgeAction
-#define func_802322E8 func_802322E8__battleMgrJudgeAction
-#define func_802329F8 func_802329F8__battleMgrJudgeAction
-#define func_80379904 func_80379904__battleMgrJudgeAction
-#define func_8037C530 func_8037C530__battleMgrJudgeAction
-typedef struct func_8021B150_Struct {
+#define battleSaveResults battleSaveResults__battleMgrJudgeAction
+#define battleAwardStatBonus battleAwardStatBonus__battleMgrJudgeAction
+#define battleUseItem battleUseItem__battleMgrJudgeAction
+#define battleShowStatusMarks battleShowStatusMarks__battleMgrJudgeAction
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 extern u8 D_802176D0[];
 extern void hudGaugeStopAlarm();
 void battleMgrStepMain(u8 *arg0, s32 arg1);
@@ -1341,10 +1341,10 @@ typedef struct battleVsResultMenu_Struct {
 } battleVsResultMenu_Struct;
 void battleVsResultMenu(battleVsResultMenu_Struct *arg0, s32 arg1);
 void battleSeriesLossStart(s32 arg0, s32 arg1);
-void func_802322E8();
-extern void func_802329F8();
-extern s32 func_8037C530();
-extern void func_80379904(void *, u8 *);
+void battleSaveResults();
+extern void battleAwardStatBonus();
+extern s32 battleShowStatusMarks();
+extern void battleUseItem(void *, u8 *);
 extern void func_800208C4(s32);
 extern u8 gPlayerParams[];
 extern void battleMgrWaitStepD();
@@ -1369,7 +1369,7 @@ typedef struct battleMgrJudgeAction_Global {
 #undef GLOBAL934
 #undef func_800208C4
 #undef hudGaugeStopAlarm
-#undef func_8021B150_Struct
+#undef battleMgrCountTime_Struct
 #undef battleMgrStepMain
 #undef battleMgrBackToMain
 #undef battleMgrWaitStepD
@@ -1378,16 +1378,16 @@ typedef struct battleMgrJudgeAction_Global {
 #undef battleVsResultMenu
 #undef battleVsExitScene
 #undef battleSeriesLossStart
-#undef func_802322E8
-#undef func_802329F8
-#undef func_80379904
-#undef func_8037C530
+#undef battleSaveResults
+#undef battleAwardStatBonus
+#undef battleUseItem
+#undef battleShowStatusMarks
 #define gPlayerParams gPlayerParams__battleMgrJudgeAction_01a33c7d
 #define gBattleModeRecord gBattleModeRecord__battleMgrJudgeAction_01a33c7d
 #define D_802176D0 D_802176D0__battleMgrJudgeAction_01a33c7d
 #define func_800208C4 func_800208C4__battleMgrJudgeAction_01a33c7d
 #define hudGaugeStopAlarm hudGaugeStopAlarm__battleMgrJudgeAction_01a33c7d
-#define func_8021B150_Struct func_8021B150_Struct__battleMgrJudgeAction_01a33c7d
+#define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleMgrJudgeAction_01a33c7d
 #define battleMgrStepMain battleMgrStepMain__battleMgrJudgeAction_01a33c7d
 #define battleMgrBackToMain battleMgrBackToMain__battleMgrJudgeAction_01a33c7d
 #define battleMgrBackToMain_Struct battleMgrBackToMain_Struct__battleMgrJudgeAction_01a33c7d
@@ -1398,17 +1398,17 @@ typedef struct battleMgrJudgeAction_Global {
 #define battleVsResultMenu battleVsResultMenu__battleMgrJudgeAction_01a33c7d
 #define battleVsExitScene battleVsExitScene__battleMgrJudgeAction_01a33c7d
 #define battleSeriesLossStart battleSeriesLossStart__battleMgrJudgeAction_01a33c7d
-#define func_802322E8 func_802322E8__battleMgrJudgeAction_01a33c7d
-#define func_802329F8 func_802329F8__battleMgrJudgeAction_01a33c7d
-#define func_80379904 func_80379904__battleMgrJudgeAction_01a33c7d
-#define func_8037C530 func_8037C530__battleMgrJudgeAction_01a33c7d
-typedef struct func_8021B150_Struct {
+#define battleSaveResults battleSaveResults__battleMgrJudgeAction_01a33c7d
+#define battleAwardStatBonus battleAwardStatBonus__battleMgrJudgeAction_01a33c7d
+#define battleUseItem battleUseItem__battleMgrJudgeAction_01a33c7d
+#define battleShowStatusMarks battleShowStatusMarks__battleMgrJudgeAction_01a33c7d
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 extern u8 D_802176D0[];
 extern void hudGaugeStopAlarm();
 extern void battleMgrStepMain();
@@ -1431,10 +1431,10 @@ void battleMgrWaitLoss(s32 arg0, s32 arg1);
 extern u8 battleVsResultMenu[];
 extern void battleVsExitScene();
 void battleSeriesLossStart(s32 arg0, s32 arg1);
-void func_802322E8();
-extern void func_802329F8();
-extern s32 func_8037C530();
-extern void func_80379904(void *, u8 *);
+void battleSaveResults();
+extern void battleAwardStatBonus();
+extern s32 battleShowStatusMarks();
+extern void battleUseItem(void *, u8 *);
 extern void func_800208C4(s32);
 extern u8 gPlayerParams[];
 
@@ -1460,10 +1460,10 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
     a1 = (GLOBAL934->unk1030 == 0) ? D_801BC03C : D_801BC3D8;
     GLOBAL934->unk1032 = 0;
     if (a1[0x2D8] == 0xB) {
-        func_8037C530();
-        func_80379904(arg0, a1);
+        battleShowStatusMarks();
+        battleUseItem(arg0, a1);
         if ((a1[0x2D9] == 0x13) && (a1[0x2DA] != 0)) {
-            func_802322E8();
+            battleSaveResults();
             count = *(u16 *)&gPlayerParams[0x9A];
             if (count < 0xFFFF) {
                 *(u16 *)&gPlayerParams[0x9A] = count + 1;
@@ -1486,7 +1486,7 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
         }
         if (GLOBAL934->unk44E <= 0) {
             hudGaugeStopAlarm();
-            func_802329F8();
+            battleAwardStatBonus();
             GLOBAL934->unk1031 = 0xB;
             if (gBattleModeRecord.unk16 == 2 && ((u8 *)&gBattleModeRecord)[0x17] != 0) {
                 gobjSetMidProc(arg0, battleSeriesLossStart);
@@ -1528,7 +1528,7 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
 #undef D_802176D0
 #undef func_800208C4
 #undef hudGaugeStopAlarm
-#undef func_8021B150_Struct
+#undef battleMgrCountTime_Struct
 #undef battleMgrStepMain
 #undef battleMgrBackToMain
 #undef battleMgrBackToMain_Struct
@@ -1539,17 +1539,17 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
 #undef battleVsResultMenu
 #undef battleVsExitScene
 #undef battleSeriesLossStart
-#undef func_802322E8
-#undef func_802329F8
-#undef func_80379904
-#undef func_8037C530
+#undef battleSaveResults
+#undef battleAwardStatBonus
+#undef battleUseItem
+#undef battleShowStatusMarks
 #define gPlayerParams gPlayerParams__battleMgrJudgeAction
 #define gBattleModeRecord gBattleModeRecord__battleMgrJudgeAction
 #define D_802176D0 D_802176D0__battleMgrJudgeAction
 #define GLOBAL934 ((battleMgrJudgeAction_Global *)D_801BBBF0)
 #define func_800208C4 func_800208C4__battleMgrJudgeAction
 #define hudGaugeStopAlarm hudGaugeStopAlarm__battleMgrJudgeAction
-#define func_8021B150_Struct func_8021B150_Struct__battleMgrJudgeAction
+#define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleMgrJudgeAction
 #define battleMgrStepMain battleMgrStepMain__battleMgrJudgeAction
 #define battleMgrBackToMain battleMgrBackToMain__battleMgrJudgeAction
 #define battleMgrWaitStepD battleMgrWaitStepD__battleMgrJudgeAction
@@ -1558,17 +1558,17 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
 #define battleVsResultMenu battleVsResultMenu__battleMgrJudgeAction
 #define battleVsExitScene battleVsExitScene__battleMgrJudgeAction
 #define battleSeriesLossStart battleSeriesLossStart__battleMgrJudgeAction
-#define func_802322E8 func_802322E8__battleMgrJudgeAction
-#define func_802329F8 func_802329F8__battleMgrJudgeAction
-#define func_80379904 func_80379904__battleMgrJudgeAction
-#define func_8037C530 func_8037C530__battleMgrJudgeAction
+#define battleSaveResults battleSaveResults__battleMgrJudgeAction
+#define battleAwardStatBonus battleAwardStatBonus__battleMgrJudgeAction
+#define battleUseItem battleUseItem__battleMgrJudgeAction
+#define battleShowStatusMarks battleShowStatusMarks__battleMgrJudgeAction
 #undef GLOBAL934
 #undef gPlayerParams
 #undef gBattleModeRecord
 #undef D_802176D0
 #undef func_800208C4
 #undef hudGaugeStopAlarm
-#undef func_8021B150_Struct
+#undef battleMgrCountTime_Struct
 #undef battleMgrStepMain
 #undef battleMgrBackToMain
 #undef battleMgrWaitStepD
@@ -1578,10 +1578,10 @@ void battleMgrJudgeAction(u8 *arg0, s32 arg1) {
 #undef battleVsResultMenu_Struct
 #undef battleVsExitScene
 #undef battleSeriesLossStart
-#undef func_802322E8
-#undef func_802329F8
-#undef func_80379904
-#undef func_8037C530
+#undef battleSaveResults
+#undef battleAwardStatBonus
+#undef battleUseItem
+#undef battleShowStatusMarks
 
 #define battleMgrWinWait battleMgrWinWait__battleMgrJudgeKo
 #define battleMgrWaitLoss battleMgrWaitLoss__battleMgrJudgeKo
@@ -1622,7 +1622,7 @@ void battleMgrWinWait(struct battleMgrWaitStepD_Struct *arg0, s32 arg1);
 void battleMgrWaitLoss(s32 arg0, s32 arg1);
 void battleSeriesLossStart(s32 arg0, s32 arg1);
 extern void hudGaugeStopAlarm();
-extern void func_802329F8();
+extern void battleAwardStatBonus();
 extern u8 D_802176D0[];
 #define battleVsResultMenu battleVsResultMenu__decl536
 extern u8 battleVsResultMenu[];
@@ -1631,7 +1631,7 @@ void battleMgrJudgeKo(battleMgrJudgeKo_Struct *arg0, s32 arg1) {
     if (*(u16 *)(D_801BBBF0 + 0x2C) != 0xA && *(u16 *)(D_801BBBF0 + 0x2C) != 0xB) {
         if (*(s16 *)(D_801BBBF0 + 0x44E) <= 0) {
             hudGaugeStopAlarm();
-            func_802329F8();
+            battleAwardStatBonus();
             D_801BBBF0[0x1031] = 0xB;
             if (((u8 *)&gBattleModeRecord)[0x16] == 2 && ((u8 *)&gBattleModeRecord)[0x17] != 0) {
                 gobjSetMidProc(arg0, battleSeriesLossStart);
@@ -1771,11 +1771,11 @@ typedef struct battleMgrWinWaitResult_StructGlobal {
 
 extern void battleMgrStepEnd();
 
-extern s32 func_801FA1C4(void);
+extern s32 obj022CounterDecrement(void);
 extern u8 func_80231D84(f32, f32, s32, s16, u8);
-void func_80232278();
-void func_802322E8();
-void func_8037865C();
+void battleUpdatePowerStocks();
+void battleSaveResults();
+void battleRaisePlayerLevel();
 
 void battleMgrWinWaitResult(battleMgrWinWaitResult_StructArg *arg0, s32 arg1) {
     ((battleMgrWinWaitResult_StructGlobal *) D_801BBBF0)->unkEF0 = ((battleMgrWinWaitResult_StructGlobal *) D_801BBBF0)->unkEF0 | 0x10;
@@ -1783,13 +1783,13 @@ void battleMgrWinWaitResult(battleMgrWinWaitResult_StructArg *arg0, s32 arg1) {
         if ((((battleMgrWinWaitResult_StructGlobal *) D_801BBBF0)->unk2C != 5) && (((((battleMgrWinWaitResult_StructGlobal *) D_801BBBF0)->unk2C != 0xA) != ((battleMgrWinWaitResult_StructGlobal *) D_801BBBF0)->unk2C) != 0xB)) {
             func_80231D84(arg0->unkA0, arg0->unkA4, arg0->unkA8, arg0->unkAC, 1);
         }
-        func_8037865C();
-        func_80232278();
-        func_802322E8();
+        battleRaisePlayerLevel();
+        battleUpdatePowerStocks();
+        battleSaveResults();
         func_80020744(7);
         D_801BCC21 = 0xE;
         arg0->unkB0 = 0x1E;
-        func_801FA1C4();
+        obj022CounterDecrement();
         gobjSetMidProc(arg0, battleMgrStepEnd);
     }
 }
@@ -1809,16 +1809,16 @@ void battleMgrWaitLoss(s32 arg0, s32 arg1) {
 #define D_80389740 D_80389740__battleVsResultMenu
 #define D_80389BA0 D_80389BA0__battleVsResultMenu
 #define joyResetRepeatAll joyResetRepeatAll__battleVsResultMenu
-#define func_8021B150_Struct func_8021B150_Struct__battleVsResultMenu
+#define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleVsResultMenu
 #define battleVsExitScene battleVsExitScene__battleVsResultMenu
 extern s16 D_80089356;
-typedef struct func_8021B150_Struct {
+typedef struct battleMgrCountTime_Struct {
     u8 pad0[0x16];
     u8 unk16;
     u8 pad1[0x24 - 0x17];
     u32 unk24;
-} func_8021B150_Struct;
-extern func_8021B150_Struct gBattleModeRecord;
+} battleMgrCountTime_Struct;
+extern battleMgrCountTime_Struct gBattleModeRecord;
 extern void joyResetRepeatAll();
 
 
@@ -1898,7 +1898,7 @@ void battleVsResultMenu(battleVsResultMenu_Struct *arg0, s32 arg1) {
 #undef D_80389740
 #undef D_80389BA0
 #undef joyResetRepeatAll
-#undef func_8021B150_Struct
+#undef battleMgrCountTime_Struct
 #undef battleVsExitScene
 
 
@@ -2059,8 +2059,8 @@ void battleExitReleaseFiles(battleMgrWaitStepD_Struct *arg0, s32 arg1) {
 extern void battleExitLoadFieldOverlay();
 
 void battleExitAllocFieldSlot(s32 arg0, s32 arg1) {
-    func_800172F4();
-    func_80016E40(0x1A000);
+    resFreeTop();
+    resAllocTop(0x1A000);
     gobjSetMidProc((void *)arg0, (void *)battleExitLoadFieldOverlay);
 }
 #undef battleExitLoadFieldOverlay
@@ -2079,7 +2079,7 @@ void battleExitLoadFieldOverlay(s32 arg0, s32 arg1) {
 extern u8 D_8008D558[];
 extern s32 func_801269C0(void);
 extern s32 battleSetActive(s32);
-extern void func_801F3B5C(s32);
+extern void obj022FlagSet(s32);
 
 void battleExitFinish(s32 arg0, s32 arg1) {
     if (*(s32 *)(D_801BBBF0 + 0x188) == 0) {
@@ -2092,7 +2092,7 @@ void battleExitFinish(s32 arg0, s32 arg1) {
             func_801269C0();
             battleSetActive(0);
             hudGaugeStopAlarm();
-            func_801F3B5C(0);
+            obj022FlagSet(0);
             gobjDestroy((void *)arg0);
         }
     }

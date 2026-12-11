@@ -25,11 +25,11 @@ typedef struct battleCmdComboSlotSelect_Table {
     s32 unk4;
 } battleCmdComboSlotSelect_Table;
 
-extern s32 func_80235EB4();
+extern s32 battleCmdMoveCursorEnabled();
 extern void func_80020744(s32);
-extern void func_80236700(battleCmdComboSlotSelect_Struct *, s32);
-extern void func_80234724(battleCmdComboSlotSelect_Struct *, s32, s32);
-extern void func_80235394(battleCmdComboSlotSelect_Struct *, s32, s32);
+extern void battleCmdBuildComboMenu(battleCmdComboSlotSelect_Struct *, s32);
+extern void battleCmdUpdatePageArrows(battleCmdComboSlotSelect_Struct *, s32, s32);
+extern void battleCmdSlideWindow(battleCmdComboSlotSelect_Struct *, s32, s32);
 extern s32 func_8001B204(s32, s16, s16, void *, ...);
 extern const u8 D_80240578[];
 extern u8 D_80240828[];
@@ -44,11 +44,11 @@ void battleCmdComboSlotSelect(battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
 
     temp_v1 = arg0->unk94;
     if (arg0->unkA2 == 0) {
-        if (func_80235EB4() == 0) {
+        if (battleCmdMoveCursorEnabled() == 0) {
             if ((temp_v1->unkC & 0x200) || (temp_v0 = temp_v1->unk4, (temp_v0 & 0x4000))) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
-                func_80236700(arg0, arg1);
+                battleCmdBuildComboMenu(arg0, arg1);
             } else if ((temp_v0 & 0x8000) && (arg0->unkA5 < arg0->unkA4)) {
                 func_80020744(0x104);
                 temp_v1_2 = arg0->unkA5;
@@ -57,11 +57,11 @@ void battleCmdComboSlotSelect(battleCmdComboSlotSelect_Struct *arg0, s32 arg1) {
                 func_8001B204(temp_v1_2 & 0xFF, temp_v0_2->unk0 + 0x3E8, temp_v0_2->unk2, D_80240578, 8, 4, temp_v0_2->unk4);
                 gobjSetMidProc(arg0, battleCmdComboSlotChosen);
             }
-            func_80234724(arg0, arg1, 1);
+            battleCmdUpdatePageArrows(arg0, arg1, 1);
         }
     }
     if (arg0->unkA2 == 1) {
-        func_80235394(arg0, arg1, 1);
+        battleCmdSlideWindow(arg0, arg1, 1);
         arg0->unkA5 = 1;
         if (arg0->unkA2 == 0) {
             gobjSetMidProc(arg0, battleCmdComboMenu);

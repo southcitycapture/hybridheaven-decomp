@@ -24,16 +24,16 @@ typedef struct func_80248DE0_StructCBC {
 extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern void func_800111E0();
 extern void sndPlay(s32);
-struct func_80248F3C_Struct3 {
+struct obj097SetMotion_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern void func_8013A28C(s32, struct func_80248F3C_Struct3);
+extern void func_8013A28C(s32, struct obj097SetMotion_Struct3);
 typedef struct {
     func_80248DE0_StructCBC *p;
     u8 b;
-} func_80248FBC_Ent;
+} obj097BlendMotion_Ent;
 
 
 struct func_80248970_StructItem { s32 unk0; u16 unk4; u8 unk6[2]; };
@@ -44,7 +44,7 @@ struct func_80248970_StructNode { u8 pad0[0x2C]; struct func_80248970_StructAngl
 struct func_80248970_StructWorld { u8 pad0[0xE0]; struct func_80248970_StructNode *unkE0; };
 struct func_80248970_StructFlag { u8 byte; };
 extern s8 D_80249CB0;
-extern func_80248FBC_Ent D_80249D34[9];
+extern obj097BlendMotion_Ent D_80249D34[9];
 #define FLAG (((struct func_80248970_StructFlag *)D_8024F51E)->byte)
 #define INDEX (*(u8 *)&D_80249CB0)
 #define TABLE D_80249D34
@@ -84,7 +84,7 @@ void func_80248970(struct func_80248970_StructArg *arg0, s32 arg1) {
         }
     } else if (TABLE[INDEX].b == 0) {
         FLAG = 1;
-        func_8013A28C(arg1, *(struct func_80248F3C_Struct3 *)TABLE[INDEX].p);
+        func_8013A28C(arg1, *(struct obj097SetMotion_Struct3 *)TABLE[INDEX].p);
         func_80010550(arg1, data);
         if ((INDEX > 0) &&
             (TABLE[INDEX - 1].p->unk0 == 0x04100030 || TABLE[INDEX - 1].p->unk0 == 0x01680043)) {

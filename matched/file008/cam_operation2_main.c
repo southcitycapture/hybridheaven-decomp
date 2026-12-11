@@ -34,7 +34,7 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
         if (D_801636F4 != 0) {
             DPRINT(D_801897E4 + 0x44); /* "process(cam_operation2_main damage_end)\n" */
         }
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
     } else if (!(G->unk9E & 1) || ((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0 || !(arg0->unk30 & 4)) {
         func_8011AAF4(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
         if (D_801636F4 != 0) {

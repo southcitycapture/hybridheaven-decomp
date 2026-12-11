@@ -59,7 +59,7 @@ extern s32 func_80224AC4(s32, s32);
 extern void battleFighterStartEvade();
 extern void battleFighterStartGuard();
 extern void battleFighterEndAction();
-extern void func_803628B8(void *, s32);
+extern void battleCounterStart(void *, s32);
 struct battleFighterDefenceTurnWait_Obj;
 void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0, s32 arg1);
 extern s32 func_80224BEC(void *, void *);
@@ -95,7 +95,7 @@ void battleFighterDefenceFace(struct battleFighterDefenceFace_Actor *arg0, s32 a
                 if (v1->unk2D8 == 0xE) {
                     gobjSetMidProc((s32)arg0, battleFighterStartEvade);
                 } else if (v1->unk2D8 == 0xF) {
-                    func_803628B8((s32)arg0, arg1);
+                    battleCounterStart((s32)arg0, arg1);
                 } else if (v1->unk2D8 == 0xD) {
                     gobjSetMidProc((s32)arg0, battleFighterStartGuard);
                 } else {

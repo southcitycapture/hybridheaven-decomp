@@ -1,11 +1,11 @@
 #include "common.h"
 
 #define D_801BBBF0 D_801BBBF0__objGetLayerParent
-#define func_80005204 func_80005204__objGetLayerParent
+#define resFileAddr resFileAddr__objGetLayerParent
 #define camShakeUpdate_Struct camShakeUpdate_Struct__objGetLayerParent
 #define G ((camShakeUpdate_Struct *)D_801BBBF0)
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 extern u8 D_801BBBF0[];
 typedef struct camShakeUpdate_Struct {
@@ -94,7 +94,7 @@ s32 objGetLayerParent(s32 arg0, u8 arg1)
 }
 #undef G
 #undef D_801BBBF0
-#undef func_80005204
+#undef resFileAddr
 #undef camShakeUpdate_Struct
 
 
@@ -414,7 +414,7 @@ typedef struct plApplyGravity_Struct {
     f32 unk44;
 } plApplyGravity_Struct;
 
-extern s32 func_801F1114();
+extern s32 playerGetFloorType();
 extern u8 D_801BBBF5;
 extern u16 D_801BCAE0;
 
@@ -425,7 +425,7 @@ void plApplyGravity(plApplyGravity_Struct *arg0) {
             arg0->unk44 = -10.0f;
         } else if (arg0->unk30 & 4) {
             if (roomInGroundClampList(D_801BBBF5) != 0) {
-                if ((D_801BCAE0 & 0x80) || (func_801F1114() != 0x11)) {
+                if ((D_801BCAE0 & 0x80) || (playerGetFloorType() != 0x11)) {
                     if ((arg0->unk44 < 0.0) && (arg0->unk44 > -0.5)) {
                         arg0->unk44 = -0.5f;
                     }
@@ -536,7 +536,7 @@ struct func_8012CF10_Arg {
     s32 w2;
 };
 
-extern s32 func_80010D08(void *, void *, struct func_8012CF10_Arg, u16, s32);
+extern s32 motionBlendTo(void *, void *, struct func_8012CF10_Arg, u16, s32);
 
 struct func_8012CF10_Struct {
     u8 pad[0x78];
@@ -545,7 +545,7 @@ struct func_8012CF10_Struct {
 
 s32 func_8012CF10(void *arg1, struct func_8012CF10_Struct *arg2, struct func_8012CF10_Arg arg3, u16 arg4, s32 arg5) {
     if (arg2->unk78 != 0) {
-        if (func_80010D08(arg1, arg2, arg3, arg4, arg5) == 0) {
+        if (motionBlendTo(arg1, arg2, arg3, arg4, arg5) == 0) {
             return 1;
         }
         arg2->unk78 = 0;
@@ -554,10 +554,10 @@ s32 func_8012CF10(void *arg1, struct func_8012CF10_Struct *arg2, struct func_801
 }
 
 #define D_80017064 D_80017064__func_8012CF8C
-#define func_80005204 func_80005204__func_8012CF8C
+#define resFileAddr resFileAddr__func_8012CF8C
 #define resFindFile resFindFile__func_8012CF8C
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 extern s32 resFindFile(u16);
 typedef struct func_8012C97C_Struct {
     u16 *unk0;
@@ -568,12 +568,12 @@ typedef struct func_8012C97C_Struct {
 extern s32 D_80017064(u16);
 
 #undef D_80017064
-#undef func_80005204
+#undef resFileAddr
 #undef resFindFile
 #undef func_8012C97C_Struct
 #define D_80017064 D_80017064__func_8012CF8C_2145f92f
 #define gKindTable gKindTable__func_8012CF8C_2145f92f
-#define func_80005204 func_80005204__func_8012CF8C_2145f92f
+#define resFileAddr resFileAddr__func_8012CF8C_2145f92f
 #define resFindFile resFindFile__func_8012CF8C_2145f92f
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C_2145f92f
 typedef struct func_8012C97C_Struct {
@@ -581,7 +581,7 @@ typedef struct func_8012C97C_Struct {
     s32 *unk4;
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *gKindTable[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 extern s32 resFindFile(u16);
 
 
@@ -603,26 +603,26 @@ s32 arg3;
     if ((sp20 & 0x0F000000) == 0x0D000000) {
         sp1E = t->unk0[1];
         resFindFile(sp1E);
-        *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
+        *arg1 = (resFileAddr(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     } else {
         sp1E = t->unk0[0];
         resFindFile(sp1E);
-        *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
+        *arg1 = (resFileAddr(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     }
 }
 #undef resFindFile
 #undef D_80017064
 #undef gKindTable
-#undef func_80005204
+#undef resFileAddr
 #undef resFindFile
 #undef func_8012C97C_Struct
 #define D_80017064 D_80017064__func_8012CF8C
-#define func_80005204 func_80005204__func_8012CF8C
+#define resFileAddr resFileAddr__func_8012CF8C
 #define resFindFile D_80017064
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C
 #undef resFindFile
 #undef D_80017064
-#undef func_80005204
+#undef resFileAddr
 #undef resFindFile
 #undef func_8012C97C_Struct
 
@@ -663,11 +663,11 @@ typedef struct dobjTexAnimSet_Elem {
 } dobjTexAnimSet_Elem;
 
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 
 #define B_8008DA88 B_8008DA88__dobjTexAnimSet
 #define D_80171CF0 D_80171CF0__dobjTexAnimSet
-#define func_80005204 func_80005204__dobjTexAnimSet
+#define resFileAddr resFileAddr__dobjTexAnimSet
 #define func_8012C784_StructE func_8012C784_StructE__dobjTexAnimSet
 #define dobjTexAnimSet_Elem dobjTexAnimSet_Elem__dobjTexAnimSet
 #define dobjTexAnimSet_StructA dobjTexAnimSet_StructA__dobjTexAnimSet
@@ -697,7 +697,7 @@ typedef struct func_8012C784_StructE {
     s32 *unk4;
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 typedef struct dobjTexAnimSet_Elem {
     s32 unk0;
     u8 unk4;
@@ -771,16 +771,16 @@ void dobjTexAnimSet(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5
     if ((w0 & 0x0F000000) == 0x0D000000) {
         id = D_80171CF0[*p38 - 1]->unk0[1];
         resFindFile(id, p3C, p3B, p3D);
-        *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
+        *p40 = (resFileAddr(id) + w0 + 0x80000000) & 0xFFFFFF;
     } else {
         id = D_80171CF0[*p38 - 1]->unk0[0];
         resFindFile(id, p3C, p3B, p3D);
-        *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
+        *p40 = (resFileAddr(id) + w0 + 0x80000000) & 0xFFFFFF;
     }
 }
 #undef B_8008DA88
 #undef D_80171CF0
-#undef func_80005204
+#undef resFileAddr
 #undef func_8012C784_StructE
 #undef dobjTexAnimSet_Elem
 #undef dobjTexAnimSet_StructA
@@ -791,7 +791,7 @@ void dobjTexAnimSet(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5
 #define B_8008DA88 B_8008DA88__dobjTexAnimStep
 #define D_8008DA88 D_8008DA88__dobjTexAnimStep
 #define D_80171CF0 D_80171CF0__dobjTexAnimStep
-#define func_80005204 func_80005204__dobjTexAnimStep
+#define resFileAddr resFileAddr__dobjTexAnimStep
 #define func_8012C784_StructA func_8012C784_StructA__dobjTexAnimStep
 #define func_8012C784_StructB func_8012C784_StructB__dobjTexAnimStep
 #define func_8012C784_StructE func_8012C784_StructE__dobjTexAnimStep
@@ -816,7 +816,7 @@ typedef struct func_8012C784_StructE {
     s32 *unk4;
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 typedef struct dobjTexAnimSet_Elem {
     s32 unk0;
     u8 unk4;
@@ -931,11 +931,11 @@ block:
                     if ((sp2C & 0x0F000000) == 0x0D000000) {
                         sp2A = t->unk0[1];
                         resFindFile(sp2A, a1, (u8 *)idx, a3);
-                        *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
+                        *state.out = (resFileAddr(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     } else {
                         sp2A = t->unk0[0];
                         resFindFile(sp2A, a1, (u8 *)idx, a3);
-                        *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
+                        *state.out = (resFileAddr(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     }
                 }
             }
@@ -946,7 +946,7 @@ block:
 #undef B_8008DA88
 #undef D_8008DA88
 #undef D_80171CF0
-#undef func_80005204
+#undef resFileAddr
 #undef func_8012C784_StructA
 #undef func_8012C784_StructB
 #undef func_8012C784_StructE
@@ -1064,7 +1064,7 @@ typedef struct func_8012D918_StructA { u8 pad[0x24]; func_8012D918_StructB *unk2
 #undef func_8012C97C_Struct
 #define D_8008DA88 D_8008DA88__func_8012D918_8ee69820
 #define gKindTable gKindTable__func_8012D918_8ee69820
-#define func_80005204 func_80005204__func_8012D918_8ee69820
+#define resFileAddr resFileAddr__func_8012D918_8ee69820
 #define func_8012C784_StructA func_8012C784_StructA__func_8012D918_8ee69820
 #define func_8012C784_StructB func_8012C784_StructB__func_8012D918_8ee69820
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012D918_8ee69820
@@ -1087,14 +1087,14 @@ typedef struct func_8012C97C_Struct {
     s32 *unk4;
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *gKindTable[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 
 
 typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;
 typedef struct func_8012D918_StructA { u8 pad[0x24]; func_8012D918_StructB *unk24; } func_8012D918_StructA;
 #undef D_8008DA88
 #undef gKindTable
-#undef func_80005204
+#undef resFileAddr
 #undef func_8012C784_StructA
 #undef func_8012C784_StructB
 #undef func_8012C97C_Struct
@@ -1102,7 +1102,7 @@ typedef struct func_8012D918_StructA { u8 pad[0x24]; func_8012D918_StructB *unk2
 #undef func_8012D918_StructB
 #define D_8008DA88 D_8008DA88__func_8012D918_cf990b2e
 #define gKindTable gKindTable__func_8012D918_cf990b2e
-#define func_80005204 func_80005204__func_8012D918_cf990b2e
+#define resFileAddr resFileAddr__func_8012D918_cf990b2e
 #define func_8012C784_StructA func_8012C784_StructA__func_8012D918_cf990b2e
 #define func_8012C784_StructB func_8012C784_StructB__func_8012D918_cf990b2e
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012D918_cf990b2e
@@ -1125,7 +1125,7 @@ typedef struct func_8012C97C_Struct {
     s32 *unk4;
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *gKindTable[];
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 
 
 typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;
@@ -1137,7 +1137,7 @@ typedef struct func_8012D918_StructSlots {
 } func_8012D918_StructSlots;
 
 #define STORE_RESOURCE_ADDRESS(field, bank, address) do { \
-    *(field) = (func_80005204(bank) + (address) + 0x80000000) & 0xFFFFFF; \
+    *(field) = (resFileAddr(bank) + (address) + 0x80000000) & 0xFFFFFF; \
 } while (0)
 
 void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4) {
@@ -1176,7 +1176,7 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
 #undef STORE_RESOURCE_ADDRESS
 #undef D_8008DA88
 #undef gKindTable
-#undef func_80005204
+#undef resFileAddr
 #undef func_8012C784_StructA
 #undef func_8012C784_StructB
 #undef func_8012C97C_Struct
@@ -1184,7 +1184,7 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
 #undef func_8012D918_StructB
 #define D_8008DA88 D_8008DA88__func_8012D918_8ee69820
 #define gKindTable gKindTable__func_8012D918_8ee69820
-#define func_80005204 func_80005204__func_8012D918_8ee69820
+#define resFileAddr resFileAddr__func_8012D918_8ee69820
 #define func_8012C784_StructA func_8012C784_StructA__func_8012D918_8ee69820
 #define func_8012C784_StructB func_8012C784_StructB__func_8012D918_8ee69820
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012D918_8ee69820
@@ -1192,7 +1192,7 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
 #define func_8012D918_StructB func_8012D918_StructB__func_8012D918_8ee69820
 #undef D_8008DA88
 #undef gKindTable
-#undef func_80005204
+#undef resFileAddr
 #undef func_8012C784_StructA
 #undef func_8012C784_StructB
 #undef func_8012C97C_Struct
@@ -1203,13 +1203,13 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
 
 
 
-#define func_80005204 func_80005204__plApplyLaunch
+#define resFileAddr resFileAddr__plApplyLaunch
 #define func_8001EAD0 func_8001EAD0__plApplyLaunch
 #define func_8001EB64 func_8001EB64__plApplyLaunch
 #define camShakeUpdate_Struct camShakeUpdate_Struct__plApplyLaunch
 #define G ((camShakeUpdate_Struct *)D_801BBBF0)
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
@@ -1315,7 +1315,7 @@ void plApplyLaunch(void *arg0)
 #undef G
 #undef GLOBAL
 #undef ANGLE
-#undef func_80005204
+#undef resFileAddr
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef camShakeUpdate_Struct
@@ -1335,7 +1335,7 @@ void plApplyStateDelta(plApplyStateDelta_A *arg0)
 {
   if (arg0 == (*((plApplyStateDelta_A **) (D_801BBBF0 + 0xDC))))
   {
-    if (func_801F1114() == 0x28)
+    if (playerGetFloorType() == 0x28)
     {
       if (arg0->unk24->unk2C != 0)
       {
@@ -1512,14 +1512,14 @@ struct humanoidBattleUpdate_StructA {
 
 s32 func_80126944(void);
 void func_801DBEE4(void *arg0, s32 arg1);
-void func_80223ED4(void *arg0, s32 arg1);
+void battleFighterPushApart(void *arg0, s32 arg1);
 
 void humanoidBattleUpdate(struct humanoidBattleUpdate_StructA *arg0, s32 arg1) {
     struct humanoidBattleUpdate_StructB *temp;
 
     temp = arg0->unk5C;
     if ((temp->unk74 != 4) && (func_80126944() == 1) && (D_801BBBF0[0x1031] > 0) && (D_801BBBF0[0x1031] < 0xE) && (*(void **) (D_801BBBF0 + 0xDC) != NULL) && (*(void **) (D_801BBBF0 + 0xE0) != 0) && (((u8 *) *(void **) (D_801BBBF0 + 0xDC))[0x63] != 0) && (*(void **) (D_801BBBF0 + 0xEC) != NULL) && (*(void **) (D_801BBBF0 + 0xF0) != 0) && (((u8 *) *(void **) (D_801BBBF0 + 0xEC))[0x63] != 0)) {
-        func_80223ED4(arg0, arg1);
+        battleFighterPushApart(arg0, arg1);
         func_801DBEE4(arg0, arg1);
     }
 }
@@ -1918,8 +1918,8 @@ void objPreCheckSignal(struct objPreCheckSignal_Obj *arg0) {
 #define D_801BBCAC D_801BBCAC__roomFrameDebugHud
 #define D_801BBCD0 D_801BBCD0__roomFrameDebugHud
 #define D_801BBCD8 D_801BBCD8__roomFrameDebugHud
-#define func_80005204 func_80005204__roomFrameDebugHud
-#define func_8001DFFC func_8001DFFC__roomFrameDebugHud
+#define resFileAddr resFileAddr__roomFrameDebugHud
+#define dbgPrintf dbgPrintf__roomFrameDebugHud
 #define func_8002FC20 func_8002FC20__roomFrameDebugHud
 #define roomGetAreaRoomCode roomGetAreaRoomCode__roomFrameDebugHud
 #define camGetViewAngles camGetViewAngles__roomFrameDebugHud
@@ -1932,7 +1932,7 @@ void objPreCheckSignal(struct objPreCheckSignal_Obj *arg0) {
 #define func_801BBBF0 func_801BBBF0__roomFrameDebugHud
 #define G ((camShakeUpdate_Struct *)D_801BBBF0)
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
@@ -2014,7 +2014,7 @@ extern roomFrameDebugHud_Vec D_801BBC8C;
 extern roomFrameDebugHud_Vec D_801BBCAC;
 extern roomFrameDebugHud_Obj *D_801BBCD0;
 extern roomFrameDebugHud_Obj *D_801BBCD8;
-extern void func_8001DFFC(s32, s32, s32, void *, ...);
+extern void dbgPrintf(s32, s32, s32, void *, ...);
 extern s32 D_8001DFFC(s32, s32, s32, void *, ...);
 #define SQRTF(x) func_8002FC20(x)
 extern u16 roomGetAreaRoomCode();
@@ -2088,19 +2088,19 @@ void roomFrameDebugHud(void) {
         D_801760B0 += 1;
         return;
     }
-    func_8001DFFC(8, 20, 50, D_8018D38C);
-    func_8001DFFC(9, 20, 50, D_8018D390);
-    func_8001DFFC(10, 20, 50, D_8018D394);
+    dbgPrintf(8, 20, 50, D_8018D38C);
+    dbgPrintf(9, 20, 50, D_8018D390);
+    dbgPrintf(10, 20, 50, D_8018D394);
 
     a = D_801BBCD8->unk2C->unk30; sp44 = ABS(a);
     b = D_801BBCD8->unk2C->unk34; d = ABS(b);
     c = D_801BBCD8->unk2C->unk38; e = ABS(c);
-    func_8001DFFC(2, 20, 50, D_8018D398, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
+    dbgPrintf(2, 20, 50, D_8018D398, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
 
     a = D_801BBCD8->unk2C->unk3C; sp44 = ABS(a);
     b = D_801BBCD8->unk2C->unk40; d = ABS(b);
     c = D_801BBCD8->unk2C->unk44; e = ABS(c);
-    func_8001DFFC(3, 20, 60, D_8018D3B0, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
+    dbgPrintf(3, 20, 60, D_8018D3B0, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
 
     camGetViewAngles(&sp66, &sp64);
     camGetRoll(&sp62);
@@ -2117,9 +2117,9 @@ void roomFrameDebugHud(void) {
     c = func_801BBBF0->unkE8->unk2C->unk30 - func_801BBBF0->unkE0->unk2C->unk4;
     d = func_801BBBF0->unkE8->unk2C->unk38 - func_801BBBF0->unkE0->unk2C->unkC;
     sp54 = SQRTF(c * c + d * d);
-    func_8001DFFC(4, 20, 70, D_8018D3C8, sp66, sp64, ang, t);
-    func_8001DFFC(5, 20, 80, D_8018D3E0, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
-    func_8001DFFC(6, 20, 90, D_8018D3FC, (s32)(D_801BBCD8->unk2C->unk48 * 1000.0f), (s32)(D_801BBCD8->unk2C->unk4C * 1000.0f), (s32)(D_801BBCD8->unk2C->unk50 * 1000.0f), sp62);
+    dbgPrintf(4, 20, 70, D_8018D3C8, sp66, sp64, ang, t);
+    dbgPrintf(5, 20, 80, D_8018D3E0, (s32)sp58, (s32)((f64)sp58 * 10.0) % 10, (s32)sp54, (s32)((f64)sp54 * 10.0) % 10);
+    dbgPrintf(6, 20, 90, D_8018D3FC, (s32)(D_801BBCD8->unk2C->unk48 * 1000.0f), (s32)(D_801BBCD8->unk2C->unk4C * 1000.0f), (s32)(D_801BBCD8->unk2C->unk50 * 1000.0f), sp62);
     sp40 = roomGetAreaRoomCode();
     D_8001DFFC(7, 20, 100, D_8018D410, sp40 >> 8, roomGetAreaRoomCode() & 0xFF);
 
@@ -2128,7 +2128,7 @@ void roomFrameDebugHud(void) {
     b = p->unk8; d = ABS(b);
     c = p->unkC; e = ABS(c);
     D_8001DFFC(0, 20, 30, D_8018D424, (s32)a, (s32)((f64)sp44 * 10.0) % 10, (s32)b, (s32)((f64)d * 10.0) % 10, (s32)c, (s32)((f64)e * 10.0) % 10);
-    func_8001DFFC(1, 20, 40, D_8018D43C, D_801BBCD0->unk2C->unk10, (s16)(D_801BBCD0->unk2C->unk12 & 0x1FFF), D_801BBCD0->unk2C->unk14);
+    dbgPrintf(1, 20, 40, D_8018D43C, D_801BBCD0->unk2C->unk10, (s16)(D_801BBCD0->unk2C->unk12 & 0x1FFF), D_801BBCD0->unk2C->unk14);
 }
 #undef SQRTF
 #undef ABS
@@ -2156,8 +2156,8 @@ void roomFrameDebugHud(void) {
 #undef D_801BBCAC
 #undef D_801BBCD0
 #undef D_801BBCD8
-#undef func_80005204
-#undef func_8001DFFC
+#undef resFileAddr
+#undef dbgPrintf
 #undef func_8002FC20
 #undef roomGetAreaRoomCode
 #undef camGetViewAngles
@@ -2449,9 +2449,9 @@ def:
 #define gWipeFadeDesc gWipeFadeDesc__roomStartEntryFade
 #define D_801BBD54 D_801BBD54__roomStartEntryFade
 #define D_801BBD55 D_801BBD55__roomStartEntryFade
-#define func_80005204 func_80005204__roomStartEntryFade
+#define resFileAddr resFileAddr__roomStartEntryFade
 #define func_8001E978 func_8001E978__roomStartEntryFade
-#define func_8001EAA4 func_8001EAA4__roomStartEntryFade
+#define fadeReset fadeReset__roomStartEntryFade
 #define roomSpawnWipeType3 roomSpawnWipeType3__roomStartEntryFade
 #define roomSpawnWipeType3_StructArgs roomSpawnWipeType3_StructArgs__roomStartEntryFade
 #define roomSpawnWipeType3_StructObj roomSpawnWipeType3_StructObj__roomStartEntryFade
@@ -2460,7 +2460,7 @@ def:
 #define roomSpawnWipeType5 roomSpawnWipeType5__roomStartEntryFade
 #define CREATE(a) ((roomSpawnWipeType4_StructObj *)D_8012C4D0(a, gWipeFadeDesc, 3))
 #ifndef CREATE
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 typedef struct roomSpawnWipeType3_StructArgs {
     s32 words[5];
@@ -2486,7 +2486,7 @@ void *roomSpawnWipeType5(s32 arg0, s32 arg1);
 
 extern u8 D_801BBD55;
 extern s8 D_801BBD54;
-extern void func_8001EAA4(void);
+extern void fadeReset(void);
 extern void func_8001E978(s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 roomStartEntryFade(s32 arg0)
@@ -2497,13 +2497,13 @@ s32 roomStartEntryFade(s32 arg0)
         return 0;
     case 1:
         D_80089354 = 2;
-        func_8001EAA4();
+        fadeReset();
         D_801BBD54 = 0;
         func_8001E978(arg0, 0, 0, 0, 15, 0, 2, 0);
         return 1;
     case 2:
         D_80089354 = 2;
-        func_8001EAA4();
+        fadeReset();
         D_801BBD54 = 0;
         func_8001E978(arg0, 255, 255, 255, 15, 0, 2, 0);
         return 1;
@@ -2532,9 +2532,9 @@ s32 roomStartEntryFade(s32 arg0)
 #undef gWipeFadeDesc
 #undef D_801BBD54
 #undef D_801BBD55
-#undef func_80005204
+#undef resFileAddr
 #undef func_8001E978
-#undef func_8001EAA4
+#undef fadeReset
 #undef roomSpawnWipeType3
 #undef roomSpawnWipeType3_StructArgs
 #undef roomSpawnWipeType3_StructObj
@@ -2545,7 +2545,7 @@ s32 roomStartEntryFade(s32 arg0)
 
 #undef G
 #define D_80089354 D_80089354__roomStartExitFade
-#define func_80005204 func_80005204__roomStartExitFade
+#define resFileAddr resFileAddr__roomStartExitFade
 #define func_8001E978 func_8001E978__roomStartExitFade
 #define roomSpawnWipeType3 roomSpawnWipeType3__roomStartExitFade
 #define roomSpawnWipeType4 roomSpawnWipeType4__roomStartExitFade
@@ -2553,7 +2553,7 @@ s32 roomStartEntryFade(s32 arg0)
 #define camShakeUpdate_Struct camShakeUpdate_Struct__roomStartExitFade
 #define G ((camShakeUpdate_Struct *)D_801BBBF0)
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 extern s16 D_80089354;
 typedef struct camShakeUpdate_Struct {
@@ -2615,7 +2615,7 @@ s32 roomStartExitFade(s32 arg0)
 }
 #undef G
 #undef D_80089354
-#undef func_80005204
+#undef resFileAddr
 #undef func_8001E978
 #undef roomSpawnWipeType3
 #undef roomSpawnWipeType4
@@ -2626,11 +2626,11 @@ s32 roomStartExitFade(s32 arg0)
 
 #undef G
 #define D_8008D54C D_8008D54C__func_8012FE50
-#define func_80005204 func_80005204__func_8012FE50
+#define resFileAddr resFileAddr__func_8012FE50
 #define camShakeUpdate_Struct camShakeUpdate_Struct__func_8012FE50
 #define G ((camShakeUpdate_Struct *)D_801BBBF0)
 #ifndef G
-extern int func_80005204(unsigned short);
+extern int resFileAddr(unsigned short);
 #endif
 typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
@@ -2691,7 +2691,7 @@ s32 func_8012FE50(u8 arg0, u16 arg1, u8 arg2, u8 arg3, u8 arg4)
 }
 #undef G
 #undef D_8008D54C
-#undef func_80005204
+#undef resFileAddr
 #undef camShakeUpdate_Struct
 #define G ((plAft_StructG *)D_801BBBF0)
 
@@ -2741,7 +2741,7 @@ block_load:
 extern s8 D_801BBC06;
 
 
-u8 func_8012FFC0(void) {
+u8 doorGetCodeKeyLevel(void) {
     return D_801BBC06;
 }
 

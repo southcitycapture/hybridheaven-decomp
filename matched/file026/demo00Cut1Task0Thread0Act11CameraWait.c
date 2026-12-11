@@ -56,9 +56,9 @@ struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 {
 
 void demoCamSetEye(f32, f32, f32);
 void D_8038BD88(f32, f32, f32);
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern f64 func_80034C24();
-u64 func_801C0B2C();
+u64 demoTimeGetMicros();
 struct demo00Cut2Task0Thread0Act11CameraWait_Struct1;
 extern struct demo00Cut2Task0Thread0Act11CameraWait_Struct1 D_801BBBF0;
 
@@ -183,7 +183,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
         return 0xC;
     }
     if (demoTimeElapsed(0x08695200) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 141.12) / 7.449999999999989);
+        w = (f32)((f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 141.12) / 7.449999999999989);
         k = w * 0.3000000000000007;
         S.unkE8->unk2C->unk30 = k + 24.7;
         S.unkE8->unk2C->unk34 = k + 23.4;
@@ -194,7 +194,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
         return 0xB;
     }
     if (demoTimeElapsed(0x079D9D90) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 127.77000000000001) / 13.349999999999994);
+        w = (f32)((f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 127.77000000000001) / 13.349999999999994);
         S.unkE8->unk2C->unk30 = w * (-2.299999999999997) + 25.4;
         S.unkE8->unk2C->unk34 = w * 0.39999999999999947 + 7.8;
         S.unkE8->unk2C->unk38 = w * 0.8999999999999986 + 24.1;
@@ -204,7 +204,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
         return 0xB;
     }
     if (demoTimeElapsed(0x072B2CB0) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 120.27000000000001) / 7.5);
+        w = (f32)((f32)(func_80034C24(demoTimeGetMicros()) / 1000000.0 - 120.27000000000001) / 7.5);
         k = w * 0.1999999999999993;
         S.unkE8->unk2C->unk30 = k + 24.5;
         S.unkE8->unk2C->unk34 = k + 23.2;
@@ -222,7 +222,7 @@ s32 demo00Cut1Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
         N->unk8->unk24->unk2C->unk8 = 0.0f;
         N->unk8->unk24->unk2C->unkC = 4.5f;
         N->unk8->unk24->unk2C->unk12 = 0;
-        func_801CC470(0, 0x01B80015, 0, 0x1001, 1.0f);
+        demoMotionSet(0, 0x01B80015, 0, 0x1001, 1.0f);
     }
     return 0xB;
 }

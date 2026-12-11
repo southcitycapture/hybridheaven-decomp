@@ -1,16 +1,16 @@
 #include "common.h"
-struct func_8000BBF4_Struct {
+struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
     s32 start1;
     s32 end1;
     s32 start2;
     s32 end2;
 };
-extern struct func_8000BBF4_Struct D_800892B0[];
-typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
-extern func_8000C4A8_StructCmd *D_8008D5BC;
+extern struct gmtxAllocBuffers_Struct D_800892B0[];
+typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
+extern dobjEmitMtx_StructCmd *D_8008D5BC;
 #define GP D_8008D5BC
-struct func_8000B1E8_Sub {
+struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -23,26 +23,26 @@ struct func_8000B1E8_Sub {
     f32 unk1C;
     f32 unk20;
 };
-struct func_8000B1E8_Outer {
+struct dobjBuildLocalMtx_Outer {
     u8 pad[0x2C];
-    struct func_8000B1E8_Sub *unk2C;
-    struct func_8000B1E8_Sub *unk30;
+    struct dobjBuildLocalMtx_Sub *unk2C;
+    struct dobjBuildLocalMtx_Sub *unk30;
 };
-typedef struct func_8000BC78_Sub {
+typedef struct dobjDrawSpriteTiles_Sub {
     u16 unk0;
     u8 pad2[0x22];
     s32 unk24;
     s32 unk28;
-} func_8000BC78_Sub;
-typedef struct func_8000BC78_Arg {
+} dobjDrawSpriteTiles_Sub;
+typedef struct dobjDrawSpriteTiles_Arg {
     u8 pad0[0x2C];
-    func_8000BC78_Sub *unk2C;
-    func_8000BC78_Sub *unk30;
-} func_8000BC78_Arg;
-void func_8000BC78(func_8000BC78_Arg *arg0);
-void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out);
+    dobjDrawSpriteTiles_Sub *unk2C;
+    dobjDrawSpriteTiles_Sub *unk30;
+} dobjDrawSpriteTiles_Arg;
+void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0);
+void dobjEmitMtx(struct dobjBuildLocalMtx_Outer *transform, s32 flags, s32 *out);
 
-typedef func_8000C4A8_StructCmd dobjDraw_StructGfx;
+typedef dobjEmitMtx_StructCmd dobjDraw_StructGfx;
 typedef struct dobjDraw_StructSub {
     u16 unk0; u8 pad2[0x22]; u32 unk24; s32 unk28; u16 unk2C; u8 pad2E[2];
     u32 unk30; s32 unk34; u8 pad38[8]; s32 unk40, unk44;
@@ -53,7 +53,7 @@ typedef struct dobjDraw_StructObj {
     u8 pad0[0x1C]; s32 unk1C; u8 pad20[4]; u32 unk24; u8 pad28[4];
     dobjDraw_StructSub *unk2C, *unk30;
 } dobjDraw_StructObj;
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 extern s32 gmtxAlloc(void);
 extern dobjDraw_StructGfx D_80043750;
 extern dobjDraw_StructGfx D_80043758;
@@ -79,12 +79,12 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
     arg0->unk1C = gmtxAlloc();
     if (arg0->unk2C != NULL) t3 = arg0->unk2C; else t3 = arg0->unk30;
     if (arg0->unk2C != NULL) {
-        if (arg0->unk2C->unk58 != 0) G2(0xDB060010, func_80005204(arg0->unk2C->unk58) + 0x80000000);
+        if (arg0->unk2C->unk58 != 0) G2(0xDB060010, resFileAddr(arg0->unk2C->unk58) + 0x80000000);
         if (arg0->unk2C->unk44 != 0) G2(0xDB060028, arg0->unk2C->unk44);
     }
     if (t3->unk40 != 0) G2(0xDB060024, t3->unk40);
-    G2(0xDB06000C, func_80005204(t3->unk0) + 0x80000000);
-    G2(0xDB060034, func_80005204(t3->unk2C) + 0x80000000);
+    G2(0xDB06000C, resFileAddr(t3->unk0) + 0x80000000);
+    G2(0xDB060034, resFileAddr(t3->unk2C) + 0x80000000);
     {
     u32 w;
     w = t3->unk30;
@@ -135,8 +135,8 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }
     if (t3->unk28 != 0) {
-        func_8000C4A8((struct func_8000B1E8_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
+        dobjEmitMtx((struct dobjBuildLocalMtx_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
         if (!(t3->unk24 & 0x80000000)) { G2(0xDE000000, t3->unk28); if (t3->unk34 != 0) { G2(0xDE000000, t3->unk34); } }
-        else { func_8000BC78((func_8000BC78_Arg *)arg0); }
+        else { dobjDrawSpriteTiles((dobjDrawSpriteTiles_Arg *)arg0); }
     }
 }

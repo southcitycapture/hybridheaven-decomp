@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern u8 func_801DAAF0[];
 struct demo03Cut0Task4Thread0Act15Wait_Struct2C {
     u8 pad0[4];
@@ -27,7 +27,7 @@ s32 demo03Cut0Task4Thread0Act15Wait(s32 arg0, s32 arg1)
 {
   if (demoTimeElapsed(0x39FBBF))
   {
-    func_801CC470(0, 0x0168001F, 0, 1, 1.0f);
+    demoMotionSet(0, 0x0168001F, 0, 1, 1.0f);
     ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (-54.5999985f);
     ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 23.0f;
     ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unkC = -41.0f;

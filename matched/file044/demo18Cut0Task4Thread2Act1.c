@@ -30,7 +30,7 @@ s32 demo18Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
         (*(struct demo18Cut0Task4Thread2Act1_StructA **)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         (*(struct demo18Cut0Task4Thread2Act1_StructA **)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = 5120.0f;
         (*(struct demo18Cut0Task4Thread2Act1_StructA **)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0xC2D;
-        func_801CC470(2, 0x03200053, 0, 0x100, 15.0f);
+        demoMotionSet(2, 0x03200053, 0, 0x100, 15.0f);
         return 2;
     }
     return 1;

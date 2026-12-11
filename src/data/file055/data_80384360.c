@@ -5,8 +5,8 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_800792F0[];
-extern void func_803839A0();
-extern void func_803839E8();
+extern void bootLogoInit();
+extern void bootLogoViewInit();
 extern u32 D_80385270[];
 extern u32 D_80385A70[];
 extern u32 D_80386130[];
@@ -24,8 +24,8 @@ extern u32 D_8038B130[];
 extern u32 D_8038B930[];
 extern u32 D_8038DCA8[];
 
-/* D_8038436A = D_80384360 + 0xA (unaligned: IDO aligns C objects to 4) */
-u32 D_80384360[0x344] = {
+/* D_8038436A = gItemBoxTable + 0xA (unaligned: IDO aligns C objects to 4) */
+u32 gItemBoxTable[0x344] = {
     0x0000FEC0, 0x01900190, 0x00008020, 0x01000000,
     0x0000004A, 0xFF38FF02, 0x24008022, 0x01000000,
     0x000002A3, 0x0000FE8E, 0x1AA88023, 0x01000001,
@@ -2592,9 +2592,9 @@ u32 D_8038DBE0[0x32] = {
     0xF9000000, 0x00000001, 0xE3001001, 0x00008000,
     0xE3000A01, 0x00000000, 0xFC119623, 0xFF2FFFFF,
     0xE200001C, 0x00504240, 0xDF000000, 0x00000000,
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_803839E8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)bootLogoInit,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)func_803839A0, 0x00000000, 0x00000000, 0x80000900,
+    (u32)bootLogoViewInit, 0x00000000, 0x00000000, 0x80000900,
     0x0001000D, 0x00000000,
 };
 

@@ -55,7 +55,7 @@ struct battleFighterDownFall_Bits {
 };
 extern void battleFighterDownWaitEnd();
 extern u16 func_80011590(s32);
-extern void func_803697AC(s32, s32, s32);
+extern void battleLandingThud(s32, s32, s32);
 
 void battleFighterDownFall(struct battleFighterQuickStep_Actor *arg0, s32 arg1) {
     struct battleFighterDownFall_Struct *s0;
@@ -76,7 +76,7 @@ void battleFighterDownFall(struct battleFighterQuickStep_Actor *arg0, s32 arg1) 
         sp26 = func_80010550(arg1, (s32)s0);
         if (s0->unk1C == 0x0190006F) {
             if (s0->unk20 == func_80011590((u32)(s0->unk24 * 6.0f) & 0xFFFF)) {
-                func_803697AC((s32)arg0, arg1, 2);
+                battleLandingThud((s32)arg0, arg1, 2);
             }
         }
         if (sp26 != 0) {

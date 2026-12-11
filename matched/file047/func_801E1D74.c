@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801E3C2C;
 extern s32 D_801E3C30;
-extern void func_801CCE50(s32 arg0, s32 arg1, s32 arg2);
+extern void demoLightSetAmbient(s32 arg0, s32 arg1, s32 arg2);
 
 
 extern f32 D_801E3C34;
@@ -110,7 +110,7 @@ s32 func_801E1D74(void) {
             break;
     }
 
-    func_801CCE50(((u32) D_801E3C34) & 0xFF, ((u32) D_801E3C38) & 0xFF,
+    demoLightSetAmbient(((u32) D_801E3C34) & 0xFF, ((u32) D_801E3C38) & 0xFF,
                   ((u32) D_801E3C3C) & 0xFF);
     D_801E3C2C = D_801E3C2C + 1;
 }

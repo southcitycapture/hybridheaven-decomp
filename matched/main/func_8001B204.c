@@ -7,7 +7,7 @@ extern u8 D_80090E4C;
 extern u8 D_80090E4D;
 extern u8 D_80090E4E;
 extern u8 D_80090E4F;
-typedef struct func_8001BC04_Struct {
+typedef struct msgPutGlyph_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -17,10 +17,10 @@ typedef struct func_8001BC04_Struct {
     u8 unk6;
     u8 unk7;
     u8 unk8;
-} func_8001BC04_Struct;
-s32 func_8001BC04(u8 arg0, u16 arg1, func_8001BC04_Struct *arg2, u16 arg3);
-void func_8001D69C(s32 arg0, u8 arg1, s8 *arg2);
-void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2);
+} msgPutGlyph_Struct;
+s32 msgPutGlyph(u8 arg0, u16 arg1, msgPutGlyph_Struct *arg2, u16 arg3);
+void fmtDecimal(s32 arg0, u8 arg1, s8 *arg2);
+void fmtHex(s32 arg0, u8 arg1, s8 *arg2);
 
 
 typedef struct func_8001B204_Tbl { u16 a[96]; } func_8001B204_Tbl;
@@ -33,7 +33,7 @@ typedef struct func_8001B204_Ent {
     s16 s4;
     u16 s6;
     func_8001B204_S10 hdr;          /* D_80044608's 10 bytes; its first byte is also stored alone */
-    func_8001B204_S8 cells[33];     /* 8 bytes per character: func_8001BC04's record */
+    func_8001B204_S8 cells[33];     /* 8 bytes per character: msgPutGlyph's record */
 } func_8001B204_Ent;
 
 extern func_8001B204_Tbl D_80044548;
@@ -53,7 +53,7 @@ extern func_8001B204_Ent D_8008EF70__e[];
             ch = (*s++ + (c << 8)) & 0xFFFF; \
         } \
         CASEEXTRA \
-        if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) { \
+        if (msgPutGlyph(arg0, x, (msgPutGlyph_Struct *)&ENT[arg0].cells[j], ch) != 0) { \
             r = (r + D_80090E4D) & 0xFFFF; \
         } \
         c = *s++; \
@@ -115,7 +115,7 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
                     } else {
                         i++; ch = (arg3[i] + (c << 8)) & 0xFFFF;
                     }
-                    if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) {
+                    if (msgPutGlyph(arg0, x, (msgPutGlyph_Struct *)&ENT[arg0].cells[j], ch) != 0) {
                         r = (r + D_80090E4D) & 0xFFFF;
                     }
                     j++;
@@ -150,20 +150,20 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
                         c = *p;
                     }
                     if (c == 'x') {
-                        func_8001DBC8(GETARG(s32), sp133, buf);
+                        fmtHex(GETARG(s32), sp133, buf);
                         c = buf[0];
                         s = (buf + 1);
                         CHLOOP(, i++;)
                         c = 'x';
                     }
                     if (c == 'd') {
-                        func_8001D69C(GETARG(s32), sp133, s);
+                        fmtDecimal(GETARG(s32), sp133, s);
                         c = *s++;
                         CHLOOP(, i++;)
                         c = 'd';
                     }
                     if (c == 'o') {
-                        func_8001D69C(GETARG(s32), sp133, s);
+                        fmtDecimal(GETARG(s32), sp133, s);
                         c = *s++;
                         CHLOOP(if (ch == 0xA1A1) ch = 0xA3B0;, i++;)
                         c = 'd';

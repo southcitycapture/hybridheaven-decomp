@@ -1,11 +1,11 @@
 #include "common.h"
 extern s32 D_801E8178;
 extern s32 demoTimeElapsed(u64);
-extern s32 func_801C86FC(s32, f32, f32, f32, f32, f32, s32);
+extern s32 demo15Sprite733LoopCreate(s32, f32, f32, f32, f32, f32, s32);
 
 
 /* statement macro: show the caption, then the caller advances the step */
-#define E5610_CAPTION(a, x, y, z, w, h, t) do { func_801C86FC(a, x, y, z, w, h, t); } while (0)
+#define E5610_CAPTION(a, x, y, z, w, h, t) do { demo15Sprite733LoopCreate(a, x, y, z, w, h, t); } while (0)
 
 s32 demo15Cut0Task3Thread7Act7Wait(s32 arg0, s32 arg1) {
     switch (D_801E8178) {

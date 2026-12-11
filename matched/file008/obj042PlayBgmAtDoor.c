@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801FC720(u16, u16, s32);
+extern void musicTaskSet(u16, u16, s32);
 
 typedef struct obj042PlayBgmAtDoor_StructInner {
     u8 pad[0x10];
@@ -19,6 +19,6 @@ void obj042PlayBgmAtDoor(obj042PlayBgmAtDoor_Struct *arg0, s32 arg1) {
 
     p = arg0->unk38;
     if ((p->unk10 & 0xFF) == gEntryDoor) {
-        func_801FC720(p->unk14 >> 16, p->unk14 & 0xFFFF, p->unk18 >> 16);
+        musicTaskSet(p->unk14 >> 16, p->unk14 & 0xFFFF, p->unk18 >> 16);
     }
 }

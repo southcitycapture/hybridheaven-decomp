@@ -1,5 +1,5 @@
 """rule_check.function_hits: the definition as the gates read it, old-style K&R definitions included (12-01: the
-workers' honest_ok regex missed them and reported func_8037E438 / func_8037BFB8 matches as "flagged tricks")."""
+workers' honest_ok regex missed them and reported battleVsWinnerAddSprite / battleBodyStatusAddPiece matches as "flagged tricks")."""
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rule_check as RC

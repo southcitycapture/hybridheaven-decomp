@@ -26,8 +26,8 @@ extern s32 demoSetIndex(u8);
 extern s32 demoGetIndex(void);
 extern void paramInitKiosk(void);
 extern s32 demoGetRecordFlag(void);
-extern void func_801BF610(s32);
-extern void func_801BF61C(s32);
+extern void demoSetTimelineMode(s32);
+extern void demoSetNumber(s32);
 extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
@@ -259,8 +259,8 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             B(0x298) = 1;
             break;
         case 12:
-            func_801BF610(*++p);
-            func_801BF61C(*++p);
+            demoSetTimelineMode(*++p);
+            demoSetNumber(*++p);
             break;
         case 18:
             F(0x29C) = *++p;

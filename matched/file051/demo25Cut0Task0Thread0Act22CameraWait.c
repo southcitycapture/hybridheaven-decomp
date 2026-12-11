@@ -3,7 +3,7 @@ extern u8 *D_801DAB14;
 extern void D_8038BD88(f32, f32, f32);
 extern s32 demoTimeElapsed(u64);
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
+extern void demoCamSetFov(f32);
 
 extern f32 D_801E78C8__load_demo25Cut0Task0Thread0Act22CameraWait;
 extern f32 D_801E78CC__load_demo25Cut0Task0Thread0Act22CameraWait;
@@ -21,7 +21,7 @@ extern f32 D_801E78E8__load_demo25Cut0Task0Thread0Act22CameraWait;
 
 s32 demo25Cut0Task0Thread0Act22CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x029F6300) != 0) {
-        func_8038BE98((33.29999923706055f));
+        demoCamSetFov((33.29999923706055f));
         demoCamSetEye((14.600000381469727f), (0.6000000238418579f), 68.2f);
         D_8038BD88((5.599999904632568f), (6.099999904632568f), 44.8f);
         *(f32 *)(P(A, 0x2C) + 4) = (-6.199999809265137f);

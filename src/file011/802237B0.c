@@ -83,7 +83,7 @@ extern void *func_80242E58(void *);
 extern void gobjSetMidProc(void *, void *);
 extern u8 D_8023E3C4[];
 extern u8 battleFighterRunCommand[];
-extern struct func_802253B8_Struct D_801BBBF0;
+extern struct battleFighterRumblePort_Struct D_801BBBF0;
 
 void battleFighterOpenAttackCommand(battleFighterOpenAttackCommand_P *arg0) {
     struct func_802237B0_Struct *sp34;
@@ -253,7 +253,7 @@ const u8 D_8023ECE0[0x288] =
     "GOBJ \311\324\302\255\244\313\244\350\244\352\245\307\245\243\245\242\245\271\244\316\300\274\244\254\245\273\245\303\245\310\244\307\244\255\244\336\244\273\244\363\241\252\241\252\n\000\000"
     "\245\307\245\243\245\242\245\271 \304\251\310\257 timer %d\n";
 
-f32 func_80223AB8(u8 arg0) {
+f32 battleBodyRadiusScale(u8 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0;
@@ -342,13 +342,13 @@ struct func_80223B2C_V arg3;
     arg1->unk4 = (-fv1) * sp1C + fa0 * fv0;
 }
 
-#define func_80223B2C func_80223B2C__func_80223CB8
-struct func_80223CB8_V { s32 a, b, c; };
+#define func_80223B2C func_80223B2C__battleFighterGetEllipse
+struct battleFighterGetEllipse_V { s32 a, b, c; };
 extern void func_80223B2C();
-struct func_80223CB8_P { u8 pad0[0xC8]; struct func_80223CB8_V v0; struct func_80223CB8_V v1; };
-struct func_80223CB8_Arg { u8 pad0[0x5C]; struct func_80223CB8_P *unk5C; };
-void func_80223CB8(void *arg0, void *arg1) {
-    struct func_80223CB8_P *p = ((struct func_80223CB8_Arg *)arg0)->unk5C;
+struct battleFighterGetEllipse_P { u8 pad0[0xC8]; struct battleFighterGetEllipse_V v0; struct battleFighterGetEllipse_V v1; };
+struct battleFighterGetEllipse_Arg { u8 pad0[0x5C]; struct battleFighterGetEllipse_P *unk5C; };
+void battleFighterGetEllipse(void *arg0, void *arg1) {
+    struct battleFighterGetEllipse_P *p = ((struct battleFighterGetEllipse_Arg *)arg0)->unk5C;
     func_80223B2C(arg0, arg1, p->v0, p->v1);
 }
 #undef func_80223B2C
@@ -363,15 +363,15 @@ typedef struct {
     u8 pad[8];
     f32 unk8;
     f32 unkC;
-} func_80223D0C_Struct;
+} battleEllipseRadiusAt_Struct;
 
-f32 func_80223D0C(void *arg0, s16 arg1) {
+f32 battleEllipseRadiusAt(void *arg0, s16 arg1) {
     f32 b2;
     f32 a2;
     f32 sum;
 
-    b2 = ((func_80223D0C_Struct *)arg0)->unkC * ((func_80223D0C_Struct *)arg0)->unkC;
-    a2 = ((func_80223D0C_Struct *)arg0)->unk8 * ((func_80223D0C_Struct *)arg0)->unk8;
+    b2 = ((battleEllipseRadiusAt_Struct *)arg0)->unkC * ((battleEllipseRadiusAt_Struct *)arg0)->unkC;
+    a2 = ((battleEllipseRadiusAt_Struct *)arg0)->unk8 * ((battleEllipseRadiusAt_Struct *)arg0)->unk8;
     sum = b2 * (D_8001EAD0(arg1) * D_8001EAD0(arg1)) + a2 * (D_8001EB64(arg1) * D_8001EB64(arg1));
     if ((f64)sum <= 0.0) {
         return 0.0f;
@@ -379,8 +379,8 @@ f32 func_80223D0C(void *arg0, s16 arg1) {
     return func_8002FC20((b2 * a2) / sum, sum);
 }
 
-#define func_80223D0C func_80223D0C__func_80223DD0
-struct func_80223DD0_Struct {
+#define battleEllipseRadiusAt battleEllipseRadiusAt__battleEllipsesOverlap
+struct battleEllipsesOverlap_Struct {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -388,16 +388,16 @@ struct func_80223DD0_Struct {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_80223DD0_Struct2 {
+struct battleEllipsesOverlap_Struct2 {
     f32 unk0;
     f32 unk4;
 };
 
 
 s16 func_8001EF38(f32, f32);
-f32 func_80223D0C(void *, s16);
+f32 battleEllipseRadiusAt(void *, s16);
 
-s32 func_80223DD0(struct func_80223DD0_Struct *arg0, struct func_80223DD0_Struct *arg1, struct func_80223DD0_Struct2 *arg2, struct func_80223DD0_Struct2 *arg3, f32 arg4, f32 arg5) {
+s32 battleEllipsesOverlap(struct battleEllipsesOverlap_Struct *arg0, struct battleEllipsesOverlap_Struct *arg1, struct battleEllipsesOverlap_Struct2 *arg2, struct battleEllipsesOverlap_Struct2 *arg3, f32 arg4, f32 arg5) {
     f32 sp2C;
     f32 t2;
     f32 temp_fv0;
@@ -409,23 +409,23 @@ s32 func_80223DD0(struct func_80223DD0_Struct *arg0, struct func_80223DD0_Struct
     temp_fa1 = (arg1->unkC + arg3->unk4) - (arg0->unkC + arg2->unk4);
     sp1C = func_8002FC20((temp_fv0 * temp_fv0) + (temp_fa1 * temp_fa1), temp_fa1);
     temp_v0 = func_8001EF38(temp_fv0, temp_fa1);
-    sp2C = func_80223D0C(arg2, (s16) (temp_v0 - arg0->unk12));
-    t2 = func_80223D0C(arg3, (s16) ((temp_v0 - arg1->unk12) + 0x1000));
+    sp2C = battleEllipseRadiusAt(arg2, (s16) (temp_v0 - arg0->unk12));
+    t2 = battleEllipseRadiusAt(arg3, (s16) ((temp_v0 - arg1->unk12) + 0x1000));
     if (((sp2C * arg4) + (t2 * arg5)) < sp1C) {
         return 0;
     }
     return 1;
 }
-#undef func_80223D0C
+#undef battleEllipseRadiusAt
 
-#define func_802237B0 func_802237B0__func_80223ED4
-#define func_802237B0_Arg func_802237B0_Arg__func_80223ED4
-#define func_802237B0_Struct func_802237B0_Struct__func_80223ED4
-#define func_80223AB8 func_80223AB8__func_80223ED4
-#define func_80223CB8 func_80223CB8__func_80223ED4
-#define func_80223DD0 func_80223DD0__func_80223ED4
-#define func_80223DD0_Struct func_80223DD0_Struct__func_80223ED4
-#define func_80223DD0_Struct2 func_80223DD0_Struct2__func_80223ED4
+#define func_802237B0 func_802237B0__battleFighterPushApart
+#define func_802237B0_Arg func_802237B0_Arg__battleFighterPushApart
+#define func_802237B0_Struct func_802237B0_Struct__battleFighterPushApart
+#define battleBodyRadiusScale battleBodyRadiusScale__battleFighterPushApart
+#define battleFighterGetEllipse battleFighterGetEllipse__battleFighterPushApart
+#define battleEllipsesOverlap battleEllipsesOverlap__battleFighterPushApart
+#define battleEllipsesOverlap_Struct battleEllipsesOverlap_Struct__battleFighterPushApart
+#define battleEllipsesOverlap_Struct2 battleEllipsesOverlap_Struct2__battleFighterPushApart
 struct func_802237B0_Struct {
     u8 pad0[0x74];
     u8 unk74;
@@ -434,7 +434,7 @@ struct func_802237B0_Arg {
     u8 pad0[0x5C];
     struct func_802237B0_Struct *unk5C;
 };
-struct func_80223DD0_Struct {
+struct battleEllipsesOverlap_Struct {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -442,11 +442,11 @@ struct func_80223DD0_Struct {
     u8 pad10[2];
     s16 unk12;
 };
-struct func_80223DD0_Struct2 {
+struct battleEllipsesOverlap_Struct2 {
     f32 unk0;
     f32 unk4;
 };
-struct func_802253B8_Struct {
+struct battleFighterRumblePort_Struct {
     u8 pad0[0x2C];
     u16 unk2C;
     u8 pad1[0xDC - 0x2E];
@@ -454,34 +454,34 @@ struct func_802253B8_Struct {
 };
 
 
-typedef struct func_80223ED4_StructQ { f32 a, b, c, d; } func_80223ED4_StructQ;
-typedef struct func_80223ED4_StructPos { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } func_80223ED4_StructPos;
-typedef struct func_80223ED4_StructUnit { u8 pad0[0x2C]; func_80223ED4_StructPos *unk2C; } func_80223ED4_StructUnit;
-typedef struct func_80223ED4_StructG {
+typedef struct battleFighterPushApart_StructQ { f32 a, b, c, d; } battleFighterPushApart_StructQ;
+typedef struct battleFighterPushApart_StructPos { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } battleFighterPushApart_StructPos;
+typedef struct battleFighterPushApart_StructUnit { u8 pad0[0x2C]; battleFighterPushApart_StructPos *unk2C; } battleFighterPushApart_StructUnit;
+typedef struct battleFighterPushApart_StructG {
     u8 pad0[0xDC];
     struct func_802237B0_Arg *unkDC;
-    func_80223ED4_StructUnit *unkE0;
+    battleFighterPushApart_StructUnit *unkE0;
     u8 padE4[0xEC - 0xE4];
     struct func_802237B0_Arg *unkEC;
-    func_80223ED4_StructUnit *unkF0;
-} func_80223ED4_StructG;
+    battleFighterPushApart_StructUnit *unkF0;
+} battleFighterPushApart_StructG;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
-extern f32 func_80223AB8(u8);
-extern void func_80223CB8(void *, void *);
-extern s32 func_80223DD0(struct func_80223DD0_Struct *, struct func_80223DD0_Struct *, struct func_80223DD0_Struct2 *, struct func_80223DD0_Struct2 *, f32, f32);
+extern f32 battleBodyRadiusScale(u8);
+extern void battleFighterGetEllipse(void *, void *);
+extern s32 battleEllipsesOverlap(struct battleEllipsesOverlap_Struct *, struct battleEllipsesOverlap_Struct *, struct battleEllipsesOverlap_Struct2 *, struct battleEllipsesOverlap_Struct2 *, f32, f32);
 extern void func_802237B0(struct func_802237B0_Arg *, u8);
 
-void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **arg1) {
+void battleFighterPushApart(struct func_802237B0_Arg *arg0, battleFighterPushApart_StructUnit **arg1) {
     struct func_802237B0_Arg *sp8C;
     u8 *a1;
     u8 *a2;
     u8 *sp80;
-    func_80223ED4_StructPos *s0;
-    func_80223ED4_StructPos *s1;
+    battleFighterPushApart_StructPos *s0;
+    battleFighterPushApart_StructPos *s1;
     Vec3f sp6C;
-    func_80223ED4_StructQ sp5C;
-    func_80223ED4_StructQ sp4C;
+    battleFighterPushApart_StructQ sp5C;
+    battleFighterPushApart_StructQ sp4C;
     f32 sp48;
     f32 sp44;
     f32 sp40;
@@ -489,35 +489,35 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     u8 t;
     u8 flag;
 
-    if (arg0 != ((func_80223ED4_StructG *)&D_801BBBF0)->unkDC) {
-        sp8C = ((func_80223ED4_StructG *)&D_801BBBF0)->unkDC;
+    if (arg0 != ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
+        sp8C = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC;
     } else {
-        sp8C = ((func_80223ED4_StructG *)&D_801BBBF0)->unkEC;
+        sp8C = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkEC;
     }
     a1 = (u8 *)arg0->unk5C;
-    if (arg0 == ((func_80223ED4_StructG *)&D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
         a2 = (u8 *)&D_801BC03C;
     } else {
         a2 = (u8 *)&D_801BC3D8;
     }
-    if (arg0 != ((func_80223ED4_StructG *)&D_801BBBF0)->unkDC) {
+    if (arg0 != ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
         sp80 = (u8 *)&D_801BC03C;
     } else {
         sp80 = (u8 *)&D_801BC3D8;
     }
     s1 = (*arg1)->unk2C;
-    if (arg0 == ((func_80223ED4_StructG *)&D_801BBBF0)->unkDC) {
-        s0 = ((func_80223ED4_StructG *)&D_801BBBF0)->unkF0->unk2C;
+    if (arg0 == ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkDC) {
+        s0 = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkF0->unk2C;
     } else {
-        s0 = ((func_80223ED4_StructG *)&D_801BBBF0)->unkE0->unk2C;
+        s0 = ((battleFighterPushApart_StructG *)&D_801BBBF0)->unkE0->unk2C;
     }
     sp6C = *(Vec3f *)(a1 + 0xA4);
     t = a2[0x392];
     if (t == 6) {
         return;
     }
-    sp40 = func_80223AB8(t);
-    sp3C = func_80223AB8(sp80[0x392]);
+    sp40 = battleBodyRadiusScale(t);
+    sp3C = battleBodyRadiusScale(sp80[0x392]);
     if ((f64)sp3C == 0.0) {
         return;
     }
@@ -526,16 +526,16 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     } else {
         flag = 0;
     }
-    func_80223CB8(arg0, &sp5C);
+    battleFighterGetEllipse(arg0, &sp5C);
     if (a2[0x392] == 4 || a2[0x392] == 5) {
         sp5C.d = sp5C.d * 0.5;
     }
-    func_80223CB8(sp8C, &sp4C);
+    battleFighterGetEllipse(sp8C, &sp4C);
     if (sp80[0x392] == 4 || sp80[0x392] == 5) {
         sp4C.d = sp4C.d * 0.2;
     }
-    if (func_80223DD0((struct func_80223DD0_Struct *)s1, (struct func_80223DD0_Struct *)s0,
-                      (struct func_80223DD0_Struct2 *)&sp5C, (struct func_80223DD0_Struct2 *)&sp4C, sp40, sp3C) == 0) {
+    if (battleEllipsesOverlap((struct battleEllipsesOverlap_Struct *)s1, (struct battleEllipsesOverlap_Struct *)s0,
+                      (struct battleEllipsesOverlap_Struct2 *)&sp5C, (struct battleEllipsesOverlap_Struct2 *)&sp4C, sp40, sp3C) == 0) {
         return;
     }
     if (flag && func_8010843C(s0->unk4, s0->unk8, s0->unkC, (s0->unk4 + s1->unk4) - sp6C.x, s0->unk8, (s0->unkC + s1->unkC) - sp6C.z)) {
@@ -547,8 +547,8 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
         s1->unkC = sp6C.z;
         func_802237B0(arg0, 1);
     }
-    if (func_80223DD0((struct func_80223DD0_Struct *)s1, (struct func_80223DD0_Struct *)s0,
-                      (struct func_80223DD0_Struct2 *)&sp5C, (struct func_80223DD0_Struct2 *)&sp4C, sp40, sp3C) == 0) {
+    if (battleEllipsesOverlap((struct battleEllipsesOverlap_Struct *)s1, (struct battleEllipsesOverlap_Struct *)s0,
+                      (struct battleEllipsesOverlap_Struct2 *)&sp5C, (struct battleEllipsesOverlap_Struct2 *)&sp4C, sp40, sp3C) == 0) {
         return;
     }
     if (flag) {
@@ -572,15 +572,15 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
 #undef func_802237B0
 #undef func_802237B0_Arg
 #undef func_802237B0_Struct
-#undef func_80223AB8
-#undef func_80223CB8
-#undef func_80223DD0
-#undef func_80223DD0_Struct
-#undef func_80223DD0_Struct2
+#undef battleBodyRadiusScale
+#undef battleFighterGetEllipse
+#undef battleEllipsesOverlap
+#undef battleEllipsesOverlap_Struct
+#undef battleEllipsesOverlap_Struct2
 
 #define D_801BC03C D_801BC03C__func_802242D0
 #define D_801BC3D8 D_801BC3D8__func_802242D0
-struct func_80224B64_Globals {
+struct battleFighterOpponentTurnClass_Globals {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xEC - 0xE0];
@@ -621,9 +621,9 @@ s32 func_802242D0(struct func_802242D0_StructA *arg0) {
     }
     angle = arg0->unk24->unk2C->angle;
     if (arg0 == (void *)D_801BBBF0.unkDC) {
-        var_v0 = ((struct func_80224B64_Globals *)&D_801BBBF0)->unkB98;
+        var_v0 = ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkB98;
     } else {
-        var_v0 = ((struct func_80224B64_Globals *)&D_801BBBF0)->unkB98 + 0x1000;
+        var_v0 = ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkB98 + 0x1000;
     }
     temp_a0 = var_v0 - angle;
     temp_a2 = temp_a0 & 0x1000;
@@ -647,48 +647,48 @@ s32 func_802242D0(struct func_802242D0_StructA *arg0) {
 
 
 
-typedef struct func_802243B4_StructC {
+typedef struct battleFighterTurnClass_StructC {
     u8 pad0[0x12];
     s16 unk12;
-} func_802243B4_StructC;
+} battleFighterTurnClass_StructC;
 
-typedef struct func_802243B4_StructB {
+typedef struct battleFighterTurnClass_StructB {
     u8 pad0[0x2C];
-    func_802243B4_StructC *unk2C;
-} func_802243B4_StructB;
+    battleFighterTurnClass_StructC *unk2C;
+} battleFighterTurnClass_StructB;
 
-typedef struct func_802243B4_StructA {
+typedef struct battleFighterTurnClass_StructA {
     u8 pad0[0x24];
-    func_802243B4_StructB *unk24;
+    battleFighterTurnClass_StructB *unk24;
     u8 pad28[0xE];
     u16 unk36;
-} func_802243B4_StructA;
+} battleFighterTurnClass_StructA;
 
-typedef struct func_802243B4_StructD {
+typedef struct battleFighterTurnClass_StructD {
     u8 pad0[0x10];
     f32 unk10;
     f32 unk14;
-} func_802243B4_StructD;
+} battleFighterTurnClass_StructD;
 
 #define SPD(p, speed) (((speed) > 0.0 ? (speed) : (p)->unk10))
 #define RAW(p, speed) ((s16)(s32)(SPD(p, speed) * 128.0f))
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
-s32 func_802243B4(s32 arg0, s16 arg1) {
-    func_802243B4_StructD *p;
-    func_802243B4_StructA *o;
-    func_802243B4_StructC *m;
+s32 battleFighterTurnClass(s32 arg0, s16 arg1) {
+    battleFighterTurnClass_StructD *p;
+    battleFighterTurnClass_StructA *o;
+    battleFighterTurnClass_StructC *m;
     s16 w;
     s16 a;
     u8 r;
     long t;
     f32 speed;
 
-    o = (func_802243B4_StructA *)arg0;
+    o = (battleFighterTurnClass_StructA *)arg0;
     if (arg0 == D_801BBCCC) {
-        p = (func_802243B4_StructD *)D_801BC03C;
+        p = (battleFighterTurnClass_StructD *)D_801BC03C;
     } else {
-        p = (func_802243B4_StructD *)D_801BC3D8;
+        p = (battleFighterTurnClass_StructD *)D_801BC3D8;
     }
     m = o->unk24->unk2C;
     w = WRAP((s16)(m->unk12 - arg1));
@@ -721,7 +721,7 @@ s32 func_802243B4(s32 arg0, s16 arg1) {
     return (s32)r;
 }
 
-#define func_80225664_Struct func_80225664_Struct__func_8022474C
+#define func_80225664_Struct func_80225664_Struct__battleFighterTurnToward
 #define SPD(p) ((s14 > 0.0 ? s14 : (p)->unk10))
 #define RAW(p) ((s16)(s32)(SPD(p) * 128.0f))
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
@@ -733,15 +733,15 @@ typedef struct func_80225664_Struct {
 } func_80225664_Struct;
 
 
-struct func_8022474C_Mid {
+struct battleFighterTurnToward_Mid {
     u8 pad0[0x12];
     s16 unk12;
 };
-struct func_8022474C_Obj {
+struct battleFighterTurnToward_Obj {
     u8 pad0[0x24];
     struct {
         u8 pad0[0x2C];
-        struct func_8022474C_Mid *unk2C;
+        struct battleFighterTurnToward_Mid *unk2C;
     } *unk24;
 };
 
@@ -749,9 +749,9 @@ struct func_8022474C_Obj {
 #define RAW(p, s) ((s16)(s32)(SPD(p, s) * 128.0f))
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
-s32 func_8022474C(s32 arg0, s16 arg1) {
+s32 battleFighterTurnToward(s32 arg0, s16 arg1) {
     func_80225664_Struct *p;
-    struct func_8022474C_Mid *m;
+    struct battleFighterTurnToward_Mid *m;
     s16 cur;
     s16 d;
     s16 a;
@@ -763,7 +763,7 @@ s32 func_8022474C(s32 arg0, s16 arg1) {
     } else {
         p = &D_801BC3D8;
     }
-    m = ((struct func_8022474C_Obj *)arg0)->unk24->unk2C;
+    m = ((struct battleFighterTurnToward_Obj *)arg0)->unk24->unk2C;
     cur = m->unk12;
     d = cur - arg1;
     a = WRAP(d);
@@ -783,77 +783,77 @@ s32 func_8022474C(s32 arg0, s16 arg1) {
 #undef WRAP
 #undef func_80225664_Struct
 
-#define func_8022474C func_8022474C__func_80224AC4
-struct func_80224B64_Inner {
+#define battleFighterTurnToward battleFighterTurnToward__func_80224AC4
+struct battleFighterOpponentTurnClass_Inner {
     u8 pad0[0x9C];
     u8 unk9C;
 };
-struct func_80224B64_Outer {
+struct battleFighterOpponentTurnClass_Outer {
     u8 pad0[0x5C];
-    struct func_80224B64_Inner *unk5C;
+    struct battleFighterOpponentTurnClass_Inner *unk5C;
 };
 
-extern s32 func_8022474C(s32, s16);
+extern s32 battleFighterTurnToward(s32, s16);
 
 s32 func_80224AC4(s32 arg0, u8 arg1)
 {
   s32 var_a0;
   s32 var_v0;
   s16 angle;
-  struct func_80224B64_Inner *var_v1;
+  struct battleFighterOpponentTurnClass_Inner *var_v1;
   if (arg0 != D_801BBBF0.unkDC)
   {
-    var_v1 = ((struct func_80224B64_Outer *) D_801BBBF0.unkDC)->unk5C;
+    var_v1 = ((struct battleFighterOpponentTurnClass_Outer *) D_801BBBF0.unkDC)->unk5C;
   }
   else
   {
-    var_v1 = ((struct func_80224B64_Outer *) ((struct func_80224B64_Globals *) (&D_801BBBF0))->unkEC)->unk5C;
+    var_v1 = ((struct battleFighterOpponentTurnClass_Outer *) ((struct battleFighterOpponentTurnClass_Globals *) (&D_801BBBF0))->unkEC)->unk5C;
   }
   var_a0 = (arg0 == D_801BBBF0.unkDC) ? (0) : (0x1000);
   var_v0 = (arg1) ? (0x1000) : (0);
-  angle = ((s16) ((var_v0 + (((struct func_80224B64_Globals *) (&D_801BBBF0))->unkB98 & 0xFFFFFFFFu)) + var_a0)) & 0x1FFF;
+  angle = ((s16) ((var_v0 + (((struct battleFighterOpponentTurnClass_Globals *) (&D_801BBBF0))->unkB98 & 0xFFFFFFFFu)) + var_a0)) & 0x1FFF;
   if (var_v1->unk9C == 2)
   {
     return 0;
   }
-  return func_8022474C(arg0, angle);
+  return battleFighterTurnToward(arg0, angle);
 }
-#undef func_8022474C
+#undef battleFighterTurnToward
 
-#define func_802243B4 func_802243B4__func_80224B64
-
-
+#define battleFighterTurnClass battleFighterTurnClass__battleFighterOpponentTurnClass
 
 
-s32 func_802243B4(s32 arg0, s16 arg1);
 
-s32 func_80224B64(s32 arg0) {
-    struct func_80224B64_Inner *var_v1;
+
+s32 battleFighterTurnClass(s32 arg0, s16 arg1);
+
+s32 battleFighterOpponentTurnClass(s32 arg0) {
+    struct battleFighterOpponentTurnClass_Inner *var_v1;
     s16 var_v0;
     s16 arg1;
 
-    if (arg0 != ((struct func_80224B64_Globals *) &D_801BBBF0)->unkDC) {
-        var_v1 = ((struct func_80224B64_Outer *) ((struct func_80224B64_Globals *) &D_801BBBF0)->unkDC)->unk5C;
+    if (arg0 != ((struct battleFighterOpponentTurnClass_Globals *) &D_801BBBF0)->unkDC) {
+        var_v1 = ((struct battleFighterOpponentTurnClass_Outer *) ((struct battleFighterOpponentTurnClass_Globals *) &D_801BBBF0)->unkDC)->unk5C;
     } else {
-        var_v1 = ((struct func_80224B64_Outer *) ((struct func_80224B64_Globals *) &D_801BBBF0)->unkEC)->unk5C;
+        var_v1 = ((struct battleFighterOpponentTurnClass_Outer *) ((struct battleFighterOpponentTurnClass_Globals *) &D_801BBBF0)->unkEC)->unk5C;
     }
-    if (arg0 == ((struct func_80224B64_Globals *) &D_801BBBF0)->unkDC) {
+    if (arg0 == ((struct battleFighterOpponentTurnClass_Globals *) &D_801BBBF0)->unkDC) {
         var_v0 = 0;
     } else {
         var_v0 = 0x1000;
     }
-    arg1 = (s16) (((s16) (var_v0 + ((struct func_80224B64_Globals *) &D_801BBBF0)->unkB98)) & 0x1FFF);
+    arg1 = (s16) (((s16) (var_v0 + ((struct battleFighterOpponentTurnClass_Globals *) &D_801BBBF0)->unkB98)) & 0x1FFF);
     if (var_v1->unk9C == 2) {
         return 0;
     }
-    return func_802243B4(arg0, arg1);
+    return battleFighterTurnClass(arg0, arg1);
 }
-#undef func_802243B4
+#undef battleFighterTurnClass
 
 #define func_802237B0 func_802237B0__func_80224BEC
 #define func_802237B0_Arg func_802237B0_Arg__func_80224BEC
 #define func_802237B0_Struct func_802237B0_Struct__func_80224BEC
-#define func_80224B64 func_80224B64__func_80224BEC
+#define battleFighterOpponentTurnClass battleFighterOpponentTurnClass__func_80224BEC
 #define func_802256E4 func_802256E4__func_80224BEC
 struct func_80224F5C_In {
     u8 pad0[0x12];
@@ -881,7 +881,7 @@ struct func_802237B0_Arg {
     struct func_802237B0_Struct *unk5C;
 };
 void func_802237B0(struct func_802237B0_Arg *arg0, u8 arg1);
-s32 func_80224B64(s32 arg0);
+s32 battleFighterOpponentTurnClass(s32 arg0);
 struct func_80224F5C_Arg0 {
     u8 pad0[0x5C];
     u8 *unk5C;
@@ -928,7 +928,7 @@ s32 func_80224BEC(struct func_80224F5C_Arg0 *arg0, struct func_80224F5C_Arg1 *ar
     } else {
         bits = (struct func_80224F5C_Bits *)&D_801BC3D8;
     }
-    switch (func_80224B64((s32)arg0)) {
+    switch (battleFighterOpponentTurnClass((s32)arg0)) {
     case 1:
         mode = bits->f == 3 ? 2 : 3;
         local = D_802256E4((s32)arg0, (u8)mode);
@@ -980,7 +980,7 @@ s32 func_80224BEC(struct func_80224F5C_Arg0 *arg0, struct func_80224F5C_Arg1 *ar
 #undef func_802237B0
 #undef func_802237B0_Arg
 #undef func_802237B0_Struct
-#undef func_80224B64
+#undef battleFighterOpponentTurnClass
 #undef func_802256E4
 
 #define func_8001EAD0 func_8001EAD0__func_80224E00
@@ -1012,7 +1012,7 @@ struct func_80224F5C_Arg0;
 extern void func_8001EAD0(s16, s32);
 extern f32 func_8001EB64(s16);
 
-extern s32 func_802260C8();
+extern s32 battleFighterSwapHitWidths();
 void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
     func_80224E00_Struct *p;
     f32 b0, bc, c8, d4, b8, c4, d0, dc;
@@ -1044,7 +1044,7 @@ void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
             p->unkD4 = dc;
             p->unkD0 = c8;
             p->unkDC = d4;
-            func_802260C8((struct func_802260C8_Struct *)arg0);
+            battleFighterSwapHitWidths((struct battleFighterSwapHitWidths_Struct *)arg0);
         } else if (arg1 == 0x1800) {
             p->unkB0 = -c4;
             p->unkBC = -b8;
@@ -1054,7 +1054,7 @@ void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
             p->unkD4 = -d0;
             p->unkD0 = -d4;
             p->unkDC = -c8;
-            func_802260C8((struct func_802260C8_Struct *)arg0);
+            battleFighterSwapHitWidths((struct battleFighterSwapHitWidths_Struct *)arg0);
         }
     }
 }
@@ -1260,7 +1260,7 @@ void func_8022518C(struct func_8022518C_StructArg *arg0) {
 
 
 
-s32 func_802253B8(s32 arg0) {
+s32 battleFighterRumblePort(s32 arg0) {
     if ((arg0 == D_801BBBF0.unkDC) && (D_801BBBF0.unk2C != 0xF)) {
         return 0;
     }
@@ -1273,11 +1273,11 @@ s32 func_802253B8(s32 arg0) {
 
 s32 rumbleResetPort(s32);
 
-s32 func_80225410(s32 arg0) {
+s32 battleFighterRumbleReset(s32 arg0) {
     s32 temp_v0;
     s32 temp_a0;
 
-    temp_v0 = func_802253B8(arg0);
+    temp_v0 = battleFighterRumblePort(arg0);
     temp_a0 = temp_v0 & 0xFF;
     if (!(temp_v0 & 0x80)) {
         return rumbleResetPort(temp_a0) & 0xFF;
@@ -1285,18 +1285,18 @@ s32 func_80225410(s32 arg0) {
     return 5;
 }
 
-#define func_802253B8 func_802253B8__func_80225450
+#define battleFighterRumblePort battleFighterRumblePort__battleFighterRumbleSet
 
 s32 contPakRumbleInit(u8);
 s32 contPakRumbleStart(u8);
 s32 contPakRumbleStop(u8);
-s32 func_802253B8(s32 arg0);
+s32 battleFighterRumblePort(s32 arg0);
 
-u8 func_80225450(s32 arg0, u8 arg1) {
+u8 battleFighterRumbleSet(s32 arg0, u8 arg1) {
     u8 s0;
     u8 ret;
 
-    s0 = arg0 = func_802253B8(arg0);
+    s0 = arg0 = battleFighterRumblePort(arg0);
     ret = 0;
     if (!(arg0 & 0x80)) {
         if (arg1 == 1) {
@@ -1317,7 +1317,7 @@ u8 func_80225450(s32 arg0, u8 arg1) {
     }
     return ret;
 }
-#undef func_802253B8
+#undef battleFighterRumblePort
 
 
 s32 func_801518D4(s32, u8, u16);                    /* extern */
@@ -1325,30 +1325,30 @@ s32 func_801518D4(s32, u8, u16);                    /* extern */
 s32 func_802254F8(s32 arg0, u16 arg1, u8 arg2) {
     s32 temp_v0;
 
-    temp_v0 = func_802253B8(arg0);
+    temp_v0 = battleFighterRumblePort(arg0);
     if (!(temp_v0 & 0x80)) {
         return func_801518D4(temp_v0 & 0xFF, arg2, arg1) & 0xFF;
     }
     return 0;
 }
 
-#define func_80225450 func_80225450__func_80225540
+#define battleFighterRumbleSet battleFighterRumbleSet__func_80225540
 
-extern u8 func_80225450(s32, u8);
+extern u8 battleFighterRumbleSet(s32, u8);
 
 void func_80225540(s32 a0) {
-    func_80225450(a0, 0);
+    battleFighterRumbleSet(a0, 0);
 }
-#undef func_80225450
+#undef battleFighterRumbleSet
 
 
 extern s32 *D_8023C8D0[];
 
-typedef struct func_80225560_Arg0 {
+typedef struct battleFighterMotionId_Arg0 {
     u8 pad0[0x5C];
     u8 *unk5C;
-} func_80225560_Arg0;
-s32 func_80225560(func_80225560_Arg0 *arg0, u8 arg1) {
+} battleFighterMotionId_Arg0;
+s32 battleFighterMotionId(battleFighterMotionId_Arg0 *arg0, u8 arg1) {
     u8 *var_v1;
 
     var_v1 = arg0->unk5C;
@@ -1434,55 +1434,55 @@ void *func_80225664(void *arg0, s32 arg1, s32 arg2) {
 #undef D_801BC3D8
 #undef func_80225664_Local
 
-#define func_80225560 func_80225560__func_802256E4
+#define battleFighterMotionId battleFighterMotionId__func_802256E4
 #define func_80225664 func_80225664__func_802256E4
-s32 func_80225560(void *arg0, u8 arg1);
+s32 battleFighterMotionId(void *arg0, u8 arg1);
 void *func_80225664(void *arg0, s32 arg1, s32 arg2);
 
 
 void *func_802256E4(void *arg0, s32 arg1, u8 arg2)
 {
-    return func_80225664(arg0, arg1, func_80225560((void *)arg1, arg2));
+    return func_80225664(arg0, arg1, battleFighterMotionId((void *)arg1, arg2));
 }
-#undef func_80225560
+#undef battleFighterMotionId
 #undef func_80225664
 
 extern f32 D_8002FC20(f32);
 
-typedef struct func_80225724_Struct {
+typedef struct battleProjectOnWallNormal_Struct {
     u8 pad0[0x35C];
     f32 unk35C;
     u8 pad360[4];
     f32 unk364;
-} func_80225724_Struct;
+} battleProjectOnWallNormal_Struct;
 
-void func_80225724(f32 *arg0, f32 *arg1) {
+void battleProjectOnWallNormal(f32 *arg0, f32 *arg1) {
     f32 s;
     f32 d;
     f32 a;
     f32 t;
 
-    s = D_8002FC20(((func_80225724_Struct *)&D_801BBBF0)->unk35C * ((func_80225724_Struct *)&D_801BBBF0)->unk35C + ((func_80225724_Struct *)&D_801BBBF0)->unk364 * ((func_80225724_Struct *)&D_801BBBF0)->unk364);
+    s = D_8002FC20(((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C + ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364);
     d = s;
     if ((f64)s <= 0.0) {
         d = 1.0f;
     }
-    t = *arg0 * ((func_80225724_Struct *)&D_801BBBF0)->unk35C + *arg1 * ((func_80225724_Struct *)&D_801BBBF0)->unk364;
+    t = *arg0 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C + *arg1 * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364;
     if (t < 0.0f) {
         a = -t;
     } else {
         a = t;
     }
     a = a / d;
-    *arg0 = (a * 1.0f * ((func_80225724_Struct *)&D_801BBBF0)->unk35C) / d;
-    *arg1 = (a * 1.0f * ((func_80225724_Struct *)&D_801BBBF0)->unk364) / d;
+    *arg0 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk35C) / d;
+    *arg1 = (a * 1.0f * ((battleProjectOnWallNormal_Struct *)&D_801BBBF0)->unk364) / d;
 }
 
-#define func_80225724 func_80225724__func_802257F4
-void func_80225724(f32 *arg0, f32 *arg1);
+#define battleProjectOnWallNormal battleProjectOnWallNormal__battleWallCheckWidthX
+void battleProjectOnWallNormal(f32 *arg0, f32 *arg1);
 
 
-struct func_802257F4_Struct {
+struct battleWallCheckWidthX_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1491,8 +1491,8 @@ struct func_802257F4_Struct {
     s16 unk12;
 };
 
-#define arg0 ((struct func_802257F4_Struct *) arg0_)
-s32 func_802257F4(s32 arg0_, s16 arg1, s16 arg2) {
+#define arg0 ((struct battleWallCheckWidthX_Struct *) arg0_)
+s32 battleWallCheckWidthX(s32 arg0_, s16 arg1, s16 arg2) {
     f32 sp4C;
     f32 sp48;
     f32 sp44;
@@ -1507,30 +1507,30 @@ s32 func_802257F4(s32 arg0_, s16 arg1, s16 arg2) {
         t = (f32) (s16) (arg1 - arg2);
         sp40 = t * sp44;
         sp3C = -sp48 * t;
-        func_80225724(&sp40, &sp3C);
+        battleProjectOnWallNormal(&sp40, &sp3C);
         arg0->unk4 = arg0->unk4 + sp40;
         arg0->unkC = arg0->unkC + sp3C;
         return 1;
     }
     return 0;
 }
-#undef func_80225724
+#undef battleProjectOnWallNormal
 
-#define func_80225724 func_80225724__func_80225930
+#define battleProjectOnWallNormal battleProjectOnWallNormal__battleWallCheckWidthZ
 
 
-void func_80225724(f32 *, f32 *);
-typedef struct func_80225930_Struct {
+void battleProjectOnWallNormal(f32 *, f32 *);
+typedef struct battleWallCheckWidthZ_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     s16 unk10;
     s16 unk12;
-} func_80225930_Struct;
+} battleWallCheckWidthZ_Struct;
 
 #undef arg0
-s32 func_80225930(func_80225930_Struct *arg0, s16 arg1, s16 arg2) {
+s32 battleWallCheckWidthZ(battleWallCheckWidthZ_Struct *arg0, s16 arg1, s16 arg2) {
     f32 sp4C;
     f32 sp48;
     f32 sp44;
@@ -1545,30 +1545,30 @@ s32 func_80225930(func_80225930_Struct *arg0, s16 arg1, s16 arg2) {
         d = (s16) (arg1 - arg2);
         sp40 = d * sp48;
         sp3C = d * sp44;
-        func_80225724(&sp40, &sp3C);
+        battleProjectOnWallNormal(&sp40, &sp3C);
         arg0->unk4 = arg0->unk4 + sp40;
         arg0->unkC = arg0->unkC + sp3C;
         return 1;
     }
     return 0;
 }
-#undef func_80225724
+#undef battleProjectOnWallNormal
 
 
-struct func_80225A68_Struct {
+struct battleFighterMaxBaseWidth_Struct {
     u8 pad0[0x68];
     f32 unk68;
     f32 unk6C;
     u8 pad70[4];
     u8 unk74;
 };
-struct func_80225A68_Arg {
+struct battleFighterMaxBaseWidth_Arg {
     u8 pad0[0x5C];
-    struct func_80225A68_Struct *unk5C;
+    struct battleFighterMaxBaseWidth_Struct *unk5C;
 };
 
-u8 func_80225A68(struct func_80225A68_Arg *arg0) {
-    struct func_80225A68_Struct *s = arg0->unk5C;
+u8 battleFighterMaxBaseWidth(struct battleFighterMaxBaseWidth_Arg *arg0) {
+    struct battleFighterMaxBaseWidth_Struct *s = arg0->unk5C;
     if (s->unk74 == 0) {
         return 3;
     }
@@ -1579,20 +1579,20 @@ u8 func_80225A68(struct func_80225A68_Arg *arg0) {
 }
 
 
-typedef struct func_80225BF0_StructInner {
+typedef struct battleFighterBaseWidth_StructInner {
     u8 pad0[0x68];
     f32 unk68;
     u8 pad6C[0x74 - 0x6C];
     u8 unk74;
-} func_80225BF0_StructInner;
+} battleFighterBaseWidth_StructInner;
 
-typedef struct func_80225BF0_Struct {
+typedef struct battleFighterBaseWidth_Struct {
     u8 pad0[0x5C];
-    func_80225BF0_StructInner *unk5C;
-} func_80225BF0_Struct;
+    battleFighterBaseWidth_StructInner *unk5C;
+} battleFighterBaseWidth_Struct;
 
-s32 func_80225BF0(func_80225BF0_Struct *arg0) {
-    func_80225BF0_StructInner *temp_v1;
+s32 battleFighterBaseWidth(battleFighterBaseWidth_Struct *arg0) {
+    battleFighterBaseWidth_StructInner *temp_v1;
 
     temp_v1 = arg0->unk5C;
     if (temp_v1->unk74 == 0) {
@@ -1601,31 +1601,31 @@ s32 func_80225BF0(func_80225BF0_Struct *arg0) {
     return (u32) ((f64) temp_v1->unk68 + 0.9) & 0xFF;
 }
 
-struct func_80225F58_B { u8 pad[0x2C]; s32 unk2C; };
-struct func_80225F58_A { u8 pad[0x24]; struct func_80225F58_B *unk24; u8 pad2[0x4C-0x28]; u8 unk4C; u8 pad3; u8 unk4E; };
+struct battleFighterStretchHitZ_B { u8 pad[0x2C]; s32 unk2C; };
+struct battleFighterStretchHitZ_A { u8 pad[0x24]; struct battleFighterStretchHitZ_B *unk24; u8 pad2[0x4C-0x28]; u8 unk4C; u8 pad3; u8 unk4E; };
 
 
-struct func_80225CB4_Inner {
+struct battleFighterLerpHitWidth_Inner {
     u8 pad0[0x50];
     f32 unk50;
     u8 pad54[0x60 - 0x54];
     f32 unk60;
 };
-struct func_80225CB4_Struct {
+struct battleFighterLerpHitWidth_Struct {
     u8 pad0[0x5C];
-    struct func_80225CB4_Inner *unk5C;
+    struct battleFighterLerpHitWidth_Inner *unk5C;
 };
 
 extern u8 D_80225A68(void *, u8);
 
-u8 func_80225CB4(struct func_80225F58_A *arg0, f32 arg1) {
-    struct func_80225CB4_Inner *p;
+u8 battleFighterLerpHitWidth(struct battleFighterStretchHitZ_A *arg0, f32 arg1) {
+    struct battleFighterLerpHitWidth_Inner *p;
     f32 a;
     u8 ret;
     u8 v;
     s32 r;
 
-    p = ((struct func_80225CB4_Struct *)arg0)->unk5C;
+    p = ((struct battleFighterLerpHitWidth_Struct *)arg0)->unk5C;
     a = p->unk60;
     if (p->unk50 - a < a) {
         v = (u32)((f64)a + 0.9);
@@ -1642,74 +1642,74 @@ u8 func_80225CB4(struct func_80225F58_A *arg0, f32 arg1) {
     return ret;
 }
 
-#define func_80225930 func_80225930__func_80225F58
-#define func_80225CB4 func_80225CB4__func_80225F58
-#define func_80225F58_A func_80225F58_A__func_80225F58
-#define func_80225F58_B func_80225F58_B__func_80225F58
-struct func_80225F58_B { u8 pad[0x2C]; s32 unk2C; };
-struct func_80225F58_A { u8 pad[0x24]; struct func_80225F58_B *unk24; u8 pad2[0x4C-0x28]; u8 unk4C; u8 pad3; u8 unk4E; };
-extern s32 func_80225930(s32, s16, s16);
-extern u8 func_80225CB4(struct func_80225F58_A *, f32);
+#define battleWallCheckWidthZ battleWallCheckWidthZ__battleFighterStretchHitZ
+#define battleFighterLerpHitWidth battleFighterLerpHitWidth__battleFighterStretchHitZ
+#define battleFighterStretchHitZ_A battleFighterStretchHitZ_A__battleFighterStretchHitZ
+#define battleFighterStretchHitZ_B battleFighterStretchHitZ_B__battleFighterStretchHitZ
+struct battleFighterStretchHitZ_B { u8 pad[0x2C]; s32 unk2C; };
+struct battleFighterStretchHitZ_A { u8 pad[0x24]; struct battleFighterStretchHitZ_B *unk24; u8 pad2[0x4C-0x28]; u8 unk4C; u8 pad3; u8 unk4E; };
+extern s32 battleWallCheckWidthZ(s32, s16, s16);
+extern u8 battleFighterLerpHitWidth(struct battleFighterStretchHitZ_A *, f32);
 
-s32 func_80225F58(struct func_80225F58_A *arg0, f32 arg1) {
+s32 battleFighterStretchHitZ(struct battleFighterStretchHitZ_A *arg0, f32 arg1) {
     s32 sp2C;
     u8 sp2B;
 
     sp2C = arg0->unk24->unk2C;
     sp2B = arg0->unk4E;
-    arg0->unk4E = func_80225CB4(arg0, arg1);
-    arg0->unk4C = func_80225BF0((void *)arg0);
-    if (func_80225930(sp2C, sp2B, arg0->unk4E) != 0) {
+    arg0->unk4E = battleFighterLerpHitWidth(arg0, arg1);
+    arg0->unk4C = battleFighterBaseWidth((void *)arg0);
+    if (battleWallCheckWidthZ(sp2C, sp2B, arg0->unk4E) != 0) {
         return 2;
     }
-    if (func_80225930(sp2C, -sp2B, (s16)-arg0->unk4E) != 0) {
+    if (battleWallCheckWidthZ(sp2C, -sp2B, (s16)-arg0->unk4E) != 0) {
         return 1;
     }
     return 0;
 }
-#undef func_80225930
-#undef func_80225CB4
-#undef func_80225F58_A
-#undef func_80225F58_B
+#undef battleWallCheckWidthZ
+#undef battleFighterLerpHitWidth
+#undef battleFighterStretchHitZ_A
+#undef battleFighterStretchHitZ_B
 
 
-s32 func_80226010(struct func_80225F58_A *arg0, f32 arg1) {
+s32 battleFighterStretchHitX(struct battleFighterStretchHitZ_A *arg0, f32 arg1) {
     s32 sp2C;
     u8 sp2B;
 
     sp2C = arg0->unk24->unk2C;
     sp2B = arg0->unk4C;
-    arg0->unk4C = func_80225CB4(arg0, arg1);
-    arg0->unk4E = func_80225BF0((func_80225BF0_Struct *)arg0);
-    if (func_802257F4(sp2C, (s16)sp2B, arg0->unk4C) != 0) {
+    arg0->unk4C = battleFighterLerpHitWidth(arg0, arg1);
+    arg0->unk4E = battleFighterBaseWidth((battleFighterBaseWidth_Struct *)arg0);
+    if (battleWallCheckWidthX(sp2C, (s16)sp2B, arg0->unk4C) != 0) {
         return 1;
     }
-    if (func_802257F4(sp2C, (s16)-sp2B, (s16)-arg0->unk4C) != 0) {
+    if (battleWallCheckWidthX(sp2C, (s16)-sp2B, (s16)-arg0->unk4C) != 0) {
         return 2;
     }
     return 0;
 }
 
-#define func_802257F4 func_802257F4__func_802260C8
-#define func_80225930 func_80225930__func_802260C8
+#define battleWallCheckWidthX battleWallCheckWidthX__battleFighterSwapHitWidths
+#define battleWallCheckWidthZ battleWallCheckWidthZ__battleFighterSwapHitWidths
 
-extern s32 func_802257F4(s32, s16, s16);
-extern s32 func_80225930(s32, s16, s16);
+extern s32 battleWallCheckWidthX(s32, s16, s16);
+extern s32 battleWallCheckWidthZ(s32, s16, s16);
 
-struct func_802260C8_StructInner {
+struct battleFighterSwapHitWidths_StructInner {
     u8 pad[0x2C];
     s32 unk2C;
 };
-struct func_802260C8_Struct {
+struct battleFighterSwapHitWidths_Struct {
     u8 pad[0x24];
-    struct func_802260C8_StructInner *unk24;
+    struct battleFighterSwapHitWidths_StructInner *unk24;
     u8 pad28[0x4C - 0x28];
     u8 unk4C;
     u8 pad4D;
     u8 unk4E;
 };
 
-s32 func_802260C8(struct func_802260C8_Struct *arg0) {
+s32 battleFighterSwapHitWidths(struct battleFighterSwapHitWidths_Struct *arg0) {
     s32 inner;
     u8 first;
     u8 second;
@@ -1719,35 +1719,35 @@ s32 func_802260C8(struct func_802260C8_Struct *arg0) {
     inner = arg0->unk24->unk2C;
     arg0->unk4E = first;
     arg0->unk4C = second;
-    if (func_802257F4(inner, (s16) first, arg0->unk4C)) {
+    if (battleWallCheckWidthX(inner, (s16) first, arg0->unk4C)) {
         return 1;
     }
-    if (func_802257F4(inner, (s16) -first, (s16) -arg0->unk4C)) {
+    if (battleWallCheckWidthX(inner, (s16) -first, (s16) -arg0->unk4C)) {
         return 2;
     }
-    if (func_80225930(inner, (s16) second, arg0->unk4E)) {
+    if (battleWallCheckWidthZ(inner, (s16) second, arg0->unk4E)) {
         return 1;
     }
-    if (func_80225930(inner, (s16) -second, (s16) -arg0->unk4E)) {
+    if (battleWallCheckWidthZ(inner, (s16) -second, (s16) -arg0->unk4E)) {
         return 2;
     }
     return 0;
 }
-#undef func_802257F4
-#undef func_80225930
+#undef battleWallCheckWidthX
+#undef battleWallCheckWidthZ
 
-#define func_80223B2C func_80223B2C__func_802261CC
-struct func_802261CC_V {
+#define func_80223B2C func_80223B2C__battleFighterFitHitWidths
+struct battleFighterFitHitWidths_V {
     s32 a, b, c;
 };
-struct func_802261CC_In {
+struct battleFighterFitHitWidths_In {
     u8 pad0[0xC];
     u16 unkC;
     u8 padE[0xB0 - 0xE];
-    struct func_802261CC_V unkB0;
-    struct func_802261CC_V unkBC;
+    struct battleFighterFitHitWidths_V unkB0;
+    struct battleFighterFitHitWidths_V unkBC;
 };
-struct func_802261CC_Arg {
+struct battleFighterFitHitWidths_Arg {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x4C - 0x28];
@@ -1755,26 +1755,26 @@ struct func_802261CC_Arg {
     u8 pad4D;
     u8 unk4E;
     u8 pad4F[0x5C - 0x4F];
-    struct func_802261CC_In *unk5C;
+    struct battleFighterFitHitWidths_In *unk5C;
     u8 pad60[3];
     u8 unk63;
 };
-struct func_802261CC_Out {
+struct battleFighterFitHitWidths_Out {
     u8 pad0[8];
     f32 unk8;
     f32 unkC;
 };
-struct func_802261CC_G {
+struct battleFighterFitHitWidths_G {
     u8 pad0[0x2C];
     s32 unk2C;
 };
 extern s32 func_80126944();
-extern void func_80223B2C(struct func_802261CC_Arg *, struct func_802261CC_Out *, struct func_802261CC_V, struct func_802261CC_V);
+extern void func_80223B2C(struct battleFighterFitHitWidths_Arg *, struct battleFighterFitHitWidths_Out *, struct battleFighterFitHitWidths_V, struct battleFighterFitHitWidths_V);
 
-s32 func_802261CC(struct func_802261CC_Arg *arg0, struct func_802261CC_G **arg1) {
-    struct func_802261CC_In *in;
+s32 battleFighterFitHitWidths(struct battleFighterFitHitWidths_Arg *arg0, struct battleFighterFitHitWidths_G **arg1) {
+    struct battleFighterFitHitWidths_In *in;
     s32 a0;
-    struct func_802261CC_Out sp;
+    struct battleFighterFitHitWidths_Out sp;
     u8 old;
     u8 s1;
 
@@ -1790,27 +1790,27 @@ s32 func_802261CC(struct func_802261CC_Arg *arg0, struct func_802261CC_G **arg1)
     old = arg0->unk4C;
     a0 = (*arg1)->unk2C;
     arg0->unk4C = (u32)((f64)sp.unk8 + 0.9);
-    if (func_802257F4(a0, old, arg0->unk4C)) s1 = 2;
-    if (func_802257F4(a0, -old, -arg0->unk4C)) s1 |= 1;
+    if (battleWallCheckWidthX(a0, old, arg0->unk4C)) s1 = 2;
+    if (battleWallCheckWidthX(a0, -old, -arg0->unk4C)) s1 |= 1;
     old = arg0->unk4E;
     arg0->unk4E = (u32)((f64)sp.unkC + 0.9);
-    if (func_80225930(a0, old, arg0->unk4E)) s1 |= 8;
-    if (func_80225930(a0, -old, -arg0->unk4E)) s1 |= 4;
+    if (battleWallCheckWidthZ(a0, old, arg0->unk4E)) s1 |= 8;
+    if (battleWallCheckWidthZ(a0, -old, -arg0->unk4E)) s1 |= 4;
     return s1;
 }
 #undef func_80223B2C
 
 #define D_801BBBF0 D_801BBBF0__func_802264D0
-#define func_80224B64_Globals func_80224B64_Globals__func_802264D0
-#define func_802253B8_Struct func_802253B8_Struct__func_802264D0
-struct func_802253B8_Struct {
+#define battleFighterOpponentTurnClass_Globals battleFighterOpponentTurnClass_Globals__func_802264D0
+#define battleFighterRumblePort_Struct battleFighterRumblePort_Struct__func_802264D0
+struct battleFighterRumblePort_Struct {
     u8 pad0[0x2C];
     u16 unk2C;
     u8 pad1[0xDC - 0x2E];
     s32 unkDC;
 };
-extern struct func_802253B8_Struct D_801BBBF0;
-struct func_80224B64_Globals {
+extern struct battleFighterRumblePort_Struct D_801BBBF0;
+struct battleFighterOpponentTurnClass_Globals {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xEC - 0xE0];
@@ -1840,7 +1840,7 @@ void func_802264D0(s32 arg0, u16 arg1)
 
     other.value = ((struct func_802264D0_StructActor *)
         (arg0 != D_801BBBF0.unkDC ? D_801BBBF0.unkDC :
-         ((struct func_80224B64_Globals *)&D_801BBBF0)->unkEC))->kind;
+         ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkEC))->kind;
     firstKind = ((struct func_802264D0_StructActor *)arg0)->kind;
     table = D_8023C90C;
     if ((firstKind == 0x29 || firstKind == 0x2D || firstKind == 0x2C || firstKind == 0x2B ||
@@ -1899,8 +1899,8 @@ void func_802264D0(s32 arg0, u16 arg1)
     sndPlay(arg1);
 }
 #undef D_801BBBF0
-#undef func_80224B64_Globals
-#undef func_802253B8_Struct
+#undef battleFighterOpponentTurnClass_Globals
+#undef battleFighterRumblePort_Struct
 
 #define func_802264D0 func_802264D0__func_802266CC
 
@@ -1912,7 +1912,7 @@ void func_802266CC(s32 arg0, u16 arg1) {
     if (arg0 != D_801BBBF0.unkDC) {
         var_a0 = D_801BBBF0.unkDC;
     } else {
-        var_a0 = ((struct func_80224B64_Globals *)&D_801BBBF0)->unkEC;
+        var_a0 = ((struct battleFighterOpponentTurnClass_Globals *)&D_801BBBF0)->unkEC;
     }
     func_802264D0(var_a0, arg1);
 }
@@ -1951,31 +1951,31 @@ void func_80226710(func_80226710_StructA *arg0, u16 arg1, f32 arg2) {
 }
 
 
-typedef struct func_80226780_StructInner {
+typedef struct battleCreatureSoundCreate_StructInner {
     u8 pad0[0x6C];
     u16 unk6C;
     u8 pad6E[0x70 - 0x6E];
     void *unk70;
-} func_80226780_StructInner;
+} battleCreatureSoundCreate_StructInner;
 
-typedef struct func_80226780_StructTail {
+typedef struct battleCreatureSoundCreate_StructTail {
     u8 pad0[0x74];
     u8 unk74;
-} func_80226780_StructTail;
+} battleCreatureSoundCreate_StructTail;
 
-typedef struct func_80226780_StructOuter {
+typedef struct battleCreatureSoundCreate_StructOuter {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad38[0x5C - 0x38];
-    func_80226780_StructTail *unk5C;
-} func_80226780_StructOuter;
+    battleCreatureSoundCreate_StructTail *unk5C;
+} battleCreatureSoundCreate_StructOuter;
 
 extern u16 D_801BBC1C;
 extern u8 D_8023C8F8[];
 
-void func_80226780(func_80226780_StructOuter *arg0) {
-    func_80226780_StructInner *temp_v0;
-    func_80226780_StructTail *temp_v1;
+void battleCreatureSoundCreate(battleCreatureSoundCreate_StructOuter *arg0) {
+    battleCreatureSoundCreate_StructInner *temp_v0;
+    battleCreatureSoundCreate_StructTail *temp_v1;
 
     temp_v1 = arg0->unk5C;
     if ((D_801BBC1C != 0xA) && (temp_v1->unk74 == 3) && (arg0->unk36 == 0x11B)) {

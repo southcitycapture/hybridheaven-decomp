@@ -5,7 +5,7 @@ typedef struct T_D_8016379C { /* size >= 0x10 */
     /* 0x004 */ s32 unk4; /* 3 uses */
     /* 0x008 */ u16 flags; /* 3 uses */
     /* 0x00A */ u16 unkA; /* 4 uses */
-    /* 0x00C */ struct T_func_80007BD0_a1 *unkC; /* 29 uses */
+    /* 0x00C */ struct T_dobjCamPerspLookAtInit_a1 *unkC; /* 29 uses */
 } T_D_8016379C;
 extern T_D_8016379C D_8017E484;
 typedef struct T_D_8017E494 { /* size >= 0x10 */

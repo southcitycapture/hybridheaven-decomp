@@ -12,7 +12,7 @@ extern s32 D_801CFDB8[];
 extern s32 mainIsHiRes(s32);
 extern s32 gobjCollectDobjs(s32);
 extern s32 func_80126A0C(void *, u16, s32);
-extern s32 func_801C5AD4(u8);
+extern s32 vsSelectTakenByOther(u8);
 extern s8 D_801CFDA6[];
 extern u16 **gKindTable[];
 extern u16 D_801CD0C0[];
@@ -37,8 +37,8 @@ extern u8 D_801CFDA8[];
 extern u8 D_801CFDB0[];
 extern u8 D_801CFDC0;
 extern u8 battleModeCountCreatures(u8);
-#define func_801C8568 func_801C8568__decl
-extern u8 func_801C8568[];
+#define vsModelMain vsModelMain__decl
+extern u8 vsModelMain[];
 #define func_801C9328 func_801C9328__decl
 extern u8 func_801C9328[];
 extern void *D_801CFD78[];
@@ -64,11 +64,11 @@ extern void plVecSetLength(void *, f32);
 extern void plVecScale(void *arg0, f32 arg1);
 extern void func_801C5D64(void *arg0, s32 arg1);
 extern void func_801C5F04(void *arg0);
-#define func_801C63CC func_801C63CC__decl
-extern void func_801C63CC(s32);
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
+extern void vsPanelSetAlphaFromTurn(s32);
 extern void obj170Main();
-extern void func_801C70E8();
-extern void func_801C7D5C();
+extern void vsStageSelectMain();
+extern void vsPanelMain();
 extern void func_801C8328();
 
 
@@ -81,7 +81,7 @@ s32 func_801C5AB0(void) {
 }
 
 
-s32 func_801C5AD4(u8 arg0) {
+s32 vsSelectTakenByOther(u8 arg0) {
     u8 o = 1 - arg0;
     if (D_801CFDB8[o] == 1 && D_801CFDAC[o] == D_801CFDAC[arg0]) {
         return 1;
@@ -91,7 +91,7 @@ s32 func_801C5AD4(u8 arg0) {
 
 
 
-s32 func_801C5B38(void) {
+s32 vsSelectBothConfirmed(void) {
     if (D_801CFDB8[0] == 1 && D_801CFDB8[1] == 1) {
         return 1;
     }
@@ -126,15 +126,15 @@ void func_801C5C18(void)
 }
 
 
-typedef struct func_801C5C70_Struct {
+typedef struct vsVecAddScaled_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_801C5C70_Struct;
+} vsVecAddScaled_Struct;
 
 
-void func_801C5C70(void *arg0, func_801C5C70_Struct *arg1, f32 arg2) {
-    func_801C5C70_Struct sp1C;
+void vsVecAddScaled(void *arg0, vsVecAddScaled_Struct *arg1, f32 arg2) {
+    vsVecAddScaled_Struct sp1C;
 
     sp1C = *arg1;
     plVecScale(&sp1C, arg2);
@@ -238,7 +238,7 @@ void func_801C5F04(void *arg0) {
             if (i == 3 && D_801CFDB8[((u8 *)arg0)[0x90]] != 0) {
                 dobjSetRGBA(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0x70);
                 dobjSetRGBA2(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0xFF);
-            } else if (i == 3 && func_801C5AD4(((u8 *)arg0)[0x90])) {
+            } else if (i == 3 && vsSelectTakenByOther(((u8 *)arg0)[0x90])) {
                 dobjSetRGBA(node, 0x38, 0x38, 0x38, 0xC0);
                 dobjSetRGBA2(node, 0x38, 0x38, 0x38, 0xFF);
             } else {
@@ -254,7 +254,7 @@ void func_801C5F04(void *arg0) {
             if (i == 3 && D_801CFDB8[id] != 0) {
                 dobjSetRGBA(node, D_801CD03C[5][0], D_801CD03C[5][1], D_801CD03C[5][2], 0xFF);
                 dobjSetRGBA2(node, 0, 0, 0, 0xFF);
-            } else if (i == 3 && func_801C5AD4(id)) {
+            } else if (i == 3 && vsSelectTakenByOther(id)) {
                 dobjSetRGBA(node, 0x50, 0x50, 0x50, 0xFF);
                 dobjSetRGBA2(node, 0, 0, 0, 0xFF);
             } else {
@@ -267,7 +267,7 @@ void func_801C5F04(void *arg0) {
         }
         node = node->next;
     }
-    if (func_801C5AD4(((u8 *)arg0)[0x90])) {
+    if (vsSelectTakenByOther(((u8 *)arg0)[0x90])) {
         id = ((u8 *)arg0)[0x90];
         if (D_801CFDA6[id] == 3) {
             dobjSetRGBA(D_801CFD98[id], 0, 0, 0, 0x80);
@@ -282,13 +282,13 @@ void func_801C5F04(void *arg0) {
     dobjSetRGBA2(D_801CFD98[((u8 *)arg0)[0x90]], 0xB0, 0xB0, 0xB0, 0xFF);
 }
 
-#undef func_801C63CC
-#define D_801CFD80 D_801CFD80__func_801C63CC
-#define D_801CFD88 D_801CFD88__func_801C63CC
-#define func_8001EB64 func_8001EB64__func_801C63CC
-#define func_801C5F04_StructNode func_801C5F04_StructNode__func_801C63CC
-#define func_801C659C_Obj func_801C659C_Obj__func_801C63CC
-#define func_801C659C_Obj30 func_801C659C_Obj30__func_801C63CC
+#undef vsPanelSetAlphaFromTurn
+#define D_801CFD80 D_801CFD80__vsPanelSetAlphaFromTurn
+#define D_801CFD88 D_801CFD88__vsPanelSetAlphaFromTurn
+#define func_8001EB64 func_8001EB64__vsPanelSetAlphaFromTurn
+#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelSetAlphaFromTurn
+#define func_801C659C_Obj func_801C659C_Obj__vsPanelSetAlphaFromTurn
+#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelSetAlphaFromTurn
 #define ZQ(a, l) a##_##l
 #define ZP(a, l) ZQ(a, l)
 typedef struct func_801C5F04_StructNode {
@@ -321,39 +321,39 @@ extern void (*D_801CCB04)(void *, s32, u8);
 #undef ZP
 #undef ZQ
 
-typedef struct func_801C63CC_StructB {
+typedef struct vsPanelSetAlphaFromTurn_StructB {
     u8 pad0[0x4B];
     u8 unk4B;
-} func_801C63CC_StructB;
+} vsPanelSetAlphaFromTurn_StructB;
 
-typedef struct func_801C63CC_StructA {
+typedef struct vsPanelSetAlphaFromTurn_StructA {
     u8 pad0[0x10];
-    struct func_801C63CC_StructA *unk10;
+    struct vsPanelSetAlphaFromTurn_StructA *unk10;
     u8 pad14[0x1C];
-    func_801C63CC_StructB *unk30;
-} func_801C63CC_StructA;
+    vsPanelSetAlphaFromTurn_StructB *unk30;
+} vsPanelSetAlphaFromTurn_StructA;
 
-typedef struct func_801C63CC_StructC {
+typedef struct vsPanelSetAlphaFromTurn_StructC {
     u8 pad0[0x10];
     s16 unk10;
-} func_801C63CC_StructC;
+} vsPanelSetAlphaFromTurn_StructC;
 
-typedef struct func_801C63CC_StructD {
+typedef struct vsPanelSetAlphaFromTurn_StructD {
     u8 pad0[0x30];
-    func_801C63CC_StructC *unk30;
-} func_801C63CC_StructD;
+    vsPanelSetAlphaFromTurn_StructC *unk30;
+} vsPanelSetAlphaFromTurn_StructD;
 
 extern struct func_801C659C_Obj *D_801CFD80[];
 extern f32 func_8001EB64(s16, s32);
 
-void func_801C63CC(u8 arg0) {
+void vsPanelSetAlphaFromTurn(u8 arg0) {
     s32 a1;
     s32 v0;
     u8 a0;
     u8 i;
-    func_801C63CC_StructA *p;
+    vsPanelSetAlphaFromTurn_StructA *p;
 
-    a1 = ((func_801C63CC_StructD *)D_801CFD80[arg0])->unk30->unk10;
+    a1 = ((vsPanelSetAlphaFromTurn_StructD *)D_801CFD80[arg0])->unk30->unk10;
     if (a1 & 0x1000) {
         a1 = (s16)((a1 & 0x1FFF) - 0x2000);
     } else {
@@ -365,7 +365,7 @@ void func_801C63CC(u8 arg0) {
     } else {
         a0 = (u32)(-func_8001EB64(a1, a1) * 255.0f);
     }
-    p = (func_801C63CC_StructA *)D_801CFD88[arg0];
+    p = (vsPanelSetAlphaFromTurn_StructA *)D_801CFD88[arg0];
     i = 0;
     do {
         p = p->unk10;
@@ -373,7 +373,7 @@ void func_801C63CC(u8 arg0) {
         p->unk30->unk4B = a0;
         p = p->unk10;
     } while (i < 5);
-    p = (func_801C63CC_StructA *)D_801CFD90[arg0];
+    p = (vsPanelSetAlphaFromTurn_StructA *)D_801CFD90[arg0];
     i = 0;
     do {
         p->unk30->unk4B = a0;
@@ -387,16 +387,16 @@ void func_801C63CC(u8 arg0) {
 #undef func_801C5F04_StructNode
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
-#define func_801C63CC func_801C63CC__decl
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
 
 
 
-void func_801C655C(void) {
+void vsPanelsSetAlpha(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_801C63CC(var_s0 & 0xFF);
+        vsPanelSetAlphaFromTurn(var_s0 & 0xFF);
         var_s0 = (var_s0 + 1) & 0xFF;
     } while (var_s0 < 2);
 }
@@ -711,8 +711,8 @@ extern void D_800058DC(void *, void *);
 
 extern void battleModeAddHandicap(u8, s8);
 extern void battleModeSetCreature(u8, u16);
-#define func_801C6D94 func_801C6D94__decl572
-extern void func_801C6D94(s32, void *);
+#define vsStageSelectInit vsStageSelectInit__decl572
+extern void vsStageSelectInit(s32, void *);
 extern s8 D_801CD0C8[];
 extern func_801C659C_Obj *D_801CFD80[];
 
@@ -720,7 +720,7 @@ void obj170Main(void *arg0, s32 arg1) {
     u8 i;
     s32 v;
 
-    if (func_801C5B38() != 0) {
+    if (vsSelectBothConfirmed() != 0) {
         i = 0;
         do {
             D_801CFD80[i]->unk30->unk10 += 0x155;
@@ -733,26 +733,26 @@ void obj170Main(void *arg0, s32 arg1) {
                     battleModeAddHandicap(i, D_801CD0C8[i]);
                     i++;
                 } while (i < 2);
-                D_800058DC(arg0, func_801C6D94);
+                D_800058DC(arg0, vsStageSelectInit);
             }
             i++;
         } while (i < 2);
-        func_801C655C();
+        vsPanelsSetAlpha();
         func_801C5C18();
     }
 }
-#undef func_801C6D94
+#undef vsStageSelectInit
 #undef D_800058DC
 
-#define D_800058DC D_800058DC__func_801C6D94
-#define D_80164F40 D_80164F40__func_801C6D94
-#define D_801CCE00 D_801CCE00__func_801C6D94
-#define D_801CD0D0 D_801CD0D0__func_801C6D94
-#define D_801CF2E4 D_801CF2E4__func_801C6D94
-#define dobjCreateSprite2Tex dobjCreateSprite2Tex__func_801C6D94
-#define func_801C659C_Ret func_801C659C_Ret__func_801C6D94
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C6D94
-#define func_801C70E8 func_801C70E8__func_801C6D94
+#define D_800058DC D_800058DC__vsStageSelectInit
+#define D_80164F40 D_80164F40__vsStageSelectInit
+#define D_801CCE00 D_801CCE00__vsStageSelectInit
+#define D_801CD0D0 D_801CD0D0__vsStageSelectInit
+#define D_801CF2E4 D_801CF2E4__vsStageSelectInit
+#define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit
+#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit
+#define vsStageSelectMain vsStageSelectMain__vsStageSelectInit
 extern void D_800058DC(void *, void *);
 typedef struct func_801C659C_Struct16 {
     s32 unk0;
@@ -767,10 +767,10 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-void func_801C70E8(void *arg0, s32 arg1);
+void vsStageSelectMain(void *arg0, s32 arg1);
 
 
-typedef struct func_801C6D94_Struct30 {
+typedef struct vsStageSelectInit_Struct30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -787,11 +787,11 @@ typedef struct func_801C6D94_Struct30 {
     s32 unk30;
     f32 unk34;
     f32 unk38;
-} func_801C6D94_Struct30;
-typedef struct func_801C6D94_Struct {
+} vsStageSelectInit_Struct30;
+typedef struct vsStageSelectInit_Struct {
     u8 pad[0x30];
-    func_801C6D94_Struct30 *unk30;
-} func_801C6D94_Struct;
+    vsStageSelectInit_Struct30 *unk30;
+} vsStageSelectInit_Struct;
 extern u8 D_801CCE00[];
 extern const u8 D_801CF2E4[];
 
@@ -803,18 +803,18 @@ extern const u8 D_801CF2E4[];
 #undef dobjCreateSprite2Tex
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C70E8
-#define D_800058DC D_800058DC__func_801C6D94_1814c1a3
-#define D_80164F40 D_80164F40__func_801C6D94_1814c1a3
-#define D_801CCE00 D_801CCE00__func_801C6D94_1814c1a3
-#define D_801CD0D0 D_801CD0D0__func_801C6D94_1814c1a3
-#define D_801CF2E4 D_801CF2E4__func_801C6D94_1814c1a3
-#define dobjCreateSprite2Tex dobjCreateSprite2Tex__func_801C6D94_1814c1a3
-#define func_801C659C_Ret func_801C659C_Ret__func_801C6D94_1814c1a3
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C6D94_1814c1a3
-#define func_801C6D94_Struct func_801C6D94_Struct__func_801C6D94_1814c1a3
-#define func_801C6D94_Struct30 func_801C6D94_Struct30__func_801C6D94_1814c1a3
-#define func_801C70E8 func_801C70E8__func_801C6D94_1814c1a3
+#undef vsStageSelectMain
+#define D_800058DC D_800058DC__vsStageSelectInit_1814c1a3
+#define D_80164F40 D_80164F40__vsStageSelectInit_1814c1a3
+#define D_801CCE00 D_801CCE00__vsStageSelectInit_1814c1a3
+#define D_801CD0D0 D_801CD0D0__vsStageSelectInit_1814c1a3
+#define D_801CF2E4 D_801CF2E4__vsStageSelectInit_1814c1a3
+#define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit_1814c1a3
+#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit_1814c1a3
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit_1814c1a3
+#define vsStageSelectInit_Struct vsStageSelectInit_Struct__vsStageSelectInit_1814c1a3
+#define vsStageSelectInit_Struct30 vsStageSelectInit_Struct30__vsStageSelectInit_1814c1a3
+#define vsStageSelectMain vsStageSelectMain__vsStageSelectInit_1814c1a3
 extern void D_800058DC(void *, void *);
 typedef struct func_801C659C_Struct16 {
     s32 unk0;
@@ -829,10 +829,10 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-void func_801C70E8(void *arg0, s32 arg1);
+void vsStageSelectMain(void *arg0, s32 arg1);
 
 
-typedef struct func_801C6D94_Struct30 {
+typedef struct vsStageSelectInit_Struct30 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -849,16 +849,16 @@ typedef struct func_801C6D94_Struct30 {
     s32 unk30;
     f32 unk34;
     f32 unk38;
-} func_801C6D94_Struct30;
-typedef struct func_801C6D94_Struct {
+} vsStageSelectInit_Struct30;
+typedef struct vsStageSelectInit_Struct {
     u8 pad[0x30];
-    func_801C6D94_Struct30 *unk30;
-} func_801C6D94_Struct;
+    vsStageSelectInit_Struct30 *unk30;
+} vsStageSelectInit_Struct;
 extern void dobjCreateSprite2Tex(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CCE00[];
 extern const u8 D_801CF2E4[];
 
-void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
+void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
     func_801C659C_Struct16 spA0;
     u8 i;
     u8 temp_s4;
@@ -876,8 +876,8 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
     func_8001B204(0, 0x7D0, 0x7C, D_801CF2E4);
     dobjCreateSprite2Tex(arg0, 0x2004, 0x80, 0x8D, 0x20, 0x20, 0x20, 0x20, 0, 0, 0, 0x229, 0xD, 0x229, 0xE);
     D_801CFDA0 = arg1[gobjCollectDobjs(arg0) - 1];
-    ((func_801C6D94_Struct *)D_801CFDA0)->unk30->unk34 = 2.0f;
-    ((func_801C6D94_Struct *)D_801CFDA0)->unk30->unk38 = 2.0f;
+    ((vsStageSelectInit_Struct *)D_801CFDA0)->unk30->unk34 = 2.0f;
+    ((vsStageSelectInit_Struct *)D_801CFDA0)->unk30->unk38 = 2.0f;
     temp_s4 = gobjCollectDobjs(arg0);
     for (i = k = 0; i < 2; i++) {
         spA0.unk8 = 0x10;
@@ -900,7 +900,7 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
     }
     D_801CFD90[0] = (u8 *)arg1[temp_s4];
     ((func_801C659C_Ret *)arg0)->unk90 = 1 - D_801CD0D0;
-    D_800058DC((void *)arg0, func_801C70E8);
+    D_800058DC((void *)arg0, vsStageSelectMain);
 }
 #undef p
 #undef temp_fs0
@@ -912,18 +912,18 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
 #undef dobjCreateSprite2Tex
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C6D94_Struct
-#undef func_801C6D94_Struct30
-#undef func_801C70E8
-#define D_800058DC D_800058DC__func_801C6D94
-#define D_80164F40 D_80164F40__func_801C6D94
-#define D_801CCE00 D_801CCE00__func_801C6D94
-#define D_801CD0D0 D_801CD0D0__func_801C6D94
-#define D_801CF2E4 D_801CF2E4__func_801C6D94
-#define dobjCreateSprite2Tex dobjCreateSprite2Tex__func_801C6D94
-#define func_801C659C_Ret func_801C659C_Ret__func_801C6D94
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C6D94
-#define func_801C70E8 func_801C70E8__func_801C6D94
+#undef vsStageSelectInit_Struct
+#undef vsStageSelectInit_Struct30
+#undef vsStageSelectMain
+#define D_800058DC D_800058DC__vsStageSelectInit
+#define D_80164F40 D_80164F40__vsStageSelectInit
+#define D_801CCE00 D_801CCE00__vsStageSelectInit
+#define D_801CD0D0 D_801CD0D0__vsStageSelectInit
+#define D_801CF2E4 D_801CF2E4__vsStageSelectInit
+#define dobjCreateSprite2Tex dobjCreateSprite2Tex__vsStageSelectInit
+#define func_801C659C_Ret func_801C659C_Ret__vsStageSelectInit
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsStageSelectInit
+#define vsStageSelectMain vsStageSelectMain__vsStageSelectInit
 #undef p
 #undef temp_fs0
 #undef D_800058DC
@@ -934,25 +934,25 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
 #undef dobjCreateSprite2Tex
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C70E8
+#undef vsStageSelectMain
 
-#define func_801C7264 func_801C7264__func_801C70E8
-extern void func_801C7264(s32 arg0, s32 arg1);
+#define vsStageSelectSwap vsStageSelectSwap__vsStageSelectMain
+extern void vsStageSelectSwap(s32 arg0, s32 arg1);
 
 extern u8 D_800892B0[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void sndPlay(s32);
 extern void func_80020744(s32);
-extern void func_801C72F8();
+extern void vsStageSelectGo();
 extern void D_800058DC(void *, void *);
 extern s32 D_8001B204(s32, s32, s32, void *, ...);
 
-typedef struct func_801C70E8_Arg0 {
+typedef struct vsStageSelectMain_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_801C70E8_Arg0;
-void func_801C70E8(func_801C70E8_Arg0 *arg0, s32 arg1) {
+} vsStageSelectMain_Arg0;
+void vsStageSelectMain(vsStageSelectMain_Arg0 *arg0, s32 arg1) {
     u16 temp_a1;
     u16 temp_a3;
     s32 var_a2;
@@ -978,51 +978,51 @@ void func_801C70E8(func_801C70E8_Arg0 *arg0, s32 arg1) {
         func_80020744(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
-        D_800058DC(arg0, func_801C72F8);
+        D_800058DC(arg0, vsStageSelectGo);
         return;
     }
     if (var_a2 != 0) {
         func_80020744(0x300);
         D_801CCB04(D_801CFDA0, 0x229, D_801CD0E4[D_801CFDC0]);
-        D_800058DC(arg0, func_801C7264);
+        D_800058DC(arg0, vsStageSelectSwap);
     }
     D_8001B204(1, 0x7D0, 0xCD, D_801CF2F4, D_801CFDC0 + 1);
 }
-#undef func_801C7264
+#undef vsStageSelectSwap
 
 
-typedef struct func_801C7264_StructInner {
+typedef struct vsStageSelectSwap_StructInner {
     u8 pad[0xB];
     u8 unkB;
-} func_801C7264_StructInner;
+} vsStageSelectSwap_StructInner;
 
-typedef struct func_801C7264_Struct {
+typedef struct vsStageSelectSwap_Struct {
     u8 pad[0x30];
-    func_801C7264_StructInner *unk30;
-} func_801C7264_Struct;
+    vsStageSelectSwap_StructInner *unk30;
+} vsStageSelectSwap_Struct;
 
 extern void (*D_801CCB00)(void *, s32, u8, void **);
 
-void func_801C7264(s32 arg0, s32 arg1) {
+void vsStageSelectSwap(s32 arg0, s32 arg1) {
     void gobjSetMidProc();
     s16 temp_v0;
-    func_801C7264_StructInner *temp_v1;
+    vsStageSelectSwap_StructInner *temp_v1;
 
-    temp_v1 = ((func_801C7264_Struct *) D_801CFDA0)->unk30;
+    temp_v1 = ((vsStageSelectSwap_Struct *) D_801CFDA0)->unk30;
     temp_v0 = temp_v1->unkB;
     temp_v0 += 0x14;
     if (temp_v0 >= 0x100) {
         temp_v1->unkB = 0;
         D_801CCB00(D_801CFDA0, 0x229, D_801CD0E4[D_801CFDC0], &D_801CFDA0);
-        gobjSetMidProc(arg0, func_801C70E8);
+        gobjSetMidProc(arg0, vsStageSelectMain);
         return;
     }
     temp_v1->unkB = (u8) temp_v0;
 }
 
 extern u16 D_801CD0D4[];
-typedef struct func_801C72F8_Struct { u8 pad[0x3C]; u16 unk3C; } func_801C72F8_Struct;
-void func_801C72F8(func_801C72F8_Struct *arg0, s32 arg1) {
+typedef struct vsStageSelectGo_Struct { u8 pad[0x3C]; u16 unk3C; } vsStageSelectGo_Struct;
+void vsStageSelectGo(vsStageSelectGo_Struct *arg0, s32 arg1) {
     if ((s32)arg0->unk3C > 0) {
         arg0->unk3C = arg0->unk3C - 1;
         return;
@@ -1031,32 +1031,32 @@ void func_801C72F8(func_801C72F8_Struct *arg0, s32 arg1) {
     func_8012FE50(0x1B, ((u16 *)&D_801BBBF0)[2], 1, 1, 0);
 }
 
-#undef func_801C63CC
-#define D_80164F40 D_80164F40__func_801C7364
-#define D_801CCD78 D_801CCD78__func_801C7364
-#define D_801CCE00 D_801CCE00__func_801C7364
-#define D_801CCF68 D_801CCF68__func_801C7364
-#define D_801CCF80 D_801CCF80__func_801C7364
-#define D_801CCF88 D_801CCF88__func_801C7364
-#define D_801CCFC4 D_801CCFC4__func_801C7364
-#define D_801CD000 D_801CD000__func_801C7364
-#define D_801CD064 D_801CD064__func_801C7364
-#define D_801CFD80 D_801CFD80__func_801C7364
-#define D_801CFD88 D_801CFD88__func_801C7364
-#define D_801CFD98 D_801CFD98__func_801C7364
-#define D_801CFDA4 D_801CFDA4__func_801C7364
-#define joySetRepeat joySetRepeat__func_801C7364
-#define gobjSetMidProc gobjSetMidProc__func_801C7364
-#define dobjCreateChild dobjCreateChild__func_801C7364
-#define func_8012D918 func_8012D918__func_801C7364
-#define func_801C5DAC func_801C5DAC__func_801C7364
-#define func_801C5F04_StructNode func_801C5F04_StructNode__func_801C7364
-#define func_801C63CC func_801C63CC__func_801C7364
-#define func_801C659C_Obj func_801C659C_Obj__func_801C7364
-#define func_801C659C_Obj30 func_801C659C_Obj30__func_801C7364
-#define func_801C659C_Ret func_801C659C_Ret__func_801C7364
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C7364
-#define func_801C7C64 func_801C7C64__func_801C7364
+#undef vsPanelSetAlphaFromTurn
+#define D_80164F40 D_80164F40__vsPanelInit
+#define D_801CCD78 D_801CCD78__vsPanelInit
+#define D_801CCE00 D_801CCE00__vsPanelInit
+#define D_801CCF68 D_801CCF68__vsPanelInit
+#define D_801CCF80 D_801CCF80__vsPanelInit
+#define D_801CCF88 D_801CCF88__vsPanelInit
+#define D_801CCFC4 D_801CCFC4__vsPanelInit
+#define D_801CD000 D_801CD000__vsPanelInit
+#define D_801CD064 D_801CD064__vsPanelInit
+#define D_801CFD80 D_801CFD80__vsPanelInit
+#define D_801CFD88 D_801CFD88__vsPanelInit
+#define D_801CFD98 D_801CFD98__vsPanelInit
+#define D_801CFDA4 D_801CFDA4__vsPanelInit
+#define joySetRepeat joySetRepeat__vsPanelInit
+#define gobjSetMidProc gobjSetMidProc__vsPanelInit
+#define dobjCreateChild dobjCreateChild__vsPanelInit
+#define func_8012D918 func_8012D918__vsPanelInit
+#define func_801C5DAC func_801C5DAC__vsPanelInit
+#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
+#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
+#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
+#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit
+#define vsPanelTurnIn vsPanelTurnIn__vsPanelInit
 typedef struct func_801C659C_Struct16 {
     s32 unk0;
     s32 unk4;
@@ -1095,15 +1095,15 @@ typedef struct func_801C5F04_StructNode {
 extern func_801C5F04_StructNode *D_801CFD88[];
 extern func_801C5F04_StructNode *D_801CFD98[];
 void func_801C5DAC(u8 *arg0);
-void func_801C63CC(u8 arg0);
+void vsPanelSetAlphaFromTurn(u8 arg0);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1);
+void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
 
 
-typedef struct func_801C7364_StructInner {
+typedef struct vsPanelInit_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     s16 rotX, rotY, rotZ;
@@ -1112,11 +1112,11 @@ typedef struct func_801C7364_StructInner {
     s32 flags;
     u8 pad28[8];
     s32 data;
-} func_801C7364_StructInner;
-typedef struct func_801C7364_StructObj {
+} vsPanelInit_StructInner;
+typedef struct vsPanelInit_StructObj {
     u8 pad[0x30];
-    func_801C7364_StructInner *inner;
-} func_801C7364_StructObj;
+    vsPanelInit_StructInner *inner;
+} vsPanelInit_StructObj;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern void *dobjCreateChild(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
@@ -1148,39 +1148,39 @@ extern u8 D_801CFDA4[];
 #undef func_8012D918
 #undef func_801C5DAC
 #undef func_801C5F04_StructNode
-#undef func_801C63CC
+#undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C7C64
-#define D_80164F40 D_80164F40__func_801C7364_343c7755
-#define D_801CCD78 D_801CCD78__func_801C7364_343c7755
-#define D_801CCE00 D_801CCE00__func_801C7364_343c7755
-#define D_801CCF68 D_801CCF68__func_801C7364_343c7755
-#define D_801CCF80 D_801CCF80__func_801C7364_343c7755
-#define D_801CCF88 D_801CCF88__func_801C7364_343c7755
-#define D_801CCFC4 D_801CCFC4__func_801C7364_343c7755
-#define D_801CD000 D_801CD000__func_801C7364_343c7755
-#define D_801CD064 D_801CD064__func_801C7364_343c7755
-#define D_801CFD80 D_801CFD80__func_801C7364_343c7755
-#define D_801CFD88 D_801CFD88__func_801C7364_343c7755
-#define D_801CFD98 D_801CFD98__func_801C7364_343c7755
-#define D_801CFDA4 D_801CFDA4__func_801C7364_343c7755
-#define joySetRepeat joySetRepeat__func_801C7364_343c7755
-#define gobjSetMidProc gobjSetMidProc__func_801C7364_343c7755
-#define dobjCreateChild dobjCreateChild__func_801C7364_343c7755
-#define func_8012D918 func_8012D918__func_801C7364_343c7755
-#define func_801C5DAC func_801C5DAC__func_801C7364_343c7755
-#define func_801C5F04_StructNode func_801C5F04_StructNode__func_801C7364_343c7755
-#define func_801C63CC func_801C63CC__func_801C7364_343c7755
-#define func_801C659C_Obj func_801C659C_Obj__func_801C7364_343c7755
-#define func_801C659C_Obj30 func_801C659C_Obj30__func_801C7364_343c7755
-#define func_801C659C_Ret func_801C659C_Ret__func_801C7364_343c7755
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C7364_343c7755
-#define func_801C7364_StructInner func_801C7364_StructInner__func_801C7364_343c7755
-#define func_801C7364_StructObj func_801C7364_StructObj__func_801C7364_343c7755
-#define func_801C7C64 func_801C7C64__func_801C7364_343c7755
+#undef vsPanelTurnIn
+#define D_80164F40 D_80164F40__vsPanelInit_343c7755
+#define D_801CCD78 D_801CCD78__vsPanelInit_343c7755
+#define D_801CCE00 D_801CCE00__vsPanelInit_343c7755
+#define D_801CCF68 D_801CCF68__vsPanelInit_343c7755
+#define D_801CCF80 D_801CCF80__vsPanelInit_343c7755
+#define D_801CCF88 D_801CCF88__vsPanelInit_343c7755
+#define D_801CCFC4 D_801CCFC4__vsPanelInit_343c7755
+#define D_801CD000 D_801CD000__vsPanelInit_343c7755
+#define D_801CD064 D_801CD064__vsPanelInit_343c7755
+#define D_801CFD80 D_801CFD80__vsPanelInit_343c7755
+#define D_801CFD88 D_801CFD88__vsPanelInit_343c7755
+#define D_801CFD98 D_801CFD98__vsPanelInit_343c7755
+#define D_801CFDA4 D_801CFDA4__vsPanelInit_343c7755
+#define joySetRepeat joySetRepeat__vsPanelInit_343c7755
+#define gobjSetMidProc gobjSetMidProc__vsPanelInit_343c7755
+#define dobjCreateChild dobjCreateChild__vsPanelInit_343c7755
+#define func_8012D918 func_8012D918__vsPanelInit_343c7755
+#define func_801C5DAC func_801C5DAC__vsPanelInit_343c7755
+#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit_343c7755
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit_343c7755
+#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit_343c7755
+#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit_343c7755
+#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit_343c7755
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit_343c7755
+#define vsPanelInit_StructInner vsPanelInit_StructInner__vsPanelInit_343c7755
+#define vsPanelInit_StructObj vsPanelInit_StructObj__vsPanelInit_343c7755
+#define vsPanelTurnIn vsPanelTurnIn__vsPanelInit_343c7755
 typedef struct func_801C659C_Struct16 {
     s32 unk0;
     s32 unk4;
@@ -1219,16 +1219,16 @@ typedef struct func_801C5F04_StructNode {
 extern func_801C5F04_StructNode *D_801CFD88[];
 extern func_801C5F04_StructNode *D_801CFD98[];
 void func_801C5DAC(u8 *arg0);
-void func_801C63CC(u8 arg0);
+void vsPanelSetAlphaFromTurn(u8 arg0);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1);
+void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
 
 
 
-typedef struct func_801C7364_StructInner {
+typedef struct vsPanelInit_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     s16 rotX, rotY, rotZ;
@@ -1237,11 +1237,11 @@ typedef struct func_801C7364_StructInner {
     s32 flags;
     u8 pad28[8];
     s32 data;
-} func_801C7364_StructInner;
-typedef struct func_801C7364_StructObj {
+} vsPanelInit_StructInner;
+typedef struct vsPanelInit_StructObj {
     u8 pad[0x30];
-    func_801C7364_StructInner *inner;
-} func_801C7364_StructObj;
+    vsPanelInit_StructInner *inner;
+} vsPanelInit_StructObj;
 extern void joySetRepeat(s32, s32, s32, s32);
 extern void *dobjCreateChild(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
@@ -1254,7 +1254,7 @@ extern Vec3f D_801CD000[];
 extern Vec3f D_801CD064[];
 extern u8 D_801CFDA4[];
 
-void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
+void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     func_801C659C_Struct16 a = D_80164F40;
     func_801C659C_Struct16 b = D_80164F40;
     u8 *ps;
@@ -1368,8 +1368,8 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     D_801CFDA6[arg0->unk90] = 1;
     func_801C5F04(arg0);
     func_801C5DAC((u8 *)arg0);
-    func_801C63CC(arg0->unk90);
-    gobjSetMidProc(arg0, func_801C7C64);
+    vsPanelSetAlphaFromTurn(arg0->unk90);
+    gobjSetMidProc(arg0, vsPanelTurnIn);
 }
 #undef D_80164F40
 #undef D_801CCD78
@@ -1390,39 +1390,39 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
 #undef func_8012D918
 #undef func_801C5DAC
 #undef func_801C5F04_StructNode
-#undef func_801C63CC
+#undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C7364_StructInner
-#undef func_801C7364_StructObj
-#undef func_801C7C64
-#define D_80164F40 D_80164F40__func_801C7364
-#define D_801CCD78 D_801CCD78__func_801C7364
-#define D_801CCE00 D_801CCE00__func_801C7364
-#define D_801CCF68 D_801CCF68__func_801C7364
-#define D_801CCF80 D_801CCF80__func_801C7364
-#define D_801CCF88 D_801CCF88__func_801C7364
-#define D_801CCFC4 D_801CCFC4__func_801C7364
-#define D_801CD000 D_801CD000__func_801C7364
-#define D_801CD064 D_801CD064__func_801C7364
-#define D_801CFD80 D_801CFD80__func_801C7364
-#define D_801CFD88 D_801CFD88__func_801C7364
-#define D_801CFD98 D_801CFD98__func_801C7364
-#define D_801CFDA4 D_801CFDA4__func_801C7364
-#define joySetRepeat joySetRepeat__func_801C7364
-#define gobjSetMidProc gobjSetMidProc__func_801C7364
-#define dobjCreateChild dobjCreateChild__func_801C7364
-#define func_8012D918 func_8012D918__func_801C7364
-#define func_801C5DAC func_801C5DAC__func_801C7364
-#define func_801C5F04_StructNode func_801C5F04_StructNode__func_801C7364
-#define func_801C63CC func_801C63CC__func_801C7364
-#define func_801C659C_Obj func_801C659C_Obj__func_801C7364
-#define func_801C659C_Obj30 func_801C659C_Obj30__func_801C7364
-#define func_801C659C_Ret func_801C659C_Ret__func_801C7364
-#define func_801C659C_Struct16 func_801C659C_Struct16__func_801C7364
-#define func_801C7C64 func_801C7C64__func_801C7364
+#undef vsPanelInit_StructInner
+#undef vsPanelInit_StructObj
+#undef vsPanelTurnIn
+#define D_80164F40 D_80164F40__vsPanelInit
+#define D_801CCD78 D_801CCD78__vsPanelInit
+#define D_801CCE00 D_801CCE00__vsPanelInit
+#define D_801CCF68 D_801CCF68__vsPanelInit
+#define D_801CCF80 D_801CCF80__vsPanelInit
+#define D_801CCF88 D_801CCF88__vsPanelInit
+#define D_801CCFC4 D_801CCFC4__vsPanelInit
+#define D_801CD000 D_801CD000__vsPanelInit
+#define D_801CD064 D_801CD064__vsPanelInit
+#define D_801CFD80 D_801CFD80__vsPanelInit
+#define D_801CFD88 D_801CFD88__vsPanelInit
+#define D_801CFD98 D_801CFD98__vsPanelInit
+#define D_801CFDA4 D_801CFDA4__vsPanelInit
+#define joySetRepeat joySetRepeat__vsPanelInit
+#define gobjSetMidProc gobjSetMidProc__vsPanelInit
+#define dobjCreateChild dobjCreateChild__vsPanelInit
+#define func_8012D918 func_8012D918__vsPanelInit
+#define func_801C5DAC func_801C5DAC__vsPanelInit
+#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
+#define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
+#define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
+#define func_801C659C_Ret func_801C659C_Ret__vsPanelInit
+#define func_801C659C_Struct16 func_801C659C_Struct16__vsPanelInit
+#define vsPanelTurnIn vsPanelTurnIn__vsPanelInit
 #undef D_80164F40
 #undef D_801CCD78
 #undef D_801CCE00
@@ -1442,13 +1442,13 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
 #undef func_8012D918
 #undef func_801C5DAC
 #undef func_801C5F04_StructNode
-#undef func_801C63CC
+#undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
 #undef func_801C659C_Ret
 #undef func_801C659C_Struct16
-#undef func_801C7C64
-#define func_801C63CC func_801C63CC__decl
+#undef vsPanelTurnIn
+#define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
 
 
 extern u8 battleModeGetLevel();
@@ -1456,7 +1456,7 @@ extern f32 D_801CCF68[][3];
 extern const u8 D_801CF300[];
 
 
-void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1) {
+void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1) {
     s32 var_s0;
     func_801C659C_Obj30 *temp_v0;
     s16 val;
@@ -1469,62 +1469,62 @@ void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1) {
     if (val < -0x1000) {
         temp_v0->unk10 = 0x1000;
         D_8001B204(var_s0 = arg0->unk90, (s16)((s16)D_801CCF68[var_s0][0] + 0x3E8), 0x82, D_801CF300, battleModeGetLevel(arg0->unk90, D_801CFD80));
-        D_800058DC(arg0, func_801C7D5C);
+        D_800058DC(arg0, vsPanelMain);
         var_s0 = arg0->unk90;
     }
-    func_801C63CC(var_s0 & 0xFF);
+    vsPanelSetAlphaFromTurn(var_s0 & 0xFF);
 }
 
-#define D_800692B0 D_800692B0__func_801C7D5C
-#define D_801CD0D0 D_801CD0D0__func_801C7D5C
-#define D_801CF30C D_801CF30C__func_801C7D5C
-#define D_801CF314 D_801CF314__func_801C7D5C
-#define func_801C813C func_801C813C__func_801C7D5C
-#define func_801C813C_Struct func_801C813C_Struct__func_801C7D5C
-#define func_801C81C8 func_801C81C8__func_801C7D5C
-#define func_801C81C8_Struct func_801C81C8_Struct__func_801C7D5C
-typedef struct func_801C813C_Struct {
+#define D_800692B0 D_800692B0__vsPanelMain
+#define D_801CD0D0 D_801CD0D0__vsPanelMain
+#define D_801CF30C D_801CF30C__vsPanelMain
+#define D_801CF314 D_801CF314__vsPanelMain
+#define vsPanelConfirmed vsPanelConfirmed__vsPanelMain
+#define vsPanelConfirmed_Struct vsPanelConfirmed_Struct__vsPanelMain
+#define vsSelectLeave vsSelectLeave__vsPanelMain
+#define vsSelectLeave_Struct vsSelectLeave_Struct__vsPanelMain
+typedef struct vsPanelConfirmed_Struct {
     u8 pad0[0x90];
     u8 unk90;
-} func_801C813C_Struct;
-extern void func_801C813C(func_801C813C_Struct *arg0, s32 arg1);
-typedef struct func_801C81C8_Struct {
+} vsPanelConfirmed_Struct;
+extern void vsPanelConfirmed(vsPanelConfirmed_Struct *arg0, s32 arg1);
+typedef struct vsSelectLeave_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_801C81C8_Struct;
-extern void func_801C81C8(func_801C81C8_Struct *arg0, s32 arg1);
+} vsSelectLeave_Struct;
+extern void vsSelectLeave(vsSelectLeave_Struct *arg0, s32 arg1);
 
 extern u8 D_800692B0[];
 extern u8 D_801CD0D0;
 extern const u8 D_801CF30C[];
 extern const u8 D_801CF314[];
 
-typedef struct func_801C7D5C_Struct {
+typedef struct vsPanelMain_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x52];
     u8 unk90;
-} func_801C7D5C_Struct;
-typedef struct func_801C7D5C_StructInput {
+} vsPanelMain_Struct;
+typedef struct vsPanelMain_StructInput {
     u8 pad0[0x1C8];
     u16 unk1C8;
     u8 pad1CA[6];
     u16 unk1D0;
-} func_801C7D5C_StructInput;
+} vsPanelMain_StructInput;
 
-void func_801C7D5C(func_801C7D5C_Struct *arg0, s32 arg1) {
+void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
     u16 buttons;
     u16 pressed;
     u8 color;
     u8 changed;
     s32 confirm;
     u8 index;
-    func_801C7D5C_StructInput *input;
+    vsPanelMain_StructInput *input;
 extern void func_8001B204();
 extern void gobjSetMidProc();
 
     index = arg0->unk90;
-    input = (func_801C7D5C_StructInput *) (D_800692B0 + (index << 5) + 0x20000);
+    input = (vsPanelMain_StructInput *) (D_800692B0 + (index << 5) + 0x20000);
     buttons = input->unk1D0;
     color = 0xFF;
     pressed = input->unk1C8;
@@ -1542,7 +1542,7 @@ extern void gobjSetMidProc();
                 D_801CFDA6[index]++;
             } else if ((buttons & 0x200) && (D_801CFDA6[index] == 4)) {
                 D_801CFDA6[index]--;
-            } else if (confirm && (D_801CFDA6[index] == 3) && (func_801C5AD4(index) == 0)) {
+            } else if (confirm && (D_801CFDA6[index] == 3) && (vsSelectTakenByOther(index) == 0)) {
                 func_801C5D64(arg0, 1);
                 D_801CFDB8[arg0->unk90] = 1;
                 D_801CD0D0 = arg0->unk90;
@@ -1574,7 +1574,7 @@ extern void gobjSetMidProc();
         func_801C5DAC((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
             func_80020744(0x104);
-            gobjSetMidProc(arg0, func_801C813C);
+            gobjSetMidProc(arg0, vsPanelConfirmed);
             return;
         }
         func_80020744(0x300);
@@ -1585,46 +1585,46 @@ extern void gobjSetMidProc();
         func_80020744(0x104);
         arg0->unk3C = 0x14;
         sndPlay(7);
-        gobjSetMidProc(arg0, func_801C81C8);
+        gobjSetMidProc(arg0, vsSelectLeave);
     }
 }
 #undef D_800692B0
 #undef D_801CD0D0
 #undef D_801CF30C
 #undef D_801CF314
-#undef func_801C813C
-#undef func_801C813C_Struct
-#undef func_801C81C8
-#undef func_801C81C8_Struct
+#undef vsPanelConfirmed
+#undef vsPanelConfirmed_Struct
+#undef vsSelectLeave
+#undef vsSelectLeave_Struct
 
 
-typedef struct func_801C813C_Struct {
+typedef struct vsPanelConfirmed_Struct {
     u8 pad0[0x90];
     u8 unk90;
-} func_801C813C_Struct;
+} vsPanelConfirmed_Struct;
 
 
-void func_801C813C(func_801C813C_Struct *arg0, s32 arg1) {
+void vsPanelConfirmed(vsPanelConfirmed_Struct *arg0, s32 arg1) {
     extern void gobjSetMidProc();
     u16 flags;
 
     flags = *(u16 *)(D_80089474 + 4 + (arg0->unk90 << 5));
-    if ((flags & 0x4000) && (func_801C5B38() == 0)) {
+    if ((flags & 0x4000) && (vsSelectBothConfirmed() == 0)) {
         D_801CFDB8[arg0->unk90] = 0;
         func_801C5D64(arg0, 0);
         func_801C5F04(arg0);
-        gobjSetMidProc(arg0, &func_801C7D5C);
+        gobjSetMidProc(arg0, &vsPanelMain);
     }
 }
 
 
-typedef struct func_801C81C8_Struct {
+typedef struct vsSelectLeave_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_801C81C8_Struct;
+} vsSelectLeave_Struct;
 
 
-void func_801C81C8(func_801C81C8_Struct *arg0, s32 arg1) {
+void vsSelectLeave(vsSelectLeave_Struct *arg0, s32 arg1) {
     u16 temp_v0;
 
     temp_v0 = arg0->unk3C;
@@ -1635,39 +1635,39 @@ void func_801C81C8(func_801C81C8_Struct *arg0, s32 arg1) {
     }
 }
 
-#define func_801C8328 func_801C8328__func_801C8220
+#define func_801C8328 func_801C8328__vsModelCreate
 
-typedef struct func_801C8220_Struct {
+typedef struct vsModelCreate_Struct {
     u8 pad[0x90];
     u8 unk90;
-} func_801C8220_Struct;
-typedef struct func_801C8220_StructCopy {
+} vsModelCreate_Struct;
+typedef struct vsModelCreate_StructCopy {
     u16 data[57];
-} func_801C8220_StructCopy;
+} vsModelCreate_StructCopy;
 
-extern func_801C8220_StructCopy D_801CD1A0;
+extern vsModelCreate_StructCopy D_801CD1A0;
 extern void func_801C8328();
 
 #undef func_801C8328
-#define D_801CD1A0 D_801CD1A0__func_801C8220_855df33f
-#define func_801C8220_Struct func_801C8220_Struct__func_801C8220_855df33f
-#define func_801C8220_StructCopy func_801C8220_StructCopy__func_801C8220_855df33f
-#define func_801C8328 func_801C8328__func_801C8220_855df33f
+#define D_801CD1A0 D_801CD1A0__vsModelCreate_855df33f
+#define vsModelCreate_Struct vsModelCreate_Struct__vsModelCreate_855df33f
+#define vsModelCreate_StructCopy vsModelCreate_StructCopy__vsModelCreate_855df33f
+#define func_801C8328 func_801C8328__vsModelCreate_855df33f
 
 
-typedef struct func_801C8220_Struct {
+typedef struct vsModelCreate_Struct {
     u8 pad[0x90];
     u8 unk90;
-} func_801C8220_Struct;
-typedef struct func_801C8220_StructCopy {
+} vsModelCreate_Struct;
+typedef struct vsModelCreate_StructCopy {
     u16 data[57];
-} func_801C8220_StructCopy;
-extern func_801C8220_StructCopy D_801CD1A0;
+} vsModelCreate_StructCopy;
+extern vsModelCreate_StructCopy D_801CD1A0;
 extern void func_801C8328();
 
-void func_801C8220(func_801C8220_Struct *arg0, s32 arg1)
+void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
 {
-    func_801C8220_StructCopy copy = D_801CD1A0;
+    vsModelCreate_StructCopy copy = D_801CD1A0;
     s32 ok;
     u16 saved;
 
@@ -1678,13 +1678,13 @@ void func_801C8220(func_801C8220_Struct *arg0, s32 arg1)
     }
 }
 #undef D_801CD1A0
-#undef func_801C8220_Struct
-#undef func_801C8220_StructCopy
+#undef vsModelCreate_Struct
+#undef vsModelCreate_StructCopy
 #undef func_801C8328
-#define func_801C8328 func_801C8328__func_801C8220
+#define func_801C8328 func_801C8328__vsModelCreate
 #undef func_801C8328
 
-#define func_801C5AD4 func_801C5AD4__func_801C8328
+#define vsSelectTakenByOther vsSelectTakenByOther__func_801C8328
 
 typedef struct func_801C8328_Inner {
     u8 pad0[4];
@@ -1718,7 +1718,7 @@ typedef struct func_801C8328_Struct {
     s16 unk9A;
 } func_801C8328_Struct;
 
-extern s32 func_801C5AD4(u8);
+extern s32 vsSelectTakenByOther(u8);
 
 void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     func_801C8328_Src *sp2C;
@@ -1737,7 +1737,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     if (arg0->unk90 == 0) {
         arg0->unk24->unk2C->unk12 = 0;
     }
-    if (func_801C5AD4(arg0->unk90) != 0) {
+    if (vsSelectTakenByOther(arg0->unk90) != 0) {
         gobjOverrideDobjDls(arg0, (s32)D_801CCC40 | 0x40000000);
         gobjSetDobjsRGBA(arg0, 0, 0, 0, 0);
     } else {
@@ -1762,27 +1762,27 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
         extern void gobjSetMidProc();
-        gobjSetMidProc(arg0, func_801C8568);
+        gobjSetMidProc(arg0, vsModelMain);
     }
 }
-#undef func_801C5AD4
+#undef vsSelectTakenByOther
 
-#undef func_801C8568
-#define D_801BBC2C D_801BBC2C__func_801C8568
-#define D_801CD114 D_801CD114__func_801C8568
-#define D_801CD128 D_801CD128__func_801C8568
-#define D_801CF340 D_801CF340__func_801C8568
-#define D_801CF348 D_801CF348__func_801C8568
-#define gobjSetMidProc gobjSetMidProc__func_801C8568
-#define func_8001B204 func_8001B204__func_801C8568
-#define func_80127014 func_80127014__func_801C8568
-#define func_8012C4D0 func_8012C4D0__func_801C8568
-#define battleModeGetCreatureName battleModeGetCreatureName__func_801C8568
-#define func_801C5AB0 func_801C5AB0__func_801C8568
-#define func_801C5AD4 func_801C5AD4__func_801C8568
-#define func_801C5B38 func_801C5B38__func_801C8568
-#define func_801C659C_Arg20 func_801C659C_Arg20__func_801C8568
-#define func_801C659C_Ret func_801C659C_Ret__func_801C8568
+#undef vsModelMain
+#define D_801BBC2C D_801BBC2C__vsModelMain
+#define D_801CD114 D_801CD114__vsModelMain
+#define D_801CD128 D_801CD128__vsModelMain
+#define D_801CF340 D_801CF340__vsModelMain
+#define D_801CF348 D_801CF348__vsModelMain
+#define gobjSetMidProc gobjSetMidProc__vsModelMain
+#define func_8001B204 func_8001B204__vsModelMain
+#define func_80127014 func_80127014__vsModelMain
+#define func_8012C4D0 func_8012C4D0__vsModelMain
+#define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
+#define func_801C5AB0 func_801C5AB0__vsModelMain
+#define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
+#define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
+#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
+#define func_801C659C_Ret func_801C659C_Ret__vsModelMain
 typedef struct func_801C659C_Arg20 {
     s32 unk0;
     s32 unk4;
@@ -1797,8 +1797,8 @@ typedef struct func_801C659C_Ret {
 } func_801C659C_Ret;
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 s32 func_801C5AB0(void);
-s32 func_801C5AD4(u8 arg0);
-s32 func_801C5B38(void);
+s32 vsSelectTakenByOther(u8 arg0);
+s32 vsSelectBothConfirmed(void);
 
 
 extern const u8 D_801CF340[];
@@ -1810,7 +1810,7 @@ extern s32 battleModeGetCreatureName(u16);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void gobjSetMidProc(void *, void *);
 
-typedef struct func_801C8568_Obj {
+typedef struct vsModelMain_Obj {
     u8 pad0[8];
     void *unk8;
     u8 pad0C[0x18];
@@ -1825,10 +1825,10 @@ typedef struct func_801C8568_Obj {
     s16 unk94;
     s16 unk96;
     s16 unk98;
-} func_801C8568_Obj;
+} vsModelMain_Obj;
 
-typedef struct func_801C8568_I { u8 pad[0x4B]; u8 unk4B; } func_801C8568_I;
-typedef struct func_801C8568_M { u8 pad[0x2C]; func_801C8568_I *unk2C; } func_801C8568_M;
+typedef struct vsModelMain_I { u8 pad[0x4B]; u8 unk4B; } vsModelMain_I;
+typedef struct vsModelMain_M { u8 pad[0x2C]; vsModelMain_I *unk2C; } vsModelMain_M;
 
 #undef D_801BBC2C
 #undef D_801CD114
@@ -1841,28 +1841,28 @@ typedef struct func_801C8568_M { u8 pad[0x2C]; func_801C8568_I *unk2C; } func_80
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
 #undef func_801C5AB0
-#undef func_801C5AD4
-#undef func_801C5B38
+#undef vsSelectTakenByOther
+#undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
 #undef func_801C659C_Ret
-#define D_801BBC2C D_801BBC2C__func_801C8568_09cca872
-#define D_801CD114 D_801CD114__func_801C8568_09cca872
-#define D_801CD128 D_801CD128__func_801C8568_09cca872
-#define D_801CF340 D_801CF340__func_801C8568_09cca872
-#define D_801CF348 D_801CF348__func_801C8568_09cca872
-#define gobjSetMidProc gobjSetMidProc__func_801C8568_09cca872
-#define func_8001B204 func_8001B204__func_801C8568_09cca872
-#define func_80127014 func_80127014__func_801C8568_09cca872
-#define func_8012C4D0 func_8012C4D0__func_801C8568_09cca872
-#define battleModeGetCreatureName battleModeGetCreatureName__func_801C8568_09cca872
-#define func_801C5AB0 func_801C5AB0__func_801C8568_09cca872
-#define func_801C5AD4 func_801C5AD4__func_801C8568_09cca872
-#define func_801C5B38 func_801C5B38__func_801C8568_09cca872
-#define func_801C659C_Arg20 func_801C659C_Arg20__func_801C8568_09cca872
-#define func_801C659C_Ret func_801C659C_Ret__func_801C8568_09cca872
-#define func_801C8568_I func_801C8568_I__func_801C8568_09cca872
-#define func_801C8568_M func_801C8568_M__func_801C8568_09cca872
-#define func_801C8568_Obj func_801C8568_Obj__func_801C8568_09cca872
+#define D_801BBC2C D_801BBC2C__vsModelMain_09cca872
+#define D_801CD114 D_801CD114__vsModelMain_09cca872
+#define D_801CD128 D_801CD128__vsModelMain_09cca872
+#define D_801CF340 D_801CF340__vsModelMain_09cca872
+#define D_801CF348 D_801CF348__vsModelMain_09cca872
+#define gobjSetMidProc gobjSetMidProc__vsModelMain_09cca872
+#define func_8001B204 func_8001B204__vsModelMain_09cca872
+#define func_80127014 func_80127014__vsModelMain_09cca872
+#define func_8012C4D0 func_8012C4D0__vsModelMain_09cca872
+#define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain_09cca872
+#define func_801C5AB0 func_801C5AB0__vsModelMain_09cca872
+#define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain_09cca872
+#define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain_09cca872
+#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain_09cca872
+#define func_801C659C_Ret func_801C659C_Ret__vsModelMain_09cca872
+#define vsModelMain_I vsModelMain_I__vsModelMain_09cca872
+#define vsModelMain_M vsModelMain_M__vsModelMain_09cca872
+#define vsModelMain_Obj vsModelMain_Obj__vsModelMain_09cca872
 typedef struct func_801C659C_Arg20 {
     s32 unk0;
     s32 unk4;
@@ -1878,8 +1878,8 @@ typedef struct func_801C659C_Ret {
 } func_801C659C_Ret;
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 s32 func_801C5AB0(void);
-s32 func_801C5AD4(u8 arg0);
-s32 func_801C5B38(void);
+s32 vsSelectTakenByOther(u8 arg0);
+s32 vsSelectBothConfirmed(void);
 
 extern const u8 D_801CF340[];
 extern const u8 D_801CF348[];
@@ -1889,7 +1889,7 @@ extern u8 func_80127014[];
 extern s32 battleModeGetCreatureName(u16);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
-typedef struct func_801C8568_Obj {
+typedef struct vsModelMain_Obj {
     u8 pad0[8];
     void *unk8;
     u8 pad0C[0x18];
@@ -1904,14 +1904,14 @@ typedef struct func_801C8568_Obj {
     s16 unk94;
     s16 unk96;
     s16 unk98;
-} func_801C8568_Obj;
+} vsModelMain_Obj;
 
-typedef struct func_801C8568_Loc { u8 pad[0xD]; u8 sp45; u16 sp46; } func_801C8568_Loc;
-typedef struct func_801C8568_I { u8 pad[0x4B]; u8 unk4B; } func_801C8568_I;
-typedef struct func_801C8568_M { u8 pad[0x2C]; func_801C8568_I *unk2C; } func_801C8568_M;
+typedef struct vsModelMain_Loc { u8 pad[0xD]; u8 sp45; u16 sp46; } vsModelMain_Loc;
+typedef struct vsModelMain_I { u8 pad[0x4B]; u8 unk4B; } vsModelMain_I;
+typedef struct vsModelMain_M { u8 pad[0x2C]; vsModelMain_I *unk2C; } vsModelMain_M;
 
-void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
-    func_801C8568_Loc L;
+void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
+    vsModelMain_Loc L;
     s16 v;
     s16 w;
     s32 t;
@@ -1921,7 +1921,7 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
 
     L.sp46 = *(u16 *)(D_80089474 + arg0->unk90 * 32 + 0xC);
     L.sp45 = 0;
-    if (func_801C5B38() == 0) {
+    if (vsSelectBothConfirmed() == 0) {
         t = battleModeGetCreatureName(D_801CFDAC[arg0->unk90]);
         if (D_801CFDA6[arg0->unk90] == 1) {
             func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF340, 0xDD, t);
@@ -1963,7 +1963,7 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
         gobjSetMidProc(arg0, func_80127014);
         return;
     }
-    if (func_801C5AD4(arg0->unk90) != 0) {
+    if (vsSelectTakenByOther(arg0->unk90) != 0) {
         v = (*arg1)->unk2C->unk4B;
         if (v == 0xFF) {
             gobjOverrideDobjDls(arg0, (s32)D_801CCC40 | 0x40000000);
@@ -1979,11 +1979,11 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
         if (arg0->unk3C++ % 10 == 0) {
             q = gobjCreateChild((s32)arg0, D_801CD128);
             if (q != NULL) {
-                ((func_801C8568_Obj *)q)->unk94 = arg0->unk94;
-                ((func_801C8568_Obj *)q)->unk96 = arg0->unk96;
-                ((func_801C8568_Obj *)q)->unk98 = arg0->unk98;
-                ((func_801C8568_Obj *)q)->unk90 = arg0->unk90;
-                ((func_801C8568_Obj *)q)->unk5C = arg0->unk5C;
+                ((vsModelMain_Obj *)q)->unk94 = arg0->unk94;
+                ((vsModelMain_Obj *)q)->unk96 = arg0->unk96;
+                ((vsModelMain_Obj *)q)->unk98 = arg0->unk98;
+                ((vsModelMain_Obj *)q)->unk90 = arg0->unk90;
+                ((vsModelMain_Obj *)q)->unk5C = arg0->unk5C;
             }
         }
     } else {
@@ -2010,28 +2010,28 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
 #undef func_801C5AB0
-#undef func_801C5AD4
-#undef func_801C5B38
+#undef vsSelectTakenByOther
+#undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
 #undef func_801C659C_Ret
-#undef func_801C8568_I
-#undef func_801C8568_M
-#undef func_801C8568_Obj
-#define D_801BBC2C D_801BBC2C__func_801C8568
-#define D_801CD114 D_801CD114__func_801C8568
-#define D_801CD128 D_801CD128__func_801C8568
-#define D_801CF340 D_801CF340__func_801C8568
-#define D_801CF348 D_801CF348__func_801C8568
-#define gobjSetMidProc gobjSetMidProc__func_801C8568
-#define func_8001B204 func_8001B204__func_801C8568
-#define func_80127014 func_80127014__func_801C8568
-#define func_8012C4D0 func_8012C4D0__func_801C8568
-#define battleModeGetCreatureName battleModeGetCreatureName__func_801C8568
-#define func_801C5AB0 func_801C5AB0__func_801C8568
-#define func_801C5AD4 func_801C5AD4__func_801C8568
-#define func_801C5B38 func_801C5B38__func_801C8568
-#define func_801C659C_Arg20 func_801C659C_Arg20__func_801C8568
-#define func_801C659C_Ret func_801C659C_Ret__func_801C8568
+#undef vsModelMain_I
+#undef vsModelMain_M
+#undef vsModelMain_Obj
+#define D_801BBC2C D_801BBC2C__vsModelMain
+#define D_801CD114 D_801CD114__vsModelMain
+#define D_801CD128 D_801CD128__vsModelMain
+#define D_801CF340 D_801CF340__vsModelMain
+#define D_801CF348 D_801CF348__vsModelMain
+#define gobjSetMidProc gobjSetMidProc__vsModelMain
+#define func_8001B204 func_8001B204__vsModelMain
+#define func_80127014 func_80127014__vsModelMain
+#define func_8012C4D0 func_8012C4D0__vsModelMain
+#define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
+#define func_801C5AB0 func_801C5AB0__vsModelMain
+#define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
+#define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
+#define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
+#define func_801C659C_Ret func_801C659C_Ret__vsModelMain
 #undef D_801BBC2C
 #undef D_801CD114
 #undef D_801CD128
@@ -2043,11 +2043,11 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
 #undef func_801C5AB0
-#undef func_801C5AD4
-#undef func_801C5B38
+#undef vsSelectTakenByOther
+#undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
 #undef func_801C659C_Ret
-#define func_801C8568 func_801C8568__decl
+#define vsModelMain vsModelMain__decl
 
 #undef func_801C9328
 #define D_8017B7F8 D_8017B7F8__func_801C896C
@@ -2448,7 +2448,7 @@ void func_801C9234(void *arg0, s32 arg1) {
 #define D_801CD0A0 D_801CD0A0__func_801C9328
 #define D_801CF3D8 D_801CF3D8__func_801C9328
 #define plVecDist plVecDist__func_801C9328
-#define func_801C5C70_Struct func_801C5C70_Struct__func_801C9328
+#define vsVecAddScaled_Struct vsVecAddScaled_Struct__func_801C9328
 #define func_801C9234_Struct func_801C9234_Struct__func_801C9328
 #define func_801C9678 func_801C9678__func_801C9328
 #define func_801C9678_Pair func_801C9678_Pair__func_801C9328
@@ -2459,11 +2459,11 @@ typedef struct func_801C9678_Pair {
     u8 *unk4;
 } func_801C9678_Pair;
 extern func_801C9678_Pair D_801CD0A0[];
-typedef struct func_801C5C70_Struct {
+typedef struct vsVecAddScaled_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_801C5C70_Struct;
+} vsVecAddScaled_Struct;
 typedef struct func_801C9234_Struct {
     f32 unk0;
     f32 unk4;
@@ -2505,7 +2505,7 @@ extern void gobjSetMidProc();
 
     s0 = D_801CD0A0[arg0->unk90].unk0;
     s1 = D_801CD0A0[arg0->unk90].unk4;
-    func_801C5C70(&D_801CFD10[arg0->unk90], (func_801C5C70_Struct *)&D_801CFD40[arg0->unk90], (f32)(u32)arg0->unk91);
+    vsVecAddScaled(&D_801CFD10[arg0->unk90], (vsVecAddScaled_Struct *)&D_801CFD40[arg0->unk90], (f32)(u32)arg0->unk91);
     func_801C5CC8(D_801CD094, &D_801CFD10[arg0->unk90].unk0, s0);
     ((s8 *)s1)[8] = -((s8 *)s0)[8];
     ((s8 *)s1)[9] = ((s8 *)s0)[9];
@@ -2524,7 +2524,7 @@ extern void gobjSetMidProc();
 #undef D_801CD0A0
 #undef D_801CF3D8
 #undef plVecDist
-#undef func_801C5C70_Struct
+#undef vsVecAddScaled_Struct
 #undef func_801C9234_Struct
 #undef func_801C9678
 #undef func_801C9678_Pair
@@ -2671,7 +2671,7 @@ const u8 D_801CF348[0x54] =
 
 
 
-/* hh-owned-pool func_801C6D94 801CF39C 801CF3A0 */
+/* hh-owned-pool vsStageSelectInit 801CF39C 801CF3A0 */
 /* hh-owned-pool func_801C896C 801CF3B0 801CF3B8 */
 /* hh-owned-pool func_801C8B20 801CF3B8 801CF3C0 */
 /* hh-owned-pool func_801C8E20 801CF3C0 801CF3D4 */

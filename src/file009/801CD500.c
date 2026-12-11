@@ -19,7 +19,7 @@ u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2) {
 #define func_801CD500 func_801CD500__decl
 u8 func_801CD500(u8, u8, f32);
 
-typedef struct func_801CD5E0_StructIn {
+typedef struct efLerpColor_StructIn {
     u8 pad0[0x78];
     u8 unk78;
     u8 unk79;
@@ -29,18 +29,18 @@ typedef struct func_801CD5E0_StructIn {
     u8 unk7D;
     u8 unk7E;
     u8 unk7F;
-} func_801CD5E0_StructIn;
+} efLerpColor_StructIn;
 
-typedef struct func_801CD5E0_StructOut {
+typedef struct efLerpColor_StructOut {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801CD5E0_StructOut;
+} efLerpColor_StructOut;
 
 
-void func_801CD5E0(func_801CD5E0_StructIn *arg0, func_801CD5E0_StructOut *arg1, f32 arg2) {
+void efLerpColor(efLerpColor_StructIn *arg0, efLerpColor_StructOut *arg1, f32 arg2) {
     arg1->unk48 = func_801CD500(arg0->unk78, arg0->unk7C, arg2);
     arg1->unk49 = func_801CD500(arg0->unk79, arg0->unk7D, arg2);
     arg1->unk4A = func_801CD500(arg0->unk7A, arg0->unk7E, arg2);
@@ -48,95 +48,95 @@ void func_801CD5E0(func_801CD5E0_StructIn *arg0, func_801CD5E0_StructOut *arg1, 
 }
 
 
-typedef struct func_801CD668_StructIn {
+typedef struct efLerpColorAll_StructIn {
     u8 pad0[0x78];
     u8 unk78, unk79, unk7A, unk7B;
     u8 unk7C, unk7D, unk7E, unk7F;
     u8 pad80[0x14];
     u8 unk94;
-} func_801CD668_StructIn;
+} efLerpColorAll_StructIn;
 
-typedef struct func_801CD668_StructOut {
+typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
-} func_801CD668_StructOut;
+} efLerpColorAll_StructOut;
 
-typedef struct func_801CD668_StructEntry {
+typedef struct efLerpColorAll_StructEntry {
     u8 pad0[0x30];
-    func_801CD668_StructOut *unk30;
-} func_801CD668_StructEntry;
+    efLerpColorAll_StructOut *unk30;
+} efLerpColorAll_StructEntry;
 
-#define func_801CD668_StructEntry func_801CD668_StructEntry__func_801CD668
-#define func_801CD668_StructIn func_801CD668_StructIn__func_801CD668
-#define func_801CD668_StructOut func_801CD668_StructOut__func_801CD668
+#define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColorAll
+#define efLerpColorAll_StructIn efLerpColorAll_StructIn__efLerpColorAll
+#define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColorAll
 
-typedef struct func_801CD668_StructIn {
+typedef struct efLerpColorAll_StructIn {
     u8 pad0[0x78];
     u8 unk78, unk79, unk7A, unk7B;
     u8 unk7C, unk7D, unk7E, unk7F;
     u8 pad80[0x14];
     u8 unk94;
-} func_801CD668_StructIn;
+} efLerpColorAll_StructIn;
 
-typedef struct func_801CD668_StructOut {
+typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
-} func_801CD668_StructOut;
+} efLerpColorAll_StructOut;
 
-typedef struct func_801CD668_StructEntry {
+typedef struct efLerpColorAll_StructEntry {
     u8 pad0[0x30];
-    func_801CD668_StructOut *unk30;
-} func_801CD668_StructEntry;
+    efLerpColorAll_StructOut *unk30;
+} efLerpColorAll_StructEntry;
 
 #undef func_801CD500
-#undef func_801CD668_StructEntry
-#undef func_801CD668_StructIn
-#undef func_801CD668_StructOut
-#define func_801CD500 func_801CD500__func_801CD668_51ef1e07
-#define func_801CD668_StructEntry func_801CD668_StructEntry__func_801CD668_51ef1e07
-#define func_801CD668_StructIn func_801CD668_StructIn__func_801CD668_51ef1e07
-#define func_801CD668_StructOut func_801CD668_StructOut__func_801CD668_51ef1e07
+#undef efLerpColorAll_StructEntry
+#undef efLerpColorAll_StructIn
+#undef efLerpColorAll_StructOut
+#define func_801CD500 func_801CD500__efLerpColorAll_51ef1e07
+#define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColorAll_51ef1e07
+#define efLerpColorAll_StructIn efLerpColorAll_StructIn__efLerpColorAll_51ef1e07
+#define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColorAll_51ef1e07
 u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
 
 
-typedef struct func_801CD668_StructIn {
+typedef struct efLerpColorAll_StructIn {
     u8 pad0[0x78];
     u8 unk78, unk79, unk7A, unk7B;
     u8 unk7C, unk7D, unk7E, unk7F;
     u8 pad80[0x14];
     u8 unk94;
-} func_801CD668_StructIn;
+} efLerpColorAll_StructIn;
 
-typedef struct func_801CD668_StructOut {
+typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
-} func_801CD668_StructOut;
+} efLerpColorAll_StructOut;
 
-typedef struct func_801CD668_StructEntry {
+typedef struct efLerpColorAll_StructEntry {
     u8 pad0[0x30];
-    func_801CD668_StructOut *unk30;
-} func_801CD668_StructEntry;
+    efLerpColorAll_StructOut *unk30;
+} efLerpColorAll_StructEntry;
 
-typedef struct func_801CD668_StructIterator {
+typedef struct efLerpColorAll_StructIterator {
     u8 alpha;
     u8 blue;
     u8 green;
     u8 red;
     s32 index;
-    func_801CD668_StructEntry **entry;
-} func_801CD668_StructIterator;
+    efLerpColorAll_StructEntry **entry;
+} efLerpColorAll_StructIterator;
 
-void func_801CD668(void *input, void **entries, f32 arg2) {
-    func_801CD668_StructIterator iter;
-    func_801CD668_StructOut *temp_v1;
+void efLerpColorAll(void *input, void **entries, f32 arg2) {
+    efLerpColorAll_StructIterator iter;
+    efLerpColorAll_StructOut *temp_v1;
 
-    iter.red = func_801CD500(((func_801CD668_StructIn *)input)->unk78, ((func_801CD668_StructIn *)input)->unk7C, arg2);
-    iter.green = func_801CD500(((func_801CD668_StructIn *)input)->unk79, ((func_801CD668_StructIn *)input)->unk7D, arg2);
-    iter.blue = func_801CD500(((func_801CD668_StructIn *)input)->unk7A, ((func_801CD668_StructIn *)input)->unk7E, arg2);
-    iter.alpha = func_801CD500(((func_801CD668_StructIn *)input)->unk7B, ((func_801CD668_StructIn *)input)->unk7F, arg2);
+    iter.red = func_801CD500(((efLerpColorAll_StructIn *)input)->unk78, ((efLerpColorAll_StructIn *)input)->unk7C, arg2);
+    iter.green = func_801CD500(((efLerpColorAll_StructIn *)input)->unk79, ((efLerpColorAll_StructIn *)input)->unk7D, arg2);
+    iter.blue = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7A, ((efLerpColorAll_StructIn *)input)->unk7E, arg2);
+    iter.alpha = func_801CD500(((efLerpColorAll_StructIn *)input)->unk7B, ((efLerpColorAll_StructIn *)input)->unk7F, arg2);
     iter.index = 0;
-    if ((s32)((func_801CD668_StructIn *)input)->unk94 > 0) {
-        iter.entry = (func_801CD668_StructEntry **)entries;
+    if ((s32)((efLerpColorAll_StructIn *)input)->unk94 > 0) {
+        iter.entry = (efLerpColorAll_StructEntry **)entries;
         do {
             temp_v1 = (*iter.entry)->unk30;
             iter.index += 1;
@@ -145,23 +145,23 @@ void func_801CD668(void *input, void **entries, f32 arg2) {
             temp_v1->unk49 = iter.green;
             temp_v1->unk4A = iter.blue;
             temp_v1->unk4B = iter.alpha;
-        } while (iter.index < (s32)((func_801CD668_StructIn *)input)->unk94);
+        } while (iter.index < (s32)((efLerpColorAll_StructIn *)input)->unk94);
     }
 }
 #undef func_801CD500
-#undef func_801CD668_StructEntry
-#undef func_801CD668_StructIn
-#undef func_801CD668_StructOut
+#undef efLerpColorAll_StructEntry
+#undef efLerpColorAll_StructIn
+#undef efLerpColorAll_StructOut
 #define func_801CD500 func_801CD500__decl
-#define func_801CD668_StructEntry func_801CD668_StructEntry__func_801CD668
-#define func_801CD668_StructIn func_801CD668_StructIn__func_801CD668
-#define func_801CD668_StructOut func_801CD668_StructOut__func_801CD668
-#undef func_801CD668_StructEntry
-#undef func_801CD668_StructIn
-#undef func_801CD668_StructOut
+#define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColorAll
+#define efLerpColorAll_StructIn efLerpColorAll_StructIn__efLerpColorAll
+#define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColorAll
+#undef efLerpColorAll_StructEntry
+#undef efLerpColorAll_StructIn
+#undef efLerpColorAll_StructOut
 
 
-void func_801CD728(u8 *arg0, u8 *arg1, f32 arg2) {
+void efLerpColor2(u8 *arg0, u8 *arg1, f32 arg2) {
     arg1[0x4C] = func_801CD500(arg0[0x80], arg0[0x84], arg2);
     arg1[0x4D] = func_801CD500(arg0[0x81], arg0[0x85], arg2);
     arg1[0x4E] = func_801CD500(arg0[0x82], arg0[0x86], arg2);
@@ -169,33 +169,33 @@ void func_801CD728(u8 *arg0, u8 *arg1, f32 arg2) {
 }
 
 
-typedef struct func_801CD7B0_StructIn {
+typedef struct efLerpColor2All_StructIn {
     u8 pad0[0x80];
     u8 unk80, unk81, unk82, unk83;
     u8 unk84, unk85, unk86, unk87;
     u8 pad88[0xC];
     u8 unk94;
-} func_801CD7B0_StructIn;
+} efLerpColor2All_StructIn;
 
-typedef struct func_801CD7B0_StructOut {
+typedef struct efLerpColor2All_StructOut {
     u8 pad0[0x4C];
     u8 unk4C, unk4D, unk4E, unk4F;
-} func_801CD7B0_StructOut;
+} efLerpColor2All_StructOut;
 
-typedef struct func_801CD7B0_StructEntry {
+typedef struct efLerpColor2All_StructEntry {
     u8 pad0[0x30];
-    func_801CD7B0_StructOut *unk30;
-} func_801CD7B0_StructEntry;
+    efLerpColor2All_StructOut *unk30;
+} efLerpColor2All_StructEntry;
 
 #undef func_801CD500
-#define func_801CD500 func_801CD500__func_801CD7B0
-#define func_801CD668_StructEntry func_801CD668_StructEntry__func_801CD7B0
-#define func_801CD668_StructIterator func_801CD668_StructIterator__func_801CD7B0
-#define func_801CD668_StructOut func_801CD668_StructOut__func_801CD7B0
-#define func_801CD7B0_StructEntry func_801CD7B0_StructEntry__func_801CD7B0
-#define func_801CD7B0_StructIn func_801CD7B0_StructIn__func_801CD7B0
-#define func_801CD7B0_StructOut func_801CD7B0_StructOut__func_801CD7B0
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CD7B0
+#define func_801CD500 func_801CD500__efLerpColor2All
+#define efLerpColorAll_StructEntry efLerpColorAll_StructEntry__efLerpColor2All
+#define efLerpColorAll_StructIterator efLerpColorAll_StructIterator__efLerpColor2All
+#define efLerpColorAll_StructOut efLerpColorAll_StructOut__efLerpColor2All
+#define efLerpColor2All_StructEntry efLerpColor2All_StructEntry__efLerpColor2All
+#define efLerpColor2All_StructIn efLerpColor2All_StructIn__efLerpColor2All
+#define efLerpColor2All_StructOut efLerpColor2All_StructOut__efLerpColor2All
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efLerpColor2All
 typedef struct func_801CE1C8_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -222,64 +222,64 @@ typedef struct func_801CE1C8_StructB {
 } func_801CE1C8_StructB;
 #define in ((func_801CE1C8_StructB *)arg0)
 u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
-typedef struct func_801CD668_StructOut {
+typedef struct efLerpColorAll_StructOut {
     u8 pad0[0x48];
     u8 unk48, unk49, unk4A, unk4B;
-} func_801CD668_StructOut;
-typedef struct func_801CD668_StructEntry {
+} efLerpColorAll_StructOut;
+typedef struct efLerpColorAll_StructEntry {
     u8 pad0[0x30];
-    func_801CD668_StructOut *unk30;
-} func_801CD668_StructEntry;
-typedef struct func_801CD668_StructIterator {
+    efLerpColorAll_StructOut *unk30;
+} efLerpColorAll_StructEntry;
+typedef struct efLerpColorAll_StructIterator {
     u8 alpha;
     u8 blue;
     u8 green;
     u8 red;
     s32 index;
-    func_801CD668_StructEntry **entry;
-} func_801CD668_StructIterator;
+    efLerpColorAll_StructEntry **entry;
+} efLerpColorAll_StructIterator;
 
 
-typedef struct func_801CD7B0_StructIn {
+typedef struct efLerpColor2All_StructIn {
     u8 pad0[0x80];
     u8 unk80, unk81, unk82, unk83;
     u8 unk84, unk85, unk86, unk87;
     u8 pad88[0xC];
     u8 unk94;
-} func_801CD7B0_StructIn;
+} efLerpColor2All_StructIn;
 
-typedef struct func_801CD7B0_StructOut {
+typedef struct efLerpColor2All_StructOut {
     u8 pad0[0x4C];
     u8 unk4C, unk4D, unk4E, unk4F;
-} func_801CD7B0_StructOut;
+} efLerpColor2All_StructOut;
 
-typedef struct func_801CD7B0_StructEntry {
+typedef struct efLerpColor2All_StructEntry {
     u8 pad0[0x30];
-    func_801CD7B0_StructOut *unk30;
-} func_801CD7B0_StructEntry;
+    efLerpColor2All_StructOut *unk30;
+} efLerpColor2All_StructEntry;
 
-/* loop state, like func_801CD668_StructIterator in the sibling function */
-typedef struct func_801CD7B0_StructIterator {
+/* loop state, like efLerpColorAll_StructIterator in the sibling function */
+typedef struct efLerpColor2All_StructIterator {
     s32 index;
-} func_801CD7B0_StructIterator;
+} efLerpColor2All_StructIterator;
 
-#define IN ((func_801CD7B0_StructIn *) input)
+#define IN ((efLerpColor2All_StructIn *) input)
 
-void func_801CD7B0(void *input, void **entries, f32 arg2) {
-    func_801CD7B0_StructIterator it;
+void efLerpColor2All(void *input, void **entries, f32 arg2) {
+    efLerpColor2All_StructIterator it;
     s16 sp2A;
     s16 sp28;
     s16 sp26;
     s16 temp_v0;
-    func_801CD7B0_StructEntry **var_a0;
-    func_801CD7B0_StructOut *temp_v0_2;
+    efLerpColor2All_StructEntry **var_a0;
+    efLerpColor2All_StructOut *temp_v0_2;
 
     sp2A = func_801CD500(IN->unk80, IN->unk84, arg2);
     sp28 = func_801CD500(IN->unk81, IN->unk85, arg2);
     sp26 = func_801CD500(IN->unk82, IN->unk86, arg2);
     temp_v0 = func_801CD500(IN->unk83, IN->unk87, arg2);
     it.index = 0;
-    var_a0 = (func_801CD7B0_StructEntry **) entries;
+    var_a0 = (efLerpColor2All_StructEntry **) entries;
     if ((s32) IN->unk94 > 0) {
         do {
             temp_v0_2 = (*var_a0)->unk30;
@@ -295,17 +295,17 @@ void func_801CD7B0(void *input, void **entries, f32 arg2) {
 #undef in
 #undef IN
 #undef func_801CD500
-#undef func_801CD668_StructEntry
-#undef func_801CD668_StructIterator
-#undef func_801CD668_StructOut
-#undef func_801CD7B0_StructEntry
-#undef func_801CD7B0_StructIn
-#undef func_801CD7B0_StructOut
+#undef efLerpColorAll_StructEntry
+#undef efLerpColorAll_StructIterator
+#undef efLerpColorAll_StructOut
+#undef efLerpColor2All_StructEntry
+#undef efLerpColor2All_StructIn
+#undef efLerpColor2All_StructOut
 #undef func_801CE1C8_StructB
 #define func_801CD500 func_801CD500__decl
 
-#define func_801CD668 func_801CD668__func_801CD878
-#define func_801CD7B0 func_801CD7B0__func_801CD878
+#define efLerpColorAll efLerpColorAll__func_801CD878
+#define efLerpColor2All efLerpColor2All__func_801CD878
 
 typedef struct func_801CD878_Struct {
     u8 pad[0x90];
@@ -313,8 +313,8 @@ typedef struct func_801CD878_Struct {
     u16 unk92;
 } func_801CD878_Struct;
 
-extern void func_801CD668(void *, void **, f32);
-extern void func_801CD7B0(void *, void **, f32);
+extern void efLerpColorAll(void *, void **, f32);
+extern void efLerpColor2All(void *, void **, f32);
 
 void func_801CD878(void *arg0, void **arg1)
 {
@@ -322,14 +322,14 @@ void func_801CD878(void *arg0, void **arg1)
 
     ratio = (((func_801CD878_Struct *)arg0)->unk92 + 1.0) /
             (((func_801CD878_Struct *)arg0)->unk90 + 1.0);
-    func_801CD668(arg0, arg1, ratio);
-    func_801CD7B0(arg0, arg1, ratio);
+    efLerpColorAll(arg0, arg1, ratio);
+    efLerpColor2All(arg0, arg1, ratio);
 }
-#undef func_801CD668
-#undef func_801CD7B0
+#undef efLerpColorAll
+#undef efLerpColor2All
 
 
-void func_801CBC70(u8, u8, s32);
+void fxLightSetAmbient(u8, u8, s32);
 
 void func_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3) {
     u8 sp1F;
@@ -337,7 +337,7 @@ void func_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3) {
 
     sp1F = func_801CD500(0x80, arg0, arg3);
     sp1E = func_801CD500(0x80, arg1, arg3);
-    func_801CBC70(sp1F, sp1E, func_801CD500(0x80, arg2, arg3) & 0xFF);
+    fxLightSetAmbient(sp1F, sp1E, func_801CD500(0x80, arg2, arg3) & 0xFF);
 }
 
 
@@ -347,33 +347,33 @@ void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     D_801CD924(arg0, arg1, arg2, (f32)((f64)(f32)arg3 * 0.00390625));
 }
 
-#define D_8008DA88 D_8008DA88__func_801CDA0C
-#define gKindTable gKindTable__func_801CDA0C
-#define D_801E0DA0 D_801E0DA0__func_801CDA0C
-#define D_801E0E00 D_801E0E00__func_801CDA0C
-#define D_801E13AC D_801E13AC__func_801CDA0C
-#define D_801E4090 D_801E4090__func_801CDA0C
-#define D_801E4890 D_801E4890__func_801CDA0C
-#define dobjDestroy dobjDestroy__func_801CDA0C
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDA0C
-#define func_80146088 func_80146088__func_801CDA0C
-#define func_801CDCE4_StructPair func_801CDCE4_StructPair__func_801CDA0C
-#define func_801CDCE4_StructResource func_801CDCE4_StructResource__func_801CDA0C
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CDA0C
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801CDA0C
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801CDA0C
+#define D_8008DA88 D_8008DA88__efCreateDobjs
+#define gKindTable gKindTable__efCreateDobjs
+#define D_801E0DA0 D_801E0DA0__efCreateDobjs
+#define D_801E0E00 D_801E0E00__efCreateDobjs
+#define D_801E13AC D_801E13AC__efCreateDobjs
+#define D_801E4090 D_801E4090__efCreateDobjs
+#define D_801E4890 D_801E4890__efCreateDobjs
+#define dobjDestroy dobjDestroy__efCreateDobjs
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs
+#define func_80146088 func_80146088__efCreateDobjs
+#define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs
+#define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs
+#define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs
+#define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs
 extern u8 D_8008DA88[];
-typedef struct func_801CDCE4_StructResource {
+typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
-} func_801CDCE4_StructResource;
-extern func_801CDCE4_StructResource *gKindTable[];
+} efCreateDobjsType0_StructResource;
+extern efCreateDobjsType0_StructResource *gKindTable[];
 extern void dobjDestroy(void *);
 extern s32 gobjCollectDobjs(void *);
-typedef struct func_801CDCE4_StructPair {
+typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
-} func_801CDCE4_StructPair;
+} efCreateDobjsType0_StructPair;
 typedef struct func_801CE1C8_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -398,19 +398,19 @@ typedef struct func_801CE1C8_StructB {
     u8 unk96;
     u8 unk97;
 } func_801CE1C8_StructB;
-typedef struct func_801D35BC_StructPos {
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
 
 
-typedef struct func_801CDA0C_StructWork {
+typedef struct efCreateDobjs_StructWork {
     f32 x, y, z;
     s16 rx, ry, rz;
     u8 pad12[2];
@@ -422,25 +422,25 @@ typedef struct func_801CDA0C_StructWork {
     u8 pad22[14];
     f32 sx, sy, sz;
     u8 pad3C[4];
-} func_801CDA0C_StructWork;
-typedef struct func_801CDA0C_StructDesc {
+} efCreateDobjs_StructWork;
+typedef struct efCreateDobjs_StructDesc {
     s32 a, b;
     s16 flags;
     u8 padA[2];
-    func_801CDA0C_StructWork *work;
-} func_801CDA0C_StructDesc;
-typedef struct func_801CDA0C_StructOut {
+    efCreateDobjs_StructWork *work;
+} efCreateDobjs_StructDesc;
+typedef struct efCreateDobjs_StructOut {
     u8 pad0[0x30];
     s32 texture;
     u8 pad34[0x14];
     u8 color[8];
-} func_801CDA0C_StructOut;
+} efCreateDobjs_StructOut;
 extern u8 func_80146088(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
-extern func_801CDA0C_StructDesc D_801E13AC;
-extern func_801CDA0C_StructWork D_801E4090[];
-extern func_801CDA0C_StructDesc D_801E4890[];
+extern efCreateDobjs_StructDesc D_801E13AC;
+extern efCreateDobjs_StructWork D_801E4090[];
+extern efCreateDobjs_StructDesc D_801E4890[];
 
 #undef D_8008DA88
 #undef gKindTable
@@ -452,41 +452,41 @@ extern func_801CDA0C_StructDesc D_801E4890[];
 #undef dobjDestroy
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_801CDCE4_StructPair
-#undef func_801CDCE4_StructResource
+#undef efCreateDobjsType0_StructPair
+#undef efCreateDobjsType0_StructResource
 #undef func_801CE1C8_StructB
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#define D_8008DA88 D_8008DA88__func_801CDA0C_0b31485b
-#define gKindTable gKindTable__func_801CDA0C_0b31485b
-#define D_801E0DA0 D_801E0DA0__func_801CDA0C_0b31485b
-#define D_801E0E00 D_801E0E00__func_801CDA0C_0b31485b
-#define D_801E13AC D_801E13AC__func_801CDA0C_0b31485b
-#define D_801E4090 D_801E4090__func_801CDA0C_0b31485b
-#define D_801E4890 D_801E4890__func_801CDA0C_0b31485b
-#define dobjDestroy dobjDestroy__func_801CDA0C_0b31485b
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDA0C_0b31485b
-#define func_80146088 func_80146088__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructDesc func_801CDA0C_StructDesc__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructOut func_801CDA0C_StructOut__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructWork func_801CDA0C_StructWork__func_801CDA0C_0b31485b
-#define func_801CDCE4_StructPair func_801CDCE4_StructPair__func_801CDA0C_0b31485b
-#define func_801CDCE4_StructResource func_801CDCE4_StructResource__func_801CDA0C_0b31485b
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CDA0C_0b31485b
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801CDA0C_0b31485b
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801CDA0C_0b31485b
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#define D_8008DA88 D_8008DA88__efCreateDobjs_0b31485b
+#define gKindTable gKindTable__efCreateDobjs_0b31485b
+#define D_801E0DA0 D_801E0DA0__efCreateDobjs_0b31485b
+#define D_801E0E00 D_801E0E00__efCreateDobjs_0b31485b
+#define D_801E13AC D_801E13AC__efCreateDobjs_0b31485b
+#define D_801E4090 D_801E4090__efCreateDobjs_0b31485b
+#define D_801E4890 D_801E4890__efCreateDobjs_0b31485b
+#define dobjDestroy dobjDestroy__efCreateDobjs_0b31485b
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_0b31485b
+#define func_80146088 func_80146088__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_0b31485b
+#define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_0b31485b
+#define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_0b31485b
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_0b31485b
+#define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_0b31485b
+#define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_0b31485b
 extern u8 D_8008DA88[];
-typedef struct func_801CDCE4_StructResource {
+typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
-} func_801CDCE4_StructResource;
-extern func_801CDCE4_StructResource *gKindTable[];
+} efCreateDobjsType0_StructResource;
+extern efCreateDobjsType0_StructResource *gKindTable[];
 extern void dobjDestroy(void *);
 extern s32 gobjCollectDobjs(void *);
-typedef struct func_801CDCE4_StructPair {
+typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
-} func_801CDCE4_StructPair;
+} efCreateDobjsType0_StructPair;
 typedef struct func_801CE1C8_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -511,19 +511,19 @@ typedef struct func_801CE1C8_StructB {
     u8 unk96;
     u8 unk97;
 } func_801CE1C8_StructB;
-typedef struct func_801D35BC_StructPos {
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
 
 
-typedef struct func_801CDA0C_StructWork {
+typedef struct efCreateDobjs_StructWork {
     f32 x, y, z;
     s16 rx, ry, rz;
     u8 pad12[2];
@@ -535,25 +535,25 @@ typedef struct func_801CDA0C_StructWork {
     u8 pad22[14];
     f32 sx, sy, sz;
     u8 pad3C[4];
-} func_801CDA0C_StructWork;
-typedef struct func_801CDA0C_StructDesc {
+} efCreateDobjs_StructWork;
+typedef struct efCreateDobjs_StructDesc {
     s32 a, b;
     s16 flags;
     u8 padA[2];
-    func_801CDA0C_StructWork *work;
-} func_801CDA0C_StructDesc;
-typedef struct func_801CDA0C_StructOut {
+    efCreateDobjs_StructWork *work;
+} efCreateDobjs_StructDesc;
+typedef struct efCreateDobjs_StructOut {
     u8 pad0[0x30];
     s32 texture;
     u8 pad34[0x14];
     u8 color[8];
-} func_801CDA0C_StructOut;
+} efCreateDobjs_StructOut;
 extern u8 func_80146088(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
-extern func_801CDA0C_StructDesc D_801E13AC;
-extern func_801CDA0C_StructWork D_801E4090[];
-extern func_801CDA0C_StructDesc D_801E4890[];
+extern efCreateDobjs_StructDesc D_801E13AC;
+extern efCreateDobjs_StructWork D_801E4090[];
+extern efCreateDobjs_StructDesc D_801E4890[];
 
 #undef D_8008DA88
 #undef gKindTable
@@ -565,41 +565,41 @@ extern func_801CDA0C_StructDesc D_801E4890[];
 #undef dobjDestroy
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_801CDA0C_StructDesc
-#undef func_801CDA0C_StructOut
-#undef func_801CDA0C_StructWork
-#undef func_801CDCE4_StructPair
-#undef func_801CDCE4_StructResource
+#undef efCreateDobjs_StructDesc
+#undef efCreateDobjs_StructOut
+#undef efCreateDobjs_StructWork
+#undef efCreateDobjsType0_StructPair
+#undef efCreateDobjsType0_StructResource
 #undef func_801CE1C8_StructB
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#define D_8008DA88 D_8008DA88__func_801CDA0C_9e3cc853
-#define gKindTable gKindTable__func_801CDA0C_9e3cc853
-#define D_801E0DA0 D_801E0DA0__func_801CDA0C_9e3cc853
-#define D_801E0E00 D_801E0E00__func_801CDA0C_9e3cc853
-#define D_801E13AC D_801E13AC__func_801CDA0C_9e3cc853
-#define D_801E4090 D_801E4090__func_801CDA0C_9e3cc853
-#define D_801E4890 D_801E4890__func_801CDA0C_9e3cc853
-#define dobjDestroy dobjDestroy__func_801CDA0C_9e3cc853
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDA0C_9e3cc853
-#define func_80146088 func_80146088__func_801CDA0C_9e3cc853
-#define func_801CDA0C_StructDesc func_801CDA0C_StructDesc__func_801CDA0C_9e3cc853
-#define func_801CDA0C_StructOut func_801CDA0C_StructOut__func_801CDA0C_9e3cc853
-#define func_801CDA0C_StructWork func_801CDA0C_StructWork__func_801CDA0C_9e3cc853
-#define func_801CDCE4_StructPair func_801CDCE4_StructPair__func_801CDA0C_9e3cc853
-#define func_801CDCE4_StructResource func_801CDCE4_StructResource__func_801CDA0C_9e3cc853
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CDA0C_9e3cc853
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801CDA0C_9e3cc853
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801CDA0C_9e3cc853
-typedef struct func_801CDCE4_StructResource {
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#define D_8008DA88 D_8008DA88__efCreateDobjs_9e3cc853
+#define gKindTable gKindTable__efCreateDobjs_9e3cc853
+#define D_801E0DA0 D_801E0DA0__efCreateDobjs_9e3cc853
+#define D_801E0E00 D_801E0E00__efCreateDobjs_9e3cc853
+#define D_801E13AC D_801E13AC__efCreateDobjs_9e3cc853
+#define D_801E4090 D_801E4090__efCreateDobjs_9e3cc853
+#define D_801E4890 D_801E4890__efCreateDobjs_9e3cc853
+#define dobjDestroy dobjDestroy__efCreateDobjs_9e3cc853
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_9e3cc853
+#define func_80146088 func_80146088__efCreateDobjs_9e3cc853
+#define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_9e3cc853
+#define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_9e3cc853
+#define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_9e3cc853
+#define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_9e3cc853
+#define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_9e3cc853
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_9e3cc853
+#define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_9e3cc853
+#define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_9e3cc853
+typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
-} func_801CDCE4_StructResource;
-extern func_801CDCE4_StructResource *gKindTable[];
-typedef struct func_801CDCE4_StructPair {
+} efCreateDobjsType0_StructResource;
+extern efCreateDobjsType0_StructResource *gKindTable[];
+typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
-} func_801CDCE4_StructPair;
+} efCreateDobjsType0_StructPair;
 typedef struct func_801CE1C8_StructB {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -624,21 +624,21 @@ typedef struct func_801CE1C8_StructB {
     u8 unk96;
     u8 unk97;
 } func_801CE1C8_StructB;
-typedef struct func_801D35BC_StructPos {
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
 
 extern u8 D_8008DA88[];
 extern void dobjDestroy(void *);
 extern s32 gobjCollectDobjs(void *);
-typedef struct func_801CDA0C_StructWork {
+typedef struct efCreateDobjs_StructWork {
     f32 x, y, z;
     s16 rx, ry, rz;
     u8 pad12[2];
@@ -650,54 +650,54 @@ typedef struct func_801CDA0C_StructWork {
     u8 pad22[14];
     f32 sx, sy, sz;
     u8 pad3C[4];
-} func_801CDA0C_StructWork;
-typedef struct func_801CDA0C_StructDesc {
+} efCreateDobjs_StructWork;
+typedef struct efCreateDobjs_StructDesc {
     s32 a, b;
     s16 flags;
     u8 padA[2];
-    func_801CDA0C_StructWork *work;
-} func_801CDA0C_StructDesc;
-typedef struct func_801CDA0C_StructOut {
+    efCreateDobjs_StructWork *work;
+} efCreateDobjs_StructDesc;
+typedef struct efCreateDobjs_StructOut {
     u8 pad0[0x30];
     s32 texture;
     u8 pad34[0x14];
     u8 color[8];
-} func_801CDA0C_StructOut;
+} efCreateDobjs_StructOut;
 extern u8 func_80146088(void *, void *, s32);
 extern u8 D_801E0DA0[];
 extern u8 D_801E0E00[];
-extern func_801CDA0C_StructDesc D_801E13AC;
-extern func_801CDA0C_StructWork D_801E4090[];
-extern func_801CDA0C_StructDesc D_801E4890[];
+extern efCreateDobjs_StructDesc D_801E13AC;
+extern efCreateDobjs_StructWork D_801E4090[];
+extern efCreateDobjs_StructDesc D_801E4890[];
 
-#define func_801CDA0C_GET_PAIR(pair, outId, outIndex) \
+#define efCreateDobjs_GET_PAIR(pair, outId, outIndex) \
     do {                                               \
         (outId) = (pair)->id;                          \
         (outIndex) = (pair)->index;                    \
     } while (0)
 
-s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
+s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     s32 flags;
-    func_801CDCE4_StructPair *data;
+    efCreateDobjsType0_StructPair *data;
     s32 result;
     u16 id, index;
-    func_801CDA0C_StructDesc *desc;
-    func_801CDA0C_StructWork *work;
+    efCreateDobjs_StructDesc *desc;
+    efCreateDobjs_StructWork *work;
     s32 texture;
     s32 bits;
     s32 i;
     s32 j;
-    struct func_801D35BC_StructObj **entry;
-    func_801CDA0C_StructOut *out;
+    struct efKind34Init_StructObj **entry;
+    efCreateDobjs_StructOut *out;
 
 #define in ((func_801CE1C8_StructB *)arg0)
     bits = in->unk96;
-    data = *(func_801CDCE4_StructPair **)gKindTable[arg1];
+    data = *(efCreateDobjsType0_StructPair **)gKindTable[arg1];
     desc = D_801E4890;
     work = D_801E4090;
     result = 0;
     flags = 0x30F;
-    func_801CDA0C_GET_PAIR(data, id, index);
+    efCreateDobjs_GET_PAIR(data, id, index);
     if (bits & 2) {
         flags = 0x8030F;
     } else if (bits & 1) {
@@ -747,8 +747,8 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     i = 0;
     gobjCollectDobjs(in);
-    for (entry = (struct func_801D35BC_StructObj **)D_8008DA88; i < in->unk94; i++, entry++) {
-        out = (func_801CDA0C_StructOut *)(*entry)->unk30;
+    for (entry = (struct efKind34Init_StructObj **)D_8008DA88; i < in->unk94; i++, entry++) {
+        out = (efCreateDobjs_StructOut *)(*entry)->unk30;
         out->texture = texture;
         out->color[0] = in->unk78[0];
         out->color[1] = in->unk78[1];
@@ -761,7 +761,7 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     return result;
 }
-#undef func_801CDA0C_GET_PAIR
+#undef efCreateDobjs_GET_PAIR
 #undef in
 #undef D_8008DA88
 #undef gKindTable
@@ -773,32 +773,32 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef dobjDestroy
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_801CDA0C_StructDesc
-#undef func_801CDA0C_StructOut
-#undef func_801CDA0C_StructWork
-#undef func_801CDCE4_StructPair
-#undef func_801CDCE4_StructResource
+#undef efCreateDobjs_StructDesc
+#undef efCreateDobjs_StructOut
+#undef efCreateDobjs_StructWork
+#undef efCreateDobjsType0_StructPair
+#undef efCreateDobjsType0_StructResource
 #undef func_801CE1C8_StructB
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#define D_8008DA88 D_8008DA88__func_801CDA0C_0b31485b
-#define gKindTable gKindTable__func_801CDA0C_0b31485b
-#define D_801E0DA0 D_801E0DA0__func_801CDA0C_0b31485b
-#define D_801E0E00 D_801E0E00__func_801CDA0C_0b31485b
-#define D_801E13AC D_801E13AC__func_801CDA0C_0b31485b
-#define D_801E4090 D_801E4090__func_801CDA0C_0b31485b
-#define D_801E4890 D_801E4890__func_801CDA0C_0b31485b
-#define dobjDestroy dobjDestroy__func_801CDA0C_0b31485b
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDA0C_0b31485b
-#define func_80146088 func_80146088__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructDesc func_801CDA0C_StructDesc__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructOut func_801CDA0C_StructOut__func_801CDA0C_0b31485b
-#define func_801CDA0C_StructWork func_801CDA0C_StructWork__func_801CDA0C_0b31485b
-#define func_801CDCE4_StructPair func_801CDCE4_StructPair__func_801CDA0C_0b31485b
-#define func_801CDCE4_StructResource func_801CDCE4_StructResource__func_801CDA0C_0b31485b
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CDA0C_0b31485b
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801CDA0C_0b31485b
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801CDA0C_0b31485b
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#define D_8008DA88 D_8008DA88__efCreateDobjs_0b31485b
+#define gKindTable gKindTable__efCreateDobjs_0b31485b
+#define D_801E0DA0 D_801E0DA0__efCreateDobjs_0b31485b
+#define D_801E0E00 D_801E0E00__efCreateDobjs_0b31485b
+#define D_801E13AC D_801E13AC__efCreateDobjs_0b31485b
+#define D_801E4090 D_801E4090__efCreateDobjs_0b31485b
+#define D_801E4890 D_801E4890__efCreateDobjs_0b31485b
+#define dobjDestroy dobjDestroy__efCreateDobjs_0b31485b
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs_0b31485b
+#define func_80146088 func_80146088__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructDesc efCreateDobjs_StructDesc__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructOut efCreateDobjs_StructOut__efCreateDobjs_0b31485b
+#define efCreateDobjs_StructWork efCreateDobjs_StructWork__efCreateDobjs_0b31485b
+#define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs_0b31485b
+#define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs_0b31485b
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs_0b31485b
+#define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs_0b31485b
+#define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs_0b31485b
 #undef in
 #undef D_8008DA88
 #undef gKindTable
@@ -810,29 +810,29 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef dobjDestroy
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_801CDA0C_StructDesc
-#undef func_801CDA0C_StructOut
-#undef func_801CDA0C_StructWork
-#undef func_801CDCE4_StructPair
-#undef func_801CDCE4_StructResource
+#undef efCreateDobjs_StructDesc
+#undef efCreateDobjs_StructOut
+#undef efCreateDobjs_StructWork
+#undef efCreateDobjsType0_StructPair
+#undef efCreateDobjsType0_StructResource
 #undef func_801CE1C8_StructB
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#define D_8008DA88 D_8008DA88__func_801CDA0C
-#define gKindTable gKindTable__func_801CDA0C
-#define D_801E0DA0 D_801E0DA0__func_801CDA0C
-#define D_801E0E00 D_801E0E00__func_801CDA0C
-#define D_801E13AC D_801E13AC__func_801CDA0C
-#define D_801E4090 D_801E4090__func_801CDA0C
-#define D_801E4890 D_801E4890__func_801CDA0C
-#define dobjDestroy dobjDestroy__func_801CDA0C
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDA0C
-#define func_80146088 func_80146088__func_801CDA0C
-#define func_801CDCE4_StructPair func_801CDCE4_StructPair__func_801CDA0C
-#define func_801CDCE4_StructResource func_801CDCE4_StructResource__func_801CDA0C
-#define func_801CE1C8_StructB func_801CE1C8_StructB__func_801CDA0C
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801CDA0C
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801CDA0C
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#define D_8008DA88 D_8008DA88__efCreateDobjs
+#define gKindTable gKindTable__efCreateDobjs
+#define D_801E0DA0 D_801E0DA0__efCreateDobjs
+#define D_801E0E00 D_801E0E00__efCreateDobjs
+#define D_801E13AC D_801E13AC__efCreateDobjs
+#define D_801E4090 D_801E4090__efCreateDobjs
+#define D_801E4890 D_801E4890__efCreateDobjs
+#define dobjDestroy dobjDestroy__efCreateDobjs
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjs
+#define func_80146088 func_80146088__efCreateDobjs
+#define efCreateDobjsType0_StructPair efCreateDobjsType0_StructPair__efCreateDobjs
+#define efCreateDobjsType0_StructResource efCreateDobjsType0_StructResource__efCreateDobjs
+#define func_801CE1C8_StructB func_801CE1C8_StructB__efCreateDobjs
+#define efKind34Init_StructObj efKind34Init_StructObj__efCreateDobjs
+#define efKind34Init_StructPos efKind34Init_StructPos__efCreateDobjs
 #undef in
 #undef D_8008DA88
 #undef gKindTable
@@ -844,11 +844,11 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #undef dobjDestroy
 #undef gobjCollectDobjs
 #undef func_80146088
-#undef func_801CDCE4_StructPair
-#undef func_801CDCE4_StructResource
+#undef efCreateDobjsType0_StructPair
+#undef efCreateDobjsType0_StructResource
 #undef func_801CE1C8_StructB
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
 
 typedef struct func_801CE1C8_StructB {
     u8 pad0[0x2C];
@@ -875,29 +875,29 @@ typedef struct func_801CE1C8_StructB {
     u8 unk97;
 } func_801CE1C8_StructB;
 
-typedef struct func_801CDCE4_StructPair {
+typedef struct efCreateDobjsType0_StructPair {
     u16 id;
     u16 index;
-} func_801CDCE4_StructPair;
+} efCreateDobjsType0_StructPair;
 
-typedef struct func_801CDCE4_StructTable {
-    func_801CDCE4_StructPair entries[6];
-} func_801CDCE4_StructTable;
+typedef struct efCreateDobjsType0_StructTable {
+    efCreateDobjsType0_StructPair entries[6];
+} efCreateDobjsType0_StructTable;
 
-typedef struct func_801CDCE4_StructResource {
+typedef struct efCreateDobjsType0_StructResource {
     u8 pad[4];
     s32 *data;
-} func_801CDCE4_StructResource;
+} efCreateDobjsType0_StructResource;
 
-extern func_801CDCE4_StructTable D_801E13BC;
-extern func_801CDCE4_StructResource *gKindTable[];
-extern s32 func_801CDA0C(void *, u16, s32, s32);
+extern efCreateDobjsType0_StructTable D_801E13BC;
+extern efCreateDobjsType0_StructResource *gKindTable[];
+extern s32 efCreateDobjs(void *, u16, s32, s32);
 extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
 
-u8 func_801CDCE4(func_801CE1C8_StructB *arg0, s32 arg1) {
-    func_801CDCE4_StructPair *entry;
+u8 efCreateDobjsType0(func_801CE1C8_StructB *arg0, s32 arg1) {
+    efCreateDobjsType0_StructPair *entry;
     s32 i;
-    func_801CDCE4_StructTable table = D_801E13BC;
+    efCreateDobjsType0_StructTable table = D_801E13BC;
     u16 id;
     s32 ret;
     u8 result;
@@ -908,7 +908,7 @@ u8 func_801CDCE4(func_801CE1C8_StructB *arg0, s32 arg1) {
     id = entry->id;
     index = entry->index;
     data = gKindTable[id]->data;
-    ret = func_801CDA0C(arg0, id, data[index], arg1);
+    ret = efCreateDobjs(arg0, id, data[index], arg1);
     result = ret;
     if (ret != 0) {
         return ret & 0xFF;
@@ -924,84 +924,84 @@ u8 func_801CDCE4(func_801CE1C8_StructB *arg0, s32 arg1) {
 extern u8 D_8008DA88[];
 extern s32 D_801E13D4[];
 
-typedef struct func_801CDE00_StructEntry {
+typedef struct efCreateDobjsType6_StructEntry {
     u8 pad0[0x30];
     u8 *data;
-} func_801CDE00_StructEntry;
-typedef struct func_801CDE00_Struct {
+} efCreateDobjsType6_StructEntry;
+typedef struct efCreateDobjsType6_Struct {
     u8 pad0[0x24];
-    func_801CDE00_StructEntry *entry;
+    efCreateDobjsType6_StructEntry *entry;
     u8 pad28[0x6C];
     u8 count;
     u8 pad95[2];
     u8 index;
-} func_801CDE00_Struct;
-typedef struct func_801CDE00_StructTable {
+} efCreateDobjsType6_Struct;
+typedef struct efCreateDobjsType6_StructTable {
     u16 entries[7][3];
-} func_801CDE00_StructTable;
-extern func_801CDE00_StructTable D_801E13E4;
+} efCreateDobjsType6_StructTable;
+extern efCreateDobjsType6_StructTable D_801E13E4;
 extern void func_8012CF8C(void *, s32 *, u16, s32);
 
-#define D_801E13E4 D_801E13E4__func_801CDE00
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDE00
-#define func_801CDE00_Struct func_801CDE00_Struct__func_801CDE00
-#define func_801CDE00_StructEntry func_801CDE00_StructEntry__func_801CDE00
-#define func_801CDE00_StructTable func_801CDE00_StructTable__func_801CDE00
+#define D_801E13E4 D_801E13E4__efCreateDobjsType6
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjsType6
+#define efCreateDobjsType6_Struct efCreateDobjsType6_Struct__efCreateDobjsType6
+#define efCreateDobjsType6_StructEntry efCreateDobjsType6_StructEntry__efCreateDobjsType6
+#define efCreateDobjsType6_StructTable efCreateDobjsType6_StructTable__efCreateDobjsType6
 extern s32 gobjCollectDobjs(void *);
 
-typedef struct func_801CDE00_StructEntry {
+typedef struct efCreateDobjsType6_StructEntry {
     u8 pad0[0x30];
     u8 *data;
-} func_801CDE00_StructEntry;
-typedef struct func_801CDE00_Struct {
+} efCreateDobjsType6_StructEntry;
+typedef struct efCreateDobjsType6_Struct {
     u8 pad0[0x24];
-    func_801CDE00_StructEntry *entry;
+    efCreateDobjsType6_StructEntry *entry;
     u8 pad28[0x6C];
     u8 count;
     u8 pad95[2];
     u8 index;
-} func_801CDE00_Struct;
-typedef struct func_801CDE00_StructTable {
+} efCreateDobjsType6_Struct;
+typedef struct efCreateDobjsType6_StructTable {
     u16 entries[7][3];
-} func_801CDE00_StructTable;
-extern func_801CDE00_StructTable D_801E13E4;
+} efCreateDobjsType6_StructTable;
+extern efCreateDobjsType6_StructTable D_801E13E4;
 
 #undef D_801E13E4
 #undef gobjCollectDobjs
-#undef func_801CDE00_Struct
-#undef func_801CDE00_StructEntry
-#undef func_801CDE00_StructTable
-#define D_801E13E4 D_801E13E4__func_801CDE00_009de858
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDE00_009de858
-#define func_801CDA0C func_801CDA0C__func_801CDE00_009de858
-#define func_801CDE00_Struct func_801CDE00_Struct__func_801CDE00_009de858
-#define func_801CDE00_StructEntry func_801CDE00_StructEntry__func_801CDE00_009de858
-#define func_801CDE00_StructTable func_801CDE00_StructTable__func_801CDE00_009de858
+#undef efCreateDobjsType6_Struct
+#undef efCreateDobjsType6_StructEntry
+#undef efCreateDobjsType6_StructTable
+#define D_801E13E4 D_801E13E4__efCreateDobjsType6_009de858
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjsType6_009de858
+#define efCreateDobjs efCreateDobjs__efCreateDobjsType6_009de858
+#define efCreateDobjsType6_Struct efCreateDobjsType6_Struct__efCreateDobjsType6_009de858
+#define efCreateDobjsType6_StructEntry efCreateDobjsType6_StructEntry__efCreateDobjsType6_009de858
+#define efCreateDobjsType6_StructTable efCreateDobjsType6_StructTable__efCreateDobjsType6_009de858
 extern s32 gobjCollectDobjs(void *);
-s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3);
+s32 efCreateDobjs(void *arg0, u16 arg1, s32 arg2, s32 arg3);
 
 
-typedef struct func_801CDE00_StructEntry {
+typedef struct efCreateDobjsType6_StructEntry {
     u8 pad0[0x30];
     u8 *data;
-} func_801CDE00_StructEntry;
-typedef struct func_801CDE00_Struct {
+} efCreateDobjsType6_StructEntry;
+typedef struct efCreateDobjsType6_Struct {
     u8 pad0[0x24];
-    func_801CDE00_StructEntry *entry;
+    efCreateDobjsType6_StructEntry *entry;
     u8 pad28[0x6C];
     u8 count;
     u8 pad95[2];
     u8 index;
-} func_801CDE00_Struct;
-typedef struct func_801CDE00_StructTable {
+} efCreateDobjsType6_Struct;
+typedef struct efCreateDobjsType6_StructTable {
     u16 entries[7][3];
-} func_801CDE00_StructTable;
-extern func_801CDE00_StructTable D_801E13E4;
+} efCreateDobjsType6_StructTable;
+extern efCreateDobjsType6_StructTable D_801E13E4;
 
-u8 func_801CDE00(func_801CDE00_Struct *arg0, s32 arg1) {
+u8 efCreateDobjsType6(efCreateDobjsType6_Struct *arg0, s32 arg1) {
     void **entry;
     s32 *data;
-    func_801CDE00_StructTable table = D_801E13E4;
+    efCreateDobjsType6_StructTable table = D_801E13E4;
     u16 id;
     s32 value;
 
@@ -1013,7 +1013,7 @@ u8 func_801CDE00(func_801CDE00_Struct *arg0, s32 arg1) {
         index = arg0->index - 6;
         id = table.entries[index][0];
         value = table.entries[index][1];
-        i =func_801CDA0C(arg0, id, D_801E13D4[table.entries[index][2]], arg1);
+        i =efCreateDobjs(arg0, id, D_801E13D4[table.entries[index][2]], arg1);
         result = i;
         if (i != 0) {
             return result;
@@ -1037,41 +1037,41 @@ u8 func_801CDE00(func_801CDE00_Struct *arg0, s32 arg1) {
 }
 #undef D_801E13E4
 #undef gobjCollectDobjs
-#undef func_801CDA0C
-#undef func_801CDE00_Struct
-#undef func_801CDE00_StructEntry
-#undef func_801CDE00_StructTable
-#define D_801E13E4 D_801E13E4__func_801CDE00
-#define gobjCollectDobjs gobjCollectDobjs__func_801CDE00
-#define func_801CDE00_Struct func_801CDE00_Struct__func_801CDE00
-#define func_801CDE00_StructEntry func_801CDE00_StructEntry__func_801CDE00
-#define func_801CDE00_StructTable func_801CDE00_StructTable__func_801CDE00
+#undef efCreateDobjs
+#undef efCreateDobjsType6_Struct
+#undef efCreateDobjsType6_StructEntry
+#undef efCreateDobjsType6_StructTable
+#define D_801E13E4 D_801E13E4__efCreateDobjsType6
+#define gobjCollectDobjs gobjCollectDobjs__efCreateDobjsType6
+#define efCreateDobjsType6_Struct efCreateDobjsType6_Struct__efCreateDobjsType6
+#define efCreateDobjsType6_StructEntry efCreateDobjsType6_StructEntry__efCreateDobjsType6
+#define efCreateDobjsType6_StructTable efCreateDobjsType6_StructTable__efCreateDobjsType6
 #undef D_801E13E4
 #undef gobjCollectDobjs
-#undef func_801CDE00_Struct
-#undef func_801CDE00_StructEntry
-#undef func_801CDE00_StructTable
+#undef efCreateDobjsType6_Struct
+#undef efCreateDobjsType6_StructEntry
+#undef efCreateDobjsType6_StructTable
 
 
-typedef struct func_801CDF5C_Struct {
+typedef struct efCreateDobjsType13_Struct {
     u8 pad[0x90];
     u16 unk90;
     u8 pad92[2];
     u8 unk94;
     u8 pad95[2];
     u8 unk97;
-} func_801CDF5C_Struct;
+} efCreateDobjsType13_Struct;
 
-typedef struct func_801CDF5C_StructTable {
+typedef struct efCreateDobjsType13_StructTable {
     u16 entries[9][3];
-} func_801CDF5C_StructTable;
+} efCreateDobjsType13_StructTable;
 
-extern func_801CDF5C_StructTable D_801E1410;
+extern efCreateDobjsType13_StructTable D_801E1410;
 
-u8 func_801CDF5C(func_801CDF5C_Struct *arg0, s32 arg1) {
+u8 efCreateDobjsType13(efCreateDobjsType13_Struct *arg0, s32 arg1) {
     s32 i;
     s32 mode;
-    func_801CDF5C_StructTable table;
+    efCreateDobjsType13_StructTable table;
     u16 first;
     f32 scale;
     s32 second;
@@ -1083,7 +1083,7 @@ u8 func_801CDF5C(func_801CDF5C_Struct *arg0, s32 arg1) {
     index = arg0->unk97 - 13;
     first = table.entries[index][0];
     second = table.entries[index][1];
-    temp = func_801CDA0C(arg0, first, D_801E13D4[table.entries[index][2]], arg1);
+    temp = efCreateDobjs(arg0, first, D_801E13D4[table.entries[index][2]], arg1);
     result = temp;
     if (temp != 0) {
         return temp & 0xFF;
@@ -1102,41 +1102,41 @@ u8 func_801CDF5C(func_801CDF5C_Struct *arg0, s32 arg1) {
     return result;
 }
 
-#define func_801CE898 func_801CE898__func_801CE0E8
+#define efDestroy efDestroy__efSetupDobjs
 extern s32 D_801CDCE4(void *, s32);
 extern s32 D_801CDE00(void *, s32);
 extern s32 D_801CDF5C(void *, s32);
 extern void gobjSetMidProc(void *arg0, s32 arg1);
-extern void func_801CE898();
-typedef struct func_801CE0E8_Struct { u8 pad[0x97]; u8 unk97; } func_801CE0E8_Struct;
-s32 func_801CE0E8(void *arg0, s8 *a1) {
+extern void efDestroy();
+typedef struct efSetupDobjs_Struct { u8 pad[0x97]; u8 unk97; } efSetupDobjs_Struct;
+s32 efSetupDobjs(void *arg0, s8 *a1) {
     u8 t;
     s32 r;
-    if (((func_801CE0E8_Struct *)arg0)->unk97 < 6) {
+    if (((efSetupDobjs_Struct *)arg0)->unk97 < 6) {
         t = r = D_801CDCE4(arg0, (s32)a1);
-    } else if (((func_801CE0E8_Struct *)arg0)->unk97 < 0xD) {
+    } else if (((efSetupDobjs_Struct *)arg0)->unk97 < 0xD) {
         t = r = D_801CDE00(arg0, (s32)a1);
     } else {
         t = r = D_801CDF5C(arg0, (s32)a1);
     }
     if (r != 0) {
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
     return t;
 }
-#undef func_801CE898
+#undef efDestroy
 
 
-typedef struct func_801CE170_Struct {
+typedef struct efKindLookup_Struct {
     u8 pad0[5];
     u8 unk5;
     u8 pad6[2];
-} func_801CE170_Struct;
+} efKindLookup_Struct;
 
-extern func_801CE170_Struct D_801E1200;
+extern efKindLookup_Struct D_801E1200;
 
-func_801CE170_Struct *func_801CE170(u8 arg0) {
-    func_801CE170_Struct *var_v1;
+efKindLookup_Struct *efKindLookup(u8 arg0) {
+    efKindLookup_Struct *var_v1;
     s32 key;
 
     key = arg0;
@@ -1168,7 +1168,7 @@ func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 a
     func_801CE1C8_StructB *r;
     func_801CE1C8_StructC *sp18;
 
-    sp18 = (func_801CE1C8_StructC *)func_801CE170(arg1);
+    sp18 = (func_801CE1C8_StructC *)efKindLookup(arg1);
     *(s32 *)(D_801E1398 + 0xC) = sp18->unk0;
     r = gobjCreateChild(arg0, &D_801E1398);
     if (r != NULL) {
@@ -1235,12 +1235,12 @@ void func_801CE4D4(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32
 
 extern void dobjDestroy(void *);
 
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
+} efDestroyDobjs_Struct;
 
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1) {
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1) {
     s32 var_s0;
 
     var_s0 = 0;
@@ -1257,95 +1257,95 @@ void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1) {
 
 extern s32 randInt(s32);
 
-struct func_801CE6F8_Struct;
+struct efRandomizePosHigh_Struct;
 
-typedef struct func_801CE618_In {
+typedef struct efRandomizePos_In {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801CE618_In;
+} efRandomizePos_In;
 
-typedef struct func_801CE618_Out {
+typedef struct efRandomizePos_Out {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801CE618_Out;
+} efRandomizePos_Out;
 
-void func_801CE618(s32 arg0, struct func_801CE6F8_Struct *arg1) {
-    func_801CE618_In *in = (func_801CE618_In *)arg0;
-    func_801CE618_Out *out = (func_801CE618_Out *)arg1;
+void efRandomizePos(s32 arg0, struct efRandomizePosHigh_Struct *arg1) {
+    efRandomizePos_In *in = (efRandomizePos_In *)arg0;
+    efRandomizePos_Out *out = (efRandomizePos_Out *)arg1;
 
     out->unk4 = (f32) ((f64) (f32) (randInt(0x64) - 0x32) / 10.0 + (f64) in->unk6C);
     out->unk8 = (f32) ((f64) randInt(0x14) * 0.1 + (f64) in->unk70);
     out->unkC = (f32) ((f64) (f32) (randInt(0x64) - 0x32) / 10.0 + (f64) in->unk74);
 }
 
-#define func_801CE618 func_801CE618__func_801CE6F8
+#define efRandomizePos efRandomizePos__efRandomizePosHigh
 
-typedef struct func_801CE6F8_Struct {
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
+} efRandomizePosHigh_Struct;
 
-extern void func_801CE618(s32 arg0, func_801CE6F8_Struct *arg1);
+extern void efRandomizePos(s32 arg0, efRandomizePosHigh_Struct *arg1);
 
-void func_801CE6F8(s32 arg0, func_801CE6F8_Struct *arg1) {
-    func_801CE618(arg0, arg1);
+void efRandomizePosHigh(s32 arg0, efRandomizePosHigh_Struct *arg1) {
+    efRandomizePos(arg0, arg1);
     arg1->unk8 = (f32) ((f64) arg1->unk8 + 18.0);
 }
-#undef func_801CE618
+#undef efRandomizePos
 
 
 
-typedef struct func_801CE73C_Struct {
+typedef struct efStartKindProc_Struct {
     u8 pad[0x8C];
     s32 unk8C;
-} func_801CE73C_Struct;
+} efStartKindProc_Struct;
 
-void func_801CE73C(func_801CE73C_Struct *arg0, s32 arg1) {
+void efStartKindProc(efStartKindProc_Struct *arg0, s32 arg1) {
     gobjSetMidProc(arg0, arg0->unk8C);
 }
 
-#define func_801CE7A8 func_801CE7A8__func_801CE760
+#define efKindGenericMain efKindGenericMain__efKindGenericInit
 
-typedef struct func_801CE760_Struct {
+typedef struct efKindGenericInit_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE760_Struct;
+} efKindGenericInit_Struct;
 
-extern void func_801CE7A8();
+extern void efKindGenericMain();
 
-void func_801CE760(func_801CE760_Struct *arg0, s32 arg1) {
+void efKindGenericInit(efKindGenericInit_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801CE7A8);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKindGenericMain);
     }
 }
-#undef func_801CE7A8
+#undef efKindGenericMain
 
-#define func_801CD878 func_801CD878__func_801CE7A8
-#define func_801CE898 func_801CE898__func_801CE7A8
+#define func_801CD878 func_801CD878__efKindGenericMain
+#define efDestroy efDestroy__efKindGenericMain
 
-typedef struct func_801CE7A8_StructB {
+typedef struct efKindGenericMain_StructB {
     u8 pad0[0x30];
-    struct func_801CE7A8_StructC *unk30;
-} func_801CE7A8_StructB;
-typedef struct func_801CE7A8_StructC {
+    struct efKindGenericMain_StructC *unk30;
+} efKindGenericMain_StructB;
+typedef struct efKindGenericMain_StructC {
     u8 pad0[0x3E];
     u16 unk3E;
-} func_801CE7A8_StructC;
-typedef struct func_801CE7A8_StructD {
+} efKindGenericMain_StructC;
+typedef struct efKindGenericMain_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE7A8_StructD;
-typedef struct func_801CE7A8_Struct {
+} efKindGenericMain_StructD;
+typedef struct efKindGenericMain_Struct {
     u8 pad0[0xC];
-    func_801CE7A8_StructD *unkC;
+    efKindGenericMain_StructD *unkC;
     u8 pad10[0x20];
     s32 unk30;
     u8 pad34[0x5C];
@@ -1353,36 +1353,36 @@ typedef struct func_801CE7A8_Struct {
     u16 unk92;
     u8 pad94[3];
     u8 unk97;
-} func_801CE7A8_Struct;
+} efKindGenericMain_Struct;
 
 extern void func_801CD878(void *arg0, void **arg1);
-extern void func_801CE898();
+extern void efDestroy();
 
 #undef func_801CD878
-#undef func_801CE898
-#define func_8012D7A8 func_8012D7A8__func_801CE7A8_53dc394b
-#define func_801CD878 func_801CD878__func_801CE7A8_53dc394b
-#define func_801CE7A8_Struct func_801CE7A8_Struct__func_801CE7A8_53dc394b
-#define func_801CE7A8_StructB func_801CE7A8_StructB__func_801CE7A8_53dc394b
-#define func_801CE7A8_StructC func_801CE7A8_StructC__func_801CE7A8_53dc394b
-#define func_801CE7A8_StructD func_801CE7A8_StructD__func_801CE7A8_53dc394b
-#define func_801CE898 func_801CE898__func_801CE7A8_53dc394b
+#undef efDestroy
+#define func_8012D7A8 func_8012D7A8__efKindGenericMain_53dc394b
+#define func_801CD878 func_801CD878__efKindGenericMain_53dc394b
+#define efKindGenericMain_Struct efKindGenericMain_Struct__efKindGenericMain_53dc394b
+#define efKindGenericMain_StructB efKindGenericMain_StructB__efKindGenericMain_53dc394b
+#define efKindGenericMain_StructC efKindGenericMain_StructC__efKindGenericMain_53dc394b
+#define efKindGenericMain_StructD efKindGenericMain_StructD__efKindGenericMain_53dc394b
+#define efDestroy efDestroy__efKindGenericMain_53dc394b
 
-typedef struct func_801CE7A8_StructB {
+typedef struct efKindGenericMain_StructB {
     u8 pad0[0x30];
-    struct func_801CE7A8_StructC *unk30;
-} func_801CE7A8_StructB;
-typedef struct func_801CE7A8_StructC {
+    struct efKindGenericMain_StructC *unk30;
+} efKindGenericMain_StructB;
+typedef struct efKindGenericMain_StructC {
     u8 pad0[0x3E];
     u16 unk3E;
-} func_801CE7A8_StructC;
-typedef struct func_801CE7A8_StructD {
+} efKindGenericMain_StructC;
+typedef struct efKindGenericMain_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE7A8_StructD;
-typedef struct func_801CE7A8_Struct {
+} efKindGenericMain_StructD;
+typedef struct efKindGenericMain_Struct {
     u8 pad0[0xC];
-    func_801CE7A8_StructD *unkC;
+    efKindGenericMain_StructD *unkC;
     u8 pad10[0x20];
     s32 unk30;
     u8 pad34[0x5C];
@@ -1390,11 +1390,11 @@ typedef struct func_801CE7A8_Struct {
     u16 unk92;
     u8 pad94[3];
     u8 unk97;
-} func_801CE7A8_Struct;
+} efKindGenericMain_Struct;
 extern void func_801CD878(void *arg0, void **arg1);
-extern void func_801CE898();
+extern void efDestroy();
 
-void func_801CE7A8(func_801CE7A8_Struct *arg0, func_801CE7A8_StructB **arg1) {
+void efKindGenericMain(efKindGenericMain_Struct *arg0, efKindGenericMain_StructB **arg1) {
     u16 temp_v1;
     u16 var_a2;
 
@@ -1414,37 +1414,37 @@ extern void func_8012D7A8();
     }
     func_801CD878(arg0, (void **)arg1);
     if ((arg0->unk90 < arg0->unk92++ && var_a2 != 0) || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_8012D7A8
 #undef func_801CD878
-#undef func_801CE7A8_Struct
-#undef func_801CE7A8_StructB
-#undef func_801CE7A8_StructC
-#undef func_801CE7A8_StructD
-#undef func_801CE898
-#define func_801CD878 func_801CD878__func_801CE7A8
-#define func_801CE898 func_801CE898__func_801CE7A8
+#undef efKindGenericMain_Struct
+#undef efKindGenericMain_StructB
+#undef efKindGenericMain_StructC
+#undef efKindGenericMain_StructD
+#undef efDestroy
+#define func_801CD878 func_801CD878__efKindGenericMain
+#define efDestroy efDestroy__efKindGenericMain
 #undef func_801CD878
-#undef func_801CE898
+#undef efDestroy
 
 
 extern void gobjDestroy();
 
-typedef struct func_801CE898_StructInner {
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
+} efDestroy_StructInner;
 
-typedef struct func_801CE898_StructOuter {
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
 
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1) {
-    func_801CE898_StructInner *temp_v0;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1) {
+    efDestroy_StructInner *temp_v0;
 
     temp_v0 = arg0->unkC;
     temp_v0->unk4C = temp_v0->unk4C + 1;
@@ -1452,41 +1452,41 @@ void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1) {
 }
 
 
-typedef struct func_801CE8C8_StructInner {
+typedef struct efKind00Init_StructInner {
     u8 pad0[0x10];
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_801CE8C8_StructInner;
+} efKind00Init_StructInner;
 
-typedef struct func_801CE8C8_StructOuter {
+typedef struct efKind00Init_StructOuter {
     u8 pad0[0x30];
-    func_801CE8C8_StructInner *unk30;
-} func_801CE8C8_StructOuter;
+    efKind00Init_StructInner *unk30;
+} efKind00Init_StructOuter;
 
-typedef struct func_801CE8C8_Struct {
+typedef struct efKind00Init_Struct {
     u8 pad0[0x94];
     u8 unk94;
-} func_801CE8C8_Struct;
+} efKind00Init_Struct;
 
-extern void func_801CE9DC();
+extern void efKind00Main();
 
-void func_801CE8C8(func_801CE8C8_Struct *arg0, void **arg1) {
+void efKind00Init(efKind00Init_Struct *arg0, void **arg1) {
     s32 var_a1;
     s8 sp2B;
     s32 var_v1;
     void **var_a2;
-    func_801CE8C8_StructInner *temp_v0;
+    efKind00Init_StructInner *temp_v0;
 
     sp2B = 0;
-    if (func_801CE0E8(arg0, &sp2B) == 0) {
+    if (efSetupDobjs(arg0, &sp2B) == 0) {
         var_a1 = 0;
         var_a2 = arg1;
         var_v1 = 0;
         if ((s32) arg0->unk94 > 0) {
             do {
                 var_a1 += 1;
-                temp_v0 = ((func_801CE8C8_StructOuter *) *var_a2)->unk30;
+                temp_v0 = ((efKind00Init_StructOuter *) *var_a2)->unk30;
                 temp_v0->unk10 = (s16) (var_v1 / (s32) arg0->unk94);
                 var_a2 += 1;
                 temp_v0->unk12 = (s16) (var_v1 / (s32) arg0->unk94);
@@ -1494,56 +1494,56 @@ void func_801CE8C8(func_801CE8C8_Struct *arg0, void **arg1) {
                 var_v1 += 0x2000;
             } while (var_a1 < (s32) arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32) func_801CE9DC);
+        gobjSetMidProc(arg0, (s32) efKind00Main);
     }
 }
 
 
 
-#define func_801CD878 func_801CD878__func_801CE9DC
-#define func_801CE5B0 func_801CE5B0__func_801CE9DC
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CE9DC
-#define func_801CE898 func_801CE898__func_801CE9DC
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801CE9DC
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801CE9DC
+#define func_801CD878 func_801CD878__efKind00Main
+#define efDestroyDobjs efDestroyDobjs__efKind00Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind00Main
+#define efDestroy efDestroy__efKind00Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind00Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind00Main
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
 
-typedef struct func_801CE9DC_StructB {
+typedef struct efKind00Main_StructB {
     u8 pad[0x10];
     s16 unk10;
-} func_801CE9DC_StructB;
-typedef struct func_801CE9DC_StructA {
+} efKind00Main_StructB;
+typedef struct efKind00Main_StructA {
     u8 pad[0x30];
-    func_801CE9DC_StructB *unk30;
-} func_801CE9DC_StructA;
-typedef struct func_801CE9DC_Struct {
+    efKind00Main_StructB *unk30;
+} efKind00Main_StructA;
+typedef struct efKind00Main_Struct {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
+    efDestroy_StructInner *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CE9DC_Struct;
+} efKind00Main_Struct;
 
-void func_801CE9DC(func_801CE9DC_Struct *arg0, func_801CE9DC_StructA **arg1) {
+void efKind00Main(efKind00Main_Struct *arg0, efKind00Main_StructA **arg1) {
     u8 i;
-    func_801CE9DC_StructB *p;
+    efKind00Main_StructB *p;
 
     func_801CD878(arg0, (void **)arg1);
     i = 0;
@@ -1557,114 +1557,114 @@ void func_801CE9DC(func_801CE9DC_Struct *arg0, func_801CE9DC_StructA **arg1) {
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
-#define func_801CE0E8 func_801CE0E8__func_801CEAF8
-#define func_801CEB64 func_801CEB64__func_801CEAF8
-typedef struct func_801CEB64_StructC {
+#define efSetupDobjs efSetupDobjs__efKind01Init
+#define efKind01Main efKind01Main__efKind01Init
+typedef struct efKind01Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEB64_StructC;
-typedef struct func_801CEB64_StructArg0 {
+} efKind01Main_StructC;
+typedef struct efKind01Main_StructArg0 {
     u8 pad0[0x0C];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x90 - 0x10];
     u16 unk90;
     u16 unk92;
-} func_801CEB64_StructArg0;
-void func_801CEB64(func_801CEB64_StructArg0 *arg0, void **arg1);
-extern s32 func_801CE0E8(void *, s8 *);
+} efKind01Main_StructArg0;
+void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1);
+extern s32 efSetupDobjs(void *, s8 *);
 
-typedef struct func_801CEAF8_StructD {
+typedef struct efKind01Init_StructD {
     u8 pad0[0x12];
     s16 unk12;
-} func_801CEAF8_StructD;
+} efKind01Init_StructD;
 
-typedef struct func_801CEAF8_StructC {
+typedef struct efKind01Init_StructC {
     u8 pad0[0x2C];
-    func_801CEAF8_StructD *unk2C;
-} func_801CEAF8_StructC;
+    efKind01Init_StructD *unk2C;
+} efKind01Init_StructC;
 
-typedef struct func_801CEAF8_StructB {
+typedef struct efKind01Init_StructB {
     u8 pad0[0x24];
-    func_801CEAF8_StructC *unk24;
-} func_801CEAF8_StructB;
+    efKind01Init_StructC *unk24;
+} efKind01Init_StructB;
 
-typedef struct func_801CEAF8_StructA {
+typedef struct efKind01Init_StructA {
     u8 pad0[0xC];
-    func_801CEAF8_StructB *unkC;
-} func_801CEAF8_StructA;
+    efKind01Init_StructB *unkC;
+} efKind01Init_StructA;
 
-typedef struct func_801CEAF8_StructTop {
+typedef struct efKind01Init_StructTop {
     u8 pad0[0xC];
-    func_801CEAF8_StructA *unkC;
+    efKind01Init_StructA *unkC;
     u8 pad10[0x94 - 0x10];
     u8 unk94;
-} func_801CEAF8_StructTop;
+} efKind01Init_StructTop;
 
-typedef struct func_801CEAF8_StructF {
+typedef struct efKind01Init_StructF {
     u8 pad0[0x12];
     s16 unk12;
-} func_801CEAF8_StructF;
+} efKind01Init_StructF;
 
-typedef struct func_801CEAF8_StructE {
+typedef struct efKind01Init_StructE {
     u8 pad0[0x30];
-    func_801CEAF8_StructF *unk30;
-} func_801CEAF8_StructE;
+    efKind01Init_StructF *unk30;
+} efKind01Init_StructE;
 
-void func_801CEAF8(func_801CEAF8_StructTop *arg0, func_801CEAF8_StructE **arg1) {
-    func_801CEAF8_StructF *dst;
+void efKind01Init(efKind01Init_StructTop *arg0, efKind01Init_StructE **arg1) {
+    efKind01Init_StructF *dst;
     s8 sp1B;
 
     sp1B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1B) == 0) {
+    if (efSetupDobjs(arg0, &sp1B) == 0) {
         dst = (*arg1)->unk30;
         dst->unk12 = arg0->unkC->unkC->unk24->unk2C->unk12;
-        gobjSetMidProc(arg0, (s32) func_801CEB64);
+        gobjSetMidProc(arg0, (s32) efKind01Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801CEB64
+#undef efSetupDobjs
+#undef efKind01Main
 
-#define func_801CD878 func_801CD878__func_801CEB64
-#define func_801CD994 func_801CD994__func_801CEB64
+#define func_801CD878 func_801CD878__efKind01Main
+#define func_801CD994 func_801CD994__efKind01Main
 
-typedef struct func_801CEB64_StructInner {
+typedef struct efKind01Main_StructInner {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801CEB64_StructInner;
+} efKind01Main_StructInner;
 
-typedef struct func_801CEB64_StructOuter {
+typedef struct efKind01Main_StructOuter {
     u8 pad0[0x30];
-    func_801CEB64_StructInner *unk30;
-} func_801CEB64_StructOuter;
+    efKind01Main_StructInner *unk30;
+} efKind01Main_StructOuter;
 
 
 
 extern void func_8012D7A8(void);
-extern void func_801CBD70(void);
+extern void fxLightReset(void);
 extern void func_801CD878(void *arg0, void **arg1);
 extern void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 
-void func_801CEB64(func_801CEB64_StructArg0 *arg0, void **arg1) {
-    func_801CEB64_StructInner *temp_v0;
+void efKind01Main(efKind01Main_StructArg0 *arg0, void **arg1) {
+    efKind01Main_StructInner *temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
 
-    temp_v0 = ((func_801CEB64_StructOuter *) *arg1)->unk30;
+    temp_v0 = ((efKind01Main_StructOuter *) *arg1)->unk30;
     func_8012D7A8();
     func_801CD878(arg0, arg1);
     func_801CD994(temp_v0->unk48, temp_v0->unk49, temp_v0->unk4A, temp_v0->unk4B);
@@ -1672,41 +1672,41 @@ void func_801CEB64(func_801CEB64_StructArg0 *arg0, void **arg1) {
     temp_v1 = (s32) arg0->unk90 < temp_v0_2;
     arg0->unk92 = (u16) (temp_v0_2 + 1);
     if (temp_v1 || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CBD70();
-        func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
-        gobjSetMidProc(arg0, (s32) func_801CE898);
+        fxLightReset();
+        efDestroyDobjs((efDestroyDobjs_Struct *) arg0, (s32 *) arg1);
+        gobjSetMidProc(arg0, (s32) efDestroy);
     }
 }
 #undef func_801CD878
 #undef func_801CD994
 
 
-typedef struct func_801CEC10_StructInner {
+typedef struct efKind02Init_StructInner {
     u8 pad[0x30];
-    func_801CE6F8_Struct *unk30;
-} func_801CEC10_StructInner;
+    efRandomizePosHigh_Struct *unk30;
+} efKind02Init_StructInner;
 
-typedef struct func_801CEC10_StructOuter {
+typedef struct efKind02Init_StructOuter {
     u8 pad[0x94];
     u8 unk94;
-} func_801CEC10_StructOuter;
+} efKind02Init_StructOuter;
 
-extern void func_801CECA4();
+extern void efKind02Main();
 
-void func_801CEC10(func_801CEC10_StructOuter *arg0, func_801CEC10_StructInner **arg1) {
+void efKind02Init(efKind02Init_StructOuter *arg0, efKind02Init_StructInner **arg1) {
     s32 var_s0;
     s8 sp2B;
 
     sp2B = 0;
-    if (func_801CE0E8((void *) arg0, &sp2B) == 0) {
+    if (efSetupDobjs((void *) arg0, &sp2B) == 0) {
         var_s0 = 0;
         if ((s32) arg0->unk94 > 0) {
             do {
-                func_801CE618((s32) arg0, arg1[var_s0]->unk30);
+                efRandomizePos((s32) arg0, arg1[var_s0]->unk30);
                 var_s0 = (var_s0 + 1) & 0xFF;
             } while (var_s0 < (s32) arg0->unk94);
         }
-        gobjSetMidProc((void *) arg0, (s32) func_801CECA4);
+        gobjSetMidProc((void *) arg0, (s32) efKind02Main);
     }
 }
 
@@ -1714,34 +1714,34 @@ void func_801CEC10(func_801CEC10_StructOuter *arg0, func_801CEC10_StructInner **
 
 
 
-#define D_801CD5E0 D_801CD5E0__func_801CECA4
-#define D_801CD728 D_801CD728__func_801CECA4
-#define func_801CE5B0 func_801CE5B0__func_801CECA4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CECA4
-#define func_801CE618 func_801CE618__func_801CECA4
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801CECA4
-#define func_801CE898 func_801CE898__func_801CECA4
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801CECA4
+#define D_801CD5E0 D_801CD5E0__efKind02Main
+#define D_801CD728 D_801CD728__efKind02Main
+#define efDestroyDobjs efDestroyDobjs__efKind02Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind02Main
+#define efRandomizePos efRandomizePos__efKind02Main
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind02Main
+#define efDestroy efDestroy__efKind02Main
+#define efKind01Main_StructC efKind01Main_StructC__efKind02Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE6F8_Struct {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-void func_801CE618(s32 arg0, struct func_801CE6F8_Struct *arg1);
-extern void func_801CE898();
-typedef struct func_801CEB64_StructC {
+} efRandomizePosHigh_Struct;
+void efRandomizePos(s32 arg0, struct efRandomizePosHigh_Struct *arg1);
+extern void efDestroy();
+typedef struct efKind01Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEB64_StructC;
+} efKind01Main_StructC;
 
 
-typedef struct func_801CECA4_StructB {
+typedef struct efKind02Main_StructB {
     u8 pad0[8];
     f32 unk8;
     u8 pad0C[8];
@@ -1750,63 +1750,63 @@ typedef struct func_801CECA4_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CECA4_StructB;
-typedef struct func_801CECA4_StructA {
+} efKind02Main_StructB;
+typedef struct efKind02Main_StructA {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x30 - 0x10];
-    func_801CECA4_StructB *unk30;
-} func_801CECA4_StructA;
-typedef struct func_801CECA4_Struct {
+    efKind02Main_StructB *unk30;
+} efKind02Main_StructA;
+typedef struct efKind02Main_Struct {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CECA4_Struct;
+} efKind02Main_Struct;
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE618
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CEB64_StructC
-#define D_801CD5E0 D_801CD5E0__func_801CECA4_7fd21281
-#define D_801CD728 D_801CD728__func_801CECA4_7fd21281
-#define func_801CE5B0 func_801CE5B0__func_801CECA4_7fd21281
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CECA4_7fd21281
-#define func_801CE618 func_801CE618__func_801CECA4_7fd21281
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801CECA4_7fd21281
-#define func_801CE898 func_801CE898__func_801CECA4_7fd21281
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801CECA4_7fd21281
-#define func_801CECA4_Struct func_801CECA4_Struct__func_801CECA4_7fd21281
-#define func_801CECA4_StructA func_801CECA4_StructA__func_801CECA4_7fd21281
-#define func_801CECA4_StructB func_801CECA4_StructB__func_801CECA4_7fd21281
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePos
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efKind01Main_StructC
+#define D_801CD5E0 D_801CD5E0__efKind02Main_7fd21281
+#define D_801CD728 D_801CD728__efKind02Main_7fd21281
+#define efDestroyDobjs efDestroyDobjs__efKind02Main_7fd21281
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind02Main_7fd21281
+#define efRandomizePos efRandomizePos__efKind02Main_7fd21281
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind02Main_7fd21281
+#define efDestroy efDestroy__efKind02Main_7fd21281
+#define efKind01Main_StructC efKind01Main_StructC__efKind02Main_7fd21281
+#define efKind02Main_Struct efKind02Main_Struct__efKind02Main_7fd21281
+#define efKind02Main_StructA efKind02Main_StructA__efKind02Main_7fd21281
+#define efKind02Main_StructB efKind02Main_StructB__efKind02Main_7fd21281
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE6F8_Struct {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-void func_801CE618(s32 arg0, struct func_801CE6F8_Struct *arg1);
-extern void func_801CE898();
-typedef struct func_801CEB64_StructC {
+} efRandomizePosHigh_Struct;
+void efRandomizePos(s32 arg0, struct efRandomizePosHigh_Struct *arg1);
+extern void efDestroy();
+typedef struct efKind01Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEB64_StructC;
+} efKind01Main_StructC;
 
 
-typedef struct func_801CECA4_StructB {
+typedef struct efKind02Main_StructB {
     u8 pad0[8];
     f32 unk8;
     u8 pad0C[8];
@@ -1815,31 +1815,31 @@ typedef struct func_801CECA4_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CECA4_StructB;
-typedef struct func_801CECA4_StructA {
+} efKind02Main_StructB;
+typedef struct efKind02Main_StructA {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x30 - 0x10];
-    func_801CECA4_StructB *unk30;
-} func_801CECA4_StructA;
-typedef struct func_801CECA4_Struct {
+    efKind02Main_StructB *unk30;
+} efKind02Main_StructA;
+typedef struct efKind02Main_Struct {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CECA4_Struct;
+} efKind02Main_Struct;
 
-void func_801CECA4(func_801CECA4_Struct *arg0, func_801CECA4_StructA **arg1) {
+void efKind02Main(efKind02Main_Struct *arg0, efKind02Main_StructA **arg1) {
     f32 t;
     f32 v;
     u8 i;
     s32 old;
     s32 c;
-    func_801CECA4_StructB *s;
+    efKind02Main_StructB *s;
 
     i = 0;
     if (arg0->unk94 > 0) {
@@ -1847,7 +1847,7 @@ void func_801CECA4(func_801CECA4_Struct *arg0, func_801CECA4_StructA **arg1) {
             t = (f64)((arg0->unk92 + i) % 20) / 20.0;
             s = arg1[i]->unk30;
             if (t < 0.1) {
-                func_801CE618((s32)arg0, (void *)s);
+                efRandomizePos((s32)arg0, (void *)s);
             }
             s->unk8 = (f64)s->unk8 + 0.5;
             s->unk14 = (f64)s->unk14 + 4096.0 * ((f64)(i - arg0->unk94 / 2) - 0.5);
@@ -1865,93 +1865,93 @@ void func_801CECA4(func_801CECA4_Struct *arg0, func_801CECA4_StructA **arg1) {
     c = arg0->unk90 < old;
     arg0->unk92 = old + 1;
     if (c || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE618
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CEB64_StructC
-#undef func_801CECA4_Struct
-#undef func_801CECA4_StructA
-#undef func_801CECA4_StructB
-#define D_801CD5E0 D_801CD5E0__func_801CECA4
-#define D_801CD728 D_801CD728__func_801CECA4
-#define func_801CE5B0 func_801CE5B0__func_801CECA4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CECA4
-#define func_801CE618 func_801CE618__func_801CECA4
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801CECA4
-#define func_801CE898 func_801CE898__func_801CECA4
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801CECA4
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePos
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efKind01Main_StructC
+#undef efKind02Main_Struct
+#undef efKind02Main_StructA
+#undef efKind02Main_StructB
+#define D_801CD5E0 D_801CD5E0__efKind02Main
+#define D_801CD728 D_801CD728__efKind02Main
+#define efDestroyDobjs efDestroyDobjs__efKind02Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind02Main
+#define efRandomizePos efRandomizePos__efKind02Main
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind02Main
+#define efDestroy efDestroy__efKind02Main
+#define efKind01Main_StructC efKind01Main_StructC__efKind02Main
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE618
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CEB64_StructC
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePos
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efKind01Main_StructC
 
 
-typedef struct func_801CEEF0_StructInner {
+typedef struct efKind03Init_StructInner {
     u8 pad[0x30];
-    func_801CE6F8_Struct *unk30;
-} func_801CEEF0_StructInner;
+    efRandomizePosHigh_Struct *unk30;
+} efKind03Init_StructInner;
 
-typedef struct func_801CEEF0_StructOuter {
+typedef struct efKind03Init_StructOuter {
     u8 pad[0x94];
     u8 unk94;
-} func_801CEEF0_StructOuter;
+} efKind03Init_StructOuter;
 
-extern void func_801CEF84();
+extern void efKind03Main();
 
-void func_801CEEF0(func_801CEEF0_StructOuter *arg0, func_801CEEF0_StructInner **arg1) {
+void efKind03Init(efKind03Init_StructOuter *arg0, efKind03Init_StructInner **arg1) {
     s32 var_s0;
     s8 sp2B;
 
     sp2B = 0;
-    if (func_801CE0E8((void *) arg0, &sp2B) == 0) {
+    if (efSetupDobjs((void *) arg0, &sp2B) == 0) {
         var_s0 = 0;
         if ((s32) arg0->unk94 > 0) {
             do {
-                func_801CE618((s32) arg0, arg1[var_s0]->unk30);
+                efRandomizePos((s32) arg0, arg1[var_s0]->unk30);
                 var_s0 = (var_s0 + 1) & 0xFF;
             } while (var_s0 < (s32) arg0->unk94);
         }
-        gobjSetMidProc((void *) arg0, (s32) func_801CEF84);
+        gobjSetMidProc((void *) arg0, (s32) efKind03Main);
     }
 }
 
-#define D_801CD5E0 D_801CD5E0__func_801CEF84
-#define D_801CD728 D_801CD728__func_801CEF84
-#define func_801CE5B0 func_801CE5B0__func_801CEF84
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CEF84
-#define func_801CE618 func_801CE618__func_801CEF84
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801CEF84
-#define func_801CE898 func_801CE898__func_801CEF84
+#define D_801CD5E0 D_801CD5E0__efKind03Main
+#define D_801CD728 D_801CD728__efKind03Main
+#define efDestroyDobjs efDestroyDobjs__efKind03Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind03Main
+#define efRandomizePos efRandomizePos__efKind03Main
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind03Main
+#define efDestroy efDestroy__efKind03Main
 extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
+#define efLerpColor D_801CD5E0
 extern void D_801CD728(void *, void *, f32);
-#define func_801CD728 D_801CD728
-typedef struct func_801CE5B0_Struct {
+#define efLerpColor2 D_801CD728
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE6F8_Struct {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-void func_801CE618(s32 arg0, struct func_801CE6F8_Struct *arg1);
-extern void func_801CE898();
+} efRandomizePosHigh_Struct;
+void efRandomizePos(s32 arg0, struct efRandomizePosHigh_Struct *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801CEF84_StructE {
+typedef struct efKind03Main_StructE {
     u8 pad0[8];
     f32 unk8;
     u8 padC[8];
@@ -1960,43 +1960,43 @@ typedef struct func_801CEF84_StructE {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CEF84_StructE;
-typedef struct func_801CEF84_StructI {
+} efKind03Main_StructE;
+typedef struct efKind03Main_StructI {
     u8 pad0[0x30];
-    func_801CEF84_StructE *unk30;
-} func_801CEF84_StructI;
-typedef struct func_801CEF84_StructQ {
+    efKind03Main_StructE *unk30;
+} efKind03Main_StructI;
+typedef struct efKind03Main_StructQ {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEF84_StructQ;
-typedef struct func_801CEF84_StructP {
+} efKind03Main_StructQ;
+typedef struct efKind03Main_StructP {
     u8 pad0[0xC];
-    func_801CEF84_StructQ *unkC;
+    efKind03Main_StructQ *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CEF84_StructP;
+} efKind03Main_StructP;
 
-void func_801CEF84(func_801CEF84_StructP *arg0, func_801CEF84_StructI **arg1) {
+void efKind03Main(efKind03Main_StructP *arg0, efKind03Main_StructI **arg1) {
     f32 t;
     f32 v;
     u8 i;
-    func_801CEF84_StructE *e;
+    efKind03Main_StructE *e;
 
     for (i = 0; i < arg0->unk94; i++) {
         t = (f64)((arg0->unk92 + i) % 10) / 10.0;
         e = arg1[i]->unk30;
         if ((f64)t < 0.1) {
-            func_801CE618((s32)arg0, (void *)e);
+            efRandomizePos((s32)arg0, (void *)e);
         }
         e->unk8 = (f64)e->unk8 + 0.5;
         e->unk14 = (f64)e->unk14 + 256.0 * ((f64)(i - arg0->unk94 / 2) - 0.5);
         e->unk14 = e->unk14 & 0x1FFF;
-        func_801CD5E0((void *)arg0, (void *)e, t);
-        func_801CD728((void *)arg0, (void *)e, t);
+        efLerpColor((void *)arg0, (void *)e, t);
+        efLerpColor2((void *)arg0, (void *)e, t);
         v = (f64)arg0->unk60 * (1.0 - (f64)t);
         e->unk20 = v;
         e->unk1C = v;
@@ -2005,84 +2005,84 @@ void func_801CEF84(func_801CEF84_StructP *arg0, func_801CEF84_StructI **arg1) {
     {
         s32 c = arg0->unk90 < arg0->unk92++;
         if (c || (arg0->unkC->unk4C & 0x8000)) {
-            func_801CE5B0((void *)arg0, (void *)arg1);
-            gobjSetMidProc(arg0, (s32)func_801CE898);
+            efDestroyDobjs((void *)arg0, (void *)arg1);
+            gobjSetMidProc(arg0, (s32)efDestroy);
         }
     }
 }
-#undef func_801CD5E0
-#undef func_801CD728
+#undef efLerpColor
+#undef efLerpColor2
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE618
-#undef func_801CE6F8_Struct
-#undef func_801CE898
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePos
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
 
 
 
-#define func_801CE0E8 func_801CE0E8__func_801CF1D0
-#define func_801CF2D4 func_801CF2D4__func_801CF1D0
-s32 func_801CE0E8(void *arg0, s8 *a1);
+#define efSetupDobjs efSetupDobjs__efKind04Init
+#define efKind04Main efKind04Main__efKind04Init
+s32 efSetupDobjs(void *arg0, s8 *a1);
 
 
-extern u8 func_801CF2D4[];
+extern u8 efKind04Main[];
 
-typedef struct func_801CF1D0_Struct2 {
+typedef struct efKind04Init_Struct2 {
     u8 pad0[8];
     f32 unk8;
     u8 pad1[0xC];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CF1D0_Struct2;
+} efKind04Init_Struct2;
 
-typedef struct func_801CF1D0_Struct1 {
+typedef struct efKind04Init_Struct1 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0xD];
-    func_801CF1D0_Struct2 *unk30;
-} func_801CF1D0_Struct1;
+    efKind04Init_Struct2 *unk30;
+} efKind04Init_Struct1;
 
-typedef struct func_801CF1D0_Struct {
+typedef struct efKind04Init_Struct {
     u8 pad0[0x60];
     f32 unk60;
     u8 pad1[0x30];
     u8 unk94;
-} func_801CF1D0_Struct;
+} efKind04Init_Struct;
 
-#undef func_801CE0E8
-#undef func_801CF2D4
-#define func_801CE0E8 func_801CE0E8__func_801CF1D0_c6f62ab5
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801CF1D0_c6f62ab5
-#define func_801CF1D0_Struct func_801CF1D0_Struct__func_801CF1D0_c6f62ab5
-#define func_801CF1D0_Struct1 func_801CF1D0_Struct1__func_801CF1D0_c6f62ab5
-#define func_801CF1D0_Struct2 func_801CF1D0_Struct2__func_801CF1D0_c6f62ab5
-#define func_801CF2D4 func_801CF2D4__func_801CF1D0_c6f62ab5
-#define func_801CF2D4_Obj func_801CF2D4_Obj__func_801CF1D0_c6f62ab5
-#define func_801CF2D4_Slot func_801CF2D4_Slot__func_801CF1D0_c6f62ab5
-#define func_801CF2D4_Struct func_801CF2D4_Struct__func_801CF1D0_c6f62ab5
-typedef struct func_801CF2D4_Obj {
+#undef efSetupDobjs
+#undef efKind04Main
+#define efSetupDobjs efSetupDobjs__efKind04Init_c6f62ab5
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Init_c6f62ab5
+#define efKind04Init_Struct efKind04Init_Struct__efKind04Init_c6f62ab5
+#define efKind04Init_Struct1 efKind04Init_Struct1__efKind04Init_c6f62ab5
+#define efKind04Init_Struct2 efKind04Init_Struct2__efKind04Init_c6f62ab5
+#define efKind04Main efKind04Main__efKind04Init_c6f62ab5
+#define efKind04Main_Obj efKind04Main_Obj__efKind04Init_c6f62ab5
+#define efKind04Main_Slot efKind04Main_Slot__efKind04Init_c6f62ab5
+#define efKind04Main_Struct efKind04Main_Struct__efKind04Init_c6f62ab5
+typedef struct efKind04Main_Obj {
     u8 pad0[8];
     f32 unk8;
     u8 padC[0xC];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CF2D4_Obj;
-typedef struct func_801CF2D4_Slot {
+} efKind04Main_Obj;
+typedef struct efKind04Main_Slot {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801CF2D4_Obj *unk30;
-} func_801CF2D4_Slot;
+    efKind04Main_Obj *unk30;
+} efKind04Main_Slot;
 typedef struct func_801CE1C8_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
 } func_801CE1C8_StructA;
-typedef struct func_801CF2D4_Struct {
+typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
     func_801CE1C8_StructA *unkC;
     u8 pad10[0x3C];
@@ -2101,41 +2101,41 @@ typedef struct func_801CF2D4_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CF2D4_Struct;
-void func_801CF2D4(func_801CF2D4_Struct *arg0, func_801CF2D4_Slot **arg1);
-s32 func_801CE0E8(void *arg0, s8 *a1);
+} efKind04Main_Struct;
+void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1);
+s32 efSetupDobjs(void *arg0, s8 *a1);
 
-typedef struct func_801CF1D0_Struct2 {
+typedef struct efKind04Init_Struct2 {
     u8 pad0[8];
     f32 unk8;
     u8 pad1[0xC];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CF1D0_Struct2;
+} efKind04Init_Struct2;
 
-typedef struct func_801CF1D0_Struct1 {
+typedef struct efKind04Init_Struct1 {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0xD];
-    func_801CF1D0_Struct2 *unk30;
-} func_801CF1D0_Struct1;
+    efKind04Init_Struct2 *unk30;
+} efKind04Init_Struct1;
 
-typedef struct func_801CF1D0_Struct {
+typedef struct efKind04Init_Struct {
     u8 pad0[0x60];
     f32 unk60;
     u8 pad1[0x30];
     u8 unk94;
-} func_801CF1D0_Struct;
+} efKind04Init_Struct;
 
-void func_801CF1D0(func_801CF1D0_Struct *arg0, func_801CF1D0_Struct1 **arg1) {
+void efKind04Init(efKind04Init_Struct *arg0, efKind04Init_Struct1 **arg1) {
     s8 flags[8];
     s32 i;
-    func_801CF1D0_Struct2 *p;
+    efKind04Init_Struct2 *p;
     f32 t;
 
     flags[3] = 0;
-    if (func_801CE0E8(arg0, &flags[3]) == 0) {
+    if (efSetupDobjs(arg0, &flags[3]) == 0) {
         for (i = 0; i < arg0->unk94; i++) {
             arg1[i]->unk22 = 0;
             p = arg1[i]->unk30;
@@ -2145,34 +2145,34 @@ void func_801CF1D0(func_801CF1D0_Struct *arg0, func_801CF1D0_Struct1 **arg1) {
             p->unk1C = t;
             p->unk18 = t;
         }
-        gobjSetMidProc(arg0, (s32)func_801CF2D4);
+        gobjSetMidProc(arg0, (s32)efKind04Main);
     }
 }
-#undef func_801CE0E8
+#undef efSetupDobjs
 #undef func_801CE1C8_StructA
-#undef func_801CF1D0_Struct
-#undef func_801CF1D0_Struct1
-#undef func_801CF1D0_Struct2
-#undef func_801CF2D4
-#undef func_801CF2D4_Obj
-#undef func_801CF2D4_Slot
-#undef func_801CF2D4_Struct
-#define func_801CE0E8 func_801CE0E8__func_801CF1D0
-#define func_801CF2D4 func_801CF2D4__func_801CF1D0
-#undef func_801CE0E8
-#undef func_801CF2D4
+#undef efKind04Init_Struct
+#undef efKind04Init_Struct1
+#undef efKind04Init_Struct2
+#undef efKind04Main
+#undef efKind04Main_Obj
+#undef efKind04Main_Slot
+#undef efKind04Main_Struct
+#define efSetupDobjs efSetupDobjs__efKind04Init
+#define efKind04Main efKind04Main__efKind04Init
+#undef efSetupDobjs
+#undef efKind04Main
 
 
 
-#define D_801CD5E0 D_801CD5E0__func_801CF2D4
-#define D_801CD728 D_801CD728__func_801CF2D4
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801CF2D4
-#define func_801CE330 func_801CE330__func_801CF2D4
-#define func_801CE5B0 func_801CE5B0__func_801CF2D4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF2D4
-#define func_801CE898 func_801CE898__func_801CF2D4
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801CF2D4
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801CF2D4
+#define D_801CD5E0 D_801CD5E0__efKind04Main
+#define D_801CD728 D_801CD728__efKind04Main
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main
+#define func_801CE330 func_801CE330__efKind04Main
+#define efDestroyDobjs efDestroyDobjs__efKind04Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main
+#define efDestroy efDestroy__efKind04Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind04Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind04Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
 typedef struct func_801CE1C8_StructA {
@@ -2181,37 +2181,37 @@ typedef struct func_801CE1C8_StructA {
     u16 unk4E;
 } func_801CE1C8_StructA;
 void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801CF2D4_Obj {
+typedef struct efKind04Main_Obj {
     u8 pad0[8];
     f32 unk8;
     u8 padC[0xC];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CF2D4_Obj;
-typedef struct func_801CF2D4_Slot {
+} efKind04Main_Obj;
+typedef struct efKind04Main_Slot {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801CF2D4_Obj *unk30;
-} func_801CF2D4_Slot;
-typedef struct func_801CF2D4_Struct {
+    efKind04Main_Obj *unk30;
+} efKind04Main_Slot;
+typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
     func_801CE1C8_StructA *unkC;
     u8 pad10[0x3C];
@@ -2230,26 +2230,26 @@ typedef struct func_801CF2D4_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CF2D4_Struct;
+} efKind04Main_Struct;
 
 
 #undef D_801CD5E0
 #undef D_801CD728
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#define D_801CD5E0 D_801CD5E0__func_801CF2D4_a74d747a
-#define D_801CD728 D_801CD728__func_801CF2D4_a74d747a
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801CF2D4_a74d747a
-#define func_801CE330 func_801CE330__func_801CF2D4_a74d747a
-#define func_801CE5B0 func_801CE5B0__func_801CF2D4_a74d747a
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF2D4_a74d747a
-#define func_801CE898 func_801CE898__func_801CF2D4_a74d747a
-#define func_801CF2D4_Obj func_801CF2D4_Obj__func_801CF2D4_a74d747a
-#define func_801CF2D4_Slot func_801CF2D4_Slot__func_801CF2D4_a74d747a
-#define func_801CF2D4_Struct func_801CF2D4_Struct__func_801CF2D4_a74d747a
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#define D_801CD5E0 D_801CD5E0__efKind04Main_a74d747a
+#define D_801CD728 D_801CD728__efKind04Main_a74d747a
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main_a74d747a
+#define func_801CE330 func_801CE330__efKind04Main_a74d747a
+#define efDestroyDobjs efDestroyDobjs__efKind04Main_a74d747a
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main_a74d747a
+#define efDestroy efDestroy__efKind04Main_a74d747a
+#define efKind04Main_Obj efKind04Main_Obj__efKind04Main_a74d747a
+#define efKind04Main_Slot efKind04Main_Slot__efKind04Main_a74d747a
+#define efKind04Main_Struct efKind04Main_Struct__efKind04Main_a74d747a
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 typedef struct func_801CE1C8_StructA {
@@ -2258,27 +2258,27 @@ typedef struct func_801CE1C8_StructA {
     u16 unk4E;
 } func_801CE1C8_StructA;
 void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801CF2D4_Obj {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind04Main_Obj {
     u8 pad0[8];
     f32 unk8;
     u8 padC[0xC];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CF2D4_Obj;
-typedef struct func_801CF2D4_Slot {
+} efKind04Main_Obj;
+typedef struct efKind04Main_Slot {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801CF2D4_Obj *unk30;
-} func_801CF2D4_Slot;
-typedef struct func_801CF2D4_Struct {
+    efKind04Main_Obj *unk30;
+} efKind04Main_Slot;
+typedef struct efKind04Main_Struct {
     u8 pad0[0xC];
     func_801CE1C8_StructA *unkC;
     u8 pad10[0x3C];
@@ -2297,15 +2297,15 @@ typedef struct func_801CF2D4_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CF2D4_Struct;
+} efKind04Main_Struct;
 
-void func_801CF2D4(func_801CF2D4_Struct *arg0, func_801CF2D4_Slot **arg1) {
+void efKind04Main(efKind04Main_Struct *arg0, efKind04Main_Slot **arg1) {
     f32 fs2;
     f32 s;
     u8 i;
     u16 sp8C;
     s16 t;
-    func_801CF2D4_Obj *o;
+    efKind04Main_Obj *o;
 
     sp8C = (u32)((f64)arg0->unk90 * 0.8);
     i = 0;
@@ -2329,50 +2329,50 @@ void func_801CF2D4(func_801CF2D4_Struct *arg0, func_801CF2D4_Slot **arg1) {
         } while (++i < arg0->unk94);
     }
     if ((arg0->unk94 * sp8C + arg0->unk90 < arg0->unk92++ && arg0->unk4C >= arg0->unk4E) || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CF2D4_Obj
-#undef func_801CF2D4_Slot
-#undef func_801CF2D4_Struct
-#define D_801CD5E0 D_801CD5E0__func_801CF2D4
-#define D_801CD728 D_801CD728__func_801CF2D4
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801CF2D4
-#define func_801CE330 func_801CE330__func_801CF2D4
-#define func_801CE5B0 func_801CE5B0__func_801CF2D4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF2D4
-#define func_801CE898 func_801CE898__func_801CF2D4
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind04Main_Obj
+#undef efKind04Main_Slot
+#undef efKind04Main_Struct
+#define D_801CD5E0 D_801CD5E0__efKind04Main
+#define D_801CD728 D_801CD728__efKind04Main
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind04Main
+#define func_801CE330 func_801CE330__efKind04Main
+#define efDestroyDobjs efDestroyDobjs__efKind04Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind04Main
+#define efDestroy efDestroy__efKind04Main
 #undef D_801CD5E0
 #undef D_801CD728
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
-#define func_801CF758 func_801CF758__func_801CF5F0
+#define efKind06Main efKind06Main__efKind06Init
 
-extern void func_801CF758();
+extern void efKind06Main();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 
-#undef func_801CF758
-#define func_801CE0E8 func_801CE0E8__func_801CF5F0_20693fe1
-#define func_801CF758 func_801CF758__func_801CF5F0_20693fe1
-s32 func_801CE0E8(void *arg0, s8 *a1);
-extern void func_801CF758();
+#undef efKind06Main
+#define efSetupDobjs efSetupDobjs__efKind06Init_20693fe1
+#define efKind06Main efKind06Main__efKind06Init_20693fe1
+s32 efSetupDobjs(void *arg0, s8 *a1);
+extern void efKind06Main();
 
-void func_801CF5F0(u8 *arg0, s32 *arg1) {
+void efKind06Init(u8 *arg0, s32 *arg1) {
     f32 *s0;
     s16 temp_s2;
     s16 temp_s3;
@@ -2380,7 +2380,7 @@ void func_801CF5F0(u8 *arg0, s32 *arg1) {
     s8 sp44[2];
 
     sp44[1] = 0;
-    if (func_801CE0E8(arg0, &sp44[1]) == 0) {
+    if (efSetupDobjs(arg0, &sp44[1]) == 0) {
         temp_s3 = randInt(0x2000);
         for (i = 0; i < arg0[0x94]; i++) {
             temp_s2 = (s16)((i << 13) / arg0[0x94] + temp_s3) & 0x1FFF;
@@ -2388,82 +2388,82 @@ void func_801CF5F0(u8 *arg0, s32 *arg1) {
             s0[1] += 6.5 * func_8001EB64(temp_s2);
             s0[3] += 6.5 * func_8001EAD0(temp_s2);
         }
-        gobjSetMidProc(arg0, (s32)func_801CF758);
+        gobjSetMidProc(arg0, (s32)efKind06Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801CF758
-#define func_801CF758 func_801CF758__func_801CF5F0
-#undef func_801CF758
+#undef efSetupDobjs
+#undef efKind06Main
+#define efKind06Main efKind06Main__efKind06Init
+#undef efKind06Main
 
 
-typedef struct func_801CF758_StructConfig {
+typedef struct efKind06Main_StructConfig {
     u8 pad[0x4C];
     u16 unk4C;
-} func_801CF758_StructConfig;
+} efKind06Main_StructConfig;
 
-typedef struct func_801CF758_StructLink {
+typedef struct efKind06Main_StructLink {
     u8 pad[0xC];
-    func_801CF758_StructConfig *unkC;
-} func_801CF758_StructLink;
+    efKind06Main_StructConfig *unkC;
+} efKind06Main_StructLink;
 
-typedef struct func_801CF758_StructObj {
+typedef struct efKind06Main_StructObj {
     u8 pad0[0xC];
-    func_801CF758_StructLink *unkC;
+    efKind06Main_StructLink *unkC;
     u8 pad10[0x20];
     s32 unk30;
     u8 pad34[0x5C];
     u16 unk90;
     u16 unk92;
-} func_801CF758_StructObj;
+} efKind06Main_StructObj;
 
-typedef struct func_801CF758_StructData {
+typedef struct efKind06Main_StructData {
     u8 pad[0x3E];
     u16 unk3E;
-} func_801CF758_StructData;
+} efKind06Main_StructData;
 
-typedef struct func_801CF758_StructInput {
+typedef struct efKind06Main_StructInput {
     u8 pad[0x30];
-    func_801CF758_StructData *unk30;
-} func_801CF758_StructInput;
+    efKind06Main_StructData *unk30;
+} efKind06Main_StructInput;
 
-#define func_801CF758_StructConfig func_801CF758_StructConfig__func_801CF758
-#define func_801CF758_StructData func_801CF758_StructData__func_801CF758
-#define func_801CF758_StructInput func_801CF758_StructInput__func_801CF758
-#define func_801CF758_StructLink func_801CF758_StructLink__func_801CF758
-#define func_801CF758_StructObj func_801CF758_StructObj__func_801CF758
+#define efKind06Main_StructConfig efKind06Main_StructConfig__efKind06Main
+#define efKind06Main_StructData efKind06Main_StructData__efKind06Main
+#define efKind06Main_StructInput efKind06Main_StructInput__efKind06Main
+#define efKind06Main_StructLink efKind06Main_StructLink__efKind06Main
+#define efKind06Main_StructObj efKind06Main_StructObj__efKind06Main
 
-typedef struct func_801CF758_StructConfig {
+typedef struct efKind06Main_StructConfig {
     u8 pad[0x4C];
     u16 unk4C;
-} func_801CF758_StructConfig;
+} efKind06Main_StructConfig;
 
-typedef struct func_801CF758_StructLink {
+typedef struct efKind06Main_StructLink {
     u8 pad[0xC];
-    func_801CF758_StructConfig *unkC;
-} func_801CF758_StructLink;
+    efKind06Main_StructConfig *unkC;
+} efKind06Main_StructLink;
 
-typedef struct func_801CF758_StructObj {
+typedef struct efKind06Main_StructObj {
     u8 pad0[0xC];
-    func_801CF758_StructLink *unkC;
+    efKind06Main_StructLink *unkC;
     u8 pad10[0x20];
     s32 unk30;
     u8 pad34[0x5C];
     u16 unk90;
     u16 unk92;
-} func_801CF758_StructObj;
+} efKind06Main_StructObj;
 
-typedef struct func_801CF758_StructData {
+typedef struct efKind06Main_StructData {
     u8 pad[0x3E];
     u16 unk3E;
-} func_801CF758_StructData;
+} efKind06Main_StructData;
 
-typedef struct func_801CF758_StructInput {
+typedef struct efKind06Main_StructInput {
     u8 pad[0x30];
-    func_801CF758_StructData *unk30;
-} func_801CF758_StructInput;
+    efKind06Main_StructData *unk30;
+} efKind06Main_StructInput;
 
-void func_801CF758(func_801CF758_StructObj *arg0, func_801CF758_StructInput **arg1) {
+void efKind06Main(efKind06Main_StructObj *arg0, efKind06Main_StructInput **arg1) {
     u16 sp26;
     s32 var_v1;
 
@@ -2476,30 +2476,30 @@ void func_801CF758(func_801CF758_StructObj *arg0, func_801CF758_StructInput **ar
         var_v1 = (arg0->unk30 & 0x20) ? 1 : 0;
     }
     if (((arg0->unk90 < arg0->unk92++) && (var_v1 != 0)) || (arg0->unkC->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CF758_StructConfig
-#undef func_801CF758_StructData
-#undef func_801CF758_StructInput
-#undef func_801CF758_StructLink
-#undef func_801CF758_StructObj
+#undef efKind06Main_StructConfig
+#undef efKind06Main_StructData
+#undef efKind06Main_StructInput
+#undef efKind06Main_StructLink
+#undef efKind06Main_StructObj
 
-#define gobjSetMidProc gobjSetMidProc__func_801CF824
-#define func_801CE0E8 func_801CE0E8__func_801CF824
+#define gobjSetMidProc gobjSetMidProc__efKind05Init
+#define efSetupDobjs efSetupDobjs__efKind05Init
 
-extern s32 func_801CE0E8(void *, s8 *);
+extern s32 efSetupDobjs(void *, s8 *);
 extern void gobjSetMidProc(void *, void *);
-extern void func_801CF894();
+extern void efKind05Main();
 
-void func_801CF824(void *arg0, void **arg1) {
+void efKind05Init(void *arg0, void **arg1) {
     s32 i;
     s8 sp23;
     void **p;
 
     sp23 = 0;
-    if (func_801CE0E8(arg0, &sp23) == 0) {
+    if (efSetupDobjs(arg0, &sp23) == 0) {
         i = 0;
         p = arg1;
         if (((u8 *) arg0)[0x94] > 0) {
@@ -2509,52 +2509,52 @@ void func_801CF824(void *arg0, void **arg1) {
                 p++;
             } while (i < (s32) ((u8 *) arg0)[0x94]);
         }
-        gobjSetMidProc(arg0, func_801CF894);
+        gobjSetMidProc(arg0, efKind05Main);
     }
 }
 #undef gobjSetMidProc
-#undef func_801CE0E8
+#undef efSetupDobjs
 
 
 
-#define D_801CD5E0 D_801CD5E0__func_801CF894
-#define D_801CD728 D_801CD728__func_801CF894
-#define func_801CE5B0 func_801CE5B0__func_801CF894
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF894
-#define func_801CE898 func_801CE898__func_801CF894
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801CF894
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801CF894
+#define D_801CD5E0 D_801CD5E0__efKind05Main
+#define D_801CD728 D_801CD728__efKind05Main
+#define efDestroyDobjs efDestroyDobjs__efKind05Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind05Main
+#define efDestroy efDestroy__efKind05Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind05Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind05Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801CF894_StructCfg {
+typedef struct efKind05Main_StructCfg {
     u8 pad0[0x4C];
     u16 flags;
-} func_801CF894_StructCfg;
+} efKind05Main_StructCfg;
 
-typedef struct func_801CF894_StructObj {
+typedef struct efKind05Main_StructObj {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CF894_StructObj;
+} efKind05Main_StructObj;
 
-typedef struct func_801CF894_StructArg {
+typedef struct efKind05Main_StructArg {
     u8 pad0[0xC];
-    func_801CF894_StructCfg *config;
+    efKind05Main_StructCfg *config;
     u8 pad10[0x70 - 0x10];
     f32 unk70;
     u8 pad74[0x78 - 0x74];
@@ -2565,52 +2565,52 @@ typedef struct func_801CF894_StructArg {
     u16 unk90;
     u16 timer;
     u8 count;
-} func_801CF894_StructArg;
+} efKind05Main_StructArg;
 
-typedef struct func_801CF894_StructE {
+typedef struct efKind05Main_StructE {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_801CF894_StructObj *unk30;
-} func_801CF894_StructE;
+    efKind05Main_StructObj *unk30;
+} efKind05Main_StructE;
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#define D_801CD5E0 D_801CD5E0__func_801CF894_fed96f9d
-#define D_801CD728 D_801CD728__func_801CF894_fed96f9d
-#define func_801CE5B0 func_801CE5B0__func_801CF894_fed96f9d
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF894_fed96f9d
-#define func_801CE898 func_801CE898__func_801CF894_fed96f9d
-#define func_801CF894_StructArg func_801CF894_StructArg__func_801CF894_fed96f9d
-#define func_801CF894_StructCfg func_801CF894_StructCfg__func_801CF894_fed96f9d
-#define func_801CF894_StructE func_801CF894_StructE__func_801CF894_fed96f9d
-#define func_801CF894_StructObj func_801CF894_StructObj__func_801CF894_fed96f9d
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#define D_801CD5E0 D_801CD5E0__efKind05Main_fed96f9d
+#define D_801CD728 D_801CD728__efKind05Main_fed96f9d
+#define efDestroyDobjs efDestroyDobjs__efKind05Main_fed96f9d
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind05Main_fed96f9d
+#define efDestroy efDestroy__efKind05Main_fed96f9d
+#define efKind05Main_StructArg efKind05Main_StructArg__efKind05Main_fed96f9d
+#define efKind05Main_StructCfg efKind05Main_StructCfg__efKind05Main_fed96f9d
+#define efKind05Main_StructE efKind05Main_StructE__efKind05Main_fed96f9d
+#define efKind05Main_StructObj efKind05Main_StructObj__efKind05Main_fed96f9d
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801CF894_StructCfg {
+typedef struct efKind05Main_StructCfg {
     u8 pad0[0x4C];
     u16 flags;
-} func_801CF894_StructCfg;
+} efKind05Main_StructCfg;
 
-typedef struct func_801CF894_StructObj {
+typedef struct efKind05Main_StructObj {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CF894_StructObj;
+} efKind05Main_StructObj;
 
-typedef struct func_801CF894_StructArg {
+typedef struct efKind05Main_StructArg {
     u8 pad0[0xC];
-    func_801CF894_StructCfg *config;
+    efKind05Main_StructCfg *config;
     u8 pad10[0x70 - 0x10];
     f32 unk70;
     u8 pad74[0x78 - 0x74];
@@ -2621,21 +2621,21 @@ typedef struct func_801CF894_StructArg {
     u16 unk90;
     u16 timer;
     u8 count;
-} func_801CF894_StructArg;
+} efKind05Main_StructArg;
 
-typedef struct func_801CF894_StructE {
+typedef struct efKind05Main_StructE {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_801CF894_StructObj *unk30;
-} func_801CF894_StructE;
+    efKind05Main_StructObj *unk30;
+} efKind05Main_StructE;
 
-void func_801CF894(func_801CF894_StructArg *arg0, func_801CF894_StructE **arg1) {
+void efKind05Main(efKind05Main_StructArg *arg0, efKind05Main_StructE **arg1) {
     f32 scale;
     s16 rem;
     u8 i;
     s32 base;
-    func_801CF894_StructObj *obj;
+    efKind05Main_StructObj *obj;
 
     if (arg0->timer < 5) {
         scale = (f32)(u32)arg0->timer / 5.0;
@@ -2668,35 +2668,35 @@ void func_801CF894(func_801CF894_StructArg *arg0, func_801CF894_StructE **arg1) 
         }
     }
     if (arg0->timer++ >= arg0->unk90 || (arg0->config->flags & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CF894_StructArg
-#undef func_801CF894_StructCfg
-#undef func_801CF894_StructE
-#undef func_801CF894_StructObj
-#define D_801CD5E0 D_801CD5E0__func_801CF894
-#define D_801CD728 D_801CD728__func_801CF894
-#define func_801CE5B0 func_801CE5B0__func_801CF894
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CF894
-#define func_801CE898 func_801CE898__func_801CF894
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind05Main_StructArg
+#undef efKind05Main_StructCfg
+#undef efKind05Main_StructE
+#undef efKind05Main_StructObj
+#define D_801CD5E0 D_801CD5E0__efKind05Main
+#define D_801CD728 D_801CD728__efKind05Main
+#define efDestroyDobjs efDestroyDobjs__efKind05Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind05Main
+#define efDestroy efDestroy__efKind05Main
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
-#define func_801CFD44 func_801CFD44__func_801CFCA0
+#define efKind07Main efKind07Main__efKind07Init
 
-struct func_801CFCA0_Struct {
+struct efKind07Init_Struct {
     u8 pad0[0x78];
     u8 unk78;
     u8 unk79;
@@ -2705,7 +2705,7 @@ struct func_801CFCA0_Struct {
     u8 unk94;
 };
 
-struct func_801CFCA0_Inner {
+struct efKind07Init_Inner {
     u8 pad0[0x10];
     s16 unk10;
     u8 pad1[0x18 - 0x12];
@@ -2714,21 +2714,21 @@ struct func_801CFCA0_Inner {
     f32 unk20;
 };
 
-struct func_801CFCA0_Outer {
+struct efKind07Init_Outer {
     u8 pad0[0x30];
-    struct func_801CFCA0_Inner *unk30;
+    struct efKind07Init_Inner *unk30;
 };
 
-extern void func_801CFD44();
+extern void efKind07Main();
 
-void func_801CFCA0(struct func_801CFCA0_Struct *arg0, struct func_801CFCA0_Outer **arg1) {
+void efKind07Init(struct efKind07Init_Struct *arg0, struct efKind07Init_Outer **arg1) {
     f32 temp_fv0;
     s8 sp2B;
-    struct func_801CFCA0_Inner *temp_v0;
+    struct efKind07Init_Inner *temp_v0;
 
     sp2B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp2B) == 0) {
+    if (efSetupDobjs(arg0, &sp2B) == 0) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = 0x800;
         temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 * 0.001);
@@ -2736,31 +2736,31 @@ void func_801CFCA0(struct func_801CFCA0_Struct *arg0, struct func_801CFCA0_Outer
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
         func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
-        gobjSetMidProc(arg0, (s32) func_801CFD44);
+        gobjSetMidProc(arg0, (s32) efKind07Main);
     }
 }
-#undef func_801CFD44
+#undef efKind07Main
 
 
-typedef struct func_801CFD44_StructC {
+typedef struct efKind07Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CFD44_StructC;
-typedef struct func_801CFD44_StructV {
+} efKind07Main_StructC;
+typedef struct efKind07Main_StructV {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
     u8 pad24[0x27];
     u8 unk4B;
-} func_801CFD44_StructV;
-typedef struct func_801CFD44_StructE {
+} efKind07Main_StructV;
+typedef struct efKind07Main_StructE {
     u8 pad0[0x30];
-    func_801CFD44_StructV *unk30;
-} func_801CFD44_StructE;
-typedef struct func_801CFD44_Struct {
+    efKind07Main_StructV *unk30;
+} efKind07Main_StructE;
+typedef struct efKind07Main_Struct {
     u8 pad0[0xC];
-    func_801CFD44_StructC *unkC;
+    efKind07Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x14];
@@ -2771,37 +2771,37 @@ typedef struct func_801CFD44_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801CFD44_Struct;
+} efKind07Main_Struct;
 
-#define func_801CD878 func_801CD878__func_801CFD44
-#define func_801CD994 func_801CD994__func_801CFD44
-#define func_801CE5B0 func_801CE5B0__func_801CFD44
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801CFD44
-#define func_801CE898 func_801CE898__func_801CFD44
-#define func_801CFD44_Struct func_801CFD44_Struct__func_801CFD44
-#define func_801CFD44_StructC func_801CFD44_StructC__func_801CFD44
-#define func_801CFD44_StructE func_801CFD44_StructE__func_801CFD44
-#define func_801CFD44_StructV func_801CFD44_StructV__func_801CFD44
+#define func_801CD878 func_801CD878__efKind07Main
+#define func_801CD994 func_801CD994__efKind07Main
+#define efDestroyDobjs efDestroyDobjs__efKind07Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind07Main
+#define efDestroy efDestroy__efKind07Main
+#define efKind07Main_Struct efKind07Main_Struct__efKind07Main
+#define efKind07Main_StructC efKind07Main_StructC__efKind07Main
+#define efKind07Main_StructE efKind07Main_StructE__efKind07Main
+#define efKind07Main_StructV efKind07Main_StructV__efKind07Main
 void func_801CD878(void *arg0, void **arg1);
 void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801CFD44_StructC { u8 pad0[0x4C]; u16 unk4C; } func_801CFD44_StructC;
-typedef struct func_801CFD44_StructV { u8 pad0[0x18]; f32 unk18, unk1C, unk20; u8 pad24[0x27]; u8 unk4B; } func_801CFD44_StructV;
-typedef struct func_801CFD44_StructE { u8 pad0[0x30]; func_801CFD44_StructV *unk30; } func_801CFD44_StructE;
-typedef struct func_801CFD44_Struct {
-    u8 pad0[0xC]; func_801CFD44_StructC *unkC; u8 pad10[0x50]; f32 unk60;
+typedef struct efKind07Main_StructC { u8 pad0[0x4C]; u16 unk4C; } efKind07Main_StructC;
+typedef struct efKind07Main_StructV { u8 pad0[0x18]; f32 unk18, unk1C, unk20; u8 pad24[0x27]; u8 unk4B; } efKind07Main_StructV;
+typedef struct efKind07Main_StructE { u8 pad0[0x30]; efKind07Main_StructV *unk30; } efKind07Main_StructE;
+typedef struct efKind07Main_Struct {
+    u8 pad0[0xC]; efKind07Main_StructC *unkC; u8 pad10[0x50]; f32 unk60;
     u8 pad64[0x14]; u8 unk78, unk79, unk7A; u8 pad7B[0x15]; u16 unk90, unk92; u8 unk94;
-} func_801CFD44_Struct;
+} efKind07Main_Struct;
 
-void func_801CFD44(func_801CFD44_Struct *arg0, func_801CFD44_StructE **arg1) {
-    func_801CFD44_StructV *v;
+void efKind07Main(efKind07Main_Struct *arg0, efKind07Main_StructE **arg1) {
+    efKind07Main_StructV *v;
     f32 f;
     u8 i;
 
@@ -2815,56 +2815,56 @@ void func_801CFD44(func_801CFD44_Struct *arg0, func_801CFD44_StructE **arg1) {
     }
     func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CBD70();
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        fxLightReset();
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_801CD878
 #undef func_801CD994
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CFD44_Struct
-#undef func_801CFD44_StructC
-#undef func_801CFD44_StructE
-#undef func_801CFD44_StructV
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind07Main_Struct
+#undef efKind07Main_StructC
+#undef efKind07Main_StructE
+#undef efKind07Main_StructV
 
-#define func_801CFFF4 func_801CFFF4__func_801CFF50
+#define efKind08Grow efKind08Grow__efKind08Init
 
-typedef struct func_801CFF50_StructInner {
+typedef struct efKind08Init_StructInner {
     u8 pad0[0x10];
     s16 unk10;
     u8 pad12[0x18 - 0x12];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801CFF50_StructInner;
+} efKind08Init_StructInner;
 
-typedef struct func_801CFF50_StructOuter {
+typedef struct efKind08Init_StructOuter {
     u8 pad0[0x30];
-    func_801CFF50_StructInner *unk30;
-} func_801CFF50_StructOuter;
+    efKind08Init_StructInner *unk30;
+} efKind08Init_StructOuter;
 
-typedef struct func_801CFF50_Struct {
+typedef struct efKind08Init_Struct {
     u8 pad0[0x78];
     u8 unk78;
     u8 unk79;
     u8 unk7A;
     u8 pad7B[0x94 - 0x7B];
     u8 unk94;
-} func_801CFF50_Struct;
+} efKind08Init_Struct;
 
-extern void func_801CFFF4();
+extern void efKind08Grow();
 
-void func_801CFF50(func_801CFF50_Struct *arg0, func_801CFF50_StructOuter **arg1) {
-    func_801CFF50_StructInner *temp_v0;
+void efKind08Init(efKind08Init_Struct *arg0, efKind08Init_StructOuter **arg1) {
+    efKind08Init_StructInner *temp_v0;
     s8 sp2B;
     f32 temp_fv0;
 
     sp2B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp2B) == 0) {
+    if (efSetupDobjs(arg0, &sp2B) == 0) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = 0x800;
         temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 * 0.001);
@@ -2872,17 +2872,17 @@ void func_801CFF50(func_801CFF50_Struct *arg0, func_801CFF50_StructOuter **arg1)
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
         func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
-        gobjSetMidProc(arg0, (s32) &func_801CFFF4);
+        gobjSetMidProc(arg0, (s32) &efKind08Grow);
     }
 }
-#undef func_801CFFF4
+#undef efKind08Grow
 
-#define func_801D0164 func_801D0164__func_801CFFF4
+#define efKind08Hold efKind08Hold__efKind08Grow
 
-struct func_801D0164_Struct;
-void func_801D0164(struct func_801D0164_Struct *arg0, s32 arg1);
+struct efKind08Hold_Struct;
+void efKind08Hold(struct efKind08Hold_Struct *arg0, s32 arg1);
 
-void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
+void efKind08Grow(func_801CE1C8_StructB *arg0, s32 **arg1) {
     f32 r;
     u8 i;
 
@@ -2900,8 +2900,8 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
         s32 c = q->unk4C;
         if (c & 0x8000) {
             q->unk4C = c + 1;
-            func_801CBD70();
-            func_801CE5B0((void *)arg0, (s32 *)arg1);
+            fxLightReset();
+            efDestroyDobjs((void *)arg0, (s32 *)arg1);
             return;
         }
         q = (func_801CE1C8_StructA *)(u32)arg0->unk92;
@@ -2911,76 +2911,76 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
             q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
             arg0->unk92 = 0;
             q->unk4C++;
-            gobjSetMidProc(arg0, (s32)&func_801D0164);
+            gobjSetMidProc(arg0, (s32)&efKind08Hold);
         }
     }
 }
-#undef func_801D0164
+#undef efKind08Hold
 
-#define func_801D01DC func_801D01DC__func_801D0164
+#define efKind08Shrink efKind08Shrink__efKind08Hold
 
-typedef struct func_801D0164_StructInner {
+typedef struct efKind08Hold_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D0164_StructInner;
+} efKind08Hold_StructInner;
 
-typedef struct func_801D0164_Struct {
+typedef struct efKind08Hold_Struct {
     u8 pad0[0xC];
-    func_801D0164_StructInner *unkC;
+    efKind08Hold_StructInner *unkC;
     u8 pad10[0x90 - 0x10];
     u16 unk90;
     u16 unk92;
-} func_801D0164_Struct;
+} efKind08Hold_Struct;
 
-extern void func_801D01DC();
+extern void efKind08Shrink();
 
-#undef func_801D01DC
-#define func_801CE5B0 func_801CE5B0__func_801D0164_8a817644
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0164_8a817644
-#define func_801D0164_Struct func_801D0164_Struct__func_801D0164_8a817644
-#define func_801D0164_StructInner func_801D0164_StructInner__func_801D0164_8a817644
-#define func_801D01DC func_801D01DC__func_801D0164_8a817644
-#define func_801D01DC_Struct func_801D01DC_Struct__func_801D0164_8a817644
-#define func_801D01DC_StructC func_801D01DC_StructC__func_801D0164_8a817644
-#define func_801D01DC_StructE func_801D01DC_StructE__func_801D0164_8a817644
-#define func_801D01DC_StructF func_801D01DC_StructF__func_801D0164_8a817644
-typedef struct func_801CE5B0_Struct {
+#undef efKind08Shrink
+#define efDestroyDobjs efDestroyDobjs__efKind08Hold_8a817644
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind08Hold_8a817644
+#define efKind08Hold_Struct efKind08Hold_Struct__efKind08Hold_8a817644
+#define efKind08Hold_StructInner efKind08Hold_StructInner__efKind08Hold_8a817644
+#define efKind08Shrink efKind08Shrink__efKind08Hold_8a817644
+#define efKind08Shrink_Struct efKind08Shrink_Struct__efKind08Hold_8a817644
+#define efKind08Shrink_StructC efKind08Shrink_StructC__efKind08Hold_8a817644
+#define efKind08Shrink_StructE efKind08Shrink_StructE__efKind08Hold_8a817644
+#define efKind08Shrink_StructF efKind08Shrink_StructF__efKind08Hold_8a817644
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801D01DC_StructC { u8 pad0[0x4C]; u16 unk4C; } func_801D01DC_StructC;
-typedef struct func_801D01DC_Struct {
-    u8 pad0[0xC]; func_801D01DC_StructC *unkC;
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efKind08Shrink_StructC { u8 pad0[0x4C]; u16 unk4C; } efKind08Shrink_StructC;
+typedef struct efKind08Shrink_Struct {
+    u8 pad0[0xC]; efKind08Shrink_StructC *unkC;
     u8 pad10[0x50]; f32 unk60;
     u8 pad64[0x14]; u8 unk78; u8 unk79; u8 unk7A;
     u8 pad7B[0x15]; u16 unk90; u16 unk92; u8 unk94;
-} func_801D01DC_Struct;
-typedef struct func_801D01DC_StructF { u8 pad0[0x18]; f32 unk18; f32 unk1C; f32 unk20; u8 pad24[0x27]; u8 unk4B; } func_801D01DC_StructF;
-typedef struct func_801D01DC_StructE { u8 pad0[0x30]; struct func_801D01DC_StructF *unk30; u8 pad34[0x17]; u8 unk4B; } func_801D01DC_StructE;
-void func_801D01DC(func_801D01DC_Struct *arg0, func_801D01DC_StructE **arg1);
+} efKind08Shrink_Struct;
+typedef struct efKind08Shrink_StructF { u8 pad0[0x18]; f32 unk18; f32 unk1C; f32 unk20; u8 pad24[0x27]; u8 unk4B; } efKind08Shrink_StructF;
+typedef struct efKind08Shrink_StructE { u8 pad0[0x30]; struct efKind08Shrink_StructF *unk30; u8 pad34[0x17]; u8 unk4B; } efKind08Shrink_StructE;
+void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1);
 
 
-typedef struct func_801D0164_StructInner {
+typedef struct efKind08Hold_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D0164_StructInner;
+} efKind08Hold_StructInner;
 
-typedef struct func_801D0164_Struct {
+typedef struct efKind08Hold_Struct {
     u8 pad0[0xC];
-    func_801D0164_StructInner *unkC;
+    efKind08Hold_StructInner *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
-} func_801D0164_Struct;
+} efKind08Hold_Struct;
 
-void func_801D0164(func_801D0164_Struct *arg0, s32 arg1)
+void efKind08Hold(efKind08Hold_Struct *arg0, s32 arg1)
 {
     s32 count;
     s32 exceeded;
     if (arg0->unkC->unk4C & 0x8000) {
-        func_801CBD70();
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
+        fxLightReset();
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
         return;
     }
     count = arg0->unk92;
@@ -2988,34 +2988,34 @@ void func_801D0164(func_801D0164_Struct *arg0, s32 arg1)
     arg0->unk92 = count + 1;
     if (exceeded) {
         arg0->unk92 = 0;
-        gobjSetMidProc(arg0, (s32)func_801D01DC);
+        gobjSetMidProc(arg0, (s32)efKind08Shrink);
     }
 }
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801D0164_Struct
-#undef func_801D0164_StructInner
-#undef func_801D01DC
-#undef func_801D01DC_Struct
-#undef func_801D01DC_StructC
-#undef func_801D01DC_StructE
-#undef func_801D01DC_StructF
-#define func_801D01DC func_801D01DC__func_801D0164
-#undef func_801D01DC
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efKind08Hold_Struct
+#undef efKind08Hold_StructInner
+#undef efKind08Shrink
+#undef efKind08Shrink_Struct
+#undef efKind08Shrink_StructC
+#undef efKind08Shrink_StructE
+#undef efKind08Shrink_StructF
+#define efKind08Shrink efKind08Shrink__efKind08Hold
+#undef efKind08Shrink
 
 
-typedef struct func_801D01DC_StructC { u8 pad0[0x4C]; u16 unk4C; } func_801D01DC_StructC;
-typedef struct func_801D01DC_StructE { u8 pad0[0x30]; struct func_801D01DC_StructF *unk30; u8 pad34[0x17]; u8 unk4B; } func_801D01DC_StructE;
-typedef struct func_801D01DC_StructF { u8 pad0[0x18]; f32 unk18; f32 unk1C; f32 unk20; u8 pad24[0x27]; u8 unk4B; } func_801D01DC_StructF;
-typedef struct func_801D01DC_Struct {
-    u8 pad0[0xC]; func_801D01DC_StructC *unkC;
+typedef struct efKind08Shrink_StructC { u8 pad0[0x4C]; u16 unk4C; } efKind08Shrink_StructC;
+typedef struct efKind08Shrink_StructE { u8 pad0[0x30]; struct efKind08Shrink_StructF *unk30; u8 pad34[0x17]; u8 unk4B; } efKind08Shrink_StructE;
+typedef struct efKind08Shrink_StructF { u8 pad0[0x18]; f32 unk18; f32 unk1C; f32 unk20; u8 pad24[0x27]; u8 unk4B; } efKind08Shrink_StructF;
+typedef struct efKind08Shrink_Struct {
+    u8 pad0[0xC]; efKind08Shrink_StructC *unkC;
     u8 pad10[0x50]; f32 unk60;
     u8 pad64[0x14]; u8 unk78; u8 unk79; u8 unk7A;
     u8 pad7B[0x15]; u16 unk90; u16 unk92; u8 unk94;
-} func_801D01DC_Struct;
+} efKind08Shrink_Struct;
 
-void func_801D01DC(func_801D01DC_Struct *arg0, func_801D01DC_StructE **arg1) {
-    func_801D01DC_StructF *v;
+void efKind08Shrink(efKind08Shrink_Struct *arg0, efKind08Shrink_StructE **arg1) {
+    efKind08Shrink_StructF *v;
     f32 t;
     f32 m;
     u8 i;
@@ -3038,52 +3038,52 @@ void func_801D01DC(func_801D01DC_Struct *arg0, func_801D01DC_StructE **arg1) {
         c = (s32)arg0->unk90 < o;
         arg0->unk92 = o + 1;
         if (c || (arg0->unkC->unk4C & 0x8000)) {
-            func_801CBD70();
-            func_801CE5B0((void *)arg0, (s32 *)arg1);
-            gobjSetMidProc(arg0, (s32)func_801CE898);
+            fxLightReset();
+            efDestroyDobjs((void *)arg0, (s32 *)arg1);
+            gobjSetMidProc(arg0, (s32)efDestroy);
         }
     }
 }
 
-#define D_801CD5E0 D_801CD5E0__func_801D03F4
-#define D_801CD728 D_801CD728__func_801D03F4
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801D03F4
-#define func_801CEC10_StructOuter func_801CEC10_StructOuter__func_801D03F4
-#define func_801D0594 func_801D0594__func_801D03F4
+#define D_801CD5E0 D_801CD5E0__efKind09Init
+#define D_801CD728 D_801CD728__efKind09Init
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind09Init
+#define efKind02Init_StructOuter efKind02Init_StructOuter__efKind09Init
+#define efKind09Main efKind09Main__efKind09Init
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE6F8_Struct {
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-typedef struct func_801CEC10_StructOuter {
+} efRandomizePosHigh_Struct;
+typedef struct efKind02Init_StructOuter {
     u8 pad[0x94];
     u8 unk94;
-} func_801CEC10_StructOuter;
+} efKind02Init_StructOuter;
 
-typedef struct func_801D03F4_StructB {
+typedef struct efKind09Init_StructB {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D03F4_StructB;
-typedef struct func_801D03F4_StructC {
+} efKind09Init_StructB;
+typedef struct efKind09Init_StructC {
     u8 pad0[0x30];
-    func_801D03F4_StructB *unk30;
-} func_801D03F4_StructC;
-extern void func_801D0594();
+    efKind09Init_StructB *unk30;
+} efKind09Init_StructC;
+extern void efKind09Main();
 
-void func_801D03F4(func_801CEC10_StructOuter *arg0, func_801D03F4_StructC **arg1) {
+void efKind09Init(efKind02Init_StructOuter *arg0, efKind09Init_StructC **arg1) {
     f64 d;
     s16 k;
     s8 sp75;
     f32 t;
     s32 i;
     s32 n;
-    func_801D03F4_StructB *p;
+    efKind09Init_StructB *p;
 
     sp75 = 0;
-    if (func_801CE0E8(arg0, &sp75) == 0) {
+    if (efSetupDobjs(arg0, &sp75) == 0) {
         i = 0;
         n = 0;
         if (arg0->unk94 > 0) {
@@ -3096,7 +3096,7 @@ void func_801D03F4(func_801CEC10_StructOuter *arg0, func_801D03F4_StructC **arg1
                     d = d - 10.0;
                 }
                 p = arg1[i]->unk30;
-                func_801CE6F8((s32)arg0, (func_801CE6F8_Struct *)p);
+                efRandomizePosHigh((s32)arg0, (efRandomizePosHigh_Struct *)p);
                 t = d / 10.0;
                 D_801CD5E0(arg0, p, t);
                 D_801CD728(arg0, p, t);
@@ -3108,50 +3108,50 @@ void func_801D03F4(func_801CEC10_StructOuter *arg0, func_801D03F4_StructC **arg1
                 p->unk18 = t;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D0594);
+        gobjSetMidProc(arg0, (s32)efKind09Main);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE6F8_Struct
-#undef func_801CEC10_StructOuter
-#undef func_801D0594
+#undef efRandomizePosHigh_Struct
+#undef efKind02Init_StructOuter
+#undef efKind09Main
 
-#define D_801CD5E0 D_801CD5E0__func_801D0594
-#define D_801CD728 D_801CD728__func_801D0594
-#define func_801CE5B0 func_801CE5B0__func_801D0594
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0594
-#define func_801CE6F8 func_801CE6F8__func_801D0594
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801D0594
-#define func_801CE898 func_801CE898__func_801D0594
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D0594
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D0594
+#define D_801CD5E0 D_801CD5E0__efKind09Main
+#define D_801CD728 D_801CD728__efKind09Main
+#define efDestroyDobjs efDestroyDobjs__efKind09Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind09Main
+#define efRandomizePosHigh efRandomizePosHigh__efKind09Main
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind09Main
+#define efDestroy efDestroy__efKind09Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind09Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind09Main
 extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
+#define efLerpColor D_801CD5E0
 extern void D_801CD728(u8 *, u8 *, f32);
-#define func_801CD728 D_801CD728
-typedef struct func_801CE5B0_Struct {
+#define efLerpColor2 D_801CD728
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE6F8_Struct {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-void func_801CE6F8(s32 arg0, func_801CE6F8_Struct *arg1);
-typedef struct func_801CE898_StructInner {
+} efRandomizePosHigh_Struct;
+void efRandomizePosHigh(s32 arg0, efRandomizePosHigh_Struct *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801D0594_StructB {
+typedef struct efKind09Main_StructB {
     u8 pad0[0x8];
     f32 unk8;
     u8 padC[0x8];
@@ -3162,14 +3162,14 @@ typedef struct func_801D0594_StructB {
     f32 unk20;
     u8 pad24[0xC];
     s32 unk30;
-} func_801D0594_StructB;
+} efKind09Main_StructB;
 
-typedef struct func_801D0594_StructC {
+typedef struct efKind09Main_StructC {
     u8 pad0[0x30];
-    func_801D0594_StructB *unk30;
-} func_801D0594_StructC;
+    efKind09Main_StructB *unk30;
+} efKind09Main_StructC;
 
-typedef struct func_801D0594_Struct {
+typedef struct efKind09Main_Struct {
     u8 pad0[0xC];
     struct { u8 pad0[0x4C]; u16 unk4C; } *unkC;
     u8 pad10[0x50];
@@ -3178,58 +3178,58 @@ typedef struct func_801D0594_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0594_Struct;
+} efKind09Main_Struct;
 
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CD5E0
-#undef func_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE6F8
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
-#define D_801CD5E0 D_801CD5E0__func_801D0594_b04a8456
-#define D_801CD728 D_801CD728__func_801D0594_b04a8456
-#define func_801CE5B0 func_801CE5B0__func_801D0594_b04a8456
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0594_b04a8456
-#define func_801CE6F8 func_801CE6F8__func_801D0594_b04a8456
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801D0594_b04a8456
-#define func_801CE898 func_801CE898__func_801D0594_b04a8456
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D0594_b04a8456
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D0594_b04a8456
-#define func_801D0594_Struct func_801D0594_Struct__func_801D0594_b04a8456
-#define func_801D0594_StructB func_801D0594_StructB__func_801D0594_b04a8456
-#define func_801D0594_StructC func_801D0594_StructC__func_801D0594_b04a8456
+#undef efLerpColor
+#undef efLerpColor2
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePosHigh
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
+#define D_801CD5E0 D_801CD5E0__efKind09Main_b04a8456
+#define D_801CD728 D_801CD728__efKind09Main_b04a8456
+#define efDestroyDobjs efDestroyDobjs__efKind09Main_b04a8456
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind09Main_b04a8456
+#define efRandomizePosHigh efRandomizePosHigh__efKind09Main_b04a8456
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind09Main_b04a8456
+#define efDestroy efDestroy__efKind09Main_b04a8456
+#define efDestroy_StructInner efDestroy_StructInner__efKind09Main_b04a8456
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind09Main_b04a8456
+#define efKind09Main_Struct efKind09Main_Struct__efKind09Main_b04a8456
+#define efKind09Main_StructB efKind09Main_StructB__efKind09Main_b04a8456
+#define efKind09Main_StructC efKind09Main_StructC__efKind09Main_b04a8456
 extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
+#define efLerpColor D_801CD5E0
 extern void D_801CD728(void *, void *, f32);
-#define func_801CD728 D_801CD728
-typedef struct func_801CE5B0_Struct {
+#define efLerpColor2 D_801CD728
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE6F8_Struct {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efRandomizePosHigh_Struct {
     u8 pad0[0x8];
     f32 unk8;
-} func_801CE6F8_Struct;
-void func_801CE6F8(s32 arg0, func_801CE6F8_Struct *arg1);
-typedef struct func_801CE898_StructInner {
+} efRandomizePosHigh_Struct;
+void efRandomizePosHigh(s32 arg0, efRandomizePosHigh_Struct *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801D0594_StructB {
+typedef struct efKind09Main_StructB {
     u8 pad0[0x8];
     f32 unk8;
     u8 padC[0x8];
@@ -3240,14 +3240,14 @@ typedef struct func_801D0594_StructB {
     f32 unk20;
     u8 pad24[0xC];
     s32 unk30;
-} func_801D0594_StructB;
+} efKind09Main_StructB;
 
-typedef struct func_801D0594_StructC {
+typedef struct efKind09Main_StructC {
     u8 pad0[0x30];
-    func_801D0594_StructB *unk30;
-} func_801D0594_StructC;
+    efKind09Main_StructB *unk30;
+} efKind09Main_StructC;
 
-typedef struct func_801D0594_Struct {
+typedef struct efKind09Main_Struct {
     u8 pad0[0xC];
     struct { u8 pad0[0x4C]; u16 unk4C; } *unkC;
     u8 pad10[0x50];
@@ -3256,17 +3256,17 @@ typedef struct func_801D0594_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0594_Struct;
+} efKind09Main_Struct;
 
 
-void func_801D0594(func_801D0594_Struct *arg0, func_801D0594_StructC **arg1) {
+void efKind09Main(efKind09Main_Struct *arg0, efKind09Main_StructC **arg1) {
     f32 temp_fs2;
     f32 temp;
     f64 var_fs1;
     u32 temp_v0;
     u8 j;
     s32 i;
-    func_801D0594_StructB *s0;
+    efKind09Main_StructB *s0;
 
     for (j = 0; j < arg0->unk94; j++) {
             i = j;
@@ -3279,104 +3279,104 @@ void func_801D0594(func_801D0594_Struct *arg0, func_801D0594_StructC **arg1) {
             }
             s0 = arg1[j]->unk30;
             if (temp_v0 == 0) {
-                func_801CE6F8((s32)arg0, (func_801CE6F8_Struct *)s0);
+                efRandomizePosHigh((s32)arg0, (efRandomizePosHigh_Struct *)s0);
             }
             s0->unk8 = s0->unk8 - 0.9f;
             s0->unk14 = (s16)(s32)((f64)s0->unk14 + 4096.0 * ((f64)(i - arg0->unk94 / 2) - 0.5));
             s0->unk14 = s0->unk14 & 0x1FFF;
             temp_fs2 = (f32)(var_fs1 / 10.0);
-            func_801CD5E0(arg0, s0, temp_fs2);
-            func_801CD728(arg0, s0, temp_fs2);
+            efLerpColor(arg0, s0, temp_fs2);
+            efLerpColor2(arg0, s0, temp_fs2);
             temp = (f32)((f64)arg0->unk60 * (1.0 - (f64)temp_fs2));
             s0->unk20 = temp;
             s0->unk1C = temp;
             s0->unk18 = temp;
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0(arg0, arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs(arg0, arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CD5E0
-#undef func_801CD728
+#undef efLerpColor
+#undef efLerpColor2
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE6F8
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
-#undef func_801D0594_Struct
-#undef func_801D0594_StructB
-#undef func_801D0594_StructC
-#define D_801CD5E0 D_801CD5E0__func_801D0594
-#define D_801CD728 D_801CD728__func_801D0594
-#define func_801CE5B0 func_801CE5B0__func_801D0594
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0594
-#define func_801CE6F8 func_801CE6F8__func_801D0594
-#define func_801CE6F8_Struct func_801CE6F8_Struct__func_801D0594
-#define func_801CE898 func_801CE898__func_801D0594
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D0594
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D0594
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePosHigh
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
+#undef efKind09Main_Struct
+#undef efKind09Main_StructB
+#undef efKind09Main_StructC
+#define D_801CD5E0 D_801CD5E0__efKind09Main
+#define D_801CD728 D_801CD728__efKind09Main
+#define efDestroyDobjs efDestroyDobjs__efKind09Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind09Main
+#define efRandomizePosHigh efRandomizePosHigh__efKind09Main
+#define efRandomizePosHigh_Struct efRandomizePosHigh_Struct__efKind09Main
+#define efDestroy efDestroy__efKind09Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind09Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind09Main
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE6F8
-#undef func_801CE6F8_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efRandomizePosHigh
+#undef efRandomizePosHigh_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
 
-typedef struct func_801D080C_Data {
+typedef struct efKind14Init_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D080C_Data;
-typedef struct func_801D080C_Obj {
+} efKind14Init_Data;
+typedef struct efKind14Init_Obj {
     u8 pad0[0x30];
-    func_801D080C_Data *unk30;
-} func_801D080C_Obj;
-typedef struct func_801D080C_Arg {
+    efKind14Init_Data *unk30;
+} efKind14Init_Obj;
+typedef struct efKind14Init_Arg {
     u8 pad0[0x88];
     f32 unk88;
     u8 pad8C[8];
     u8 unk94;
-} func_801D080C_Arg;
+} efKind14Init_Arg;
 
 extern s16 D_801BBE22;
 
-#define func_801CE0E8 func_801CE0E8__func_801D080C
-#define func_801CE7A8 func_801CE7A8__func_801D080C
-#define func_801D080C_Arg func_801D080C_Arg__func_801D080C
-#define func_801D080C_Data func_801D080C_Data__func_801D080C
-#define func_801D080C_Obj func_801D080C_Obj__func_801D080C
-s32 func_801CE0E8(void *arg0, s8 *a1);
-extern void func_801CE7A8();
+#define efSetupDobjs efSetupDobjs__efKind14Init
+#define efKindGenericMain efKindGenericMain__efKind14Init
+#define efKind14Init_Arg efKind14Init_Arg__efKind14Init
+#define efKind14Init_Data efKind14Init_Data__efKind14Init
+#define efKind14Init_Obj efKind14Init_Obj__efKind14Init
+s32 efSetupDobjs(void *arg0, s8 *a1);
+extern void efKindGenericMain();
 
 
-typedef struct func_801D080C_StructData {
+typedef struct efKind14Init_StructData {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D080C_Data;
-typedef struct func_801D080C_StructObj {
+} efKind14Init_Data;
+typedef struct efKind14Init_StructObj {
     u8 pad0[0x30];
-    func_801D080C_Data *unk30;
-} func_801D080C_Obj;
-typedef struct func_801D080C_StructArg {
+    efKind14Init_Data *unk30;
+} efKind14Init_Obj;
+typedef struct efKind14Init_StructArg {
     u8 pad0[0x88];
     f32 unk88;
     u8 pad8C[8];
     u8 unk94;
-} func_801D080C_Arg;
+} efKind14Init_Arg;
 
-void func_801D080C(func_801D080C_Arg *arg0, func_801D080C_Obj **arg1) {
+void efKind14Init(efKind14Init_Arg *arg0, efKind14Init_Obj **arg1) {
     f32 fs0;
     f32 fs1;
     f32 fv;
@@ -3385,13 +3385,13 @@ void func_801D080C(func_801D080C_Arg *arg0, func_801D080C_Obj **arg1) {
     s32 j;
     s8 sp53;
     u8 i;
-    func_801D080C_Data *d;
+    efKind14Init_Data *d;
 
     s0 = (s16)(D_801BBE22 - 0x800) & 0x1FFF;
     fs0 = func_8001EB64(s0);
     fs1 = func_8001EAD0(s0);
     sp53 = 0;
-    if (func_801CE0E8(arg0, &sp53) == 0) {
+    if (efSetupDobjs(arg0, &sp53) == 0) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
@@ -3406,62 +3406,62 @@ void func_801D080C(func_801D080C_Arg *arg0, func_801D080C_Obj **arg1) {
                 i++;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)efKindGenericMain);
     }
 }
-#undef func_801CE0E8
-#undef func_801CE7A8
-#undef func_801D080C_Arg
-#undef func_801D080C_Data
-#undef func_801D080C_Obj
+#undef efSetupDobjs
+#undef efKindGenericMain
+#undef efKind14Init_Arg
+#undef efKind14Init_Data
+#undef efKind14Init_Obj
 
-#define func_8002FC20 func_8002FC20__func_801D09F8
-#define func_801CE0E8 func_801CE0E8__func_801D09F8
-#define func_801D0C1C func_801D0C1C__func_801D09F8
-#define func_801D0C1C_StructA func_801D0C1C_StructA__func_801D09F8
-#define func_801D0C1C_StructB func_801D0C1C_StructB__func_801D09F8
-#define func_801D0C1C_StructC func_801D0C1C_StructC__func_801D09F8
-#define func_801D0C1C_StructD func_801D0C1C_StructD__func_801D09F8
+#define func_8002FC20 func_8002FC20__efKind15Init
+#define efSetupDobjs efSetupDobjs__efKind15Init
+#define efKind15Main efKind15Main__efKind15Init
+#define efKind15Main_StructA efKind15Main_StructA__efKind15Init
+#define efKind15Main_StructB efKind15Main_StructB__efKind15Init
+#define efKind15Main_StructC efKind15Main_StructC__efKind15Init
+#define efKind15Main_StructD efKind15Main_StructD__efKind15Init
 extern f32 func_8002FC20(f32);
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801D0C1C_StructB {
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind15Main_StructB {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D0C1C_StructB;
-typedef struct func_801D0C1C_StructA {
+} efKind15Main_StructB;
+typedef struct efKind15Main_StructA {
     u8 pad0[0xC];
-    func_801D0C1C_StructB *unkC;
+    efKind15Main_StructB *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0C1C_StructA;
-typedef struct func_801D0C1C_StructC {
+} efKind15Main_StructA;
+typedef struct efKind15Main_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D0C1C_StructC;
-typedef struct func_801D0C1C_StructD {
+} efKind15Main_StructC;
+typedef struct efKind15Main_StructD {
     u8 pad0[0x30];
-    func_801D0C1C_StructC *unk30;
-} func_801D0C1C_StructD;
-void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1);
+    efKind15Main_StructC *unk30;
+} efKind15Main_StructD;
+void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1);
 
 
-void func_801D09F8(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
+void efKind15Init(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
     f32 x, y, z, d;
-    func_801D0C1C_StructC *p;
+    efKind15Main_StructC *p;
     f32 r;
     s8 sp7F;
     u8 i;
 
     sp7F = 0;
-    if (func_801CE0E8(arg0, &sp7F) == 0) {
+    if (efSetupDobjs(arg0, &sp7F) == 0) {
         x = ((f32 *)arg0->unkC)[0x7C / 4];
         y = ((f32 *)arg0->unkC)[0x80 / 4];
         z = ((f32 *)arg0->unkC)[0xA0 / 4];
@@ -3479,114 +3479,114 @@ void func_801D09F8(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
             p->unk8 += (y + (f32)(randInt(200) - 100) / 1000.0) * r;
             p->unkC += (z + (f32)(randInt(200) - 100) / 1000.0) * r;
         }
-        gobjSetMidProc(arg0, (s32)func_801D0C1C);
+        gobjSetMidProc(arg0, (s32)efKind15Main);
     }
 }
 #undef func_8002FC20
-#undef func_801CE0E8
-#undef func_801D0C1C
-#undef func_801D0C1C_StructA
-#undef func_801D0C1C_StructB
-#undef func_801D0C1C_StructC
-#undef func_801D0C1C_StructD
+#undef efSetupDobjs
+#undef efKind15Main
+#undef efKind15Main_StructA
+#undef efKind15Main_StructB
+#undef efKind15Main_StructC
+#undef efKind15Main_StructD
 
-#define func_801CD878 func_801CD878__func_801D0C1C
-#define func_801CE5B0 func_801CE5B0__func_801D0C1C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0C1C
-#define func_801CE898 func_801CE898__func_801D0C1C
+#define func_801CD878 func_801CD878__efKind15Main
+#define efDestroyDobjs efDestroyDobjs__efKind15Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main
+#define efDestroy efDestroy__efKind15Main
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801D0C1C_StructB {
+typedef struct efKind15Main_StructB {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D0C1C_StructB;
+} efKind15Main_StructB;
 
-typedef struct func_801D0C1C_StructC {
+typedef struct efKind15Main_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D0C1C_StructC;
+} efKind15Main_StructC;
 
-typedef struct func_801D0C1C_StructD {
+typedef struct efKind15Main_StructD {
     u8 pad0[0x30];
-    func_801D0C1C_StructC *unk30;
-} func_801D0C1C_StructD;
+    efKind15Main_StructC *unk30;
+} efKind15Main_StructD;
 
-typedef struct func_801D0C1C_StructA {
+typedef struct efKind15Main_StructA {
     u8 pad0[0xC];
-    func_801D0C1C_StructB *unkC;
+    efKind15Main_StructB *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0C1C_StructA;
+} efKind15Main_StructA;
 
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#define func_801CD878 func_801CD878__func_801D0C1C_80cbbed5
-#define func_801CE5B0 func_801CE5B0__func_801D0C1C_80cbbed5
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0C1C_80cbbed5
-#define func_801CE898 func_801CE898__func_801D0C1C_80cbbed5
-#define func_801D0C1C_StructA func_801D0C1C_StructA__func_801D0C1C_80cbbed5
-#define func_801D0C1C_StructB func_801D0C1C_StructB__func_801D0C1C_80cbbed5
-#define func_801D0C1C_StructC func_801D0C1C_StructC__func_801D0C1C_80cbbed5
-#define func_801D0C1C_StructD func_801D0C1C_StructD__func_801D0C1C_80cbbed5
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#define func_801CD878 func_801CD878__efKind15Main_80cbbed5
+#define efDestroyDobjs efDestroyDobjs__efKind15Main_80cbbed5
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main_80cbbed5
+#define efDestroy efDestroy__efKind15Main_80cbbed5
+#define efKind15Main_StructA efKind15Main_StructA__efKind15Main_80cbbed5
+#define efKind15Main_StructB efKind15Main_StructB__efKind15Main_80cbbed5
+#define efKind15Main_StructC efKind15Main_StructC__efKind15Main_80cbbed5
+#define efKind15Main_StructD efKind15Main_StructD__efKind15Main_80cbbed5
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801D0C1C_StructB {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind15Main_StructB {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D0C1C_StructB;
-typedef struct func_801D0C1C_StructA {
+} efKind15Main_StructB;
+typedef struct efKind15Main_StructA {
     u8 pad0[0xC];
-    func_801D0C1C_StructB *unkC;
+    efKind15Main_StructB *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0C1C_StructA;
-typedef struct func_801D0C1C_StructC {
+} efKind15Main_StructA;
+typedef struct efKind15Main_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D0C1C_StructC;
-typedef struct func_801D0C1C_StructD {
+} efKind15Main_StructC;
+typedef struct efKind15Main_StructD {
     u8 pad0[0x30];
-    func_801D0C1C_StructC *unk30;
-} func_801D0C1C_StructD;
+    efKind15Main_StructC *unk30;
+} efKind15Main_StructD;
 
 
-void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
-    func_801D0C1C_StructB *b = arg0->unkC;
+void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
+    efKind15Main_StructB *b = arg0->unkC;
     f32 x = b->unk6C;
     f32 y = b->unk70;
     f32 z = b->unk74;
     u8 i;
-    func_801D0C1C_StructC *p;
+    efKind15Main_StructC *p;
 
     func_801CD878(arg0, (void **)arg1);
     i = 0;
@@ -3598,79 +3598,79 @@ void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
         i++;
     } while (i < arg0->unk94);
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D0C1C_StructA
-#undef func_801D0C1C_StructB
-#undef func_801D0C1C_StructC
-#undef func_801D0C1C_StructD
-#define func_801CD878 func_801CD878__func_801D0C1C
-#define func_801CE5B0 func_801CE5B0__func_801D0C1C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0C1C
-#define func_801CE898 func_801CE898__func_801D0C1C
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind15Main_StructA
+#undef efKind15Main_StructB
+#undef efKind15Main_StructC
+#undef efKind15Main_StructD
+#define func_801CD878 func_801CD878__efKind15Main
+#define efDestroyDobjs efDestroyDobjs__efKind15Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind15Main
+#define efDestroy efDestroy__efKind15Main
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
 
-#define func_801D0E2C func_801D0E2C__func_801D0DE4
+#define efKind16Main efKind16Main__efKind16Init
 
-typedef struct func_801D0DE4_Struct {
+typedef struct efKind16Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D0DE4_Struct;
+} efKind16Init_Struct;
 
-extern void func_801D0E2C();
+extern void efKind16Main();
 
-void func_801D0DE4(func_801D0DE4_Struct *arg0, s32 arg1) {
+void efKind16Init(efKind16Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801D0E2C);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind16Main);
     }
 }
-#undef func_801D0E2C
+#undef efKind16Main
 
 
-typedef struct func_801D0E2C_Vec {
+typedef struct efKind16Main_Vec {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D0E2C_Vec;
+} efKind16Main_Vec;
 
-typedef struct func_801D0E2C_Obj {
+typedef struct efKind16Main_Obj {
     u8 pad0[0x30];
-    func_801D0E2C_Vec *unk30;
-} func_801D0E2C_Obj;
+    efKind16Main_Vec *unk30;
+} efKind16Main_Obj;
 
-typedef struct func_801D0E2C_Inner {
+typedef struct efKind16Main_Inner {
     u8 pad[0x4C];
     u16 unk4C;
-} func_801D0E2C_Inner;
+} efKind16Main_Inner;
 
-typedef struct func_801D0E2C_Struct {
+typedef struct efKind16Main_Struct {
     u8 pad0[0xC];
-    func_801D0E2C_Inner *unkC;
+    efKind16Main_Inner *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0E2C_Struct;
+} efKind16Main_Struct;
 
-void func_801D0E2C(func_801D0E2C_Struct *arg0, func_801D0E2C_Obj **arg1) {
+void efKind16Main(efKind16Main_Struct *arg0, efKind16Main_Obj **arg1) {
     s32 i;
-    func_801D0E2C_Vec *v;
+    efKind16Main_Vec *v;
     f32 f;
     u32 t;
 
@@ -3690,24 +3690,24 @@ void func_801D0E2C(func_801D0E2C_Struct *arg0, func_801D0E2C_Obj **arg1) {
         }
     }
     if (arg0->unk90 < arg0->unk92++ ||(arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#define func_801CE0E8 func_801CE0E8__func_801D0F54
-#define func_801D1080 func_801D1080__func_801D0F54
-#define func_801D1080_Struct func_801D1080_Struct__func_801D0F54
-#define func_801D1080_StructB func_801D1080_StructB__func_801D0F54
-#define func_801D1080_StructC func_801D1080_StructC__func_801D0F54
-#define func_801D1080_StructD func_801D1080_StructD__func_801D0F54
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801D1080_StructD {
+#define efSetupDobjs efSetupDobjs__efKind17Init
+#define efKind17Main efKind17Main__efKind17Init
+#define efKind17Main_Struct efKind17Main_Struct__efKind17Init
+#define efKind17Main_StructB efKind17Main_StructB__efKind17Init
+#define efKind17Main_StructC efKind17Main_StructC__efKind17Init
+#define efKind17Main_StructD efKind17Main_StructD__efKind17Init
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind17Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D1080_StructD;
-typedef struct func_801D1080_Struct {
+} efKind17Main_StructD;
+typedef struct efKind17Main_Struct {
     u8 pad0[0xC];
-    func_801D1080_StructD *unkC;
+    efKind17Main_StructD *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     f32 unk70;
@@ -3716,43 +3716,43 @@ typedef struct func_801D1080_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D1080_Struct;
-typedef struct func_801D1080_StructB {
+} efKind17Main_Struct;
+typedef struct efKind17Main_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[4];
     s16 unk14;
-} func_801D1080_StructB;
-typedef struct func_801D1080_StructC {
+} efKind17Main_StructB;
+typedef struct efKind17Main_StructC {
     u8 pad0[0x30];
-    func_801D1080_StructB *unk30;
-} func_801D1080_StructC;
-void func_801D1080(func_801D1080_Struct *arg0, func_801D1080_StructC **arg1);
+    efKind17Main_StructB *unk30;
+} efKind17Main_StructC;
+void efKind17Main(efKind17Main_Struct *arg0, efKind17Main_StructC **arg1);
 
-typedef struct func_801D0F54_Struct {
+typedef struct efKind17Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D0F54_Struct;
+} efKind17Init_Struct;
 
-typedef struct func_801D0F54_StructData {
+typedef struct efKind17Init_StructData {
     u8 pad[4];
     f32 unk4, unk8, unkC;
-} func_801D0F54_StructData;
+} efKind17Init_StructData;
 
-typedef struct func_801D0F54_StructEntry {
+typedef struct efKind17Init_StructEntry {
     u8 pad[0x30];
-    func_801D0F54_StructData *unk30;
-} func_801D0F54_StructEntry;
+    efKind17Init_StructData *unk30;
+} efKind17Init_StructEntry;
 
-void func_801D0F54(func_801D0F54_Struct *arg0, func_801D0F54_StructEntry **arg1) {
-    func_801D0F54_StructData *data;
+void efKind17Init(efKind17Init_Struct *arg0, efKind17Init_StructEntry **arg1) {
+    efKind17Init_StructData *data;
     s8 sp3B;
     u8 i;
 
     sp3B = 0;
-    if (func_801CE0E8(arg0, &sp3B) == 0) {
+    if (efSetupDobjs(arg0, &sp3B) == 0) {
         i = 0;
         if ((s32)arg0->unk94 > 0) {
             do {
@@ -3763,36 +3763,36 @@ void func_801D0F54(func_801D0F54_Struct *arg0, func_801D0F54_StructEntry **arg1)
             i++;
             } while (i < (s32)arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D1080);
+        gobjSetMidProc(arg0, (s32)efKind17Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801D1080
-#undef func_801D1080_Struct
-#undef func_801D1080_StructB
-#undef func_801D1080_StructC
-#undef func_801D1080_StructD
+#undef efSetupDobjs
+#undef efKind17Main
+#undef efKind17Main_Struct
+#undef efKind17Main_StructB
+#undef efKind17Main_StructC
+#undef efKind17Main_StructD
 
 
-typedef struct func_801D1080_StructB {
+typedef struct efKind17Main_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[4];
     s16 unk14;
-} func_801D1080_StructB;
-typedef struct func_801D1080_StructC {
+} efKind17Main_StructB;
+typedef struct efKind17Main_StructC {
     u8 pad0[0x30];
-    func_801D1080_StructB *unk30;
-} func_801D1080_StructC;
-typedef struct func_801D1080_StructD {
+    efKind17Main_StructB *unk30;
+} efKind17Main_StructC;
+typedef struct efKind17Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D1080_StructD;
-typedef struct func_801D1080_Struct {
+} efKind17Main_StructD;
+typedef struct efKind17Main_Struct {
     u8 pad0[0xC];
-    func_801D1080_StructD *unkC;
+    efKind17Main_StructD *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     f32 unk70;
@@ -3801,12 +3801,12 @@ typedef struct func_801D1080_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D1080_Struct;
+} efKind17Main_Struct;
 
-void func_801D1080(func_801D1080_Struct *arg0, func_801D1080_StructC **arg1) {
+void efKind17Main(efKind17Main_Struct *arg0, efKind17Main_StructC **arg1) {
     u8 i;
     f32 x, y, z;
-    func_801D1080_StructB *v0;
+    efKind17Main_StructB *v0;
 
     x = arg0->unk6C;
     y = arg0->unk70;
@@ -3821,74 +3821,74 @@ void func_801D1080(func_801D1080_Struct *arg0, func_801D1080_StructC **arg1) {
         v0->unk14 = v0->unk14 & 0x1FFF;
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 
-#define func_801D12FC func_801D12FC__func_801D12A0
+#define efKind18Main efKind18Main__efKind18Init
 
-extern void func_801D12FC();
+extern void efKind18Main();
 
-typedef struct func_801D12A0_StructInner {
+typedef struct efKind18Init_StructInner {
     u8 pad0[0x10];
     s16 unk10;
-} func_801D12A0_StructInner;
+} efKind18Init_StructInner;
 
-typedef struct func_801D12A0_StructOuter {
+typedef struct efKind18Init_StructOuter {
     u8 pad0[0x30];
-    func_801D12A0_StructInner *unk30;
-} func_801D12A0_StructOuter;
+    efKind18Init_StructInner *unk30;
+} efKind18Init_StructOuter;
 
-typedef struct func_801D12A0_Struct {
+typedef struct efKind18Init_Struct {
     u8 pad0[0x94];
     u8 unk94;
-} func_801D12A0_Struct;
+} efKind18Init_Struct;
 
-void func_801D12A0(func_801D12A0_Struct *arg0, func_801D12A0_StructOuter **arg1) {
-    func_801D12A0_StructInner *inner;
+void efKind18Init(efKind18Init_Struct *arg0, efKind18Init_StructOuter **arg1) {
+    efKind18Init_StructInner *inner;
     s8 sp1B;
 
     sp1B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1B) == 0) {
+    if (efSetupDobjs(arg0, &sp1B) == 0) {
         inner = (*arg1)->unk30;
         inner->unk10 = 0x800;
-        gobjSetMidProc(arg0, (s32) func_801D12FC);
+        gobjSetMidProc(arg0, (s32) efKind18Main);
     }
 }
-#undef func_801D12FC
+#undef efKind18Main
 
 
-struct func_801D12FC_Sub {
+struct efKind18Main_Sub {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
 };
 
-struct func_801D12FC_Obj {
+struct efKind18Main_Obj {
     u8 pad0[0x30];
-    struct func_801D12FC_Sub *unk30;
+    struct efKind18Main_Sub *unk30;
 };
 
-struct func_801D12FC_Cfg {
+struct efKind18Main_Cfg {
     u8 pad0[0x4C];
     u16 unk4C;
 };
 
-struct func_801D12FC_Struct {
+struct efKind18Main_Struct {
     u8 pad0[0x0C];
-    struct func_801D12FC_Cfg *unkC;
+    struct efKind18Main_Cfg *unkC;
     u8 pad1[0x90 - 0x10];
     u16 unk90;
     u16 unk92;
     u8 unk94;
 };
 
-void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
+void efKind18Main(struct efKind18Main_Struct *arg0, s32 *arg1)
 {
-  struct func_801D12FC_Sub *temp_v0;
+  struct efKind18Main_Sub *temp_v0;
   unsigned int new_var;
   f32 temp_fv0;
   s32 var_v1;
@@ -3899,7 +3899,7 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
   {
     do
     {
-      temp_v0 = ((struct func_801D12FC_Obj *) arg1[var_v1])->unk30;
+      temp_v0 = ((struct efKind18Main_Obj *) arg1[var_v1])->unk30;
       var_v1 = (var_v1 + 1) & 0xFF;
       temp_v0->unk20 = (f32) (((f64) temp_v0->unk20) * 1.1);
       temp_fv0 = temp_v0->unk20;
@@ -3913,46 +3913,46 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
   arg0->unk92 = (u16) (temp_v0_2 + 1);
   if (new_var || (arg0->unkC->unk4C & 0x8000))
   {
-    func_801CE5B0((func_801CE5B0_Struct *) arg0, arg1);
-    gobjSetMidProc(arg0, (s32) func_801CE898);
+    efDestroyDobjs((efDestroyDobjs_Struct *) arg0, arg1);
+    gobjSetMidProc(arg0, (s32) efDestroy);
   }
 }
 
-#define func_801D1428 func_801D1428__func_801D13CC
+#define efKind19Main efKind19Main__efKind19Init
 
-extern void func_801D1428();
+extern void efKind19Main();
 
-typedef struct func_801D13CC_StructInner {
+typedef struct efKind19Init_StructInner {
     u8 pad0[0x10];
     s16 unk10;
-} func_801D13CC_StructInner;
+} efKind19Init_StructInner;
 
-typedef struct func_801D13CC_StructOuter {
+typedef struct efKind19Init_StructOuter {
     u8 pad0[0x30];
-    func_801D13CC_StructInner *unk30;
-} func_801D13CC_StructOuter;
+    efKind19Init_StructInner *unk30;
+} efKind19Init_StructOuter;
 
-typedef struct func_801D13CC_Struct {
+typedef struct efKind19Init_Struct {
     u8 pad0[0x94];
     u8 unk94;
-} func_801D13CC_Struct;
+} efKind19Init_Struct;
 
-void func_801D13CC(func_801D13CC_Struct *arg0, func_801D13CC_StructOuter **arg1) {
-    func_801D13CC_StructInner *inner;
+void efKind19Init(efKind19Init_Struct *arg0, efKind19Init_StructOuter **arg1) {
+    efKind19Init_StructInner *inner;
     s8 sp1B;
 
     sp1B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1B) == 0) {
+    if (efSetupDobjs(arg0, &sp1B) == 0) {
         inner = (*arg1)->unk30;
         inner->unk10 = 0x800;
-        gobjSetMidProc(arg0, (s32) func_801D1428);
+        gobjSetMidProc(arg0, (s32) efKind19Main);
     }
 }
-#undef func_801D1428
+#undef efKind19Main
 
 
-typedef struct func_801D1428_StructB {
+typedef struct efKind19Main_StructB {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -3962,18 +3962,18 @@ typedef struct func_801D1428_StructB {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801D1428_StructB;
-typedef struct func_801D1428_StructC {
+} efKind19Main_StructB;
+typedef struct efKind19Main_StructC {
     u8 pad0[0x30];
-    func_801D1428_StructB *unk30;
-} func_801D1428_StructC;
-typedef struct func_801D1428_StructD {
+    efKind19Main_StructB *unk30;
+} efKind19Main_StructC;
+typedef struct efKind19Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D1428_StructD;
-typedef struct func_801D1428_Struct {
+} efKind19Main_StructD;
+typedef struct efKind19Main_Struct {
     u8 pad0[0xC];
-    func_801D1428_StructD *unkC;
+    efKind19Main_StructD *unkC;
     u8 pad10[0x6B];
     u8 unk7B;
     u8 unk7C;
@@ -3984,14 +3984,14 @@ typedef struct func_801D1428_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D1428_Struct;
+} efKind19Main_Struct;
 
 extern u8 D_801CD500(s32, u8, f32);
 
-void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
+void efKind19Main(efKind19Main_Struct *arg0, efKind19Main_StructC **arg1) {
     u8 temp_v0;
     u8 i;
-    func_801D1428_StructB *v1;
+    efKind19Main_StructB *v1;
     f32 f;
     f32 r;
 
@@ -4013,43 +4013,43 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 
 
-typedef struct func_801D1598_Struct {
+typedef struct efKind20Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D1598_Struct;
-typedef struct func_801D1598_Inner {
+} efKind20Init_Struct;
+typedef struct efKind20Init_Inner {
     u8 pad[0x30];
     f32 *unk30;
-} func_801D1598_Inner;
+} efKind20Init_Inner;
 
-void func_801D1598(func_801D1598_Struct *arg0, func_801D1598_Inner **arg1) {
+void efKind20Init(efKind20Init_Struct *arg0, efKind20Init_Inner **arg1) {
     f32 *p;
     s8 sp43;
     u8 i;
 
     sp43 = 0;
-    if (func_801CE0E8(arg0, &sp43) == 0) {
+    if (efSetupDobjs(arg0, &sp43) == 0) {
         for (i = 0; i < arg0->unk94; i++) {
             p = arg1[i]->unk30;
             p[1] += ((f32)randInt(0xC8) - 100.0) / 10.0;
             p[3] += ((f32)randInt(0xC8) - 100.0) / 10.0;
         }
-        gobjSetMidProc(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)efKindGenericMain);
     }
 }
 
 
-typedef struct func_801D16BC_StructA {
+typedef struct efKind22Init_StructA {
     u8 pad0[0x94];
     u8 unk94;
-} func_801D16BC_StructA;
-typedef struct func_801D16BC_StructC {
+} efKind22Init_StructA;
+typedef struct efKind22Init_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -4058,27 +4058,27 @@ typedef struct func_801D16BC_StructC {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D16BC_StructC;
-typedef struct func_801D16BC_StructB {
+} efKind22Init_StructC;
+typedef struct efKind22Init_StructB {
     u8 pad0[0x30];
-    func_801D16BC_StructC *unk30;
-} func_801D16BC_StructB;
+    efKind22Init_StructC *unk30;
+} efKind22Init_StructB;
 
 
-void func_801D16BC(func_801D16BC_StructA *arg0, func_801D16BC_StructB **arg1) {
+void efKind22Init(efKind22Init_StructA *arg0, efKind22Init_StructB **arg1) {
     f32 temp_fs1;
     f32 temp_fs3;
     f32 temp_fs4;
     s16 temp_s0;
     s32 i;
     s8 sp5B;
-    func_801D16BC_StructC *p;
+    efKind22Init_StructC *p;
 
     temp_s0 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
     temp_fs3 = func_8001EB64(temp_s0);
     temp_fs4 = func_8001EAD0(temp_s0);
     sp5B = 0;
-    if (func_801CE0E8(arg0, &sp5B) == 0) {
+    if (efSetupDobjs(arg0, &sp5B) == 0) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
@@ -4093,68 +4093,68 @@ void func_801D16BC(func_801D16BC_StructA *arg0, func_801D16BC_StructB **arg1) {
                 p->unk18 = p->unk20;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)efKindGenericMain);
     }
 }
 
 
-typedef struct func_801D18BC_StructInner {
+typedef struct efKind23Init_StructInner {
     u8 pad0[0x12];
     s16 unk12;
-} func_801D18BC_StructInner;
+} efKind23Init_StructInner;
 
-typedef struct func_801D18BC_StructOuter {
+typedef struct efKind23Init_StructOuter {
     u8 pad0[0x30];
-    func_801D18BC_StructInner *unk30;
-} func_801D18BC_StructOuter;
+    efKind23Init_StructInner *unk30;
+} efKind23Init_StructOuter;
 
-typedef struct func_801D18BC_Struct {
+typedef struct efKind23Init_Struct {
     u8 pad0[0x94];
     u8 unk94;
     u8 pad95[0x98 - 0x95];
     s16 unk98;
-} func_801D18BC_Struct;
+} efKind23Init_Struct;
 
-extern void func_801D1918();
+extern void efKind23Main();
 
-void func_801D18BC(func_801D18BC_Struct *arg0, func_801D18BC_StructOuter **arg1) {
-    func_801D18BC_StructInner *inner;
+void efKind23Init(efKind23Init_Struct *arg0, efKind23Init_StructOuter **arg1) {
+    efKind23Init_StructInner *inner;
     s8 sp1B;
 
     sp1B = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1B) == 0) {
+    if (efSetupDobjs(arg0, &sp1B) == 0) {
         inner = (*arg1)->unk30;
         inner->unk12 = arg0->unk98;
-        gobjSetMidProc(arg0, (s32) func_801D1918);
+        gobjSetMidProc(arg0, (s32) efKind23Main);
     }
 }
 
 
 
-#define func_801CE898 func_801CE898__func_801D1918
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801D1918
-#define func_801CEB64_StructInner func_801CEB64_StructInner__func_801D1918
-#define func_801CEB64_StructOuter func_801CEB64_StructOuter__func_801D1918
-typedef struct func_801CEB64_StructC {
+#define efDestroy efDestroy__efKind23Main
+#define efKind01Main_StructC efKind01Main_StructC__efKind23Main
+#define efKind01Main_StructInner efKind01Main_StructInner__efKind23Main
+#define efKind01Main_StructOuter efKind01Main_StructOuter__efKind23Main
+typedef struct efKind01Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEB64_StructC;
-typedef struct func_801CEB64_StructInner {
+} efKind01Main_StructC;
+typedef struct efKind01Main_StructInner {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801CEB64_StructInner;
-typedef struct func_801CEB64_StructOuter {
+} efKind01Main_StructInner;
+typedef struct efKind01Main_StructOuter {
     u8 pad0[0x30];
-    func_801CEB64_StructInner *unk30;
-} func_801CEB64_StructOuter;
+    efKind01Main_StructInner *unk30;
+} efKind01Main_StructOuter;
 
-typedef struct func_801D1918_Struct {
+typedef struct efKind23Main_Struct {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x7B - 0x10];
     u8 unk7B;
     u8 unk7C;
@@ -4165,46 +4165,46 @@ typedef struct func_801D1918_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D1918_Struct;
+} efKind23Main_Struct;
 
-extern void func_801CE898();
+extern void efDestroy();
 
-#undef func_801CE898
-#undef func_801CEB64_StructC
-#undef func_801CEB64_StructInner
-#undef func_801CEB64_StructOuter
-#define func_801CE5B0 func_801CE5B0__func_801D1918_f98e8736
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D1918_f98e8736
-#define func_801CE898 func_801CE898__func_801D1918_f98e8736
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801D1918_f98e8736
-#define func_801CEB64_StructInner func_801CEB64_StructInner__func_801D1918_f98e8736
-#define func_801CEB64_StructOuter func_801CEB64_StructOuter__func_801D1918_f98e8736
-#define func_801D1918_Struct func_801D1918_Struct__func_801D1918_f98e8736
-typedef struct func_801CE5B0_Struct {
+#undef efDestroy
+#undef efKind01Main_StructC
+#undef efKind01Main_StructInner
+#undef efKind01Main_StructOuter
+#define efDestroyDobjs efDestroyDobjs__efKind23Main_f98e8736
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind23Main_f98e8736
+#define efDestroy efDestroy__efKind23Main_f98e8736
+#define efKind01Main_StructC efKind01Main_StructC__efKind23Main_f98e8736
+#define efKind01Main_StructInner efKind01Main_StructInner__efKind23Main_f98e8736
+#define efKind01Main_StructOuter efKind01Main_StructOuter__efKind23Main_f98e8736
+#define efKind23Main_Struct efKind23Main_Struct__efKind23Main_f98e8736
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CEB64_StructC {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efKind01Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CEB64_StructC;
-typedef struct func_801CEB64_StructInner {
+} efKind01Main_StructC;
+typedef struct efKind01Main_StructInner {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801CEB64_StructInner;
-typedef struct func_801CEB64_StructOuter {
+} efKind01Main_StructInner;
+typedef struct efKind01Main_StructOuter {
     u8 pad0[0x30];
-    func_801CEB64_StructInner *unk30;
-} func_801CEB64_StructOuter;
+    efKind01Main_StructInner *unk30;
+} efKind01Main_StructOuter;
 
 
-typedef struct func_801D1918_Struct {
+typedef struct efKind23Main_Struct {
     u8 pad0[0xC];
-    func_801CEB64_StructC *unkC;
+    efKind01Main_StructC *unkC;
     u8 pad10[0x7B - 0x10];
     u8 unk7B;
     u8 unk7C;
@@ -4215,14 +4215,14 @@ typedef struct func_801D1918_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D1918_Struct;
-extern void func_801CE898();
+} efKind23Main_Struct;
+extern void efDestroy();
 
-void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1) {
+void efKind23Main(efKind23Main_Struct *arg0, efKind01Main_StructOuter **arg1) {
     f32 r;
     u8 v;
     s32 i;
-    func_801CEB64_StructInner *p;
+    efKind01Main_StructInner *p;
 
     r = (f64)(arg0->unk92 + 1.0) / (f64)(arg0->unk90 + 1.0);
     v = D_801CD500(arg0->unk7B, arg0->unk7F, r);
@@ -4241,60 +4241,60 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CEB64_StructC
-#undef func_801CEB64_StructInner
-#undef func_801CEB64_StructOuter
-#undef func_801D1918_Struct
-#define func_801CE898 func_801CE898__func_801D1918
-#define func_801CEB64_StructC func_801CEB64_StructC__func_801D1918
-#define func_801CEB64_StructInner func_801CEB64_StructInner__func_801D1918
-#define func_801CEB64_StructOuter func_801CEB64_StructOuter__func_801D1918
-#undef func_801CE898
-#undef func_801CEB64_StructC
-#undef func_801CEB64_StructInner
-#undef func_801CEB64_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind01Main_StructC
+#undef efKind01Main_StructInner
+#undef efKind01Main_StructOuter
+#undef efKind23Main_Struct
+#define efDestroy efDestroy__efKind23Main
+#define efKind01Main_StructC efKind01Main_StructC__efKind23Main
+#define efKind01Main_StructInner efKind01Main_StructInner__efKind23Main
+#define efKind01Main_StructOuter efKind01Main_StructOuter__efKind23Main
+#undef efDestroy
+#undef efKind01Main_StructC
+#undef efKind01Main_StructInner
+#undef efKind01Main_StructOuter
 
 
-typedef struct func_801D1A88_StructA {
+typedef struct efKind24Init_StructA {
     u8 pad0[0x30];
-    struct func_801D1A88_StructB *unk30;
-} func_801D1A88_StructA;
-typedef struct func_801D1A88_StructB {
+    struct efKind24Init_StructB *unk30;
+} efKind24Init_StructA;
+typedef struct efKind24Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D1A88_StructB;
-typedef struct func_801D1A88_Struct {
+} efKind24Init_StructB;
+typedef struct efKind24Init_Struct {
     u8 pad0[0x88];
     f32 unk88;
     u8 pad8C[8];
     u8 unk94;
     u8 pad95[3];
     s16 unk98;
-} func_801D1A88_Struct;
+} efKind24Init_Struct;
 
-void func_801D1A88(func_801D1A88_Struct *arg0, func_801D1A88_StructA **arg1) {
+void efKind24Init(efKind24Init_Struct *arg0, efKind24Init_StructA **arg1) {
     f32 fs0;
     f32 fs1;
     s16 s4;
     u8 i;
     s32 s2;
-    func_801D1A88_StructB *s0;
+    efKind24Init_StructB *s0;
     s8 sp53;
     f32 v;
 
     fs0 = func_8001EB64(arg0->unk98);
     fs1 = func_8001EAD0(arg0->unk98);
     sp53 = 0;
-    if (func_801CE0E8(arg0, &sp53) == 0) {
+    if (efSetupDobjs(arg0, &sp53) == 0) {
         s4 = randInt(0x2000);
         for (i = 0; i < arg0->unk94; i++) {
             s2 = i << 13;
@@ -4305,24 +4305,24 @@ void func_801D1A88(func_801D1A88_Struct *arg0, func_801D1A88_StructA **arg1) {
             v = func_8001EAD0((s16)(s2 / arg0->unk94 + s4));
             s0->unk8 = s0->unk8 + arg0->unk88 * v;
         }
-        gobjSetMidProc(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)efKindGenericMain);
     }
 }
 
-typedef struct func_801D1C44_StructB {
+typedef struct efKind25Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D1C44_StructB;
-typedef struct func_801D1C44_StructA {
+} efKind25Init_StructB;
+typedef struct efKind25Init_StructA {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[8];
-    func_801D1C44_StructB *unk30;
-} func_801D1C44_StructA;
+    efKind25Init_StructB *unk30;
+} efKind25Init_StructA;
 
-void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
+void efKind25Init(efCreateDobjsType13_Struct *arg0, efKind25Init_StructA **arg1) {
     s32 i;
     s32 j;
     f32 sp6C;
@@ -4332,13 +4332,13 @@ void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
     s16 temp_s0 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
     s16 temp_s3;
     f32 fv;
-    func_801D1C44_StructB *p;
+    efKind25Init_StructB *p;
 
     sp6C = func_8001EB64(temp_s0);
     sp68 = func_8001EAD0(temp_s0);
     sp63 = 0;
-    if (func_801CDF5C(arg0, (s32)&sp63) != 0) {
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+    if (efCreateDobjsType13(arg0, (s32)&sp63) != 0) {
+        gobjSetMidProc(arg0, (s32)efDestroy);
         return;
     }
     temp_s3 = randInt(0x2000);
@@ -4358,7 +4358,7 @@ void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
             j = i;
         } while (i < arg0->unk94);
     }
-    gobjSetMidProc(arg0, (s32)func_801CE7A8);
+    gobjSetMidProc(arg0, (s32)efKindGenericMain);
 }
 
 
@@ -4367,53 +4367,53 @@ void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
 
 
 
-#define func_8002FC20 func_8002FC20__func_801D1E64
-#define func_801CE0E8 func_801CE0E8__func_801D1E64
-#define func_801D0C1C func_801D0C1C__func_801D1E64
-#define func_801D0C1C_StructA func_801D0C1C_StructA__func_801D1E64
-#define func_801D0C1C_StructB func_801D0C1C_StructB__func_801D1E64
-#define func_801D0C1C_StructC func_801D0C1C_StructC__func_801D1E64
-#define func_801D0C1C_StructD func_801D0C1C_StructD__func_801D1E64
+#define func_8002FC20 func_8002FC20__efKind26Init
+#define efSetupDobjs efSetupDobjs__efKind26Init
+#define efKind15Main efKind15Main__efKind26Init
+#define efKind15Main_StructA efKind15Main_StructA__efKind26Init
+#define efKind15Main_StructB efKind15Main_StructB__efKind26Init
+#define efKind15Main_StructC efKind15Main_StructC__efKind26Init
+#define efKind15Main_StructD efKind15Main_StructD__efKind26Init
 extern f32 func_8002FC20(f32);
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801D0C1C_StructB {
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind15Main_StructB {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D0C1C_StructB;
-typedef struct func_801D0C1C_StructA {
+} efKind15Main_StructB;
+typedef struct efKind15Main_StructA {
     u8 pad0[0xC];
-    func_801D0C1C_StructB *unkC;
+    efKind15Main_StructB *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D0C1C_StructA;
-typedef struct func_801D0C1C_StructC {
+} efKind15Main_StructA;
+typedef struct efKind15Main_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D0C1C_StructC;
-typedef struct func_801D0C1C_StructD {
+} efKind15Main_StructC;
+typedef struct efKind15Main_StructD {
     u8 pad0[0x30];
-    func_801D0C1C_StructC *unk30;
-} func_801D0C1C_StructD;
-void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1);
+    efKind15Main_StructC *unk30;
+} efKind15Main_StructD;
+void efKind15Main(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1);
 
 
-void func_801D1E64(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
+void efKind26Init(efKind15Main_StructA *arg0, efKind15Main_StructD **arg1) {
     f32 x, y, z, d;
-    func_801D0C1C_StructC *p;
+    efKind15Main_StructC *p;
     f32 r;
     s8 sp7F;
     u8 i;
 
     sp7F = 0;
-    if (func_801CE0E8(arg0, &sp7F) == 0) {
+    if (efSetupDobjs(arg0, &sp7F) == 0) {
         x = ((f32 *)arg0->unkC)[0x7C / 4];
         y = ((f32 *)arg0->unkC)[0x80 / 4];
         z = ((f32 *)arg0->unkC)[0xA0 / 4];
@@ -4431,27 +4431,27 @@ void func_801D1E64(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
             p->unk8 += (y + (f32)(randInt(200) - 100) / 1000.0) * r;
             p->unkC += (z + (f32)(randInt(200) - 100) / 1000.0) * r;
         }
-        gobjSetMidProc(arg0, (s32)func_801D0C1C);
+        gobjSetMidProc(arg0, (s32)efKind15Main);
     }
 }
 #undef func_8002FC20
-#undef func_801CE0E8
-#undef func_801D0C1C
-#undef func_801D0C1C_StructA
-#undef func_801D0C1C_StructB
-#undef func_801D0C1C_StructC
-#undef func_801D0C1C_StructD
+#undef efSetupDobjs
+#undef efKind15Main
+#undef efKind15Main_StructA
+#undef efKind15Main_StructB
+#undef efKind15Main_StructC
+#undef efKind15Main_StructD
 
 
-typedef struct func_801D2088_Struct {
+typedef struct efWanderXZ_Struct {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
-} func_801D2088_Struct;
+} efWanderXZ_Struct;
 
-void func_801D2088(s32 arg0, s32 arg1, s32 arg2) {
-    func_801D2088_Struct *p = (func_801D2088_Struct *)arg0;
+void efWanderXZ(s32 arg0, s32 arg1, s32 arg2) {
+    efWanderXZ_Struct *p = (efWanderXZ_Struct *)arg0;
     f64 d;
     f64 e;
 
@@ -4465,64 +4465,64 @@ void func_801D2088(s32 arg0, s32 arg1, s32 arg2) {
     if (p->unkC < e - 1.0) p->unkC = e - 1.0;
 }
 
-#define func_801D22B4 func_801D22B4__decl3224
-extern u8 func_801D22B4[];
-typedef struct func_801D2200_StructE { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; struct func_801D2200_StructF *unk30; } func_801D2200_StructE;
-typedef struct func_801D2200_StructF { u8 pad0[8]; f32 unk8; u8 padC[4]; u16 unk10; } func_801D2200_StructF;
-void func_801D2200(func_801CE5B0_Struct *arg0, func_801D2200_StructE **arg1) {
+#define efKind11Main efKind11Main__decl3224
+extern u8 efKind11Main[];
+typedef struct efKind11Init_StructE { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; struct efKind11Init_StructF *unk30; } efKind11Init_StructE;
+typedef struct efKind11Init_StructF { u8 pad0[8]; f32 unk8; u8 padC[4]; u16 unk10; } efKind11Init_StructF;
+void efKind11Init(efDestroyDobjs_Struct *arg0, efKind11Init_StructE **arg1) {
     s32 i;
     s8 sp23;
-    func_801D2200_StructF *t;
+    efKind11Init_StructF *t;
     sp23 = 0;
-    if (func_801CE0E8(arg0, &sp23) == 0) {
+    if (efSetupDobjs(arg0, &sp23) == 0) {
         for (i = 0; i < arg0->unk94; i++) {
             arg1[i]->unk22 = 0;
             t = arg1[i]->unk30;
             t->unk10 = 0x800;
             t->unk8 = t->unk8 + (i + 1) * 3.0;
         }
-        gobjSetMidProc(arg0, (s32)func_801D22B4);
+        gobjSetMidProc(arg0, (s32)efKind11Main);
     }
 }
-#undef func_801D22B4
+#undef efKind11Main
 
 
-#define B_801CD5E0 B_801CD5E0__func_801D22B4
-#define D_801CD5E0 D_801CD5E0__func_801D22B4
-#define D_801CD728 D_801CD728__func_801D22B4
-#define func_801CE5B0 func_801CE5B0__func_801D22B4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D22B4
-#define func_801CE898 func_801CE898__func_801D22B4
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D22B4
-#define func_801D2088 func_801D2088__func_801D22B4
-#define func_801D2530 func_801D2530__func_801D22B4
-#define func_801D2530_Elem func_801D2530_Elem__func_801D22B4
-#define func_801D2530_Struct func_801D2530_Struct__func_801D22B4
-#define func_801D2530_StructC func_801D2530_StructC__func_801D22B4
+#define B_801CD5E0 B_801CD5E0__efKind11Main
+#define D_801CD5E0 D_801CD5E0__efKind11Main
+#define D_801CD728 D_801CD728__efKind11Main
+#define efDestroyDobjs efDestroyDobjs__efKind11Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11Main
+#define efDestroy efDestroy__efKind11Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind11Main
+#define efWanderXZ efWanderXZ__efKind11Main
+#define efKind11Wait efKind11Wait__efKind11Main
+#define efKind11Wait_Elem efKind11Wait_Elem__efKind11Main
+#define efKind11Wait_Struct efKind11Wait_Struct__efKind11Main
+#define efKind11Wait_StructC efKind11Wait_StructC__efKind11Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-void func_801D2088(s32 arg0, s32 arg1, s32 arg2);
-typedef struct func_801D2530_Elem {
+} efDestroy_StructInner;
+void efWanderXZ(s32 arg0, s32 arg1, s32 arg2);
+typedef struct efKind11Wait_Elem {
     u8 pad0[0x30];
     s32 unk30;
-} func_801D2530_Elem;
-typedef struct func_801D2530_StructC {
+} efKind11Wait_Elem;
+typedef struct efKind11Wait_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2530_StructC;
-typedef struct func_801D2530_Struct {
+} efKind11Wait_StructC;
+typedef struct efKind11Wait_Struct {
     u8 pad0[0xC];
-    func_801D2530_StructC *unkC;
+    efKind11Wait_StructC *unkC;
     u8 pad10[0x6C - 0x10];
     s32 unk6C;
     u8 pad70[4];
@@ -4532,21 +4532,21 @@ typedef struct func_801D2530_Struct {
     u8 pad8C[0x92 - 0x8C];
     u16 unk92;
     u8 unk94;
-} func_801D2530_Struct;
-void func_801D2530(func_801D2530_Struct *arg0, func_801D2530_Elem **arg1);
+} efKind11Wait_Struct;
+void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1);
 
 extern void B_801CD5E0(void *, void *, f32);
 
-typedef struct func_801D22B4_StructB {
+typedef struct efKind11Main_StructB {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
     f32 *unk30;
-} func_801D22B4_StructB;
+} efKind11Main_StructB;
 
-typedef struct func_801D22B4_StructA {
+typedef struct efKind11Main_StructA {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
+    efDestroy_StructInner *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[8];
@@ -4557,57 +4557,57 @@ typedef struct func_801D22B4_StructA {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D22B4_StructA;
+} efKind11Main_StructA;
 
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801D2088
-#undef func_801D2530
-#undef func_801D2530_Elem
-#undef func_801D2530_Struct
-#undef func_801D2530_StructC
-#define D_801CD5E0 D_801CD5E0__func_801D22B4_bfd69ad0
-#define D_801CD728 D_801CD728__func_801D22B4_bfd69ad0
-#define func_801CE5B0 func_801CE5B0__func_801D22B4_bfd69ad0
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D22B4_bfd69ad0
-#define func_801CE898 func_801CE898__func_801D22B4_bfd69ad0
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D22B4_bfd69ad0
-#define func_801D2088 func_801D2088__func_801D22B4_bfd69ad0
-#define func_801D22B4_StructA func_801D22B4_StructA__func_801D22B4_bfd69ad0
-#define func_801D22B4_StructB func_801D22B4_StructB__func_801D22B4_bfd69ad0
-#define func_801D2530 func_801D2530__func_801D22B4_bfd69ad0
-#define func_801D2530_Elem func_801D2530_Elem__func_801D22B4_bfd69ad0
-#define func_801D2530_Struct func_801D2530_Struct__func_801D22B4_bfd69ad0
-#define func_801D2530_StructC func_801D2530_StructC__func_801D22B4_bfd69ad0
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efWanderXZ
+#undef efKind11Wait
+#undef efKind11Wait_Elem
+#undef efKind11Wait_Struct
+#undef efKind11Wait_StructC
+#define D_801CD5E0 D_801CD5E0__efKind11Main_bfd69ad0
+#define D_801CD728 D_801CD728__efKind11Main_bfd69ad0
+#define efDestroyDobjs efDestroyDobjs__efKind11Main_bfd69ad0
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11Main_bfd69ad0
+#define efDestroy efDestroy__efKind11Main_bfd69ad0
+#define efDestroy_StructInner efDestroy_StructInner__efKind11Main_bfd69ad0
+#define efWanderXZ efWanderXZ__efKind11Main_bfd69ad0
+#define efKind11Main_StructA efKind11Main_StructA__efKind11Main_bfd69ad0
+#define efKind11Main_StructB efKind11Main_StructB__efKind11Main_bfd69ad0
+#define efKind11Wait efKind11Wait__efKind11Main_bfd69ad0
+#define efKind11Wait_Elem efKind11Wait_Elem__efKind11Main_bfd69ad0
+#define efKind11Wait_Struct efKind11Wait_Struct__efKind11Main_bfd69ad0
+#define efKind11Wait_StructC efKind11Wait_StructC__efKind11Main_bfd69ad0
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-void func_801D2088(s32 arg0, s32 arg1, s32 arg2);
-typedef struct func_801D2530_Elem {
+} efDestroy_StructInner;
+void efWanderXZ(s32 arg0, s32 arg1, s32 arg2);
+typedef struct efKind11Wait_Elem {
     u8 pad0[0x30];
     s32 unk30;
-} func_801D2530_Elem;
-typedef struct func_801D2530_StructC {
+} efKind11Wait_Elem;
+typedef struct efKind11Wait_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2530_StructC;
-typedef struct func_801D2530_Struct {
+} efKind11Wait_StructC;
+typedef struct efKind11Wait_Struct {
     u8 pad0[0xC];
-    func_801D2530_StructC *unkC;
+    efKind11Wait_StructC *unkC;
     u8 pad10[0x6C - 0x10];
     s32 unk6C;
     u8 pad70[4];
@@ -4617,27 +4617,27 @@ typedef struct func_801D2530_Struct {
     u8 pad8C[0x92 - 0x8C];
     u16 unk92;
     u8 unk94;
-} func_801D2530_Struct;
-void func_801D2530(func_801D2530_Struct *arg0, func_801D2530_Elem **arg1);
+} efKind11Wait_Struct;
+void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1);
 
 
-typedef struct func_801D22B4_StructP {
+typedef struct efKind11Main_StructP {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D22B4_StructP;
+} efKind11Main_StructP;
 
-typedef struct func_801D22B4_StructB {
+typedef struct efKind11Main_StructB {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D22B4_StructP *unk30;
-} func_801D22B4_StructB;
+    efKind11Main_StructP *unk30;
+} efKind11Main_StructB;
 
-typedef struct func_801D22B4_StructA {
+typedef struct efKind11Main_StructA {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
+    efDestroy_StructInner *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[8];
@@ -4648,16 +4648,16 @@ typedef struct func_801D22B4_StructA {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D22B4_StructA;
+} efKind11Main_StructA;
 
-void func_801D22B4(func_801D22B4_StructA *arg0, func_801D22B4_StructB **arg1) {
+void efKind11Main(efKind11Main_StructA *arg0, efKind11Main_StructB **arg1) {
     u8 n;
     s32 m;
     u16 i;
     s32 d;
     s32 offset;
     f32 t;
-    func_801D22B4_StructP *p;
+    efKind11Main_StructP *p;
     f32 v;
     f32 r;
 
@@ -4678,7 +4678,7 @@ void func_801D22B4(func_801D22B4_StructA *arg0, func_801D22B4_StructB **arg1) {
             p->unk1C = v;
             p->unk18 = v;
         } else {
-            func_801D2088((s32)p, arg0->unk6C, arg0->unk74);
+            efWanderXZ((s32)p, arg0->unk6C, arg0->unk74);
         }
         m = n = arg0->unk94;
     }
@@ -4688,61 +4688,61 @@ void func_801D22B4(func_801D22B4_StructA *arg0, func_801D22B4_StructB **arg1) {
     }
     D_801CD924(0x30, 0x80, 0xA0, r);
     if (arg0->unkC->unk4C & 0x8000) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
         return;
     }
     if (arg0->unk90 < arg0->unk92++) {
         arg0->unkC->unk4C = arg0->unkC->unk4C + 1;
-        gobjSetMidProc(arg0, (s32)func_801D2530);
+        gobjSetMidProc(arg0, (s32)efKind11Wait);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801D2088
-#undef func_801D22B4_StructA
-#undef func_801D22B4_StructB
-#undef func_801D2530
-#undef func_801D2530_Elem
-#undef func_801D2530_Struct
-#undef func_801D2530_StructC
-#define D_801CD5E0 D_801CD5E0__func_801D22B4
-#define D_801CD728 D_801CD728__func_801D22B4
-#define func_801CE5B0 func_801CE5B0__func_801D22B4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D22B4
-#define func_801CE898 func_801CE898__func_801D22B4
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D22B4
-#define func_801D2088 func_801D2088__func_801D22B4
-#define func_801D2530 func_801D2530__func_801D22B4
-#define func_801D2530_Elem func_801D2530_Elem__func_801D22B4
-#define func_801D2530_Struct func_801D2530_Struct__func_801D22B4
-#define func_801D2530_StructC func_801D2530_StructC__func_801D22B4
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efWanderXZ
+#undef efKind11Main_StructA
+#undef efKind11Main_StructB
+#undef efKind11Wait
+#undef efKind11Wait_Elem
+#undef efKind11Wait_Struct
+#undef efKind11Wait_StructC
+#define D_801CD5E0 D_801CD5E0__efKind11Main
+#define D_801CD728 D_801CD728__efKind11Main
+#define efDestroyDobjs efDestroyDobjs__efKind11Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11Main
+#define efDestroy efDestroy__efKind11Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind11Main
+#define efWanderXZ efWanderXZ__efKind11Main
+#define efKind11Wait efKind11Wait__efKind11Main
+#define efKind11Wait_Elem efKind11Wait_Elem__efKind11Main
+#define efKind11Wait_Struct efKind11Wait_Struct__efKind11Main
+#define efKind11Wait_StructC efKind11Wait_StructC__efKind11Main
 #undef B_801CD5E0
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801D2088
-#undef func_801D2530
-#undef func_801D2530_Elem
-#undef func_801D2530_Struct
-#undef func_801D2530_StructC
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efWanderXZ
+#undef efKind11Wait
+#undef efKind11Wait_Elem
+#undef efKind11Wait_Struct
+#undef efKind11Wait_StructC
 
-#define func_801D2088 func_801D2088__func_801D2530
+#define efWanderXZ efWanderXZ__efKind11Wait
 
-typedef struct func_801D2530_StructC {
+typedef struct efKind11Wait_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2530_StructC;
-typedef struct func_801D2530_Struct {
+} efKind11Wait_StructC;
+typedef struct efKind11Wait_Struct {
     u8 pad0[0xC];
-    func_801D2530_StructC *unkC;
+    efKind11Wait_StructC *unkC;
     u8 pad10[0x6C - 0x10];
     s32 unk6C;
     u8 pad70[4];
@@ -4752,99 +4752,99 @@ typedef struct func_801D2530_Struct {
     u8 pad8C[0x92 - 0x8C];
     u16 unk92;
     u8 unk94;
-} func_801D2530_Struct;
-typedef struct func_801D2530_Elem {
+} efKind11Wait_Struct;
+typedef struct efKind11Wait_Elem {
     u8 pad0[0x30];
     s32 unk30;
-} func_801D2530_Elem;
-extern void func_801D2088(s32, s32, s32);
+} efKind11Wait_Elem;
+extern void efWanderXZ(s32, s32, s32);
 extern void sndPlay(s32);
-#define func_801D2638 func_801D2638__decl2491
-extern u8 func_801D2638[];
+#define efKind11ShrinkOwner efKind11ShrinkOwner__decl2491
+extern u8 efKind11ShrinkOwner[];
 #define func_801D277C func_801D277C__decl2104
 extern u8 func_801D277C[];
 
-void func_801D2530(func_801D2530_Struct *arg0, func_801D2530_Elem **arg1) {
+void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1) {
     u16 i;
     s32 v;
 
     for (i = 0; i < arg0->unk94; i++) {
-        func_801D2088(arg1[i]->unk30, arg0->unk6C, arg0->unk74);
+        efWanderXZ(arg1[i]->unk30, arg0->unk6C, arg0->unk74);
     }
     v = arg0->unkC->unk4C;
     if (v & 0x8000) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
         return;
     }
     if (v >= 3) {
         arg0->unk92 = 0;
         if (arg0->unk88 == 1.0f) {
             sndPlay(0x10E);
-            gobjSetMidProc(arg0, (s32)func_801D2638);
+            gobjSetMidProc(arg0, (s32)efKind11ShrinkOwner);
         } else {
             sndPlay(0x10F);
             gobjSetMidProc(arg0, (s32)func_801D277C);
         }
     }
 }
-#undef func_801D2638
+#undef efKind11ShrinkOwner
 #undef func_801D277C
-#undef func_801D2088
+#undef efWanderXZ
 
 
 
-#define func_801CE5B0 func_801CE5B0__func_801D2638
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D2638
-#define func_801CE898 func_801CE898__func_801D2638
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D2638
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D2638
-typedef struct func_801CE5B0_Struct {
+#define efDestroyDobjs efDestroyDobjs__efKind11ShrinkOwner
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11ShrinkOwner
+#define efDestroy efDestroy__efKind11ShrinkOwner
+#define efDestroy_StructInner efDestroy_StructInner__efKind11ShrinkOwner
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind11ShrinkOwner
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
 
-typedef struct func_801D2638_StructVec {
+typedef struct efKind11ShrinkOwner_StructVec {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[8];
     f32 sx, sy, sz;
-} func_801D2638_StructVec;
-typedef struct func_801D2638_StructEntry {
+} efKind11ShrinkOwner_StructVec;
+typedef struct efKind11ShrinkOwner_StructEntry {
     u8 pad0[0x30];
-    func_801D2638_StructVec *unk30;
-} func_801D2638_StructEntry;
-typedef struct func_801D2638_StructNode {
+    efKind11ShrinkOwner_StructVec *unk30;
+} efKind11ShrinkOwner_StructEntry;
+typedef struct efKind11ShrinkOwner_StructNode {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[9];
-    func_801D2638_StructVec *unk2C;
-} func_801D2638_StructNode;
-typedef struct func_801D2638_StructLink {
+    efKind11ShrinkOwner_StructVec *unk2C;
+} efKind11ShrinkOwner_StructNode;
+typedef struct efKind11ShrinkOwner_StructLink {
     u8 pad0[0x24];
-    func_801D2638_StructNode *unk24;
-} func_801D2638_StructLink;
-typedef struct func_801D2638_StructInner {
+    efKind11ShrinkOwner_StructNode *unk24;
+} efKind11ShrinkOwner_StructLink;
+typedef struct efKind11ShrinkOwner_StructInner {
     u8 pad0[0xC];
-    func_801D2638_StructLink *unkC;
+    efKind11ShrinkOwner_StructLink *unkC;
     u8 pad10[0x3C];
     u16 unk4C;
-} func_801D2638_StructInner;
-typedef struct func_801D2638_Struct {
+} efKind11ShrinkOwner_StructInner;
+typedef struct efKind11ShrinkOwner_Struct {
     u8 pad0[0xC];
-    func_801D2638_StructInner *unkC;
+    efKind11ShrinkOwner_StructInner *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -4852,13 +4852,13 @@ typedef struct func_801D2638_Struct {
     u8 pad78[0x1A];
     u16 unk92;
     u8 unk94;
-} func_801D2638_Struct;
+} efKind11ShrinkOwner_Struct;
 
-void func_801D2638(func_801D2638_Struct *arg0, func_801D2638_StructEntry **arg1) {
+void efKind11ShrinkOwner(efKind11ShrinkOwner_Struct *arg0, efKind11ShrinkOwner_StructEntry **arg1) {
     f32 scale;
     f32 value;
     u16 i;
-    func_801D2638_StructVec *vec;
+    efKind11ShrinkOwner_StructVec *vec;
 
     scale = 1.0 - (f32)(u32)arg0->unk92 / 20.0;
     for (i = 0; i < arg0->unk94; i++) {
@@ -4875,24 +4875,24 @@ void func_801D2638(func_801D2638_Struct *arg0, func_801D2638_StructEntry **arg1)
     vec->sx = vec->sz = value;
     if ((arg0->unkC->unk4C & 0x8000) || arg0->unk92++ >= 21) {
         arg0->unkC->unkC->unk24->unk22 = 0;
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
 #define D_801CD5E0 D_801CD5E0__func_801D277C
 #define D_801CD728 D_801CD728__func_801D277C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D277C
-typedef struct func_801CE5B0_Struct {
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
+} efDestroyDobjs_Struct;
 
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
@@ -4923,22 +4923,22 @@ typedef struct func_801D277C_StructEntry {
 
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0_Struct
+#undef efDestroyDobjs_Struct
 #define D_801CD5E0 D_801CD5E0__func_801D277C_ca25956c
 #define D_801CD728 D_801CD728__func_801D277C_ca25956c
-#define func_801CE5B0 func_801CE5B0__func_801D277C_ca25956c
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D277C_ca25956c
-#define func_801CE898 func_801CE898__func_801D277C_ca25956c
+#define efDestroyDobjs efDestroyDobjs__func_801D277C_ca25956c
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C_ca25956c
+#define efDestroy efDestroy__func_801D277C_ca25956c
 #define func_801D277C_Struct func_801D277C_Struct__func_801D277C_ca25956c
 #define func_801D277C_StructConfig func_801D277C_StructConfig__func_801D277C_ca25956c
 #define func_801D277C_StructData func_801D277C_StructData__func_801D277C_ca25956c
 #define func_801D277C_StructEntry func_801D277C_StructEntry__func_801D277C_ca25956c
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
 extern void D_801CD5E0(void *, void *, f32);
@@ -5000,42 +5000,42 @@ void func_801D277C(func_801D277C_Struct *arg0, func_801D277C_StructEntry **arg1)
     D_801CD924(0x30, 0x80, 0xA0, fade);
     timer = (s32) arg0->timer++ >= 0x15;
     if (timer || (arg0->config->flags & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
-        gobjSetMidProc(arg0, (s32) func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *) arg0, (s32 *) arg1);
+        gobjSetMidProc(arg0, (s32) efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
 #undef func_801D277C_Struct
 #undef func_801D277C_StructConfig
 #undef func_801D277C_StructData
 #undef func_801D277C_StructEntry
 #define D_801CD5E0 D_801CD5E0__func_801D277C
 #define D_801CD728 D_801CD728__func_801D277C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D277C
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0_Struct
+#undef efDestroyDobjs_Struct
 
-#define func_801D2AA4 func_801D2AA4__func_801D2914
-void func_801D2AA4();
-typedef struct func_801D2914_StructA { u8 pad0[0x30]; u8 *unk30; } func_801D2914_StructA;
-typedef struct func_801D2914_StructB { u8 pad0[0x94]; u8 unk94; } func_801D2914_StructB;
-typedef struct func_801D2914_StructC { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } func_801D2914_StructC;
+#define efKind12Main efKind12Main__efKind12Init
+void efKind12Main();
+typedef struct efKind12Init_StructA { u8 pad0[0x30]; u8 *unk30; } efKind12Init_StructA;
+typedef struct efKind12Init_StructB { u8 pad0[0x94]; u8 unk94; } efKind12Init_StructB;
+typedef struct efKind12Init_StructC { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } efKind12Init_StructC;
 
-void func_801D2914(func_801D2914_StructB *arg0, func_801D2914_StructA **arg1) {
+void efKind12Init(efKind12Init_StructB *arg0, efKind12Init_StructA **arg1) {
     f32 spd;
-    func_801D2914_StructC *s0;
+    efKind12Init_StructC *s0;
     s16 ang;
     u8 sp5D;
     s32 i;
 
     sp5D = 0;
-    if (func_801CE0E8(arg0, (s8 *)&sp5D) != 0) {
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+    if (efSetupDobjs(arg0, (s8 *)&sp5D) != 0) {
+        gobjSetMidProc(arg0, (s32)efDestroy);
         return;
     }
     i = 0;
@@ -5043,24 +5043,24 @@ void func_801D2914(func_801D2914_StructB *arg0, func_801D2914_StructA **arg1) {
         do {
             spd = (f32)((f64)(f32)randInt(0x14) / 20.0 + 4.0);
             ang = randInt(0x2000);
-            s0 = (func_801D2914_StructC *)arg1[i]->unk30;
+            s0 = (efKind12Init_StructC *)arg1[i]->unk30;
             s0->unk8 += (f64)(f32)randInt(0xB4) / 10.0;
             s0->unk4 += spd * func_8001EB64(ang);
             s0->unkC += spd * func_8001EAD0(ang);
             i = (i + 1) & 0xFF;
         } while (i < arg0->unk94);
     }
-    gobjSetMidProc(arg0, (s32)func_801D2AA4);
+    gobjSetMidProc(arg0, (s32)efKind12Main);
 }
-#undef func_801D2AA4
+#undef efKind12Main
 
 
-typedef struct func_801D2AA4_Inner {
+typedef struct efKind12Main_Inner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2AA4_Inner;
+} efKind12Main_Inner;
 
-typedef struct func_801D2AA4_Obj {
+typedef struct efKind12Main_Obj {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -5069,11 +5069,11 @@ typedef struct func_801D2AA4_Obj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D2AA4_Obj;
+} efKind12Main_Obj;
 
-typedef struct func_801D2AA4_Struct {
+typedef struct efKind12Main_Struct {
     u8 pad0[0xC];
-    func_801D2AA4_Inner *unkC;
+    efKind12Main_Inner *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -5082,30 +5082,30 @@ typedef struct func_801D2AA4_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D2AA4_Struct;
+} efKind12Main_Struct;
 
-#define func_801CD878 func_801CD878__func_801D2AA4
-#define func_801CE5B0 func_801CE5B0__func_801D2AA4
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D2AA4
-#define func_801CE898 func_801CE898__func_801D2AA4
-#define func_801D2AA4_Inner func_801D2AA4_Inner__func_801D2AA4
-#define func_801D2AA4_Obj func_801D2AA4_Obj__func_801D2AA4
-#define func_801D2AA4_Struct func_801D2AA4_Struct__func_801D2AA4
+#define func_801CD878 func_801CD878__efKind12Main
+#define efDestroyDobjs efDestroyDobjs__efKind12Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind12Main
+#define efDestroy efDestroy__efKind12Main
+#define efKind12Main_Inner efKind12Main_Inner__efKind12Main
+#define efKind12Main_Obj efKind12Main_Obj__efKind12Main
+#define efKind12Main_Struct efKind12Main_Struct__efKind12Main
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801D2AA4_Inner {
+typedef struct efKind12Main_Inner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2AA4_Inner;
+} efKind12Main_Inner;
 
-typedef struct func_801D2AA4_Obj {
+typedef struct efKind12Main_Obj {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -5114,11 +5114,11 @@ typedef struct func_801D2AA4_Obj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D2AA4_Obj;
+} efKind12Main_Obj;
 
-typedef struct func_801D2AA4_Struct {
+typedef struct efKind12Main_Struct {
     u8 pad0[0xC];
-    func_801D2AA4_Inner *unkC;
+    efKind12Main_Inner *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -5127,11 +5127,11 @@ typedef struct func_801D2AA4_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D2AA4_Struct;
+} efKind12Main_Struct;
 
-void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
+void efKind12Main(efKind12Main_Struct *arg0, s32 **arg1) {
     s32 i;
-    func_801D2AA4_Obj *o;
+    efKind12Main_Obj *o;
     f64 k1;
     f32 x;
     f32 z;
@@ -5141,7 +5141,7 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
     if (arg0->unk94 > 0) {
         k1 = 0.1;
         do {
-            o = *(func_801D2AA4_Obj **)((u8 *)arg1[i] + 0x30);
+            o = *(efKind12Main_Obj **)((u8 *)arg1[i] + 0x30);
             i = (i + 1) & 0xFF;
             x = o->unk4;
             z = o->unkC;
@@ -5157,42 +5157,42 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ ||(arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)&func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)&efDestroy);
     }
 }
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D2AA4_Inner
-#undef func_801D2AA4_Obj
-#undef func_801D2AA4_Struct
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind12Main_Inner
+#undef efKind12Main_Obj
+#undef efKind12Main_Struct
 
 
-typedef struct func_801D2BC4_StructInner {
+typedef struct efKind27Init_StructInner {
     u8 pad0[0x80];
     f32 unk80;
     f32 unk84;
     f32 unk88;
-} func_801D2BC4_StructInner;
+} efKind27Init_StructInner;
 
-typedef struct func_801D2BC4_Struct {
+typedef struct efKind27Init_Struct {
     u8 pad0[0xC];
-    func_801D2BC4_StructInner *unkC;
+    efKind27Init_StructInner *unkC;
     u8 pad10[0x54 - 0x10];
     f32 unk54;
     f32 unk58;
     f32 unk5C;
     u8 pad60[0x94 - 0x60];
     u8 unk94;
-} func_801D2BC4_Struct;
+} efKind27Init_Struct;
 
-extern void func_801D2C28();
+extern void efKind27Main();
 
-void func_801D2BC4(func_801D2BC4_Struct *arg0, s32 arg1) {
+void efKind27Init(efKind27Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
-    func_801D2BC4_StructInner *temp_v0;
+    efKind27Init_StructInner *temp_v0;
 
     sp1F = 0;
     temp_v0 = arg0->unkC;
@@ -5200,93 +5200,93 @@ void func_801D2BC4(func_801D2BC4_Struct *arg0, s32 arg1) {
     arg0->unk58 = temp_v0->unk84;
     arg0->unk5C = temp_v0->unk88;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801D2C28);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind27Main);
     }
 }
 
-#define D_8008DA88 D_8008DA88__func_801D2C28
-#define D_801CD5E0 D_801CD5E0__func_801D2C28
-#define D_801CD728 D_801CD728__func_801D2C28
-#define gobjCollectDobjs gobjCollectDobjs__func_801D2C28
-#define func_8002FC20 func_8002FC20__func_801D2C28
-#define func_8013A334 func_8013A334__func_801D2C28
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801D2C28
-#define func_801CE330 func_801CE330__func_801D2C28
-#define func_801CE5B0 func_801CE5B0__func_801D2C28
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D2C28
-#define func_801CE898 func_801CE898__func_801D2C28
-#define func_801D2F78 func_801D2F78__func_801D2C28
-#define func_801D2F78_StructInner func_801D2F78_StructInner__func_801D2C28
-#define func_801D2F78_StructOuter func_801D2F78_StructOuter__func_801D2C28
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801D2C28
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801D2C28
-typedef struct func_801D35BC_StructPos {
+#define D_8008DA88 D_8008DA88__efKind27Main
+#define D_801CD5E0 D_801CD5E0__efKind27Main
+#define D_801CD728 D_801CD728__efKind27Main
+#define gobjCollectDobjs gobjCollectDobjs__efKind27Main
+#define func_8002FC20 func_8002FC20__efKind27Main
+#define func_8013A334 func_8013A334__efKind27Main
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main
+#define func_801CE330 func_801CE330__efKind27Main
+#define efDestroyDobjs efDestroyDobjs__efKind27Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main
+#define efDestroy efDestroy__efKind27Main
+#define efKind27WaitChildren efKind27WaitChildren__efKind27Main
+#define efKind27WaitChildren_StructInner efKind27WaitChildren_StructInner__efKind27Main
+#define efKind27WaitChildren_StructOuter efKind27WaitChildren_StructOuter__efKind27Main
+#define efKind34Init_StructObj efKind34Init_StructObj__efKind27Main
+#define efKind34Init_StructPos efKind34Init_StructPos__efKind27Main
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
-extern struct func_801D35BC_StructObj *D_8008DA88[];
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
+extern struct efKind34Init_StructObj *D_8008DA88[];
 extern s32 gobjCollectDobjs(void *);
 extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
+#define efLerpColor D_801CD5E0
 extern void D_801CD728(u8 *, u8 *, f32);
-#define func_801CD728 D_801CD728
+#define efLerpColor2 D_801CD728
 typedef struct func_801CE1C8_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
 } func_801CE1C8_StructA;
 void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801D2F78_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind27WaitChildren_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2F78_StructInner;
-typedef struct func_801D2F78_StructOuter {
+} efKind27WaitChildren_StructInner;
+typedef struct efKind27WaitChildren_StructOuter {
     u8 pad0[0xC];
-    func_801D2F78_StructInner *unkC;
+    efKind27WaitChildren_StructInner *unkC;
     u8 pad10[0x4C - 0x10];
     u16 unk4C;
     u16 unk4E;
-} func_801D2F78_StructOuter;
-void func_801D2F78(func_801D2F78_StructOuter *arg0, s32 *arg1);
+} efKind27WaitChildren_StructOuter;
+void efKind27WaitChildren(efKind27WaitChildren_StructOuter *arg0, s32 *arg1);
 
 
-typedef struct func_801D2C28_StructIn {
+typedef struct efKind27Main_StructIn {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x7C - 0x4E];
     u8 unk7C;
     u8 unk7D;
     u8 pad7E[0x90 - 0x7E];
-    struct func_801D2C28_Target *unk90;
-} func_801D2C28_StructIn;
-typedef struct func_801D2C28_Vec {
+    struct efKind27Main_Target *unk90;
+} efKind27Main_StructIn;
+typedef struct efKind27Main_Vec {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_801D2C28_Vec;
-typedef struct func_801D2C28_Elem {
+} efKind27Main_Vec;
+typedef struct efKind27Main_Elem {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_801D2C28_Vec *unk30;
-} func_801D2C28_Elem;
-typedef struct func_801D2C28_Struct {
+    efKind27Main_Vec *unk30;
+} efKind27Main_Elem;
+typedef struct efKind27Main_Struct {
     u8 pad0[0xC];
-    func_801D2C28_StructIn *unkC;
+    efKind27Main_StructIn *unkC;
     u8 pad10[0x54 - 0x10];
     f32 unk54;
     f32 unk58;
@@ -5298,7 +5298,7 @@ typedef struct func_801D2C28_Struct {
     u8 pad7B[0x92 - 0x7B];
     u16 unk92;
     u8 unk94;
-} func_801D2C28_Struct;
+} efKind27Main_Struct;
 extern f32 func_8002FC20(f32);
 extern void *func_8013A334(void *, void *, void *, u16);
 
@@ -5310,90 +5310,90 @@ extern int abs(int);
 #undef gobjCollectDobjs
 #undef func_8002FC20
 #undef func_8013A334
-#undef func_801CD5E0
-#undef func_801CD728
+#undef efLerpColor
+#undef efLerpColor2
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D2F78
-#undef func_801D2F78_StructInner
-#undef func_801D2F78_StructOuter
-#define D_801CD5E0 D_801CD5E0__func_801D2C28_56c26b9b
-#define D_801CD728 D_801CD728__func_801D2C28_56c26b9b
-#define gobjCollectDobjs gobjCollectDobjs__func_801D2C28_56c26b9b
-#define func_8002FC20 func_8002FC20__func_801D2C28_56c26b9b
-#define func_8013A334 func_8013A334__func_801D2C28_56c26b9b
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801D2C28_56c26b9b
-#define func_801CE330 func_801CE330__func_801D2C28_56c26b9b
-#define func_801CE5B0 func_801CE5B0__func_801D2C28_56c26b9b
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D2C28_56c26b9b
-#define func_801CE898 func_801CE898__func_801D2C28_56c26b9b
-#define func_801D2C28_Elem func_801D2C28_Elem__func_801D2C28_56c26b9b
-#define func_801D2C28_Struct func_801D2C28_Struct__func_801D2C28_56c26b9b
-#define func_801D2C28_StructIn func_801D2C28_StructIn__func_801D2C28_56c26b9b
-#define func_801D2C28_Vec func_801D2C28_Vec__func_801D2C28_56c26b9b
-#define func_801D2F78 func_801D2F78__func_801D2C28_56c26b9b
-#define func_801D2F78_StructInner func_801D2F78_StructInner__func_801D2C28_56c26b9b
-#define func_801D2F78_StructOuter func_801D2F78_StructOuter__func_801D2C28_56c26b9b
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind27WaitChildren
+#undef efKind27WaitChildren_StructInner
+#undef efKind27WaitChildren_StructOuter
+#define D_801CD5E0 D_801CD5E0__efKind27Main_56c26b9b
+#define D_801CD728 D_801CD728__efKind27Main_56c26b9b
+#define gobjCollectDobjs gobjCollectDobjs__efKind27Main_56c26b9b
+#define func_8002FC20 func_8002FC20__efKind27Main_56c26b9b
+#define func_8013A334 func_8013A334__efKind27Main_56c26b9b
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main_56c26b9b
+#define func_801CE330 func_801CE330__efKind27Main_56c26b9b
+#define efDestroyDobjs efDestroyDobjs__efKind27Main_56c26b9b
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main_56c26b9b
+#define efDestroy efDestroy__efKind27Main_56c26b9b
+#define efKind27Main_Elem efKind27Main_Elem__efKind27Main_56c26b9b
+#define efKind27Main_Struct efKind27Main_Struct__efKind27Main_56c26b9b
+#define efKind27Main_StructIn efKind27Main_StructIn__efKind27Main_56c26b9b
+#define efKind27Main_Vec efKind27Main_Vec__efKind27Main_56c26b9b
+#define efKind27WaitChildren efKind27WaitChildren__efKind27Main_56c26b9b
+#define efKind27WaitChildren_StructInner efKind27WaitChildren_StructInner__efKind27Main_56c26b9b
+#define efKind27WaitChildren_StructOuter efKind27WaitChildren_StructOuter__efKind27Main_56c26b9b
 extern s32 gobjCollectDobjs(void *);
 extern f32 func_8002FC20(f32);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
+#define efLerpColor D_801CD5E0
 extern void D_801CD728(void *, void *, f32);
-#define func_801CD728 D_801CD728
+#define efLerpColor2 D_801CD728
 typedef struct func_801CE1C8_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
 } func_801CE1C8_StructA;
 void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801D2F78_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind27WaitChildren_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2F78_StructInner;
-typedef struct func_801D2F78_StructOuter {
+} efKind27WaitChildren_StructInner;
+typedef struct efKind27WaitChildren_StructOuter {
     u8 pad0[0xC];
-    func_801D2F78_StructInner *unkC;
+    efKind27WaitChildren_StructInner *unkC;
     u8 pad10[0x4C - 0x10];
     u16 unk4C;
     u16 unk4E;
-} func_801D2F78_StructOuter;
-void func_801D2F78(func_801D2F78_StructOuter *arg0, s32 *arg1);
+} efKind27WaitChildren_StructOuter;
+void efKind27WaitChildren(efKind27WaitChildren_StructOuter *arg0, s32 *arg1);
 
-typedef struct func_801D2C28_StructIn {
+typedef struct efKind27Main_StructIn {
     u8 pad0[0x4C]; u16 unk4C; u8 pad4E[0x2E]; u8 unk7C, unk7D;
-    u8 pad7E[0x12]; struct func_801D2C28_Target *unk90;
-} func_801D2C28_StructIn;
-typedef struct func_801D2C28_Vec {
+    u8 pad7E[0x12]; struct efKind27Main_Target *unk90;
+} efKind27Main_StructIn;
+typedef struct efKind27Main_Vec {
     u8 pad0[4]; f32 unk4, unk8, unkC;
-} func_801D2C28_Vec;
-typedef struct func_801D2C28_Target {
-    u8 pad0[0x5C]; func_801D2C28_Vec *unk5C;
-} func_801D2C28_Target;
-typedef struct func_801D2C28_Elem {
-    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; func_801D2C28_Vec *unk30;
-} func_801D2C28_Elem;
-typedef struct func_801D2C28_Struct {
-    u8 pad0[0xC]; func_801D2C28_StructIn *unkC; u8 pad10[0x44];
+} efKind27Main_Vec;
+typedef struct efKind27Main_Target {
+    u8 pad0[0x5C]; efKind27Main_Vec *unk5C;
+} efKind27Main_Target;
+typedef struct efKind27Main_Elem {
+    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; efKind27Main_Vec *unk30;
+} efKind27Main_Elem;
+typedef struct efKind27Main_Struct {
+    u8 pad0[0xC]; efKind27Main_StructIn *unkC; u8 pad10[0x44];
     f32 unk54, unk58, unk5C; u8 pad60[0x18]; u8 unk78, unk79, unk7A;
     u8 pad7B[0x17]; u16 unk92; u8 unk94;
-} func_801D2C28_Struct;
+} efKind27Main_Struct;
 
-void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
+void efKind27Main(efKind27Main_Struct *arg0, efKind27Main_Elem **arg1) {
     f32 fs0, fs1, fs2, fv0, k, blend;
     s32 i;
     s32 m;
-    func_801D2C28_Elem **p;
-    func_801D2C28_Vec *s0;
+    efKind27Main_Elem **p;
+    efKind27Main_Vec *s0;
     f32 sp[3];
     f32 distanceSquared;
 
@@ -5414,8 +5414,8 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
             s0 = (*p)->unk30;
             m = arg0->unk92 % 9;
             blend = (f32)((f64)(f32)((m - 4) < 0 ? -(m - 4) : (m - 4)) * 0.25);
-            func_801CD5E0(arg0, s0, blend);
-            func_801CD728(arg0, s0, blend);
+            efLerpColor(arg0, s0, blend);
+            efLerpColor2(arg0, s0, blend);
             fs0 = arg0->unk54 - s0->unk4;
             fs1 = arg0->unk58 - s0->unk8;
             fs2 = arg0->unk5C - s0->unkC;
@@ -5441,16 +5441,16 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
     }
     if (arg0->unkC->unk4C & 0x8000) {
         arg0->unkC->unk7D = 1;
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)&func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)&efDestroy);
         return;
     }
     if (arg0->unkC->unk7D != 0) {
-        gobjSetMidProc(arg0, (s32)&func_801D2F78);
+        gobjSetMidProc(arg0, (s32)&efKind27WaitChildren);
     }
 }
-#undef func_801CD5E0
-#undef func_801CD728
+#undef efLerpColor
+#undef efLerpColor2
 #undef D_801CD5E0
 #undef D_801CD728
 #undef gobjCollectDobjs
@@ -5458,30 +5458,30 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
 #undef func_8013A334
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D2C28_Elem
-#undef func_801D2C28_Struct
-#undef func_801D2C28_StructIn
-#undef func_801D2C28_Vec
-#undef func_801D2F78
-#undef func_801D2F78_StructInner
-#undef func_801D2F78_StructOuter
-#define D_8008DA88 D_8008DA88__func_801D2C28
-#define D_801CD5E0 D_801CD5E0__func_801D2C28
-#define D_801CD728 D_801CD728__func_801D2C28
-#define gobjCollectDobjs gobjCollectDobjs__func_801D2C28
-#define func_8002FC20 func_8002FC20__func_801D2C28
-#define func_8013A334 func_8013A334__func_801D2C28
-#define func_801CE1C8_StructA func_801CE1C8_StructA__func_801D2C28
-#define func_801CE330 func_801CE330__func_801D2C28
-#define func_801CE5B0 func_801CE5B0__func_801D2C28
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D2C28
-#define func_801CE898 func_801CE898__func_801D2C28
-#define func_801D2F78 func_801D2F78__func_801D2C28
-#define func_801D2F78_StructInner func_801D2F78_StructInner__func_801D2C28
-#define func_801D2F78_StructOuter func_801D2F78_StructOuter__func_801D2C28
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind27Main_Elem
+#undef efKind27Main_Struct
+#undef efKind27Main_StructIn
+#undef efKind27Main_Vec
+#undef efKind27WaitChildren
+#undef efKind27WaitChildren_StructInner
+#undef efKind27WaitChildren_StructOuter
+#define D_8008DA88 D_8008DA88__efKind27Main
+#define D_801CD5E0 D_801CD5E0__efKind27Main
+#define D_801CD728 D_801CD728__efKind27Main
+#define gobjCollectDobjs gobjCollectDobjs__efKind27Main
+#define func_8002FC20 func_8002FC20__efKind27Main
+#define func_8013A334 func_8013A334__efKind27Main
+#define func_801CE1C8_StructA func_801CE1C8_StructA__efKind27Main
+#define func_801CE330 func_801CE330__efKind27Main
+#define efDestroyDobjs efDestroyDobjs__efKind27Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind27Main
+#define efDestroy efDestroy__efKind27Main
+#define efKind27WaitChildren efKind27WaitChildren__efKind27Main
+#define efKind27WaitChildren_StructInner efKind27WaitChildren_StructInner__efKind27Main
+#define efKind27WaitChildren_StructOuter efKind27WaitChildren_StructOuter__efKind27Main
 #undef D_8008DA88
 #undef D_801CD5E0
 #undef D_801CD728
@@ -5490,94 +5490,94 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
 #undef func_8013A334
 #undef func_801CE1C8_StructA
 #undef func_801CE330
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D2F78
-#undef func_801D2F78_StructInner
-#undef func_801D2F78_StructOuter
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind27WaitChildren
+#undef efKind27WaitChildren_StructInner
+#undef efKind27WaitChildren_StructOuter
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
 
 
-typedef struct func_801D2F78_StructInner {
+typedef struct efKind27WaitChildren_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D2F78_StructInner;
+} efKind27WaitChildren_StructInner;
 
-typedef struct func_801D2F78_StructOuter {
+typedef struct efKind27WaitChildren_StructOuter {
     u8 pad0[0xC];
-    func_801D2F78_StructInner *unkC;
+    efKind27WaitChildren_StructInner *unkC;
     u8 pad10[0x4C - 0x10];
     u16 unk4C;
     u16 unk4E;
-} func_801D2F78_StructOuter;
+} efKind27WaitChildren_StructOuter;
 
-void func_801D2F78(func_801D2F78_StructOuter *arg0, s32 *arg1) {
+void efKind27WaitChildren(efKind27WaitChildren_StructOuter *arg0, s32 *arg1) {
     if (!(arg0->unkC->unk4C & 0x8000)) {
         if ((s32) arg0->unk4C < (s32) arg0->unk4E) {
             return;
         }
     }
-    func_801CE5B0((func_801CE5B0_Struct *) arg0, arg1);
-    gobjSetMidProc(arg0, (s32) func_801CE898);
+    efDestroyDobjs((efDestroyDobjs_Struct *) arg0, arg1);
+    gobjSetMidProc(arg0, (s32) efDestroy);
 }
 
-#define func_801CF758 func_801CF758__func_801D2FD0
+#define efKind06Main efKind06Main__efKind28Init
 
-typedef struct func_801D2FD0_Struct {
+typedef struct efKind28Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D2FD0_Struct;
+} efKind28Init_Struct;
 
-extern void func_801CF758();
+extern void efKind06Main();
 
-void func_801D2FD0(func_801D2FD0_Struct *arg0, s32 arg1) {
+void efKind28Init(efKind28Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801CF758);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind06Main);
     }
 }
-#undef func_801CF758
+#undef efKind06Main
 
-#define func_801CE0E8 func_801CE0E8__func_801D3018
-#define func_801D12FC func_801D12FC__func_801D3018
-extern s32 func_801CE0E8(void *, s8 *);
-void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1);
+#define efSetupDobjs efSetupDobjs__efKind30Init
+#define efKind18Main efKind18Main__efKind30Init
+extern s32 efSetupDobjs(void *, s8 *);
+void efKind18Main(struct efKind18Main_Struct *arg0, s32 *arg1);
 
-typedef struct func_801D3018_Struct {
+typedef struct efKind30Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D3018_Struct;
+} efKind30Init_Struct;
 
 
-void func_801D3018(func_801D3018_Struct *arg0, s32 arg1) {
+void efKind30Init(efKind30Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801D12FC);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind18Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801D12FC
+#undef efSetupDobjs
+#undef efKind18Main
 
-#define gHumanoidParents gHumanoidParents__func_801D3060
-#define D_801E1448 D_801E1448__func_801D3060
-#define func_8013A334 func_8013A334__func_801D3060
-typedef struct func_801D3060_T { u16 h[5]; } func_801D3060_T;
+#define gHumanoidParents gHumanoidParents__efRandomBonePoint
+#define D_801E1448 D_801E1448__efRandomBonePoint
+#define func_8013A334 func_8013A334__efRandomBonePoint
+typedef struct efRandomBonePoint_T { u16 h[5]; } efRandomBonePoint_T;
 extern void *func_8013A334(void *, void *, void *, u16);
 extern u16 gHumanoidParents[];
-extern func_801D3060_T D_801E1448;
-typedef struct func_801D3060_Arg1 {
+extern efRandomBonePoint_T D_801E1448;
+typedef struct efRandomBonePoint_Arg1 {
     u8 pad0[0x5C];
     u8 *unk5C;
-} func_801D3060_Arg1;
-Vec3f func_801D3060(func_801D3060_Arg1 *arg1, s32 arg2) {
+} efRandomBonePoint_Arg1;
+Vec3f efRandomBonePoint(efRandomBonePoint_Arg1 *arg1, s32 arg2) {
     u8 *sp44;
     Vec3f a;
     Vec3f b;
@@ -5586,7 +5586,7 @@ Vec3f func_801D3060(func_801D3060_Arg1 *arg1, s32 arg2) {
     sp44 = arg1->unk5C;
     v = randInt(*(u16 *)(sp44 + 0xC));
     if (v < 2) {
-        func_801D3060_T t;
+        efRandomBonePoint_T t;
         t = D_801E1448;
         v = t.h[randInt(5)];
     }
@@ -5602,22 +5602,22 @@ Vec3f func_801D3060(func_801D3060_Arg1 *arg1, s32 arg2) {
 #undef D_801E1448
 #undef func_8013A334
 
-#define D_8008DA88 D_8008DA88__func_801D3200
+#define D_8008DA88 D_8008DA88__efKind33Init
 
-extern void func_801D337C();
-struct func_801D35BC_StructObj;
-#define func_801D3060 func_801D3060__decl3257
-extern void func_801D3060(f32 *, void *, struct func_801D35BC_StructObj **);
-extern struct func_801D35BC_StructObj *D_8008DA88[];
+extern void efKind33Main();
+struct efKind34Init_StructObj;
+#define efRandomBonePoint efRandomBonePoint__decl3257
+extern void efRandomBonePoint(f32 *, void *, struct efKind34Init_StructObj **);
+extern struct efKind34Init_StructObj *D_8008DA88[];
 
-typedef struct func_801D3200_StructObj {
+typedef struct efKind33Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
     void *unk30;
-} func_801D3200_StructObj;
+} efKind33Init_StructObj;
 
-typedef struct func_801D3200_StructB {
+typedef struct efKind33Init_StructB {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -5628,181 +5628,181 @@ typedef struct func_801D3200_StructB {
     f32 unk20;
     u8 pad24[0x17];
     u8 unk3B;
-} func_801D3200_StructB;
+} efKind33Init_StructB;
 
-typedef struct func_801D3200_StructA {
+typedef struct efKind33Init_StructA {
     u8 pad[0xC];
     void *unkC;
-} func_801D3200_StructA;
+} efKind33Init_StructA;
 
-typedef struct func_801D3200_Struct {
+typedef struct efKind33Init_Struct {
     u8 pad0[0xC];
-    func_801D3200_StructA *unkC;
+    efKind33Init_StructA *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x30];
     u8 unk94;
-} func_801D3200_Struct;
+} efKind33Init_Struct;
 
 extern s32 gobjCollectDobjs(void *);
-void func_801D3200(func_801D3200_Struct *arg0, s32 arg1) {
+void efKind33Init(efKind33Init_Struct *arg0, s32 arg1) {
     void *s6;
-    func_801D3200_StructB *s0;
+    efKind33Init_StructB *s0;
     f32 sp5C[3];
     s8 sp5B;
     u8 i;
 
     s6 = arg0->unkC->unkC;
     sp5B = 0;
-    if (func_801CE0E8(arg0, &sp5B) == 0) {
+    if (efSetupDobjs(arg0, &sp5B) == 0) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(s6);
-                func_801D3060(sp5C, s6, D_8008DA88);
+                efRandomBonePoint(sp5C, s6, D_8008DA88);
                 gobjCollectDobjs(arg0);
-                s0 = ((func_801D3200_StructObj *)D_8008DA88[i])->unk30;
+                s0 = ((efKind33Init_StructObj *)D_8008DA88[i])->unk30;
                 s0->unk4 = sp5C[0];
                 s0->unk8 = sp5C[1];
                 s0->unkC = sp5C[2];
                 s0->unk18 = s0->unk1C = s0->unk20 = (((f64)randInt(0xA) + 5.0) * arg0->unk60) / 10.0;
                 s0->unk3B = randInt(8);
                 if (i >= 2) {
-                    ((func_801D3200_StructObj *)D_8008DA88[i])->unk22 = 0;
+                    ((efKind33Init_StructObj *)D_8008DA88[i])->unk22 = 0;
                 }
                 i++;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D337C);
+        gobjSetMidProc(arg0, (s32)efKind33Main);
     }
 }
-#undef func_801D3060
+#undef efRandomBonePoint
 #undef D_8008DA88
 
-#define D_801D3060 D_801D3060__func_801D337C
-#define gobjCollectDobjs gobjCollectDobjs__func_801D337C
-#define func_801CD878 func_801CD878__func_801D337C
-#define func_801CE5B0 func_801CE5B0__func_801D337C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D337C
-#define func_801CE898 func_801CE898__func_801D337C
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D337C
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D337C
+#define D_801D3060 D_801D3060__efKind33Main
+#define gobjCollectDobjs gobjCollectDobjs__efKind33Main
+#define func_801CD878 func_801CD878__efKind33Main
+#define efDestroyDobjs efDestroyDobjs__efKind33Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main
+#define efDestroy efDestroy__efKind33Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind33Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind33Main
 extern s32 gobjCollectDobjs(void *);
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801D337C_StructC {
+typedef struct efKind33Main_StructC {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x2E];
     u16 unk3E;
     u8 pad40[0xC];
     u16 unk4C;
-} func_801D337C_StructC;
+} efKind33Main_StructC;
 
-typedef struct func_801D337C_StructA {
+typedef struct efKind33Main_StructA {
     u8 pad0[0xC];
-    func_801D337C_StructC *unkC;
+    efKind33Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D337C_StructA;
+} efKind33Main_StructA;
 
-typedef struct func_801D337C_StructE {
+typedef struct efKind33Main_StructE {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
     u8 pad24[0xC];
-} func_801D337C_StructE;
+} efKind33Main_StructE;
 
-typedef struct func_801D337C_StructD {
+typedef struct efKind33Main_StructD {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D337C_StructE *unk30;
-} func_801D337C_StructD;
+    efKind33Main_StructE *unk30;
+} efKind33Main_StructD;
 
 
 #undef D_801D3060
 #undef gobjCollectDobjs
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#define D_801D3060 D_801D3060__func_801D337C_41ca2879
-#define gobjCollectDobjs gobjCollectDobjs__func_801D337C_41ca2879
-#define func_801CD878 func_801CD878__func_801D337C_41ca2879
-#define func_801CE5B0 func_801CE5B0__func_801D337C_41ca2879
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D337C_41ca2879
-#define func_801CE898 func_801CE898__func_801D337C_41ca2879
-#define func_801D337C_StructA func_801D337C_StructA__func_801D337C_41ca2879
-#define func_801D337C_StructC func_801D337C_StructC__func_801D337C_41ca2879
-#define func_801D337C_StructD func_801D337C_StructD__func_801D337C_41ca2879
-#define func_801D337C_StructE func_801D337C_StructE__func_801D337C_41ca2879
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#define D_801D3060 D_801D3060__efKind33Main_41ca2879
+#define gobjCollectDobjs gobjCollectDobjs__efKind33Main_41ca2879
+#define func_801CD878 func_801CD878__efKind33Main_41ca2879
+#define efDestroyDobjs efDestroyDobjs__efKind33Main_41ca2879
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main_41ca2879
+#define efDestroy efDestroy__efKind33Main_41ca2879
+#define efKind33Main_StructA efKind33Main_StructA__efKind33Main_41ca2879
+#define efKind33Main_StructC efKind33Main_StructC__efKind33Main_41ca2879
+#define efKind33Main_StructD efKind33Main_StructD__efKind33Main_41ca2879
+#define efKind33Main_StructE efKind33Main_StructE__efKind33Main_41ca2879
 extern s32 gobjCollectDobjs(void *);
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 extern void D_801D3060(f32 *, void *, void *);
 
-typedef struct func_801D337C_StructC {
+typedef struct efKind33Main_StructC {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x2E];
     u16 unk3E;
     u8 pad40[0xC];
     u16 unk4C;
-} func_801D337C_StructC;
-typedef struct func_801D337C_StructA {
+} efKind33Main_StructC;
+typedef struct efKind33Main_StructA {
     u8 pad0[0xC];
-    func_801D337C_StructC *unkC;
+    efKind33Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D337C_StructA;
-typedef struct func_801D337C_StructE {
+} efKind33Main_StructA;
+typedef struct efKind33Main_StructE {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
     u8 pad24[0xC];
-} func_801D337C_StructE;
-typedef struct func_801D337C_StructD {
+} efKind33Main_StructE;
+typedef struct efKind33Main_StructD {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D337C_StructE *unk30;
-} func_801D337C_StructD;
+    efKind33Main_StructE *unk30;
+} efKind33Main_StructD;
 
-void func_801D337C(func_801D337C_StructA *arg0, func_801D337C_StructD **arg1) {
+void efKind33Main(efKind33Main_StructA *arg0, efKind33Main_StructD **arg1) {
     void *s6;
-    func_801D337C_StructE *s0;
+    efKind33Main_StructE *s0;
     f32 sp7C[3];
     s32 i;
     u8 m;
@@ -5814,7 +5814,7 @@ void func_801D337C(func_801D337C_StructA *arg0, func_801D337C_StructD **arg1) {
         arg0->unk92 = 1;
     }
     for (i = 0; i < arg0->unk94; i++) {
-        func_801D337C_StructD *d;
+        efKind33Main_StructD *d;
         m = (arg0->unk92 + i / 2) % 20;
         d = arg1[i];
         s0 = d->unk30;
@@ -5836,81 +5836,81 @@ void func_801D337C(func_801D337C_StructA *arg0, func_801D337C_StructD **arg1) {
         }
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801D3060
 #undef gobjCollectDobjs
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D337C_StructA
-#undef func_801D337C_StructC
-#undef func_801D337C_StructD
-#undef func_801D337C_StructE
-#define D_801D3060 D_801D3060__func_801D337C
-#define gobjCollectDobjs gobjCollectDobjs__func_801D337C
-#define func_801CD878 func_801CD878__func_801D337C
-#define func_801CE5B0 func_801CE5B0__func_801D337C
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D337C
-#define func_801CE898 func_801CE898__func_801D337C
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind33Main_StructA
+#undef efKind33Main_StructC
+#undef efKind33Main_StructD
+#undef efKind33Main_StructE
+#define D_801D3060 D_801D3060__efKind33Main
+#define gobjCollectDobjs gobjCollectDobjs__efKind33Main
+#define func_801CD878 func_801CD878__efKind33Main
+#define efDestroyDobjs efDestroyDobjs__efKind33Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind33Main
+#define efDestroy efDestroy__efKind33Main
 #undef D_801D3060
 #undef gobjCollectDobjs
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
-#define D_8008DA88 D_8008DA88__func_801D35BC
-#define func_801D3060 func_801D3060__func_801D35BC
+#define D_8008DA88 D_8008DA88__efKind34Init
+#define efRandomBonePoint efRandomBonePoint__efKind34Init
 
-typedef struct func_801D35BC_StructPos {
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
-typedef struct func_801D35BC_StructInner {
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
+typedef struct efKind34Init_StructInner {
     u8 pad[0xC];
     void *unkC;
-} func_801D35BC_StructInner;
-typedef struct func_801D35BC_Struct {
+} efKind34Init_StructInner;
+typedef struct efKind34Init_Struct {
     u8 pad0[0xC];
-    func_801D35BC_StructInner *unkC;
+    efKind34Init_StructInner *unkC;
     u8 pad10[0x84];
     u8 unk94;
-} func_801D35BC_Struct;
+} efKind34Init_Struct;
 
 extern s32 gobjCollectDobjs(void *);
-extern void func_801D3060(f32 *, void *, func_801D35BC_StructObj **);
-extern void func_801D36C0();
-extern func_801D35BC_StructObj *D_8008DA88[];
+extern void efRandomBonePoint(f32 *, void *, efKind34Init_StructObj **);
+extern void efKind34Main();
+extern efKind34Init_StructObj *D_8008DA88[];
 
-void func_801D35BC(func_801D35BC_Struct *arg0, s32 arg1) {
+void efKind34Init(efKind34Init_Struct *arg0, s32 arg1) {
     s32 i;
     void *inner;
     struct { f32 x, y, z; } pos;
     s8 flag;
-    func_801D35BC_StructPos *dest;
+    efKind34Init_StructPos *dest;
 
     inner = arg0->unkC->unkC;
     flag = 0;
-    if (func_801CE0E8(arg0, &flag) == 0) {
+    if (efSetupDobjs(arg0, &flag) == 0) {
 
         i = 0;
         arg1 = 0;
         if ((s32)arg0->unk94 > 0) {
             do {
                 gobjCollectDobjs(inner);
-                func_801D3060(&pos.x, inner, D_8008DA88);
+                efRandomBonePoint(&pos.x, inner, D_8008DA88);
                 gobjCollectDobjs(arg0);
                 dest = D_8008DA88[i]->unk30;
                 dest->x = pos.x;
@@ -5923,150 +5923,150 @@ void func_801D35BC(func_801D35BC_Struct *arg0, s32 arg1) {
                 arg1 = i;
             } while (i < (s32)arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D36C0);
+        gobjSetMidProc(arg0, (s32)efKind34Main);
     }
 }
 #undef D_8008DA88
-#undef func_801D3060
+#undef efRandomBonePoint
 
-#define func_801CD878 func_801CD878__func_801D36C0
-#define func_801CE5B0 func_801CE5B0__func_801D36C0
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D36C0
-#define func_801CE898 func_801CE898__func_801D36C0
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D36C0
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D36C0
-#define func_801D3060 func_801D3060__func_801D36C0
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801D36C0
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801D36C0
+#define func_801CD878 func_801CD878__efKind34Main
+#define efDestroyDobjs efDestroyDobjs__efKind34Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main
+#define efDestroy efDestroy__efKind34Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind34Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind34Main
+#define efRandomBonePoint efRandomBonePoint__efKind34Main
+#define efKind34Init_StructObj efKind34Init_StructObj__efKind34Main
+#define efKind34Init_StructPos efKind34Init_StructPos__efKind34Main
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
-typedef struct func_801D35BC_StructPos {
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
 
 
-typedef struct func_801D36C0_StructInner {
+typedef struct efKind34Main_StructInner {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x2E];
     u16 unk3E;
     u8 pad40[0xC];
     u16 unk4C;
-} func_801D36C0_StructInner;
-typedef struct func_801D36C0_Struct {
+} efKind34Main_StructInner;
+typedef struct efKind34Main_Struct {
     u8 pad0[0xC];
-    func_801D36C0_StructInner *unkC;
+    efKind34Main_StructInner *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D36C0_Struct;
-typedef struct func_801D36C0_StructPos {
+} efKind34Main_Struct;
+typedef struct efKind34Main_StructPos {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[4];
     s16 angle;
-} func_801D36C0_StructPos;
-typedef struct func_801D36C0_StructObj {
+} efKind34Main_StructPos;
+typedef struct efKind34Main_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D36C0_StructPos *unk30;
-} func_801D36C0_StructObj;
+    efKind34Main_StructPos *unk30;
+} efKind34Main_StructObj;
 
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D3060
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#define func_801CD878 func_801CD878__func_801D36C0_ffb99b48
-#define func_801CE5B0 func_801CE5B0__func_801D36C0_ffb99b48
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D36C0_ffb99b48
-#define func_801CE898 func_801CE898__func_801D36C0_ffb99b48
-#define func_801D3060 func_801D3060__func_801D36C0_ffb99b48
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801D36C0_ffb99b48
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801D36C0_ffb99b48
-#define func_801D36C0_Struct func_801D36C0_Struct__func_801D36C0_ffb99b48
-#define func_801D36C0_StructInner func_801D36C0_StructInner__func_801D36C0_ffb99b48
-#define func_801D36C0_StructObj func_801D36C0_StructObj__func_801D36C0_ffb99b48
-#define func_801D36C0_StructPos func_801D36C0_StructPos__func_801D36C0_ffb99b48
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efRandomBonePoint
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#define func_801CD878 func_801CD878__efKind34Main_ffb99b48
+#define efDestroyDobjs efDestroyDobjs__efKind34Main_ffb99b48
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main_ffb99b48
+#define efDestroy efDestroy__efKind34Main_ffb99b48
+#define efRandomBonePoint efRandomBonePoint__efKind34Main_ffb99b48
+#define efKind34Init_StructObj efKind34Init_StructObj__efKind34Main_ffb99b48
+#define efKind34Init_StructPos efKind34Init_StructPos__efKind34Main_ffb99b48
+#define efKind34Main_Struct efKind34Main_Struct__efKind34Main_ffb99b48
+#define efKind34Main_StructInner efKind34Main_StructInner__efKind34Main_ffb99b48
+#define efKind34Main_StructObj efKind34Main_StructObj__efKind34Main_ffb99b48
+#define efKind34Main_StructPos efKind34Main_StructPos__efKind34Main_ffb99b48
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801D35BC_StructPos {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind34Init_StructPos {
     u8 pad[4];
     f32 x, y, z;
-} func_801D35BC_StructPos;
-typedef struct func_801D35BC_StructObj {
+} efKind34Init_StructPos;
+typedef struct efKind34Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D35BC_StructPos *unk30;
-} func_801D35BC_StructObj;
-extern void func_801D3060(f32 *, void *, struct func_801D35BC_StructObj **);
+    efKind34Init_StructPos *unk30;
+} efKind34Init_StructObj;
+extern void efRandomBonePoint(f32 *, void *, struct efKind34Init_StructObj **);
 
-typedef struct func_801D36C0_StructInner {
+typedef struct efKind34Main_StructInner {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x2E];
     u16 unk3E;
     u8 pad40[0xC];
     u16 unk4C;
-} func_801D36C0_StructInner;
-typedef struct func_801D36C0_Struct {
+} efKind34Main_StructInner;
+typedef struct efKind34Main_Struct {
     u8 pad0[0xC];
-    func_801D36C0_StructInner *unkC;
+    efKind34Main_StructInner *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D36C0_Struct;
-typedef struct func_801D36C0_StructPos {
+} efKind34Main_Struct;
+typedef struct efKind34Main_StructPos {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[4];
     s16 angle;
-} func_801D36C0_StructPos;
-typedef struct func_801D36C0_StructObj {
+} efKind34Main_StructPos;
+typedef struct efKind34Main_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D36C0_StructPos *unk30;
-} func_801D36C0_StructObj;
+    efKind34Main_StructPos *unk30;
+} efKind34Main_StructObj;
 
-void func_801D36C0(func_801D36C0_Struct *arg0, func_801D36C0_StructObj **arg1) {
+void efKind34Main(efKind34Main_Struct *arg0, efKind34Main_StructObj **arg1) {
     f64 scale;
     f32 pos[3];
     s32 pad;
     u8 i;
-    func_801D36C0_StructObj *obj;
-    func_801D36C0_StructPos *p;
+    efKind34Main_StructObj *obj;
+    efKind34Main_StructPos *p;
     void *parent;
 
     scale = 0.1;
@@ -6082,7 +6082,7 @@ void func_801D36C0(func_801D36C0_Struct *arg0, func_801D36C0_StructObj **arg1) {
         if (pad == 0) {
             obj->unk22 = 1;
             gobjCollectDobjs(parent);
-            func_801D3060(pos, parent, (struct func_801D35BC_StructObj **)D_8008DA88);
+            efRandomBonePoint(pos, parent, (struct efKind34Init_StructObj **)D_8008DA88);
             gobjCollectDobjs(arg0);
             p->x = pos[0];
             p->y = pos[1];
@@ -6093,68 +6093,68 @@ void func_801D36C0(func_801D36C0_Struct *arg0, func_801D36C0_StructObj **arg1) {
         p->angle &= 0x1FFF;
     }
     if (arg0->unk90 < arg0->unk92++ ||(arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D3060
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
-#undef func_801D36C0_Struct
-#undef func_801D36C0_StructInner
-#undef func_801D36C0_StructObj
-#undef func_801D36C0_StructPos
-#define func_801CD878 func_801CD878__func_801D36C0
-#define func_801CE5B0 func_801CE5B0__func_801D36C0
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D36C0
-#define func_801CE898 func_801CE898__func_801D36C0
-#define func_801D3060 func_801D3060__func_801D36C0
-#define func_801D35BC_StructObj func_801D35BC_StructObj__func_801D36C0
-#define func_801D35BC_StructPos func_801D35BC_StructPos__func_801D36C0
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efRandomBonePoint
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
+#undef efKind34Main_Struct
+#undef efKind34Main_StructInner
+#undef efKind34Main_StructObj
+#undef efKind34Main_StructPos
+#define func_801CD878 func_801CD878__efKind34Main
+#define efDestroyDobjs efDestroyDobjs__efKind34Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind34Main
+#define efDestroy efDestroy__efKind34Main
+#define efRandomBonePoint efRandomBonePoint__efKind34Main
+#define efKind34Init_StructObj efKind34Init_StructObj__efKind34Main
+#define efKind34Init_StructPos efKind34Init_StructPos__efKind34Main
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
-#undef func_801D3060
-#undef func_801D35BC_StructObj
-#undef func_801D35BC_StructPos
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
+#undef efRandomBonePoint
+#undef efKind34Init_StructObj
+#undef efKind34Init_StructPos
 
-#define func_801D3998 func_801D3998__func_801D3950
+#define efKind36Main efKind36Main__efKind36Init
 
-typedef struct func_801D3950_Struct {
+typedef struct efKind36Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D3950_Struct;
+} efKind36Init_Struct;
 
-extern void func_801D3998();
+extern void efKind36Main();
 
-void func_801D3950(func_801D3950_Struct *arg0, s32 arg1) {
+void efKind36Init(efKind36Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801D3998);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind36Main);
     }
 }
-#undef func_801D3998
+#undef efKind36Main
 
 
-typedef struct func_801D3998_Struct2 {
+typedef struct efKind36Main_Struct2 {
     u8 pad0[0x4B];
     u8 unk4B;
-} func_801D3998_Struct2;
-typedef struct func_801D3998_Struct1 {
+} efKind36Main_Struct2;
+typedef struct efKind36Main_Struct1 {
     u8 pad0[0x30];
-    func_801D3998_Struct2 *unk30;
-} func_801D3998_Struct1;
-typedef struct func_801D3998_Struct0 {
+    efKind36Main_Struct2 *unk30;
+} efKind36Main_Struct1;
+typedef struct efKind36Main_Struct0 {
     u8 pad0[0xC];
     u8 *unkC;
     u8 pad10[0x6B];
@@ -6163,14 +6163,14 @@ typedef struct func_801D3998_Struct0 {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D3998_Struct0;
+} efKind36Main_Struct0;
 
-void func_801D3998(func_801D3998_Struct0 *arg0, func_801D3998_Struct1 **arg1) {
+void efKind36Main(efKind36Main_Struct0 *arg0, efKind36Main_Struct1 **arg1) {
     s32 i;
     f64 t;
     f64 d;
     s32 c;
-    func_801D3998_Struct2 *o;
+    efKind36Main_Struct2 *o;
 
     func_801CD878(arg0, (void **)arg1);
     i = 0;
@@ -6190,23 +6190,23 @@ void func_801D3998(func_801D3998_Struct0 *arg0, func_801D3998_Struct1 **arg1) {
         c = arg0->unk90 < i;
         arg0->unk92 = i + 1;
         if (c || (((u16 *)arg0->unkC)[0x4C / 2] & 0x8000)) {
-            func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-            gobjSetMidProc(arg0, (s32)func_801CE898);
+            efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+            gobjSetMidProc(arg0, (s32)efDestroy);
         }
     }
 }
 
 
-typedef struct func_801D3B78_StructA {
+typedef struct efKind38PlaceDobj_StructA {
     u8 pad0[0x60];
     f32 unk60;
     u8 pad64[8];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D3B78_StructA;
+} efKind38PlaceDobj_StructA;
 
-typedef struct func_801D3B78_StructB {
+typedef struct efKind38PlaceDobj_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6218,9 +6218,9 @@ typedef struct func_801D3B78_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D3B78_StructB;
+} efKind38PlaceDobj_StructB;
 
-void func_801D3B78(func_801D3B78_StructA *arg0, func_801D3B78_StructB *arg1) {
+void efKind38PlaceDobj(efKind38PlaceDobj_StructA *arg0, efKind38PlaceDobj_StructB *arg1) {
     f32 t;
 
     arg1->unk8 = (f32) (((f64) randInt(0xC8) / 10.0) + (f64) arg0->unk70);
@@ -6236,48 +6236,48 @@ void func_801D3B78(func_801D3B78_StructA *arg0, func_801D3B78_StructB *arg1) {
 }
 
 
-typedef struct func_801D3CC8_StructInner {
+typedef struct efKind38Init_StructInner {
     u8 pad[0x30];
-    func_801CE6F8_Struct *unk30;
-} func_801D3CC8_StructInner;
+    efRandomizePosHigh_Struct *unk30;
+} efKind38Init_StructInner;
 
-typedef struct func_801D3CC8_StructOuter {
+typedef struct efKind38Init_StructOuter {
     u8 pad[0x94];
     u8 unk94;
-} func_801D3CC8_StructOuter;
+} efKind38Init_StructOuter;
 
-extern void func_801D3D5C();
+extern void efKind38Main();
 
-void func_801D3CC8(func_801D3CC8_StructOuter *arg0, func_801D3CC8_StructInner **arg1) {
+void efKind38Init(efKind38Init_StructOuter *arg0, efKind38Init_StructInner **arg1) {
     s32 var_s0;
     s8 sp2B;
 
     sp2B = 0;
-    if (func_801CE0E8((void *) arg0, &sp2B) == 0) {
+    if (efSetupDobjs((void *) arg0, &sp2B) == 0) {
         var_s0 = 0;
         if ((s32) arg0->unk94 > 0) {
             do {
-                func_801D3B78((s32) arg0, arg1[var_s0]->unk30);
+                efKind38PlaceDobj((s32) arg0, arg1[var_s0]->unk30);
                 var_s0 = (var_s0 + 1) & 0xFF;
             } while (var_s0 < (s32) arg0->unk94);
         }
-        gobjSetMidProc((void *) arg0, (s32) func_801D3D5C);
+        gobjSetMidProc((void *) arg0, (s32) efKind38Main);
     }
 }
 
 
 
-#define func_8002FC20 func_8002FC20__func_801D3D5C
-#define func_801CD878 func_801CD878__func_801D3D5C
+#define func_8002FC20 func_8002FC20__efKind38Main
+#define func_801CD878 func_801CD878__efKind38Main
 
-typedef struct func_801D3D5C_Entry {
+typedef struct efKind38Main_Entry {
     u8 pad0[0x30];
-    func_801D3B78_StructB *unk30;
-} func_801D3D5C_Entry;
+    efKind38PlaceDobj_StructB *unk30;
+} efKind38Main_Entry;
 
-typedef struct func_801D3D5C_Object {
+typedef struct efKind38Main_Object {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
+    efDestroy_StructInner *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -6286,11 +6286,11 @@ typedef struct func_801D3D5C_Object {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D3D5C_Object;
+} efKind38Main_Object;
 extern f32 func_8002FC20(f32);
 extern void func_801CD878(void *arg0, void **arg1);
 
-void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
+void efKind38Main(efKind38Main_Object *arg0, efKind38Main_Entry **arg1) {
     f64 var_fs2;
     f32 temp_fs0;
     f32 temp_fs1;
@@ -6299,7 +6299,7 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     u8 var_s2;
     s32 temp_v0;
     s32 temp_v1;
-    func_801D3B78_StructB *temp_s0;
+    efKind38PlaceDobj_StructB *temp_s0;
 
     func_801CD878(arg0, (void **)arg1);
     var_s2 = 0;
@@ -6321,7 +6321,7 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
                 var_fv1 = 0.01f;
             }
             if ((f64) var_fv1 > 50.0) {
-                func_801D3B78((func_801D3B78_StructA *) arg0, temp_s0);
+                efKind38PlaceDobj((efKind38PlaceDobj_StructA *) arg0, temp_s0);
             } else {
                 temp_fs0 = temp_fs0 / var_fv1;
                 temp_fs1 = temp_fs1 / var_fv1;
@@ -6335,19 +6335,19 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     temp_v1 = (s32) arg0->unk90 < (s32) temp_v0;
     arg0->unk92 = (u16) (temp_v0 + 1);
     if (temp_v1 || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
-        gobjSetMidProc(arg0, (s32) func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *) arg0, (s32 *) arg1);
+        gobjSetMidProc(arg0, (s32) efDestroy);
     }
 }
 #undef func_8002FC20
 #undef func_801CD878
 
-#define func_801CE0E8 func_801CE0E8__func_801D3FE0
-#define func_801D42BC func_801D42BC__func_801D3FE0
-s32 func_801CE0E8(void *arg0, s8 *a1);
+#define efSetupDobjs efSetupDobjs__efKind40Init
+#define efKind40Main efKind40Main__efKind40Init
+s32 efSetupDobjs(void *arg0, s8 *a1);
 
 
-typedef struct func_801D3FE0_StructB {
+typedef struct efKind40Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6360,20 +6360,20 @@ typedef struct func_801D3FE0_StructB {
     f32 unk20;
     u8 pad24[0x27];
     u8 unk4B;
-} func_801D3FE0_StructB;
-typedef struct func_801D3FE0_StructC {
+} efKind40Init_StructB;
+typedef struct efKind40Init_StructC {
     u8 pad0[0x30];
-    func_801D3FE0_StructB *unk30;
-} func_801D3FE0_StructC;
-typedef struct func_801D3FE0_StructA {
+    efKind40Init_StructB *unk30;
+} efKind40Init_StructC;
+typedef struct efKind40Init_StructA {
     u8 pad0[0x60];
     f32 unk60;
     u8 pad64[0x30];
     u8 unk94;
-} func_801D3FE0_StructA;
-extern u8 func_801D42BC[];
+} efKind40Init_StructA;
+extern u8 efKind40Main[];
 
-void func_801D3FE0(func_801D3FE0_StructA *arg0, func_801D3FE0_StructC **arg1) {
+void efKind40Init(efKind40Init_StructA *arg0, efKind40Init_StructC **arg1) {
     f64 e;
     f32 t;
     s32 i;
@@ -6382,10 +6382,10 @@ void func_801D3FE0(func_801D3FE0_StructA *arg0, func_801D3FE0_StructC **arg1) {
     s16 ang;
     s8 sp8D;
     s32 j;
-    func_801D3FE0_StructB *o;
+    efKind40Init_StructB *o;
 
     sp8D = 0;
-    if (func_801CE0E8(arg0, &sp8D) == 0) {
+    if (efSetupDobjs(arg0, &sp8D) == 0) {
         i = 0;
         if (arg0->unk94 > 0) {
             j = 0;
@@ -6413,29 +6413,29 @@ void func_801D3FE0(func_801D3FE0_StructA *arg0, func_801D3FE0_StructC **arg1) {
                 j = i;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D42BC);
+        gobjSetMidProc(arg0, (s32)efKind40Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801D42BC
+#undef efSetupDobjs
+#undef efKind40Main
 
 
 
 #undef func_801CD500
-#define func_801CD500 func_801CD500__func_801D42BC
-#define func_801CE5B0 func_801CE5B0__func_801D42BC
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D42BC
-#define func_801CE898 func_801CE898__func_801D42BC
+#define func_801CD500 func_801CD500__efKind40Main
+#define efDestroyDobjs efDestroyDobjs__efKind40Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind40Main
+#define efDestroy efDestroy__efKind40Main
 u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801D42BC_StructB {
+typedef struct efKind40Main_StructB {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -6444,18 +6444,18 @@ typedef struct func_801D42BC_StructB {
     s16 unk12;
     u8 pad14[0x4B - 0x14];
     u8 unk4B;
-} func_801D42BC_StructB;
-typedef struct func_801D42BC_StructC {
+} efKind40Main_StructB;
+typedef struct efKind40Main_StructC {
     u8 pad0[0x30];
-    func_801D42BC_StructB *unk30;
-} func_801D42BC_StructC;
-typedef struct func_801D42BC_StructD {
+    efKind40Main_StructB *unk30;
+} efKind40Main_StructC;
+typedef struct efKind40Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D42BC_StructD;
-typedef struct func_801D42BC_Struct {
+} efKind40Main_StructD;
+typedef struct efKind40Main_Struct {
     u8 pad0[0xC];
-    func_801D42BC_StructD *unkC;
+    efKind40Main_StructD *unkC;
     u8 pad10[0x6C - 0x10];
     f32 unk6C;
     u8 pad70[4];
@@ -6464,9 +6464,9 @@ typedef struct func_801D42BC_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D42BC_Struct;
+} efKind40Main_Struct;
 
-void func_801D42BC(func_801D42BC_Struct *arg0, func_801D42BC_StructC **arg1) {
+void efKind40Main(efKind40Main_Struct *arg0, efKind40Main_StructC **arg1) {
     u8 i;
     f32 sp60;
 
@@ -6480,7 +6480,7 @@ void func_801D42BC(func_801D42BC_Struct *arg0, func_801D42BC_StructC **arg1) {
         f64 fs0;
         s16 s2;
         s16 offset;
-        func_801D42BC_StructB *s0;
+        efKind40Main_StructB *s0;
 
         fv1 = (f32)((f64)(f32)((f64)(u32)i + 1.0) / ((f64)(u32)arg0->unk94 + 1.0));
         s0 = arg1[i]->unk30;
@@ -6498,18 +6498,18 @@ void func_801D42BC(func_801D42BC_Struct *arg0, func_801D42BC_StructC **arg1) {
         s0->unk4B = func_801CD500((u32)((1.0 - fs2) * 255.0), 0, sp60);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((efDestroyDobjs_Struct *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef func_801CD500
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
 #define func_801CD500 func_801CD500__decl
 
 
-typedef struct func_801D4618_StructB {
+typedef struct efKind42Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6518,21 +6518,21 @@ typedef struct func_801D4618_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D4618_StructB;
-typedef struct func_801D4618_StructA {
+} efKind42Init_StructB;
+typedef struct efKind42Init_StructA {
     u8 pad0[0x30];
-    func_801D4618_StructB *unk30;
-} func_801D4618_StructA;
+    efKind42Init_StructB *unk30;
+} efKind42Init_StructA;
 
-void func_801D4618(u8 *arg0, func_801D4618_StructA **arg1) {
-    func_801D4618_StructB *p;
+void efKind42Init(u8 *arg0, efKind42Init_StructA **arg1) {
+    efKind42Init_StructB *p;
     s16 ang;
     s8 sp59;
     u8 i;
-    extern void func_801D47E0();
+    extern void efKind42Main();
 
     sp59 = 0;
-    if (func_801CE0E8(arg0, &sp59) == 0) {
+    if (efSetupDobjs(arg0, &sp59) == 0) {
         for (i = 0; i < arg0[0x94]; i++) {
             ang = (i << 13) / arg0[0x94];
             p = arg1[i]->unk30;
@@ -6543,30 +6543,30 @@ void func_801D4618(u8 *arg0, func_801D4618_StructA **arg1) {
             p->unk1C = p->unk20;
             p->unk18 = p->unk20;
         }
-        gobjSetMidProc(arg0, (s32)func_801D47E0);
+        gobjSetMidProc(arg0, (s32)efKind42Main);
     }
 }
 
 
-typedef struct func_801D47E0_StructB {
+typedef struct efKind42Main_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[4];
     s16 unk14;
-} func_801D47E0_StructB;
-typedef struct func_801D47E0_StructC {
+} efKind42Main_StructB;
+typedef struct efKind42Main_StructC {
     u8 pad0[0x30];
-    func_801D47E0_StructB *unk30;
-} func_801D47E0_StructC;
-typedef struct func_801D47E0_StructD {
+    efKind42Main_StructB *unk30;
+} efKind42Main_StructC;
+typedef struct efKind42Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D47E0_StructD;
-typedef struct func_801D47E0_Struct {
+} efKind42Main_StructD;
+typedef struct efKind42Main_Struct {
     u8 pad0[0xC];
-    func_801D47E0_StructD *unkC;
+    efKind42Main_StructD *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -6575,32 +6575,32 @@ typedef struct func_801D47E0_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D47E0_Struct;
+} efKind42Main_Struct;
 
-#define func_801D47E0_Struct func_801D47E0_Struct__func_801D47E0
-#define func_801D47E0_StructB func_801D47E0_StructB__func_801D47E0
-#define func_801D47E0_StructC func_801D47E0_StructC__func_801D47E0
-#define func_801D47E0_StructD func_801D47E0_StructD__func_801D47E0
+#define efKind42Main_Struct efKind42Main_Struct__efKind42Main
+#define efKind42Main_StructB efKind42Main_StructB__efKind42Main
+#define efKind42Main_StructC efKind42Main_StructC__efKind42Main
+#define efKind42Main_StructD efKind42Main_StructD__efKind42Main
 
-typedef struct func_801D47E0_StructB {
+typedef struct efKind42Main_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[4];
     s16 unk14;
-} func_801D47E0_StructB;
-typedef struct func_801D47E0_StructC {
+} efKind42Main_StructB;
+typedef struct efKind42Main_StructC {
     u8 pad0[0x30];
-    func_801D47E0_StructB *unk30;
-} func_801D47E0_StructC;
-typedef struct func_801D47E0_StructD {
+    efKind42Main_StructB *unk30;
+} efKind42Main_StructC;
+typedef struct efKind42Main_StructD {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D47E0_StructD;
-typedef struct func_801D47E0_Struct {
+} efKind42Main_StructD;
+typedef struct efKind42Main_Struct {
     u8 pad0[0xC];
-    func_801D47E0_StructD *unkC;
+    efKind42Main_StructD *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -6609,13 +6609,13 @@ typedef struct func_801D47E0_Struct {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D47E0_Struct;
+} efKind42Main_Struct;
 
-void func_801D47E0(func_801D47E0_Struct *arg0, func_801D47E0_StructC **arg1) {
+void efKind42Main(efKind42Main_Struct *arg0, efKind42Main_StructC **arg1) {
     s32 i;
     s32 j;
     s16 ang;
-    func_801D47E0_StructB *p;
+    efKind42Main_StructB *p;
 
     {
 extern void func_801CD878();
@@ -6636,17 +6636,17 @@ extern void func_801CD878();
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
-#undef func_801D47E0_Struct
-#undef func_801D47E0_StructB
-#undef func_801D47E0_StructC
-#undef func_801D47E0_StructD
+#undef efKind42Main_Struct
+#undef efKind42Main_StructB
+#undef efKind42Main_StructC
+#undef efKind42Main_StructD
 
 
-typedef struct func_801D49F0_Struct {
+typedef struct efKind41Init_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6656,22 +6656,22 @@ typedef struct func_801D49F0_Struct {
     u8 pad3C;
     u8 unk3D;
     u16 unk3E;
-} func_801D49F0_Struct;
+} efKind41Init_Struct;
 
-#define func_801D4B68 func_801D4B68__decl2819
-extern u8 func_801D4B68[];
+#define efKind41Main efKind41Main__decl2819
+extern u8 efKind41Main[];
 
-void func_801D49F0(u8 *arg0, s32 *arg1) {
-    func_801D49F0_Struct *p;
+void efKind41Init(u8 *arg0, s32 *arg1) {
+    efKind41Init_Struct *p;
     u16 t;
     s8 sp49;
     u8 i;
 
     sp49 = 0;
-    if (func_801CE0E8(arg0, &sp49) == 0) {
+    if (efSetupDobjs(arg0, &sp49) == 0) {
         for (i = 0; i < arg0[0x94]; i++) {
             t = randInt(0x2000);
-            p = *(func_801D49F0_Struct **)(arg1[i] + 0x30);
+            p = *(efKind41Init_Struct **)(arg1[i] + 0x30);
             p->unk4 += func_8001EAD0(t) * 5.0;
             p->unkC += func_8001EB64((s16)t) * 5.0;
             p->unk8 += randInt(0xC8) / 10.0;
@@ -6679,20 +6679,20 @@ void func_801D49F0(u8 *arg0, s32 *arg1) {
             p->unk3D = 0xA;
             p->unk3E |= 1;
         }
-        gobjSetMidProc(arg0, (s32)func_801D4B68);
+        gobjSetMidProc(arg0, (s32)efKind41Main);
     }
 }
-#undef func_801D4B68
+#undef efKind41Main
 
-#define D_801CD5E0 D_801CD5E0__func_801D4B68
-#define D_801CD728 D_801CD728__func_801D4B68
-#define func_801D4B68 D_801D4B68
-#undef func_801D4B68
+#define D_801CD5E0 D_801CD5E0__efKind41Main
+#define D_801CD728 D_801CD728__efKind41Main
+#define efKind41Main D_801D4B68
+#undef efKind41Main
 
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
 
-typedef struct func_801D4B68_StructE {
+typedef struct efKind41Main_StructE {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6700,18 +6700,18 @@ typedef struct func_801D4B68_StructE {
     u8 pad10[0x3B - 0x10];
     u8 unk3B;
     u8 unk3C;
-} func_801D4B68_StructE;
-typedef struct func_801D4B68_StructD {
+} efKind41Main_StructE;
+typedef struct efKind41Main_StructD {
     u8 pad0[0x30];
-    func_801D4B68_StructE *unk30;
-} func_801D4B68_StructD;
-typedef struct func_801D4B68_StructI {
+    efKind41Main_StructE *unk30;
+} efKind41Main_StructD;
+typedef struct efKind41Main_StructI {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D4B68_StructI;
-typedef struct func_801D4B68_StructA {
+} efKind41Main_StructI;
+typedef struct efKind41Main_StructA {
     u8 pad0[0xC];
-    func_801D4B68_StructI *unkC;
+    efKind41Main_StructI *unkC;
     u8 pad10[0x6C - 0x10];
     f32 unk6C;
     f32 unk70;
@@ -6720,59 +6720,59 @@ typedef struct func_801D4B68_StructA {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D4B68_StructA;
+} efKind41Main_StructA;
 
 #undef D_801CD5E0
 #undef D_801CD728
-#define D_801CD5E0 D_801CD5E0__func_801D4B68_a5d2e66e
-#define D_801CD728 D_801CD728__func_801D4B68_a5d2e66e
-#define func_801CE5B0 func_801CE5B0__func_801D4B68_a5d2e66e
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D4B68_a5d2e66e
-#define func_801CE898 func_801CE898__func_801D4B68_a5d2e66e
-#define func_801D4B68_StructA func_801D4B68_StructA__func_801D4B68_a5d2e66e
-#define func_801D4B68_StructD func_801D4B68_StructD__func_801D4B68_a5d2e66e
-#define func_801D4B68_StructE func_801D4B68_StructE__func_801D4B68_a5d2e66e
-#define func_801D4B68_StructI func_801D4B68_StructI__func_801D4B68_a5d2e66e
+#define D_801CD5E0 D_801CD5E0__efKind41Main_a5d2e66e
+#define D_801CD728 D_801CD728__efKind41Main_a5d2e66e
+#define efDestroyDobjs efDestroyDobjs__efKind41Main_a5d2e66e
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind41Main_a5d2e66e
+#define efDestroy efDestroy__efKind41Main_a5d2e66e
+#define efKind41Main_StructA efKind41Main_StructA__efKind41Main_a5d2e66e
+#define efKind41Main_StructD efKind41Main_StructD__efKind41Main_a5d2e66e
+#define efKind41Main_StructE efKind41Main_StructE__efKind41Main_a5d2e66e
+#define efKind41Main_StructI efKind41Main_StructI__efKind41Main_a5d2e66e
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
 
 
-typedef struct func_801D4B68_StructE {
+typedef struct efKind41Main_StructE {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u8 pad10[0x3B - 0x10];
     u8 unk3B, unk3C;
-} func_801D4B68_StructE;
-typedef struct func_801D4B68_StructD {
+} efKind41Main_StructE;
+typedef struct efKind41Main_StructD {
     u8 pad0[0x30];
-    func_801D4B68_StructE *unk30;
-} func_801D4B68_StructD;
-typedef struct func_801D4B68_StructI {
+    efKind41Main_StructE *unk30;
+} efKind41Main_StructD;
+typedef struct efKind41Main_StructI {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801D4B68_StructI;
-typedef struct func_801D4B68_StructA {
+} efKind41Main_StructI;
+typedef struct efKind41Main_StructA {
     u8 pad0[0xC];
-    func_801D4B68_StructI *unkC;
+    efKind41Main_StructI *unkC;
     u8 pad10[0x6C - 0x10];
     f32 unk6C, unk70, unk74;
     u8 pad78[0x90 - 0x78];
     u16 unk90, unk92;
     u8 unk94;
-} func_801D4B68_StructA;
+} efKind41Main_StructA;
 
-void func_801D4B68(func_801D4B68_StructA *arg0, func_801D4B68_StructD **arg1) {
+void efKind41Main(efKind41Main_StructA *arg0, efKind41Main_StructD **arg1) {
     f32 f;
     s32 i;
     u16 a;
     s32 c;
-    func_801D4B68_StructE *s;
+    efKind41Main_StructE *s;
 
     func_8012D7A8();
     i = 0;
@@ -6794,26 +6794,26 @@ void func_801D4B68(func_801D4B68_StructA *arg0, func_801D4B68_StructD **arg1) {
     }
     c = arg0->unk90 < arg0->unk92++;
     if (c || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (void *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (void *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D4B68_StructA
-#undef func_801D4B68_StructD
-#undef func_801D4B68_StructE
-#undef func_801D4B68_StructI
-#define D_801CD5E0 D_801CD5E0__func_801D4B68
-#define D_801CD728 D_801CD728__func_801D4B68
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind41Main_StructA
+#undef efKind41Main_StructD
+#undef efKind41Main_StructE
+#undef efKind41Main_StructI
+#define D_801CD5E0 D_801CD5E0__efKind41Main
+#define D_801CD728 D_801CD728__efKind41Main
 #undef D_801CD5E0
 #undef D_801CD728
 
 
-typedef struct func_801D4D74_StructB {
+typedef struct efKind43Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6821,35 +6821,35 @@ typedef struct func_801D4D74_StructB {
     u8 pad10[0x2D];
     u8 unk3D;
     u16 unk3E;
-} func_801D4D74_StructB;
+} efKind43Init_StructB;
 
-typedef struct func_801D4D74_StructC {
+typedef struct efKind43Init_StructC {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_801D4D74_StructB *unk30;
-} func_801D4D74_StructC;
+    efKind43Init_StructB *unk30;
+} efKind43Init_StructC;
 
-typedef struct func_801D4D74_StructA {
+typedef struct efKind43Init_StructA {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
     u8 pad78[0x1C];
     u8 unk94;
-} func_801D4D74_StructA;
+} efKind43Init_StructA;
 
-#define func_801D4F88 func_801D4F88__decl4468
-extern u8 func_801D4F88[];
+#define efKind43Main efKind43Main__decl4468
+extern u8 efKind43Main[];
 
-void func_801D4D74(func_801D4D74_StructA *arg0, func_801D4D74_StructC **arg1) {
-    func_801D4D74_StructB *p;
+void efKind43Init(efKind43Init_StructA *arg0, efKind43Init_StructC **arg1) {
+    efKind43Init_StructB *p;
     u16 v;
     s8 sp61;
     u8 i;
 
     sp61 = 0;
-    if (func_801CE0E8(arg0, &sp61) == 0) {
+    if (efSetupDobjs(arg0, &sp61) == 0) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
@@ -6866,39 +6866,39 @@ void func_801D4D74(func_801D4D74_StructA *arg0, func_801D4D74_StructC **arg1) {
                 i++;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D4F88);
+        gobjSetMidProc(arg0, (s32)efKind43Main);
     }
 }
-#undef func_801D4F88
+#undef efKind43Main
 
-#define D_801CD5E0 D_801CD5E0__func_801D4F88
-#define D_801CD728 D_801CD728__func_801D4F88
-#define dobjTexAnimStep dobjTexAnimStep__func_801D4F88
-#define func_801CE5B0 func_801CE5B0__func_801D4F88
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D4F88
-#define func_801CE898 func_801CE898__func_801D4F88
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D4F88
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D4F88
+#define D_801CD5E0 D_801CD5E0__efKind43Main
+#define D_801CD728 D_801CD728__efKind43Main
+#define dobjTexAnimStep dobjTexAnimStep__efKind43Main
+#define efDestroyDobjs efDestroyDobjs__efKind43Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind43Main
+#define efDestroy efDestroy__efKind43Main
+#define efDestroy_StructInner efDestroy_StructInner__efKind43Main
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind43Main
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 extern void dobjTexAnimStep(void *, s32);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801D4F88_StructB {
+typedef struct efKind43Main_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6906,15 +6906,15 @@ typedef struct func_801D4F88_StructB {
     u8 pad10[0x12];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_801D4F88_StructB *unk30;
+    struct efKind43Main_StructB *unk30;
     u8 pad34[7];
     u8 unk3B;
     u8 unk3C;
-} func_801D4F88_StructB;
+} efKind43Main_StructB;
 
-typedef struct func_801D4F88_StructA {
+typedef struct efKind43Main_StructA {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
+    efDestroy_StructInner *unkC;
     u8 pad10[0x5C];
     f32 unk6C;
     u8 pad70[4];
@@ -6923,14 +6923,14 @@ typedef struct func_801D4F88_StructA {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D4F88_StructA;
+} efKind43Main_StructA;
 
-void func_801D4F88(func_801D4F88_StructA *arg0, func_801D4F88_StructB **arg1) {
+void efKind43Main(efKind43Main_StructA *arg0, efKind43Main_StructB **arg1) {
     s32 i;
     s32 j;
     u8 n;
     u16 r;
-    func_801D4F88_StructB *s;
+    efKind43Main_StructB *s;
     f32 k;
 
     i = 0;
@@ -6958,53 +6958,53 @@ void func_801D4F88(func_801D4F88_StructA *arg0, func_801D4F88_StructB **arg1) {
         } while (i < n);
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 #undef D_801CD5E0
 #undef D_801CD728
 #undef dobjTexAnimStep
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
 
-#define func_801D5208 func_801D5208__func_801D51C0
+#define efKind45Main efKind45Main__efKind45Init
 
-typedef struct func_801D51C0_Struct {
+typedef struct efKind45Init_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801D51C0_Struct;
+} efKind45Init_Struct;
 
-extern void func_801D5208();
+extern void efKind45Main();
 
-void func_801D51C0(func_801D51C0_Struct *arg0, s32 arg1) {
+void efKind45Init(efKind45Init_Struct *arg0, s32 arg1) {
     s8 sp1F;
 
     sp1F = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp1F) == 0) {
-        gobjSetMidProc(arg0, (s32) func_801D5208);
+    if (efSetupDobjs(arg0, &sp1F) == 0) {
+        gobjSetMidProc(arg0, (s32) efKind45Main);
     }
 }
-#undef func_801D5208
+#undef efKind45Main
 
 
-typedef struct func_801D5208_StructB {
+typedef struct efKind45Main_StructB {
     u8 pad0[0x12];
     s16 unk12;
     u8 pad14[4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D5208_StructB;
-typedef struct func_801D5208_StructC {
+} efKind45Main_StructB;
+typedef struct efKind45Main_StructC {
     u8 pad0[0x30];
-    func_801D5208_StructB *unk30;
-} func_801D5208_StructC;
-typedef struct func_801D5208_StructA {
+    efKind45Main_StructB *unk30;
+} efKind45Main_StructC;
+typedef struct efKind45Main_StructA {
     u8 pad0[0xC];
     u8 *unkC;
     u8 pad10[0x50];
@@ -7013,10 +7013,10 @@ typedef struct func_801D5208_StructA {
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5208_StructA;
+} efKind45Main_StructA;
 
-void func_801D5208(func_801D5208_StructA *arg0, func_801D5208_StructC **arg1) {
-    func_801D5208_StructB *p;
+void efKind45Main(efKind45Main_StructA *arg0, efKind45Main_StructC **arg1) {
+    efKind45Main_StructB *p;
     s32 i;
     extern void func_801CD878();
 
@@ -7034,90 +7034,90 @@ void func_801D5208(func_801D5208_StructA *arg0, func_801D5208_StructC **arg1) {
         } while (i < arg0->unk94);
     }
     if (arg0->unk90 < arg0->unk92++ || (*(u16 *)(arg0->unkC + 0x4C) & 0x8000)) {
-        func_801CE5B0((void *)arg0, (s32 *)arg1);
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        efDestroyDobjs((void *)arg0, (s32 *)arg1);
+        gobjSetMidProc(arg0, (s32)efDestroy);
     }
 }
 
-#define func_801D5380 func_801D5380__func_801D52FC
+#define efKind49Main efKind49Main__efKind49Init
 
-typedef struct func_801D52FC_StructC {
+typedef struct efKind49Init_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2E];
     u16 unk3E;
-} func_801D52FC_StructC;
-typedef struct func_801D52FC_StructA {
+} efKind49Init_StructC;
+typedef struct efKind49Init_StructA {
     u8 pad0[0xC];
-    func_801CE618_In *unkC;
+    efRandomizePos_In *unkC;
     u8 pad10[0x84];
     u8 unk94;
-} func_801D52FC_StructA;
-typedef struct func_801D52FC_StructB {
+} efKind49Init_StructA;
+typedef struct efKind49Init_StructB {
     u8 pad0[0x30];
-    func_801D52FC_StructC *unk30;
-} func_801D52FC_StructB;
-extern void func_801D5380();
+    efKind49Init_StructC *unk30;
+} efKind49Init_StructB;
+extern void efKind49Main();
 
-void func_801D52FC(func_801D52FC_StructA *arg0, func_801D52FC_StructB **arg1) {
-    func_801D52FC_StructC *o;
+void efKind49Init(efKind49Init_StructA *arg0, efKind49Init_StructB **arg1) {
+    efKind49Init_StructC *o;
     s8 sp18[2];
 
     sp18[1] = 0;
     arg0->unk94 = 1;
-    if (func_801CE0E8(arg0, &sp18[1]) == 0) {
+    if (efSetupDobjs(arg0, &sp18[1]) == 0) {
         o = (*arg1)->unk30;
         o->unk4 = arg0->unkC->unk6C;
         o->unk8 = arg0->unkC->unk70;
         o->unkC = arg0->unkC->unk74;
         o->unk3E |= 1;
-        gobjSetMidProc(arg0, (s32)func_801D5380);
+        gobjSetMidProc(arg0, (s32)efKind49Main);
     }
 }
-#undef func_801D5380
+#undef efKind49Main
 
 extern u8 D_801BCC21;
 
-typedef struct func_801D5380_StructC {
+typedef struct efKind49Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D5380_StructC;
-typedef struct func_801D5380_StructA {
+} efKind49Main_StructC;
+typedef struct efKind49Main_StructA {
     u8 pad0[0xC];
-    func_801D5380_StructC *unkC;
+    efKind49Main_StructC *unkC;
     u8 pad10[0x80];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5380_StructA;
-typedef struct func_801D5380_StructB {
+} efKind49Main_StructA;
+typedef struct efKind49Main_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2B];
     u8 unk3B;
-} func_801D5380_StructB;
-typedef struct func_801D5380_StructE {
+} efKind49Main_StructB;
+typedef struct efKind49Main_StructE {
     u8 pad0[0x30];
-    func_801D5380_StructB *unk30;
-} func_801D5380_StructE;
+    efKind49Main_StructB *unk30;
+} efKind49Main_StructE;
 extern void dobjTexAnimStep(void *, s32);
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 
-void func_801D5380(func_801D5380_StructA *arg0, func_801D5380_StructE **arg1) {
+void efKind49Main(efKind49Main_StructA *arg0, efKind49Main_StructE **arg1) {
     s32 i;
     s32 t;
     s32 c;
     f32 sc;
-    func_801D5380_StructB *s;
+    efKind49Main_StructB *s;
 
     if (D_801BCC21 != 6) {
         func_801CD878(arg0, (void **)arg1);
@@ -7138,66 +7138,66 @@ void func_801D5380(func_801D5380_StructA *arg0, func_801D5380_StructE **arg1) {
             arg0->unk92 = 0;
         }
         if (arg0->unkC->unk4C & 0x8000) {
-            func_801CE5B0((void *)arg0, (s32 *)arg1);
-            gobjSetMidProc(arg0, (s32)func_801CE898);
+            efDestroyDobjs((void *)arg0, (s32 *)arg1);
+            gobjSetMidProc(arg0, (s32)efDestroy);
         }
     }
 }
 
-#define func_801CE0E8 func_801CE0E8__func_801D54F8
-#define func_801CEAF8_StructA func_801CEAF8_StructA__func_801D54F8
-#define func_801CEAF8_StructB func_801CEAF8_StructB__func_801D54F8
-#define func_801CEAF8_StructC func_801CEAF8_StructC__func_801D54F8
-#define func_801CEAF8_StructD func_801CEAF8_StructD__func_801D54F8
-#define func_801CEAF8_StructTop func_801CEAF8_StructTop__func_801D54F8
-#define func_801D5664 func_801D5664__func_801D54F8
-#define func_801D5664_Struct func_801D5664_Struct__func_801D54F8
-#define func_801D5664_StructC func_801D5664_StructC__func_801D54F8
-#define func_801D5664_StructObj func_801D5664_StructObj__func_801D54F8
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801CEAF8_StructD {
+#define efSetupDobjs efSetupDobjs__efKind50Init
+#define efKind01Init_StructA efKind01Init_StructA__efKind50Init
+#define efKind01Init_StructB efKind01Init_StructB__efKind50Init
+#define efKind01Init_StructC efKind01Init_StructC__efKind50Init
+#define efKind01Init_StructD efKind01Init_StructD__efKind50Init
+#define efKind01Init_StructTop efKind01Init_StructTop__efKind50Init
+#define efKind50Main efKind50Main__efKind50Init
+#define efKind50Main_Struct efKind50Main_Struct__efKind50Init
+#define efKind50Main_StructC efKind50Main_StructC__efKind50Init
+#define efKind50Main_StructObj efKind50Main_StructObj__efKind50Init
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind01Init_StructD {
     u8 pad0[0x12];
     s16 unk12;
-} func_801CEAF8_StructD;
-typedef struct func_801CEAF8_StructC {
+} efKind01Init_StructD;
+typedef struct efKind01Init_StructC {
     u8 pad0[0x2C];
-    func_801CEAF8_StructD *unk2C;
-} func_801CEAF8_StructC;
-typedef struct func_801CEAF8_StructB {
+    efKind01Init_StructD *unk2C;
+} efKind01Init_StructC;
+typedef struct efKind01Init_StructB {
     u8 pad0[0x24];
-    func_801CEAF8_StructC *unk24;
-} func_801CEAF8_StructB;
-typedef struct func_801CEAF8_StructA {
+    efKind01Init_StructC *unk24;
+} efKind01Init_StructB;
+typedef struct efKind01Init_StructA {
     u8 pad0[0xC];
-    func_801CEAF8_StructB *unkC;
-} func_801CEAF8_StructA;
-typedef struct func_801CEAF8_StructTop {
+    efKind01Init_StructB *unkC;
+} efKind01Init_StructA;
+typedef struct efKind01Init_StructTop {
     u8 pad0[0xC];
-    func_801CEAF8_StructA *unkC;
+    efKind01Init_StructA *unkC;
     u8 pad10[0x94 - 0x10];
     u8 unk94;
-} func_801CEAF8_StructTop;
-typedef struct func_801D5664_StructC {
+} efKind01Init_StructTop;
+typedef struct efKind50Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D5664_StructC;
-typedef struct func_801D5664_Struct {
+} efKind50Main_StructC;
+typedef struct efKind50Main_Struct {
     u8 pad0[0xC];
-    func_801D5664_StructC *unkC;
+    efKind50Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5664_Struct;
-typedef struct func_801D5664_StructObj {
+} efKind50Main_Struct;
+typedef struct efKind50Main_StructObj {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -7208,11 +7208,11 @@ typedef struct func_801D5664_StructObj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D5664_StructObj;
-void func_801D5664(func_801D5664_Struct *arg0, func_801D5664_StructObj **arg1);
+} efKind50Main_StructObj;
+void efKind50Main(efKind50Main_Struct *arg0, efKind50Main_StructObj **arg1);
 
 
-typedef struct func_801D54F8_StructB {
+typedef struct efKind50Init_StructB {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -7223,80 +7223,80 @@ typedef struct func_801D54F8_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D54F8_StructB;
-typedef struct func_801D54F8_StructE {
+} efKind50Init_StructB;
+typedef struct efKind50Init_StructE {
     u8 pad0[0x30];
-    func_801D54F8_StructB *unk30;
-} func_801D54F8_StructE;
+    efKind50Init_StructB *unk30;
+} efKind50Init_StructE;
 
-#undef func_801CD5E0
-#undef func_801CD728
-#undef func_801CE0E8
-#undef func_801CEAF8_StructA
-#undef func_801CEAF8_StructB
-#undef func_801CEAF8_StructC
-#undef func_801CEAF8_StructD
-#undef func_801CEAF8_StructTop
-#undef func_801D5664
-#undef func_801D5664_Struct
-#undef func_801D5664_StructC
-#undef func_801D5664_StructObj
-#define func_801CE0E8 func_801CE0E8__func_801D54F8_26788d9d
-#define func_801CEAF8_StructA func_801CEAF8_StructA__func_801D54F8_26788d9d
-#define func_801CEAF8_StructB func_801CEAF8_StructB__func_801D54F8_26788d9d
-#define func_801CEAF8_StructC func_801CEAF8_StructC__func_801D54F8_26788d9d
-#define func_801CEAF8_StructD func_801CEAF8_StructD__func_801D54F8_26788d9d
-#define func_801CEAF8_StructTop func_801CEAF8_StructTop__func_801D54F8_26788d9d
-#define func_801D54F8_StructB func_801D54F8_StructB__func_801D54F8_26788d9d
-#define func_801D54F8_StructE func_801D54F8_StructE__func_801D54F8_26788d9d
-#define func_801D5664 func_801D5664__func_801D54F8_26788d9d
-#define func_801D5664_Struct func_801D5664_Struct__func_801D54F8_26788d9d
-#define func_801D5664_StructC func_801D5664_StructC__func_801D54F8_26788d9d
-#define func_801D5664_StructObj func_801D5664_StructObj__func_801D54F8_26788d9d
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801CEAF8_StructD {
+#undef efLerpColor
+#undef efLerpColor2
+#undef efSetupDobjs
+#undef efKind01Init_StructA
+#undef efKind01Init_StructB
+#undef efKind01Init_StructC
+#undef efKind01Init_StructD
+#undef efKind01Init_StructTop
+#undef efKind50Main
+#undef efKind50Main_Struct
+#undef efKind50Main_StructC
+#undef efKind50Main_StructObj
+#define efSetupDobjs efSetupDobjs__efKind50Init_26788d9d
+#define efKind01Init_StructA efKind01Init_StructA__efKind50Init_26788d9d
+#define efKind01Init_StructB efKind01Init_StructB__efKind50Init_26788d9d
+#define efKind01Init_StructC efKind01Init_StructC__efKind50Init_26788d9d
+#define efKind01Init_StructD efKind01Init_StructD__efKind50Init_26788d9d
+#define efKind01Init_StructTop efKind01Init_StructTop__efKind50Init_26788d9d
+#define efKind50Init_StructB efKind50Init_StructB__efKind50Init_26788d9d
+#define efKind50Init_StructE efKind50Init_StructE__efKind50Init_26788d9d
+#define efKind50Main efKind50Main__efKind50Init_26788d9d
+#define efKind50Main_Struct efKind50Main_Struct__efKind50Init_26788d9d
+#define efKind50Main_StructC efKind50Main_StructC__efKind50Init_26788d9d
+#define efKind50Main_StructObj efKind50Main_StructObj__efKind50Init_26788d9d
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efKind01Init_StructD {
     u8 pad0[0x12];
     s16 unk12;
-} func_801CEAF8_StructD;
-typedef struct func_801CEAF8_StructC {
+} efKind01Init_StructD;
+typedef struct efKind01Init_StructC {
     u8 pad0[0x2C];
-    func_801CEAF8_StructD *unk2C;
-} func_801CEAF8_StructC;
-typedef struct func_801CEAF8_StructB {
+    efKind01Init_StructD *unk2C;
+} efKind01Init_StructC;
+typedef struct efKind01Init_StructB {
     u8 pad0[0x24];
-    func_801CEAF8_StructC *unk24;
-} func_801CEAF8_StructB;
-typedef struct func_801CEAF8_StructA {
+    efKind01Init_StructC *unk24;
+} efKind01Init_StructB;
+typedef struct efKind01Init_StructA {
     u8 pad0[0xC];
-    func_801CEAF8_StructB *unkC;
-} func_801CEAF8_StructA;
-typedef struct func_801CEAF8_StructTop {
+    efKind01Init_StructB *unkC;
+} efKind01Init_StructA;
+typedef struct efKind01Init_StructTop {
     u8 pad0[0xC];
-    func_801CEAF8_StructA *unkC;
+    efKind01Init_StructA *unkC;
     u8 pad10[0x94 - 0x10];
     u8 unk94;
-} func_801CEAF8_StructTop;
-typedef struct func_801D5664_StructC {
+} efKind01Init_StructTop;
+typedef struct efKind50Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D5664_StructC;
-typedef struct func_801D5664_Struct {
+} efKind50Main_StructC;
+typedef struct efKind50Main_Struct {
     u8 pad0[0xC];
-    func_801D5664_StructC *unkC;
+    efKind50Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5664_Struct;
-typedef struct func_801D5664_StructObj {
+} efKind50Main_Struct;
+typedef struct efKind50Main_StructObj {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -7307,11 +7307,11 @@ typedef struct func_801D5664_StructObj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D5664_StructObj;
-void func_801D5664(func_801D5664_Struct *arg0, func_801D5664_StructObj **arg1);
+} efKind50Main_StructObj;
+void efKind50Main(efKind50Main_Struct *arg0, efKind50Main_StructObj **arg1);
 
 
-typedef struct func_801D54F8_StructB {
+typedef struct efKind50Init_StructB {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -7322,26 +7322,26 @@ typedef struct func_801D54F8_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D54F8_StructB;
-typedef struct func_801D54F8_StructE {
+} efKind50Init_StructB;
+typedef struct efKind50Init_StructE {
     u8 pad0[0x30];
-    func_801D54F8_StructB *unk30;
-} func_801D54F8_StructE;
+    efKind50Init_StructB *unk30;
+} efKind50Init_StructE;
 
-void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
+void efKind50Init(efKind50Main_Struct *arg0, efKind50Init_StructE **arg1) {
     f32 t;
     f32 v;
     s32 i;
-    func_801D54F8_StructE **p;
+    efKind50Init_StructE **p;
     s8 sp50[8];
-    func_801D54F8_StructB *s;
-    func_801CEAF8_StructD *s4;
+    efKind50Init_StructB *s;
+    efKind01Init_StructD *s4;
 
     sp50[7] = 0;
-    if (func_801CE0E8(arg0, &sp50[7]) == 0) {
+    if (efSetupDobjs(arg0, &sp50[7]) == 0) {
         i = 0;
         p = arg1;
-        s4 = ((func_801CEAF8_StructTop *)arg0)->unkC->unkC->unk24->unk2C;
+        s4 = ((efKind01Init_StructTop *)arg0)->unkC->unkC->unk24->unk2C;
         if (arg0->unk94 > 0) {
             do {
                 t = (f32)i / (f32)(u32)arg0->unk94;
@@ -7352,8 +7352,8 @@ void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
                 s->unk20 = v;
                 s->unk1C = v;
                 s->unk18 = v;
-                func_801CD5E0(arg0, s, t);
-                func_801CD728(arg0, s, t);
+                efLerpColor(arg0, s, t);
+                efLerpColor2(arg0, s, t);
                 i += 1;
                 p += 1;
                 s->unk4 = arg0->unkC->unk6C;
@@ -7361,55 +7361,55 @@ void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
                 s->unkC = arg0->unkC->unk74;
             } while (i < arg0->unk94);
         }
-        gobjSetMidProc(arg0, (s32)func_801D5664);
+        gobjSetMidProc(arg0, (s32)efKind50Main);
     }
 }
-#undef func_801CD5E0
-#undef func_801CD728
-#undef func_801CE0E8
-#undef func_801CEAF8_StructA
-#undef func_801CEAF8_StructB
-#undef func_801CEAF8_StructC
-#undef func_801CEAF8_StructD
-#undef func_801CEAF8_StructTop
-#undef func_801D54F8_StructB
-#undef func_801D54F8_StructE
-#undef func_801D5664
-#undef func_801D5664_Struct
-#undef func_801D5664_StructC
-#undef func_801D5664_StructObj
-#define func_801CE0E8 func_801CE0E8__func_801D54F8
-#define func_801CEAF8_StructA func_801CEAF8_StructA__func_801D54F8
-#define func_801CEAF8_StructB func_801CEAF8_StructB__func_801D54F8
-#define func_801CEAF8_StructC func_801CEAF8_StructC__func_801D54F8
-#define func_801CEAF8_StructD func_801CEAF8_StructD__func_801D54F8
-#define func_801CEAF8_StructTop func_801CEAF8_StructTop__func_801D54F8
-#define func_801D5664 func_801D5664__func_801D54F8
-#define func_801D5664_Struct func_801D5664_Struct__func_801D54F8
-#define func_801D5664_StructC func_801D5664_StructC__func_801D54F8
-#define func_801D5664_StructObj func_801D5664_StructObj__func_801D54F8
-#undef func_801CE0E8
-#undef func_801CEAF8_StructA
-#undef func_801CEAF8_StructB
-#undef func_801CEAF8_StructC
-#undef func_801CEAF8_StructD
-#undef func_801CEAF8_StructTop
-#undef func_801D5664
-#undef func_801D5664_Struct
-#undef func_801D5664_StructC
-#undef func_801D5664_StructObj
+#undef efLerpColor
+#undef efLerpColor2
+#undef efSetupDobjs
+#undef efKind01Init_StructA
+#undef efKind01Init_StructB
+#undef efKind01Init_StructC
+#undef efKind01Init_StructD
+#undef efKind01Init_StructTop
+#undef efKind50Init_StructB
+#undef efKind50Init_StructE
+#undef efKind50Main
+#undef efKind50Main_Struct
+#undef efKind50Main_StructC
+#undef efKind50Main_StructObj
+#define efSetupDobjs efSetupDobjs__efKind50Init
+#define efKind01Init_StructA efKind01Init_StructA__efKind50Init
+#define efKind01Init_StructB efKind01Init_StructB__efKind50Init
+#define efKind01Init_StructC efKind01Init_StructC__efKind50Init
+#define efKind01Init_StructD efKind01Init_StructD__efKind50Init
+#define efKind01Init_StructTop efKind01Init_StructTop__efKind50Init
+#define efKind50Main efKind50Main__efKind50Init
+#define efKind50Main_Struct efKind50Main_Struct__efKind50Init
+#define efKind50Main_StructC efKind50Main_StructC__efKind50Init
+#define efKind50Main_StructObj efKind50Main_StructObj__efKind50Init
+#undef efSetupDobjs
+#undef efKind01Init_StructA
+#undef efKind01Init_StructB
+#undef efKind01Init_StructC
+#undef efKind01Init_StructD
+#undef efKind01Init_StructTop
+#undef efKind50Main
+#undef efKind50Main_Struct
+#undef efKind50Main_StructC
+#undef efKind50Main_StructObj
 
 
-typedef struct func_801D5664_StructC {
+typedef struct efKind50Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D5664_StructC;
+} efKind50Main_StructC;
 
-typedef struct func_801D5664_StructObj {
+typedef struct efKind50Main_StructObj {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -7420,59 +7420,59 @@ typedef struct func_801D5664_StructObj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D5664_StructObj;
+} efKind50Main_StructObj;
 
-typedef struct func_801D5664_Struct {
+typedef struct efKind50Main_Struct {
     u8 pad0[0xC];
-    func_801D5664_StructC *unkC;
+    efKind50Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5664_Struct;
+} efKind50Main_Struct;
 
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
 
-#undef func_801CD5E0
-#undef func_801CD728
-#define func_801CD878 func_801CD878__func_801D5664
-#define func_801CE5B0 func_801CE5B0__func_801D5664
-#define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D5664
-#define func_801CE898 func_801CE898__func_801D5664
-#define func_801D5664_Struct func_801D5664_Struct__func_801D5664
-#define func_801D5664_StructC func_801D5664_StructC__func_801D5664
-#define func_801D5664_StructObj func_801D5664_StructObj__func_801D5664
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
+#undef efLerpColor
+#undef efLerpColor2
+#define func_801CD878 func_801CD878__efKind50Main
+#define efDestroyDobjs efDestroyDobjs__efKind50Main
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind50Main
+#define efDestroy efDestroy__efKind50Main
+#define efKind50Main_Struct efKind50Main_Struct__efKind50Main
+#define efKind50Main_StructC efKind50Main_StructC__efKind50Main
+#define efKind50Main_StructObj efKind50Main_StructObj__efKind50Main
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
 void func_801CD878(void *arg0, void **arg1);
-typedef struct func_801CE5B0_Struct {
+typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
-} func_801CE5B0_Struct;
-void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-extern void func_801CE898();
-typedef struct func_801D5664_StructC {
+} efDestroyDobjs_Struct;
+void efDestroyDobjs(efDestroyDobjs_Struct *arg0, s32 *arg1);
+extern void efDestroy();
+typedef struct efKind50Main_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
     u8 pad4E[0x1E];
     f32 unk6C;
     f32 unk70;
     f32 unk74;
-} func_801D5664_StructC;
-typedef struct func_801D5664_Struct {
+} efKind50Main_StructC;
+typedef struct efKind50Main_Struct {
     u8 pad0[0xC];
-    func_801D5664_StructC *unkC;
+    efKind50Main_StructC *unkC;
     u8 pad10[0x50];
     f32 unk60;
     u8 pad64[0x2C];
     u16 unk90;
     u16 unk92;
     u8 unk94;
-} func_801D5664_Struct;
-typedef struct func_801D5664_StructObj {
+} efKind50Main_Struct;
+typedef struct efKind50Main_StructObj {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -7483,17 +7483,17 @@ typedef struct func_801D5664_StructObj {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D5664_StructObj;
+} efKind50Main_StructObj;
 
 
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
 
-void func_801D5664(func_801D5664_Struct *arg0, func_801D5664_StructObj **arg1) {
+void efKind50Main(efKind50Main_Struct *arg0, efKind50Main_StructObj **arg1) {
     f32 t;
     f32 q;
     s32 i;
-    func_801D5664_StructObj *o;
+    efKind50Main_StructObj *o;
     s16 *s3;
 
     if (D_801BCC21 != 6) {
@@ -7508,10 +7508,10 @@ extern void func_801CD878();
             do {
                 t = (f32)(((f64)(u32)i + 1.0) / ((f64)(u32)arg0->unk94 + 1.0) + (f64)q);
                 t = t - (f32)(s32)t;
-                o = *(func_801D5664_StructObj **)((u8 *)arg1[i] + 0x30);
+                o = *(efKind50Main_StructObj **)((u8 *)arg1[i] + 0x30);
                 o->unk18 = o->unk1C = o->unk20 = (f32)((f64)arg0->unk60 * (1.0 - (f64)t));
-                func_801CD5E0(arg0, o, t);
-                func_801CD728(arg0, o, t);
+                efLerpColor(arg0, o, t);
+                efLerpColor2(arg0, o, t);
                 i = (i + 1) & 0xFF;
                 o->unk12 = s3[9];
                 o->unk4 = arg0->unkC->unk6C;
@@ -7523,27 +7523,27 @@ extern void func_801CD878();
             arg0->unk92 = 0;
         }
         if (arg0->unkC->unk4C & 0x8000) {
-            func_801CE5B0((void *)arg0, (s32 *)arg1);
-            gobjSetMidProc(arg0, (s32)func_801CE898);
+            efDestroyDobjs((void *)arg0, (s32 *)arg1);
+            gobjSetMidProc(arg0, (s32)efDestroy);
         }
     }
 }
-#undef func_801CD5E0
-#undef func_801CD728
+#undef efLerpColor
+#undef efLerpColor2
 #undef func_801CD878
-#undef func_801CE5B0
-#undef func_801CE5B0_Struct
-#undef func_801CE898
-#undef func_801D5664_Struct
-#undef func_801D5664_StructC
-#undef func_801D5664_StructObj
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
+#undef efDestroyDobjs
+#undef efDestroyDobjs_Struct
+#undef efDestroy
+#undef efKind50Main_Struct
+#undef efKind50Main_StructC
+#undef efKind50Main_StructObj
+#define efLerpColor D_801CD5E0
+#define efLerpColor2 D_801CD728
 
 
 extern u8 D_801D58B8(f32);
 
-u8 func_801D58B8(f32 arg0) {
+u8 efRingDobjCount(f32 arg0) {
     u8 var_v1;
     f64 temp_fv0;
 
@@ -7558,7 +7558,7 @@ u8 func_801D58B8(f32 arg0) {
 
 
 
-typedef struct func_801D59A8_StructB {
+typedef struct efPlaceRings_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -7567,18 +7567,18 @@ typedef struct func_801D59A8_StructB {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801D59A8_StructB;
-typedef struct func_801D59A8_StructA {
+} efPlaceRings_StructB;
+typedef struct efPlaceRings_StructA {
     u8 pad0[0x30];
-    func_801D59A8_StructB *unk30;
-} func_801D59A8_StructA;
-typedef struct func_801D59A8_StructC {
+    efPlaceRings_StructB *unk30;
+} efPlaceRings_StructA;
+typedef struct efPlaceRings_StructC {
     u8 pad0[0x94];
     u8 unk94;
-} func_801D59A8_StructC;
+} efPlaceRings_StructC;
 
-void func_801D59A8(func_801D59A8_StructC *arg0, func_801D59A8_StructA **arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    func_801D59A8_StructB *obj;
+void efPlaceRings(efPlaceRings_StructC *arg0, efPlaceRings_StructA **arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+    efPlaceRings_StructB *obj;
     s16 angle;
     s32 step;
     u8 n;
@@ -7603,30 +7603,30 @@ void func_801D59A8(func_801D59A8_StructC *arg0, func_801D59A8_StructA **arg1, u8
     }
     arg3 -= 0.7 * 6;
     if (arg3 > 0.0f) {
-        func_801D59A8(arg0, arg1, arg2 + n, arg3, arg4, arg5, arg6);
+        efPlaceRings(arg0, arg1, arg2 + n, arg3, arg4, arg5, arg6);
     }
 }
 
-#define func_801CE0E8 func_801CE0E8__func_801D5CA8
-#define func_801CE898 func_801CE898__func_801D5CA8
-#define func_801CE898_StructInner func_801CE898_StructInner__func_801D5CA8
-#define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D5CA8
-#define func_801D58B8 func_801D58B8__func_801D5CA8
-#define func_801D59A8 func_801D59A8__func_801D5CA8
-#define func_801D5ED0 func_801D5ED0__func_801D5CA8
-s32 func_801CE0E8(void *arg0, s8 *a1);
-typedef struct func_801CE898_StructInner {
+#define efSetupDobjs efSetupDobjs__efKind47Init
+#define efDestroy efDestroy__efKind47Init
+#define efDestroy_StructInner efDestroy_StructInner__efKind47Init
+#define efDestroy_StructOuter efDestroy_StructOuter__efKind47Init
+#define efRingDobjCount efRingDobjCount__efKind47Init
+#define efPlaceRings efPlaceRings__efKind47Init
+#define efKind47Main efKind47Main__efKind47Init
+s32 efSetupDobjs(void *arg0, s8 *a1);
+typedef struct efDestroy_StructInner {
     u8 pad0[0x4C];
     u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
+} efDestroy_StructInner;
+typedef struct efDestroy_StructOuter {
     u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+    efDestroy_StructInner *unkC;
+} efDestroy_StructOuter;
+void efDestroy(efDestroy_StructOuter *arg0, s32 arg1);
 
 
-typedef struct func_801D5CA8_Struct {
+typedef struct efKind47Init_Struct {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
@@ -7639,33 +7639,33 @@ typedef struct func_801D5CA8_Struct {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801D5CA8_Struct;
-typedef struct func_801D5CA8_Obj {
+} efKind47Init_Struct;
+typedef struct efKind47Init_Obj {
     u8 pad0[0x30];
     u8 *unk30;
-} func_801D5CA8_Obj;
-extern u8 func_801D58B8(f32);
-extern void func_801D5ED0();
-extern void func_801D59A8(void *, void *, u8, f32, f32, f32, f32);
+} efKind47Init_Obj;
+extern u8 efRingDobjCount(f32);
+extern void efKind47Main();
+extern void efPlaceRings(void *, void *, u8, f32, f32, f32, f32);
 
-#undef func_801CE0E8
-#undef func_801CE898
-#undef func_801D58B8
-#undef func_801D59A8
-#undef func_801D5ED0
-#define func_801CE0E8 func_801CE0E8__func_801D5CA8_092dcca7
-#define func_801CE898 func_801CE898__func_801D5CA8_092dcca7
-#define func_801D58B8 func_801D58B8__func_801D5CA8_092dcca7
-#define func_801D59A8 func_801D59A8__func_801D5CA8_092dcca7
-#define func_801D5CA8_Obj func_801D5CA8_Obj__func_801D5CA8_092dcca7
-#define func_801D5CA8_Struct func_801D5CA8_Struct__func_801D5CA8_092dcca7
-#define func_801D5ED0 func_801D5ED0__func_801D5CA8_092dcca7
-s32 func_801CE0E8(void *arg0, s8 *a1);
-extern void func_801CE898();
-u8 func_801D58B8(f32 arg0);
+#undef efSetupDobjs
+#undef efDestroy
+#undef efRingDobjCount
+#undef efPlaceRings
+#undef efKind47Main
+#define efSetupDobjs efSetupDobjs__efKind47Init_092dcca7
+#define efDestroy efDestroy__efKind47Init_092dcca7
+#define efRingDobjCount efRingDobjCount__efKind47Init_092dcca7
+#define efPlaceRings efPlaceRings__efKind47Init_092dcca7
+#define efKind47Init_Obj efKind47Init_Obj__efKind47Init_092dcca7
+#define efKind47Init_Struct efKind47Init_Struct__efKind47Init_092dcca7
+#define efKind47Main efKind47Main__efKind47Init_092dcca7
+s32 efSetupDobjs(void *arg0, s8 *a1);
+extern void efDestroy();
+u8 efRingDobjCount(f32 arg0);
 
 
-typedef struct func_801D5CA8_Struct {
+typedef struct efKind47Init_Struct {
     u8 pad0[0x6C];
     f32 unk6C;
     f32 unk70;
@@ -7678,8 +7678,8 @@ typedef struct func_801D5CA8_Struct {
     u8 unk95;
     u8 unk96;
     u8 unk97;
-} func_801D5CA8_Struct;
-typedef struct func_801D5CA8_Out {
+} efKind47Init_Struct;
+typedef struct efKind47Init_Out {
     u8 pad0[0x3B];
     u8 unk3B;
     u8 pad3C[0xC];
@@ -7690,31 +7690,31 @@ typedef struct func_801D5CA8_Out {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_801D5CA8_Out;
-typedef struct func_801D5CA8_Obj {
+} efKind47Init_Out;
+typedef struct efKind47Init_Obj {
     u8 pad0[0x30];
-    func_801D5CA8_Out *unk30;
-} func_801D5CA8_Obj;
-extern void func_801D5ED0();
-extern void func_801D59A8(void *, s32, s32, s32, f32, f32, f32);
+    efKind47Init_Out *unk30;
+} efKind47Init_Obj;
+extern void efKind47Main();
+extern void efPlaceRings(void *, s32, s32, s32, f32, f32, f32);
 
-void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
+void efKind47Init(efKind47Init_Struct *arg0, efKind47Init_Obj **arg1) {
     s32 mode;
     s16 timer;
     s8 flag;
     u8 i;
-    func_801D5CA8_Out *out;
+    efKind47Init_Out *out;
 
     mode = 0;
     timer = 0;
     flag = 0;
-    arg0->unk94 = func_801D58B8(arg0->unk88);
+    arg0->unk94 = efRingDobjCount(arg0->unk88);
     if (arg0->unk94 == 0) {
-        gobjSetMidProc(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)efDestroy);
         return;
     }
-    if (func_801CE0E8(arg0, &flag) == 0) {
-        func_801D59A8(arg0, (s32)arg1, mode, *(s32 *)&arg0->unk88, arg0->unk6C, arg0->unk70, arg0->unk74);
+    if (efSetupDobjs(arg0, &flag) == 0) {
+        efPlaceRings(arg0, (s32)arg1, mode, *(s32 *)&arg0->unk88, arg0->unk6C, arg0->unk70, arg0->unk74);
         if (arg0->unk97 == 0x10) {
             i = 0;
             if (arg0->unk94 > 0) {
@@ -7734,28 +7734,28 @@ void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
             }
         }
         arg0->unk92 = timer;
-        gobjSetMidProc(arg0, (s32)func_801D5ED0);
+        gobjSetMidProc(arg0, (s32)efKind47Main);
     }
 }
-#undef func_801CE0E8
-#undef func_801CE898
-#undef func_801D58B8
-#undef func_801D59A8
-#undef func_801D5CA8_Obj
-#undef func_801D5CA8_Struct
-#undef func_801D5ED0
-#define func_801CE0E8 func_801CE0E8__func_801D5CA8
-#define func_801CE898 func_801CE898__func_801D5CA8
-#define func_801D58B8 func_801D58B8__func_801D5CA8
-#define func_801D59A8 func_801D59A8__func_801D5CA8
-#define func_801D5ED0 func_801D5ED0__func_801D5CA8
-#undef func_801CE0E8
-#undef func_801CE898
-#undef func_801CE898_StructInner
-#undef func_801CE898_StructOuter
-#undef func_801D58B8
-#undef func_801D59A8
-#undef func_801D5ED0
+#undef efSetupDobjs
+#undef efDestroy
+#undef efRingDobjCount
+#undef efPlaceRings
+#undef efKind47Init_Obj
+#undef efKind47Init_Struct
+#undef efKind47Main
+#define efSetupDobjs efSetupDobjs__efKind47Init
+#define efDestroy efDestroy__efKind47Init
+#define efRingDobjCount efRingDobjCount__efKind47Init
+#define efPlaceRings efPlaceRings__efKind47Init
+#define efKind47Main efKind47Main__efKind47Init
+#undef efSetupDobjs
+#undef efDestroy
+#undef efDestroy_StructInner
+#undef efDestroy_StructOuter
+#undef efRingDobjCount
+#undef efPlaceRings
+#undef efKind47Main
 
 
 
@@ -7857,35 +7857,35 @@ void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
 
 
 
-/* hh-owned-pool func_801CE618 801E3570 801E3578 */
-/* hh-owned-pool func_801CE9DC 801E3578 801E3580 */
-/* hh-owned-pool func_801CECA4 801E3580 801E3588 */
-/* hh-owned-pool func_801CEF84 801E3588 801E3590 */
-/* hh-owned-pool func_801CF1D0 801E3590 801E3598 */
-/* hh-owned-pool func_801CF2D4 801E3598 801E35A4 */
-/* hh-owned-pool func_801CFCA0 801E35A8 801E35B0 */
-/* hh-owned-pool func_801CFD44 801E35B0 801E35B8 */
-/* hh-owned-pool func_801CFF50 801E35B8 801E35C0 */
-/* hh-owned-pool func_801CFFF4 801E35C0 801E35C8 */
-/* hh-owned-pool func_801D01DC 801E35C8 801E35D0 */
-/* hh-owned-pool func_801D0594 801E35D0 801E35D4 */
-/* hh-owned-pool func_801D09F8 801E35D4 801E35E8 */
-/* hh-owned-pool func_801D0C1C 801E35E8 801E35F0 */
-/* hh-owned-pool func_801D0F54 801E35F0 801E35F8 */
-/* hh-owned-pool func_801D12FC 801E35F8 801E3600 */
-/* hh-owned-pool func_801D1428 801E3600 801E3608 */
-/* hh-owned-pool func_801D1918 801E3608 801E3610 */
-/* hh-owned-pool func_801D1E64 801E3610 801E3628 */
-/* hh-owned-pool func_801D2AA4 801E3638 801E3648 */
-/* hh-owned-pool func_801D2C28 801E3648 801E364C */
-/* hh-owned-pool func_801D36C0 801E3650 801E3658 */
-/* hh-owned-pool func_801D3B78 801E3658 801E3668 */
-/* hh-owned-pool func_801D3FE0 801E3678 801E3690 */
-/* hh-owned-pool func_801D42BC 801E3690 801E36A0 */
-/* hh-owned-pool func_801D5208 801E36A0 801E36A8 */
-/* hh-owned-pool func_801D58B8 801E36A8 801E36B8 */
-/* hh-owned-pool func_801D5CA8 801E36D0 801E36D8 */
+/* hh-owned-pool efRandomizePos 801E3570 801E3578 */
+/* hh-owned-pool efKind00Main 801E3578 801E3580 */
+/* hh-owned-pool efKind02Main 801E3580 801E3588 */
+/* hh-owned-pool efKind03Main 801E3588 801E3590 */
+/* hh-owned-pool efKind04Init 801E3590 801E3598 */
+/* hh-owned-pool efKind04Main 801E3598 801E35A4 */
+/* hh-owned-pool efKind07Init 801E35A8 801E35B0 */
+/* hh-owned-pool efKind07Main 801E35B0 801E35B8 */
+/* hh-owned-pool efKind08Init 801E35B8 801E35C0 */
+/* hh-owned-pool efKind08Grow 801E35C0 801E35C8 */
+/* hh-owned-pool efKind08Shrink 801E35C8 801E35D0 */
+/* hh-owned-pool efKind09Main 801E35D0 801E35D4 */
+/* hh-owned-pool efKind15Init 801E35D4 801E35E8 */
+/* hh-owned-pool efKind15Main 801E35E8 801E35F0 */
+/* hh-owned-pool efKind17Init 801E35F0 801E35F8 */
+/* hh-owned-pool efKind18Main 801E35F8 801E3600 */
+/* hh-owned-pool efKind19Main 801E3600 801E3608 */
+/* hh-owned-pool efKind23Main 801E3608 801E3610 */
+/* hh-owned-pool efKind26Init 801E3610 801E3628 */
+/* hh-owned-pool efKind12Main 801E3638 801E3648 */
+/* hh-owned-pool efKind27Main 801E3648 801E364C */
+/* hh-owned-pool efKind34Main 801E3650 801E3658 */
+/* hh-owned-pool efKind38PlaceDobj 801E3658 801E3668 */
+/* hh-owned-pool efKind40Init 801E3678 801E3690 */
+/* hh-owned-pool efKind40Main 801E3690 801E36A0 */
+/* hh-owned-pool efKind45Main 801E36A0 801E36A8 */
+/* hh-owned-pool efRingDobjCount 801E36A8 801E36B8 */
+/* hh-owned-pool efKind47Init 801E36D0 801E36D8 */
 
 
-/* hh-placed-function func_801D22B4 */
-/* hh-placed-function func_801D3D5C */
+/* hh-placed-function efKind11Main */
+/* hh-placed-function efKind38Main */

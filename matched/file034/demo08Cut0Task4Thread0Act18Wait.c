@@ -34,8 +34,8 @@ s32 demo08Cut0Task4Thread0Act18Wait(s32 arg0, s32 arg1) {
         ((*pp)->unk8->unk24->unk2C)->unk8 = -470.0f;
         ((*pp)->unk8->unk24->unk2C)->unkC = 295.0f;
         ((*pp)->unk8->unk24->unk2C)->unk12 = 0x1C61;
-        func_801CC470(0, 0x02A80023, 0, 0x1000, 5.0f);
-        func_801C1000(4, 0);
+        demoMotionSet(0, 0x02A80023, 0, 0x1000, 5.0f);
+        demoFrameTimerStart(4, 0);
         return 0x13;
     }
     return 0x12;

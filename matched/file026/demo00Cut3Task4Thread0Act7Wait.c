@@ -37,7 +37,7 @@ s32 demo00Cut3Task4Thread0Act7Wait(s32 arg0, s32 arg1)
     (*((struct demo00Cut3Task4Thread0Act7Wait_Struct0 **) base))->unk8->unk24->unk2C->unk8 = 0.0f;
     (*((struct demo00Cut3Task4Thread0Act7Wait_Struct0 **) base))->unk8->unk24->unk2C->unkC = 1.79999995f;
     (*((struct demo00Cut3Task4Thread0Act7Wait_Struct0 **) base))->unk8->unk24->unk2C->unk12 = 0x1800;
-    func_801CC470(0, 0x01B8000B, 0, 0x1000, 2.0f);
+    demoMotionSet(0, 0x01B8000B, 0, 0x1000, 2.0f);
     return 8;
   }
   return 7;

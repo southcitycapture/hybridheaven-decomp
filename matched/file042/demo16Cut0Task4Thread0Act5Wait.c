@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 
 typedef struct demo16Cut0Task4Thread0Act5Wait_StructFl {
     u8 pad0[0x4];
@@ -31,7 +31,7 @@ s32 demo16Cut0Task4Thread0Act5Wait(s32 arg0, s32 arg1) {
         ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unkC = 205.0f;
         ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1AD8;
-        func_801CC4D8(0, 0x03480066, 0, 0, 5.0f);
+        demoMotionBlend(0, 0x03480066, 0, 0, 5.0f);
         return 6;
     }
     return 5;

@@ -21,8 +21,8 @@ extern const char D_80186030[];
 extern const char D_80186034[];
 extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
-extern s32 func_8001ED68(f32);
-extern void func_8001DFFC(s32, s32, s32, char *, ...);
+extern s32 mathAcosTbl13(f32);
+extern void dbgPrintf(s32, s32, s32, char *, ...);
 extern void camUpFromRoll(s16, s16, s16, f32 *, f32 *, f32 *);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 
@@ -119,16 +119,16 @@ void cam_free_main(s32 arg0, cam_free_main_StructArg *arg1) {
         if (G->h7E & 0x100) {
             if (P->f1C > 1.0f) { P->f1C -= 1.0f; }
         }
-        func_8001DFFC(7, 20, 100, D_80186008, (s32)P->f1C);
+        dbgPrintf(7, 20, 100, D_80186008, (s32)P->f1C);
     } else if (mode == 2) {
         if (G->h7E & 0x200) D_801637C8 = (s32)(D_801637C8 - 16.0f * speed);
         if (G->h7E & 0x100) D_801637C8 = (s32)(D_801637C8 + 16.0f * speed);
         if (D_801637C8 < 0 || D_801637C8 >= 0x2000) D_801637C8 &= 0x1FFF;
-        func_8001DFFC(7, 20, 100, D_80186010, (s32)(P->f48 * 1000.0f), (s32)(P->f4C * 1000.0f), (s32)(P->f50 * 1000.0f), D_801637C8);
+        dbgPrintf(7, 20, 100, D_80186010, (s32)(P->f48 * 1000.0f), (s32)(P->f4C * 1000.0f), (s32)(P->f50 * 1000.0f), D_801637C8);
     } else if (mode == 3) {
         if (G->h7E & 0x200) arg1->p4->b22 = 0;
         if (G->h7E & 0x100) arg1->p4->b22 = 1;
-        func_8001DFFC(7, 20, 100, D_80186024, arg1->p4->b22 != 0 ? D_8018602C : D_80186030);
+        dbgPrintf(7, 20, 100, D_80186024, arg1->p4->b22 != 0 ? D_8018602C : D_80186030);
     } else if (mode == 4) {
         DPRINT((mode));
     } else {
@@ -138,8 +138,8 @@ void cam_free_main(s32 arg0, cam_free_main_StructArg *arg1) {
     arg1->p4->p30->f4 = P->f3C;
     arg1->p4->p30->f8 = P->f40;
     arg1->p4->p30->fC = P->f44;
-    ang = func_8001ED68(((G->pE0->p2C->f4 - P->f30) * (P->f3C - P->f30) + (G->pE0->p2C->fC - P->f38) * (P->f44 - P->f38)) / (func_8002FC20((G->pE0->p2C->f4 - P->f30) * (G->pE0->p2C->f4 - P->f30) + (G->pE0->p2C->fC - P->f38) * (G->pE0->p2C->fC - P->f38)) * func_8002FC20((P->f3C - P->f30) * (P->f3C - P->f30) + (P->f44 - P->f38) * (P->f44 - P->f38))));
-    func_8001DFFC(8, 20, 110, D_80186034, (s16)ang);
+    ang = mathAcosTbl13(((G->pE0->p2C->f4 - P->f30) * (P->f3C - P->f30) + (G->pE0->p2C->fC - P->f38) * (P->f44 - P->f38)) / (func_8002FC20((G->pE0->p2C->f4 - P->f30) * (G->pE0->p2C->f4 - P->f30) + (G->pE0->p2C->fC - P->f38) * (G->pE0->p2C->fC - P->f38)) * func_8002FC20((P->f3C - P->f30) * (P->f3C - P->f30) + (P->f44 - P->f38) * (P->f44 - P->f38))));
+    dbgPrintf(8, 20, 110, D_80186034, (s16)ang);
     if (G->h80 & 0x800) {
         hit = hit == 0;
         DPRINT((hit ? D_8018602C : D_80186030));

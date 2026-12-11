@@ -70,11 +70,11 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern void func_8012D918();
 extern s32 func_8012C97C();
-extern void func_80244E2C();
+extern void obj083ChangeRoom();
 extern void gobjSetMidProc();
 extern s32 func_80133A24();
-struct func_80244D1C_Struct;
-void func_80244D1C(struct func_80244D1C_Struct *arg0, void *arg1);
+struct obj083WaitFlag114_Struct;
+void obj083WaitFlag114(struct obj083WaitFlag114_Struct *arg0, void *arg1);
 
 void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     obj083Init_StructSp sp40;
@@ -255,22 +255,22 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0 ||
         func_80133A24(0x12A) != 0 || func_80133A24(0x12B) != 0) {
         arg1->o[5 - arg0->unk92]->unk22 = 1;
-        gobjSetMidProc(arg0, func_80244E2C);
+        gobjSetMidProc(arg0, obj083ChangeRoom);
         return;
     }
-    gobjSetMidProc(arg0, func_80244D1C);
+    gobjSetMidProc(arg0, obj083WaitFlag114);
 }
 
 
 extern void *func_801505AC();
-extern void func_80244DF8(void);
+extern void obj083IdleUpdate(void);
 
-typedef struct func_80244D1C_Struct {
+typedef struct obj083WaitFlag114_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_80244D1C_Struct;
+} obj083WaitFlag114_Struct;
 
-void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
+void obj083WaitFlag114(obj083WaitFlag114_Struct *arg0, void *arg1)
 {
   s32 temp_v0;
   void *new_var2;
@@ -279,7 +279,7 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
   u8 *temp_v0_3;
   u8 *temp_v0_4;
   u8 *temp_v0_5;
-  func_80244D1C_Struct *new_var;
+  obj083WaitFlag114_Struct *new_var;
   temp_v0 = arg0->unk3C;
   temp_v1 = temp_v0 < 2;
   arg0->unk3C = temp_v0 + 1;
@@ -310,37 +310,37 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
     temp_v0_5 = new_var2;
     temp_v0_5[0x91] = temp_v0_5[0x91] | 0x40;
   }
-  gobjSetMidProc(new_var, func_80244DF8);
+  gobjSetMidProc(new_var, obj083IdleUpdate);
 }
 
 
-extern void func_80241910(f32, f32, f32);
+extern void a05Sound189Update3d(f32, f32, f32);
 extern void func_80245040();
 
-void func_80244DF8(void) {
+void obj083IdleUpdate(void) {
     func_80245040();
-    func_80241910(0.0f, 0.0f, 0.0f);
+    a05Sound189Update3d(0.0f, 0.0f, 0.0f);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_80244E2C
+#define D_801BBBF0 D_801BBBF0__obj083ChangeRoom
 
-typedef struct func_80244E2C_Struct {
+typedef struct obj083ChangeRoom_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x92 - 0x3E];
     u8 unk92;
-} func_80244E2C_Struct;
-typedef struct func_80244E2C_Struct2 {
+} obj083ChangeRoom_Struct;
+typedef struct obj083ChangeRoom_Struct2 {
     u8 pad0[4];
     u16 unk4;
     u16 unk6;
     u8 pad8[0x3A6 - 8];
     u8 unk3A6;
-} func_80244E2C_Struct2;
-typedef struct func_80244E2C_Struct3 {
+} obj083ChangeRoom_Struct2;
+typedef struct obj083ChangeRoom_Struct3 {
     u8 pad0[0x30];
     u8 *unk30;
-} func_80244E2C_Struct3;
+} obj083ChangeRoom_Struct3;
 
 extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -348,9 +348,9 @@ extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern u8 D_8025C80C[];
-extern func_80244E2C_Struct2 D_801BBBF0;
+extern obj083ChangeRoom_Struct2 D_801BBBF0;
 
-void func_80244E2C(func_80244E2C_Struct *arg0, func_80244E2C_Struct3 **arg1) {
+void obj083ChangeRoom(obj083ChangeRoom_Struct *arg0, obj083ChangeRoom_Struct3 **arg1) {
     s32 k;
     s32 sp50;
     u8 *p;
@@ -369,7 +369,7 @@ void func_80244E2C(func_80244E2C_Struct *arg0, func_80244E2C_Struct3 **arg1) {
             sndPlay(0x14F);
         }
         k = 5 - arg0->unk92;
-        p = (*(func_80244E2C_Struct3 **)((u8 *)arg1 + (k << 2)))->unk30;
+        p = (*(obj083ChangeRoom_Struct3 **)((u8 *)arg1 + (k << 2)))->unk30;
         if (p[0x4B] >= 5) {
             p[0x4B] -= 4;
         }

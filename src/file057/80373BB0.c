@@ -6,10 +6,10 @@ extern s32 D_801BCD08;
 extern s32 func_8000511C();
 extern u16 func_80011590();
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-#define func_80374260 func_80374260__decl
-extern s32 func_80374260(s32, u16, u16, s32);
-#define func_80374994 func_80374994__decl
-extern s32 func_80374994(u64 arg0);                          /* extern */
+#define battleMotionCamPathClear battleMotionCamPathClear__decl
+extern s32 battleMotionCamPathClear(s32, u16, u16, s32);
+#define battleMotionCamApplyFrame battleMotionCamApplyFrame__decl
+extern s32 battleMotionCamApplyFrame(u64 arg0);                          /* extern */
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -21,59 +21,59 @@ extern u8 D_8038B604[];
 extern void gobjDestroy(s32);
 extern void gobjSetMidProc(s32, void (*)(void));
 extern void dmaReadRomBusy(u32, void *, u32);
-#define func_80373D14 func_80373D14__decl
-extern f32 func_80373D14(void *, f32 *, f32 *, s16 *, u16 *);
-extern void func_80374254();
-extern void func_8037488C(s32);
-extern void func_803748C0(s32 arg0);
-extern void func_80374B74(u64 arg0);
-extern void func_80374BAC();
-extern void func_80374CB8(s32 arg0, s32 arg1);
-extern void func_80374D3C();
-extern void func_8037532C();
-extern void func_803753C4();
+#define battleMotionCamKeyPos battleMotionCamKeyPos__decl
+extern f32 battleMotionCamKeyPos(void *, f32 *, f32 *, s16 *, u16 *);
+extern void battleMotionCamClear();
+extern void battleMotionCamSetCursor(s32);
+extern void battleMotionCamAnchor(s32 arg0);
+extern void battleMotionCamPlay(u64 arg0);
+extern void battleMotionCamRelease();
+extern void battleMotionCamDestroy(s32 arg0, s32 arg1);
+extern void battleMotionCamRestore();
+extern void battleMotionCamWaitChain();
+extern void battleMotionCamPlayChain();
 
-struct func_80373BF0_Struct {
+struct battleMotionCamTrack_Struct {
     u8 pad[4];
     s32 *unk4;
 };
-extern struct func_80373BF0_Struct *gKindTable[];
+extern struct battleMotionCamTrack_Struct *gKindTable[];
 
 
-s64 func_80373BB0(u16 arg0) {
+s64 battleMotionCamFileRom(u16 arg0) {
     return func_8000511C(**(u16 **)gKindTable[arg0], arg0);
 }
 
 
 
 
-s32 func_80373BF0(u16 arg0, u16 arg1) {
+s32 battleMotionCamTrack(u16 arg0, u16 arg1) {
     return gKindTable[arg0]->unk4[arg1];
 }
 
 
-struct func_80373C24_Struct {
+struct battleMotionCamLastFrame_Struct {
     u16 unk0;
     u16 unk2;
     u8 pad4[4];
     f32 unk8;
 };
 
-u16 func_80373C24(struct func_80373C24_Struct *arg0) {
-    return (u32)((f64)((f32)(*(u16 *)(func_80373BF0(arg0->unk0, arg0->unk2) + 0x1E) & ~0x8000) * arg0->unk8) / 1.0) - 1;
+u16 battleMotionCamLastFrame(struct battleMotionCamLastFrame_Struct *arg0) {
+    return (u32)((f64)((f32)(*(u16 *)(battleMotionCamTrack(arg0->unk0, arg0->unk2) + 0x1E) & ~0x8000) * arg0->unk8) / 1.0) - 1;
 }
 
-#undef func_80373D14
-#define func_80373BF0 func_80373BF0__func_80373D14
-s32 func_80373BF0(u16 arg0, u16 arg1);
+#undef battleMotionCamKeyPos
+#define battleMotionCamTrack battleMotionCamTrack__battleMotionCamKeyPos
+s32 battleMotionCamTrack(u16 arg0, u16 arg1);
 
 
-struct func_80373D14_Struct {
+struct battleMotionCamKeyPos_Struct {
     u8 pad0[0x1C];
     u16 unk1C;
     u16 unk1E;
 };
-struct func_80373D14_Arg {
+struct battleMotionCamKeyPos_Arg {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -81,14 +81,14 @@ struct func_80373D14_Arg {
     f32 unk8;
 };
 
-f32 func_80373D14(struct func_80373D14_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4) {
-    struct func_80373D14_Struct *v0;
+f32 battleMotionCamKeyPos(struct battleMotionCamKeyPos_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4) {
+    struct battleMotionCamKeyPos_Struct *v0;
     u32 v1;
     f32 fv1;
     f32 x;
     f32 den;
 
-    v0 = (struct func_80373D14_Struct *)func_80373BF0(arg0->unk0, arg0->unk2);
+    v0 = (struct battleMotionCamKeyPos_Struct *)battleMotionCamTrack(arg0->unk0, arg0->unk2);
     *arg4 = (u32)((f64)((f32)(u32)(u16)(v0->unk1E & 0xFFFF7FFF) * arg0->unk8) / 1.0);
     *arg3 = *arg4 | (v0->unk1E & 0x8000);
     v1 = *arg4;
@@ -112,57 +112,57 @@ f32 func_80373D14(struct func_80373D14_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg
     }
     return fv1;
 }
-#undef func_80373BF0
-#define func_80373D14 func_80373D14__decl
+#undef battleMotionCamTrack
+#define battleMotionCamKeyPos battleMotionCamKeyPos__decl
 
 
-struct func_80373F3C_Struct {
+struct battleMotionCamReadKey_Struct {
     f32 f[7];
     s16 h;
     s16 pad;
 };
-struct func_80373F3C_Big {
-    struct func_80373F3C_Struct a;
+struct battleMotionCamReadKey_Big {
+    struct battleMotionCamReadKey_Struct a;
     f32 g[7];
     s16 h;
     s16 pad;
 };
-extern struct func_80373F3C_Big D_8038CC70;
+extern struct battleMotionCamReadKey_Big D_8038CC70;
 
-#undef func_80373D14
-#define D_8038CC70 D_8038CC70__func_80373F3C
-#define func_80373BB0 func_80373BB0__func_80373F3C
-#define func_80373BF0 func_80373BF0__func_80373F3C
-#define func_80373D14 func_80373D14__func_80373F3C
-#define func_80373D14_Arg func_80373D14_Arg__func_80373F3C
-#define func_80373F3C_Big func_80373F3C_Big__func_80373F3C
-#define func_80373F3C_Struct func_80373F3C_Struct__func_80373F3C
-s64 func_80373BB0(u16 arg0);
-s32 func_80373BF0(u16 arg0, u16 arg1);
-struct func_80373D14_Arg {
+#undef battleMotionCamKeyPos
+#define D_8038CC70 D_8038CC70__battleMotionCamReadKey
+#define battleMotionCamFileRom battleMotionCamFileRom__battleMotionCamReadKey
+#define battleMotionCamTrack battleMotionCamTrack__battleMotionCamReadKey
+#define battleMotionCamKeyPos battleMotionCamKeyPos__battleMotionCamReadKey
+#define battleMotionCamKeyPos_Arg battleMotionCamKeyPos_Arg__battleMotionCamReadKey
+#define battleMotionCamReadKey_Big battleMotionCamReadKey_Big__battleMotionCamReadKey
+#define battleMotionCamReadKey_Struct battleMotionCamReadKey_Struct__battleMotionCamReadKey
+s64 battleMotionCamFileRom(u16 arg0);
+s32 battleMotionCamTrack(u16 arg0, u16 arg1);
+struct battleMotionCamKeyPos_Arg {
     u16 unk0;
     u16 unk2;
     u16 unk4;
     u8 pad6[2];
     f32 unk8;
 };
-f32 func_80373D14(struct func_80373D14_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4);
+f32 battleMotionCamKeyPos(struct battleMotionCamKeyPos_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4);
 
 
-struct func_80373F3C_Struct {
+struct battleMotionCamReadKey_Struct {
     f32 f[7];
     s16 h;
     s16 pad;
 };
-struct func_80373F3C_Big {
-    struct func_80373F3C_Struct a;
+struct battleMotionCamReadKey_Big {
+    struct battleMotionCamReadKey_Struct a;
     f32 g[7];
     s16 h;
     s16 pad;
 };
-extern struct func_80373F3C_Big D_8038CC70;
+extern struct battleMotionCamReadKey_Big D_8038CC70;
 
-struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
+struct battleMotionCamReadKey_Struct battleMotionCamReadKey(u16 *arg1) {
     u32 *p;
     u32 addr;
     s64 r;
@@ -170,16 +170,16 @@ struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     s16 sp54;
     f32 sp50;
     f32 sp4C;
-    struct func_80373F3C_Struct s;
+    struct battleMotionCamReadKey_Struct s;
     s32 t;
     s32 v;
 
-    r = func_80373BB0(arg1[0]);
-    p = (u32 *)func_80373BF0(arg1[0], arg1[1]);
-    func_80373D14((struct func_80373D14_Arg *)arg1, &sp50, &sp4C, &sp56, (u16 *)&sp54);
+    r = battleMotionCamFileRom(arg1[0]);
+    p = (u32 *)battleMotionCamTrack(arg1[0], arg1[1]);
+    battleMotionCamKeyPos((struct battleMotionCamKeyPos_Arg *)arg1, &sp50, &sp4C, &sp56, (u16 *)&sp54);
     addr = r + ((u64)(*p + ((u16)sp50 << 5)) & 0xFFFFFF);
     dmaReadRomBusy(addr, &D_8038CC70, sizeof(D_8038CC70));
-    s = *(struct func_80373F3C_Struct *)&D_8038CC70;
+    s = *(struct battleMotionCamReadKey_Struct *)&D_8038CC70;
     if (sp4C != 0.0f) {
         s.f[0] += (D_8038CC70.g[0] - D_8038CC70.a.f[0]) * sp4C;
         s.f[1] += (D_8038CC70.g[1] - D_8038CC70.a.f[1]) * sp4C;
@@ -204,32 +204,32 @@ struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     return s;
 }
 #undef D_8038CC70
-#undef func_80373BB0
-#undef func_80373BF0
-#undef func_80373D14
-#undef func_80373D14_Arg
-#undef func_80373F3C_Big
-#undef func_80373F3C_Struct
-#define func_80373D14 func_80373D14__decl
+#undef battleMotionCamFileRom
+#undef battleMotionCamTrack
+#undef battleMotionCamKeyPos
+#undef battleMotionCamKeyPos_Arg
+#undef battleMotionCamReadKey_Big
+#undef battleMotionCamReadKey_Struct
+#define battleMotionCamKeyPos battleMotionCamKeyPos__decl
 
 
 
-void func_80374254() {
+void battleMotionCamClear() {
     D_801BCD08 = 0;
 }
 
-#undef func_80374260
-#define func_801084C4 func_801084C4__func_80374260
-#define func_80373BF0 func_80373BF0__func_80374260
-#define func_80374F04_StructCam func_80374F04_StructCam__func_80374260
-#define func_80374F04_StructCamOwner func_80374F04_StructCamOwner__func_80374260
-#define func_80374F04_StructEnt func_80374F04_StructEnt__func_80374260
-#define func_80374F04_StructGlobal func_80374F04_StructGlobal__func_80374260
-#define func_80374F04_StructNew func_80374F04_StructNew__func_80374260
-#define func_80374F04_StructObj func_80374F04_StructObj__func_80374260
-#define func_80374F04_StructPos func_80374F04_StructPos__func_80374260
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-typedef struct func_80374F04_StructCam {
+#undef battleMotionCamPathClear
+#define func_801084C4 func_801084C4__battleMotionCamPathClear
+#define battleMotionCamTrack battleMotionCamTrack__battleMotionCamPathClear
+#define battleMotionCamStart_StructCam battleMotionCamStart_StructCam__battleMotionCamPathClear
+#define battleMotionCamStart_StructCamOwner battleMotionCamStart_StructCamOwner__battleMotionCamPathClear
+#define battleMotionCamStart_StructEnt battleMotionCamStart_StructEnt__battleMotionCamPathClear
+#define battleMotionCamStart_StructGlobal battleMotionCamStart_StructGlobal__battleMotionCamPathClear
+#define battleMotionCamStart_StructNew battleMotionCamStart_StructNew__battleMotionCamPathClear
+#define battleMotionCamStart_StructObj battleMotionCamStart_StructObj__battleMotionCamPathClear
+#define battleMotionCamStart_StructPos battleMotionCamStart_StructPos__battleMotionCamPathClear
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -237,12 +237,12 @@ typedef struct func_80374F04_StructCam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80374F04_StructCam;
-typedef struct func_80374F04_StructCamOwner {
+} battleMotionCamStart_StructCam;
+typedef struct battleMotionCamStart_StructCamOwner {
     u8 pad0[0x2C];
-    func_80374F04_StructCam *unk2C;
-} func_80374F04_StructCamOwner;
-typedef struct func_80374F04_StructEnt {
+    battleMotionCamStart_StructCam *unk2C;
+} battleMotionCamStart_StructCamOwner;
+typedef struct battleMotionCamStart_StructEnt {
     u8 unk0;
     u8 unk1;
     u8 pad2[2];
@@ -251,18 +251,18 @@ typedef struct func_80374F04_StructEnt {
     u16 *unk8;
     u16 *unkC;
     u16 *unk10;
-} func_80374F04_StructEnt;
-typedef struct func_80374F04_StructObj {
+} battleMotionCamStart_StructEnt;
+typedef struct battleMotionCamStart_StructObj {
     u8 pad0[0x24];
-    struct func_80374F04_StructObj *unk24;
+    struct battleMotionCamStart_StructObj *unk24;
     u8 pad28[0x2C - 0x28];
     void *unk2C;
     u8 pad30[0x5C - 0x30];
     u8 *unk5C;
-} func_80374F04_StructObj;
-typedef struct func_80374F04_StructNew {
+} battleMotionCamStart_StructObj;
+typedef struct battleMotionCamStart_StructNew {
     u8 pad0[0x2C];
-    func_80374F04_StructObj *unk2C;
+    battleMotionCamStart_StructObj *unk2C;
     u8 pad30[4];
     f32 unk34;
     f32 unk38;
@@ -274,7 +274,7 @@ typedef struct func_80374F04_StructNew {
     s8 unk4C;
     u8 pad4D[3];
     f32 unk50;
-    func_80374F04_StructEnt *unk54;
+    battleMotionCamStart_StructEnt *unk54;
     u16 *unk58;
     u16 unk5C;
     u16 unk5E;
@@ -285,51 +285,51 @@ typedef struct func_80374F04_StructNew {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-} func_80374F04_StructNew;
-typedef struct func_80374F04_StructGlobal {
+} battleMotionCamStart_StructNew;
+typedef struct battleMotionCamStart_StructGlobal {
     u8 pad0[0x1B];
     u8 unk1B;
     u8 pad1C[0xDC - 0x1C];
-    func_80374F04_StructObj *unkDC;
+    battleMotionCamStart_StructObj *unkDC;
     u8 padE0[0xE8 - 0xE0];
-    func_80374F04_StructCamOwner *unkE8;
-    func_80374F04_StructObj *unkEC;
+    battleMotionCamStart_StructCamOwner *unkE8;
+    battleMotionCamStart_StructObj *unkEC;
     u8 padF0[0x1118 - 0xF0];
-    func_80374F04_StructNew *unk1118;
-} func_80374F04_StructGlobal;
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-s32 func_80373BF0(u16 arg0, u16 arg1);
-typedef struct func_80374F04_StructPos {
+    battleMotionCamStart_StructNew *unk1118;
+} battleMotionCamStart_StructGlobal;
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+s32 battleMotionCamTrack(u16 arg0, u16 arg1);
+typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80374F04_StructPos;
+} battleMotionCamStart_StructPos;
 
 
 
-typedef struct func_80374260_StructRes {
+typedef struct battleMotionCamPathClear_StructRes {
     u8 pad0[4];
     Vec3f a;
     Vec3f b;
-} func_80374260_StructRes;
+} battleMotionCamPathClear_StructRes;
 
-typedef struct func_80374260_StructSide {
+typedef struct battleMotionCamPathClear_StructSide {
     u8 pad0[0x30];
     u32 b0 : 9;
     u32 mode : 2;
     u32 b11 : 21;
     u8 pad34[0x2D8 - 0x34];
     u8 unk2D8;
-} func_80374260_StructSide;
+} battleMotionCamPathClear_StructSide;
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 
-s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
-    func_80374260_StructSide *side;
-    func_80374F04_StructPos *pos;
-    func_80374260_StructRes *r;
+s32 battleMotionCamPathClear(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
+    battleMotionCamPathClear_StructSide *side;
+    battleMotionCamStart_StructPos *pos;
+    battleMotionCamPathClear_StructRes *r;
     f32 s;
     f32 c;
     f32 xs[3];
@@ -344,11 +344,11 @@ s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     u8 k;
 
     if (arg0 == (s32)G->unkDC) {
-        side = (func_80374260_StructSide *)D_801BC03C;
+        side = (battleMotionCamPathClear_StructSide *)D_801BC03C;
     } else {
-        side = (func_80374260_StructSide *)D_801BC3D8;
+        side = (battleMotionCamPathClear_StructSide *)D_801BC3D8;
     }
-    pos = (func_80374F04_StructPos *)((func_80374F04_StructObj *)arg0)->unk24->unk2C;
+    pos = (battleMotionCamStart_StructPos *)((battleMotionCamStart_StructObj *)arg0)->unk24->unk2C;
     if (side->mode == 3) {
         sign = 1.0f;
         sign = -sign;
@@ -373,7 +373,7 @@ s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
         s = func_8001EAD0(pos->unk12);
         c = func_8001EB64(pos->unk12);
     }
-    r = (func_80374260_StructRes *)func_80373BF0(arg1, arg2);
+    r = (battleMotionCamPathClear_StructRes *)battleMotionCamTrack(arg1, arg2);
     a = r->a;
     a.x += 5.0;
     a.z += 5.0;
@@ -413,18 +413,18 @@ s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
 }
 #undef G
 #undef func_801084C4
-#undef func_80373BF0
-#undef func_80374F04_StructCam
-#undef func_80374F04_StructCamOwner
-#undef func_80374F04_StructEnt
-#undef func_80374F04_StructGlobal
-#undef func_80374F04_StructNew
-#undef func_80374F04_StructObj
-#undef func_80374F04_StructPos
-#define func_80374260 func_80374260__decl
+#undef battleMotionCamTrack
+#undef battleMotionCamStart_StructCam
+#undef battleMotionCamStart_StructCamOwner
+#undef battleMotionCamStart_StructEnt
+#undef battleMotionCamStart_StructGlobal
+#undef battleMotionCamStart_StructNew
+#undef battleMotionCamStart_StructObj
+#undef battleMotionCamStart_StructPos
+#define battleMotionCamPathClear battleMotionCamPathClear__decl
 
 
-typedef struct func_8037470C_StructCam {
+typedef struct battleMotionCamStartDirect_StructCam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -432,14 +432,14 @@ typedef struct func_8037470C_StructCam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_8037470C_StructCam;
+} battleMotionCamStartDirect_StructCam;
 
-typedef struct func_8037470C_StructCamOwner {
+typedef struct battleMotionCamStartDirect_StructCamOwner {
     u8 pad0[0x2C];
-    func_8037470C_StructCam *unk2C;
-} func_8037470C_StructCamOwner;
+    battleMotionCamStartDirect_StructCam *unk2C;
+} battleMotionCamStartDirect_StructCamOwner;
 
-typedef struct func_8037470C_StructNew {
+typedef struct battleMotionCamStartDirect_StructNew {
     u8 pad0[0x2C];
     void *unk2C;
     u16 unk30;
@@ -460,30 +460,30 @@ typedef struct func_8037470C_StructNew {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-} func_8037470C_StructNew;
+} battleMotionCamStartDirect_StructNew;
 
-typedef struct func_8037470C_StructGlobal {
+typedef struct battleMotionCamStartDirect_StructGlobal {
     u8 pad0[0xDC];
     void *unkDC;
     u8 padE0[0xE8 - 0xE0];
-    func_8037470C_StructCamOwner *unkE8;
+    battleMotionCamStartDirect_StructCamOwner *unkE8;
     u8 padEC[0x1118 - 0xEC];
-    func_8037470C_StructNew *unk1118;
-} func_8037470C_StructGlobal;
+    battleMotionCamStartDirect_StructNew *unk1118;
+} battleMotionCamStartDirect_StructGlobal;
 
 extern void *D_80005670(void *, s32 *);
 
-#define gobjCreateChild gobjCreateChild__func_8037470C
-#define func_80374F04_StructCam func_80374F04_StructCam__func_8037470C
-#define func_80374F04_StructCamOwner func_80374F04_StructCamOwner__func_8037470C
-#define func_80374F04_StructEnt func_80374F04_StructEnt__func_8037470C
-#define func_80374F04_StructGlobal func_80374F04_StructGlobal__func_8037470C
-#define func_80374F04_StructNew func_80374F04_StructNew__func_8037470C
-#define func_80374F04_StructObj func_80374F04_StructObj__func_8037470C
-#define func_80374F04_StructPos func_80374F04_StructPos__func_8037470C
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
-typedef struct func_80374F04_StructCam {
+#define gobjCreateChild gobjCreateChild__battleMotionCamStartDirect
+#define battleMotionCamStart_StructCam battleMotionCamStart_StructCam__battleMotionCamStartDirect
+#define battleMotionCamStart_StructCamOwner battleMotionCamStart_StructCamOwner__battleMotionCamStartDirect
+#define battleMotionCamStart_StructEnt battleMotionCamStart_StructEnt__battleMotionCamStartDirect
+#define battleMotionCamStart_StructGlobal battleMotionCamStart_StructGlobal__battleMotionCamStartDirect
+#define battleMotionCamStart_StructNew battleMotionCamStart_StructNew__battleMotionCamStartDirect
+#define battleMotionCamStart_StructObj battleMotionCamStart_StructObj__battleMotionCamStartDirect
+#define battleMotionCamStart_StructPos battleMotionCamStart_StructPos__battleMotionCamStartDirect
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -491,12 +491,12 @@ typedef struct func_80374F04_StructCam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80374F04_StructCam;
-typedef struct func_80374F04_StructCamOwner {
+} battleMotionCamStart_StructCam;
+typedef struct battleMotionCamStart_StructCamOwner {
     u8 pad0[0x2C];
-    func_80374F04_StructCam *unk2C;
-} func_80374F04_StructCamOwner;
-typedef struct func_80374F04_StructEnt {
+    battleMotionCamStart_StructCam *unk2C;
+} battleMotionCamStart_StructCamOwner;
+typedef struct battleMotionCamStart_StructEnt {
     u8 unk0;
     u8 unk1;
     u8 pad2[2];
@@ -505,18 +505,18 @@ typedef struct func_80374F04_StructEnt {
     u16 *unk8;
     u16 *unkC;
     u16 *unk10;
-} func_80374F04_StructEnt;
-typedef struct func_80374F04_StructObj {
+} battleMotionCamStart_StructEnt;
+typedef struct battleMotionCamStart_StructObj {
     u8 pad0[0x24];
-    struct func_80374F04_StructObj *unk24;
+    struct battleMotionCamStart_StructObj *unk24;
     u8 pad28[0x2C - 0x28];
     void *unk2C;
     u8 pad30[0x5C - 0x30];
     u8 *unk5C;
-} func_80374F04_StructObj;
-typedef struct func_80374F04_StructNew {
+} battleMotionCamStart_StructObj;
+typedef struct battleMotionCamStart_StructNew {
     u8 pad0[0x2C];
-    func_80374F04_StructObj *unk2C;
+    battleMotionCamStart_StructObj *unk2C;
     u8 pad30[4];
     f32 unk34;
     f32 unk38;
@@ -528,7 +528,7 @@ typedef struct func_80374F04_StructNew {
     s8 unk4C;
     u8 pad4D[3];
     f32 unk50;
-    func_80374F04_StructEnt *unk54;
+    battleMotionCamStart_StructEnt *unk54;
     u16 *unk58;
     u16 unk5C;
     u16 unk5E;
@@ -539,33 +539,33 @@ typedef struct func_80374F04_StructNew {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-} func_80374F04_StructNew;
-typedef struct func_80374F04_StructGlobal {
+} battleMotionCamStart_StructNew;
+typedef struct battleMotionCamStart_StructGlobal {
     u8 pad0[0x1B];
     u8 unk1B;
     u8 pad1C[0xDC - 0x1C];
-    func_80374F04_StructObj *unkDC;
+    battleMotionCamStart_StructObj *unkDC;
     u8 padE0[0xE8 - 0xE0];
-    func_80374F04_StructCamOwner *unkE8;
-    func_80374F04_StructObj *unkEC;
+    battleMotionCamStart_StructCamOwner *unkE8;
+    battleMotionCamStart_StructObj *unkEC;
     u8 padF0[0x1118 - 0xF0];
-    func_80374F04_StructNew *unk1118;
-} func_80374F04_StructGlobal;
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
-typedef struct func_80374F04_StructPos {
+    battleMotionCamStart_StructNew *unk1118;
+} battleMotionCamStart_StructGlobal;
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80374F04_StructPos;
+} battleMotionCamStart_StructPos;
 extern void *gobjCreateChild();
 
 
 
-void func_8037470C(func_80374F04_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) {
+void battleMotionCamStartDirect(battleMotionCamStart_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) {
     u8 *var_a2;
 
     if (arg0 == G->unkDC) {
@@ -574,7 +574,7 @@ void func_8037470C(func_80374F04_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) 
         var_a2 = D_801BC3D8;
     }
     if (G->unk1118 == NULL) {
-        NEW = gobjCreateChild(arg0, D_80387C50, (func_80374F04_StructPos *)var_a2);
+        NEW = gobjCreateChild(arg0, D_80387C50, (battleMotionCamStart_StructPos *)var_a2);
         if (NEW != NULL) {
             NEW->unk2C = arg0;
             *(u16 *)&G->unk1118->pad30[0] = arg1;
@@ -601,16 +601,16 @@ void func_8037470C(func_80374F04_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) 
 #undef G
 #undef NEW
 #undef gobjCreateChild
-#undef func_80374F04_StructCam
-#undef func_80374F04_StructCamOwner
-#undef func_80374F04_StructEnt
-#undef func_80374F04_StructGlobal
-#undef func_80374F04_StructNew
-#undef func_80374F04_StructObj
-#undef func_80374F04_StructPos
+#undef battleMotionCamStart_StructCam
+#undef battleMotionCamStart_StructCamOwner
+#undef battleMotionCamStart_StructEnt
+#undef battleMotionCamStart_StructGlobal
+#undef battleMotionCamStart_StructNew
+#undef battleMotionCamStart_StructObj
+#undef battleMotionCamStart_StructPos
 
 
-struct func_8037488C_StructInner {
+struct battleMotionCamSetCursor_StructInner {
     u8 pad0[0x30];
     u16 unk30;
     u16 unk32;
@@ -618,12 +618,12 @@ struct func_8037488C_StructInner {
     f32 unk50;
 };
 
-struct func_8037488C_StructBase {
+struct battleMotionCamSetCursor_StructBase {
     u8 pad0[0xE4];
-    struct func_8037488C_StructInner *unkE4;
+    struct battleMotionCamSetCursor_StructInner *unkE4;
 };
 
-struct func_8037488C_StructOut {
+struct battleMotionCamSetCursor_StructOut {
     u16 unk0;
     u16 unk2;
     s16 unk4;
@@ -631,11 +631,11 @@ struct func_8037488C_StructOut {
     f32 unk8;
 };
 
-extern struct func_8037488C_StructBase D_801BCC24;
-extern struct func_8037488C_StructOut D_8038CCB0;
+extern struct battleMotionCamSetCursor_StructBase D_801BCC24;
+extern struct battleMotionCamSetCursor_StructOut D_8038CCB0;
 
-void func_8037488C(s32 arg0) {
-    struct func_8037488C_StructInner *inner;
+void battleMotionCamSetCursor(s32 arg0) {
+    struct battleMotionCamSetCursor_StructInner *inner;
 
     inner = D_801BCC24.unkE4;
     D_8038CCB0.unk0 = inner->unk30;
@@ -646,7 +646,7 @@ void func_8037488C(s32 arg0) {
 
 
 
-void func_803748C0(s32 arg0) {
+void battleMotionCamAnchor(s32 arg0) {
     u8 *temp_a2;
     u8 *temp_v0;
 
@@ -658,44 +658,44 @@ void func_803748C0(s32 arg0) {
     *(s16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x40) = *(s16 *)(temp_v0 + 0x12);
     *(f32 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x44) = func_8001EAD0(*(s16 *)(temp_v0 + 0x12));
     *(f32 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x48) = func_8001EB64(*(s16 *)(temp_v0 + 0x12));
-    func_8037488C(arg0);
+    battleMotionCamSetCursor(arg0);
 }
 
 
-void func_80374960(s32 arg0, s32 arg1) {
-    func_803748C0(arg0);
-    gobjSetMidProc(arg0, &func_80374B74);
+void battleMotionCamInit(s32 arg0, s32 arg1) {
+    battleMotionCamAnchor(arg0);
+    gobjSetMidProc(arg0, &battleMotionCamPlay);
 }
 
-#undef func_80374994
-#define D_8038B520 D_8038B520__func_80374994
-#define D_8038CCB0 D_8038CCB0__func_80374994
-#define func_80373C24 func_80373C24__func_80374994
-#define func_80373C24_Struct func_80373C24_Struct__func_80374994
-#define func_80373F3C func_80373F3C__func_80374994
-#define func_80373F3C_Struct func_80373F3C_Struct__func_80374994
-#define func_8037488C_StructOut func_8037488C_StructOut__func_80374994
-struct func_8037488C_StructOut {
+#undef battleMotionCamApplyFrame
+#define D_8038B520 D_8038B520__battleMotionCamApplyFrame
+#define D_8038CCB0 D_8038CCB0__battleMotionCamApplyFrame
+#define battleMotionCamLastFrame battleMotionCamLastFrame__battleMotionCamApplyFrame
+#define battleMotionCamLastFrame_Struct battleMotionCamLastFrame_Struct__battleMotionCamApplyFrame
+#define battleMotionCamReadKey battleMotionCamReadKey__battleMotionCamApplyFrame
+#define battleMotionCamReadKey_Struct battleMotionCamReadKey_Struct__battleMotionCamApplyFrame
+#define battleMotionCamSetCursor_StructOut battleMotionCamSetCursor_StructOut__battleMotionCamApplyFrame
+struct battleMotionCamSetCursor_StructOut {
     u16 unk0;
     u16 unk2;
     s16 unk4;
     s16 pad6;
     f32 unk8;
 };
-extern struct func_8037488C_StructOut D_8038CCB0;
-struct func_80373C24_Struct {
+extern struct battleMotionCamSetCursor_StructOut D_8038CCB0;
+struct battleMotionCamLastFrame_Struct {
     u16 unk0;
     u16 unk2;
     u8 pad4[4];
     f32 unk8;
 };
-u16 func_80373C24(struct func_80373C24_Struct *arg0);
-struct func_80373F3C_Struct {
+u16 battleMotionCamLastFrame(struct battleMotionCamLastFrame_Struct *arg0);
+struct battleMotionCamReadKey_Struct {
     f32 f[7];
     s16 h;
     s16 pad;
 };
-struct func_80373F3C_Struct func_80373F3C(u16 *arg1);
+struct battleMotionCamReadKey_Struct battleMotionCamReadKey(u16 *arg1);
 
 
 extern u8 D_8038B520[];
@@ -710,15 +710,15 @@ typedef struct {
     f32 a;
     f32 b;
     u8 unk4C;
-} func_80374994_StructObj;
+} battleMotionCamApplyFrame_StructObj;
 
 typedef struct {
     u16 unk0;
     u16 unk2;
     u16 unk4;
-} func_80374994_StructCnt;
+} battleMotionCamApplyFrame_StructCnt;
 
-/* same layout as struct func_80373F3C_Struct, with named members */
+/* same layout as struct battleMotionCamReadKey_Struct, with named members */
 typedef struct {
     f32 m0;
     f32 m1;
@@ -728,10 +728,10 @@ typedef struct {
     f32 m5;
     f32 m6;
     s16 h;
-} func_80374994_StructMtx;
+} battleMotionCamApplyFrame_StructMtx;
 
-s32 func_80374994(s32 arg0) {
-    func_80374994_StructMtx res;
+s32 battleMotionCamApplyFrame(s32 arg0) {
+    battleMotionCamApplyFrame_StructMtx res;
     f32 z1;
     f32 y1;
     f32 x1;
@@ -748,14 +748,14 @@ s32 func_80374994(s32 arg0) {
     u16 limit;
     u8 flip;
 
-    x = ((func_80374994_StructObj *)D_801BCD08)->x;
-    y = ((func_80374994_StructObj *)D_801BCD08)->y;
-    z = ((func_80374994_StructObj *)D_801BCD08)->z;
-    a = ((func_80374994_StructObj *)D_801BCD08)->a;
-    b = ((func_80374994_StructObj *)D_801BCD08)->b;
-    flip = ((func_80374994_StructObj *)D_801BCD08)->unk4C;
-    limit = func_80373C24((struct func_80373C24_Struct *)&D_8038CCB0);
-    *(struct func_80373F3C_Struct *)&res = func_80373F3C((u16 *)&D_8038CCB0);
+    x = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->x;
+    y = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->y;
+    z = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->z;
+    a = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->a;
+    b = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->b;
+    flip = ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->unk4C;
+    limit = battleMotionCamLastFrame((struct battleMotionCamLastFrame_Struct *)&D_8038CCB0);
+    *(struct battleMotionCamReadKey_Struct *)&res = battleMotionCamReadKey((u16 *)&D_8038CCB0);
     if (flip != 0) {
         s0 = -res.m0;
         s3 = -res.m3;
@@ -773,31 +773,31 @@ s32 func_80374994(s32 arg0) {
                   1.0f, x1, y1, z1,
                   1.0f, x2, y2, z2,
                   1.0f, res.m6, 1, res.h);
-    if ((u16)++((func_80374994_StructCnt *)&D_8038CCB0)->unk4 >= limit || ((func_80374994_StructObj *)D_801BCD08)->unk42 != 0) {
+    if ((u16)++((battleMotionCamApplyFrame_StructCnt *)&D_8038CCB0)->unk4 >= limit || ((battleMotionCamApplyFrame_StructObj *)D_801BCD08)->unk42 != 0) {
         return 1;
     }
     return 0;
 }
 #undef D_8038B520
 #undef D_8038CCB0
-#undef func_80373C24
-#undef func_80373C24_Struct
-#undef func_80373F3C
-#undef func_80373F3C_Struct
-#undef func_8037488C_StructOut
-#define func_80374994 func_80374994__decl
+#undef battleMotionCamLastFrame
+#undef battleMotionCamLastFrame_Struct
+#undef battleMotionCamReadKey
+#undef battleMotionCamReadKey_Struct
+#undef battleMotionCamSetCursor_StructOut
+#define battleMotionCamApplyFrame battleMotionCamApplyFrame__decl
 
 
 
-void func_80374B74(u64 arg0) {
-    if (func_80374994(arg0) != 0) {
-        gobjSetMidProc(*(s32 *)&arg0, &func_80374BAC);
+void battleMotionCamPlay(u64 arg0) {
+    if (battleMotionCamApplyFrame(arg0) != 0) {
+        gobjSetMidProc(*(s32 *)&arg0, &battleMotionCamRelease);
     }
 }
 
 
 
-void func_80374BAC(s32 arg0, s32 arg1) {
+void battleMotionCamRelease(s32 arg0, s32 arg1) {
     s32 var_a3;
 
     if ((*(s16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x42) != 0) || (*(u16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x5E) = (u16) (*(u16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x5E) + 1), (s32) *(u16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x5E) >= (s32) *(u16 *)(*(u8 **)(D_801BBBF0 + 0x1118) + 0x5C))) {
@@ -807,20 +807,20 @@ void func_80374BAC(s32 arg0, s32 arg1) {
             var_a3 = 3;
         }
         func_8011AAF4(D_8038B59C, 0x1FC, arg0, var_a3, 1, 1.0f, *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x30), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x34), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x38), 1.0f, *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x3C), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x40), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x44), 1.0f, 35.0f, 1, 0);
-        gobjSetMidProc(arg0, &func_80374CB8);
+        gobjSetMidProc(arg0, &battleMotionCamDestroy);
     }
 }
 
 
 
-void func_80374CB8(s32 arg0, s32 arg1) {
-    func_80374254();
+void battleMotionCamDestroy(s32 arg0, s32 arg1) {
+    battleMotionCamClear();
     gobjDestroy(arg0);
 }
 
 
 
-struct func_80374CE4_Struct {
+struct battleMotionCamHold_Struct {
     u8 pad0[0x42];
     s16 unk42;
     u8 pad44[0x18];
@@ -828,18 +828,18 @@ struct func_80374CE4_Struct {
     u16 unk5E;
 };
 
-void func_80374CE4(s32 arg0, s32 arg1) {
-    struct func_80374CE4_Struct *ptr;
+void battleMotionCamHold(s32 arg0, s32 arg1) {
+    struct battleMotionCamHold_Struct *ptr;
 
-    ptr = (struct func_80374CE4_Struct *)D_801BCC24.unkE4;
+    ptr = (struct battleMotionCamHold_Struct *)D_801BCC24.unkE4;
     if (ptr->unk42 == 0 && (s32)ptr->unk5E++ < (s32)ptr->unk5C) {
     } else {
-        gobjSetMidProc(arg0, func_80374D3C);
+        gobjSetMidProc(arg0, battleMotionCamRestore);
     }
 }
 
 
-struct func_80374D3C_StructXform {
+struct battleMotionCamRestore_StructXform {
     u8 pad[0x60];
     f32 unk60;
     f32 unk64;
@@ -851,20 +851,20 @@ struct func_80374D3C_StructXform {
 };
 
 
-void func_80374D3C(s32 arg0, s32 arg1) {
-    struct func_80374D3C_StructXform *xf;
+void battleMotionCamRestore(s32 arg0, s32 arg1) {
+    struct battleMotionCamRestore_StructXform *xf;
 
-    xf = (struct func_80374D3C_StructXform *)D_801BCC24.unkE4;
+    xf = (struct battleMotionCamRestore_StructXform *)D_801BCC24.unkE4;
     if (func_8011AAF4(D_8038B604, 0x214, arg0, 0, 2, 1.0f, xf->unk60, xf->unk64, xf->unk68, 1.0f, xf->unk6C, xf->unk70, xf->unk74, 1.0f, xf->unk78, 1, 0) == 0) {
-        gobjSetMidProc(arg0, func_80374BAC);
+        gobjSetMidProc(arg0, battleMotionCamRelease);
     }
 }
 
-#define D_80388098 D_80388098__func_80374DF0
+#define D_80388098 D_80388098__battleMotionCamFindEntry
 
 extern u8 D_80388098[];
 
-void *func_80374DF0(arg0)
+void *battleMotionCamFindEntry(arg0)
     u8 arg0;
 {
     u8 *p;
@@ -879,51 +879,51 @@ void *func_80374DF0(arg0)
 #undef D_80388098
 
 
-s32 func_80374E48(s32 arg0, u16 *arg1, u8 arg2) {
+s32 battleMotionCamCheckTrack(s32 arg0, u16 *arg1, u8 arg2) {
     u32 t = arg2;
     if (arg1 == NULL) {
         return 0;
     }
-    return func_80374260(arg0, arg1[0], arg1[1], t);
+    return battleMotionCamPathClear(arg0, arg1[0], arg1[1], t);
 }
 
 
 
-s32 func_80374E88(s32 arg0, u16 *arg1, u8 arg2) {
+s32 battleMotionCamCheckTrackEitherSide(s32 arg0, u16 *arg1, u8 arg2) {
     s32 temp_v0;
     s32 temp_v1;
 
     if (arg1 == NULL) {
         return 0;
     }
-    temp_v0 = func_80374260(arg0, arg1[0], arg1[1], 0);
+    temp_v0 = battleMotionCamPathClear(arg0, arg1[0], arg1[1], 0);
     temp_v1 = temp_v0 & 0xFF;
     if ((temp_v0 != 0) || (arg2 == 0)) {
         return temp_v1;
     }
-    return func_80374260(arg0, arg1[0], arg1[1], 1);
+    return battleMotionCamPathClear(arg0, arg1[0], arg1[1], 1);
 }
 
 
-typedef struct func_80374F04_StructObj {
+typedef struct battleMotionCamStart_StructObj {
     u8 pad0[0x24];
-    struct func_80374F04_StructObj *unk24;
+    struct battleMotionCamStart_StructObj *unk24;
     u8 pad28[0x2C - 0x28];
     void *unk2C;
     u8 pad30[0x5C - 0x30];
     u8 *unk5C;
-} func_80374F04_StructObj;
+} battleMotionCamStart_StructObj;
 
-typedef struct func_80374F04_StructPos {
+typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80374F04_StructPos;
+} battleMotionCamStart_StructPos;
 
-typedef struct func_80374F04_StructEnt {
+typedef struct battleMotionCamStart_StructEnt {
     u8 unk0;
     u8 unk1;
     u8 pad2[2];
@@ -932,9 +932,9 @@ typedef struct func_80374F04_StructEnt {
     u16 *unk8;
     u16 *unkC;
     u16 *unk10;
-} func_80374F04_StructEnt;
+} battleMotionCamStart_StructEnt;
 
-typedef struct func_80374F04_StructCam {
+typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -942,16 +942,16 @@ typedef struct func_80374F04_StructCam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80374F04_StructCam;
+} battleMotionCamStart_StructCam;
 
-typedef struct func_80374F04_StructCamOwner {
+typedef struct battleMotionCamStart_StructCamOwner {
     u8 pad0[0x2C];
-    func_80374F04_StructCam *unk2C;
-} func_80374F04_StructCamOwner;
+    battleMotionCamStart_StructCam *unk2C;
+} battleMotionCamStart_StructCamOwner;
 
-typedef struct func_80374F04_StructNew {
+typedef struct battleMotionCamStart_StructNew {
     u8 pad0[0x2C];
-    func_80374F04_StructObj *unk2C;
+    battleMotionCamStart_StructObj *unk2C;
     u8 pad30[4];
     f32 unk34;
     f32 unk38;
@@ -963,7 +963,7 @@ typedef struct func_80374F04_StructNew {
     s8 unk4C;
     u8 pad4D[3];
     f32 unk50;
-    func_80374F04_StructEnt *unk54;
+    battleMotionCamStart_StructEnt *unk54;
     u16 *unk58;
     u16 unk5C;
     u16 unk5E;
@@ -974,73 +974,73 @@ typedef struct func_80374F04_StructNew {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-} func_80374F04_StructNew;
+} battleMotionCamStart_StructNew;
 
-typedef struct func_80374F04_StructGlobal {
+typedef struct battleMotionCamStart_StructGlobal {
     u8 pad0[0x1B];
     u8 unk1B;
     u8 pad1C[0xDC - 0x1C];
-    func_80374F04_StructObj *unkDC;
+    battleMotionCamStart_StructObj *unkDC;
     u8 padE0[0xE8 - 0xE0];
-    func_80374F04_StructCamOwner *unkE8;
-    func_80374F04_StructObj *unkEC;
+    battleMotionCamStart_StructCamOwner *unkE8;
+    battleMotionCamStart_StructObj *unkEC;
     u8 padF0[0x1118 - 0xF0];
-    func_80374F04_StructNew *unk1118;
-} func_80374F04_StructGlobal;
+    battleMotionCamStart_StructNew *unk1118;
+} battleMotionCamStart_StructGlobal;
 
-typedef struct func_80374F04_StructSide {
+typedef struct battleMotionCamStart_StructSide {
     u8 pad0[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
     u8 pad2DA[0x374 - 0x2DA];
     s8 unk374;
-} func_80374F04_StructSide;
+} battleMotionCamStart_StructSide;
 
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
 
-#define func_80374DF0 func_80374DF0__decl471
+#define battleMotionCamFindEntry battleMotionCamFindEntry__decl471
 extern void *gobjCreateChild(void *, s32 *);
 
 #undef G
 #undef NEW
-#undef func_80374DF0
-#define gobjCreateChild gobjCreateChild__func_80374F04
-#define func_80374DF0 func_80374DF0__func_80374F04
-#define func_80374E88 func_80374E88__func_80374F04
-#define func_80374F04_StructCam func_80374F04_StructCam__func_80374F04
-#define func_80374F04_StructCamOwner func_80374F04_StructCamOwner__func_80374F04
-#define func_80374F04_StructEnt func_80374F04_StructEnt__func_80374F04
-#define func_80374F04_StructGlobal func_80374F04_StructGlobal__func_80374F04
-#define func_80374F04_StructNew func_80374F04_StructNew__func_80374F04
-#define func_80374F04_StructObj func_80374F04_StructObj__func_80374F04
-#define func_80374F04_StructPos func_80374F04_StructPos__func_80374F04
-#define func_80374F04_StructSide func_80374F04_StructSide__func_80374F04
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
-extern void *func_80374DF0(arg0);
-s32 func_80374E88(s32 arg0, u16 *arg1, u8 arg2);
+#undef battleMotionCamFindEntry
+#define gobjCreateChild gobjCreateChild__battleMotionCamStart
+#define battleMotionCamFindEntry battleMotionCamFindEntry__battleMotionCamStart
+#define battleMotionCamCheckTrackEitherSide battleMotionCamCheckTrackEitherSide__battleMotionCamStart
+#define battleMotionCamStart_StructCam battleMotionCamStart_StructCam__battleMotionCamStart
+#define battleMotionCamStart_StructCamOwner battleMotionCamStart_StructCamOwner__battleMotionCamStart
+#define battleMotionCamStart_StructEnt battleMotionCamStart_StructEnt__battleMotionCamStart
+#define battleMotionCamStart_StructGlobal battleMotionCamStart_StructGlobal__battleMotionCamStart
+#define battleMotionCamStart_StructNew battleMotionCamStart_StructNew__battleMotionCamStart
+#define battleMotionCamStart_StructObj battleMotionCamStart_StructObj__battleMotionCamStart
+#define battleMotionCamStart_StructPos battleMotionCamStart_StructPos__battleMotionCamStart
+#define battleMotionCamStart_StructSide battleMotionCamStart_StructSide__battleMotionCamStart
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+extern void *battleMotionCamFindEntry(arg0);
+s32 battleMotionCamCheckTrackEitherSide(s32 arg0, u16 *arg1, u8 arg2);
 
 
-typedef struct func_80374F04_StructObj {
+typedef struct battleMotionCamStart_StructObj {
     u8 pad0[0x24];
-    struct func_80374F04_StructObj *unk24;
+    struct battleMotionCamStart_StructObj *unk24;
     u8 pad28[0x2C - 0x28];
     void *unk2C;
     u8 pad30[0x5C - 0x30];
     u8 *unk5C;
-} func_80374F04_StructObj;
+} battleMotionCamStart_StructObj;
 
-typedef struct func_80374F04_StructPos {
+typedef struct battleMotionCamStart_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_80374F04_StructPos;
+} battleMotionCamStart_StructPos;
 
-typedef struct func_80374F04_StructEnt {
+typedef struct battleMotionCamStart_StructEnt {
     u8 unk0;
     u8 unk1;
     u8 pad2[2];
@@ -1049,9 +1049,9 @@ typedef struct func_80374F04_StructEnt {
     u16 *unk8;
     u16 *unkC;
     u16 *unk10;
-} func_80374F04_StructEnt;
+} battleMotionCamStart_StructEnt;
 
-typedef struct func_80374F04_StructCam {
+typedef struct battleMotionCamStart_StructCam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -1059,16 +1059,16 @@ typedef struct func_80374F04_StructCam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80374F04_StructCam;
+} battleMotionCamStart_StructCam;
 
-typedef struct func_80374F04_StructCamOwner {
+typedef struct battleMotionCamStart_StructCamOwner {
     u8 pad0[0x2C];
-    func_80374F04_StructCam *unk2C;
-} func_80374F04_StructCamOwner;
+    battleMotionCamStart_StructCam *unk2C;
+} battleMotionCamStart_StructCamOwner;
 
-typedef struct func_80374F04_StructNew {
+typedef struct battleMotionCamStart_StructNew {
     u8 pad0[0x2C];
-    func_80374F04_StructObj *unk2C;
+    battleMotionCamStart_StructObj *unk2C;
     u8 pad30[4];
     f32 unk34;
     f32 unk38;
@@ -1080,7 +1080,7 @@ typedef struct func_80374F04_StructNew {
     s8 unk4C;
     u8 pad4D[3];
     f32 unk50;
-    func_80374F04_StructEnt *unk54;
+    battleMotionCamStart_StructEnt *unk54;
     u16 *unk58;
     u16 unk5C;
     u16 unk5E;
@@ -1091,42 +1091,42 @@ typedef struct func_80374F04_StructNew {
     f32 unk70;
     f32 unk74;
     f32 unk78;
-} func_80374F04_StructNew;
+} battleMotionCamStart_StructNew;
 
-typedef struct func_80374F04_StructGlobal {
+typedef struct battleMotionCamStart_StructGlobal {
     u8 pad0[0x1B];
     u8 unk1B;
     u8 pad1C[0xDC - 0x1C];
-    func_80374F04_StructObj *unkDC;
+    battleMotionCamStart_StructObj *unkDC;
     u8 padE0[0xE8 - 0xE0];
-    func_80374F04_StructCamOwner *unkE8;
-    func_80374F04_StructObj *unkEC;
+    battleMotionCamStart_StructCamOwner *unkE8;
+    battleMotionCamStart_StructObj *unkEC;
     u8 padF0[0x1118 - 0xF0];
-    func_80374F04_StructNew *unk1118;
-} func_80374F04_StructGlobal;
+    battleMotionCamStart_StructNew *unk1118;
+} battleMotionCamStart_StructGlobal;
 
-typedef struct func_80374F04_StructSide {
+typedef struct battleMotionCamStart_StructSide {
     u8 pad0[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
     u8 pad2DA[0x374 - 0x2DA];
     s8 unk374;
-} func_80374F04_StructSide;
+} battleMotionCamStart_StructSide;
 
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
 
 extern void *gobjCreateChild();
 
-void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
-    func_80374F04_StructObj *opp;
+void battleMotionCamStart(battleMotionCamStart_StructObj *arg0, f32 arg1) {
+    battleMotionCamStart_StructObj *opp;
     s32 r;
     u8 *self;
     u8 *other;
-    func_80374F04_StructSide *side;
+    battleMotionCamStart_StructSide *side;
     s32 entryId;
-    func_80374F04_StructPos *pos;
-    func_80374F04_StructEnt *ent;
+    battleMotionCamStart_StructPos *pos;
+    battleMotionCamStart_StructEnt *ent;
     u16 *val;
     u8 cnt;
     u8 flag;
@@ -1134,13 +1134,13 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
     opp = (arg0 != G->unkDC) ? G->unkDC : G->unkEC;
     self = arg0->unk5C;
     other = opp->unk5C;
-    side = (arg0 == G->unkDC) ? (func_80374F04_StructSide *)D_801BC03C : (func_80374F04_StructSide *)D_801BC3D8;
+    side = (arg0 == G->unkDC) ? (battleMotionCamStart_StructSide *)D_801BC03C : (battleMotionCamStart_StructSide *)D_801BC3D8;
     if (G->unk1B != 0 && NEW == NULL) {
         entryId = side->unk2D9;
         if (entryId < 0x25) {
-            ent = func_80374DF0(0);
+            ent = battleMotionCamFindEntry(0);
         } else {
-            ent = func_80374DF0(entryId);
+            ent = battleMotionCamFindEntry(entryId);
         }
         if (ent != NULL) {
             if (ent->unk1 & 1) {
@@ -1150,7 +1150,7 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
             }
             if (self[0x74] == 3 && other[0x74] == 0) {
                 val = ent->unkC;
-                r = func_80374E88((s32)arg0, val, flag);
+                r = battleMotionCamCheckTrackEitherSide((s32)arg0, val, flag);
                 cnt = r;
                 if (r == 0) {
                     return;
@@ -1158,15 +1158,15 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
                 goto found;
             }
             val = ent->unk8;
-            r = func_80374E88((s32)arg0, val, flag);
+            r = battleMotionCamCheckTrackEitherSide((s32)arg0, val, flag);
             cnt = r;
             if (r != 0) goto found;
             val = ent->unkC;
-            r = func_80374E88((s32)arg0, val, flag);
+            r = battleMotionCamCheckTrackEitherSide((s32)arg0, val, flag);
             cnt = r;
             if (r != 0) goto found;
             val = ent->unk10;
-            r = func_80374E88((s32)arg0, val, flag);
+            r = battleMotionCamCheckTrackEitherSide((s32)arg0, val, flag);
             cnt = r;
             if (r == 0) return;
 found:
@@ -1209,173 +1209,173 @@ found:
 #undef G
 #undef NEW
 #undef gobjCreateChild
-#undef func_80374DF0
-#undef func_80374E88
-#undef func_80374F04_StructCam
-#undef func_80374F04_StructCamOwner
-#undef func_80374F04_StructEnt
-#undef func_80374F04_StructGlobal
-#undef func_80374F04_StructNew
-#undef func_80374F04_StructObj
-#undef func_80374F04_StructPos
-#undef func_80374F04_StructSide
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
-#define func_80374DF0 func_80374DF0__decl471
-#undef func_80374DF0
+#undef battleMotionCamFindEntry
+#undef battleMotionCamCheckTrackEitherSide
+#undef battleMotionCamStart_StructCam
+#undef battleMotionCamStart_StructCamOwner
+#undef battleMotionCamStart_StructEnt
+#undef battleMotionCamStart_StructGlobal
+#undef battleMotionCamStart_StructNew
+#undef battleMotionCamStart_StructObj
+#undef battleMotionCamStart_StructPos
+#undef battleMotionCamStart_StructSide
+#define G ((battleMotionCamStart_StructGlobal *)D_801BBBF0)
+#define NEW (*(battleMotionCamStart_StructNew **)(D_801BBBF0 + 0x1118))
+#define battleMotionCamFindEntry battleMotionCamFindEntry__decl471
+#undef battleMotionCamFindEntry
 
 
-struct func_8037532C_Struct2 {
+struct battleMotionCamWaitChain_Struct2 {
     u8 pad0[0x5C];
     u8 *unk5C;
 };
-struct func_8037532C_Struct {
+struct battleMotionCamWaitChain_Struct {
     u8 pad0[0x2C];
-    struct func_8037532C_Struct2 *unk2C;
+    struct battleMotionCamWaitChain_Struct2 *unk2C;
     u16 unk30;
     u16 unk32;
     u8 pad34[0x20];
     u16 *unk54;
     u16 *unk58;
 };
-struct func_8037532C_StructG {
+struct battleMotionCamWaitChain_StructG {
     u8 pad0[0x1118];
-    struct func_8037532C_Struct *unk1118;
+    struct battleMotionCamWaitChain_Struct *unk1118;
 };
 
-void func_8037532C(s32 arg0, s32 arg1) {
-    struct func_8037532C_Struct2 *q = ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk2C;
+void battleMotionCamWaitChain(s32 arg0, s32 arg1) {
+    struct battleMotionCamWaitChain_Struct2 *q = ((struct battleMotionCamWaitChain_StructG *)D_801BBBF0)->unk1118->unk2C;
     u8 *sp20 = q->unk5C;
-    u16 *a1 = ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk54;
-    u16 *a2 = ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk58;
+    u16 *a1 = ((struct battleMotionCamWaitChain_StructG *)D_801BBBF0)->unk1118->unk54;
+    u16 *a2 = ((struct battleMotionCamWaitChain_StructG *)D_801BBBF0)->unk1118->unk58;
 
     if ((s32)*(u16 *)(sp20 + 0x20) >= func_80011590(a1[1], a1, a2)) {
-        ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk30 = a2[0];
-        ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk32 = a2[1];
-        func_8037488C(arg0);
-        gobjSetMidProc(arg0, func_803753C4);
+        ((struct battleMotionCamWaitChain_StructG *)D_801BBBF0)->unk1118->unk30 = a2[0];
+        ((struct battleMotionCamWaitChain_StructG *)D_801BBBF0)->unk1118->unk32 = a2[1];
+        battleMotionCamSetCursor(arg0);
+        gobjSetMidProc(arg0, battleMotionCamPlayChain);
     }
 }
 
 
-struct func_803753C4_Obj {
+struct battleMotionCamPlayChain_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x4C - 0x30];
     u8 unk4C;
     u8 pad4D[0x54 - 0x4D];
     u8 *unk54;
-    struct func_803753C4_Obj2 *unk58;
+    struct battleMotionCamPlayChain_Obj2 *unk58;
     u8 pad5C[2];
     s16 unk5E;
 };
-struct func_803753C4_Obj2 {
+struct battleMotionCamPlayChain_Obj2 {
     u8 pad0[8];
     void *unk8;
 };
-struct func_803753C4_Bits {
+struct battleMotionCamPlayChain_Bits {
     u8 pad0[0x30];
     u32 a : 9;
     u32 b : 2;
     u32 c : 21;
 };
-struct func_803753C4_G {
+struct battleMotionCamPlayChain_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad[0x1118 - 0xE0];
-    struct func_803753C4_Obj *unk1118;
+    struct battleMotionCamPlayChain_Obj *unk1118;
 };
 
-#undef func_80374994
-#define gobjSetMidProc gobjSetMidProc__func_803753C4
-#define func_80374994 func_80374994__func_803753C4
-#define func_80374BAC func_80374BAC__func_803753C4
-#define func_80374CE4 func_80374CE4__func_803753C4
-#define func_80374E88 func_80374E88__func_803753C4
-#define func_8037532C func_8037532C__func_803753C4
+#undef battleMotionCamApplyFrame
+#define gobjSetMidProc gobjSetMidProc__battleMotionCamPlayChain
+#define battleMotionCamApplyFrame battleMotionCamApplyFrame__battleMotionCamPlayChain
+#define battleMotionCamRelease battleMotionCamRelease__battleMotionCamPlayChain
+#define battleMotionCamHold battleMotionCamHold__battleMotionCamPlayChain
+#define battleMotionCamCheckTrackEitherSide battleMotionCamCheckTrackEitherSide__battleMotionCamPlayChain
+#define battleMotionCamWaitChain battleMotionCamWaitChain__battleMotionCamPlayChain
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
-s32 func_80374994(s32 arg0);
-extern void func_80374BAC();
-void func_80374CE4(s32 arg0, s32 arg1);
-s32 func_80374E88(s32 arg0, u16 *arg1, u8 arg2);
-void func_8037532C(s32 arg0, s32 arg1);
+s32 battleMotionCamApplyFrame(s32 arg0);
+extern void battleMotionCamRelease();
+void battleMotionCamHold(s32 arg0, s32 arg1);
+s32 battleMotionCamCheckTrackEitherSide(s32 arg0, u16 *arg1, u8 arg2);
+void battleMotionCamWaitChain(s32 arg0, s32 arg1);
 
 
-struct func_803753C4_StructObj {
+struct battleMotionCamPlayChain_StructObj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x4C - 0x30];
     u8 unk4C;
     u8 pad4D[0x54 - 0x4D];
     u8 *unk54;
-    struct func_803753C4_StructNode *unk58;
+    struct battleMotionCamPlayChain_StructNode *unk58;
     u8 pad5C[2];
     s16 unk5E;
 };
-struct func_803753C4_StructNode {
+struct battleMotionCamPlayChain_StructNode {
     u8 pad0[8];
     void *unk8;
 };
-struct func_803753C4_StructBits {
+struct battleMotionCamPlayChain_StructBits {
     u8 pad0[0x30];
     u32 a : 9;
     u32 b : 2;
     u32 c : 21;
 };
-struct func_803753C4_StructG {
+struct battleMotionCamPlayChain_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad[0x1118 - 0xE0];
-    struct func_803753C4_StructObj *unk1118;
+    struct battleMotionCamPlayChain_StructObj *unk1118;
 };
 
-void func_803753C4(s32 arg0, s32 arg1) {
+void battleMotionCamPlayChain(s32 arg0, s32 arg1) {
     s32 a1;
-    struct func_803753C4_StructNode *t1;
+    struct battleMotionCamPlayChain_StructNode *t1;
     u8 *t2;
-    struct func_803753C4_StructBits *t0;
+    struct battleMotionCamPlayChain_StructBits *t0;
     u8 a2;
 
-    a1 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk2C;
-    t1 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk58;
-    t2 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk54;
-    if (a1 == ((struct func_803753C4_StructG *)D_801BBBF0)->unkDC) {
-        t0 = (struct func_803753C4_StructBits *)D_801BC03C;
+    a1 = ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk2C;
+    t1 = ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk58;
+    t2 = ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk54;
+    if (a1 == ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unkDC) {
+        t0 = (struct battleMotionCamPlayChain_StructBits *)D_801BC03C;
     } else {
-        t0 = (struct func_803753C4_StructBits *)D_801BC3D8;
+        t0 = (struct battleMotionCamPlayChain_StructBits *)D_801BC3D8;
     }
-    if (func_80374994(arg0) != 0) {
+    if (battleMotionCamApplyFrame(arg0) != 0) {
         if (t1->unk8 == NULL) {
-            ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
+            ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                gobjSetMidProc(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, battleMotionCamHold);
                 return;
             }
-            gobjSetMidProc(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, battleMotionCamRelease);
             return;
         }
-        a2 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk4C;
+        a2 = ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk4C;
         if (t0->b == 3) {
             a2 = (a2 ^ 1) & 0xFF;
         }
-        if (func_80374E88(a1, t1->unk8, a2) == 0) {
-            ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
+        if (battleMotionCamCheckTrackEitherSide(a1, t1->unk8, a2) == 0) {
+            ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                gobjSetMidProc(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, battleMotionCamHold);
                 return;
             }
-            gobjSetMidProc(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, battleMotionCamRelease);
             return;
         }
-        ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk58 = t1->unk8;
-        gobjSetMidProc(arg0, func_8037532C);
+        ((struct battleMotionCamPlayChain_StructG *)D_801BBBF0)->unk1118->unk58 = t1->unk8;
+        gobjSetMidProc(arg0, battleMotionCamWaitChain);
     }
 }
 #undef gobjSetMidProc
-#undef func_80374994
-#undef func_80374BAC
-#undef func_80374CE4
-#undef func_80374E88
-#undef func_8037532C
-#define func_80374994 func_80374994__decl
+#undef battleMotionCamApplyFrame
+#undef battleMotionCamRelease
+#undef battleMotionCamHold
+#undef battleMotionCamCheckTrackEitherSide
+#undef battleMotionCamWaitChain
+#define battleMotionCamApplyFrame battleMotionCamApplyFrame__decl
 

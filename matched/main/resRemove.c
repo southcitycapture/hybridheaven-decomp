@@ -1,9 +1,9 @@
 #include "common.h"
 s32 resCount(void);
 extern u16 func_80017014(s32 arg0);
-s32 func_8001703C(s32 arg0);
-extern s32 func_80017384(s32 arg0, u16 arg1);
-extern s32 func_800173B8(s32, s32);
+s32 resGetAddr(s32 arg0);
+extern s32 resSetFile(s32 arg0, u16 arg1);
+extern s32 resSetAddr(s32, s32);
 /* GGA: resRemove */
 s32 resRemove(s32 arg0) {
     s32 v;
@@ -13,8 +13,8 @@ s32 resRemove(s32 arg0) {
         return -1;
     }
     for (i = arg0; i <= v; i++) {
-        func_80017384(i, func_80017014(i + 1));
-        func_800173B8(i, func_8001703C(i + 1));
+        resSetFile(i, func_80017014(i + 1));
+        resSetAddr(i, resGetAddr(i + 1));
     }
     return 0;
 }

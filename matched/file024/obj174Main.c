@@ -5,7 +5,7 @@ extern u8 D_801CFDF3;
 extern u8 D_801CFDF4;
 extern void gobjDestroy();
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-s32 func_801CAD70(u8 arg0);
+s32 costumeCodeStep(u8 arg0);
 
 extern void sndPlay();
 extern u8 D_801CFDF1;
@@ -20,7 +20,7 @@ void obj174Main(s32 arg0, s32 arg1) {
 
     i = 0;
     do {
-        if (func_801CAD70(i) != 0) {
+        if (costumeCodeStep(i) != 0) {
             selector = D_801BBBF0[0xF7];
             if (selector == 1) goto c1;
             if (selector == 2) goto c2;

@@ -2,17 +2,17 @@
 
 extern void D_8038BD88(f32, f32, f32);
 extern void demoCamSetEye(f32, f32, f32);
-extern void func_8038BE98(f32);
-extern void func_8038BEC8(f32 arg0);
+extern void demoCamSetFov(f32);
+extern void demoCamSetNear(f32 arg0);
 extern void func_8038C53C(s32 arg0);
-extern void func_8038D28C(s32 arg0);
+extern void demoSoundPlay(s32 arg0);
 s32 demo27Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
     func_8038C53C(1);
-    func_8038BEC8(5.0f);
-    func_8038BE98(33.2999992f);
+    demoCamSetNear(5.0f);
+    demoCamSetFov(33.2999992f);
     demoCamSetEye((-18.7000008f), 21.6000004f, 23.2f);
     D_8038BD88(0.800000012f, 1.0f, 39.5f);
-    func_8038D28C(0x91);
-    func_8038D28C(0x501);
+    demoSoundPlay(0x91);
+    demoSoundPlay(0x501);
     return 1;
 }

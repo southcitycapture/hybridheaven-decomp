@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern s32 func_801CC470(s32, s32, u16, u16, f32);
-extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
-extern s32 func_801D03F8();
+extern s32 demoMotionSet(s32, s32, u16, u16, f32);
+extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
+extern s32 demoActor57AIsBlending();
 extern s32 D_801FBA50;
 
 s32 demo00Cut3Task4Thread1Act5Wait(s32 arg0, s32 arg1) {
@@ -19,14 +19,14 @@ s32 demo00Cut3Task4Thread1Act5Wait(s32 arg0, s32 arg1) {
 
 case0:
     if (demoTimeElapsed(0x01F16FBF) != 0) {
-        func_801CC4D8(1, 0x01B8001A, 0, 0, 6.0f);
+        demoMotionBlend(1, 0x01B8001A, 0, 0, 6.0f);
         D_801FBA50 = 1;
     }
     goto ret5;
 
 case1:
-    if (func_801D03F8() == 0) {
-        func_801CC470(1, 0x01B8001A, 0, 0, 2.5f);
+    if (demoActor57AIsBlending() == 0) {
+        demoMotionSet(1, 0x01B8001A, 0, 0, 2.5f);
         D_801FBA50 = 0;
         return 6;
     }

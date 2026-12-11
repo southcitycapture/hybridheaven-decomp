@@ -121,7 +121,7 @@ extern f64 D_80189B48;
 extern f32 D_801BBBB4;
 extern cam_operation3_main_Struct1 *D_801BBCD0;
 extern u8 func_801E5010[];
-extern u8 func_80379970[];
+extern u8 playerDamageStart[];
 
 #define G ((cam_operation3_main_Struct3 *)&D_801BBBF0)
 #define YAW (*(s16 *)D_801BBB90)
@@ -152,7 +152,7 @@ void cam_operation3_main(cam_operation3_main_Struct0 *arg0) {
     if (G->unkEF0 & 0x1000) {
         arg0->unk24->unk22 = 1;
         camChangeToYaw((s32)arg0, YAW);
-        gobjSetMidProc(arg0, func_80379970);
+        gobjSetMidProc(arg0, playerDamageStart);
         return;
     }
     if (!(G->unk9E & 2) || (((camOperationClaim_Struct *)&D_801BBBF0)->unk18E != 0) || !(arg0->unk30 & 4)) {

@@ -10,37 +10,37 @@ s32 D_801E0C38;
 #define D_801E0BC0 D_801E0BC0__unit
 #define D_801E0BD0 D_801E0BD0__unit
 
-extern f32 func_801CDBD4(f32 arg0, f32 arg1, f32 arg2);
+extern f32 demoLerpf(f32 arg0, f32 arg1, f32 arg2);
 extern f64 D_801DD3F0;
 extern f64 D_801DD3F8;
 extern f64 func_80034C24(u64);
-extern s32 D_801DAB20;
+extern s32 gDemoLightCount;
 extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 extern s32 D_801E0C38;
-extern s32 func_801BF968();
-extern s32 func_801C0DE4(s32, s32, f32);
+extern s32 demoIsRunning();
+extern s32 demoTimerElapsed(s32, s32, f32);
 extern s8 D_801E0BD0[][16];
 extern s8 D_801E0BD1[][16];
 extern s8 D_801E0BD2[][16];
-extern u64 func_801C0F18();
+extern u64 demoTimerGetMicros();
 extern u8 D_801BBBF0[];
-extern u8 D_801DAB88[];
+extern u8 gDemoTask1Cmds[];
 extern u8 D_801E0CF8[];
 extern void gobjSetMidProc(s32, void *);
 extern s32 demoTaskInit(s32);
-extern void func_801C0D04(s32, s32);
-extern void func_801C0EB0();
+extern void demoTimerStart(s32, s32);
+extern void demoTimerStop();
 extern void obj037Main();
-extern void func_801CCDAC(s32 arg0, s32 arg1);
-extern void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
-#define func_801CCF48 func_801CCF48__decl
-extern s32 func_801CCF48();
-extern void func_801CD71C();
-#define func_801CD804 func_801CD804__decl
-extern s32 func_801CD804(void);
-#define func_801CD8D0 func_801CD8D0__decl
-extern s32 func_801CD8D0(void);
+extern void obj037RunTask1(s32 arg0, s32 arg1);
+extern void demoLightSetAmbient(u8 arg0, u8 arg1, u8 arg2);
+#define demoLightsInit demoLightsInit__decl
+extern s32 demoLightsInit();
+extern void demoLightSpinReset();
+#define demoLightSpinStep demoLightSpinStep__decl
+extern s32 demoLightSpinStep(void);
+#define demoLightsBuildDL demoLightsBuildDL__decl
+extern s32 demoLightsBuildDL(void);
 
 #define obj037Main obj037Main__obj037Init
 
@@ -48,59 +48,59 @@ extern void obj037Main();
 
 void obj037Init(s32 arg0) {
     D_801E0C38 = 0;
-    func_801CCF48();
+    demoLightsInit();
     demoTaskInit(1);
     gobjSetMidProc(arg0, obj037Main);
 }
 #undef obj037Main
 
-#define func_801CCDAC func_801CCDAC__obj037Main
-void func_801CCDAC(s32 arg0, s32 arg1);
+#define obj037RunTask1 obj037RunTask1__obj037Main
+void obj037RunTask1(s32 arg0, s32 arg1);
 
 
 void obj037Main(s32 arg0, s32 arg1) {
     D_801E0C38 = 1;
-    func_801CD71C();
-    if (func_801BF968() != 0) {
-        gobjSetMidProc(arg0, &func_801CCDAC);
+    demoLightSpinReset();
+    if (demoIsRunning() != 0) {
+        gobjSetMidProc(arg0, &obj037RunTask1);
     }
 }
-#undef func_801CCDAC
+#undef obj037RunTask1
 
 
-extern s32 func_801BF850(void (**)(), s32, void *);
+extern s32 demoTaskDispatch(void (**)(), s32, void *);
 
-void func_801CCDAC(s32 arg0, s32 arg1) {
+void obj037RunTask1(s32 arg0, s32 arg1) {
     D_801DABB8 = arg0;
     D_801DABBC = arg1;
-    func_801BF850(D_801DAB88, 1, D_801E0CF8);
-    func_801CD804();
-    func_801CD8D0();
+    demoTaskDispatch(gDemoTask1Cmds, 1, D_801E0CF8);
+    demoLightSpinStep();
+    demoLightsBuildDL();
 }
 
 
 
-s32 func_801CCE00(void) {
+s32 obj037IsReady(void) {
     return D_801E0C38;
 }
 
 
 
-s32 func_801CCE0C(s32 arg0) {
+s32 demoLightSetCount(s32 arg0) {
     if (arg0 >= 6) {
-        D_801DAB20 = 4;
+        gDemoLightCount = 4;
         return 0;
     }
     if (arg0 < 0) {
-        D_801DAB20 = 0;
+        gDemoLightCount = 0;
         return 0;
     }
-    D_801DAB20 = arg0;
+    gDemoLightCount = arg0;
     return 1;
 }
 
 
-typedef struct func_801CCE50_Struct {
+typedef struct demoLightSetAmbient_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -109,11 +109,11 @@ typedef struct func_801CCE50_Struct {
     u8 unk5;
     u8 unk6;
     u8 unk7;
-} func_801CCE50_Struct;
+} demoLightSetAmbient_Struct;
 
-extern func_801CCE50_Struct D_801E0BC0;
+extern demoLightSetAmbient_Struct D_801E0BC0;
 
-void func_801CCE50(u8 arg0, u8 arg1, u8 arg2) {
+void demoLightSetAmbient(u8 arg0, u8 arg1, u8 arg2) {
     D_801E0BC0.unk0 = arg0;
     D_801E0BC0.unk1 = arg1;
     D_801E0BC0.unk2 = arg2;
@@ -125,9 +125,9 @@ void func_801CCE50(u8 arg0, u8 arg1, u8 arg2) {
 }
 
 
-#define D_801E0BC0 D_801E0BC0__func_801CCE88
-#define func_801CCE50_Struct func_801CCE50_Struct__func_801CCE88
-typedef struct func_801CCE50_Struct {
+#define D_801E0BC0 D_801E0BC0__demoLightSetColor
+#define demoLightSetAmbient_Struct demoLightSetAmbient_Struct__demoLightSetColor
+typedef struct demoLightSetAmbient_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -136,18 +136,18 @@ typedef struct func_801CCE50_Struct {
     u8 unk5;
     u8 unk6;
     u8 unk7;
-} func_801CCE50_Struct;
-extern func_801CCE50_Struct D_801E0BC0;
+} demoLightSetAmbient_Struct;
+extern demoLightSetAmbient_Struct D_801E0BC0;
 
 
-typedef struct func_801CCE88_Struct {
+typedef struct demoLightSetColor_Struct {
     u8 pad[8];
     u8 r0, g0, b0, a0;
     u8 r1, g1, b1, a1;
-} func_801CCE88_Struct;
+} demoLightSetColor_Struct;
 
-void func_801CCE88(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    func_801CCE88_Struct *e = (func_801CCE88_Struct *)&D_801E0BC0 + arg0;
+void demoLightSetColor(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
+    demoLightSetColor_Struct *e = (demoLightSetColor_Struct *)&D_801E0BC0 + arg0;
 
     e->r0 = arg1;
     e->g0 = arg2;
@@ -159,12 +159,12 @@ void func_801CCE88(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
     e->a1 = 0;
 }
 #undef D_801E0BC0
-#undef func_801CCE50_Struct
+#undef demoLightSetAmbient_Struct
 
 
-#define D_801E0BC0 D_801E0BC0__func_801CCEC8
-#define func_801CCE50_Struct func_801CCE50_Struct__func_801CCEC8
-typedef struct func_801CCE50_Struct {
+#define D_801E0BC0 D_801E0BC0__demoLightSetDir
+#define demoLightSetAmbient_Struct demoLightSetAmbient_Struct__demoLightSetDir
+typedef struct demoLightSetAmbient_Struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -173,20 +173,20 @@ typedef struct func_801CCE50_Struct {
     u8 unk5;
     u8 unk6;
     u8 unk7;
-} func_801CCE50_Struct;
-extern func_801CCE50_Struct D_801E0BC0;
+} demoLightSetAmbient_Struct;
+extern demoLightSetAmbient_Struct D_801E0BC0;
 
 
-typedef struct func_801CCEC8_Struct {
+typedef struct demoLightSetDir_Struct {
     u8 pad[0x10];
     u8 unk10;
     u8 unk11;
     u8 unk12;
     u8 unk13;
-} func_801CCEC8_Struct;
+} demoLightSetDir_Struct;
 
-void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
-    func_801CCEC8_Struct *entry;
+void demoLightSetDir(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
+    demoLightSetDir_Struct *entry;
 
     if (arg1 == -0x80) {
         arg1 = 0x7F;
@@ -200,7 +200,7 @@ void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
     if (arg1 == 0) {
         arg1 = 1;
     }
-    entry = (func_801CCEC8_Struct *) ((u8 *) &D_801E0BC0 + arg0 * 16);
+    entry = (demoLightSetDir_Struct *) ((u8 *) &D_801E0BC0 + arg0 * 16);
     if (arg2 == 0) {
         arg2 = 1;
     }
@@ -213,38 +213,38 @@ void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
     entry->unk13 = 0;
 }
 #undef D_801E0BC0
-#undef func_801CCE50_Struct
+#undef demoLightSetAmbient_Struct
 
-#undef func_801CCF48
-#define D_801DAB28 D_801DAB28__func_801CCF48
-#define D_801DAB80 D_801DAB80__func_801CCF48
-#define D_801DABA8 D_801DABA8__func_801CCF48
-#define D_801DD3B0 D_801DD3B0__func_801CCF48
-#define dobjCreate dobjCreate__func_801CCF48
-#define gobjCollectDobjs gobjCollectDobjs__func_801CCF48
-#define func_801CD8D0 func_801CD8D0_ctx2
-typedef struct func_801CD8D0_StructGfx {
+#undef demoLightsInit
+#define D_801DAB28 D_801DAB28__demoLightsInit
+#define D_801DAB80 D_801DAB80__demoLightsInit
+#define D_801DABA8 D_801DABA8__demoLightsInit
+#define D_801DD3B0 D_801DD3B0__demoLightsInit
+#define dobjCreate dobjCreate__demoLightsInit
+#define gobjCollectDobjs gobjCollectDobjs__demoLightsInit
+#define demoLightsBuildDL demoLightsBuildDL_ctx2
+typedef struct demoLightsBuildDL_StructGfx {
     u32 w0;
     u32 w1;
-} func_801CD8D0_StructGfx;
-extern func_801CD8D0_StructGfx *D_801DAB80;
-extern func_801CD8D0_StructGfx D_801DD3B0[];
-#undef func_801CD8D0
+} demoLightsBuildDL_StructGfx;
+extern demoLightsBuildDL_StructGfx *D_801DAB80;
+extern demoLightsBuildDL_StructGfx D_801DD3B0[];
+#undef demoLightsBuildDL
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern u8 D_801DAB28[];
 extern u8 D_801DABA8[];
-typedef struct func_801CCF48_S { u8 pad[0x30]; struct func_801CCF48_S *p30; } func_801CCF48_S;
-s32 func_801CCF48(s32 arg0, func_801CCF48_S **arg1) {
+typedef struct demoLightsInit_S { u8 pad[0x30]; struct demoLightsInit_S *p30; } demoLightsInit_S;
+s32 demoLightsInit(s32 arg0, demoLightsInit_S **arg1) {
     s32 i;
     dobjCreate(arg0, D_801DABA8);
     gobjCollectDobjs(arg0);
-    D_801DAB20 = 1;
-    *D_801DAB80 = D_801DD3B0[D_801DAB20];
-    func_801CCE50(0, 0, 0);
+    gDemoLightCount = 1;
+    *D_801DAB80 = D_801DD3B0[gDemoLightCount];
+    demoLightSetAmbient(0, 0, 0);
     for (i = 0; i != 5; i++) {
-        func_801CCE88(i, 0, 0, 0);
-        func_801CCEC8(i, 0, 0, 0);
+        demoLightSetColor(i, 0, 0, 0);
+        demoLightSetDir(i, 0, 0, 0);
     }
     *(u32 *)((u8 *)(*arg1)->p30 + 0x30) = (u32)D_801DAB28 | 0x40000000;
     *(u32 *)((u8 *)(*arg1)->p30 + 0x28) = 0;
@@ -256,16 +256,16 @@ s32 func_801CCF48(s32 arg0, func_801CCF48_S **arg1) {
 #undef D_801DD3B0
 #undef dobjCreate
 #undef gobjCollectDobjs
-#define func_801CCF48 func_801CCF48__decl
+#define demoLightsInit demoLightsInit__decl
 
 
-s32 func_801CD03C(void) {
+s32 demoTask1Cleanup(void) {
     return 0x1;
 }
 
 
 
-void func_801CD044(void) {
+void demoRoomLightsClear(void) {
     D_801BBBF0[0xF20] = 0;
     D_801BBBF0[0xF21] = 0;
     D_801BBBF0[0xF22] = 0;
@@ -277,18 +277,18 @@ void func_801CD044(void) {
     D_801BBBF0[0xF2B] = 0;
 }
 
-#define func_801C0D04 func_801C0D04__func_801CD074
+#define demoTimerStart demoTimerStart__demoLightFadeStart
 
-extern void func_801C0D04(s32 arg0, s32 arg1);
+extern void demoTimerStart(s32 arg0, s32 arg1);
 
-void func_801CD074(s32 arg0) {
-    func_801C0D04(1, arg0);
+void demoLightFadeStart(s32 arg0) {
+    demoTimerStart(1, arg0);
 }
-#undef func_801C0D04
+#undef demoTimerStart
 
 /* Readonly objects, formerly D_801DD310.s D_801DD330.s D_801DD3B0.s. */
-/* two parameter tables no instruction reads, the unit's diagnostics, and the display-list words func_801CCF48
-   and func_801CD8D0 copy (G_MOVEWORD 0xDB02, offsets 0x18..0xA8) */
+/* two parameter tables no instruction reads, the unit's diagnostics, and the display-list words demoLightsInit
+   and demoLightsBuildDL copy (G_MOVEWORD 0xDB02, offsets 0x18..0xA8) */
 const s32 D_801DD310[8] = { 0, 1, 1, 1, 0, 0x5A, -1, 0 };
 
 const s32 D_801DD330[14] = { 0, 1, 1, 1, 0, 0x1E, 0, 1, 1, 1, 0, 0x5A, -1, 0 };
@@ -309,22 +309,22 @@ const struct { u32 w0; u32 w1; } D_801DD3B0[8] = {
 
 
 
-#define func_80034C24 func_80034C24__func_801CD098
-#define func_801C0DE4 func_801C0DE4__func_801CD098
-#define func_801C0EB0 func_801C0EB0__func_801CD098
-#define func_801C0F18 func_801C0F18__func_801CD098
-#define func_801CCE88 func_801CCE88__func_801CD098
-#define func_801CCEC8 func_801CCEC8__func_801CD098
+#define func_80034C24 func_80034C24__demoLightFade
+#define demoTimerElapsed demoTimerElapsed__demoLightFade
+#define demoTimerStop demoTimerStop__demoLightFade
+#define demoTimerGetMicros demoTimerGetMicros__demoLightFade
+#define demoLightSetColor demoLightSetColor__demoLightFade
+#define demoLightSetDir demoLightSetDir__demoLightFade
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
-void func_801CCE88(s32 arg0, u8 arg1, u8 arg2, u8 arg3);
-void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
+void demoLightSetColor(s32 arg0, u8 arg1, u8 arg2, u8 arg3);
+void demoLightSetDir(s32 arg0, s8 arg1, s8 arg2, s8 arg3);
 
 
 
-typedef struct func_801CD098_Struct {
+typedef struct demoLightFade_Struct {
   u8 unk0[2];
   s8 z;
   s8 y;
@@ -333,128 +333,128 @@ typedef struct func_801CD098_Struct {
   u8 g;
   u8 r;
   u8 unk8[16];
-} func_801CD098_Struct;
+} demoLightFade_Struct;
 
-s32 func_801CD098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14)
+s32 demoLightFade(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14)
 {
-  func_801CD098_Struct s;
+  demoLightFade_Struct s;
   f32 temp_fs0;
   u64 temp_ret;
-  if (func_801C0DE4(1, arg1, arg2) != 0)
+  if (demoTimerElapsed(1, arg1, arg2) != 0)
   {
-    func_801C0EB0(1, arg1);
+    demoTimerStop(1, arg1);
     return 1;
   }
-  temp_ret = func_801C0F18(1, arg1);
+  temp_ret = demoTimerGetMicros(1, arg1);
   temp_fs0 = ((f32) (func_80034C24(temp_ret) / D_801DD3F0)) / arg2;
-  s.r = (u8) ((u32) func_801CDBD4(arg3, arg6, temp_fs0));
-  s.g = (u8) ((u32) func_801CDBD4(arg4, arg7, temp_fs0));
-  s.b = (u8) ((u32) func_801CDBD4(arg5, arg8, temp_fs0));
-  s.x = (s8) ((s32) func_801CDBD4(arg9, arg12, temp_fs0));
-  s.y = (s8) ((s32) func_801CDBD4(arg10, arg13, temp_fs0));
-  s.z = (s8) ((s32) func_801CDBD4(arg11, arg14, temp_fs0));
-  func_801CCE88(arg0, s.r, s.g, s.b);
-  func_801CCEC8(arg0, s.x, s.y, s.z);
+  s.r = (u8) ((u32) demoLerpf(arg3, arg6, temp_fs0));
+  s.g = (u8) ((u32) demoLerpf(arg4, arg7, temp_fs0));
+  s.b = (u8) ((u32) demoLerpf(arg5, arg8, temp_fs0));
+  s.x = (s8) ((s32) demoLerpf(arg9, arg12, temp_fs0));
+  s.y = (s8) ((s32) demoLerpf(arg10, arg13, temp_fs0));
+  s.z = (s8) ((s32) demoLerpf(arg11, arg14, temp_fs0));
+  demoLightSetColor(arg0, s.r, s.g, s.b);
+  demoLightSetDir(arg0, s.x, s.y, s.z);
   return 0;
 }
 #undef func_80034C24
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_801C0F18
-#undef func_801CCE88
-#undef func_801CCEC8
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTimerGetMicros
+#undef demoLightSetColor
+#undef demoLightSetDir
 
 
 
-void func_801CD354(void) {
-    func_801C0D04(1, 0x56D8);
+void demoAmbientFadeStart(void) {
+    demoTimerStart(1, 0x56D8);
 }
 
-#define func_80034C24 func_80034C24__func_801CD378
-#define func_801C0DE4 func_801C0DE4__func_801CD378
-#define func_801C0EB0 func_801C0EB0__func_801CD378
-#define func_801C0F18 func_801C0F18__func_801CD378
-#define func_801CCE50 func_801CCE50__func_801CD378
-#define func_801CDBD4 func_801CDBD4__func_801CD378
+#define func_80034C24 func_80034C24__demoAmbientFade
+#define demoTimerElapsed demoTimerElapsed__demoAmbientFade
+#define demoTimerStop demoTimerStop__demoAmbientFade
+#define demoTimerGetMicros demoTimerGetMicros__demoAmbientFade
+#define demoLightSetAmbient demoLightSetAmbient__demoAmbientFade
+#define demoLerpf demoLerpf__demoAmbientFade
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern void func_801C0EB0(s32, s32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern void demoTimerStop(s32, s32);
+extern u64 demoTimerGetMicros(s32, s32);
 
-f32 func_801CDBD4(f32 arg0, f32 arg1, f32 arg2);
-void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
+f32 demoLerpf(f32 arg0, f32 arg1, f32 arg2);
+void demoLightSetAmbient(u8 arg0, u8 arg1, u8 arg2);
 
 #undef func_80034C24
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_801C0F18
-#undef func_801CCE50
-#undef func_801CDBD4
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTimerGetMicros
+#undef demoLightSetAmbient
+#undef demoLerpf
 
-#define func_80034C24 func_80034C24__func_801CD378_4150db79
-#define func_801C0DE4 func_801C0DE4__func_801CD378_4150db79
+#define func_80034C24 func_80034C24__demoAmbientFade_4150db79
+#define demoTimerElapsed demoTimerElapsed__demoAmbientFade_4150db79
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
+extern s32 demoTimerElapsed(s32, s32, f32);
 
 #undef func_80034C24
-#undef func_801C0DE4
-#define func_80034C24 func_80034C24__func_801CD378_6fc430f3
-#define func_801C0DE4 func_801C0DE4__func_801CD378_6fc430f3
-#define func_801C0F18 func_801C0F18__func_801CD378_6fc430f3
+#undef demoTimerElapsed
+#define func_80034C24 func_80034C24__demoAmbientFade_6fc430f3
+#define demoTimerElapsed demoTimerElapsed__demoAmbientFade_6fc430f3
+#define demoTimerGetMicros demoTimerGetMicros__demoAmbientFade_6fc430f3
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, f32);
-extern u64 func_801C0F18(s32, s32);
+extern s32 demoTimerElapsed(s32, s32, f32);
+extern u64 demoTimerGetMicros(s32, s32);
 
 
 #define DPRINT(args) ((void)(args))
 
-typedef struct func_801CD378_Struct {
+typedef struct demoAmbientFade_Struct {
     f32 r;
     f32 g;
     f32 b;
-} func_801CD378_Struct;
+} demoAmbientFade_Struct;
 
-s32 func_801CD378(f32 time, f32 r0, f32 g0, f32 b0, f32 r1, f32 g1, f32 b1) {
-    func_801CD378_Struct col;
+s32 demoAmbientFade(f32 time, f32 r0, f32 g0, f32 b0, f32 r1, f32 g1, f32 b1) {
+    demoAmbientFade_Struct col;
     f32 t;
     u8 r;
     u8 g;
 
-    if (func_801C0DE4(1, 0x56D8, time) != 0) {
-        func_801C0EB0(1, 0x56D8);
+    if (demoTimerElapsed(1, 0x56D8, time) != 0) {
+        demoTimerStop(1, 0x56D8);
         return 1;
     }
-    t = (f32)(func_80034C24(func_801C0F18(1, 0x56D8)) / D_801DD3F8) / time;
-    r = func_801CDBD4(r0, r1, t);
-    g = func_801CDBD4(g0, g1, t);
+    t = (f32)(func_80034C24(demoTimerGetMicros(1, 0x56D8)) / D_801DD3F8) / time;
+    r = demoLerpf(r0, r1, t);
+    g = demoLerpf(g0, g1, t);
     DPRINT((col));
-    func_801CCE50(r, g, func_801CDBD4(b0, b1, t));
+    demoLightSetAmbient(r, g, demoLerpf(b0, b1, t));
     return 0;
 }
 #undef DPRINT
 #undef func_80034C24
-#undef func_801C0DE4
-#undef func_801C0F18
-#define func_80034C24 func_80034C24__func_801CD378_4150db79
-#define func_801C0DE4 func_801C0DE4__func_801CD378_4150db79
+#undef demoTimerElapsed
+#undef demoTimerGetMicros
+#define func_80034C24 func_80034C24__demoAmbientFade_4150db79
+#define demoTimerElapsed demoTimerElapsed__demoAmbientFade_4150db79
 #undef func_80034C24
-#undef func_801C0DE4
-#define func_80034C24 func_80034C24__func_801CD378
-#define func_801C0DE4 func_801C0DE4__func_801CD378
-#define func_801C0EB0 func_801C0EB0__func_801CD378
-#define func_801C0F18 func_801C0F18__func_801CD378
-#define func_801CCE50 func_801CCE50__func_801CD378
-#define func_801CDBD4 func_801CDBD4__func_801CD378
+#undef demoTimerElapsed
+#define func_80034C24 func_80034C24__demoAmbientFade
+#define demoTimerElapsed demoTimerElapsed__demoAmbientFade
+#define demoTimerStop demoTimerStop__demoAmbientFade
+#define demoTimerGetMicros demoTimerGetMicros__demoAmbientFade
+#define demoLightSetAmbient demoLightSetAmbient__demoAmbientFade
+#define demoLerpf demoLerpf__demoAmbientFade
 #undef func_80034C24
-#undef func_801C0DE4
-#undef func_801C0EB0
-#undef func_801C0F18
-#undef func_801CCE50
-#undef func_801CDBD4
+#undef demoTimerElapsed
+#undef demoTimerStop
+#undef demoTimerGetMicros
+#undef demoLightSetAmbient
+#undef demoLerpf
 
 
-typedef struct func_801CD5C8_Struct {
+typedef struct demoLightSpinSet_Struct {
     s32 f[3];
     s8 b0;
     u8 pad0[3];
@@ -465,44 +465,44 @@ typedef struct func_801CD5C8_Struct {
     s8 b2;
     u8 pad2[3];
     s32 v2;
-} func_801CD5C8_Struct;
-extern func_801CD5C8_Struct D_801E0C40[];
-s32 func_801CD5C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+} demoLightSpinSet_Struct;
+extern demoLightSpinSet_Struct gDemoLightSpin[];
+s32 demoLightSpinSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {
         if (arg2 & 1) {
-            D_801E0C40[arg0].f[0] = 1;
-            D_801E0C40[arg0].b0 = D_801E0BD0[arg0][0];
-            D_801E0C40[arg0].v0 = arg3;
+            gDemoLightSpin[arg0].f[0] = 1;
+            gDemoLightSpin[arg0].b0 = D_801E0BD0[arg0][0];
+            gDemoLightSpin[arg0].v0 = arg3;
             goto end;
         }
         if (arg2 & 2) {
-            D_801E0C40[arg0].f[1] = 1;
-            D_801E0C40[arg0].b1 = D_801E0BD1[arg0][0];
-            D_801E0C40[arg0].v1 = arg3;
+            gDemoLightSpin[arg0].f[1] = 1;
+            gDemoLightSpin[arg0].b1 = D_801E0BD1[arg0][0];
+            gDemoLightSpin[arg0].v1 = arg3;
             goto end;
         }
         if (arg2 & 4) {
-            D_801E0C40[arg0].f[2] = 1;
-            D_801E0C40[arg0].b2 = D_801E0BD2[arg0][0];
-            D_801E0C40[arg0].v2 = arg3;
+            gDemoLightSpin[arg0].f[2] = 1;
+            gDemoLightSpin[arg0].b2 = D_801E0BD2[arg0][0];
+            gDemoLightSpin[arg0].v2 = arg3;
             goto end;
         }
         goto end;
     }
     if (arg2 & 1) {
-        D_801E0C40[arg0].f[0] = 0;
+        gDemoLightSpin[arg0].f[0] = 0;
     } else if (arg2 & 2) {
-        D_801E0C40[arg0].f[1] = 0;
+        gDemoLightSpin[arg0].f[1] = 0;
     } else if (arg2 & 4) {
-        D_801E0C40[arg0].f[2] = 0;
+        gDemoLightSpin[arg0].f[2] = 0;
     }
 end:
     return 1;
 }
 
-#define D_801E0C40 D_801E0C40__func_801CD71C
-#define func_801CD5C8_Struct func_801CD5C8_Struct__func_801CD71C
-typedef struct func_801CD5C8_Struct {
+#define gDemoLightSpin gDemoLightSpin__demoLightSpinReset
+#define demoLightSpinSet_Struct demoLightSpinSet_Struct__demoLightSpinReset
+typedef struct demoLightSpinSet_Struct {
     s32 f[3];
     s8 b0;
     u8 pad0[3];
@@ -513,39 +513,39 @@ typedef struct func_801CD5C8_Struct {
     s8 b2;
     u8 pad2[3];
     s32 v2;
-} func_801CD5C8_Struct;
+} demoLightSpinSet_Struct;
 
 
-func_801CD5C8_Struct D_801E0C40[5];
+demoLightSpinSet_Struct gDemoLightSpin[5];
 
-void func_801CD71C(void) {
+void demoLightSpinReset(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        D_801E0C40[i].f[0] = 0;
-        D_801E0C40[i].f[1] = 0;
-        D_801E0C40[i].f[2] = 0;
-        D_801E0C40[i].b0 = 0;
-        D_801E0C40[i].v0 = 0;
-        D_801E0C40[i].b1 = 0;
-        D_801E0C40[i].v1 = 0;
-        D_801E0C40[i].b2 = 0;
-        D_801E0C40[i].v2 = 0;
+        gDemoLightSpin[i].f[0] = 0;
+        gDemoLightSpin[i].f[1] = 0;
+        gDemoLightSpin[i].f[2] = 0;
+        gDemoLightSpin[i].b0 = 0;
+        gDemoLightSpin[i].v0 = 0;
+        gDemoLightSpin[i].b1 = 0;
+        gDemoLightSpin[i].v1 = 0;
+        gDemoLightSpin[i].b2 = 0;
+        gDemoLightSpin[i].v2 = 0;
     }
 }
-#undef D_801E0C40
-#undef func_801CD5C8_Struct
+#undef gDemoLightSpin
+#undef demoLightSpinSet_Struct
 
 #undef D_801E0CF8
-/* hh-bss-storage after func_801CD71C begin (tools/hh/bss_splits.json) */
+/* hh-bss-storage after demoLightSpinReset begin (tools/hh/bss_splits.json) */
 u8 D_801E0CF8[0x18];
-/* hh-bss-storage after func_801CD71C end */
+/* hh-bss-storage after demoLightSpinReset end */
 
 
-#undef func_801CD804
-#define func_801CD8D0 func_801CD8D0_ren
+#undef demoLightSpinStep
+#define demoLightsBuildDL demoLightsBuildDL_ren
 
-typedef struct func_801CD804_Struct {
+typedef struct demoLightSpinStep_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -558,14 +558,14 @@ typedef struct func_801CD804_Struct {
     s8 unk1C;
     u8 pad1D[6];
     s8 unk23;
-} func_801CD804_Struct;
+} demoLightSpinStep_Struct;
 
-s32 func_801CD804(void) {
-    func_801CD804_Struct *p;
+s32 demoLightSpinStep(void) {
+    demoLightSpinStep_Struct *p;
     s32 i;
     s32 changed;
 
-    p = (func_801CD804_Struct *)D_801E0C40;
+    p = (demoLightSpinStep_Struct *)gDemoLightSpin;
     i = 0;
     do {
         changed = 0;
@@ -582,52 +582,52 @@ s32 func_801CD804(void) {
             p->unk1C = (s8)(p->unk1C + p->unk23);
         }
         if (changed != 0) {
-            func_801CCEC8(i, p->unkC, p->unk14, p->unk1C);
+            demoLightSetDir(i, p->unkC, p->unk14, p->unk1C);
         }
         i++;
         p++;
     } while (i != 5);
     return 1;
 }
-#undef func_801CD8D0
-#define func_801CD804 func_801CD804__decl
+#undef demoLightsBuildDL
+#define demoLightSpinStep demoLightSpinStep__decl
 
-#undef func_801CD8D0
-#define D_801DAB80 D_801DAB80__func_801CD8D0
-#define D_801DAB84 D_801DAB84__func_801CD8D0
-#define D_801DD3B0 D_801DD3B0__func_801CD8D0
-#define func_801CD8D0_StructGfx func_801CD8D0_StructGfx__func_801CD8D0
+#undef demoLightsBuildDL
+#define D_801DAB80 D_801DAB80__demoLightsBuildDL
+#define D_801DAB84 D_801DAB84__demoLightsBuildDL
+#define D_801DD3B0 D_801DD3B0__demoLightsBuildDL
+#define demoLightsBuildDL_StructGfx demoLightsBuildDL_StructGfx__demoLightsBuildDL
 
-typedef struct func_801CD8D0_StructGfx {
+typedef struct demoLightsBuildDL_StructGfx {
     u32 w0;
     u32 w1;
-} func_801CD8D0_StructGfx;
+} demoLightsBuildDL_StructGfx;
 
-extern func_801CD8D0_StructGfx *D_801DAB80;
-extern func_801CD8D0_StructGfx *D_801DAB84;
-extern func_801CD8D0_StructGfx D_801DD3B0[];
+extern demoLightsBuildDL_StructGfx *D_801DAB80;
+extern demoLightsBuildDL_StructGfx *D_801DAB84;
+extern demoLightsBuildDL_StructGfx D_801DD3B0[];
 
 #define SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define LIGHT(pkt, l, n)                                                      \
     {                                                                         \
-        func_801CD8D0_StructGfx *_g = (func_801CD8D0_StructGfx *)(pkt);       \
+        demoLightsBuildDL_StructGfx *_g = (demoLightsBuildDL_StructGfx *)(pkt);       \
         _g->w0 = SHIFTL(0xDC, 24, 8) | SHIFTL((16 - 1) / 8, 19, 5) |          \
                  SHIFTL(((n) * 24 + 24) / 8, 8, 8) | SHIFTL(10, 0, 8);         \
         _g->w1 = (unsigned int)(l);                                           \
     }
 
-s32 func_801CD8D0(void) {
+s32 demoLightsBuildDL(void) {
     s32 i;
     s32 count;
 
-    *D_801DAB80 = D_801DD3B0[D_801DAB20];
-    count = (D_801DAB20 == 0) ? 1 : D_801DAB20;
+    *D_801DAB80 = D_801DD3B0[gDemoLightCount];
+    count = (gDemoLightCount == 0) ? 1 : gDemoLightCount;
     for (i = 0; i < count; i++) {
         LIGHT(&D_801DAB84[i], (u8 *)&D_801E0BC0 + i * 16 + 8, i + 1);
     }
     LIGHT(&D_801DAB84[i++], &D_801E0BC0, count + 1);
     {
-        func_801CD8D0_StructGfx *_g = &D_801DAB84[i];
+        demoLightsBuildDL_StructGfx *_g = &D_801DAB84[i];
         _g->w0 = 0xDF000000;
         _g->w1 = 0;
     }
@@ -638,21 +638,21 @@ s32 func_801CD8D0(void) {
 #undef D_801DAB80
 #undef D_801DAB84
 #undef D_801DD3B0
-#undef func_801CD8D0_StructGfx
-#define func_801CD8D0 func_801CD8D0__decl
+#undef demoLightsBuildDL_StructGfx
+#define demoLightsBuildDL demoLightsBuildDL__decl
 
 
-void func_801CDB88(s32 arg0, s32 arg1) {
+void obj037Cmd5Nop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define obj037Main obj037Main__func_801CDB94
+#define obj037Main obj037Main__obj037Cmd6Restart
 extern void obj037Main();
 
-void func_801CDB94(s32 arg0, s32 arg1) {
+void obj037Cmd6Restart(s32 arg0, s32 arg1) {
     s32 temp = D_801DABB8;
 
     gobjSetMidProc(temp, (void *) obj037Main);
@@ -660,7 +660,7 @@ void func_801CDB94(s32 arg0, s32 arg1) {
 #undef obj037Main
 
 
-void func_801CDBC8(s32 arg0, s32 arg1) {
+void obj037Cmd7Nop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -668,7 +668,7 @@ void func_801CDBC8(s32 arg0, s32 arg1) {
 }
 
 
-f32 func_801CDBD4(f32 arg0, f32 arg1, f32 arg2) {
+f32 demoLerpf(f32 arg0, f32 arg1, f32 arg2) {
     return ((arg1 - arg0) * arg2) + arg0;
 }
 

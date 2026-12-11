@@ -1,16 +1,16 @@
 #include "context.h"
 
-extern s32 func_801CCE0C(s32);
-extern void func_801CCE50(u8, u8, u8);
-extern void func_801CCE88(s32, u8, u8, u8);
-extern void func_801CCEC8(s32, s8, s8, s8);
+extern s32 demoLightSetCount(s32);
+extern void demoLightSetAmbient(u8, u8, u8);
+extern void demoLightSetColor(s32, u8, u8, u8);
+extern void demoLightSetDir(s32, s8, s8, s8);
 
 s32 demo05Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
-    func_801CCE0C(2);
-    func_801CCE88(0, 0xE5, 0x98, 0x70);
-    func_801CCEC8(0, 0x22, -0xC, 0x1F);
-    func_801CCE88(1, 0xB2, 0xFF, 0xFD);
-    func_801CCEC8(1, -0x29, 0x3C, -0x10);
-    func_801CCE50(0x35, 0x1D, 0xA);
+    demoLightSetCount(2);
+    demoLightSetColor(0, 0xE5, 0x98, 0x70);
+    demoLightSetDir(0, 0x22, -0xC, 0x1F);
+    demoLightSetColor(1, 0xB2, 0xFF, 0xFD);
+    demoLightSetDir(1, -0x29, 0x3C, -0x10);
+    demoLightSetAmbient(0x35, 0x1D, 0xA);
     return 2;
 }

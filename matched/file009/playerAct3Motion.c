@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-extern void func_801C3BAC(u16);
+extern void playerSetAct(u16);
 struct playerAct6Turn_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
@@ -13,7 +13,7 @@ struct playerAct6Turn_Struct10 {
 extern void gobjSetMidProc(void *, void *);
 extern void playerActDispatch();
 extern s32 func_80011140(s32, s32, struct playerAct6Turn_Struct10, s32);
-extern s32 func_801C3B48(s32);
+extern s32 playerSetReport(s32);
 extern struct playerAct6Turn_Struct10 D_801E0B10;
 struct func_801C2F0C_StructBBBF0 {
     u8 pad0[0x1B4];
@@ -38,8 +38,8 @@ void playerAct3Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     }
     if (func_80011140(arg1, sp24, D_801E0B10,
             ((struct playerAct3Motion_StructBBBF0 *)&D_801BBBF0)->unk1C4) != 0) {
-        func_801C3BAC(0);
-        func_801C3B48(4);
+        playerSetAct(0);
+        playerSetReport(4);
         gobjSetMidProc(arg0, playerActDispatch);
     }
 }

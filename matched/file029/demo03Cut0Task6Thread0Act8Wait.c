@@ -2,7 +2,7 @@
 
 s32 demo03Cut0Task6Thread0Act8Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xC35001) != 0) {
-        func_8038D28C(0x73);
+        demoSoundPlay(0x73);
         return 9;
     }
     return 8;

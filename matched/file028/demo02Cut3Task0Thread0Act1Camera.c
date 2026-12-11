@@ -14,13 +14,13 @@ extern f32 D_80208A7C;
 extern f32 D_80208A80;
 
 s32 demo02Cut3Task0Thread0Act1Camera(s32 arg0, s32 arg1) {
-    if (func_8038BEF8(0.0f, 4.0f, 201.3f, 27.1f,
+    if (demoCamMove(0.0f, 4.0f, 201.3f, 27.1f,
         (-0.600000024f), 218.699997f, 14.3999996f, 11.3000002f,
         199.5f, 0.0f, (-1.70000005f), 198.199997f,
         (-0.200000003f), 0.0f) != 0) {
         demoCamSetEye(218.699997f, 14.3999996f, 11.3f);
-        func_8038BD88(198.199997f, (-0.200000003f), 0.0f);
-        func_8038BED4();
+        demoCamSetAt(198.199997f, (-0.200000003f), 0.0f);
+        demoCamMoveStart();
         return 2;
     }
     return 1;

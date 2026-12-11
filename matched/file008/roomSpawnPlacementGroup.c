@@ -5,7 +5,7 @@ typedef struct roomSpawnPlacements_Struct {
     u16 unk8;
 } roomSpawnPlacements_Struct;
 extern roomSpawnPlacements_Struct *gRoomTable[];
-extern s32 func_80005204(u16);
+extern s32 resFileAddr(u16);
 extern void (*gOverlayLoadPtr)(void);
 
 
@@ -29,7 +29,7 @@ void roomSpawnPlacementGroup(u16 arg0, u16 arg1) {
         }
         if (temp_v0->unk8 != 0) {
             offset = temp_v0->unk4 & 0xFFFFFF;
-            addr = func_80005204(temp_v0->unk8) + offset;
+            addr = resFileAddr(temp_v0->unk8) + offset;
             roomSpawnPlacementGroupList(addr, arg1, offset);
         }
     }

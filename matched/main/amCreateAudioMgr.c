@@ -9,7 +9,7 @@ extern struct __amDmaNew_Struct dmaState;
 extern u32 D_8009633C;
 extern u8 audDMAMessageQ[];
 void *__amDmaNew(void **arg0);
-extern void func_800268C0(void *a0, void *a1);
+extern void alLink(void *a0, void *a1);
 
 
 /* GGA (CC0) audio manager types (src/audio.c, include/audio.h); libultra's are opaque here */
@@ -87,7 +87,7 @@ void amCreateAudioMgr(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
     dmaBuffs[0].prev = NULL;
     dmaBuffs[0].next = NULL;
     for (i = 0; i < 39 - 1; i++) {
-        func_800268C0(&dmaBuffs[i + 1], &dmaBuffs[i]);
+        alLink(&dmaBuffs[i + 1], &dmaBuffs[i]);
         dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);
     }
     dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);

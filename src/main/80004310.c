@@ -1,26 +1,26 @@
 #include "common.h"
 
 
-typedef struct func_80004310_Struct {
+typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
-} func_80004310_Struct;
+} fileQueueLoadList_Struct;
 
-extern func_80004310_Struct D_800892B0;
+extern fileQueueLoadList_Struct D_800892B0;
 extern s32 D_800894F4[];
 
-#define D_800892B0 D_800892B0__func_80004310
+#define D_800892B0 D_800892B0__fileQueueLoadList
 extern u8 D_800892B0[];
 
 
-typedef struct func_80004310_StructState {
+typedef struct fileQueueLoadList_StructState {
     u8 pad[0x1BD];
     u8 count;
     u8 pad2[0x86];
     s32 values[256];
-} func_80004310_StructState;
+} fileQueueLoadList_StructState;
 
-void func_80004310(s32 arg0) {
+void fileQueueLoadList(s32 arg0) {
     s8 *counter = (s8 *) &D_800892B0[0x1BD];
     D_800894F4[*(u8 *) counter] = arg0;
     *counter = (u8) *counter + 1;
@@ -28,12 +28,12 @@ void func_80004310(s32 arg0) {
 #undef D_800892B0
 
 
-typedef struct func_8000433C_Struct {
+typedef struct fileLoadQueuedLists_Struct {
     u32 unk0;
     s32 unk4;
-} func_8000433C_Struct;
+} fileLoadQueuedLists_Struct;
 
-s32 func_80004484(s32, s32);
+s32 fileLoadAtHeapTop(s32, s32);
 s32 func_800045E8(s32, s32);
 #define fileFillTextures fileFillTextures__decl37
 extern s32 fileFillTextures(u16, s32);
@@ -43,12 +43,12 @@ s32 func_80017014(s32);
 extern s8 D_8008946D;
 
 extern s32 resFindFile();
-extern s32 func_80004664(s32, s32);
-void func_8000433C(void) {
+extern s32 fileLoadAt(s32, s32);
+void fileLoadQueuedLists(void) {
     s32 *var_s6;
     s32 var_s7;
-    func_8000433C_Struct *temp_v0;
-    func_8000433C_Struct *var_s1;
+    fileLoadQueuedLists_Struct *temp_v0;
+    fileLoadQueuedLists_Struct *var_s1;
     s32 temp_s0;
     s32 temp_s2;
     s32 temp_a1;
@@ -56,7 +56,7 @@ void func_8000433C(void) {
 
     var_s6 = D_800894F4;
     for (var_s7 = 0; var_s7 < 8; var_s7 = (var_s7 + 1) & 0xFF) {
-        temp_v0 = (func_8000433C_Struct *) *var_s6;
+        temp_v0 = (fileLoadQueuedLists_Struct *) *var_s6;
         if (temp_v0 != NULL) {
             var_s1 = temp_v0;
 loop_2:
@@ -76,13 +76,13 @@ loop_2:
                     if (temp_a1 != -1) {
                         goto other_case;
                     }
-                    var_v0 = func_80004484(temp_s0, temp_a1);
+                    var_v0 = fileLoadAtHeapTop(temp_s0, temp_a1);
                     goto join;
 zero_case:
                     var_v0 = func_800045E8(temp_s0, temp_a1);
                     goto join;
 other_case:
-                    var_v0 = func_80004664(temp_s0, temp_a1);
+                    var_v0 = fileLoadAt(temp_s0, temp_a1);
 join:
                     fileFillTextures(temp_s2, var_v0);
                     if (!(var_s1->unk0 & 0x40000000)) {
@@ -101,14 +101,14 @@ join:
 
 extern s32 D_801BBC10;
 
-#define fileLoad fileLoad__func_80004484
+#define fileLoad fileLoad__fileLoadAtHeapTop
 #define DPRINT(args) ((void)(args))
 extern s32 fileLoad(s32, s32);
 
 /* stripped debug print: the call stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
 
-s32 func_80004484(s32 file, s32 dst) {
+s32 fileLoadAtHeapTop(s32 file, s32 dst) {
     s32 size;
     s32 addr;
 
@@ -125,12 +125,12 @@ s32 func_80004484(s32 file, s32 dst) {
 
 extern s32 gOverlayLoadPtr;
 
-#define fileLoad fileLoad__func_800044BC
+#define fileLoad fileLoad__fileLoadOverlay
 extern s32 fileLoad(s32, s32);
 
 
 
-s32 func_800044BC(s32 arg0) {
+s32 fileLoadOverlay(s32 arg0) {
     s32 new_end;
     s32 temp_a1;
 
@@ -142,9 +142,9 @@ s32 func_800044BC(s32 arg0) {
 #undef fileLoad
 
 
-s32 func_80004838(s32, s32);
+s32 fileLoadStep(s32, s32);
 
-s32 func_800044FC(s32 arg0) {
+s32 fileLoadAtHeapTopStep(s32 arg0) {
     s32 temp_v0;
     s32 var_a1;
 
@@ -154,59 +154,59 @@ s32 func_800044FC(s32 arg0) {
         *(s32 *)((u8 *)&D_800892B0 + 0x42A8) = temp_v0;
         var_a1 = temp_v0;
     }
-    if (func_80004838(arg0, var_a1) == 0) {
+    if (fileLoadStep(arg0, var_a1) == 0) {
         return 0;
     }
     return *(s32 *)((u8 *)&D_800892B0 + 0x42A8);
 }
 
-#define gFileRamRangeTable gFileRamRangeTable__func_80004560
-#define D_800892B0 D_800892B0__func_80004560
-#define D_8008D558 D_8008D558__func_80004560
-#define func_80004310_Struct func_80004310_Struct__func_80004560
-#define func_8001752C func_8001752C__func_80004560
-#define heapMalloc heapMalloc__func_80004560
+#define gFileRamRangeTable gFileRamRangeTable__fileLoadAllocStep
+#define D_800892B0 D_800892B0__fileLoadAllocStep
+#define D_8008D558 D_8008D558__fileLoadAllocStep
+#define fileQueueLoadList_Struct fileQueueLoadList_Struct__fileLoadAllocStep
+#define resRefRegister resRefRegister__fileLoadAllocStep
+#define heapMalloc heapMalloc__fileLoadAllocStep
 extern s32 gFileRamRangeTable[];
-typedef struct func_80004310_Struct {
+typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
-} func_80004310_Struct;
-extern func_80004310_Struct D_800892B0;
+} fileQueueLoadList_Struct;
+extern fileQueueLoadList_Struct D_800892B0;
 extern s32 heapMalloc();
 
 
-typedef struct func_80004560_StructEntry {
+typedef struct fileLoadAllocStep_StructEntry {
     s32 start;
     s32 end;
-} func_80004560_StructEntry;
+} fileLoadAllocStep_StructEntry;
 
-typedef struct func_80004560_StructState {
+typedef struct fileLoadAllocStep_StructState {
     u8 pad[0x42A8];
     s32 data;
-} func_80004560_StructState;
+} fileLoadAllocStep_StructState;
 
 extern s32 D_8008D558;
-extern s32 func_8001752C(u16, s32);
+extern s32 resRefRegister(u16, s32);
 
-s32 func_80004560(s32 arg0) {
-    func_80004560_StructEntry *entry;
+s32 fileLoadAllocStep(s32 arg0) {
+    fileLoadAllocStep_StructEntry *entry;
 
     if (D_8008D558 == 0) {
-        entry = (func_80004560_StructEntry *) ((s32) &gFileRamRangeTable[arg0 * 2] - 8);
-        ((func_80004560_StructState *) &D_800892B0)->data =
+        entry = (fileLoadAllocStep_StructEntry *) ((s32) &gFileRamRangeTable[arg0 * 2] - 8);
+        ((fileLoadAllocStep_StructState *) &D_800892B0)->data =
             heapMalloc(entry->end - entry->start);
-        func_8001752C(arg0, ((func_80004560_StructState *) &D_800892B0)->data);
+        resRefRegister(arg0, ((fileLoadAllocStep_StructState *) &D_800892B0)->data);
     }
-    if (func_80004838(arg0, ((func_80004560_StructState *) &D_800892B0)->data) == 0) {
+    if (fileLoadStep(arg0, ((fileLoadAllocStep_StructState *) &D_800892B0)->data) == 0) {
         return 0;
     }
-    return ((func_80004560_StructState *) &D_800892B0)->data;
+    return ((fileLoadAllocStep_StructState *) &D_800892B0)->data;
 }
 #undef gFileRamRangeTable
 #undef D_800892B0
 #undef D_8008D558
-#undef func_80004310_Struct
-#undef func_8001752C
+#undef fileQueueLoadList_Struct
+#undef resRefRegister
 #undef heapMalloc
 
 extern s32 gFileRamRangeTable[];
@@ -229,7 +229,7 @@ s32 func_800045E8(s32 arg0, s32 arg1) {
 
 
 
-s32 func_80004664(s32 arg0, s32 arg1) {
+s32 fileLoadAt(s32 arg0, s32 arg1) {
     func_80016EAC((u16) arg0);
     fileLoad(arg0, arg1);
     return arg1;
@@ -299,17 +299,17 @@ s32 fileLoad(s32 file, s32 arg1) {
 #undef osInvalICache
 #undef osInvalDCache
 
-#define D_80038FE0 D_80038FE0__func_80004838
-#define D_800892B0 D_800892B0__func_80004838
-#define gFileLoaderBusy gFileLoaderBusy__func_80004838
-#define dmaReadRom dmaReadRom__func_80004838
-#define func_80003F44 func_80003F44__func_80004838
-#define func_80004310_Struct func_80004310_Struct__func_80004838
-#define fileFillTexturesStep_StructEntry fileFillTexturesStep_StructEntry__func_80004838
-#define fileFillTexturesStep_StructState fileFillTexturesStep_StructState__func_80004838
-#define osWritebackDCache osWritebackDCache__func_80004838
-#define osInvalICache osInvalICache__func_80004838
-#define osInvalDCache osInvalDCache__func_80004838
+#define D_80038FE0 D_80038FE0__fileLoadStep
+#define D_800892B0 D_800892B0__fileLoadStep
+#define gFileLoaderBusy gFileLoaderBusy__fileLoadStep
+#define dmaReadRom dmaReadRom__fileLoadStep
+#define romDecodeStep romDecodeStep__fileLoadStep
+#define fileQueueLoadList_Struct fileQueueLoadList_Struct__fileLoadStep
+#define fileFillTexturesStep_StructEntry fileFillTexturesStep_StructEntry__fileLoadStep
+#define fileFillTexturesStep_StructState fileFillTexturesStep_StructState__fileLoadStep
+#define osWritebackDCache osWritebackDCache__fileLoadStep
+#define osInvalICache osInvalICache__fileLoadStep
+#define osInvalDCache osInvalDCache__fileLoadStep
 #define DPRINT(args) ((void)(args))
 typedef struct fileFillTexturesStep_StructEntry {
     s32 command;
@@ -327,11 +327,11 @@ typedef struct fileFillTexturesStep_StructState {
     fileFillTexturesStep_StructEntry *current;
 } fileFillTexturesStep_StructState;
 #define ST ((fileFillTexturesStep_StructState *)&D_800892B0)
-typedef struct func_80004310_Struct {
+typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
-} func_80004310_Struct;
-extern func_80004310_Struct D_800892B0;
+} fileQueueLoadList_Struct;
+extern fileQueueLoadList_Struct D_800892B0;
 extern s8 gFileLoaderBusy;
 extern void dmaReadRom(s32, s32, s32);
 extern void osWritebackDCache(u8 *, s32);
@@ -339,14 +339,14 @@ extern void osInvalICache(u8 *, s32);
 extern void osInvalDCache(u8 *, s32);
 
 
-typedef struct func_80004838_StructRomTable {
+typedef struct fileLoadStep_StructRomTable {
     u8 header[0x10];
     s32 offsets[625];
-} func_80004838_StructRomTable;
-extern func_80004838_StructRomTable D_80038FE0;
-extern u8 *func_80003F44(u32 rom, u8 *dst, s32 size);
+} fileLoadStep_StructRomTable;
+extern fileLoadStep_StructRomTable D_80038FE0;
+extern u8 *romDecodeStep(u32 rom, u8 *dst, s32 size);
 
-typedef struct func_80004838_StructState {
+typedef struct fileLoadStep_StructState {
     u8 pad[0x42AD];
     u8 active;
     u8 pad2[2];
@@ -358,16 +358,16 @@ typedef struct func_80004838_StructState {
     u32 limit;
     u8 pad4[0x28];
     u32 total;
-} func_80004838_StructState;
+} fileLoadStep_StructState;
 
 /* stripped debug print: the flag test stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
-#define ST ((func_80004838_StructState *)&D_800892B0)
+#define ST ((fileLoadStep_StructState *)&D_800892B0)
 /* context.h types these as s32 / s8; the code uses them as a pointer and an unsigned byte flag */
 #define RAM ((u8 *)arg1)
 #define BUSY (*(u8 *)&gFileLoaderBusy)
 
-s32 func_80004838(s32 file, s32 arg1) {
+s32 fileLoadStep(s32 file, s32 arg1) {
     u32 rom;
     u32 size;
     u8 i;
@@ -395,7 +395,7 @@ s32 func_80004838(s32 file, s32 arg1) {
     }
     if (size != 0) {
         if (D_80038FE0.offsets[(u32)file - 1] & 0x80000000) {
-            p = func_80003F44(rom, RAM, (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom);
+            p = romDecodeStep(rom, RAM, (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom);
             osWritebackDCache(RAM, p - RAM);
             osInvalICache(RAM, p - RAM);
             osInvalDCache(RAM, p - RAM);
@@ -440,8 +440,8 @@ s32 func_80004838(s32 file, s32 arg1) {
 #undef D_800892B0
 #undef gFileLoaderBusy
 #undef dmaReadRom
-#undef func_80003F44
-#undef func_80004310_Struct
+#undef romDecodeStep
+#undef fileQueueLoadList_Struct
 #undef fileFillTexturesStep_StructEntry
 #undef fileFillTexturesStep_StructState
 #undef osWritebackDCache
@@ -508,19 +508,19 @@ s32 fileFillTextures(u16 arg0, s32 arg1) {
 #define gFileSegmentRanges gFileSegmentRanges__fileFillTexturesStep
 #define gFileTextureLists gFileTextureLists__fileFillTexturesStep
 #define D_800892B0 D_800892B0__fileFillTexturesStep
-#define func_80004310_Struct func_80004310_Struct__fileFillTexturesStep
+#define fileQueueLoadList_Struct fileQueueLoadList_Struct__fileFillTexturesStep
 #define resDecodeSubFile resDecodeSubFile__fileFillTexturesStep
-#define func_80004EE8 func_80004EE8__fileFillTexturesStep
+#define fileLoadOrSubFile fileLoadOrSubFile__fileFillTexturesStep
 #define ZQ(p,l) p##_##l
 #define ZP(p,l) ZQ(p,l)
 extern u16 gFileSegmentRanges[];
-typedef struct func_80004310_Struct {
+typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
-} func_80004310_Struct;
-extern func_80004310_Struct D_800892B0;
+} fileQueueLoadList_Struct;
+extern fileQueueLoadList_Struct D_800892B0;
 u8 resDecodeSubFile(s32 arg0, u8 *arg1);
-extern u8 *func_80004EE8(s32, u8 *);
+extern u8 *fileLoadOrSubFile(s32, u8 *);
 
 
 typedef struct fileFillTexturesStep_StructEntry {
@@ -606,14 +606,14 @@ s32 fileFillTexturesStep(u16 arg0, s32 arg1) {
 #undef gFileSegmentRanges
 #undef gFileTextureLists
 #undef D_800892B0
-#undef func_80004310_Struct
+#undef fileQueueLoadList_Struct
 #undef resDecodeSubFile
-#undef func_80004EE8
+#undef fileLoadOrSubFile
 
 typedef struct resDecodeSubFile_Struct { u8 pad[0xC]; s32 unkC; u8 pad2[0x1C]; } resDecodeSubFile_Struct;
 extern s32 mainIsHiRes();
-#define func_80004EE8 func_80004EE8__decl166
-extern u8 *func_80004EE8(s32, u8 *);
+#define fileLoadOrSubFile fileLoadOrSubFile__decl166
+extern u8 *fileLoadOrSubFile(s32, u8 *);
 extern u32 fileRomSize(s32, s32);
 extern void *picOpen(u8 *, void *);
 extern void *picDecode(s32, s32, void *);
@@ -626,13 +626,13 @@ extern s16 D_80089354;
 extern u8 D_8038F800[];
 extern u8 D_80400000[];
 
-#undef func_80004EE8
+#undef fileLoadOrSubFile
 #define resDecodeSubFile_Struct resDecodeSubFile_Struct__resDecodeSubFile
-#define func_80004EE8 func_80004EE8__resDecodeSubFile
+#define fileLoadOrSubFile fileLoadOrSubFile__resDecodeSubFile
 #define fileRomSize fileRomSize__resDecodeSubFile
 #define picOpen picOpen__resDecodeSubFile
 #define picDecode picDecode__resDecodeSubFile
-s32 func_80004EE8(u32 arg0, s32 arg1);
+s32 fileLoadOrSubFile(u32 arg0, s32 arg1);
 extern s32 fileRomSize(u32, s32 *);
 
 
@@ -667,7 +667,7 @@ u8 resDecodeSubFile(s32 arg0, u8 *arg1) {
         sp32 = D_80089354;
         D_80089354 = 1;
     }
-    e = (u8 *)func_80004EE8(arg0, (s32)s0);
+    e = (u8 *)fileLoadOrSubFile(arg0, (s32)s0);
     if (s0[0] == 0x50 && s0[1] == 0x49 && s0[2] == 0x43) {
         picOpen(s0, &sp34);
         picDecode(s0, arg1, &sp34);
@@ -694,23 +694,23 @@ u8 resDecodeSubFile(s32 arg0, u8 *arg1) {
     return sp67;
 }
 #undef resDecodeSubFile_Struct
-#undef func_80004EE8
+#undef fileLoadOrSubFile
 #undef fileRomSize
 #undef picOpen
 #undef picDecode
-#define func_80004EE8 func_80004EE8__decl166
-#undef func_80004EE8
+#define fileLoadOrSubFile fileLoadOrSubFile__decl166
+#undef fileLoadOrSubFile
 
 
 extern void dmaReadRom(s32, s32, s32);
 extern s8 gFileLoaderBusy;
 
-#define fileRomSize fileRomSize__func_80004EE8
+#define fileRomSize fileRomSize__fileLoadOrSubFile
 #define DPRINT(args) ((void)(args))
 #define DPRINT(args) ((void)(args))
 extern s32 fileRomSize(u32, s32 *);
 
-u8 *func_80004EE8(s32 arg0, u8 *arg1)
+u8 *fileLoadOrSubFile(s32 arg0, u8 *arg1)
 {
   s32 sp2C;
   u8 i;
@@ -858,16 +858,16 @@ u8 fileGroup(u32 arg0) {
 }
 
 
-extern s32 func_8001703C(s32);
+extern s32 resGetAddr(s32);
 extern s32 resFindFile(s32);
 
-s32 func_80005204(s32 arg0) {
-    return func_8001703C(resFindFile(arg0 & 0xFFFF));
+s32 resFileAddr(s32 arg0) {
+    return resGetAddr(resFindFile(arg0 & 0xFFFF));
 }
 
 
 
 s32 resSegToAddr(s32 arg0, s32 arg1) {
-    return func_8001703C(resFindFile(arg0 & 0xFFFF)) + (arg1 & 0xFFFFFF);
+    return resGetAddr(resFindFile(arg0 & 0xFFFF)) + (arg1 & 0xFFFFFF);
 }
 

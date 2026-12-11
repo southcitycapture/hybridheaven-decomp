@@ -9,8 +9,8 @@ extern struct func_8022B4A4_StructEntry D_801BC3D8;
 
 
 
-s32 func_80376300();
-void func_80376BE4(void *);
+s32 battleOpponentYawNearLine();
+void battleSetCommandFromTech(void *);
 
 void func_80229404(BattleFighter *arg0) {
     BattleFighter *other;
@@ -21,15 +21,15 @@ void func_80229404(BattleFighter *arg0) {
         other = (BattleFighter *) &D_801BC03C;
     }
     if (((other->unk30 << 0xB) >> 0x1E) == 1) {
-        if (func_80376300() != 0) {
+        if (battleOpponentYawNearLine() != 0) {
             arg0->tech = arg0->enemyData[0x81];
         } else {
             arg0->tech = arg0->enemyData[0x7F];
         }
-    } else if (func_80376300() != 0) {
+    } else if (battleOpponentYawNearLine() != 0) {
         arg0->tech = arg0->enemyData[0x80];
     } else {
         arg0->tech = arg0->enemyData[0x82];
     }
-    func_80376BE4(arg0);
+    battleSetCommandFromTech(arg0);
 }
