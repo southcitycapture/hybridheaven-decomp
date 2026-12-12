@@ -30,7 +30,7 @@ extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void kindGetSegAddr(s32, void *, s32, s32);
 extern struct obj065Init_Copy gSdataModelDobjDesc;
-extern u8 D_80248318[];
+extern u8 gObj065InitGfx[];
 extern void obj065Main();
 
 void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
@@ -42,7 +42,7 @@ void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0x238, 3);
     kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0x238, 4);
-    (*arg1)->unk30->unk30 = (s32) D_80248318 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gObj065InitGfx | 0x40000000;
     (*arg1)->unk30->unk24 |= 0x4000;
     (*arg1)->unk30->unk4C = 0;
     (*arg1)->unk30->unk4D = 0;

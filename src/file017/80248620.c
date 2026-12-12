@@ -10,7 +10,7 @@ extern s32 evtFlagTest(u16);
 extern s32 func_801C3044();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void *a05DemoCreateChild(f32, f32, f32, u16, u16, u16, u16, u16);
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern const u8 D_8025CAF0[];
 #define a05S08DemoPlayerAct4 a05S08DemoPlayerAct4__decl
 extern u8 a05S08DemoPlayerAct4[];
@@ -123,7 +123,7 @@ void obj092Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         arg0->unk98 = 462.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;
-        (*arg1)->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlLitFog | 0x40000000;
         ((obj092Init_StructA *)(*arg1)->unk30)->unk4 = (f32)((f64)mathCosTbl13(arg0->unk9C) * 46.0 + (f64)arg0->unk90);
         ((obj092Init_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
         ((obj092Init_StructA *)(*arg1)->unk30)->unkC = (f32)((f64)arg0->unk98 - (f64)mathSinTbl13(arg0->unk9C) * 46.0);
@@ -192,7 +192,7 @@ void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         arg0->unk9C = 0x1000;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;
-        (*arg1)->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        (*arg1)->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         ((obj092Init_StructA *)(*arg1)->unk30)->unk4 = mathCosTbl13(arg0->unk9C) * 46.0 + arg0->unk90;
         ((obj092Init_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
         ((obj092Init_StructA *)(*arg1)->unk30)->unkC = arg0->unk98 - mathSinTbl13(arg0->unk9C) * 46.0;

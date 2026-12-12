@@ -3,8 +3,8 @@
 #define demo07Actor34WaitBuilt demo07Actor34WaitBuilt__demo07Actor34Init
 
 extern s32 D_801DB710;
-extern s32 D_801DB730;
-extern s32 D_801DB734;
+extern s32 gDemo07Actor34MotionSetReq;
+extern s32 gDemo07Actor34MotionBlendReq;
 extern s32 D_801DB754;
 extern s32 D_801DB718;
 extern void demo07Actor34WaitBuilt();
@@ -12,8 +12,8 @@ extern void demo07Actor34WaitBuilt();
 extern void *modelCreate(void *, u16, u8, u8, s32);
 void demo07Actor34Init(s32 arg0, s32 arg1) {
     D_801DB710 = arg0;
-    D_801DB730 = 0;
-    D_801DB734 = 0;
+    gDemo07Actor34MotionSetReq = 0;
+    gDemo07Actor34MotionBlendReq = 0;
     D_801DB754 = 1;
     D_801DB718 = 0;
     modelCreate(arg0, 0x34, 0, 4, demo07Actor34WaitBuilt);
@@ -177,17 +177,17 @@ void demo07Actor34Main(void *arg0, void *arg1) {
         gobjSetMidProc(arg0, (void (*)(void))D_801D5658);
         return;
     }
-    if (D_801DB730 != 0) {
+    if (gDemo07Actor34MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetNodesMotion(gProcDobjs, *(struct demo07Actor34Main_S12 *)D_801DB730, 0x1BFFFF);
+        humanoidSetNodesMotion(gProcDobjs, *(struct demo07Actor34Main_S12 *)gDemo07Actor34MotionSetReq, 0x1BFFFF);
         p = ((struct demo07Actor34Main_Obj *)arg0)->unk5C;
         ((u8 *)p)[0x76] = 1;
-        D_801DB730 = 0;
+        gDemo07Actor34MotionSetReq = 0;
     }
-    p = (struct demo07Actor34Main_S12F *)D_801DB734;
+    p = (struct demo07Actor34Main_S12F *)gDemo07Actor34MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, *(struct demo07Actor34Main_S12 *)p, (u32)((struct demo07Actor34Main_S12F *)p)->c) != 0) {
-            D_801DB734 = 0;
+            gDemo07Actor34MotionBlendReq = 0;
         }
     } else {
         if (motionPlay((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C) != 0) {
@@ -227,16 +227,16 @@ void demo07Actor34SetPropVisible(s32 arg0) {
 
 
 s32 demo07Actor34IsBlending(void) {
-    return D_801DB734 != 0;
+    return gDemo07Actor34MotionBlendReq != 0;
 }
 
 
 
 s32 demo07Actor34IsMotionEnded(void) {
-    if (D_801DB734 != 0) {
+    if (gDemo07Actor34MotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DB730 != 0) {
+    if (gDemo07Actor34MotionSetReq != 0) {
         return 0;
     }
     return D_801DB754;

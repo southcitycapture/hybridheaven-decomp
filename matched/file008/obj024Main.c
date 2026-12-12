@@ -20,7 +20,7 @@ struct obj024Main_StructAnimData { u8 pad[12]; s32 unkC; };
 typedef struct obj024Main_StructAnim { u16 *unk0; struct obj024Main_StructAnimData *unk4; } obj024Main_StructAnim;
 extern u8 gSdataModelDobjDesc[];
 extern u8 D_3000210[];
-extern u8 D_8017AE98[];
+extern u8 gModelSetupDlTexEdge[];
 extern obj024Main_StructAnim *gKindTable[];
 extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -64,7 +64,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk20 = f;
         (*arg1)->unk30->unk1C = f;
         (*arg1)->unk30->unk18 = f;
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         objSetDobjFromPlacement(arg0, 0);
         (*arg1)->unk22 = 0;
         gobjSetMidProc(arg0, obj024TriggerMain);

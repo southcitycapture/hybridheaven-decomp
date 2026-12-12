@@ -11,7 +11,7 @@ typedef struct demo16Cut0Task3Thread0Act3_Struct2 {
 typedef struct demo16Cut0Task3Thread0Act3_Struct1 {
     demo16Cut0Task3Thread0Act3_Struct2 *unk0;
 } demo16Cut0Task3Thread0Act3_Struct1;
-extern demo16Cut0Task3Thread0Act3_Struct1 *D_8038D8D0;
+extern demo16Cut0Task3Thread0Act3_Struct1 *gDemoMeshDobjs;
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32 a0, s32 a1, f32 a2);
 extern void demoTimerStop(s32 a0, s32 a1);
@@ -36,6 +36,6 @@ s32 demo16Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
         return 3;
     }
     temp_ret = demoTimerGetMicros(3, 1);
-    ((demo16Cut0Task3Thread1Act2_Struct0 *) D_8038D8D0)->unk4->unk30->unk8 = (f32) ((f32) (func_80034C24(temp_ret) / 1000000.0) / 2.5f * 13.0f + -32.0f);
+    ((demo16Cut0Task3Thread1Act2_Struct0 *) gDemoMeshDobjs)->unk4->unk30->unk8 = (f32) ((f32) (func_80034C24(temp_ret) / 1000000.0) / 2.5f * 13.0f + -32.0f);
     return 2;
 }

@@ -7,7 +7,7 @@ extern void gobjSetMidProc();
 extern void motionResetBlend(s32, void *);
 extern void humanoidSetHandModels(void *, s32, s32);
 extern void battleStrikeClearHitNodes();
-extern s32 D_8038CC14;
+extern s32 gBattleShotHitFxObj;
 extern void battleShotCommandTurn();
 
 typedef struct battleShotCommandInit_StructFighter {
@@ -58,7 +58,7 @@ void battleShotCommandInit(void *arg0, s32 arg1) {
         opponent = (battleShotCommandInit_StructFighter *) D_801BC3D8;
     }
     obj = ((battleShotCommandInit_StructActor *) arg0)->unk5C;
-    D_8038CC14 = 0;
+    gBattleShotHitFxObj = 0;
     self->b16 = 0;
     self->unk2E8 = 0;
     self->unk32C = 0;

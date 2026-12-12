@@ -18,8 +18,8 @@ extern void osInvalICache(u8 *, s32);
 extern void osInvalDCache(u8 *, s32);
 extern s16 D_80089350;
 extern s16 D_80089354;
-extern u8 D_8038F800[];
-extern u8 D_80400000[];
+extern u8 gFrameBuffers[];
+extern u8 gFrameBuffersHiRes[];
 
 u8 resDecodeSubFile(s32 arg0, u8 *arg1) {
     u8 *s0;
@@ -36,9 +36,9 @@ u8 resDecodeSubFile(s32 arg0, u8 *arg1) {
         sp67 = 0;
     } else {
         if (mainIsHiRes() != 0) {
-            s0 = D_80400000 + (D_80089350 << 20);
+            s0 = gFrameBuffersHiRes + (D_80089350 << 20);
         } else {
-            s0 = D_8038F800 + D_80089350 * 0x25800;
+            s0 = gFrameBuffers + D_80089350 * 0x25800;
         }
         sp67 = 1;
         sp32 = D_80089354;

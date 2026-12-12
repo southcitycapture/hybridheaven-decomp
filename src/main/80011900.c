@@ -68,7 +68,7 @@ extern s32 mainIsHiRes(void);
 extern s32 resSegToAddr(u16, s32);
 extern u8 D_80043790[];
 extern u8 D_800437E0[];
-extern dobjScreenRectDraw_Gfx *D_8008D5BC;
+extern dobjScreenRectDraw_Gfx *gDisplayListHead;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -168,7 +168,7 @@ extern dobjScreenRectDraw_Gfx *D_8008D5BC;
 
 #define RGBA(c) (_SHIFTL((c).r, 24, 8) | _SHIFTL((c).g, 16, 8) | _SHIFTL((c).b, 8, 8) | _SHIFTL((c).a, 0, 8))
 
-#define D_8008D5BC D_8008D5BC__dobjScreenRectDraw
+#define gDisplayListHead gDisplayListHead__dobjScreenRectDraw
 #define dobjScreenRectDraw_Arg dobjScreenRectDraw_Arg__dobjScreenRectDraw
 #define dobjScreenRectDraw_Col dobjScreenRectDraw_Col__dobjScreenRectDraw
 #define dobjScreenRectDraw_Gfx dobjScreenRectDraw_Gfx__dobjScreenRectDraw
@@ -177,7 +177,7 @@ typedef struct {
     u32 w0;
     u32 w1;
 } dobjScreenRectDraw_Gfx;
-extern dobjScreenRectDraw_Gfx *D_8008D5BC;
+extern dobjScreenRectDraw_Gfx *gDisplayListHead;
 
 
 typedef struct {
@@ -369,56 +369,56 @@ void dobjScreenRectDraw(dobjScreenRectDraw_Arg *arg0) {
 
     if ((spr.flags & 4) && spr.width != 0 && spr.height != 0) {
         if (spr.flags & 0x2000) {
-            F958_GW(D_8008D5BC++, 0xDE000000, (u32)D_800437E0);
+            F958_GW(gDisplayListHead++, 0xDE000000, (u32)D_800437E0);
         } else {
-            F958_GW(D_8008D5BC++, 0xDE000000, (u32)D_80043790);
+            F958_GW(gDisplayListHead++, 0xDE000000, (u32)D_80043790);
         }
-        F958_GW(D_8008D5BC++, 0xFA000000, F958_RGBA(spr.prim));
-        F958_GW(D_8008D5BC++, 0xFB000000, F958_RGBA(spr.env));
+        F958_GW(gDisplayListHead++, 0xFA000000, F958_RGBA(spr.prim));
+        F958_GW(gDisplayListHead++, 0xFB000000, F958_RGBA(spr.env));
         if (spr.flags & 0x2000) {
             if (!(spr.flags & 2)) {
-                F958_GW(D_8008D5BC++, 0xE200001C, 0x0F0A7008);
+                F958_GW(gDisplayListHead++, 0xE200001C, 0x0F0A7008);
             } else {
-                F958_GW(D_8008D5BC++, 0xE200001C, 0x504240);
+                F958_GW(gDisplayListHead++, 0xE200001C, 0x504240);
             }
-            F958_GW(D_8008D5BC++, 0xFC2527FF, 0x1FFC9238);
+            F958_GW(gDisplayListHead++, 0xFC2527FF, 0x1FFC9238);
         } else if (!(spr.flags & 2)) {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x0F0A7008);
-            F958_GW(D_8008D5BC++, 0xFCFFFFFF, 0xFFFCF279);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x0F0A7008);
+            F958_GW(gDisplayListHead++, 0xFCFFFFFF, 0xFFFCF279);
         } else {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x504240);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x504240);
             if (spr.flags & 0x40) {
-                F958_GW(D_8008D5BC++, 0xFC30B261, 0x5566FF7F);
+                F958_GW(gDisplayListHead++, 0xFC30B261, 0x5566FF7F);
             } else {
-                F958_GW(D_8008D5BC++, 0xFC30B261, 0xFF67FFFF);
+                F958_GW(gDisplayListHead++, 0xFC30B261, 0xFF67FFFF);
             }
         }
         if (spr.flags & 0x2000) {
             if (spr.flags & 0x20) {
-                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 3, 1, 1, spr.width, spr.height);
-                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 3, 1, 1, spr.width, spr.height);
+                F958_LOADMULTITILE(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 3, 1, 1, spr.width, spr.height);
+                F958_LOADMULTITILE(gDisplayListHead++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 3, 1, 1, spr.width, spr.height);
             } else {
-                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 0, 2, 2, spr.width, spr.height);
-                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 0, 2, 2, spr.width, spr.height);
+                F958_LOADMULTITILE(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 0, 2, 2, spr.width, spr.height);
+                F958_LOADMULTITILE(gDisplayListHead++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 0, 2, 2, spr.width, spr.height);
             }
         } else if (spr.flags & 0x10) {
             F958_MASKS(masks, vs, spr.width);
             F958_MASKS(maskt, vt, spr.height);
             if (spr.flags & 0x20) {
-                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 0, 0, masks, maskt);
+                F958_LOADTEXBLOCK(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 0, 0, masks, maskt);
             } else {
-                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 0, 0, masks, maskt);
+                F958_LOADTEXBLOCK(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 0, 0, masks, maskt);
             }
         } else if (spr.flags & 0x20) {
             if (spr.flags & 0x80) {
                 F958_MASKS(masks, vs, spr.width);
                 F958_MASKS(maskt, vt, spr.height);
-                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 1, 1, masks, maskt);
+                F958_LOADTEXBLOCK(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 1, 1, masks, maskt);
             } else {
-                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 2, 2, 0, 0);
+                F958_LOADTEXBLOCK(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 2, 2, 0, 0);
             }
         } else {
-            F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 2, 2, 0, 0);
+            F958_LOADTEXBLOCK(gDisplayListHead++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 2, 2, 0, 0);
         }
         xl = x0 << 2;
         yl = y0 << 2;
@@ -427,31 +427,31 @@ void dobjScreenRectDraw(dobjScreenRectDraw_Arg *arg0) {
         fscale = (u32)scale;
         dsdx = fscale / sx;
         dtdy = fscale / sy;
-        F958_SCISTEXRECT(D_8008D5BC++, xl, yl, xh, yh, 0, (s16)(spr.s << 5), (s16)(spr.t << 5), dsdx, dtdy);
+        F958_SCISTEXRECT(gDisplayListHead++, xl, yl, xh, yh, 0, (s16)(spr.s << 5), (s16)(spr.t << 5), dsdx, dtdy);
     } else if (!(spr.flags & 2)) {
-        F958_GW(D_8008D5BC++, 0xFCFFFFFF, 0xFFFDF6FB);
-        F958_GW(D_8008D5BC++, 0xE200001C, 0x0F0A4000);
-        F958_GW(D_8008D5BC++, 0xFA000000, F958_RGBA(spr.prim));
-        F958_FILLRECT(D_8008D5BC++, x0, y0, x1, y1);
+        F958_GW(gDisplayListHead++, 0xFCFFFFFF, 0xFFFDF6FB);
+        F958_GW(gDisplayListHead++, 0xE200001C, 0x0F0A4000);
+        F958_GW(gDisplayListHead++, 0xFA000000, F958_RGBA(spr.prim));
+        F958_FILLRECT(gDisplayListHead++, x0, y0, x1, y1);
     } else if ((s32)spr.prim.a >= 8) {
-        F958_GW(D_8008D5BC++, 0xFCFFFFFF, 0xFFFDF6FB);
+        F958_GW(gDisplayListHead++, 0xFCFFFFFF, 0xFFFDF6FB);
         if (spr.flags & 0x1000) {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x504340);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x504340);
         } else {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x504240);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x504240);
         }
-        F958_GW(D_8008D5BC++, 0xFA000000, F958_RGBA(spr.prim));
-        F958_FILLRECT(D_8008D5BC++, x0, y0, x1, y1);
+        F958_GW(gDisplayListHead++, 0xFA000000, F958_RGBA(spr.prim));
+        F958_FILLRECT(gDisplayListHead++, x0, y0, x1, y1);
     }
 
     if ((spr.flags & 1) && spr.border > 0) {
         if (spr.flags & 8) {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x504240);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x504240);
         } else {
-            F958_GW(D_8008D5BC++, 0xE200001C, 0x0F0A4000);
+            F958_GW(gDisplayListHead++, 0xE200001C, 0x0F0A4000);
         }
-        F958_GW(D_8008D5BC++, 0xFCFFFFFF, 0xFFFDF6FB);
-        F958_GW(D_8008D5BC++, 0xFA000000, F958_RGBA(spr.bcol));
+        F958_GW(gDisplayListHead++, 0xFCFFFFFF, 0xFFFDF6FB);
+        F958_GW(gDisplayListHead++, 0xFA000000, F958_RGBA(spr.bcol));
         bx0 = x0 + spr.border;
         if (x1 < bx0) {
             bx0 = x1;
@@ -468,12 +468,12 @@ void dobjScreenRectDraw(dobjScreenRectDraw_Arg *arg0) {
         if (by1 < y0) {
             by1 = y0;
         }
-        F958_FILLRECT(D_8008D5BC++, x0, y0, bx0, y1);
-        F958_FILLRECT(D_8008D5BC++, bx1, y0, x1, y1);
-        F958_FILLRECT(D_8008D5BC++, bx0, y0, bx1, by0);
-        F958_FILLRECT(D_8008D5BC++, bx0, by1, bx1, y1);
+        F958_FILLRECT(gDisplayListHead++, x0, y0, bx0, y1);
+        F958_FILLRECT(gDisplayListHead++, bx1, y0, x1, y1);
+        F958_FILLRECT(gDisplayListHead++, bx0, y0, bx1, by0);
+        F958_FILLRECT(gDisplayListHead++, bx0, by1, bx1, y1);
     }
-    F958_PIPESYNC(D_8008D5BC++);
+    F958_PIPESYNC(gDisplayListHead++);
 }
 #undef F958__SHIFTL
 #undef F958_MAX
@@ -496,7 +496,7 @@ void dobjScreenRectDraw(dobjScreenRectDraw_Arg *arg0) {
 #undef F958_SCISTEXRECT
 #undef F958_MASKS
 #undef F958_RGBA
-#undef D_8008D5BC
+#undef gDisplayListHead
 #undef dobjScreenRectDraw_Arg
 #undef dobjScreenRectDraw_Col
 #undef dobjScreenRectDraw_Gfx
@@ -617,12 +617,12 @@ typedef struct {
     s16 y1;
 } dobjTileMapDraw_Clip;
 
-extern dobjTileMapDraw_Clip D_800892B0;
+extern dobjTileMapDraw_Clip gMainWork;
 extern u8 D_80043830[];
 extern u8 D_80043848[];
 extern s32 resFileAddr(u16);
 
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 
 void dobjTileMapDraw(struct dobjTileMapInit_Struct0 *arg0) {
     s32 dsdx;
@@ -710,8 +710,8 @@ void dobjTileMapDraw(struct dobjTileMapInit_Struct0 *arg0) {
         for (col = 0; col < 11; col++) {
             x = xoff + (col << 5);
             y = yoff + (i << 5);
-            if (!(done[i] & bit) && x <= D_800892B0.x1 && x + 32 >= D_800892B0.x0 && y <= D_800892B0.y1 &&
-                y + 32 >= D_800892B0.y0) {
+            if (!(done[i] & bit) && x <= gMainWork.x1 && x + 32 >= gMainWork.x0 && y <= gMainWork.y1 &&
+                y + 32 >= gMainWork.y0) {
                 tile = ((u16 *)map)[i * 11 + col] & 0xF3FF;
                 switch (arg0->unk2C->unk1C & 3) {
                     case 1:

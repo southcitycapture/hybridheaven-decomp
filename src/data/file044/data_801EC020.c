@@ -3,7 +3,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 D_80164EF0[];
 extern void demo18Cut0Task0Thread0Act0CameraWait();
 extern void demo18Cut0Task0Thread0Act10Camera();
 extern void demo18Cut0Task0Thread0Act11();
@@ -620,6 +619,7 @@ extern void demo18Cut0Task7Thread0Act74Hold();
 extern void demo18Cut0Task7Thread0Act8Talk();
 extern void demo18Cut0Task7Thread0Act9Talk();
 extern u8 entrypoint[];
+extern u8 gModelDobjArgs[];
 extern u32 D_801EC8FC[];
 extern u32 D_801EC9CC[];
 extern u32 D_801EC9DC[];
@@ -728,7 +728,7 @@ u32 D_801EC020[0x3B] = {
     0x00000000, 0xF000FD00, 0xFFFFFFFF,
 };
 
-u32 D_801EC10C[0x41] = {
+u32 gDemo18Cut0Task7Thread0Act8Text[0x41] = {
     0x00001503, 0x00101403, 0x00000000, 0xF000FC00,
     0x00000000, 0xA3C9A1A1, 0xA3E3A3E1, 0xA3EEA3EE,
     0xA3EFA3F4, 0xA1A1A3F5, 0xA3EEA3E4, 0xA3E5A3F2,
@@ -796,7 +796,7 @@ u32 D_801EC42C[0x1D] = {
     0xFFFFFFFF,
 };
 
-u32 D_801EC4A0[0x28] = {
+u32 gDemo18Cut0Task7Thread0Act32Text[0x28] = {
     0x00001503, 0x00101403, 0x00000000, 0xF000FC00,
     0x00000000, 0xA3CAA3EF, 0xA3E8A3EE, 0xA3EEA3F9,
     0xA1A1A3D3, 0xA3ECA3E1, 0xA3F4A3E5, 0xA3F2A1A5,
@@ -809,7 +809,7 @@ u32 D_801EC4A0[0x28] = {
     0xA1AAFA00, 0x00000000, 0xF000FD00, 0xFFFFFFFF,
 };
 
-u32 D_801EC540[0x3A] = {
+u32 gDemo18Cut0Task7Thread0Act44Text[0x3A] = {
     0x00001503, 0x00101403, 0x00000000, 0xF000FC00,
     0x00000000, 0xA3C8A3EF, 0xA3F7A1A1, 0xA3E4A3EF,
     0xA1A1A3F9, 0xA3EFA3F5, 0xA1A1A3EC, 0xA3E9A3EB,
@@ -827,7 +827,7 @@ u32 D_801EC540[0x3A] = {
     0xF000FD00, 0xFFFFFFFF,
 };
 
-u32 D_801EC628[0x23] = {
+u32 gDemo18Cut0Task7Thread0Act54Text[0x23] = {
     0x00000000, 0xF000FC00, 0x00000000, 0xA3C1A3F2,
     0xA3E5A1A1, 0xA3F9A3EF, 0xA3F5A1A1, 0xA3E1A3EC,
     0xA3ECA1A1, 0xA3F2A3E9, 0xA3E7A3E8, 0xA3F4A1A9,
@@ -944,13 +944,13 @@ u32 D_801ECAD0[0x2] = {
 };
 
 u32 D_801ECAD8[0x8] = {
-    0x00000321, 0x80000C00, 0x1000000C, (u32)D_80164EF0,
-    0x00000322, (u32)entrypoint, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000C00, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000322, (u32)entrypoint, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801ECAF8[0x8] = {
-    0x00000322, 0x80000500, 0x1000000C, (u32)D_80164EF0,
-    0x00000322, 0x80000A00, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, 0x80000500, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000322, 0x80000A00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801ECB18[0xE] = {

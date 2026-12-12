@@ -1,5 +1,5 @@
 #include "context.h"
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 
 typedef struct demo18Cut0Task4Thread0Act24Wait_Leaf {
     u8 pad0[0x4];
@@ -27,10 +27,10 @@ typedef struct demo18Cut0Task4Thread0Act24Wait_Root {
 
 s32 demo18Cut0Task4Thread0Act24Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x50910) != 0) {
-        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)D_801DAB14)->unk8->unk24->unk2C->unk4 = 48.0f;
-        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)D_801DAB14)->unk8->unk24->unk2C->unkC = -48.0f;
-        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1A38;
+        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)gDemoTask4Obj)->unk8->unk24->unk2C->unk4 = 48.0f;
+        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)gDemoTask4Obj)->unk8->unk24->unk2C->unkC = -48.0f;
+        ((demo18Cut0Task4Thread0Act24Wait_Root *)*(u8 **)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1A38;
         return 0x19;
     }
     return 0x18;

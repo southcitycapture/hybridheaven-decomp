@@ -27,8 +27,8 @@ s32 demo22Cut0Task3Thread8Act8(s32 arg0, s32 arg1) {
     }
     ratio = (f32) demoFrameTimerGet(3, 8) / 60.0f;
     temp_v1 = (u32) ((-127.0f * ratio) + 127.0f);
-    ((struct demo22Cut0Task3Thread8Act8_Top *) D_8038D8D0)->unk2C->unk30->unk4B = (s8) temp_v1;
-    ((struct demo22Cut0Task3Thread8Act8_Top *) D_8038D8D0)->unk2C->unk30->unk4F = (s8) temp_v1;
-    demo22Dobj11Kind46CFramePrev(&D_8038D8D0);
+    ((struct demo22Cut0Task3Thread8Act8_Top *) gDemoMeshDobjs)->unk2C->unk30->unk4B = (s8) temp_v1;
+    ((struct demo22Cut0Task3Thread8Act8_Top *) gDemoMeshDobjs)->unk2C->unk30->unk4F = (s8) temp_v1;
+    demo22Dobj11Kind46CFramePrev(&gDemoMeshDobjs);
     return 8;
 }

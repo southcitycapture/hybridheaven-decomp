@@ -866,7 +866,7 @@ extern u16 paramGetP1Word9C(void);
 extern s32 demoGetMode();
 extern void obj056AddRect();
 extern struct obj056Begin_Struct gBattleModeRecord;
-extern u16 D_8017DDA4;
+extern u16 gPlayerBattleStats;
 extern u16 D_801BBC1C;
 extern u8 obj056FadeIn[];
 
@@ -874,8 +874,8 @@ void obj056Begin(struct obj056Begin_Obj *arg0, s32 arg1) {
     u8 sp57;
 
     sp57 = 0;
-    if ((D_8017DDA4 < 0xFFFF) && (demoGetMode() != 2) && ((gBattleModeRecord.unk16 == 0) || ((gBattleModeRecord.unk16 != 0) && (gBattleModeRecord.unk17 != 0))) && (D_801BBC1C != 0xA)) {
-        D_8017DDA4 += 1;
+    if ((gPlayerBattleStats < 0xFFFF) && (demoGetMode() != 2) && ((gBattleModeRecord.unk16 == 0) || ((gBattleModeRecord.unk16 != 0) && (gBattleModeRecord.unk17 != 0))) && (D_801BBC1C != 0xA)) {
+        gPlayerBattleStats += 1;
     }
     paramGetP1Word9C();
     paramGetP1Word9C();

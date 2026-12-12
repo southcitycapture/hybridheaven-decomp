@@ -44,10 +44,10 @@ extern s32 kindGetAddr(s32, s32);
 extern s32 func_801C2FF8(void);
 extern s32 func_801C3044();
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AD28[];
-extern u8 D_8017AF90[];
-extern u8 D_8017B5A8[];
-extern u8 D_802585E8[];
+extern u8 gModelSetupDlOpa[];
+extern u8 gRenderFogOpaDl[];
+extern u8 gRenderSilhouetteXluDl[];
+extern u8 gObj082CamLine214Gfx[];
 extern u8 D_80258688[];
 extern const u8 D_8025C324[];
 extern const u8 D_8025C35C[];
@@ -670,7 +670,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
 
     objSetDobjKindModel(arg0, 0, 0x303, 0);
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1[0]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1[0]->unk30->unk4 = 0.0f;
     arg1[0]->unk30->unk8 = (-2382.0f);
     arg1[0]->unk30->unkC = 0.0f;
@@ -680,7 +680,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[0]->unk30->unk4F = GB(0xF35);
 
     objSetDobjKindModel(arg0, 1, 0x303, 1);
-    arg1[1]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1[1]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1[1]->unk30->unk24 |= 0x400;
     arg1[1]->unk30->unk4 = 0.0f;
     arg1[1]->unk30->unk8 = (-2382.0f);
@@ -691,7 +691,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[1]->unk30->unk4F = GB(0xF35);
 
     objSetDobjKindModel(arg0, 2, 0x303, 3);
-    arg1[2]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1[2]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1[2]->unk30->unk24 |= 0x400;
     arg1[2]->unk30->unk4 = 0.0f;
     arg1[2]->unk30->unk8 = (-2382.0f);
@@ -704,7 +704,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     objSetDobjKindModel(arg0, 3, 0x303, 4);
     kindGetSegAddr(arg0, arg1[3]->unk30->unk40, 0x2F8, 0xF);
     arg1[3]->unk30->unk24 |= 0x4000;
-    arg1[3]->unk30->unk30 = (s32)D_802585E8 | 0x40000000;
+    arg1[3]->unk30->unk30 = (s32)gObj082CamLine214Gfx | 0x40000000;
     arg1[3]->unk30->unk4 = 0.0f;
     arg1[3]->unk30->unk8 = (-2382.0f);
     arg1[3]->unk30->unkC = 0.0f;
@@ -730,7 +730,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[4]->unk30->unk4F = 0xFF;
 
     objSetDobjKindModel(arg0, 5, 0x2FA, 0xD);
-    arg1[5]->unk30->unk30 = (s32)D_8017AD28 | 0x40000000;
+    arg1[5]->unk30->unk30 = (s32)gModelSetupDlOpa | 0x40000000;
     arg1[5]->unk30->unk24 |= 0x400;
     arg1[5]->unk30->unk4 = 0.0f;
     arg1[5]->unk30->unk8 = (-1582.0f);
@@ -741,7 +741,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
     arg1[5]->unk30->unk4F = GB(0xF35);
 
     objSetDobjKindModel(arg0, 6, 0x2FA, 9);
-    arg1[6]->unk30->unk30 = (s32)D_8017AD28 | 0x40000000;
+    arg1[6]->unk30->unk30 = (s32)gModelSetupDlOpa | 0x40000000;
     arg1[6]->unk30->unk24 |= 0x400;
     arg1[6]->unk30->unk4C = GB(0xF32);
     arg1[6]->unk30->unk4D = GB(0xF33);
@@ -751,7 +751,7 @@ void obj082CamLine214(obj082CamLine214_StructSelf *arg0, obj082CamLine214_Struct
 
     objSetDobjKindModel(arg0, 7, 0x2FA, 0xB);
     arg1[7]->unk30->unk24 |= 0x100;
-    arg1[7]->unk30->unk30 = (s32)D_8017B5A8 | 0x40000000;
+    arg1[7]->unk30->unk30 = (s32)gRenderSilhouetteXluDl | 0x40000000;
     arg1[7]->unk30->unk4 = 162.0f;
     arg1[7]->unk30->unk8 = -1.0f;
     arg1[7]->unk30->unkC = 0.0f;
@@ -1464,7 +1464,7 @@ void obj082ChildAInit(struct obj082ChildAInit_Struct3 *arg0, struct obj082ChildA
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0x2FA, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x400;
-    (*arg1)->unk30->unk30 = (s32) D_8017AD28 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gModelSetupDlOpa | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

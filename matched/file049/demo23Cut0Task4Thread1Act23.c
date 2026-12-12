@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 extern void demoFrameTimerStop(s32 a0, s32 a1);
 extern s32 demoFrameTimerGet(s32 a0, s32 a1);
@@ -28,7 +28,7 @@ typedef struct demo23Cut0Task4Thread1Act23_StructNode {
     demo23Cut0Task4Thread1Act23_StructPos *unk2C;
 } demo23Cut0Task4Thread1Act23_StructNode;
 
-#define NODE (*(demo23Cut0Task4Thread1Act23_StructNode **)&D_801DAB14)
+#define NODE (*(demo23Cut0Task4Thread1Act23_StructNode **)&gDemoTask4Obj)
 
 s32 demo23Cut0Task4Thread1Act23(s32 arg0, s32 arg1) {
     f32 t;

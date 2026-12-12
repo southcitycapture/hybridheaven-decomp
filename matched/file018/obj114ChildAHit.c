@@ -53,9 +53,9 @@ typedef struct obj114ChildAHit_StructTbl {
 } obj114ChildAHit_StructTbl;
 
 extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
-extern u8 D_80258FE0[];
+extern u8 gObj114ChildGfx[];
 extern u8 D_80259098[];
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void obj114ChildAExplode();
 extern f32 D_8025C5E8;
 
@@ -85,7 +85,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -109,7 +109,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk18 = 0.0f;
     arg1[2]->unk30->unk1C = 0.0f;
@@ -155,7 +155,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
@@ -172,7 +172,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     arg1[4]->unk30->unk8 = arg1[1]->unk30->unk8 + 13.0f;
     arg1[4]->unk30->unkC = arg1[1]->unk30->unkC;
     arg0->unk92 = 0x40;
-    D_8025C728[arg0->unk90].unk0 = 2;
+    gObj114ChildSlots[arg0->unk90].unk0 = 2;
     arg0->unk96 = 6;
     obj114ChildHitSound((obj114ChildHitSound_Struct *)arg0);
     gobjSetMidProc(arg0, obj114ChildAExplode);

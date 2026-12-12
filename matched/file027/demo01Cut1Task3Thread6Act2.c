@@ -1,6 +1,6 @@
 #include "context.h"
 
-#define P(i) (((demo01Cut0Task3Thread0Act10_Struct2 **)D_8038D8D0)[i]->unk30)
+#define P(i) (((demo01Cut0Task3Thread0Act10_Struct2 **)gDemoMeshDobjs)[i]->unk30)
 
 s32 demo01Cut1Task3Thread6Act2(s32 arg0, s32 arg1) {
     s32 i;

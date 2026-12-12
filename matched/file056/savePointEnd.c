@@ -10,7 +10,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern void gobjSetMidProc(void *, void *);
 extern s32 motionPlay();
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
@@ -73,7 +73,7 @@ void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
     }
     camera_changeEX(D_80389230, 0x265, (s32) arg0, 2, 1, 10.0f, sp70, sp6C, sp68, 10.0f, sp64, sp60, sp5C, 0.0f, 35.0f, -1, -1);
     *((u16 *) (((u8 *) (&gGameWork)) + 0xEF0)) = (*((u16 *) (((u8 *) (&gGameWork)) + 0xEF0))) & 0xFFAF;
-    motionBlendToAll(arg1, (void *) sp8C, D_80216B90, 5);
+    motionBlendToAll(arg1, (void *) sp8C, gPlayerIdleMotionReq, 5);
     gobjPauseOff();
     gobjSetPausable(*((void **) (((u8 *) (&gGameWork)) + 0xDC)));
     gobjSetMidProc(arg0, playerMoveMain);

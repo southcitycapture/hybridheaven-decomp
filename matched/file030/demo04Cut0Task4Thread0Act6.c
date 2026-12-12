@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_801EB924;
+extern s32 gDemo04Cut0Task4Thread0Step;
 extern s32 demoTimerElapsed(s32 arg0, s32 arg1, f32 arg2);
 extern void demoTimerStop(s32, s32);
 extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
@@ -21,7 +21,7 @@ s32 demo04Cut0Task4Thread0Act6(s32 arg0, s32 arg1) {
     if (demoTimerElapsed(4, 0, 1.0f) != 0) {
         demoTimerStop(4, 0);
         demoMotionBlend(0, 0x03480019, 0, 0, 15.0f);
-        D_801EB924 = 0;
+        gDemo04Cut0Task4Thread0Step = 0;
         return 7;
     }
     if ((demoActor29IsMotion(0x0168003F, 0xA) != 0) || (demoActor29IsMotion(0x0168003F, 0x16) != 0)) {

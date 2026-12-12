@@ -3,7 +3,7 @@
 s32 demo04Cut0Task4Thread0Act13(s32 arg0, s32 arg1) {
     s32 state;
 
-    state = D_801EB924;
+    state = gDemo04Cut0Task4Thread0Step;
     if (state == 0) {
         goto case0;
     }
@@ -17,13 +17,13 @@ s32 demo04Cut0Task4Thread0Act13(s32 arg0, s32 arg1) {
 
 case0:
     demoMotionBlend(0, 0x0348002A, 0, 0, 15.0f);
-    D_801EB924 = 1;
+    gDemo04Cut0Task4Thread0Step = 1;
     goto done;
 
 case1:
     if (demoActor29IsBlending() == 0) {
         demoMotionSet(0, 0x0348002A, 0, 0, 3.0f);
-        D_801EB924 = 2;
+        gDemo04Cut0Task4Thread0Step = 2;
     }
     goto done;
 

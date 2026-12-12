@@ -7,7 +7,7 @@ typedef struct obj022HasNoKillFlag_Struct {
     u8 pad0[0x38];
     obj022HasNoKillFlag_Sub *unk38;
 } obj022HasNoKillFlag_Struct;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void evtFlagSet(u32);
 extern void evtFlagClear(u32);
 

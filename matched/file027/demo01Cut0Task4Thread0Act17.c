@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 D_801F3DDC;
 extern f32 D_801F5A60;
 extern f64 func_80034C24();
@@ -17,7 +17,7 @@ s32 demo01Cut0Task4Thread0Act17(s32 arg0, s32 arg1) {
         return 0x11;
     }
     if (demoActor11CMotionDone() != 0) {
-        D_801F5A60 = *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 0x24) + 0x2C) + 8);
+        D_801F5A60 = *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(gDemoTask4Obj + 8) + 0x24) + 0x2C) + 8);
         demoTimerStart(4, 0);
         D_801F3DDC = 1;
     }
@@ -28,7 +28,7 @@ c1:
         return 0x12;
     }
     t = demoTimerGetMicros(4, 0);
-    *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 0x24) + 0x2C) + 8) =
+    *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(gDemoTask4Obj + 8) + 0x24) + 0x2C) + 8) =
         (func_80034C24(t) / 1000000.0) * (f64)(-2.0f / time) + (f64)D_801F5A60;
 end:
     return 0x11;

@@ -69,10 +69,10 @@ extern battleStatusLightMain_StructGlobal gGameWork__c;
 extern battleStatusLightMain_StructState D_801BC03C;
 extern battleStatusLightMain_StructState D_801BC3D8;
 extern battleStatusLightMain_StructNode *gProcDobjs[];
-extern u8 D_8017B768[];
-extern u8 D_801E0CB8[];
-extern u8 D_803854D0[];
-extern u8 D_80385508[];
+extern u8 gRoomLightsDl[];
+extern u8 gItemUseLightDL[];
+extern u8 gBattleFighter0LightDl[];
+extern u8 gBattleFighter1LightDl[];
 extern s8 D_801BCAE0[];
 extern s8 D_801BCAE0__a[];
 extern s8 D_801BCAE0__b[];
@@ -108,12 +108,12 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     arg0->unk31 = data->count;
     gobjCollectDobjs(arg0->unk2C);
     battleModelBuildDrawOrder((battleModelBuildDrawOrder_Struct *)arg0->unk2C, (battleModelBuildDrawOrder_StructNode **)gProcDobjs);
-    if (arg0->unk2C->unk24->unk2C->unk34 == (s32)D_801E0CB8 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_803854D0 || arg0->unk2C->unk24->unk2C->unk34 == (s32)D_80385508) {
+    if (arg0->unk2C->unk24->unk2C->unk34 == (s32)gItemUseLightDL || arg0->unk2C->unk24->unk2C->unk34 == (s32)gBattleFighter0LightDl || arg0->unk2C->unk24->unk2C->unk34 == (s32)gBattleFighter1LightDl) {
         flags = D_8038CCE0[arg0->unk31 - 1];
         for (i = 1; i < arg0->unk31; i++) {
             gProcDobjs[i]->unk2C->unk34 = 0;
         }
-        gProcDobjs[flags]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
+        gProcDobjs[flags]->unk2C->unk34 = (s32)gRoomLightsDl | 0x40000000;
         gobjCollectDobjs(arg0);
         return;
     }
@@ -220,7 +220,7 @@ void battleStatusLightMain(battleStatusLightMain_Struct *arg0, s32 arg1) {
     for (i = 0; i <= index; i++) {
         count = D_8038CCE0[runs[i].start];
         if (runs[i].color == 0xFF) {
-            gProcDobjs[count]->unk2C->unk34 = (s32)D_8017B768 | 0x40000000;
+            gProcDobjs[count]->unk2C->unk34 = (s32)gRoomLightsDl | 0x40000000;
         } else {
             gobjSetDobjLights(arg0->unk2C, runs[i].color, count, D_8038CCE0[arg0->unk31 - 1]);
         }

@@ -9,7 +9,7 @@ s32 demo07Cut0Task0Thread0Act48Camera(s32 arg0, s32 arg1) {
         demoCamMoveStart();
         demoCamSetEye((-4.599999904632568f), 10.0f, -10.9f);
         D_8038BD88((-0.8999999761581421f), (1.2999999523162842f), -51.1f);
-        ((struct demo07Cut0Task0Thread0Act48Camera_Leaf *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)D_801DAB14)->n8)->n8)->n8->n24)->n2C)->f8 = (12.300000190734863f);
+        ((struct demo07Cut0Task0Thread0Act48Camera_Leaf *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)((struct demo07Cut0Task0Thread0Act48Camera_Struct *)gDemoTask4Obj)->n8)->n8)->n8->n24)->n2C)->f8 = (12.300000190734863f);
         return 0x31;
     }
     return 0x30;

@@ -29,7 +29,7 @@ void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructAr
         gobjCollectDobjs(arg0);
         objSetDobjFromPlacement(arg0, 0);
         dobjSetPriority(arg1->unk0, 0x80000C00);
-        arg1->unk0->unk30->unk30 = (void *)D_8017AF38;
+        arg1->unk0->unk30->unk30 = (void *)gModelSetupDlLitFog;
         arg1->unk0->unk30->unk24 = 0x400;
         arg1->unk0->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
         arg1->unk0->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];

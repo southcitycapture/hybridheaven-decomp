@@ -51,7 +51,7 @@ void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1) {
         v = sp.unkC;
     }
     v = v * 0.03125;
-    p = (battleItemFxDrainer_StructD *)D_8038CC10;
+    p = (battleItemFxDrainer_StructD *)gBattleFxObj;
     t = ((battleItemFxRestorer_StructA *)p)->unk30;
     if (t == 0x23) goto c23;
     if (t == 0x24) goto c24;
@@ -59,24 +59,24 @@ void battleItemFxDrainer(battleItemFxDrainer_StructD *arg0, s32 arg1) {
     if (1) goto c25;
 c23:
     p->unk34 = 0xFF;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk35 = 0x40;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk36 = 0;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk35 = 0x40;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk36 = 0;
     if (1) goto end;
 c24:
     p->unk34 = 0;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk35 = 0x80;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk36 = 0xFF;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk35 = 0x80;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk36 = 0xFF;
     if (1) goto end;
 c25:
     p->unk34 = 0xFF;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk35 = 0xFF;
-    ((battleItemFxDrainer_StructD *)D_8038CC10)->unk36 = 0;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk35 = 0xFF;
+    ((battleItemFxDrainer_StructD *)gBattleFxObj)->unk36 = 0;
 end:
     t = arg0->unk7C ? 0x14 : 0xA;
-#define DD ((battleItemFxDrainer_StructD *)D_8038CC10)
+#define DD ((battleItemFxDrainer_StructD *)gBattleFxObj)
     func_801CE330(arg0, 8, arg0->unk6C, arg0->unk70, arg0->unk74, DD->unk34, DD->unk35, DD->unk36, 0xFF, DD->unk34, DD->unk35, DD->unk36, 0, 1, t, v, 0xC);
     sndPlay(0x10B);
-    D_8038CC10->unk4C = 1;
+    gBattleFxObj->unk4C = 1;
     if (arg0->unk7C != 0) {
         gobjSetMidProc(arg0, battleItemFxDrainerHit);
         return;

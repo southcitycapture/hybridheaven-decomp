@@ -47,7 +47,7 @@ extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern s32 motionModelCreate(s32);
 extern func_802408F0_V gSdataModelDobjDesc;
 extern struct obj165RequestNextRoom_Struct gGameWork;
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 D_802467D4[];
 
 extern s32 D_80248800;
@@ -81,14 +81,14 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0x4D8, 0);
     arg1->unk0->unk30->unk24 = arg1->unk0->unk30->unk24 | 0x400;
-    arg1->unk0->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk0->unk30->unk4C = C(0xF32);
     arg1->unk0->unk30->unk4D = C(0xF33);
     arg1->unk0->unk30->unk4E = C(0xF34);
     arg1->unk0->unk30->unk4F = C(0xF35);
     objSetDobjKindModel(arg0, 1, 0x4D8, 1);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4 = 0.0f;
     arg1->unk4->unk30->unk8 = 0.0f;
     arg1->unk4->unk30->unkC = -177.0f;
@@ -98,7 +98,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk4->unk30->unk4F = C(0xF35);
     objSetDobjKindModel(arg0, 2, 0x4D8, 2);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
-    arg1->unk8->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk8->unk30->unk4 = 0.0f;
     arg1->unk8->unk30->unk8 = 0.0f;
     arg1->unk8->unk30->unkC = -177.0f;
@@ -108,7 +108,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk8->unk30->unk4F = C(0xF35);
     objSetDobjKindModel(arg0, 3, 0x4D8, 4);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unkC->unk30->unk4 = 47.0f;
     arg1->unkC->unk30->unk8 = 5.0f;
     arg1->unkC->unk30->unkC = 75.0f;
@@ -119,7 +119,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unkC->unk22 = 0;
     objSetDobjKindModel(arg0, 4, 0x4D8, 4);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x400;
-    arg1->unk10->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk10->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk10->unk30->unk4 = D_80248108__load;
     arg1->unk10->unk30->unk8 = 31.0f;
     arg1->unk10->unk30->unkC = 41.0f;
@@ -130,7 +130,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk10->unk22 = 0;
     objSetDobjKindModel(arg0, 5, 0x4D8, 3);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x400;
-    arg1->unk14->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk14->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk14->unk30->unk4 = 0.0f;
     arg1->unk14->unk30->unk8 = 82.0f;
     arg1->unk14->unk30->unkC = 0.0f;
@@ -140,7 +140,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     arg1->unk14->unk30->unk4F = C(0xF35);
     objSetDobjKindModel(arg0, 6, 0x4D8, 3);
     arg1->unk18->unk30->unk24 = arg1->unk18->unk30->unk24 | 0x400;
-    arg1->unk18->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk18->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk18->unk30->unk4 = 0.0f;
     arg1->unk18->unk30->unk8 = 82.0f;
     arg1->unk18->unk30->unkC = -50.0f;
@@ -247,7 +247,7 @@ void obj165Message2(struct obj165Message2_Struct *arg0, void *arg1) {
 
 #define D_8011AAF4 D_8011AAF4__obj165CamLine307
 #define D_802468DC D_802468DC__obj165CamLine307
-#define D_80246A84 D_80246A84__obj165CamLine307
+#define gObj165MsgShelterCrumbling gObj165MsgShelterCrumbling__obj165CamLine307
 #define D_8024749C D_8024749C__obj165CamLine307
 #define D_802474D8 D_802474D8__obj165CamLine307
 #define D_8024811C D_8024811C__obj165CamLine307
@@ -276,7 +276,7 @@ extern s32 motionModelIsBusy(s32);
 
 extern u8 D_8024749C[];
 extern u8 D_802474D8[];
-extern u8 D_80246A84[];
+extern u8 gObj165MsgShelterCrumbling[];
 extern void obj165CamLine322(u8 *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const f32 D_8024811C;
@@ -300,7 +300,7 @@ void obj165CamLine307(u8 *arg0, s32 arg1) {
     k = D_8024811C;
     if ((D_8011AAF4(D_8024749C, 0x307, arg0, 0, 2, 4294967296.0f, k, 2.5f, k, D_80248120, D_80248124, D_80248128, D_8024812C, 0.0f, 35.0f, -1, -1) == 0) && (msgIsDone() != 0) && (arg0[0x90] != 0)) {
         camera_changeEX(D_802474D8, 0x30C, arg0, 0, 1, 0.0f, D_80248130, D_80248134, D_80248138, 0.0f, D_8024813C, D_80248140, D_80248144, 0.0f, 35.0f, -1, -1);
-        msgStart(D_80246A84);
+        msgStart(gObj165MsgShelterCrumbling);
         motionModelBlendThenPlay(D_80248804, D_802468DC, 5);
         arg0[0x90] = 0;
         gobjSetMidProc(arg0, obj165CamLine322);
@@ -308,7 +308,7 @@ void obj165CamLine307(u8 *arg0, s32 arg1) {
 }
 #undef D_8011AAF4
 #undef D_802468DC
-#undef D_80246A84
+#undef gObj165MsgShelterCrumbling
 #undef D_8024749C
 #undef D_802474D8
 #undef D_8024811C
@@ -420,7 +420,7 @@ void obj165CamLine33F(struct obj165CamLine33F_Struct *arg0, s32 arg1) {
 
 #define D_8011AAF4 D_8011AAF4__obj165CamLine359
 #define D_80246828 D_80246828__obj165CamLine359
-#define D_80246C10 D_80246C10__obj165CamLine359
+#define gObj165MsgVengefulMan gObj165MsgVengefulMan__obj165CamLine359
 #define D_802475C8 D_802475C8__obj165CamLine359
 #define D_80247604 D_80247604__obj165CamLine359
 #define obj165CamLine376 obj165CamLine376__obj165CamLine359
@@ -434,7 +434,7 @@ extern void obj165CamLine38D(struct obj165CamLine38D_Struct *arg0, s32 arg1);
 #undef obj165CamLine38D
 
 extern u8 D_80246828[];
-extern u8 D_80246C10[];
+extern u8 gObj165MsgVengefulMan[];
 extern u8 D_802475C8[];
 extern u8 D_80247604[];
 
@@ -470,7 +470,7 @@ void obj165CamLine359(obj165CamLine359_Struct *arg0, s32 arg1) {
         if (msgIsDone() != 0) {
             if (arg0->unk90 != 0) {
                 camera_changeEX(D_80247604, 0x35F, arg0, 0, 1, 0.0f, D_802481A0__load_obj165CamLine359, D_802481A4__load_obj165CamLine359, 10.0f, 0.0f, D_802481A8__load_obj165CamLine359, D_802481AC__load_obj165CamLine359, D_802481B0__load_obj165CamLine359, 0.0f, 35.0f, -1, -1);
-                msgStart(D_80246C10);
+                msgStart(gObj165MsgVengefulMan);
                 motionModelBlendThenPlay(D_80248804, D_802468D0, 5);
                 arg0->unk90 = 0;
                 gobjSetMidProc(arg0, (void (*)(void))obj165CamLine376);
@@ -480,7 +480,7 @@ void obj165CamLine359(obj165CamLine359_Struct *arg0, s32 arg1) {
 }
 #undef D_8011AAF4
 #undef D_80246828
-#undef D_80246C10
+#undef gObj165MsgVengefulMan
 #undef D_802475C8
 #undef D_80247604
 #undef obj165CamLine376
@@ -558,7 +558,7 @@ struct obj165CamLine39D_Struct {
 };
 extern void obj165CamLine3B4();
 extern u8 D_802476B8[];
-extern u8 D_80246E10[];
+extern u8 gObj165MsgThisIsIt[];
 extern u8 D_802468F4[];
 
 extern const f32 D_802481D8__load_obj165CamLine39D;
@@ -568,7 +568,7 @@ extern const f32 D_802481E4__load_obj165CamLine39D;
 void obj165CamLine39D(void *arg0, s32 arg1) {
     if (msgIsDone() != 0) {
         camera_changeEX(D_802476B8, 0x39D, arg0, 0, 1, 0.0f, (D_802481D8__load_obj165CamLine39D), 7.5f, D_802481DC__load_obj165CamLine39D, 0.0f, 0.5f, D_802481E0__load_obj165CamLine39D, D_802481E4__load_obj165CamLine39D, 0.0f, 35.0f, -1, -1);
-        msgStart(D_80246E10);
+        msgStart(gObj165MsgThisIsIt);
         motionModelBlendThenPlay(D_80248804, D_802468F4, 5);
         motionModelSetPos(D_80248804, 1.0f, 0.0f, 17.0f);
         ((struct obj165CamLine39D_Struct *) arg0)->unk90 = 0;

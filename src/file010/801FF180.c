@@ -66,7 +66,7 @@ extern s32 func_801C3D90();
 extern s32 obj054OutOfRange(f32, f32, f32);
 extern u16 D_8021774C[];
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern void *D_80217870[];
 extern void *D_80217880[];
 extern void gobjDestroy();
@@ -588,7 +588,7 @@ void itemObjKind01Model(struct itemObjKind01Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x20F, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -641,7 +641,7 @@ void itemObjKind02Model(struct itemObjKind02Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x20F, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -694,7 +694,7 @@ void itemObjKind03Model(struct itemObjKind03Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x20F, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -747,7 +747,7 @@ void itemObjKind04Model(struct itemObjKind04Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x20F, 3);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -800,7 +800,7 @@ void itemObjKind05Model(struct itemObjKind05Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x210, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -853,7 +853,7 @@ void itemObjKind06Model(struct itemObjKind06Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x210, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -906,7 +906,7 @@ void itemObjKind07Model(struct itemObjKind07Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x210, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -959,7 +959,7 @@ void itemObjKind08Model(struct itemObjKind08Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x210, 3);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1012,7 +1012,7 @@ void itemObjKind09Model(struct itemObjKind09Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x211, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1065,7 +1065,7 @@ void itemObjKind10Model(struct itemObjKind10Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x211, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1118,7 +1118,7 @@ void itemObjKind11Model(struct itemObjKind11Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x211, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1171,7 +1171,7 @@ void itemObjKind12Model(struct itemObjKind12Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x211, 3);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1224,7 +1224,7 @@ void itemObjKind13Model(struct itemObjKind13Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x212, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1277,7 +1277,7 @@ void itemObjKind14Model(struct itemObjKind14Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x212, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1330,7 +1330,7 @@ void itemObjKind15Model(struct itemObjKind15Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x212, 4);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1383,7 +1383,7 @@ void itemObjKind16Model(struct itemObjKind16Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x213, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1436,7 +1436,7 @@ void itemObjKind17Model(struct itemObjKind17Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x213, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1489,7 +1489,7 @@ void itemObjKind18Model(struct itemObjKind18Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x213, 4);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1542,7 +1542,7 @@ void itemObjKind19Model(struct itemObjKind19Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x213, 6);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1595,7 +1595,7 @@ void itemObjKind20Model(struct itemObjKind20Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x214, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1648,7 +1648,7 @@ void itemObjKind21Model(struct itemObjKind21Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x215, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1701,7 +1701,7 @@ void itemObjKind22Model(struct itemObjKind22Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x214, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1754,7 +1754,7 @@ void itemObjKind23Model(struct itemObjKind23Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x215, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1807,7 +1807,7 @@ void itemObjKind24Model(struct itemObjKind24Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x214, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1860,7 +1860,7 @@ void itemObjKind25Model(struct itemObjKind25Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x215, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1913,7 +1913,7 @@ void itemObjKind26Model(struct itemObjKind26Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x214, 3);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -1966,7 +1966,7 @@ void itemObjKind27Model(struct itemObjKind27Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x215, 3);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2019,7 +2019,7 @@ void itemObjKind28Model(struct itemObjKind28Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x214, 4);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2072,7 +2072,7 @@ void itemObjKind29Model(struct itemObjKind29Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x215, 4);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2125,7 +2125,7 @@ void itemObjKind30Model(struct itemObjKind30Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x216, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2178,7 +2178,7 @@ void itemObjKind31Model(struct itemObjKind31Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x216, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2231,7 +2231,7 @@ void itemObjKind32Model(struct itemObjKind32Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x216, 4);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2284,7 +2284,7 @@ void itemObjKind33Model(struct itemObjKind33Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x217, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2337,7 +2337,7 @@ void itemObjKind34Model(struct itemObjKind34Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x217, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2390,7 +2390,7 @@ void itemObjKind35Model(struct itemObjKind35Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x218, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2443,7 +2443,7 @@ void itemObjKind36Model(struct itemObjKind36Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x218, 1);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2496,7 +2496,7 @@ void itemObjKind37Model(struct itemObjKind37Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x218, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
@@ -2549,7 +2549,7 @@ void itemObjKind38Model(struct itemObjKind38Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x21B, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;

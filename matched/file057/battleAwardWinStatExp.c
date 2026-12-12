@@ -15,7 +15,7 @@ struct battleRaisePlayerLevel_Struct {
 extern struct battleRaisePlayerLevel_Struct gPlayerParams;
 extern u8 gGameWork[];
 extern u8 D_801BC3D8[];
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 s32 battleLevelCapByDifficulty(void);
 
 
@@ -102,7 +102,7 @@ struct battleAwardWinStatExp_Tables {
 #define P (*(struct battleAwardWinStatExp_Player *)&gPlayerParams)
 #define G (*(struct battleAwardWinStatExp_Global *)gGameWork)
 #define B (*(struct battleAwardWinStatExp_Battle *)D_801BC3D8)
-#define T (*(struct battleAwardWinStatExp_Tables *)D_80388410)
+#define T (*(struct battleAwardWinStatExp_Tables *)gBattleStatExpTables)
 
 u8 battleAwardWinStatExp(void) {
     u8 result;

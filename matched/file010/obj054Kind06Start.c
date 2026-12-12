@@ -6,7 +6,7 @@ struct obj054Kind15Start_Local {
     s32 unkC;
 };
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -65,7 +65,7 @@ typedef struct {
 } obj054Kind06Start_Arg1;
 
 
-#define SETUP(o) o->unk30->unk24 |= 0x400; o->unk30->unk30 = (s32) D_8017AF90 | 0x40000000; o->unk30->unk18 = 0.01f; o->unk30->unk1C = 0.01f; o->unk30->unk20 = 0.01f; o->unk30->unk4C = gGameWork[0xF32]; o->unk30->unk4D = gGameWork[0xF33]; o->unk30->unk4E = gGameWork[0xF34]; o->unk30->unk4F = gGameWork[0xF35]; o->unk30->unk4 = arg0->unk94; o->unk30->unk8 = arg0->unk98; o->unk30->unkC = arg0->unk9C; o->unk30->unk12 = arg0->unkA2;
+#define SETUP(o) o->unk30->unk24 |= 0x400; o->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000; o->unk30->unk18 = 0.01f; o->unk30->unk1C = 0.01f; o->unk30->unk20 = 0.01f; o->unk30->unk4C = gGameWork[0xF32]; o->unk30->unk4D = gGameWork[0xF33]; o->unk30->unk4E = gGameWork[0xF34]; o->unk30->unk4F = gGameWork[0xF35]; o->unk30->unk4 = arg0->unk94; o->unk30->unk8 = arg0->unk98; o->unk30->unkC = arg0->unk9C; o->unk30->unk12 = arg0->unkA2;
 void obj054Kind06Start(obj054Kind06Start_Arg0 *arg0, obj054Kind06Start_Arg1 *arg1)
 {
     struct obj054Kind15Start_Local sp28;

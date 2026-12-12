@@ -18,8 +18,8 @@ typedef struct demo04Cut1Task3Thread0Act1_StructQ {
     demo04Cut1Task3Thread0Act1_StructR *unk30;
 } demo04Cut1Task3Thread0Act1_StructQ;
 
-#define OBJ ((demo04Cut1Task3Thread0Act1_StructQ **)D_8038D8D0)
-#define HANDLE D_8038D8CC
+#define OBJ ((demo04Cut1Task3Thread0Act1_StructQ **)gDemoMeshDobjs)
+#define HANDLE gDemoMeshObj
 
 s32 demo04Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;

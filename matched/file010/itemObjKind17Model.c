@@ -34,7 +34,7 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern f32 D_8021959C;
 
 void itemObjKind17Model(struct itemObjKind17Model_StructA *arg0, struct itemObjKind17Model_StructO **arg1) {
@@ -45,7 +45,7 @@ void itemObjKind17Model(struct itemObjKind17Model_StructA *arg0, struct itemObjK
         dobjCreate(arg0, gSdataModelDobjDesc);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x213, 2);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;

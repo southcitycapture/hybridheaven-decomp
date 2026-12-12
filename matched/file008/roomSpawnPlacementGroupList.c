@@ -36,7 +36,7 @@ typedef struct roomSpawnPlacementGroupList_G {
     u16 unk104;
 } roomSpawnPlacementGroupList_G;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern roomSpawnPlacementGroupList_Args *gPlacementTypeDescs[];
 extern void debugHalt(s32);
 
@@ -56,7 +56,7 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
       {
         if (var_v0 == 0xFFFF)
         {
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((var_s0->unk2));
           }
@@ -75,7 +75,7 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
           {
             debugHalt(1);
           }
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((temp_v0));
           }

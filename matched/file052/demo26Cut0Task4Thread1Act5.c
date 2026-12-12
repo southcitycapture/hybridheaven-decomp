@@ -13,13 +13,13 @@ s32 demo26Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
     v = demoFrameTimerGet(4, 1);
     if (v >= 0x50) {
         t = (f32)(v - 0x50) / 80.0f;
-        ((demo26Cut0Task4Thread1Act5_Struct1 *)D_801DAB14[0])->p8->p8->p24->p2c->f8 = -15.0f * t;
+        ((demo26Cut0Task4Thread1Act5_Struct1 *)gDemoTask4Obj[0])->p8->p8->p24->p2c->f8 = -15.0f * t;
     }
     t = (f32)v / 160.0f;
     demo25Actor11DSetWhiteAlpha((u32)(-255.0f * t + 255.0f) & 0xFF);
     if (demoFrameTimerElapsed(4, 1, 0xA0) != 0) {
         demoFrameTimerStop(4, 1);
-        ((demo26Cut0Task4Thread1Act5_Struct1 *)D_801DAB14[0])->p8->p8->p24->p2c->f4 = 5120.0f;
+        ((demo26Cut0Task4Thread1Act5_Struct1 *)gDemoTask4Obj[0])->p8->p8->p24->p2c->f4 = 5120.0f;
         return 6;
     }
     demo26Task4ModelJitterX();

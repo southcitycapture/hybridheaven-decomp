@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern u8 gGameWork[];
 extern void gobjDestroy();
 extern f32 mathSinTbl13(s16);
@@ -86,7 +86,7 @@ void fxPoolType9Step(struct fxPoolType9Step_StructA *arg0, struct fxPoolType9Ste
         (*arg1)->unk30->unk20 = (*arg1)->unk30->unk20 - 0.004;
         if (arg0->unk3C++ >= 4) {
             arg0->unkA8 = 2;
-            (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+            (*arg1)->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
         }
         break;
     case 2:

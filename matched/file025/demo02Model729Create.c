@@ -19,7 +19,7 @@ typedef struct demo02Model729Create_Struct {
 s32 demo02Model729Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u16 arg6) {
     demo02Model729Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA354);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA354);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -1,7 +1,7 @@
 #include "context.h"
 void gobjSetMidProc(void *, s32);                    /* extern */
 void dobjSetPriority(s32, s32);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 extern void gobjSetPausable(void *);
 extern void gobjSaveDobjFlags(void *p);

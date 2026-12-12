@@ -19,7 +19,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 s32 demoTimeElapsed(u64 time);
 typedef struct {
     u8 pad[0x30];
@@ -131,7 +131,7 @@ typedef struct {
     demo00Cut1Task0Thread0Act11CameraWait_Struct5 *unk8;
 } demo00Cut1Task0Thread0Act11CameraWait_Struct4;
 
-#define N (*(demo00Cut1Task0Thread0Act11CameraWait_Struct4 **)&D_801DAB14)
+#define N (*(demo00Cut1Task0Thread0Act11CameraWait_Struct4 **)&gDemoTask4Obj)
 
 extern const f64 D_801FBE28__load_demo00Cut1Task0Thread0Act11CameraWait;
 extern const f64 D_801FBE30__load_demo00Cut1Task0Thread0Act11CameraWait;

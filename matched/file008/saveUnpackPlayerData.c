@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_80183CE0[];
+extern u8 gTechSkillTables[];
 
 
 typedef struct { u8 b[0x9C]; u16 h; } saveUnpackPlayerData_StructA;
@@ -19,9 +19,9 @@ void saveUnpackPlayerData(u8 **arg0) {
     *(saveUnpackPlayerData_StructA *)gPlayerParams = *(saveUnpackPlayerData_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].a = *(*arg0)++;
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].h = *(*arg0)++;
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].c = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].a = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].h = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].c = *(*arg0)++;
     }
     for (i = 0; i < 0x2D; i++) {
         gItemInventory[i].b = *(*arg0)++;

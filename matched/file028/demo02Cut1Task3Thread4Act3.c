@@ -26,7 +26,7 @@ c2:
         return 4;
     }
     r = demoTimerGetMicros(3, 4);
-    ((DObj **)D_8038D8D0)[4]->sdata->y = ((f32)(func_80034C24(r) / 1000000.0) / 1.5f) * -23.0f;
+    ((DObj **)gDemoMeshDobjs)[4]->sdata->y = ((f32)(func_80034C24(r) / 1000000.0) / 1.5f) * -23.0f;
 end:
     return 3;
 }

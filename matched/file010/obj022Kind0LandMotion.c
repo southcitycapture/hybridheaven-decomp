@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct obj022Kind4Chase_Struct3 { s32 w0; s32 w1; s32 w2; } obj022Kind4Chase_Struct3;
 extern s32 D_8012CE9C(s32, s32, obj022Kind4Chase_Struct3, s32);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 motionPlay();
 void sndPlay2(s32);

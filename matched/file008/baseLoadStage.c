@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_8008D5D4;
+extern s32 gGobjCurrent;
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -11,7 +11,7 @@ typedef struct baseWaitFadeIn_Struct {
 } baseWaitFadeIn_Struct;
 extern struct baseWaitFadeIn_Struct gGameWork;
 extern s8 D_801BBD6E;
-extern u8 D_8038F800[];
+extern u8 gFrameBuffers[];
 extern s32 fileLoadAtHeapTop();
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(void *);
@@ -53,11 +53,11 @@ extern s32 roomGetEntryKind();
     D_801BBD6E = 3;
     resClearTable();
     S.unk20 = 0;
-    osWritebackDCache(func_801BF1A0, (s32)D_8038F800 - (s32)func_801BF1A0);
-    osInvalDCache(func_801BF1A0, (s32)D_8038F800 - (s32)func_801BF1A0);
-    osInvalICache(func_801BF1A0, (s32)D_8038F800 - (s32)func_801BF1A0);
+    osWritebackDCache(func_801BF1A0, (s32)gFrameBuffers - (s32)func_801BF1A0);
+    osInvalDCache(func_801BF1A0, (s32)gFrameBuffers - (s32)func_801BF1A0);
+    osInvalICache(func_801BF1A0, (s32)gFrameBuffers - (s32)func_801BF1A0);
     roomLoadStageOverlays(S.unk4);
-    heapInit(gOverlayLoadPtr, (s32)D_8038F800 - (s32)gOverlayLoadPtr);
+    heapInit(gOverlayLoadPtr, (s32)gFrameBuffers - (s32)gOverlayLoadPtr);
     S.unk1150 = 0;
     resFreeTop();
     resAllocTop(0xC000);
@@ -143,5 +143,5 @@ extern s32 roomGetEntryKind();
     resFreeTop();
     roomLoadStageExtraFile();
     initobj(150, 500, 400, 250, 300);
-    D_8008D5D4 = gobjCreate(gBaseInitStageDesc);
+    gGobjCurrent = gobjCreate(gBaseInitStageDesc);
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 typedef struct obj022CheckContactBelow_StructB obj022CheckContactBelow_StructB;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern s32 D_8012A94C(void *, s32);
 extern s16 D_8021B0C0;
 void gobjSetMidProc(void *, s32);                    /* extern */

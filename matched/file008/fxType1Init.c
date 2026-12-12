@@ -12,7 +12,7 @@ typedef struct fxType1Init_Struct {
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 extern void gobjSetMidProc(void *, void *);
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 extern void fxType1Main();
 
 void fxType1Init(fxType1Init_Struct *arg0, fxType0Init_StructC **arg1) {
@@ -25,7 +25,7 @@ void fxType1Init(fxType1Init_Struct *arg0, fxType0Init_StructC **arg1) {
         arg0->unk2C |= 0x20;
         objTexAnimStartRoot(arg0, 1, 4, 1.4f, 2);
         arg0->unk24->unk30->unk24 = 0x60100;
-        (*arg1)->unk30->unk30 = (s32) &D_8017B3E0 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32) &gRenderFxXluNoZDl | 0x40000000;
         gobjSetMidProc(arg0, fxType1Main);
     }
 }

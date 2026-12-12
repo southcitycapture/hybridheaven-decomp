@@ -9,7 +9,7 @@ s32 demo18Cut0Task4Thread2Act48Wait(s32 arg0, s32 arg1) {
 
     if (demoTimeElapsed(0xC96A8) != 0) {
         demo02Actor2F148SetBob(0);
-        pp = (u8**)D_801DAB14;
+        pp = (u8**)gDemoTask4Obj;
         *(f32*)(FUNC_801EA8E0_CHAIN(*pp) + 0x4) = 0.0f;
         *(f32*)(FUNC_801EA8E0_CHAIN(*pp) + 0x8) = 0.0f;
         *(f32*)(FUNC_801EA8E0_CHAIN(*pp) + 0xC) = 0.0f;

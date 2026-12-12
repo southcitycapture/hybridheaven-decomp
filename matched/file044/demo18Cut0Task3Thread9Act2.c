@@ -26,7 +26,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad14[0x8];
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern s32 demoFrameTimerGet(s32, s32);
@@ -51,7 +51,7 @@ typedef struct demo18Cut0Task3Thread9Act2_StructRoot {
     demo18Cut0Task3Thread9Act2_StructMid *unk24;
 } demo18Cut0Task3Thread9Act2_StructRoot;
 extern s32 D_801EDEF0;
-#define OBJECT_5D2C (*(demo18Cut0Task3Thread9Act2_StructRoot **) &D_8038D8D0)
+#define OBJECT_5D2C (*(demo18Cut0Task3Thread9Act2_StructRoot **) &gDemoMeshDobjs)
 
 s32 demo18Cut0Task3Thread9Act2(s32 arg0, s32 arg1) {
     s32 time;

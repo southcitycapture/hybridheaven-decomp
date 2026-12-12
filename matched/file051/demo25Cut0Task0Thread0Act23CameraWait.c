@@ -35,7 +35,7 @@ s32 demo25Cut0Task0Thread0Act23CameraWait(s32 arg0, s32 arg1)
     demoCamSetFov(33.2999992f);
     demoCamSetEye((-3.9000001f), (-3.20000005f), 3.9f);
     D_8038BD88((-4.0999999f), 15.3999996f, 45.7f);
-    new_var2 = (demo25Cut0Task0Thread0Act23CameraWait_Node **)&D_801DAB14;
+    new_var2 = (demo25Cut0Task0Thread0Act23CameraWait_Node **)&gDemoTask4Obj;
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = (-4.69999981f);
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 69.0f;

@@ -673,7 +673,7 @@ typedef struct obj045TurnBack_Struct {
 } obj045TurnBack_Struct;
 
 extern s32 D_8012CE9C(s32, s32, obj045TurnBack_V, s32);
-extern obj045TurnBack_V D_80246C70;
+extern obj045TurnBack_V gObj045TurnBackMotion;
 
 void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
     obj045TurnBack_E *sp2C;
@@ -683,7 +683,7 @@ void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
     obj045PlayerNear_StructB *temp_v0;
 
     sp2C = arg0->unk5C;
-    if (D_8012CE9C(arg1, (s32)sp2C, D_80246C70, 1) == 0) {
+    if (D_8012CE9C(arg1, (s32)sp2C, gObj045TurnBackMotion, 1) == 0) {
         temp_v1 = arg0->unk98;
         temp_v0 = arg0->unk24->unk2C;
         temp_fv0 = ((f32) temp_v1 - temp_v0->unk4) / 3.0f;
@@ -827,7 +827,7 @@ typedef struct obj045BInit_StructD {
     s32 c;
 } obj045BInit_StructD;
 
-extern obj045BInit_StructD D_8017DC2C;
+extern obj045BInit_StructD gExtraNodeResetMotion;
 
 void obj045BInit(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -838,7 +838,7 @@ void obj045BInit(u8 *arg0, s32 arg1) {
     *(f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x24) + 0x2C) + 0xC) = -30.0f;
     arg0[0x94] = 0;
     arg0[0x91] = 0;
-    humanoidSetNodesMotion(arg1, D_8017DC2C, 0xE00000);
+    humanoidSetNodesMotion(arg1, gExtraNodeResetMotion, 0xE00000);
     gobjSetMidProc(arg0, (void *)obj045BIdle);
 }
 

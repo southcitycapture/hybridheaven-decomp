@@ -16,7 +16,7 @@ extern s16 D_801DF798;
 extern u16 D_801DF79A;
 
 s32 demoFadeBoardCreate(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u16 arg8) {
-    if (gobjCreateChild(D_8038D8CC, gDemoFadeBoardDesc) == 0) {
+    if (gobjCreateChild(gDemoMeshObj, gDemoFadeBoardDesc) == 0) {
         return 0;
     }
     D_801DF790 = arg0;

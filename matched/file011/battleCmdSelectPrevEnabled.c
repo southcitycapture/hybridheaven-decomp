@@ -9,7 +9,7 @@ typedef struct battleCmdSelectPrevEnabled_Struct {
     u8 pad[0xA5];
     s8 unkA5;
 } battleCmdSelectPrevEnabled_Struct;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 /* Search downward from entry arg1 for one with a nonzero unk8 and select it.

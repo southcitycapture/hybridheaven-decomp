@@ -11,24 +11,24 @@ typedef struct demo02Cut4Task3Thread0Act1_StructA {
 } demo02Cut4Task3Thread0Act1_StructA;
 
 #undef OBJ
-#define OBJ ((demo02Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
+#define OBJ ((demo02Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)
 
 s32 demo02Cut4Task3Thread0Act1(s32 arg0, s32 arg1) {
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, D_8038D89C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x2D9, 2);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 3);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x2D9, 4);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 5);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, D_8038D89C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x2D9, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x2D9, 1);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x2D9, 2);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x2D9, 3);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x2D7, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x2D9, 4);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x2D9, 5);
     OBJ[0]->unk30->unk4 = 22.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -28.0f;
@@ -49,7 +49,7 @@ s32 demo02Cut4Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[4]->unk30->unk8 = 0.0f;
     OBJ[4]->unk30->unkC = -28.0f;
     OBJ[4]->unk30->unk12 = 0x200;
-    OBJ[4]->unk30->unk30 = (s32)D_801D9110 | 0x40000000;
+    OBJ[4]->unk30->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     OBJ[4]->unk30->unk24 = 0x100;
     OBJ[4]->unk30->unk48 = 0x66;
     OBJ[4]->unk30->unk49 = 0xE5;

@@ -4,10 +4,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_80164EF0[];
 extern void creditsDrawLine();
 extern void demoSelectDrawLine();
 extern void demoSelectEntryGo();
+extern u8 gModelDobjArgs[];
 extern void obj005Main();
 extern void obj006Init();
 extern void obj007Init();
@@ -465,8 +465,8 @@ u32 D_801CD164[0x5] = {
 };
 
 u32 D_801CD178[0xA] = {
-    0x00000000, 0x80000900, 0x2000000C, (u32)D_80164EF0,
-    0x00000000, 0x80000900, 0x4000000C, (u32)D_80164EF0,
+    0x00000000, 0x80000900, 0x2000000C, (u32)gModelDobjArgs,
+    0x00000000, 0x80000900, 0x4000000C, (u32)gModelDobjArgs,
     0x06070A0B, 0x0CFF0000,
 };
 

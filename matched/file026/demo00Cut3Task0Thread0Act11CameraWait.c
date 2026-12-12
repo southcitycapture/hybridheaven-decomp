@@ -29,7 +29,7 @@ struct demo00Cut3Task0Thread0Act11CameraWait_Cam {
     f32 f[6];
 };
 extern s32 D_801CC470(s32, s32, s32, s32, f32);
-#define R ((struct demo00Cut3Task0Thread0Act11CameraWait_Root *)D_801DAB14)
+#define R ((struct demo00Cut3Task0Thread0Act11CameraWait_Root *)gDemoTask4Obj)
 
 s32 demo00Cut3Task0Thread0Act11CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0282651F) != 0) {

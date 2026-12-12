@@ -15,11 +15,11 @@ struct battleCmdCButtonSetLayout_Struct {
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 extern s32 battleCmdOtherFlag19Set();
 s32 gameFlag1ASet();
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 extern s32 battleCmdHasTwoPowerStocks();
 extern s32 battleCmdAvailability();
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 extern u32 D_8023E54C[];
 extern u8 D_80240678[];
 extern const u8 D_8024067C[];
@@ -49,18 +49,18 @@ void battleCmdCButtonSetLabels(u8 arg0) {
         S[i] = (u8 *)src[j];
     }
     if (arg0 == 0) {
-        if (battleCmdHasTwoPowerStocks(D_8023E3B8) == 0) {
+        if (battleCmdHasTwoPowerStocks(gBattleCmdObj) == 0) {
             S[2] = D_80240678;
         } else {
             S[2] = D_8024067C;
         }
-        if (battleCmdOtherFlag19Set(D_8023E3B8) != 0) {
+        if (battleCmdOtherFlag19Set(gBattleCmdObj) != 0) {
             S[0] = D_80240684;
             S[1] = D_80240688;
             S[2] = D_80240690;
         }
         if (gameFlag1ASet() != 0) {
-            j = battleCmdAvailability(D_8023E3B8);
+            j = battleCmdAvailability(gBattleCmdObj);
             if (!(j & 1)) {
                 S[2] = D_8024069C;
                 S[1] = D_8024069C;

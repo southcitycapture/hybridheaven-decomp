@@ -87,11 +87,11 @@ typedef struct obj131StartScript_Struct {
 } obj131StartScript_Struct;
 extern obj131StartScript_Struct gGameWork;
 extern s32 D_801BCCF0;
-extern u8 D_8024FDC0[];
-extern u8 D_80250054[];
+extern u8 gObj154Script[];
+extern u8 gObj155Script[];
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
-extern u8 D_80250310[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gObj157InitGfx[];
 extern u16 D_80089474[];
 
 
@@ -143,7 +143,7 @@ void obj154Init(s32 arg0, s32 arg1) {
         dz = -25.0f - v->unkC;
         if (!((dy * dy + dx * dx + dz * dz) > 900.0f)) {
             camRequestOperation1(0);
-            kugutuScriptInit(arg0, D_8024FDC0);
+            kugutuScriptInit(arg0, gObj154Script);
             ((obj154Init_StructGlob *)&gGameWork)->unk1100 = arg0;
             ((obj154Init_StructGlob *)&gGameWork)->unk10A0 = (s32) ((obj154Init_StructGlob *)&gGameWork)->unk40;
             r = doorGetByIndex(0);
@@ -247,7 +247,7 @@ void obj155Init(s32 arg0, s32 arg1) {
         temp_fa0 = (281.0f) - temp_v0->unkC;
         if (!(((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0)) > 900.0f)) {
             camRequestOperation1(0);
-            kugutuScriptInit(arg0, D_80250054);
+            kugutuScriptInit(arg0, gObj155Script);
             ((obj155Init_Struct *) &gGameWork)->unk1100 = arg0;
             ((obj155Init_Struct *) &gGameWork)->unk10A0 = ((obj155Init_Struct *) &gGameWork)->unk40;
             gobjSetMidProc((void *) arg0, (void *) obj155Main);
@@ -311,7 +311,7 @@ void obj156Init(s32 arg0, void **arg1) {
     dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     dobjSetPriority(*arg1, 0x80000C00);
-    ((obj156Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
+    ((obj156Init_Outer *) *arg1)->unk30->unk30 = gModelSetupDlLitFog;
     ((obj156Init_Outer *) *arg1)->unk30->unk24 = 0x400;
     ((obj156Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
     ((obj156Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
@@ -451,7 +451,7 @@ void obj158Init(void *arg0, void **arg1) {
     dobjCreateWrapper((s32) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     dobjSetPriority(*arg1, 0x80000C00);
-    ((obj158Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
+    ((obj158Init_Outer *) *arg1)->unk30->unk30 = gModelSetupDlLitFog;
     ((obj158Init_Outer *) *arg1)->unk30->unk24 = 0x400;
     ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
     ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
@@ -604,7 +604,7 @@ void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
         objSetDobjKindModel(arg0, 0, 9, 3);
         objTexAnimStart(arg0, 9, 0, 1.0f, 1, 0);
         arg1->unk0->unk30->unk24 |= 0x300;
-        arg1->unk0->unk30->unk30 = (s32)D_80250310 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (s32)gObj157InitGfx | 0x40000000;
         arg1->unk0->unk30->unk48 = 0xFF;
         arg1->unk0->unk30->unk49 = 0;
         arg1->unk0->unk30->unk4A = 0;

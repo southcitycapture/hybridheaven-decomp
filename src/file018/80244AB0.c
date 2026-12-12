@@ -4,9 +4,9 @@ const u8 D_8025BF90[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/e_f40.c";
 
 
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
 extern f32 func_8002FC20(f32, void *);
@@ -34,15 +34,15 @@ extern s32 obj114FightUpdate();
 extern s32 obj114CamIfPlayerLow(s32 arg0);
 extern s8 D_8025C704;
 extern u32 D_8025C708;
-extern u8 *D_8025C6F0;
+extern u8 *gObj114Instance;
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017B6C0[];
+extern u8 gRenderSilhouetteDecalDl[];
 extern u8 D_801BBC0D;
 extern u8 D_801BBF7C[];
 extern u8 D_801BC3D8[];
-extern u8 D_80258E90[];
+extern u8 gObj119Desc[];
 extern u8 D_80258F88[];
-extern u8 D_80258FE0[];
+extern u8 gObj114ChildGfx[];
 extern u8 D_80259098[];
 extern const u8 D_8025C000[];
 extern const u8 D_8025C038[];
@@ -110,7 +110,7 @@ extern void obj114ChildCRun();
 #define D_80244AB0 D_80244AB0__obj114CamLine14D
 #define D_80258F48 D_80258F48__obj114CamLine14D
 #define D_8025BF90 D_8025BF90__obj114CamLine14D
-#define D_8025C728 D_8025C728__obj114CamLine14D
+#define gObj114ChildSlots gObj114ChildSlots__obj114CamLine14D
 #define D_8025C7E6 D_8025C7E6__obj114CamLine14D
 #define obj114Main_StructInner obj114Main_StructInner__obj114CamLine14D
 #define obj114BlendMotion5_StructInner obj114BlendMotion5_StructInner__obj114CamLine14D
@@ -218,7 +218,7 @@ struct obj114BlendMotion18_Struct;
 void obj114BlendMotion18(struct obj114BlendMotion18_Struct *arg0, s32 arg1);
 #ifndef AD /* only in the real file, where this function comes first */
 struct obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 #endif
 
 s32 obj114FightUpdate(obj114FightUpdate_Struct *arg0) {
@@ -266,7 +266,7 @@ extern s32 D_80244AB0();
 #undef D_80244AB0
 #undef D_80258F48
 #undef D_8025BF90
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef D_8025C7E6
 #undef obj114Main_StructInner
 #undef obj114BlendMotion5_StructInner
@@ -688,14 +688,14 @@ void obj114BlendMotion(u8 *arg0, obj114BlendMotion_Obj **arg1) {
     f32 k;
 
     s0 = *(obj114BlendMotion_Ctl **)(arg0 + 0x5C);
-    D_8025C6F0 = arg0;
+    gObj114Instance = arg0;
     if (objMotionStep((s32)arg1, s0, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 10) == 0) {
         motionPlay(arg1, s0);
         k = 0.0109999999f;
         (*arg1)->unk2C->unk18 = k;
         (*arg1)->unk2C->unk1C = k;
         (*arg1)->unk2C->unk20 = k;
-        gobjCreateChild(D_801BBC30[1], D_80258E90);
+        gobjCreateChild(D_801BBC30[1], gObj119Desc);
         i = 1;
         p = arg1 + 1;
         a3 = D_80258F88;
@@ -731,9 +731,9 @@ void obj114WaitFlag13F(void *arg0, s32 arg1) {
 
     temp_a2 = ((obj114WaitFlag13F_Arg0 *)arg0)->unk5C;
     humanoidGetNodePos(sp18, arg1, temp_a2, 6);
-    D_8025C71C = sp18[0];
-    D_8025C720 = sp18[1];
-    D_8025C724 = sp18[2];
+    gObj114Node6X = sp18[0];
+    gObj114Node6Y = sp18[1];
+    gObj114Node6Z = sp18[2];
     motionPlay(arg1, temp_a2);
     if (evtFlagTest(0x13F) != 0) {
         gobjSetMidProc(arg0, obj114BlendMotion2);
@@ -774,9 +774,9 @@ void obj114BlendMotion2(obj114BlendMotion2_Struct *arg0, s32 arg1) {
 
     inner = arg0->unk5C;
     humanoidGetNodePos(pos, arg1, (s32) inner, 6);
-    D_8025C71C = pos[0];
-    D_8025C720 = pos[1];
-    D_8025C724 = pos[2];
+    gObj114Node6X = pos[0];
+    gObj114Node6Y = pos[1];
+    gObj114Node6Z = pos[2];
     if (objMotionStep(arg1, inner, D_80258F3C, 10) == 0) {
         motionPlay(arg1, inner);
         timer = arg0->unk94--;
@@ -2544,7 +2544,7 @@ void obj114CamLine370(obj114CamLine370_Struct *arg0, s32 arg1) {
 #define D_80258F54 D_80258F54__obj114BlendMotion10
 #define D_8025C6F4 D_8025C6F4__obj114BlendMotion10
 #define D_8025C6F9 D_8025C6F9__obj114BlendMotion10
-#define D_8025C6FB D_8025C6FB__obj114BlendMotion10
+#define gObj114Stage gObj114Stage__obj114BlendMotion10
 #define camRequestOperation1 camRequestOperation1__obj114BlendMotion10
 #define objMotionStep objMotionStep__obj114BlendMotion10
 #define camShakeStart camShakeStart__obj114BlendMotion10
@@ -2624,13 +2624,13 @@ typedef struct obj114BlendMotion10_StructGlobal {
 } obj114BlendMotion10_StructGlobal;
 
 extern obj114BlendMotion16_StructGlobal D_80258F54;
-extern u8 D_8025C6FB;
+extern u8 gObj114Stage;
 extern s32 camRequestOperation1(s32);
 
 #undef D_80258F54
 #undef D_8025C6F4
 #undef D_8025C6F9
-#undef D_8025C6FB
+#undef gObj114Stage
 #undef camRequestOperation1
 #undef objMotionStep
 #undef camShakeStart
@@ -2642,7 +2642,7 @@ extern s32 camRequestOperation1(s32);
 #define D_80258F54 D_80258F54__obj114BlendMotion10_76be4e3e
 #define D_8025C6F4 D_8025C6F4__obj114BlendMotion10_76be4e3e
 #define D_8025C6F9 D_8025C6F9__obj114BlendMotion10_76be4e3e
-#define D_8025C6FB D_8025C6FB__obj114BlendMotion10_76be4e3e
+#define gObj114Stage gObj114Stage__obj114BlendMotion10_76be4e3e
 #define camRequestOperation1 camRequestOperation1__obj114BlendMotion10_76be4e3e
 #define objMotionStep objMotionStep__obj114BlendMotion10_76be4e3e
 #define camShakeStart camShakeStart__obj114BlendMotion10_76be4e3e
@@ -2699,7 +2699,7 @@ typedef struct obj114BlendMotion10_StructGlobal {
 } obj114BlendMotion10_StructGlobal;
 
 extern obj114BlendMotion16_StructGlobal D_80258F54;
-extern u8 D_8025C6FB;
+extern u8 gObj114Stage;
 extern s8 D_8025C6F9;
 extern u8 D_8025C6F4[];
 extern s32 camRequestOperation1(s32);
@@ -2720,11 +2720,11 @@ void obj114BlendMotion10(arg0, arg1)
         }
         motionPlay(arg1, inner);
         if (arg0->unk30 & 8) {
-            D_8025C6FB += 1;
+            gObj114Stage += 1;
             camShakeStart(2.0f, 0, 30, 0.7f, 5.0f);
             sndPlay2(0x235);
             D_8025C6F9 = 1;
-            if (D_8025C6FB == 4) {
+            if (gObj114Stage == 4) {
                 inner->unk78 = 1;
                 camRequestOperation1(0);
                 gobjSetMidProc(arg0, (void *)obj114CamLine4C0);
@@ -2743,7 +2743,7 @@ void obj114BlendMotion10(arg0, arg1)
 #undef D_80258F54
 #undef D_8025C6F4
 #undef D_8025C6F9
-#undef D_8025C6FB
+#undef gObj114Stage
 #undef camRequestOperation1
 #undef objMotionStep
 #undef camShakeStart
@@ -2760,7 +2760,7 @@ void obj114BlendMotion10(arg0, arg1)
 #define D_80258F54 D_80258F54__obj114BlendMotion10
 #define D_8025C6F4 D_8025C6F4__obj114BlendMotion10
 #define D_8025C6F9 D_8025C6F9__obj114BlendMotion10
-#define D_8025C6FB D_8025C6FB__obj114BlendMotion10
+#define gObj114Stage gObj114Stage__obj114BlendMotion10
 #define camRequestOperation1 camRequestOperation1__obj114BlendMotion10
 #define objMotionStep objMotionStep__obj114BlendMotion10
 #define camShakeStart camShakeStart__obj114BlendMotion10
@@ -2772,7 +2772,7 @@ void obj114BlendMotion10(arg0, arg1)
 #undef D_80258F54
 #undef D_8025C6F4
 #undef D_8025C6F9
-#undef D_8025C6FB
+#undef gObj114Stage
 #undef camRequestOperation1
 #undef objMotionStep
 #undef camShakeStart
@@ -3822,7 +3822,7 @@ const u8 D_8025C39C[0x78] =
 #define D_801BBD84 D_801BBD84__obj114CamLine521
 #define D_80258ECC D_80258ECC__obj114CamLine521
 #define D_8025C39C D_8025C39C__obj114CamLine521
-#define D_8025C6FB D_8025C6FB__obj114CamLine521
+#define gObj114Stage gObj114Stage__obj114CamLine521
 #define obj114CamLine47F_StructA obj114CamLine47F_StructA__obj114CamLine521
 #define obj114CamLine47F_StructB obj114CamLine47F_StructB__obj114CamLine521
 #define obj114CamLine505_StructArg0 obj114CamLine505_StructArg0__obj114CamLine521
@@ -3851,7 +3851,7 @@ extern void obj114Destroy();
 
 extern u8 D_80258ECC[];
 extern const u8 D_8025C39C[];
-extern s8 D_8025C6FB;
+extern s8 gObj114Stage;
 extern s16 D_801BBD84;
 
 void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
@@ -3868,8 +3868,8 @@ void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
         camera_changeEX(D_8025C39C, 0x521, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->f[0], D_801BBCD8->unk2C->f[1], D_801BBCD8->unk2C->f[2], 4294967296.0f, D_801BBCD8->unk2C->f[3], D_801BBCD8->unk2C->f[4], D_801BBCD8->unk2C->f[5], 0.0f, 35.0f, 0, 0);
         D_8025C704 = 0;
         gobjSetMidProc(arg0, obj114Destroy);
-        D_8025C6F0 = NULL;
-        D_8025C6FB = 0x64;
+        gObj114Instance = NULL;
+        gObj114Stage = 0x64;
         D_801BBD84 = 2;
     }
 }
@@ -3877,7 +3877,7 @@ void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
 #undef D_801BBD84
 #undef D_80258ECC
 #undef D_8025C39C
-#undef D_8025C6FB
+#undef gObj114Stage
 #undef obj114CamLine47F_StructA
 #undef obj114CamLine47F_StructB
 #undef obj114CamLine505_StructArg0
@@ -3887,13 +3887,13 @@ void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
 void func_80247C4C(void) {
 }
 
-#define D_8025C728 D_8025C728__obj114BlendMotion21
+#define gObj114ChildSlots gObj114ChildSlots__obj114BlendMotion21
 #define obj114ChildAHit_StructTbl obj114ChildAHit_StructTbl__obj114BlendMotion21
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 
 typedef struct obj114BlendMotion21_Struct5 {
     s32 a, b, c, d, e;
@@ -3948,7 +3948,7 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
             dx = D_8025C70C - D_801BBCD0->unk2C->unk4;
             dz = D_8025C714 - D_801BBCD0->unk2C->unkC;
             if (dx * dx + dz * dz < 10000.0f) {
-                for (i = 0, e = (obj114BlendMotion21_StructE *)D_8025C728; i != 8; i++) {
+                for (i = 0, e = (obj114BlendMotion21_StructE *)gObj114ChildSlots; i != 8; i++) {
                     if (e->unk0 == 0) break;
                     e++;
                 }
@@ -3971,7 +3971,7 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
     }
 }
 #undef obj114BlendMotion22
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114ChildAHit_StructTbl
 
 
@@ -4157,25 +4157,25 @@ void obj114CamLine59D(obj114CamLine59D_Struct *arg0, s32 arg1) {
             sp80->unk78 = 1;
             arg0->unk90 = 0x20;
             D_8013A334(sp74, arg1, (s32)sp80, 6);
-            D_8025C71C = sp74[0];
-            D_8025C720 = sp74[1];
-            D_8025C724 = sp74[2];
+            gObj114Node6X = sp74[0];
+            gObj114Node6Y = sp74[1];
+            gObj114Node6Z = sp74[2];
             p = D_801BBCD8;
             temp_fv0 = p->unk2C->f[0];
-            if (temp_fv0 < D_8025C71C) {
-                var_ft4 = -(temp_fv0 - D_8025C71C);
+            if (temp_fv0 < gObj114Node6X) {
+                var_ft4 = -(temp_fv0 - gObj114Node6X);
             } else {
-                var_ft4 = temp_fv0 - D_8025C71C;
+                var_ft4 = temp_fv0 - gObj114Node6X;
             }
             temp_fv1 = p->unk2C->f[2];
-            if (temp_fv1 < D_8025C724) {
-                var_fa1 = -(temp_fv1 - D_8025C724);
+            if (temp_fv1 < gObj114Node6Z) {
+                var_fa1 = -(temp_fv1 - gObj114Node6Z);
             } else {
-                var_fa1 = temp_fv1 - D_8025C724;
+                var_fa1 = temp_fv1 - gObj114Node6Z;
             }
             if ((var_fa1 + var_ft4) > 50.0f) {
                 D_8025C704 = 0;
-                camera_changeEX(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
             }
             gobjSetMidProc(arg0, obj114CamLine5AE);
         }
@@ -4232,7 +4232,7 @@ typedef struct obj114CamLine5AE_StructQ {
     struct { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; } *unk2C;
 } obj114CamLine5AE_StructQ;
 extern obj114CamLine5AE_StructG *D_801BBCD8;
-extern obj114BlendMotion16_StructGlobal D_80258F30;
+extern obj114BlendMotion16_StructGlobal gObj114Motion0E;
 
 
 void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
@@ -4244,20 +4244,20 @@ void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
     sp5C = arg0->unk5C;
     arg0->unk2C |= 0x80;
     v = D_801BBCD8->unk2C;
-    if (v->unk30 < D_8025C71C) {
-        a = -(v->unk30 - D_8025C71C);
+    if (v->unk30 < gObj114Node6X) {
+        a = -(v->unk30 - gObj114Node6X);
     } else {
-        a = v->unk30 - D_8025C71C;
+        a = v->unk30 - gObj114Node6X;
     }
-    if (v->unk38 < D_8025C724) {
-        b = -(v->unk38 - D_8025C724);
+    if (v->unk38 < gObj114Node6Z) {
+        b = -(v->unk38 - gObj114Node6Z);
     } else {
-        b = v->unk38 - D_8025C724;
+        b = v->unk38 - gObj114Node6Z;
     }
     if (b + a > 50.0f) {
-        camera_changeEX(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
     }
-    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp5C, D_80258F30, 0xA) == 0) {
+    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp5C, gObj114Motion0E, 0xA) == 0) {
         motionPlay(arg1, sp5C);
         t = arg0->unk90;
         arg0->unk90 = t - 1;
@@ -4293,14 +4293,14 @@ const u8 D_8025C4C0[0xBC] =
 #define D_80258EB8 D_80258EB8__obj114CamLine5C9
 #define D_80258FD8 D_80258FD8__obj114CamLine5C9
 #define D_8025C4C0 D_8025C4C0__obj114CamLine5C9
-#define D_8025C728 D_8025C728__obj114CamLine5C9
+#define gObj114ChildSlots gObj114ChildSlots__obj114CamLine5C9
 #define obj114Motion3 obj114Motion3__obj114CamLine5C9
 #define obj114ChildAHit_StructTbl obj114ChildAHit_StructTbl__obj114CamLine5C9
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 
 typedef struct obj114CamLine5C9_Struct {
     u8 pad0[0x2C];
@@ -4335,7 +4335,7 @@ extern void obj114Motion3();
 #undef D_80258EB8
 #undef D_80258FD8
 #undef D_8025C4C0
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114Motion3
 #undef obj114ChildAHit_StructTbl
 #define D_801BBCD0 D_801BBCD0__obj114CamLine5C9_f5ae0272
@@ -4343,7 +4343,7 @@ extern void obj114Motion3();
 #define D_80258EB8 D_80258EB8__obj114CamLine5C9_f5ae0272
 #define D_80258FD8 D_80258FD8__obj114CamLine5C9_f5ae0272
 #define D_8025C4C0 D_8025C4C0__obj114CamLine5C9_f5ae0272
-#define D_8025C728 D_8025C728__obj114CamLine5C9_f5ae0272
+#define gObj114ChildSlots gObj114ChildSlots__obj114CamLine5C9_f5ae0272
 #define objCreate objCreate__obj114CamLine5C9_f5ae0272
 #define obj114CamLine47F_StructA obj114CamLine47F_StructA__obj114CamLine5C9_f5ae0272
 #define obj114CamLine47F_StructB obj114CamLine47F_StructB__obj114CamLine5C9_f5ae0272
@@ -4382,7 +4382,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114BlendMotion21_Struct5 {
     s32 a, b, c, d, e;
 } obj114BlendMotion21_Struct5;
@@ -4444,24 +4444,24 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
     arg0->unk2C |= 0x80;
     v = D_801BBCD8->unk2C;
     a = v->f[0];
-    if (a < D_8025C71C) {
-        dx = -(a - D_8025C71C);
+    if (a < gObj114Node6X) {
+        dx = -(a - gObj114Node6X);
     } else {
-        dx = a - D_8025C71C;
+        dx = a - gObj114Node6X;
     }
     b = v->f[2];
-    if (b < D_8025C724) {
-        dz = -(b - D_8025C724);
+    if (b < gObj114Node6Z) {
+        dz = -(b - gObj114Node6Z);
     } else {
-        dz = b - D_8025C724;
+        dz = b - gObj114Node6Z;
     }
     if ((dz + dx) > 50.0f && D_8025C7E8 == 0) {
-        camera_changeEX(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
     }
     motionPlay(arg1, sp7C);
     if (D_80258FD8 != 4) {
         if ((arg0->unk90 % 12) == 0) {
-            e = (obj114BlendMotion21_StructE *)D_8025C728;
+            e = (obj114BlendMotion21_StructE *)gObj114ChildSlots;
             for (i = 0; i != 8; i++, e++) {
                 if (e->unk0 == 0) {
                     break;
@@ -4494,7 +4494,7 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
 #undef D_80258EB8
 #undef D_80258FD8
 #undef D_8025C4C0
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef objCreate
 #undef obj114CamLine47F_StructA
 #undef obj114CamLine47F_StructB
@@ -4510,13 +4510,13 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
 #define D_80258EB8 D_80258EB8__obj114CamLine5C9
 #define D_80258FD8 D_80258FD8__obj114CamLine5C9
 #define D_8025C4C0 D_8025C4C0__obj114CamLine5C9
-#define D_8025C728 D_8025C728__obj114CamLine5C9
+#define gObj114ChildSlots gObj114ChildSlots__obj114CamLine5C9
 #define obj114Motion3 obj114Motion3__obj114CamLine5C9
 #define obj114ChildAHit_StructTbl obj114ChildAHit_StructTbl__obj114CamLine5C9
 #undef D_80258EB8
 #undef D_80258FD8
 #undef D_8025C4C0
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114Motion3
 #undef obj114ChildAHit_StructTbl
 #define obj114Motion2 obj114Motion2__decl
@@ -4702,7 +4702,7 @@ void obj114Destroy(struct obj114Destroy_Struct *arg0, s32 *arg1) {
     u8 *temp_v0;
 
     s32 a;
-    D_8025C6F0 = 0;
+    gObj114Instance = 0;
     a = *arg1;
     temp_v0 = arg0->unk24->unk2C;
     mapViewRemoveMarker(a, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);
@@ -4752,7 +4752,7 @@ void obj119Init(void *arg0, s32 arg1)
 {
   D_8025C6E8 = arg0;
   gobjSetPausable(arg0);
-  if (objStructStartSelfSet(arg0, objCommonDestruct, *((u16 *) (D_8025C6F0 + 0x72)), 0x3D0) != 0)
+  if (objStructStartSelfSet(arg0, objCommonDestruct, *((u16 *) (gObj114Instance + 0x72)), 0x3D0) != 0)
   {
     gobjSetMidProc(arg0, obj119Main);
   }
@@ -4778,7 +4778,7 @@ void obj119Main(void *arg0, obj119Main_StructOuter **arg1) {
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 0);
     (*arg1)->unk30->unk24 = 0x100;
-    (*arg1)->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
     dobjSetPriority(*arg1, 0x80000A00);
     fv = 0.100000001f;
     (*arg1)->unk30->unk18 = fv;
@@ -4817,7 +4817,7 @@ extern void obj119Follow();
 
 void obj119WaitShow(void *arg0, obj119WaitShow_StructOuter **arg1) {
     if (D_8025C708 != 0) {
-        if (D_8025C6F0 != 0) {
+        if (gObj114Instance != 0) {
             (*arg1)->unk22 = 1;
             (*arg1)->unk30->unk4 = 0.0f;
             (*arg1)->unk30->unk8 = 200.0f;
@@ -4875,7 +4875,7 @@ typedef struct obj119Follow_StructO {
 } obj119Follow_StructO;
 
 void obj119Follow(obj119Follow_StructA *arg0, obj119Follow_StructO **arg1) {
-    if (D_8025C6F0 != 0) {
+    if (gObj114Instance != 0) {
         if (objPlayerWithinXZ(arg0, 2e+01f) == 0) {
             obj114BlendMotion20_StructNode *n = D_801BBCD0->unk2C;
             objTurnToPoint(arg0, n->unk4, n->unkC, 0x100);
@@ -5254,7 +5254,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildAAppear_S30 {
     u8 pad0[0x4];
     f32 unk4;
@@ -5347,7 +5347,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     for (i = 0; i != 0xB; ) {
         if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
             gobjDestroy(arg0);
-            D_8025C728[arg0->unk90].unk0 = 0;
+            gObj114ChildSlots[arg0->unk90].unk0 = 0;
             return;
         }
         i++;
@@ -5356,7 +5356,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     objSetDobjKindModel(arg0, 1, 3, 2);
     kindGetSegAddr(arg0, (s32)arg1->unk4->unk30 + 0x40, 0x3D0, 0);
     arg1->unk4->unk30->unk24 = 0x100;
-    arg1->unk4->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
     D_800062F8(arg1->unk4, 0x80000A00);
     k = 0.100000001f;
     arg1->unk4->unk30->unk18 = k;
@@ -5368,7 +5368,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     arg1->unk4->unk30->unk4A = 0;
     arg1->unk4->unk30->unk4B = 0xFF;
     c = arg0->unk90;
-    e = (obj114ChildAInit_StructEnt *)((u8 *)D_8025C728 + c * 0x14);
+    e = (obj114ChildAInit_StructEnt *)((u8 *)gObj114ChildSlots + c * 0x14);
     arg1->unk4->unk30->unk4 = e->unk4;
     arg1->unk4->unk30->unk8 = e->unk8;
     arg1->unk4->unk30->unkC = e->unkC;
@@ -5394,16 +5394,16 @@ void obj114ChildAAppear(obj114ChildAAppear_StructA *arg0, obj114ChildAAppear_Obj
     arg0->unk92 = t - 1;
     if (t == 0) {
         arg0->unk2C |= 0x20;
-        if (D_8025C6F0 != NULL) {
-            sp34 = *(s32 *)(D_8025C6F0 + 0x5C);
-            gobjCollectDobjs(D_8025C6F0);
+        if (gObj114Instance != NULL) {
+            sp34 = *(s32 *)(gObj114Instance + 0x5C);
+            gobjCollectDobjs(gObj114Instance);
             humanoidGetNodePos(sp28, (s32)arg1, sp34, 6);
             gobjCollectDobjs(arg0);
         }
         objSetDobjKindModel(arg0, 0, 3, 4);
         kindGetSegAddr(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 6);
         (*arg1)->unk30->unk24 = 0x60300;
-        (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(*arg1, 0x80000600);
         k = 0.200000003f;
         (*arg1)->unk30->unk18 = k;
@@ -5419,7 +5419,7 @@ void obj114ChildAAppear(obj114ChildAAppear_StructA *arg0, obj114ChildAAppear_Obj
         (*arg1)->unk30->unk4 = sp28[0];
         (*arg1)->unk30->unk8 = sp28[1];
         (*arg1)->unk30->unkC = sp28[2];
-        D_8025C728[arg0->unk90].unk0 = 1;
+        gObj114ChildSlots[arg0->unk90].unk0 = 1;
         arg0->unk92 = 2;
         arg0->unk94 = 0;
         obj114ChildLaunchSound((void *)arg0);
@@ -5432,7 +5432,7 @@ void obj114ChildAAppear(obj114ChildAAppear_StructA *arg0, obj114ChildAAppear_Obj
 #define D_801BBCD0 D_801BBCD0__obj114ChildAMoveToPoint
 #define D_8025C6EC D_8025C6EC__obj114ChildAMoveToPoint
 #define D_8025C6FD D_8025C6FD__obj114ChildAMoveToPoint
-#define D_8025C728 D_8025C728__obj114ChildAMoveToPoint
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildAMoveToPoint
 #define D_8025C7E2 D_8025C7E2__obj114ChildAMoveToPoint
 #define obj114BlendMotion20_StructMid obj114BlendMotion20_StructMid__obj114ChildAMoveToPoint
 #define obj114BlendMotion20_StructNode obj114BlendMotion20_StructNode__obj114ChildAMoveToPoint
@@ -5459,7 +5459,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildAHit_StructArg0 {
     u8 pad0[0x90];
     s16 unk90;
@@ -5568,7 +5568,7 @@ void obj114ChildAMoveToPoint(obj114ChildAMoveToPoint_StructArg0 *arg0, obj114Chi
             objSetDobjKindModel(arg0, i, 3, 4);
             p = (obj114ChildAMoveToPoint_StructObj **)((u8 *)arg1 + i * 4);
             (*p)->unk30->unk24 = 0x60300;
-            (*p)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+            (*p)->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(*p, 0x80000600);
             objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, i);
             (*p)->unk30->unk18 = 0.5f;
@@ -5590,14 +5590,14 @@ void obj114ChildAMoveToPoint(obj114ChildAMoveToPoint_StructArg0 *arg0, obj114Chi
             }
         }
     } else {
-        D_8025C728[arg0->unk90].unk0 = 2;
+        gObj114ChildSlots[arg0->unk90].unk0 = 2;
         gobjSetMidProc(arg0, (void *)obj114ChildAHit);
     }
 }
 #undef D_801BBCD0
 #undef D_8025C6EC
 #undef D_8025C6FD
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef D_8025C7E2
 #undef obj114BlendMotion20_StructMid
 #undef obj114BlendMotion20_StructNode
@@ -5654,7 +5654,7 @@ typedef struct obj114ChildAHit_StructArg0 {
 
 
 
-#define D_8025C728 D_8025C728__obj114ChildAHit
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildAHit
 #define obj114ChildHitSound obj114ChildHitSound__obj114ChildAHit
 #define obj114ChildHitSound_Struct obj114ChildHitSound_Struct__obj114ChildAHit
 #define obj114ChildAHit_StructArg0 obj114ChildAHit_StructArg0__obj114ChildAHit
@@ -5662,7 +5662,7 @@ typedef struct obj114ChildAHit_StructArg0 {
 #define obj114ChildAHit_StructObj obj114ChildAHit_StructObj__obj114ChildAHit
 #define obj114ChildAHit_StructTbl obj114ChildAHit_StructTbl__obj114ChildAHit
 #define obj114ChildAExplode obj114ChildAExplode__obj114ChildAHit
-#define sp38 ((s32)D_80258FE0 | 0x40000000)
+#define sp38 ((s32)gObj114ChildGfx | 0x40000000)
 typedef struct obj114ChildHitSound_Struct {
     u8 pad[0x98];
     u16 unk98;
@@ -5711,7 +5711,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void obj114ChildAExplode();
 
 void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj **arg1) {
@@ -5740,7 +5740,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -5764,7 +5764,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk18 = 0.0f;
     arg1[2]->unk30->unk1C = 0.0f;
@@ -5810,7 +5810,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
@@ -5827,12 +5827,12 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
     arg1[4]->unk30->unk8 = arg1[1]->unk30->unk8 + 13.0f;
     arg1[4]->unk30->unkC = arg1[1]->unk30->unkC;
     arg0->unk92 = 0x40;
-    D_8025C728[arg0->unk90].unk0 = 2;
+    gObj114ChildSlots[arg0->unk90].unk0 = 2;
     arg0->unk96 = 6;
     obj114ChildHitSound((obj114ChildHitSound_Struct *)arg0);
     gobjSetMidProc(arg0, obj114ChildAExplode);
 }
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114ChildHitSound
 #undef obj114ChildHitSound_Struct
 #undef obj114ChildAHit_StructArg0
@@ -5847,7 +5847,7 @@ void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj
 #define D_801BBCD0 D_801BBCD0__obj114ChildAEnd2
 #define D_8025C6EC D_8025C6EC__obj114ChildAEnd2
 #define D_8025C6FD D_8025C6FD__obj114ChildAEnd2
-#define D_8025C728 D_8025C728__obj114ChildAEnd2
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildAEnd2
 #define D_8025C7E2 D_8025C7E2__obj114ChildAEnd2
 #define objMotionStep objMotionStep__obj114ChildAEnd2
 #define obj114BlendMotion16_StructGlobal obj114BlendMotion16_StructGlobal__obj114ChildAEnd2
@@ -5914,7 +5914,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern s16 D_8025C7E2;
 #define N (arg0->unk24->unk2C)
 typedef struct obj114BlendMotion16_StructGlobal {
@@ -6050,7 +6050,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
         objSetDobjKindModel(arg0, k, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, (f32)(k * 0.010), 2, k);
         arg1->o[k]->p->w24 = 0x60300;
-        arg1->o[k]->p->w30 = (s32)D_80258FE0 | 0x40000000;
+        arg1->o[k]->p->w30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1->o[k], 0x800005FF);
         arg1->o[k]->p->f18 = 0.1f;
         arg1->o[k]->p->f1C = 0.1f;
@@ -6106,7 +6106,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
             objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 10, 0.5f, 1, 5);
             arg1->o[5]->p->w24 = 0x80300;
-            arg1->o[5]->p->w30 = (s32)D_80258FE0 | 0x40000000;
+            arg1->o[5]->p->w30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1->o[5], 0x80000600);
             arg1->o[5]->p->f18 = 0.2f;
             arg1->o[5]->p->f1C = 0.0f;
@@ -6125,7 +6125,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
     }
     if (arg1->o[5]->p->b4B == 0) {
         gobjDestroy(arg0);
-        ((u8 *)D_8025C728)[arg0->s90 * 0x14] = 0;
+        ((u8 *)gObj114ChildSlots)[arg0->s90 * 0x14] = 0;
     }
 }
 #undef N
@@ -6137,7 +6137,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
 #undef D_801BBCD0
 #undef D_8025C6EC
 #undef D_8025C6FD
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef D_8025C7E2
 #undef objMotionStep
 #undef obj114BlendMotion16_StructGlobal
@@ -6153,7 +6153,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
 #undef obj114ChildAHit_StructTbl
 
 #define gGameWork gGameWork__obj114ChildBEnd
-#define D_8025C728 D_8025C728__obj114ChildBEnd
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildBEnd
 #define obj114FightUpdate_Mid obj114FightUpdate_Mid__obj114ChildBEnd
 #define obj114FightUpdate_Node obj114FightUpdate_Node__obj114ChildBEnd
 #define obj114ChildTakeSlot obj114ChildTakeSlot__obj114ChildBEnd
@@ -6176,7 +6176,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -6305,7 +6305,7 @@ void obj114ChildBInit(obj114ChildBInit_StructArg *arg0, obj114ChildBInit_StructO
 loop:
     if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
         gobjDestroy(arg0);
-        D_8025C728[arg0->unk90].unk0 = 0;
+        gObj114ChildSlots[arg0->unk90].unk0 = 0;
         return;
     }
     i++;
@@ -6314,7 +6314,7 @@ loop:
     }
     gobjCollectDobjs(arg0);
     arg0->unk44 = 10.0f;
-    base = ((obj114ChildBInit_StructGlobal *)D_8025C6F0)->unk24->unk2C->unk12;
+    base = ((obj114ChildBInit_StructGlobal *)gObj114Instance)->unk24->unk2C->unk12;
     switch (arg0->unk92) {
     case 0:
         angle = base + -256.0;
@@ -6338,9 +6338,9 @@ loop:
         break;
     }
     arg0->unk2C |= 0x60;
-    if (D_8025C6F0 != NULL) {
-        value = ((obj114ChildBInit_StructGlobal *)D_8025C6F0)->unk5C;
-        gobjCollectDobjs(D_8025C6F0);
+    if (gObj114Instance != NULL) {
+        value = ((obj114ChildBInit_StructGlobal *)gObj114Instance)->unk5C;
+        gobjCollectDobjs(gObj114Instance);
         humanoidGetNodePos(pos, (s32)arg1, value, 6);
         gobjCollectDobjs(arg0);
     }
@@ -6348,7 +6348,7 @@ loop:
     kindGetSegAddr(arg0, (s32)(*arg1)->unk30->unk40, 0x3D0, 6);
     (*arg1)->unk30->unk3A = 0;
     (*arg1)->unk30->unk24 = 0x60300;
-    (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
     D_800062F8(*arg1, 0x80000600);
     scale = (0.10000000149011612f);
     (*arg1)->unk30->unk18 = scale;
@@ -6364,14 +6364,14 @@ loop:
     (*arg1)->unk30->unk4 = pos[0];
     (*arg1)->unk30->unk8 = pos[1];
     (*arg1)->unk30->unkC = pos[2];
-    D_8025C728[arg0->unk90].unk0 = 1;
+    gObj114ChildSlots[arg0->unk90].unk0 = 1;
     arg0->unk92 = 2;
     arg0->unk94 = 0;
     obj114ChildTakeSlot((struct obj114ChildTakeSlot_Struct *)arg0);
     gobjSetMidProc(arg0, (void *)obj114ChildBDelay);
 }
 #undef gGameWork
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114FightUpdate_Mid
 #undef obj114FightUpdate_Node
 #undef obj114ChildTakeSlot
@@ -6482,16 +6482,16 @@ loop:
     x->unk4E += 0x1E;
     if (i < 11) goto loop;
     if (arg0->unk9A == 0) {
-        D_8025C71C = arg1->objs[0]->unk30->unk4;
-        D_8025C720 = arg1->objs[0]->unk30->unk8;
-        D_8025C724 = arg1->objs[0]->unk30->unkC;
+        gObj114Node6X = arg1->objs[0]->unk30->unk4;
+        gObj114Node6Y = arg1->objs[0]->unk30->unk8;
+        gObj114Node6Z = arg1->objs[0]->unk30->unkC;
     }
     if (0.0f < arg0->unk44) {
         if (!(arg0->unk94++ & 1)) {
             i = arg0->unk92;
             objSetDobjKindModel(arg0, i, 3, 4);
             arg1->objs[i]->unk30->unk24 = 0x60300;
-            arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
+            arg1->objs[i]->unk30->unk30 = (u32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1->objs[i], 0x80000600);
             objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;
@@ -6593,7 +6593,7 @@ extern void obj114ChildFlySound();
 
 #undef obj114ChildFlySound
 #undef obj114ChildBHit
-#define D_8025C728 D_8025C728__obj114ChildBMoveToPoint_2fe5f9a5
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildBMoveToPoint_2fe5f9a5
 #define obj114ChildFlySound obj114ChildFlySound__obj114ChildBMoveToPoint_2fe5f9a5
 #define obj114ChildAAppear_Obj obj114ChildAAppear_Obj__obj114ChildBMoveToPoint_2fe5f9a5
 #define obj114ChildAAppear_S30 obj114ChildAAppear_S30__obj114ChildBMoveToPoint_2fe5f9a5
@@ -6607,7 +6607,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildAAppear_S30 {
     u8 pad0[0x4];
     f32 unk4;
@@ -6691,9 +6691,9 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
 
     obj114ChildFlySound();
     if (arg0->unk9A == 0) {
-        D_8025C71C = arg1[0]->unk30->unk4;
-        D_8025C720 = arg1[0]->unk30->unk8;
-        D_8025C724 = arg1[0]->unk30->unkC;
+        gObj114Node6X = arg1[0]->unk30->unk4;
+        gObj114Node6Y = arg1[0]->unk30->unk8;
+        gObj114Node6Z = arg1[0]->unk30->unkC;
     }
     for (s = 6; s < 0xB; s++) {
         arg1[s]->unk30->unk4C -= 0x1E;
@@ -6705,7 +6705,7 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
             s = arg0->unk92;
             objSetDobjKindModel(arg0, s, 3, 4);
             arg1[s]->unk30->unk24 = 0x60300;
-            arg1[s]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+            arg1[s]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1[s],0x80000600);
             objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, s);
             arg1[s]->unk30->unk18 = 0.5f;
@@ -6727,11 +6727,11 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
             }
         }
     } else {
-        D_8025C728[arg0->unk90].unk0 = 2;
+        gObj114ChildSlots[arg0->unk90].unk0 = 2;
         gobjSetMidProc(arg0, obj114ChildBHit);
     }
 }
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114ChildFlySound
 #undef obj114ChildAAppear_Obj
 #undef obj114ChildAAppear_S30
@@ -6751,7 +6751,7 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
 
 
 
-#define D_8025C728 D_8025C728__obj114ChildBHit
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildBHit
 #define obj114ChildHitSound obj114ChildHitSound__obj114ChildBHit
 #define obj114ChildHitSound_Struct obj114ChildHitSound_Struct__obj114ChildBHit
 #define obj114ChildAHit_StructTbl obj114ChildAHit_StructTbl__obj114ChildBHit
@@ -6759,12 +6759,12 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
 #define obj114ChildBHit_StructInner obj114ChildBHit_StructInner__obj114ChildBHit
 #define obj114ChildBHit_StructObj obj114ChildBHit_StructObj__obj114ChildBHit
 #define obj114ChildBExplode obj114ChildBExplode__obj114ChildBHit
-#define sp38 ((s32)D_80258FE0 | 0x40000000)
+#define sp38 ((s32)gObj114ChildGfx | 0x40000000)
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildHitSound_Struct {
     u8 pad[0x98];
     u16 unk98;
@@ -6819,7 +6819,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[1]->unk30 + 0x40, 0x3D0, 5);
     arg1[1]->unk30->unk3A = 0;
     arg1[1]->unk30->unk24 = 0x300;
-    arg1[1]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+    arg1[1]->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
     resourceA = (s32)D_80259098 | 0x40000000;
     arg1[1]->unk30->unk30 = resourceA;
     dobjSetPriority(arg1[1], 0x80000A00);
@@ -6838,7 +6838,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -6862,7 +6862,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     objSetDobjKindModel(arg0, 2, 0x3D0, 1);
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk18 = 0.0f;
@@ -6909,7 +6909,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
@@ -6926,12 +6926,12 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     arg1[4]->unk30->unk8 = arg1[1]->unk30->unk8 + 13.0f;
     arg1[4]->unk30->unkC = arg1[1]->unk30->unkC;
     arg0->unk92 = 0x40;
-    D_8025C728[arg0->unk90].unk0 = 2;
+    gObj114ChildSlots[arg0->unk90].unk0 = 2;
     arg0->unk96 = 6;
     obj114ChildHitSound((obj114ChildHitSound_Struct *)arg0);
     gobjSetMidProc(arg0, obj114ChildBExplode);
 }
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef obj114ChildHitSound
 #undef obj114ChildHitSound_Struct
 #undef obj114ChildAHit_StructTbl
@@ -6943,7 +6943,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
 
 #define D_8012D8C8 D_8012D8C8__obj114ChildBEnd2
 #define D_801BBCD0 D_801BBCD0__obj114ChildBEnd2
-#define D_8025C728 D_8025C728__obj114ChildBEnd2
+#define gObj114ChildSlots gObj114ChildSlots__obj114ChildBEnd2
 #define D_8025C7E2 D_8025C7E2__obj114ChildBEnd2
 #define obj114BlendMotion20_StructMid obj114BlendMotion20_StructMid__obj114ChildBEnd2
 #define obj114BlendMotion20_StructNode obj114BlendMotion20_StructNode__obj114ChildBEnd2
@@ -6969,7 +6969,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildExplodeSound_StructNode {
     u8 pad[4];
     f32 x, y;
@@ -7063,7 +7063,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
         objSetDobjKindModel(arg0, i, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, i * 0.010, 2, i);
         arg1[i]->unk30->unk24 = 0x60300;
-        arg1[i]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[i]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->unk30->unk18 = 0.1f;
         arg1[i]->unk30->unk1C = 0.1f;
@@ -7111,7 +7111,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
             objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
             arg1[5]->unk30->unk24 = 0x80300;
-            arg1[5]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+            arg1[5]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1[5], 0x80000600);
             arg1[5]->unk30->unk18 = 0.2f;
             arg1[5]->unk30->unk1C = 0.0f;
@@ -7130,12 +7130,12 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
     }
     if (arg1[5]->unk30->unk4B == 0) {
         gobjDestroy(arg0);
-        ((obj114ChildBExplode_Tbl *)D_8025C728)[arg0->unk90].unk0 = 0;
+        ((obj114ChildBExplode_Tbl *)gObj114ChildSlots)[arg0->unk90].unk0 = 0;
     }
 }
 #undef D_8012D8C8
 #undef D_801BBCD0
-#undef D_8025C728
+#undef gObj114ChildSlots
 #undef D_8025C7E2
 #undef obj114BlendMotion20_StructMid
 #undef obj114BlendMotion20_StructNode
@@ -7210,7 +7210,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -7240,7 +7240,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk18 = 0.0f;
     arg1[2]->unk30->unk1C = 0.0f;
@@ -7262,7 +7262,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
@@ -7384,7 +7384,7 @@ void obj114ChildCRun(obj114ChildCRun_Arg0 *arg0, obj114ChildCRun_Obj **arg1) {
         D_8012C89C(arg0, i, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, i * 1e-2, 2, i);
         arg1[i]->p->f24 = 0x60300;
-        arg1[i]->p->f30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[i]->p->f30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->p->f18 = 0.4f;
         arg1[i]->p->f1C = 0.4f;
@@ -7422,7 +7422,7 @@ void obj114ChildCRun(obj114ChildCRun_Arg0 *arg0, obj114ChildCRun_Obj **arg1) {
         D_8012C89C(arg0, 5, 0x3D0, 0xB);
         D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
         arg1[5]->p->f24 = 0x80300;
-        arg1[5]->p->f30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[5]->p->f30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[5], 0x80000600);
         arg1[5]->p->f18 = 0.2f;
         arg1[5]->p->f1C = 0.0f;

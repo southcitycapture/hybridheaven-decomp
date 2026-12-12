@@ -1,6 +1,6 @@
 #include "context.h"
 struct sdataAlloc_Struct;
-extern struct sdataAlloc_Struct D_800892B0;
+extern struct sdataAlloc_Struct gMainWork;
 extern void dobjDestroy(void *);
 
 void gobjFree(void *arg0) {
@@ -10,8 +10,8 @@ void gobjFree(void *arg0) {
         D_8008D5D0 = *(s32 *) arg0;
     }
     gobjUnlink(arg0);
-    ((void **) arg0)[0] = *(void **) ((u8 *) &D_800892B0 + 0xAC);
-    *(void **) ((u8 *) &D_800892B0 + 0xAC) = arg0;
+    ((void **) arg0)[0] = *(void **) ((u8 *) &gMainWork + 0xAC);
+    *(void **) ((u8 *) &gMainWork + 0xAC) = arg0;
     s0 = ((void **) arg0)[9];
     if (s0 != NULL) {
         do {

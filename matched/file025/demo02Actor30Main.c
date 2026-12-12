@@ -22,12 +22,12 @@ void demo02Actor30Main(demo02Actor30Main_StructA *arg0, s32 arg1) {
         gobjSetMidProc(arg0, (void (*)(void))D_801D47B8);
         return;
     }
-    if (D_801DB5A8 != 0) {
+    if (gDemo02Actor30MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(demo02Actor30Main_Struct3 *)D_801DB5A8);
+        humanoidSetBodyMotion(gProcDobjs, *(demo02Actor30Main_Struct3 *)gDemo02Actor30MotionSetReq);
         f = arg0->p;
         ((demo02Actor30Main_StructB *)f)->unk76 = 1;
-        D_801DB5A8 = 0;
+        gDemo02Actor30MotionSetReq = 0;
     }
     f = (void *)D_801DB5AC;
     if (f != 0) {

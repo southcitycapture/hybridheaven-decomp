@@ -20,21 +20,21 @@ typedef struct obj069ScriptRun_Struct {
     s32 unk106C;
 } obj069ScriptRun_Struct;
 
-extern s32 D_8025C6F0;
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern s32 gObj114Instance;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 
 void obj069ScriptRun(s32 arg0) {
     if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, objCommonHumanDestruct);
     }
-    if (D_8025C6F0 == 0) {
+    if (gObj114Instance == 0) {
         return;
     } else {
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk1064 = (s32)(D_8025C71C * 1000.0f);
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk1068 = (s32)(D_8025C720 * 1000.0f);
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk106C = (s32)(D_8025C724 * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1064 = (s32)(gObj114Node6X * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1068 = (s32)(gObj114Node6Y * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk106C = (s32)(gObj114Node6Z * 1000.0f);
         return;
     }
     return;

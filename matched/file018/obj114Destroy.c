@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_8025C6F0;
+extern u8 *gObj114Instance;
 extern void gobjSetMidProc(void *, void *);
 
 
@@ -19,7 +19,7 @@ void obj114Destroy(struct obj114Destroy_Struct *arg0, s32 *arg1) {
     u8 *temp_v0;
 
     s32 a;
-    D_8025C6F0 = 0;
+    gObj114Instance = 0;
     a = *arg1;
     temp_v0 = arg0->unk24->unk2C;
     mapViewRemoveMarker(a, 0, temp_v0 + 4, temp_v0 + 8, temp_v0 + 0xC);

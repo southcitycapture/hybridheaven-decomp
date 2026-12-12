@@ -1,7 +1,7 @@
 #include "common.h"
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 extern void gobjSetMidProc(void *, void *);
 extern s32 motionPlay();
 typedef struct obj114BlendMotion16_StructGlobal {
@@ -36,9 +36,9 @@ void obj114BlendMotion2(obj114BlendMotion2_Struct *arg0, s32 arg1) {
 
     inner = arg0->unk5C;
     humanoidGetNodePos(pos, arg1, (s32) inner, 6);
-    D_8025C71C = pos[0];
-    D_8025C720 = pos[1];
-    D_8025C724 = pos[2];
+    gObj114Node6X = pos[0];
+    gObj114Node6Y = pos[1];
+    gObj114Node6Z = pos[2];
     if (objMotionStep(arg1, inner, D_80258F3C, 10) == 0) {
         motionPlay(arg1, inner);
         timer = arg0->unk94--;

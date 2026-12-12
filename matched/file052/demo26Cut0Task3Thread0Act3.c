@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 D_801E57B8;
-extern struct demo26Cut0Task3Thread0Act4_Struct_A *D_8038D8D0;
+extern struct demo26Cut0Task3Thread0Act4_Struct_A *gDemoMeshDobjs;
 extern void demoFrameTimerStart(s32 arg0, s32 arg1);
 extern s32 demoSoundPlay(s32);
 
@@ -27,10 +27,10 @@ extern f32 D_801E5998;
 
 s32 demo26Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
     if (D_801E57B8 >= 0x10) {
-        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) D_8038D8D0)->unk24->unk30->unk4 = 0.0f;
-        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) D_8038D8D0)->unk24->unk30->unk8 = 0.0f;
-        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) D_8038D8D0)->unk24->unk30->unkC = 45.2000008f;
-        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) D_8038D8D0)->unk24->unk22 = 1;
+        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) gDemoMeshDobjs)->unk24->unk30->unk4 = 0.0f;
+        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) gDemoMeshDobjs)->unk24->unk30->unk8 = 0.0f;
+        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) gDemoMeshDobjs)->unk24->unk30->unkC = 45.2000008f;
+        ((struct demo26Cut0Task3Thread0Act3_Struct_A *) gDemoMeshDobjs)->unk24->unk22 = 1;
         demoFrameTimerStart(3, 0);
         demoSoundPlay(0x210);
         return 4;

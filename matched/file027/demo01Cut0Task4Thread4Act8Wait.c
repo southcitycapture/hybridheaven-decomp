@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 typedef struct demo01Cut0Task4Thread4Act8Wait_StructC {
     u8 pad0[4];
     f32 unk4;
@@ -19,7 +19,7 @@ typedef struct demo01Cut0Task4Thread4Act8Wait_StructA {
     u8 pad1[0x18];
     demo01Cut0Task4Thread4Act8Wait_StructB *unk24;
 } demo01Cut0Task4Thread4Act8Wait_StructA;
-#define FUNC_801E7FA8_ROOT (*(demo01Cut0Task4Thread4Act8Wait_StructA **)&D_801DAB14)
+#define FUNC_801E7FA8_ROOT (*(demo01Cut0Task4Thread4Act8Wait_StructA **)&gDemoTask4Obj)
 extern s32 demoTimeElapsed(u64);
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 s32 demo01Cut0Task4Thread4Act8Wait(s32 arg0, s32 arg1) {

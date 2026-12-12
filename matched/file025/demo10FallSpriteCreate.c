@@ -19,7 +19,7 @@ struct demo10FallSpriteCreate_Struct {
 s32 demo10FallSpriteCreate(f32 arg0, f32 arg1, f32 arg2) {
     struct demo10FallSpriteCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA724);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA724);
     if (temp_v0 == NULL) {
         return 0;
     }

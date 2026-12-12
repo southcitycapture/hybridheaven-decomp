@@ -23,7 +23,7 @@ s32 demo24Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
         d = 40.0f * t;
         c = d;
     }
-    ((demo24Cut0Task3Thread0Act3_S1 *)*(u32 *)&D_8038D8D0)->unk18->unk30->unk4B = (u32)a;
+    ((demo24Cut0Task3Thread0Act3_S1 *)*(u32 *)&gDemoMeshDobjs)->unk18->unk30->unk4B = (u32)a;
     demoLightSetAmbient((u8)(u32)b, (u8)(u32)d, (u8)(u32)c);
     D_801E3A74++;
     if (D_801E3A74 >= 30) {

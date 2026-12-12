@@ -68,7 +68,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -98,7 +98,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk18 = 0.0f;
     arg1[2]->unk30->unk1C = 0.0f;
@@ -120,7 +120,7 @@ void obj114ChildCInit(obj114ChildCInit_StructArg0 *arg0, obj114ChildCInit_Struct
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;

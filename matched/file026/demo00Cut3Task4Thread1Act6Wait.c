@@ -15,7 +15,7 @@ s32 demo00Cut3Task4Thread1Act6Wait(s32 arg0, s32 arg1) {
     return 6;
 c0:
     if (demoTimeElapsed(0x0226D79F) != 0) {
-        p = (u8 **)&D_801DAB14;
+        p = (u8 **)&gDemoTask4Obj;
         *(f32 *)(CH(p) + 4) = 11.7385998f;
         *(f32 *)(CH(p) + 8) = 0.0f;
         *(f32 *)(CH(p) + 0xC) = (-2.56469989f);

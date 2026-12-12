@@ -35,7 +35,7 @@ typedef struct obj113FightBegin_Struct {
     obj113FightBegin_StructInner *unk5C;
 } obj113FightBegin_Struct;
 
-extern struct obj113WaitFlag140_Cfg D_80258DA4;
+extern struct obj113WaitFlag140_Cfg gObj113Motion05;
 extern void obj113BlendMotion4();
 extern void hudHpShow(void);
 extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
@@ -46,7 +46,7 @@ void obj113FightBegin(obj113FightBegin_Struct *arg0, s32 *arg1) {
     s32 value;
 
     temp_v0 = arg0->unk5C;
-    temp_v0->unk1C = *(obj113FightBegin_StructVec *)&D_80258DA4;
+    temp_v0->unk1C = *(obj113FightBegin_StructVec *)&gObj113Motion05;
     temp_v0->unk78 = 1;
     hudHpShow();
     arg0->unk2C |= 0x23E0;

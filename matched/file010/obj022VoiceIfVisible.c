@@ -1,7 +1,7 @@
 #include "common.h"
 struct obj022Kind0CamRise_B { u8 pad0[0x30]; f32 f30; f32 f34; f32 f38; f32 f3c; f32 f40; f32 f44; };
 struct obj022Kind0CamRise_A { u8 pad0[0x2C]; struct obj022Kind0CamRise_B *unk2C; };
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 struct obj022VoiceIfVisible_E { u16 a; u16 b; u8 pad[6]; };

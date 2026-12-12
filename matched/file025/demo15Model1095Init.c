@@ -40,7 +40,7 @@ extern void objSetDobjKindModel(void *, s32, s32, s32);
 
 extern u8 D_801DA798[];
 extern u8 D_801DA7A8[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoGlowXluDl[];
 extern void demo15Model1095Main();
 void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1);
 
@@ -71,7 +71,7 @@ void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1) {
     arg1[i]->unk30->unk18 = 1.0f; \
     arg1[i]->unk30->unk1C = 1.0f; \
     arg1[i]->unk30->unk20 = 1.0f; \
-    arg1[i]->unk30->unk30 = (u32)D_801D9FE8 | 0x40000000;
+    arg1[i]->unk30->unk30 = (u32)gDemoGlowXluDl | 0x40000000;
     INIT(0, 0x30, 0)
     INIT(1, 0x30, 0)
     INIT(2, 0x48, 8)

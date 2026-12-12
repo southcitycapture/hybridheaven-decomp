@@ -51,8 +51,8 @@ extern s32 func_801C3D20(f32, f32, f32);
 extern s32 func_801C3D90();
 extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
 extern s32 obj054CheckShotHit(void *);
-extern u8 D_8017AF90[];
-extern u8 D_8017B608[];
+extern u8 gRenderFogOpaDl[];
+extern u8 gRenderSilhouetteFogXluDl[];
 extern u8 gGameWork[];
 extern u8 D_80249A58[];
 extern u8 D_80249AB8[];
@@ -200,7 +200,7 @@ void obj164Init(obj164Init_Obj *arg0, obj164Init_Struct1 **arg1) {
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x39E, 5);
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
         (*arg1)->unk30->unk48 = 0;
         (*arg1)->unk30->unk49 = 0xFE;
         (*arg1)->unk30->unk4A = 0xFF;
@@ -1786,7 +1786,7 @@ void obj054Kind09Start(obj054Kind09Start_StructObj *arg0, obj054Kind09Start_Stru
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xD1, 0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk20 = 0.00999999978f;
     k = (*arg1)->unk30->unk20;
     (*arg1)->unk30->unk1C = k;

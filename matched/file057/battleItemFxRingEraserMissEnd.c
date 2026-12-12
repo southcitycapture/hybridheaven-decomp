@@ -1,5 +1,5 @@
 #include "context.h"
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 extern void gobjDestroy();
 
 typedef struct battleItemFxRingEraserMissEnd_Struct {
@@ -9,7 +9,7 @@ typedef struct battleItemFxRingEraserMissEnd_Struct {
 } battleItemFxRingEraserMissEnd_Struct;
 
 void battleItemFxRingEraserMissEnd(battleItemFxRingEraserMissEnd_Struct *arg0, s32 arg1) {
-    if ((s32) ((battleItemFxRingEraserMissEnd_Struct *) D_8038CC10)->unk4C >= ((s32) arg0->unk4E + 0x8003)) {
+    if ((s32) ((battleItemFxRingEraserMissEnd_Struct *) gBattleFxObj)->unk4C >= ((s32) arg0->unk4E + 0x8003)) {
         gobjDestroy();
     }
 }

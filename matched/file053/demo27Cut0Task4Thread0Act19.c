@@ -24,7 +24,7 @@ struct demo27Cut0Task4Thread1Act1_Struct0 {
     u8 pad0[8];
     struct demo27Cut0Task4Thread1Act1_Struct1 *unk8;
 };
-extern struct demo27Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
+extern struct demo27Cut0Task4Thread1Act1_Struct0 *gDemoTask4Obj;
 s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 void demoFrameTimerStop(s32 a0, s32 a1);
 s32 demoFrameTimerGet(s32 a0, s32 a1);
@@ -40,14 +40,14 @@ s32 demo27Cut0Task4Thread0Act19(s32 arg0, s32 arg1) {
     f32 q;
     t = demoFrameTimerGet(4, 0);
     q = (f32)t / 15.0f;
-    (*(struct demo27Cut0Task4Thread0Act19_StructR **)&D_801DAB14)->p8->p24->p2C->fC = (-19.4000244f) * q + (-434.799988f);
+    (*(struct demo27Cut0Task4Thread0Act19_StructR **)&gDemoTask4Obj)->p8->p24->p2C->fC = (-19.4000244f) * q + (-434.799988f);
     if (demoFrameTimerElapsed(4, 0, 0xF) != 0) {
         demoFrameTimerStop(4, 0);
         demoMotionBlend(0, 0x0348007A, 0, 0, 5.0f);
         return 0x14;
     }
     if (demoActor29IsMotion(0x0168003F, 0xA) != 0 || demoActor29IsMotion(0x0168003F, 0x16) != 0) {
-        struct demo27Cut0Task4Thread0Act19_StructC *c = (*(struct demo27Cut0Task4Thread0Act19_StructR **)&D_801DAB14)->p8->p24->p2C;
+        struct demo27Cut0Task4Thread0Act19_StructC *c = (*(struct demo27Cut0Task4Thread0Act19_StructR **)&gDemoTask4Obj)->p8->p24->p2C;
         demoSoundPlayAt(c->f4, c->f8, *(s32 *)&c->fC, 0x67B, 1.20000005f, 1.0f);
     }
     return 0x13;

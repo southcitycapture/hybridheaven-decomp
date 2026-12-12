@@ -32,7 +32,7 @@ void titleNewGameMenuMain(s32 arg0, s32 arg1) {
         if (arg1 != 2) goto end;
         goto choice2;
 choice0:
-        gobjCreateChild(arg0, D_80044090);
+        gobjCreateChild(arg0, gMsgDesc);
         gobjSetMidProc(arg0, titleNewGamePakPrompt);
         goto end;
 choice1:

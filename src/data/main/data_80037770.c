@@ -47,8 +47,6 @@ extern u8 D_8008EBF0[];
 extern u8 D_8008EBF2[];
 extern u8 D_8008EBF8[];
 extern u8 D_800CE9C0[];
-extern u8 D_800F41C0[];
-extern u8 D_800F51C0[];
 extern u8 D_80107830[];
 extern u8 D_80162DF8[];
 extern u8 D_801BBC8C[];
@@ -63,14 +61,16 @@ extern u8 D_8038DB20[];
 extern u8 D_8038DCB0[];
 extern u8 D_8038DCC0[];
 extern u8 D_8038E120[];
-extern u8 D_8038F800[];
-extern u8 D_80400000[];
 extern void dbgTextInit();
 extern void fadeInit();
 extern void func_802408F0();
 extern void func_8038D9F0();
 extern void func_8038DA40();
 extern void func_8038DBA0();
+extern u8 gFontGlyphTex[];
+extern u8 gFrameBuffers[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gMsgLineTex[];
 extern void msgInit();
 extern void msgLinesInit();
 extern void msgLinesInitCam();
@@ -565,10 +565,10 @@ u16 gFileSegmentRanges[0x116] = {
 };
 
 u32 gFileRamRangeTable[0x4E1] = {
-    0x03000000, 0x03001000, (u32)D_800CE9C0, (u32)D_800F41C0,
-    0x80700000, 0x80796000, (u32)D_800F41C0, (u32)D_800F51C0,
-    (u32)D_8038F800, (u32)D_80400000, (u32)D_80400000, 0x80700000,
-    (u32)D_800F51C0, (u32)D_80107830, (u32)D_80107830, (u32)playerDemoCamSetMode,
+    0x03000000, 0x03001000, (u32)D_800CE9C0, (u32)gFontGlyphTex,
+    0x80700000, 0x80796000, (u32)gFontGlyphTex, (u32)gMsgLineTex,
+    (u32)gFrameBuffers, (u32)gFrameBuffersHiRes, (u32)gFrameBuffersHiRes, 0x80700000,
+    (u32)gMsgLineTex, (u32)D_80107830, (u32)D_80107830, (u32)playerDemoCamSetMode,
     (u32)playerDemoCamSetMode, 0x801E4AA0, 0x801E4AA0, 0x8021B150,
     0x8021B150, (u32)func_802408F0, (u32)func_802408F0, 0x80249510,
     (u32)func_802408F0, 0x80249B70, (u32)func_802408F0, 0x8024AB50,
@@ -4681,7 +4681,7 @@ u32 D_8004358C[0xA] = {
 };
 
 u32 D_800435B4[0x67] = {
-    (u32)D_800F41C0, 0x800F49C0, 0x00900090, 0x00AB00AC,
+    (u32)gFontGlyphTex, 0x800F49C0, 0x00900090, 0x00AB00AC,
     0x009000AD, 0x00AE00AF, 0x00B000B1, 0x00B200B3,
     0x00900090, 0x00900090, 0x00900090, 0x00900090,
     0x00900090, 0x00900090, 0x00900090, 0x00900090,
@@ -4902,7 +4902,7 @@ u32 D_8004408C[0x1] = {
     0x00000000,
 };
 
-u32 D_80044090[0x5] = {
+u32 gMsgDesc[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)msgInit,
     0x00000000,
 };
@@ -4992,7 +4992,7 @@ u32 D_80044214[0x3] = {
     0x080A0C0D, 0x0C000000, 0x00000000,
 };
 
-u32 D_80044220[0x5] = {
+u32 gWinDesc[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)winInit,
     0x00000000,
 };
@@ -5088,7 +5088,7 @@ u32 D_80044420[0x5] = {
     0x00000000,
 };
 
-u32 D_80044434[0x5] = {
+u32 gMsgLinesCamDesc[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)msgLinesInitCam,
     0x00000000,
 };

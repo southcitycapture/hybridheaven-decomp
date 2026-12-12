@@ -27,7 +27,7 @@ extern u8 D_801DA368[];
 s32 demo02Sprite733Create(f32 arg0, f32 arg1, f32 arg2, u16 arg3, u16 arg4, u16 arg5, f32 arg6, f32 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, s32 arg14, u16 arg15) {
     demo02Sprite733Create_Struct *p;
 
-    p = gobjCreateChild(D_8038D8CC, D_801DA368);
+    p = gobjCreateChild(gDemoMeshObj, D_801DA368);
     if (p == NULL) {
         return 0;
     }

@@ -36,19 +36,19 @@ s32 demo26Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     struct demo26Cut0Task4Thread1Act1_Struct3 *temp_t0;
     struct demo26Cut0Task4Thread1Act1_Struct4 *temp_v0;
 
-    temp_t0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24;
+    temp_t0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24;
     if (temp_t0 != NULL) {
         f32 scale = 1.20000005f;
 
         temp_t0->unk2C->unk4 = 0.0f;
-        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unkC = 45.2000008f;
-        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
-        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C;
+        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C->unkC = 45.2000008f;
+        ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
+        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C;
         temp_v0->unk18 = temp_v0->unk18 * scale;
-        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C;
+        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C;
         temp_v0->unk1C = temp_v0->unk1C * scale;
-        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C;
+        temp_v0 = ((struct demo26Cut0Task4Thread1Act1_Struct0 *) gDemoTask4Obj[0])->unk8->unk8->unk24->unk2C;
         temp_v0->unk20 = temp_v0->unk20 * scale;
         demoMotionSet(1, 0x01B80046, 0, 1, 1.0f);
         return 2;

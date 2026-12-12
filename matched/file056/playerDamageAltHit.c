@@ -39,7 +39,7 @@ typedef struct playerDamageAltHit_StructEntry {
     u32 w0; s16 h4; u16 h6; f32 w8;
 } playerDamageAltHit_StructEntry;
 extern u16 gPlayerParams[2];
-extern u8 D_802176F0[];
+extern u8 gHudHpPopupDesc[];
 extern playerDamageGetUpEnd_Struct D_80388A20;
 extern playerDamageGetUpEnd_Struct D_80388A2C;
 extern u8 D_8038A93D;
@@ -74,7 +74,7 @@ void playerDamageAltHit(playerDamageKnockback_StructA *arg0, s32 arg1) {
     eLocal = (playerDamageAltHit_StructEntry *)p;
     eLocal = (playerDamageAltHit_StructEntry *)&((playerDamageKnockback_StructP *)eLocal)->e;
     if (eLocal->w0 == 0x01680037) {
-        result = gobjCreateChild(arg0, D_802176F0);
+        result = gobjCreateChild(arg0, gHudHpPopupDesc);
         if (result != NULL) {
             result->unk94 = D_80388A68;
             result->unk96 = 0;

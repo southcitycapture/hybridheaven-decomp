@@ -1274,14 +1274,14 @@ typedef struct roomDobjSetFogColor_StructOuter {
 } roomDobjSetFogColor_StructOuter;
 
 extern void *gProcDobjs[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 
 void roomDobjSetFogColor(s32 arg0) {
     roomDobjSetFogColor_StructOuter **temp_v0;
 
     temp_v0 = (roomDobjSetFogColor_StructOuter **) &gProcDobjs[arg0];
     (*temp_v0)->unk30->unk24 = (*temp_v0)->unk30->unk24 | 0x400;
-    (*temp_v0)->unk30->unk30 = D_8017AF38;
+    (*temp_v0)->unk30->unk30 = gModelSetupDlLitFog;
     (*temp_v0)->unk30->unk4C = gGameWork[0xF32];
     (*temp_v0)->unk30->unk4D = gGameWork[0xF33];
     (*temp_v0)->unk30->unk4E = gGameWork[0xF34];

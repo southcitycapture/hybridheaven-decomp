@@ -9,7 +9,7 @@ extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern u32 demoFrameTimerGet(s32, s32);
 extern void demoSoundPlayAt(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
-#define G ((demo08Cut0Task4Thread0Act19_Struct *)D_801DAB14)
+#define G ((demo08Cut0Task4Thread0Act19_Struct *)gDemoTask4Obj)
 
 s32 demo08Cut0Task4Thread0Act19(s32 arg0, s32 arg1) {
     f32 t;

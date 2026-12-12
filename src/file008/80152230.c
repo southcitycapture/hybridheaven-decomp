@@ -28,10 +28,10 @@ typedef struct { u8 p[4]; u8 f; u8 q[3]; } paramInitAll_SE004;
 extern u8 gItemInventory[];
 extern paramInitAll_S7 gCustomCombosP1[];
 extern paramInitAll_S7 gCustomCombosP2[];
-extern paramInitAll_S6 D_80183CE0[2][0x56];
-extern u8 D_801840E8[];
+extern paramInitAll_S6 gTechSkillTables[2][0x56];
+extern u8 gTechSkillGrowth[];
 extern paramInitAll_S28 gBattleModeRecord;
-extern paramInitAll_SA4 D_8017DDA4;
+extern paramInitAll_SA4 gPlayerBattleStats;
 
 void paramInitAll(void) {
     paramInitAll_S9E sp2F0;
@@ -58,11 +58,11 @@ void paramInitAll(void) {
         gCustomCombosP1[i] = gCustomCombosP2[i] = sp2D8.e[i];
     }
     for (i = 0; i < 0x56; i++) {
-        D_80183CE0[0][i] = D_80183CE0[1][i] = spD4.e[i];
-        D_801840E8[i] = 0;
+        gTechSkillTables[0][i] = gTechSkillTables[1][i] = spD4.e[i];
+        gTechSkillGrowth[i] = 0;
     }
     gBattleModeRecord = spAC;
-    D_8017DDA4 = spA4;
+    gPlayerBattleStats = spA4;
 }
 
 #define gParamKioskDefault gParamKioskDefault__paramInitKiosk
@@ -93,8 +93,8 @@ void paramInitKiosk(void) {
         gCustomCombosP1[i] = b.e[i];
     }
     for (i = 0; i < 0x56; i++) {
-        D_80183CE0[0][i] = c.e[i];
-        D_801840E8[i] = 0;
+        gTechSkillTables[0][i] = c.e[i];
+        gTechSkillGrowth[i] = 0;
     }
     gBattleModeRecord = d;
 }

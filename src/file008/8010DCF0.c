@@ -16,9 +16,9 @@ void camChangeInit(void *arg0, s32 arg1) {
 }
 
 #define D_801636F0 D_801636F0__camChangeMain
-#define D_801636F4 D_801636F4__camChangeMain
-#define D_801636F8 D_801636F8__camChangeMain
-#define D_801636FC D_801636FC__camChangeMain
+#define gCamDebugModes gCamDebugModes__camChangeMain
+#define gCamDebugEyePush gCamDebugEyePush__camChangeMain
+#define gCamDebugAvoidWalls gCamDebugAvoidWalls__camChangeMain
 #define D_80163700 D_80163700__camChangeMain
 #define gCamDescFix gCamDescFix__camChangeMain
 #define gCamDescFree gCamDescFree__camChangeMain
@@ -91,9 +91,9 @@ typedef struct camChangeMain_StructState {
 
 extern camChangeMain_StructState gGameWork;
 extern u8 D_801636F0;
-extern u8 D_801636F4;
-extern u8 D_801636F8;
-extern u8 D_801636FC;
+extern u8 gCamDebugModes;
+extern u8 gCamDebugEyePush;
+extern u8 gCamDebugAvoidWalls;
 extern u8 D_80163700;
 extern u8 gCamDescFix[];
 extern u8 gCamDescFree[];
@@ -131,9 +131,9 @@ void camChangeMain(s32 arg0, s32 arg1)
 
     if (S.held & 0x10) {
         if (S.pressed & 0x10) D_801636F0 ^= 1;
-        if (S.pressed & 8) D_801636F4 ^= 1;
-        if (S.pressed & 4) D_801636F8 ^= 1;
-        if (S.pressed & 2) D_801636FC ^= 1;
+        if (S.pressed & 8) gCamDebugModes ^= 1;
+        if (S.pressed & 4) gCamDebugEyePush ^= 1;
+        if (S.pressed & 2) gCamDebugAvoidWalls ^= 1;
         if (S.pressed & 1) D_80163700 ^= 1;
     }
     if (S.requested) {
@@ -257,9 +257,9 @@ void camChangeMain(s32 arg0, s32 arg1)
 #undef CAMNAME
 #undef COPY_CURRENT
 #undef D_801636F0
-#undef D_801636F4
-#undef D_801636F8
-#undef D_801636FC
+#undef gCamDebugModes
+#undef gCamDebugEyePush
+#undef gCamDebugAvoidWalls
 #undef D_80163700
 #undef gCamDescFix
 #undef gCamDescFree

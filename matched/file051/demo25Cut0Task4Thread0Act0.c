@@ -1,36 +1,36 @@
 #include "context.h"
 
 extern s32 func_801DAC30[];
-extern u8 D_801DAC70[];
-extern u8 D_801DAC74[];
+extern u8 gDemoActor29MotionSetReq[];
+extern u8 gDemoActor29MotionBlendReq[];
 extern s32 demoTask4ModelsAdd(void);
 extern s32 demoMotionBindSet(s32, s32);
 extern s32 demoMotionBindBlend(s32, s32);
-extern u8 D_801E0A48[];
-extern u8 D_801DAD28[];
-extern u8 D_801DAD2C[];
-extern u8 D_801DB374[];
-extern u8 D_801DB378[];
-extern u8 D_801DBAD4[];
-extern u8 D_801DBAD8[];
+extern u8 gDemoTask4KindFiles[];
+extern u8 gDemoActor2DMotionSetReq[];
+extern u8 gDemoActor2DMotionBlendReq[];
+extern u8 gDemo02Actor2F148MotionSetReq[];
+extern u8 gDemo02Actor2F148MotionBlendReq[];
+extern u8 gDemo25Actor11DMotionSetReq[];
+extern u8 gDemo25Actor11DMotionBlendReq[];
 
 extern s32 demoLoadKindFiles(s32, void *);
 s32 demo25Cut0Task4Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0x29, D_801E0A48);
+    demoLoadKindFiles(0x29, gDemoTask4KindFiles);
     demoTask4ModelsAdd();
-    demoMotionBindSet(0, D_801DAC70);
-    demoMotionBindBlend(0, D_801DAC74);
-    demoLoadKindFiles(0x2D, D_801E0A48 + 0x18);
+    demoMotionBindSet(0, gDemoActor29MotionSetReq);
+    demoMotionBindBlend(0, gDemoActor29MotionBlendReq);
+    demoLoadKindFiles(0x2D, gDemoTask4KindFiles + 0x18);
     demoTask4ModelsAdd();
-    demoMotionBindSet(1, D_801DAD28);
-    demoMotionBindBlend(1, D_801DAD2C);
-    demoLoadKindFiles(0x148, D_801E0A48 + 0x30);
+    demoMotionBindSet(1, gDemoActor2DMotionSetReq);
+    demoMotionBindBlend(1, gDemoActor2DMotionBlendReq);
+    demoLoadKindFiles(0x148, gDemoTask4KindFiles + 0x30);
     demoTask4ModelsAdd();
-    demoMotionBindSet(2, D_801DB374);
-    demoMotionBindBlend(2, D_801DB378);
-    demoLoadKindFiles(0x11D, D_801E0A48 + 0x48);
+    demoMotionBindSet(2, gDemo02Actor2F148MotionSetReq);
+    demoMotionBindBlend(2, gDemo02Actor2F148MotionBlendReq);
+    demoLoadKindFiles(0x11D, gDemoTask4KindFiles + 0x48);
     demoTask4ModelsAdd();
-    demoMotionBindSet(3, D_801DBAD4);
-    demoMotionBindBlend(3, D_801DBAD8);
+    demoMotionBindSet(3, gDemo25Actor11DMotionSetReq);
+    demoMotionBindBlend(3, gDemo25Actor11DMotionBlendReq);
     return 1;
 }

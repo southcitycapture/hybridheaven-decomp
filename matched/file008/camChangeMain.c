@@ -53,9 +53,9 @@ typedef struct camChangeMain_StructState {
 
 extern camChangeMain_StructState gGameWork;
 extern u8 D_801636F0;
-extern u8 D_801636F4;
-extern u8 D_801636F8;
-extern u8 D_801636FC;
+extern u8 gCamDebugModes;
+extern u8 gCamDebugEyePush;
+extern u8 gCamDebugAvoidWalls;
 extern u8 D_80163700;
 extern u8 gCamDescFix[];
 extern u8 gCamDescFree[];
@@ -94,9 +94,9 @@ void camChangeMain(s32 arg0, s32 arg1)
 
     if (S.held & 0x10) {
         if (S.pressed & 0x10) D_801636F0 ^= 1;
-        if (S.pressed & 8) D_801636F4 ^= 1;
-        if (S.pressed & 4) D_801636F8 ^= 1;
-        if (S.pressed & 2) D_801636FC ^= 1;
+        if (S.pressed & 8) gCamDebugModes ^= 1;
+        if (S.pressed & 4) gCamDebugEyePush ^= 1;
+        if (S.pressed & 2) gCamDebugAvoidWalls ^= 1;
         if (S.pressed & 1) D_80163700 ^= 1;
     }
     if (S.requested) {

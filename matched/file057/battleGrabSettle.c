@@ -42,7 +42,7 @@ extern s32 battleFighterRumbleStop(void *);
 extern void battleGrappleMoveStart(void *, s32);
 extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, battleGrabSettle_Vec);
-extern u8 D_80385650[];
+extern u8 gBattleGrappleIdleMotionReq[];
 extern void battleGrappleAlign();
 
 extern s32 gobjCollectDobjs(void *);
@@ -102,7 +102,7 @@ void battleGrabSettle(battleGrabSettle_Obj *arg0, s32 arg1) {
             a2->m38 = t0->m38;
             t0->f32 = 0;
             a2->f32 = t0->f32;
-            sp24 = *(battleGrabSettle_Vec *)D_80385650;
+            sp24 = *(battleGrabSettle_Vec *)gBattleGrappleIdleMotionReq;
             sp48->unk1C = sp24;
             v1 = &sp48->unk1C;
             sp44->unk1C = sp24;

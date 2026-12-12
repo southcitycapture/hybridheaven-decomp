@@ -293,15 +293,15 @@ extern u8 D_8017AAB8[];
 extern u8 D_8017AB18[];
 extern u8 D_8017AB68[];
 extern u8 D_8017ABB8[];
-extern u8 D_8017AE98[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 D_8017B0F8[];
-extern u8 D_8017B148[];
+extern u8 gRenderFogDecalDl[];
 extern u8 D_8017B1A0[];
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 extern u8 D_8017B668[];
-extern u8 D_8017B6C0[];
-extern u8 D_8017B710[];
+extern u8 gRenderSilhouetteDecalDl[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern u8 objCommonHumanDestruct[];
 extern u8 humanoidPre[];
 extern u8 humanoidAft[];
@@ -320,7 +320,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk14 >> 0x10) & 0xFF);
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         break;
     case 1:
         sp38.unk4 = 0x80000B00;
@@ -336,7 +336,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B710 | 0x40000000);
+        (*arg1)->unk30->unk30 = (s32) ((s32) gRenderPrimTexDecalFogDl | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
         (*arg1)->unk30->unk48 = arg0->unk38->unk10 & 0xFF;
         (*arg1)->unk30->unk49 = arg0->unk38->unk14 >> 0x18;
@@ -373,7 +373,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 = 0x13;
-        (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B148 | 0x40000000);
+        (*arg1)->unk30->unk30 = (s32) ((s32) gRenderFogDecalDl | 0x40000000);
         objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
@@ -385,7 +385,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         if (((arg0->unk38->unk10 >> 8) & 0xFF) == 1) {
             (*arg1)->unk30->unk24 = 0x13;
             (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
@@ -413,7 +413,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         if (((arg0->unk38->unk10 >> 8) & 0xFF) == 1) {
             (*arg1)->unk30->unk24 = 0x13;
             (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
@@ -467,7 +467,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk24 = 0x80000600;
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B5A8 | 0x40000000);
+        (*arg1)->unk30->unk30 = (s32) ((s32) gRenderSilhouetteXluDl | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
         (*arg1)->unk30->unk48 = arg0->unk38->unk10 & 0xFF;
         (*arg1)->unk30->unk49 = arg0->unk38->unk14 >> 0x18;
@@ -513,7 +513,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B6C0 | 0x40000000);
+        (*arg1)->unk30->unk30 = (s32) ((s32) gRenderSilhouetteDecalDl | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
         (*arg1)->unk30->unk48 = arg0->unk38->unk10 & 0xFF;
         (*arg1)->unk30->unk49 = arg0->unk38->unk14 >> 0x18;
@@ -530,7 +530,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         dobjCreateWrapper((s32)arg0, &sp38);
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = dobjFlagsToDisplayList(*arg1);
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
@@ -598,7 +598,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         objSetDobjOwnKindModel((s32)arg0, 0, (arg0->unk38->unk10 >> 0x10) & 0xFF);
-        (*arg1)->unk30->unk30 = (s32)D_8017AF38;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlLitFog;
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk4C = (u8) G->unkF32;
         (*arg1)->unk30->unk4D = (u8) G->unkF33;
@@ -625,7 +625,7 @@ void obj023Main(obj023Main_StructObj *arg0, obj023Main_StructMid **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjFromPlacement((s32)arg0, 0);
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) ((s32) D_8017B710 | 0x40000000);
+        (*arg1)->unk30->unk30 = (s32) ((s32) gRenderPrimTexDecalFogDl | 0x40000000);
         (*arg1)->unk30->unk4B = (arg0->unk38->unk10 >> 8) & 0xFF;
         (*arg1)->unk30->unk48 = 0xFF;
         (*arg1)->unk30->unk49 = 0xFF;

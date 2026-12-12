@@ -21,10 +21,10 @@ struct demo22Cut0Task3Thread11Act1Wait_Obj {
 
 s32 demo22Cut0Task3Thread11Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x02285E3C) != 0) {
-        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk30->unk18 = 0.0f;
-        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk30->unk1C = 1.0f;
-        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk30->unk20 = 1.0f;
-        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) D_8038D8D0)->unk48->unk22 = 1;
+        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) gDemoMeshDobjs)->unk48->unk30->unk18 = 0.0f;
+        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) gDemoMeshDobjs)->unk48->unk30->unk1C = 1.0f;
+        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) gDemoMeshDobjs)->unk48->unk30->unk20 = 1.0f;
+        ((struct demo22Cut0Task3Thread11Act1Wait_Obj *) gDemoMeshDobjs)->unk48->unk22 = 1;
         demoFrameTimerStart(3, 0xB);
         demoSoundPlay(0x20B);
         return 2;

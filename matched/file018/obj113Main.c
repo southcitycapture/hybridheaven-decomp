@@ -35,13 +35,13 @@ extern void *D_8025C6EC;
 extern s8 D_8025C6F8;
 extern s8 D_8025C6F9;
 extern s8 D_8025C6FA;
-extern s8 D_8025C6FB;
+extern s8 gObj114Stage;
 extern s8 D_8025C6FC;
 extern s8 D_8025C6FD;
 extern s32 D_8025C700;
 extern s8 D_8025C704;
 extern s32 D_8025C708;
-extern struct obj113Main_Elem D_8025C728[];
+extern struct obj113Main_Elem gObj114ChildSlots[];
 
 s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
     s32 ret;
@@ -64,17 +64,17 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
         D_8025C6F8 = 0;
         D_8025C6F9 = 0;
         D_8025C6FA = 0;
-        D_8025C6FB = 0;
+        gObj114Stage = 0;
         D_8025C6FC = 0;
         D_8025C6FD = 0;
         D_8025C700 = 0;
         D_8025C708 = 0;
         D_8025C704 = 0;
         for (i = 0; i < 2; i++) {
-            D_8025C728[i].b = 0;
-            D_8025C728[i].c = 0;
-            D_8025C728[i].d = 0;
-            D_8025C728[i].a = 0;
+            gObj114ChildSlots[i].b = 0;
+            gObj114ChildSlots[i].c = 0;
+            gObj114ChildSlots[i].d = 0;
+            gObj114ChildSlots[i].a = 0;
         }
         D_8025C6EC = arg0;
         arg0->unk2C |= 0x80;

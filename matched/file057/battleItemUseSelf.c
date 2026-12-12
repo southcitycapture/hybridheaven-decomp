@@ -6,7 +6,7 @@ typedef struct battleItemFxRestorer_StructA {
     u8 pad1[0x4C - 0x31];
     s16 unk4C;
 } battleItemFxRestorer_StructA;
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 extern void motionResetBlend(void *, void *);
 extern s32 motionClearHold(s32 *, u16 *);
@@ -56,7 +56,7 @@ extern void motionResetBlend();
     battleItemUseOnOpponent_Inner *inner = (battleItemUseOnOpponent_Inner *)arg0->unk5C;
     battleItemUseOnOpponent_Out4070 *out;
     func_801CBE04(arg0, arg1);
-    if (*(u16 *)&D_8038CC10->unk4C != 0) {
+    if (*(u16 *)&gBattleFxObj->unk4C != 0) {
         battleItemSaveMotion(arg0, (s32)arg1);
         out = (battleItemUseOnOpponent_Out4070 *) D_801E4070;
         out->unk0 = inner->unk1C;
@@ -68,7 +68,7 @@ extern void motionResetBlend();
         if (inner->unk22 & 1) {
             motionClearHold(arg1, &inner->unk22);
         }
-        switch (D_8038CC10->unk30) {
+        switch (gBattleFxObj->unk30) {
         case 13:
         case 14:
         case 15:

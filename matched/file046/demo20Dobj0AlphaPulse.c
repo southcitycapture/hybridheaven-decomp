@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
+extern struct demo20Cut0Task3Thread3Act2_StructOuter *gDemoMeshDobjs;
 extern s32 D_801EA708;
 extern s32 D_801EA70C;
 struct demo20Cut0Task3Thread3Act2_StructInner {
@@ -36,7 +36,7 @@ s32 demo20Dobj0AlphaPulse(void) {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct demo20Dobj0AlphaPulse_StructRoot *)D_8038D8D0)->unk0->unk30->unk4B = (u32)scale;
+    ((struct demo20Dobj0AlphaPulse_StructRoot *)gDemoMeshDobjs)->unk0->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801EA70C;
     if (temp_v1 >= 30) {
         if (D_801EA708 != 0) {

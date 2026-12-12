@@ -31,13 +31,13 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
     arg0->unk48 = 0.0f;
     if (G->unkEF0 & 0x1000) {
         camera_changeEX(D_801897E4, 0x235, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             DPRINT(D_801897E4 + 0x44); /* "process(cam_operation2_main damage_end)\n" */
         }
         gobjSetMidProc(arg0, playerDamageStart);
     } else if (!(G->unk9E & 1) || ((camOperationClaim_Struct *)&gGameWork)->unk18E != 0 || !(arg0->unk30 & 4)) {
         camera_changeEX(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((cam_operation2_main_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             DPRINT(D_80189854 + 0x44); /* "process(cam_operation2_main normal_end)\n" */
         }
         gobjSetMidProc(arg0, playerMoveMain);
@@ -55,7 +55,7 @@ void cam_operation2_main(cam_operation3_main_Struct0 *arg0, s32 arg1)
         sp74 = (f32)(((f64)mathSinTbl13(PITCH) * 8.5) + (f64)D_801BBBA0);
         sp70 = (f32)(((f64)(sp68 = mathCosTbl13(PITCH), mathSinTbl13(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBBA4);
         if (colLineTestCamera(D_801BBB9C, D_801BBBA0, D_801BBBA4, sp78, sp74, sp70) != 0) {
-            if (D_801636F4 != 0) {
+            if (gCamDebugModes != 0) {
                 DPRINT(D_80189854 + 0x70); /* "補正中" (correcting), EUC-JP in the ROM */
             }
             sp9C = (G->unk380 - sp78) + D_801BBB9C;

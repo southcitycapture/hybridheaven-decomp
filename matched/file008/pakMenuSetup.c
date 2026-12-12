@@ -4,8 +4,8 @@ extern void joySetRepeat(s32, s32, s32, s32);
 extern void *gobjCreateChild(void *, s32 *);
 extern void gobjSetMidProc(void *, void *);
 extern void pakMenuMain();
-extern u8 D_80044090[];
-extern u8 D_80044220[];
+extern u8 gMsgDesc[];
+extern u8 gWinDesc[];
 extern u8 D_80044420[];
 extern s8 D_801BBAC4;
 extern s8 D_801BBAC5;
@@ -15,8 +15,8 @@ extern s8 D_801BBAC8;
 
 void pakMenuSetup(void *arg0, s32 arg1) {
     gobjCreateChild(arg0, D_80044420);
-    gobjCreateChild(arg0, D_80044220);
-    gobjCreateChild(arg0, D_80044090);
+    gobjCreateChild(arg0, gWinDesc);
+    gobjCreateChild(arg0, gMsgDesc);
     D_801BBAC4 = 1;
     D_801BBAC5 = 1;
     gPakMenuCursor = 0;

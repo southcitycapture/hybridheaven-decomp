@@ -40,7 +40,7 @@ struct demo15Sprite733LoopInit_Arg {
     f32 unkA0;
     f32 unkA4;
 };
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern u8 D_801DAA50[];
 extern u8 demo15Sprite733LoopMain[];
 
@@ -48,7 +48,7 @@ void demo15Sprite733LoopInit(struct demo15Sprite733LoopInit_Arg *arg0, struct de
     dobjCreate((s32)arg0, D_801DAA50);
     gobjCollectDobjs((s32)arg0);
     *(u32 *)((u8 *)(*arg1)->unk30 + 0x30) = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);

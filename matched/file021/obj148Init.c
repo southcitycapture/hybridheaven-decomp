@@ -54,7 +54,7 @@ void obj148Init(obj148Init_Arg0 *arg0, obj148Init_StructA **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = gGameWork.pad1[0xF32 - 0xF26];
     (*arg1)->unk30->unk4D = gGameWork.pad1[0xF33 - 0xF26];

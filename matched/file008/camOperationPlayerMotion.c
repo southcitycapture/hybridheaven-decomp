@@ -19,17 +19,17 @@ void camOperationPlayerMotion(camOperationPlayerMotion_Struct0 *arg0, s32 arg1) 
     sp24 = arg0->unk5C;
     flags = ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0;
     if (flags & 0x2000) {
-        D_80216BF8 -= 1;
-        if (D_80216BF8 <= 0) {
-            D_80216BF8 = 0;
+        gPlayerRecoverTimer -= 1;
+        if (gPlayerRecoverTimer <= 0) {
+            gPlayerRecoverTimer = 0;
             ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0 = flags & 0xDFFF;
         }
     } else {
-        D_80216BF8 = 0;
+        gPlayerRecoverTimer = 0;
     }
     if (sp24->unk1C == 0x01680041) {
         motionPlay(arg1, sp24);
         return;
     }
-    motionBlendToAll(arg1, (s32) sp24, D_80216B90, 5);
+    motionBlendToAll(arg1, (s32) sp24, gPlayerIdleMotionReq, 5);
 }

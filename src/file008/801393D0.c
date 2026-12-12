@@ -188,7 +188,7 @@ void humanoidMeasureBody(humanoidMeasureBody_StructA *arg0, humanoidMeasureBody_
 #define gKindTable gKindTable__humanoidBuildSkeleton
 #define D_80171D8C D_80171D8C__humanoidBuildSkeleton
 #define D_8017BC50 D_8017BC50__humanoidBuildSkeleton
-#define D_8017BC58 D_8017BC58__humanoidBuildSkeleton
+#define gHumanoidMirrorNodes gHumanoidMirrorNodes__humanoidBuildSkeleton
 #define gGameWork gGameWork__humanoidBuildSkeleton
 #define gHumanoidNodeDescs gHumanoidNodeDescs__humanoidBuildSkeleton
 #define D_801BCEA4 D_801BCEA4__humanoidBuildSkeleton
@@ -305,7 +305,7 @@ extern u8 gGameWork[];
 extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
 extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
-extern u8 D_8017BC58[];
+extern u8 gHumanoidMirrorNodes[];
 extern f32 D_801BCEA4;
 extern humanoidBuildSkeleton_StructObject *gProcDobjs[];
 extern s32 battleIsActive(void);
@@ -387,7 +387,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     for (i = 0; i < count; i++) {
         if (i != 0) {
             node->parent = (u8)i - 1;
-            node->parent2 = D_8017BC58[i] - 1;
+            node->parent2 = gHumanoidMirrorNodes[i] - 1;
             motionReadJointKey(node->value, node->parent, &out);
             node->rx = out.x;
             node->ry = out.y;
@@ -491,7 +491,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
 #undef gKindTable
 #undef D_80171D8C
 #undef D_8017BC50
-#undef D_8017BC58
+#undef gHumanoidMirrorNodes
 #undef gGameWork
 #undef gHumanoidNodeDescs
 #undef D_801BCEA4
@@ -676,7 +676,7 @@ Vec3f *humanoidGetNodePos(Vec3f *arg0, humanoidGetNodePos_StructObj **arg1, huma
 #undef resSegToAddr
 #undef mathMtxLToF
 
-#define D_800692B0 D_800692B0__modelDebugStickMove
+#define gGfxFrameBufs gGfxFrameBufs__modelDebugStickMove
 #define D_801BBE22 D_801BBE22__modelDebugStickMove
 #define mathSinTbl13 mathSinTbl13__modelDebugStickMove
 #define mathCosTbl13 mathCosTbl13__modelDebugStickMove
@@ -684,7 +684,7 @@ Vec3f *humanoidGetNodePos(Vec3f *arg0, humanoidGetNodePos_StructObj **arg1, huma
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
 extern s16 mathAtan2Tbl13(f32, f32);
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern s16 D_801BBE22;
 
 typedef struct modelDebugStickMove_Struct {
@@ -702,12 +702,12 @@ typedef struct modelDebugStickMove_Struct2 {
     s16 unk1CC;
 } modelDebugStickMove_Struct2;
 
-#undef D_800692B0
+#undef gGfxFrameBufs
 #undef D_801BBE22
 #undef mathSinTbl13
 #undef mathCosTbl13
 #undef mathAtan2Tbl13
-#define D_800692B0 D_800692B0__modelDebugStickMove_71600716
+#define gGfxFrameBufs gGfxFrameBufs__modelDebugStickMove_71600716
 #define D_801BBE22 D_801BBE22__modelDebugStickMove_71600716
 #define mathSinTbl13 mathSinTbl13__modelDebugStickMove_71600716
 #define mathCosTbl13 mathCosTbl13__modelDebugStickMove_71600716
@@ -717,7 +717,7 @@ typedef struct modelDebugStickMove_Struct2 {
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
 extern s16 mathAtan2Tbl13(f32, f32, s16);
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern s16 D_801BBE22;
 
 typedef struct modelDebugStickMove_Struct {
@@ -748,7 +748,7 @@ void modelDebugStickMove(s32 arg0, u16 arg1) {
 
     v1 = *(modelDebugStickMove_Struct **)((u8 *)*(void **)arg0 + 0x2C);
     a2 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
-    p = (modelDebugStickMove_Struct2 *)((arg1 << 5) + 0x20000 + D_800692B0);
+    p = (modelDebugStickMove_Struct2 *)((arg1 << 5) + 0x20000 + gGfxFrameBufs);
     fa0 = -p->unk1CA / 20;
     fa1 = p->unk1CC / 20;
     if (((fa0 < 0.0f) ? -fa0 : fa0) >= 1.0 || ((fa1 < 0.0f) ? -fa1 : fa1) >= 1.0) {
@@ -762,19 +762,19 @@ void modelDebugStickMove(s32 arg0, u16 arg1) {
     v1->unkC = v1->unkC + y;
     }
 }
-#undef D_800692B0
+#undef gGfxFrameBufs
 #undef D_801BBE22
 #undef mathSinTbl13
 #undef mathCosTbl13
 #undef mathAtan2Tbl13
 #undef modelDebugStickMove_Struct
 #undef modelDebugStickMove_Struct2
-#define D_800692B0 D_800692B0__modelDebugStickMove
+#define gGfxFrameBufs gGfxFrameBufs__modelDebugStickMove
 #define D_801BBE22 D_801BBE22__modelDebugStickMove
 #define mathSinTbl13 mathSinTbl13__modelDebugStickMove
 #define mathCosTbl13 mathCosTbl13__modelDebugStickMove
 #define mathAtan2Tbl13 mathAtan2Tbl13__modelDebugStickMove
-#undef D_800692B0
+#undef gGfxFrameBufs
 #undef D_801BBE22
 #undef mathSinTbl13
 #undef mathCosTbl13

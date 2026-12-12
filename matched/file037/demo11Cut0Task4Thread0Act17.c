@@ -23,7 +23,7 @@ extern f32 D_801E6A60;
 s32 demo11Cut0Task4Thread0Act17(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 0xC) {
         D_801E6A58 = 0;
-        D_801E6A60 = (*(struct demo11Cut0Task4Thread0Act17_Struct_Node **)D_801DAB14)->unk8->unk24->unk2C->unk8;
+        D_801E6A60 = (*(struct demo11Cut0Task4Thread0Act17_Struct_Node **)gDemoTask4Obj)->unk8->unk24->unk2C->unk8;
         demoTimerStart(4, 0);
         return 0x12;
     }

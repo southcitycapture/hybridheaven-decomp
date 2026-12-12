@@ -6,7 +6,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 extern f32 D_8021AFB0;
@@ -324,7 +324,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
     case 0x1680052:
         g->unkEF0 &= 0xFFF7;
         if (arg3 != 0) {
-            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&gPlayerIdleMotionReq, 0xA);
             arg0->unk2C |= 0x80;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;

@@ -45,7 +45,7 @@ struct cpuPadPickMenu_Struct {
 
 extern u8 D_8038CD70[];
 extern u8 D_8038CE18[];
-extern u8 D_8038CEC0[];
+extern u8 gBattleTechList[];
 
 void cpuPadPickMenu(arg0, arg1)
 struct cpuPadPickMenu_Struct *arg0;
@@ -66,14 +66,14 @@ u8 arg1;
         switch (temp_v1) {
         case 2:
         case 8:
-            arg0->unk44 = D_8038CEC0;
+            arg0->unk44 = gBattleTechList;
             arg1 = 0;
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            arg0->unk44 = D_8038CEC0;
+            arg0->unk44 = gBattleTechList;
             arg1 = 1;
             break;
         case 9:

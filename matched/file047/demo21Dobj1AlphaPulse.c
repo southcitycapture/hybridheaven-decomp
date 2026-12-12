@@ -25,7 +25,7 @@ s32 demo21Dobj1AlphaPulse() {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct demo21Dobj1AlphaPulse_StructRoot *)D_8038D8D0)->unk4->unk30->unk4B = (u32)scale;
+    ((struct demo21Dobj1AlphaPulse_StructRoot *)gDemoMeshDobjs)->unk4->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801E3D00;
     if (temp_v1 >= 30) {
         if (D_801E3CFC != 0) {

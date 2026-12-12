@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 typedef struct demo18Cut0Task4Thread2Act51Wait_Data {
     u8 pad0[4];
@@ -22,7 +22,7 @@ s32 demo18Cut0Task4Thread2Act51Wait(s32 arg0, s32 arg1) {
     demo18Cut0Task4Thread2Act51Wait_Node **pp;
 
     if (demoTimeElapsed(0x20CE70) != 0) {
-        pp = (demo18Cut0Task4Thread2Act51Wait_Node **)D_801DAB14;
+        pp = (demo18Cut0Task4Thread2Act51Wait_Node **)gDemoTask4Obj;
         (*pp)->unk8->unk8->unk8->unk24->unk2C->unk4 = 91.8000031f;
         (*pp)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         (*pp)->unk8->unk8->unk8->unk24->unk2C->unkC = 7.5f;

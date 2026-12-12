@@ -3,7 +3,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 D_80164EF0[];
 extern void demo25Cut0Task0Thread0Act0CameraWait();
 extern void demo25Cut0Task0Thread0Act10();
 extern void demo25Cut0Task0Thread0Act11Camera();
@@ -216,6 +215,7 @@ extern void demo25Cut0Task7Thread0Act7();
 extern void demo25Cut0Task7Thread0Act8();
 extern void demo25Cut0Task7Thread0Act9();
 extern u8 entrypoint[];
+extern u8 gModelDobjArgs[];
 extern u32 D_801E7154[];
 extern u32 D_801E71D0[];
 extern u32 D_801E71D8[];
@@ -337,11 +337,11 @@ u32 D_801E7148[0x1] = {
     0x00000000,
 };
 
-u32 D_801E714C[0x1] = {
+u32 gDemo25CamEyeYSwaySpeed[0x1] = {
     0x3E19999A,
 };
 
-u32 D_801E7150[0x1] = {
+u32 gDemo25CamEyeYSwayDecel[0x1] = {
     0x3C75C28F,
 };
 
@@ -370,35 +370,35 @@ u32 D_801E71F8[0x2] = {
 };
 
 u32 D_801E7200[0x4] = {
-    0x00000321, 0x80000900, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000900, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7210[0x4] = {
-    0x00000321, 0x80000C00, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000C00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7220[0x4] = {
-    0x00000321, 0x80000800, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000800, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7230[0x4] = {
-    0x00000321, 0x80000700, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000700, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7240[0x4] = {
-    0x00000322, 0x80000600, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, 0x80000600, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7250[0x4] = {
-    0x00000322, 0x80000500, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, 0x80000500, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7260[0x4] = {
-    0x00000322, (u32)entrypoint, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, (u32)entrypoint, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7270[0x4] = {
-    0x00000322, 0x80000A00, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, 0x80000A00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E7280[0xB] = {

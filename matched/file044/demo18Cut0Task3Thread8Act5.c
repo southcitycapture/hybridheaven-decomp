@@ -22,7 +22,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad14[0x8];
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 extern void *demoGetTask();
 extern void demoFrameTimerStart(s32, s32);                       /* extern */
 struct demo18Cut0Task3Thread8Act5_Leaf {
@@ -54,14 +54,14 @@ struct demo18Cut0Task3Thread8Act5_Ret {
 };
 s32 demo18Cut0Task3Thread8Act5(s32 arg0, s32 arg1) {
     if (((struct demo18Cut0Task3Thread8Act5_Ret *) demoGetTask(0))->unkC >= 0x11) {
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk4 = 50.2000008f;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk8 = 10.5f;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unkC = (-47.7000008f);
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk12 = 0x1B57;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk18 = 1.0f;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk1C = 1.0f;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk30->unk4B = 0xFF;
-        ((struct demo18Cut0Task3Thread8Act5_Obj *) D_8038D8D0)->unk20->unk22 = 1;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk4 = 50.2000008f;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk8 = 10.5f;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unkC = (-47.7000008f);
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk12 = 0x1B57;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk18 = 1.0f;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk1C = 1.0f;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk30->unk4B = 0xFF;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *) gDemoMeshDobjs)->unk20->unk22 = 1;
         demoFrameTimerStart(3, 8);
         return 6;
     }

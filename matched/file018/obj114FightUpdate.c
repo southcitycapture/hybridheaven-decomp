@@ -37,7 +37,7 @@ struct obj114BlendMotion18_Struct;
 void obj114BlendMotion18(struct obj114BlendMotion18_Struct *arg0, s32 arg1);
 #ifndef AD /* only in the real file, where this function comes first */
 struct obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 #endif
 
 s32 obj114FightUpdate(obj114FightUpdate_Struct *arg0) {

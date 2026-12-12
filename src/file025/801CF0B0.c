@@ -10,8 +10,8 @@ extern void humanoidSetBodyMotion();
 extern s32 modelCreate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void demoActor30WaitModel();
 extern s32 D_801DADE0;
-extern s32 D_801DADFC;
-extern s32 D_801DAE00;
+extern s32 gDemoActor30MotionSetReq;
+extern s32 gDemoActor30MotionBlendReq;
 extern s32 D_801DAE08;
 extern s32 D_801DADE4;
 extern s32 D_801DAE0C;
@@ -19,8 +19,8 @@ extern s32 D_801E1230;
 
 void demoActor30Init(s32 arg0, s32 arg1) {
     D_801E1230 = arg0;
-    D_801DADFC = 0;
-    D_801DAE00 = 0;
+    gDemoActor30MotionSetReq = 0;
+    gDemoActor30MotionBlendReq = 0;
     D_801DAE08 = 1;
     D_801DADE0 = 0;
     D_801DADE4 = 0;
@@ -88,17 +88,17 @@ void demoActor30Main(struct demoActor30Main_P *arg0, s32 arg1_) {
         gobjSetMidProc(arg0, demoActor30Main);
         return;
     }
-    if (D_801DADFC != 0) {
+    if (gDemoActor30MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor30Main_Struct *)D_801DADFC);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor30Main_Struct *)gDemoActor30MotionSetReq);
         q = arg0->q;
         q->f = 1;
-        D_801DADFC = 0;
+        gDemoActor30MotionSetReq = 0;
     }
-    p = (struct demoActor30Main_Struct *)D_801DAE00;
+    p = (struct demoActor30Main_Struct *)gDemoActor30MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->q, *p, (u32)p->z) != 0) {
-            D_801DAE00 = 0;
+            gDemoActor30MotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->q) != 0) {
@@ -123,16 +123,16 @@ void demoActor30Main(struct demoActor30Main_P *arg0, s32 arg1_) {
 
 
 s32 demoActor30IsBlending(void) {
-    return D_801DAE00 != 0;
+    return gDemoActor30MotionBlendReq != 0;
 }
 
 
 
 s32 demoActor30MotionDone(void) {
-    if (D_801DAE00 != 0) {
+    if (gDemoActor30MotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DADFC != 0) {
+    if (gDemoActor30MotionSetReq != 0) {
         return 0;
     }
     return D_801DAE08;
@@ -308,7 +308,7 @@ void demoActor30AlphaFadeStep(s32 arg0) {
 #define demoActor11CWaitModel demoActor11CWaitModel__demoActor11CInit
 
 extern s32 D_801DAEB0;
-extern s32 D_801DAECC;
+extern s32 gDemoActor11CMotionSetReq;
 extern s32 D_801DAED0;
 extern s32 D_801DAEF0;
 extern s32 D_801DAEF4;
@@ -316,7 +316,7 @@ extern void demoActor11CWaitModel();
 
 void demoActor11CInit(s32 arg0, s32 arg1) {
     D_801DAEB0 = arg0;
-    D_801DAECC = 0;
+    gDemoActor11CMotionSetReq = 0;
     D_801DAED0 = 0;
     D_801DAEF0 = 1;
     D_801DAEF4 = 0;
@@ -444,12 +444,12 @@ void demoActor11CMain(struct demoActor11CMain_S *arg0, struct demoActor11CMain_A
         gobjSetMidProc(arg0, (void (*)(void))D_801CFAC8);
         return;
     }
-    if (D_801DAECC != 0) {
+    if (gDemoActor11CMotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor11CMain_V *)D_801DAECC);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor11CMain_V *)gDemoActor11CMotionSetReq);
         p = arg0->p5C;
         p[0x76] = 1;
-        D_801DAECC = 0;
+        gDemoActor11CMotionSetReq = 0;
     }
     p = (u8 *)D_801DAED0;
     if (p != 0) {
@@ -503,7 +503,7 @@ s32 demoActor11CMotionDone(void) {
     if (D_801DAED0 != 0) {
         return 0;
     }
-    if (D_801DAECC != 0) {
+    if (gDemoActor11CMotionSetReq != 0) {
         return 0;
     }
     return D_801DAEF0;
@@ -574,16 +574,16 @@ void demoActor11CAlphaFadeStep(s32 arg0) {
 #define demoActor57AWaitModel demoActor57AWaitModel__demoActor57AInit
 
 extern s32 D_801E12C0;
-extern s32 D_801DAF18;
-extern s32 D_801DAF1C;
+extern s32 gDemoActor57AMotionSetReq;
+extern s32 gDemoActor57AMotionBlendReq;
 extern s32 D_801DAF40;
 extern s32 D_801DAF00;
 extern void demoActor57AWaitModel();
 
 void demoActor57AInit(s32 arg0, s32 arg1) {
     D_801E12C0 = arg0;
-    D_801DAF18 = 0;
-    D_801DAF1C = 0;
+    gDemoActor57AMotionSetReq = 0;
+    gDemoActor57AMotionBlendReq = 0;
     D_801DAF40 = 1;
     D_801DAF00 = 0;
     modelCreate(arg0, 0x57, 0, 4, demoActor57AWaitModel);
@@ -738,17 +738,17 @@ void demoActor57AMain(struct demoActor57AMain_A0 *arg0, struct demoActor2DMain_O
         gobjSetMidProc(arg0, (void (*)(void))D_801D01B4);
         return;
     }
-    if (D_801DAF18 != 0) {
+    if (gDemoActor57AMotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor2DMain_S3 *)D_801DAF18);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor2DMain_S3 *)gDemoActor57AMotionSetReq);
         p = (struct demoActor2DMain_F3 *)arg0->unk5C;
         ((struct demoActor57AMain_In *)p)->unk76 = 1;
-        D_801DAF18 = 0;
+        gDemoActor57AMotionSetReq = 0;
     }
-    p = (struct demoActor2DMain_F3 *)D_801DAF1C;
+    p = (struct demoActor2DMain_F3 *)gDemoActor57AMotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->unk5C, *p, (u32)p->c) != 0) {
-            D_801DAF1C = 0;
+            gDemoActor57AMotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->unk5C) != 0) {
@@ -784,16 +784,16 @@ void demoActor57ASetChildVisible(s32 arg0) {
 
 
 s32 demoActor57AIsBlending(void) {
-    return D_801DAF1C != 0;
+    return gDemoActor57AMotionBlendReq != 0;
 }
 
 
 
 s32 demoActor57AMotionDone(void) {
-    if (D_801DAF1C != 0) {
+    if (gDemoActor57AMotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DAF18 != 0) {
+    if (gDemoActor57AMotionSetReq != 0) {
         return 0;
     }
     return D_801DAF40;

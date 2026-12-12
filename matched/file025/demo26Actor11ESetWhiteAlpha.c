@@ -22,7 +22,7 @@ struct demo26Actor11ESetWhiteAlpha_StructRoot {
     u8 pad[0x5C];
     struct demo26Actor11ESetWhiteAlpha_StructList *list;
 };
-extern u8 D_801DA138[];
+extern u8 gDemoWhiteFadeDl[];
 
 extern s32 gobjCollectDobjs(void *);
 void demo26Actor11ESetWhiteAlpha(u8 arg0) {
@@ -43,7 +43,7 @@ void demo26Actor11ESetWhiteAlpha(u8 arg0) {
             } else {
                 data = (*object)->data;
                 data->flags |= 0x100;
-                (*object)->data->callback = (s32)D_801DA138 | 0x40000000;
+                (*object)->data->callback = (s32)gDemoWhiteFadeDl | 0x40000000;
                 (*object)->data->r = 0xFF;
                 (*object)->data->g = 0xFF;
                 (*object)->data->b = 0xFF;

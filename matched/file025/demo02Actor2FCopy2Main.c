@@ -31,17 +31,17 @@ void demo02Actor2FCopy2Main(struct demo02Actor2FCopy2Main_StructT *arg0, struct 
         gobjSetMidProc(arg0, D_801D2D3C);
         return;
     }
-    if (D_801DB334 != 0) {
+    if (gDemo02Actor2FCopy2MotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo02Actor2FCopy2Main_StructA *)D_801DB334);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo02Actor2FCopy2Main_StructA *)gDemo02Actor2FCopy2MotionSetReq);
         q = arg0->u5C;
         q->u76 = 1;
-        D_801DB334 = 0;
+        gDemo02Actor2FCopy2MotionSetReq = 0;
     }
-    p = (struct demo02Actor2FCopy2Main_StructB *)D_801DB338;
+    p = (struct demo02Actor2FCopy2Main_StructB *)gDemo02Actor2FCopy2MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
-            D_801DB338 = 0;
+            gDemo02Actor2FCopy2MotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->u5C) != 0) {

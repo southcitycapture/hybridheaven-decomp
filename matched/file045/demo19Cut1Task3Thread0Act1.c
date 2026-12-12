@@ -3,7 +3,7 @@
 extern u8 D_801E83A0[];
 extern u8 D_801E83B0[];
 extern u8 D_801E83C0[];
-extern u8 D_801D9F00[];
+extern u8 gDemoGlowNoZDl[];
 
 typedef struct demo19Cut1Task3Thread0Act1_Struct2 {
     u8 pad0[4];
@@ -35,7 +35,7 @@ typedef struct demo19Cut1Task3Thread0Act1_Struct1 {
     demo19Cut1Task3Thread0Act1_Struct2 *unk30;
 } demo19Cut1Task3Thread0Act1_Struct1;
 
-#define OBJ4918 ((demo19Cut1Task3Thread0Act1_Struct1 **)D_8038D8D0)
+#define OBJ4918 ((demo19Cut1Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)
 
 s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
@@ -43,20 +43,20 @@ s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     if (*(s32 *)((u8 *)demoGetTask(2) + 0xC) < 2) {
         return 1;
     }
-    dobjCreate(D_8038D8CC, D_801E83A0);
-    dobjCreate(D_8038D8CC, D_801E83A0);
-    dobjCreate(D_8038D8CC, D_801E83B0);
-    dobjCreate(D_8038D8CC, D_801E83C0);
+    dobjCreate(gDemoMeshObj, D_801E83A0);
+    dobjCreate(gDemoMeshObj, D_801E83A0);
+    dobjCreate(gDemoMeshObj, D_801E83B0);
+    dobjCreate(gDemoMeshObj, D_801E83C0);
     for (i = 0; i != 2; i++) {
-        dobjCreate(D_8038D8CC, D_801E83A0);
+        dobjCreate(gDemoMeshObj, D_801E83A0);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x463, 2);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x463, 3);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x463, 4);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x463, 5);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x464, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x464, 2);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x463, 2);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x463, 3);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x463, 4);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x463, 5);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x464, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x464, 2);
     OBJ4918[0]->unk30->unk4 = 0.0f;
     OBJ4918[0]->unk30->unk8 = 0.0f;
     OBJ4918[0]->unk30->unkC = 0.0f;
@@ -68,7 +68,7 @@ s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ4918[1]->unk30->unk8 = 0.0f;
     OBJ4918[1]->unk30->unkC = 0.0f;
     OBJ4918[1]->unk30->unk12 = 0;
-    OBJ4918[1]->unk30->unk30 = (s32)D_801D9F00 | 0x40000000;
+    OBJ4918[1]->unk30->unk30 = (s32)gDemoGlowNoZDl | 0x40000000;
     OBJ4918[1]->unk30->unk24 = 0x300;
     OBJ4918[1]->unk30->unk48 = 0;
     OBJ4918[1]->unk30->unk49 = 0xFF;
@@ -82,7 +82,7 @@ s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ4918[2]->unk30->unk8 = 0.0f;
     OBJ4918[2]->unk30->unkC = 0.0f;
     OBJ4918[2]->unk30->unk12 = 0;
-    OBJ4918[2]->unk30->unk30 = (s32)D_801D9F00 | 0x40000000;
+    OBJ4918[2]->unk30->unk30 = (s32)gDemoGlowNoZDl | 0x40000000;
     OBJ4918[2]->unk30->unk24 = 0x300;
     OBJ4918[2]->unk30->unk48 = 0;
     OBJ4918[2]->unk30->unk49 = 0xFF;
@@ -96,7 +96,7 @@ s32 demo19Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ4918[3]->unk30->unk8 = 0.0f;
     OBJ4918[3]->unk30->unkC = 0.0f;
     OBJ4918[3]->unk30->unk12 = 0;
-    OBJ4918[3]->unk30->unk30 = (s32)D_801DA088 | 0x40000000;
+    OBJ4918[3]->unk30->unk30 = (s32)gDemoTexDecalXluDl | 0x40000000;
     OBJ4918[3]->unk30->unk24 = 0x100;
     OBJ4918[3]->unk30->unk48 = 0xFF;
     OBJ4918[3]->unk30->unk49 = 0xFF;

@@ -13,8 +13,8 @@ typedef struct demoCrossFadeBoardInit_Gfx {
 } demoCrossFadeBoardInit_Gfx;
 
 extern demoCrossFadeBoardInit_Gfx *gDemoCrossFadeBoardGfxNext;
-extern u8 D_80400000[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gFrameBuffers[];
 
 #define G(c0, c1) { demoCrossFadeBoardInit_Gfx *_g = gDemoCrossFadeBoardGfxNext++; _g->w0 = (c0); _g->w1 = (c1); }
 
@@ -48,7 +48,7 @@ void demoCrossFadeBoardInit(s32 arg0, s32 arg1) {
     G(0xE3001001, 0);
     G(0xE3000C00, 0);
     if (mainIsHiRes() != 0) {
-        for (i = 0, img = D_80400000; i < 153; i++) {
+        for (i = 0, img = gFrameBuffersHiRes; i < 153; i++) {
             G(0xFD100000, (u32)(img + (i * 3) * 1280 + 0x200000));
             G(0xF5100000, 0x070982A0);
             G(0xE6000000, 0);
@@ -61,7 +61,7 @@ void demoCrossFadeBoardInit(s32 arg0, s32 arg1) {
             G(0xF1000000, 0x04000400);
         }
     } else {
-        for (i = 0, img = D_8038F800; i < 39; i++) {
+        for (i = 0, img = gFrameBuffers; i < 39; i++) {
             G(0xFD100000, (u32)(img + (i * 6) * 640 + 0x4B000));
             G(0xF5100000, 0x07098290);
             G(0xE6000000, 0);

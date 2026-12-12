@@ -21,7 +21,7 @@ extern u8 D_80062D20[];
 extern s32 dobjIsShown(void *);
 
 
-extern struct hitCollectNodes_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *gTreeWalkStack[];
 
 void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
     struct hitCollectNodes_Struct *s1;
@@ -49,12 +49,12 @@ void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
             }
             if (arg1->unk8 != NULL) {
                 if (s1 != NULL) {
-                    D_8008D5D8[s2] = s1;
+                    gTreeWalkStack[s2] = s1;
                     s2++;
                 }
                 arg1 = arg1->unk8;
             } else if (s1 == NULL && (t = s2 - 1, s2 != 0)) {
-                arg1 = D_8008D5D8[t];
+                arg1 = gTreeWalkStack[t];
                 s2 = t;
             } else {
                 arg1 = s1;

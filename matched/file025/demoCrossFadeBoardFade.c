@@ -5,7 +5,7 @@ typedef struct demoCrossFadeBoardCreate_Struct {
     u16 unkA4;
     u16 unkA6;
 } demoCrossFadeBoardCreate_Struct;
-extern demoCrossFadeBoardCreate_Struct D_800892B0;
+extern demoCrossFadeBoardCreate_Struct gMainWork;
 extern f32 gDemoCrossFadeBoardAlpha;
 extern void gobjSetMidProc(void *, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -30,8 +30,8 @@ void demoCrossFadeBoardFade(demoCrossFadeBoardFade_S1 *arg0, demoCrossFadeBoardF
     gDemoCrossFadeBoardAlpha -= 1.70000005f;
     if (gDemoCrossFadeBoardAlpha <= 1.5f) {
         (*arg1)->unk22 = 0;
-        D_800892B0.unkA6 = 0;
-        D_800892B0.unkA4 = 0;
+        gMainWork.unkA6 = 0;
+        gMainWork.unkA4 = 0;
         arg0->unk90 = 0;
         gobjSetMidProc(arg0, demoCrossFadeBoardFree);
     }

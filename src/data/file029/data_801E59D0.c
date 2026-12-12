@@ -3,7 +3,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 D_80164EF0[];
 extern void demo03Cut0Task0Thread0Act0Camera();
 extern void demo03Cut0Task0Thread0Act10Goto11();
 extern void demo03Cut0Task0Thread0Act11CameraWait();
@@ -256,6 +255,7 @@ extern void demo03Cut0Task8Thread0Act6Goto7();
 extern void demo03Cut0Task8Thread0Act7Goto8();
 extern void demo03Cut0Task8Thread0Act8Goto9();
 extern void demo03Cut0Task8Thread0Act9Wait();
+extern u8 gModelDobjArgs[];
 extern u32 D_801E607C[];
 extern u32 D_801E6120[];
 extern u32 D_801E6128[];
@@ -480,7 +480,7 @@ u32 D_801E6154[0x2] = {
 };
 
 u32 D_801E615C[0x4] = {
-    0x000025E0, 0x80000600, 0x10000006, (u32)D_80164EF0,
+    0x000025E0, 0x80000600, 0x10000006, (u32)gModelDobjArgs,
 };
 
 u32 D_801E616C[0xB] = {

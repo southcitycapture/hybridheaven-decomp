@@ -72,7 +72,7 @@ typedef struct demo27Sprite1141Main_Struct {
 void demo27Sprite1141Main(demo27Sprite1141Main_Struct *arg0, demo27Sprite1139Init_Struct2 **arg1);
 
 
-extern u8 D_801D9B60[];
+extern u8 gDemoBillboard16Dl[];
 extern u8 D_801DA5D8[];
 extern void D_800058DC(void *, void *, u32);
 
@@ -82,7 +82,7 @@ void demo27Sprite1141Init(demo27Sprite1139Init_Struct *arg0, demo27Sprite1139Ini
     dobjCreate(arg0, D_801DA5D8);
     gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9B60;
+    (*arg1)->unk30->unk28 = gDemoBillboard16Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x475, 0);

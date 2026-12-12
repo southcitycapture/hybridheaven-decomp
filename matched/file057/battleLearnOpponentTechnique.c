@@ -3,7 +3,7 @@ extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 
 typedef struct battleLearnOpponentTechnique_StructEnt {
     u8 unk0;
@@ -85,9 +85,9 @@ s32 battleLearnOpponentTechnique(void) {
                     a0 = 2;
                     ENT(p->unkA)->unk0 = a0;
                     tab[p->unkA ^ 1].unk0 = a0;
-                    D_80240730[D_80240730[0x20]] = p->unkA;
-                    D_80240730[D_80240730[0x20] + 1] = p->unkA ^ 1;
-                    D_80240730[0x20] = D_80240730[0x20] + 2;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20]] = p->unkA;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20] + 1] = p->unkA ^ 1;
+                    gBattleGrowthLog[0x20] = gBattleGrowthLog[0x20] + 2;
                     lv = p->unkA;
                     if ((s32)lv < 0xE) {
                         g->unk7D1 = g->unk7D1 + 2;
@@ -102,8 +102,8 @@ s32 battleLearnOpponentTechnique(void) {
                 if ((s32)lv < 0x52) {
                     a0 = 2;
                     ENT(p->unkA)->unk0 = a0;
-                    D_80240730[D_80240730[0x20]] = p->unkA;
-                    D_80240730[0x20]++;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20]] = p->unkA;
+                    gBattleGrowthLog[0x20]++;
                     g->unk7D7++;
                     goto ret1;
                 }

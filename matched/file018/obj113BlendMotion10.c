@@ -11,7 +11,7 @@ s32 arg1;
 {
     struct obj113BlendMotion2_Inner *p = arg0->unk5C;
     struct obj113BlendMotion2_Inner **pp = &p;
-    if (objMotionStep(arg1, p, D_80258D80, 10) == 0) {
+    if (objMotionStep(arg1, p, gObj113Motion04, 10) == 0) {
         motionPlay(arg1, *pp);
         if (arg0->unk94-- == 0) {
             (*pp)->unk78 = 1;

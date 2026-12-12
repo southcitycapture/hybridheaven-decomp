@@ -26,17 +26,17 @@ typedef struct demo21Cut0Task4Thread0Act2_StructP {
     demo21Cut0Task4Thread0Act2_StructQ *unk8;
 } demo21Cut0Task4Thread0Act2_StructP;
 
-extern demo21Cut0Task4Thread0Act2_StructP *D_801DAB14;
+extern demo21Cut0Task4Thread0Act2_StructP *gDemoTask4Obj;
 
 s32 demo21Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     demo21Cut0Task4Thread0Act2_StructR *temp_v0;
 
-    temp_v0 = D_801DAB14->unk8->unk24;
+    temp_v0 = gDemoTask4Obj->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 0.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = 100.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk12 = 0;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk8 = 0.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unkC = 100.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk12 = 0;
         demoMotionSet(0, 0x03480062, 0, 1, 1.0f);
         return 3;
     }

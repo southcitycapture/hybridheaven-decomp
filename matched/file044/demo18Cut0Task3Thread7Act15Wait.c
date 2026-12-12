@@ -22,16 +22,16 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad14[0x8];
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 extern void demoFrameTimerStart(s32, s32);                       /* extern */
 s32 demo18Cut0Task3Thread7Act15Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x118C2F) != 0) {
-        D_8038D8D0->unk1C->unk30->unk4 = 42.7999992f;
-        D_8038D8D0->unk1C->unk30->unk8 = 11.6999998f;
-        D_8038D8D0->unk1C->unk30->unkC = 1.70000005f;
-        D_8038D8D0->unk1C->unk30->unk12 = 0x878;
-        D_8038D8D0->unk1C->unk30->unk4B = 0xFF;
-        D_8038D8D0->unk1C->unk22 = 1;
+        gDemoMeshDobjs->unk1C->unk30->unk4 = 42.7999992f;
+        gDemoMeshDobjs->unk1C->unk30->unk8 = 11.6999998f;
+        gDemoMeshDobjs->unk1C->unk30->unkC = 1.70000005f;
+        gDemoMeshDobjs->unk1C->unk30->unk12 = 0x878;
+        gDemoMeshDobjs->unk1C->unk30->unk4B = 0xFF;
+        gDemoMeshDobjs->unk1C->unk22 = 1;
         demoFrameTimerStart(3, 7);
         return 0x10;
     }

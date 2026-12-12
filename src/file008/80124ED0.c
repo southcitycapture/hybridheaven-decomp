@@ -390,27 +390,27 @@ typedef struct fileStreamBegin_Struct {
     u8 unk42EC;
 } fileStreamBegin_Struct;
 
-extern fileStreamBegin_Struct D_800892B0;
+extern fileStreamBegin_Struct gMainWork;
 
 s32 fileStreamBegin(s32 arg0) {
-    if (D_800892B0.unk42A0 != 0) {
+    if (gMainWork.unk42A0 != 0) {
         return 0;
     }
-    D_800892B0.unk42A0 = 1;
-    D_800892B0.unk42A4 = 0;
-    D_800892B0.unk42A8 = 0;
-    D_800892B0.unk42AD = 0;
-    D_800892B0.unk42B0 = 0;
-    D_800892B0.unk42B4 = 0;
-    D_800892B0.unk42B8 = 0;
-    D_800892B0.unk42BC = 0;
-    D_800892B0.unk42C4 = 0;
-    D_800892B0.unk42CC = arg0;
-    D_800892B0.unk42AC = 0;
-    D_800892B0.unk42EC = 0;
-    D_800892B0.unk42C1 = 0;
-    D_800892B0.unk42C0 = 0;
-    D_800892B0.unk42C8 = 0;
+    gMainWork.unk42A0 = 1;
+    gMainWork.unk42A4 = 0;
+    gMainWork.unk42A8 = 0;
+    gMainWork.unk42AD = 0;
+    gMainWork.unk42B0 = 0;
+    gMainWork.unk42B4 = 0;
+    gMainWork.unk42B8 = 0;
+    gMainWork.unk42BC = 0;
+    gMainWork.unk42C4 = 0;
+    gMainWork.unk42CC = arg0;
+    gMainWork.unk42AC = 0;
+    gMainWork.unk42EC = 0;
+    gMainWork.unk42C1 = 0;
+    gMainWork.unk42C0 = 0;
+    gMainWork.unk42C8 = 0;
     return 1;
 }
 
@@ -435,33 +435,33 @@ u16 fileEnsureLoaded(u16 arg0)
 {
     u16 *id = &arg0;
 
-    if (D_800892B0.unk42A0 != 0) {
+    if (gMainWork.unk42A0 != 0) {
         if (*id == 0) {
             return 1;
         }
         if (*id >= 0x271) {
             return 0;
         }
-        if (D_800892B0.unk42C0 == 0) {
+        if (gMainWork.unk42C0 == 0) {
             if (resFindFile(*id) != -1) {
                 return 2;
             }
-            D_800892B0.unk42A8 = 0;
-            D_800892B0.unk42C0 = 1;
+            gMainWork.unk42A8 = 0;
+            gMainWork.unk42C0 = 1;
         }
-        if (D_800892B0.unk42C0 == 1) {
-            if (*((u8 *) &D_800892B0 + 0x42FF) != 0) {
-                D_800892B0.unk42C4 = fileLoadAtHeapTopStep(*id);
+        if (gMainWork.unk42C0 == 1) {
+            if (*((u8 *) &gMainWork + 0x42FF) != 0) {
+                gMainWork.unk42C4 = fileLoadAtHeapTopStep(*id);
             } else {
-                D_800892B0.unk42C4 = fileLoadAllocStep(*id);
+                gMainWork.unk42C4 = fileLoadAllocStep(*id);
             }
-            if (D_800892B0.unk42C4 == 0) {
+            if (gMainWork.unk42C4 == 0) {
                 return 0;
             }
-            D_800892B0.unk42C0 = 2;
+            gMainWork.unk42C0 = 2;
         }
-        if (fileFillTexturesStep(*id, D_800892B0.unk42C4) != 0) {
-            D_800892B0.unk42C0 = 0;
+        if (fileFillTexturesStep(*id, gMainWork.unk42C4) != 0) {
+            gMainWork.unk42C0 = 0;
             return 1;
         }
         return 0;
@@ -471,15 +471,15 @@ u16 fileEnsureLoaded(u16 arg0)
             case 0:
                 break;
             default:
-                D_800892B0.unk42C4 = fileLoadAlloc(*id);
-                fileFillTextures(*id, D_800892B0.unk42C4);
+                gMainWork.unk42C4 = fileLoadAlloc(*id);
+                fileFillTextures(*id, gMainWork.unk42C4);
                 return 1;
         }
     }
     return 2;
 }
 
-#define D_80037744 D_80037744__roomRunScript
+#define gDebugPrintOn gDebugPrintOn__roomRunScript
 #define D_8008D558 D_8008D558__roomRunScript
 #define gKindTable gKindTable__roomRunScript
 #define gRoomTable gRoomTable__roomRunScript
@@ -501,7 +501,7 @@ u16 fileEnsureLoaded(u16 arg0)
 #define paramInitKiosk paramInitKiosk__roomRunScript
 #define demoSetTimelineMode demoSetTimelineMode__roomRunScript
 #define demoSetNumber demoSetNumber__roomRunScript
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
 typedef struct roomSpawnPlacements_Struct {
@@ -544,7 +544,7 @@ typedef struct roomRunScript_StructState {
 
 #undef B
 #undef CUR
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8008D558
 #undef gKindTable
 #undef gRoomTable
@@ -569,7 +569,7 @@ typedef struct roomRunScript_StructState {
 #undef paramInitKiosk
 #undef demoSetTimelineMode
 #undef demoSetNumber
-#define D_80037744 D_80037744__roomRunScript_999dc27e
+#define gDebugPrintOn gDebugPrintOn__roomRunScript_999dc27e
 #define D_8008D558 D_8008D558__roomRunScript_999dc27e
 #define gKindTable gKindTable__roomRunScript_999dc27e
 #define gRoomTable gRoomTable__roomRunScript_999dc27e
@@ -600,7 +600,7 @@ typedef struct roomSpawnPlacements_Struct {
     s16 * unkC;
 } roomSpawnPlacements_Struct;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
 extern roomSpawnPlacements_Struct *gRoomTable[];
@@ -697,10 +697,10 @@ s32 roomRunScript(u16 arg0, u16 arg1)
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
                 H(0x32) = *++p;
-                if (D_80037744) {
+                if (gDebugPrintOn) {
                     DPRINT((op));
                 }
-                if (D_80037744[0] != 0) {
+                if (gDebugPrintOn[0] != 0) {
                     DPRINT((cam, H(0x32)));
                 }
             } else {
@@ -723,10 +723,10 @@ s32 roomRunScript(u16 arg0, u16 arg1)
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
                 F(0x1128) = *++p;
-                if (D_80037744) {
+                if (gDebugPrintOn) {
                     DPRINT((op));
                 }
-                if (D_80037744[0] != 0) {
+                if (gDebugPrintOn[0] != 0) {
                     DPRINT((cam, H(0x32)));
                 }
             } else {
@@ -883,7 +883,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef F
 #undef ST
 #undef CUR
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8008D558
 #undef gKindTable
 #undef gRoomTable
@@ -908,7 +908,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef demoSetNumber
 #define B(o) (*(s8 *)(gGameWork + (o)))
 #define CUR (*(s16 **)(D_8008D54C + 8))
-#define D_80037744 D_80037744__roomRunScript
+#define gDebugPrintOn gDebugPrintOn__roomRunScript
 #define D_8008D558 D_8008D558__roomRunScript
 #define gKindTable gKindTable__roomRunScript
 #define gRoomTable gRoomTable__roomRunScript
@@ -938,7 +938,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef F
 #undef ST
 #undef CUR
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8008D558
 #undef gKindTable
 #undef gRoomTable
@@ -961,7 +961,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
 #undef demoSetTimelineMode
 #undef demoSetNumber
 
-#define D_80037744 D_80037744__roomSpawnPlacementList
+#define gDebugPrintOn gDebugPrintOn__roomSpawnPlacementList
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
 #define gGameWork gGameWork__roomSpawnPlacementList
 #define roomResetFrameFlags_Struct roomResetFrameFlags_Struct__roomSpawnPlacementList
@@ -1012,17 +1012,17 @@ typedef struct roomSpawnPlacementList_G {
     u16 unk104;
 } roomSpawnPlacementList_G;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern roomSpawnPlacementList_Args *B_801760C0[];
 extern roomSpawnPlacementList_Obj *D_8012C4D0(s32, roomSpawnPlacementList_Args, s32);
 extern void debugHalt(s32);
 
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8012C4D0
 #undef gGameWork
 #undef debugHalt
 #define B_801760C0 B_801760C0__roomSpawnPlacementList_e1be8ed0
-#define D_80037744 D_80037744__roomSpawnPlacementList_e1be8ed0
+#define gDebugPrintOn gDebugPrintOn__roomSpawnPlacementList_e1be8ed0
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList_e1be8ed0
 #define gGameWork gGameWork__roomSpawnPlacementList_e1be8ed0
 #define roomSpawnPlacementList_Args roomSpawnPlacementList_Args__roomSpawnPlacementList_e1be8ed0
@@ -1068,7 +1068,7 @@ typedef struct roomSpawnPlacementList_G {
     u16 unk104;
 } roomSpawnPlacementList_G;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern roomSpawnPlacementList_Args *B_801760C0[];
 extern roomSpawnPlacementList_Obj *D_8012C4D0(void *arg0, roomSpawnPlacementList_Args arg1, s32 arg2);
 extern void debugHalt(s32);
@@ -1088,7 +1088,7 @@ u16 arg1;
       {
         if (var_v0 == 0xFFFF)
         {
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((arg0->unk2));
           }
@@ -1107,7 +1107,7 @@ u16 arg1;
           {
             debugHalt(1);
           }
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((temp_v0));
           }
@@ -1121,7 +1121,7 @@ u16 arg1;
 }
 #undef DPRINT
 #undef B_801760C0
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8012C4D0
 #undef gGameWork
 #undef roomSpawnPlacementList_Args
@@ -1129,11 +1129,11 @@ u16 arg1;
 #undef roomSpawnPlacementList_G
 #undef roomSpawnPlacementList_Obj
 #undef debugHalt
-#define D_80037744 D_80037744__roomSpawnPlacementList
+#define gDebugPrintOn gDebugPrintOn__roomSpawnPlacementList
 #define D_8012C4D0 D_8012C4D0__roomSpawnPlacementList
 #define gGameWork gGameWork__roomSpawnPlacementList
 #define debugHalt debugHalt__roomSpawnPlacementList
-#undef D_80037744
+#undef gDebugPrintOn
 #undef D_8012C4D0
 #undef gGameWork
 #undef roomResetFrameFlags_Struct
@@ -1314,7 +1314,7 @@ typedef struct roomSpawnPlacementGroupList_G {
     u16 unk104;
 } roomSpawnPlacementGroupList_G;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern roomSpawnPlacementGroupList_Args *gPlacementTypeDescs[];
 extern roomSpawnPlacementGroupList_Obj *objCreate(s32, roomSpawnPlacementGroupList_Args, s32);
 extern void debugHalt(s32);
@@ -1382,7 +1382,7 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
       {
         if (var_v0 == 0xFFFF)
         {
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((var_s0->unk2));
           }
@@ -1401,7 +1401,7 @@ void roomSpawnPlacementGroupList(roomSpawnPlacementGroupList_Entry *arg0, u16 ar
           {
             debugHalt(1);
           }
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((temp_v0));
           }
@@ -1706,26 +1706,26 @@ s32 fileLoadThrottled(s32 arg0, u16 arg1, u8 arg2) {
         return 0;
     }
     if (f != 0) {
-        if (*(u32 *)((u8 *)&D_800892B0 + 0x42D0) >= 0x3001U) {
+        if (*(u32 *)((u8 *)&gMainWork + 0x42D0) >= 0x3001U) {
             gGameWork.unk181 = 1;
             return 0;
         }
     } else {
-        if (*(u32 *)((u8 *)&D_800892B0 + 0x42D0) >= 0x3001U) {
+        if (*(u32 *)((u8 *)&gMainWork + 0x42D0) >= 0x3001U) {
             gGameWork.unk181 = 1;
             return 0;
         }
     }
     if (f != 0) {
-        *((u8 *)&D_800892B0 + 0x42FF) = 1;
+        *((u8 *)&gMainWork + 0x42FF) = 1;
     }
-    if (D_801267B8(arg1, 0x3000, &D_800892B0, f) != 1) {
+    if (D_801267B8(arg1, 0x3000, &gMainWork, f) != 1) {
         gGameWork.unk181 = 1;
-        *((u8 *)&D_800892B0 + 0x42FF) = 0;
+        *((u8 *)&gMainWork + 0x42FF) = 0;
         gGameWork.unk188 = arg0;
         return 0;
     }
-    *((u8 *)&D_800892B0 + 0x42FF) = 0;
+    *((u8 *)&gMainWork + 0x42FF) = 0;
     return 1;
 }
 
@@ -2108,7 +2108,7 @@ extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f
 extern void func_801C3B10(s32);
 extern void battleFighterInit();
 extern const u8 D_8018C734[];
-extern u8 D_8023C250[];
+extern u8 gBattleMgrDesc[];
 extern s32 D_801BBCCC;
 extern battleStartFromField_StructMid *D_801BBCD8;
 
@@ -2117,7 +2117,7 @@ s32 battleStartFromField(battleStartFromField_StructObj *arg0) {
 
     hudHpShow();
     ((battleStartFromField_StructGlobal *)&gGameWork)->unk1031 = 0;
-    gobjCreateChild(((battleStartFromField_StructGlobal *)&gGameWork)->unk58, D_8023C250);
+    gobjCreateChild(((battleStartFromField_StructGlobal *)&gGameWork)->unk58, gBattleMgrDesc);
     camera_changeEX(D_8018C734, 0x674, arg0, 3, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
     arg0->unk2C = 0x83E0;
     arg0->unk4C = 0xA;
@@ -2445,18 +2445,18 @@ void kindPreloadFiles(s32 arg0) {
 #undef OBJ
 #undef D_8008934C
 #undef gGameWork
-#undef D_801BCD48
-#undef D_801BCD4C
-#undef D_801BCD50
+#undef gHiliteLookAt
+#undef gHilite
+#undef gHiliteMtx
 #undef D_801BCD58
 #undef guLookAtHilite
 #undef roomLightMain_StructObj
 #undef roomLightMain_StructPos
 #define D_8008934C D_8008934C__roomLightMain
 #define gGameWork gGameWork__roomLightMain
-#define D_801BCD48 D_801BCD48__roomLightMain
-#define D_801BCD4C D_801BCD4C__roomLightMain
-#define D_801BCD50 D_801BCD50__roomLightMain
+#define gHiliteLookAt gHiliteLookAt__roomLightMain
+#define gHilite gHilite__roomLightMain
+#define gHiliteMtx gHiliteMtx__roomLightMain
 #define D_801BCD58 D_801BCD58__roomLightMain
 #define OBJ ((roomLightMain_StructObj *)S.unkE8)
 #define S (*(T_gGameWork *)gGameWork)
@@ -2465,9 +2465,9 @@ void kindPreloadFiles(s32 arg0) {
 #undef OBJ
 #undef D_8008934C
 #undef gGameWork
-#undef D_801BCD48
-#undef D_801BCD4C
-#undef D_801BCD50
+#undef gHiliteLookAt
+#undef gHilite
+#undef gHiliteMtx
 #undef D_801BCD58
 #undef T_gGameWork
 #undef guLookAtHilite

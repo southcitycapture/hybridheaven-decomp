@@ -15,7 +15,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     u8 pad0[0xC];
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
-extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
+extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *gDemoMeshDobjs;
 
 
 extern f32 D_801FC830;
@@ -32,7 +32,7 @@ struct demo00Cut2Task3Thread0Act2Wait_StructNode {
     u8 pad[0x30];
     struct demo00Cut2Task3Thread0Act2Wait_StructLeaf *leaf;
 };
-#define ITEMS ((struct demo00Cut2Task3Thread0Act2Wait_StructNode **)D_8038D8D0)
+#define ITEMS ((struct demo00Cut2Task3Thread0Act2Wait_StructNode **)gDemoMeshDobjs)
 
 s32 demo00Cut2Task3Thread0Act2Wait(s32 arg0, s32 arg1) {
     s32 i;

@@ -1,40 +1,40 @@
 #include "context.h"
 
-extern u8 D_801E0A48[];
+extern u8 gDemoTask4KindFiles[];
 extern s32 demoLoadKindFiles(s32, void *);
 extern s32 demoTask4ModelsAdd(void);
 extern s32 demoMotionBindSet(s32, s32);
 extern s32 demoMotionBindBlend(s32, s32);
 extern u8 func_801DAE70[];
-extern u8 D_801DB314[];
-extern u8 D_801DB318[];
-extern u8 D_801DB334[];
-extern u8 D_801DB338[];
-extern u8 D_801DB354[];
-extern u8 D_801DB358[];
-extern u8 D_801DB164[];
-extern u8 D_801DB660[];
-extern u8 D_801DB664[];
+extern u8 gDemo02Actor2FMotionSetReq[];
+extern u8 gDemo02Actor2FMotionBlendReq[];
+extern u8 gDemo02Actor2FCopy2MotionSetReq[];
+extern u8 gDemo02Actor2FCopy2MotionBlendReq[];
+extern u8 gDemo02Actor2FCopy3MotionSetReq[];
+extern u8 gDemo02Actor2FCopy3MotionBlendReq[];
+extern u8 gDemo00Actor2BMotionSetReq[];
+extern u8 gDemo02Actor11BMotionSetReq[];
+extern u8 gDemo02Actor11BMotionBlendReq[];
 
 s32 demo02Cut1Task4Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0x2F, D_801E0A48);
+    demoLoadKindFiles(0x2F, gDemoTask4KindFiles);
     demoTask4ModelsAdd();
-    demoMotionBindSet(0, D_801DB314);
-    demoMotionBindBlend(0, D_801DB318);
-    demoMotionBindSet(1, D_801DB334);
-    demoMotionBindBlend(1, D_801DB338);
-    demoMotionBindSet(2, D_801DB354);
-    demoMotionBindBlend(2, D_801DB358);
-    demoLoadKindFiles(0x11C, D_801E0A48 + 0x18);
+    demoMotionBindSet(0, gDemo02Actor2FMotionSetReq);
+    demoMotionBindBlend(0, gDemo02Actor2FMotionBlendReq);
+    demoMotionBindSet(1, gDemo02Actor2FCopy2MotionSetReq);
+    demoMotionBindBlend(1, gDemo02Actor2FCopy2MotionBlendReq);
+    demoMotionBindSet(2, gDemo02Actor2FCopy3MotionSetReq);
+    demoMotionBindBlend(2, gDemo02Actor2FCopy3MotionBlendReq);
+    demoLoadKindFiles(0x11C, gDemoTask4KindFiles + 0x18);
     demoTask4ModelsAdd();
     demoMotionBindSet(3, func_801DAE70 + 0x5C);
     demoMotionBindBlend(3, func_801DAE70 + 0x60);
-    demoLoadKindFiles(0x2B, D_801E0A48 + 0x30);
+    demoLoadKindFiles(0x2B, gDemoTask4KindFiles + 0x30);
     demoTask4ModelsAdd();
-    demoMotionBindSet(4, D_801DB164);
-    demoLoadKindFiles(0x11B, D_801E0A48 + 0x48);
+    demoMotionBindSet(4, gDemo00Actor2BMotionSetReq);
+    demoLoadKindFiles(0x11B, gDemoTask4KindFiles + 0x48);
     demoTask4ModelsAdd();
-    demoMotionBindSet(5, D_801DB660);
-    demoMotionBindBlend(5, D_801DB664);
+    demoMotionBindSet(5, gDemo02Actor11BMotionSetReq);
+    demoMotionBindBlend(5, gDemo02Actor11BMotionBlendReq);
     return 1;
 }

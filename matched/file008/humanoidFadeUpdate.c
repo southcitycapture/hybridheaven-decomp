@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 D_8017BAD8;
+extern s32 gHumanoidFadeDl;
 extern u8 D_801BCC21;
 extern s32 battleIsActive(void);
 
@@ -60,7 +60,7 @@ void humanoidFadeUpdate(void *arg0, s32 arg1) {
             }
             temp_v0_2 = ((humanoidFadeUpdate_StructNode **)arg1)[var_v1]->unk2C;
             temp_v0_2->unk24 |= 0x100;
-            temp_v0_2->unk30 = (s32) &D_8017BAD8 | 0x40000000;
+            temp_v0_2->unk30 = (s32) &gHumanoidFadeDl | 0x40000000;
             temp_v0_2->unk4B = var_t1;
         }
     }

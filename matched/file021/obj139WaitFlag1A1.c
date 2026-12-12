@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 D_802510A0[];
 extern struct obj139WaitFlag1A2_Struct gGameWork;
 #define F42FE8_GB(n) (((u8 *)&gGameWork)[n])
@@ -71,7 +71,7 @@ void obj139WaitFlag1A1(s32 arg0, obj139WaitFlag1A1_StructA *arg1) {
         arg1->unk4->unk30->unk8 = -504.0f;
         arg1->unk4->unk30->unkC = 171.600006f;
         arg1->unk4->unk30->unk12 = 0x5A3;
-        arg1->unk8->unk30->unk30 = (s32)D_8017AF38;
+        arg1->unk8->unk30->unk30 = (s32)gModelSetupDlLitFog;
         arg1->unk8->unk30->unk24 = 0x400;
         arg1->unk8->unk30->unk4C = F42FE8_GB(0xF32);
         arg1->unk8->unk30->unk4D = F42FE8_GB(0xF33);

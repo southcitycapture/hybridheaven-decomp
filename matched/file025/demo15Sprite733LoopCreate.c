@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void *gobjCreateChild(s32, void *);
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern u8 D_801DA704[];
 
 typedef struct demo15Sprite733LoopCreate_Struct {
@@ -20,7 +20,7 @@ typedef struct demo15Sprite733LoopCreate_Struct {
 s32 demo15Sprite733LoopCreate(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u16 arg6) {
     struct demo15Sprite733LoopCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA704);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA704);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -8,7 +8,7 @@ typedef struct battleItemFxRestorer_StructA {
     u8 pad1[0x4C - 0x31];
     s16 unk4C;
 } battleItemFxRestorer_StructA;
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 extern void *gobjCreateChild(void *, void *);
 void gobjSetMidProc(void *arg0, void *arg1);
 extern void battleItemUseSelfEnd();
@@ -73,19 +73,19 @@ void battleItemUseStart(void *arg0)
     case 15:
     case 33:
     case 34:
-        D_8038CC10 = gobjCreateChild(arg0, D_80385540);
+        gBattleFxObj = gobjCreateChild(arg0, D_80385540);
         gobjSetMidProc(arg0, battleItemUseSelf);
         break;
     case 19:
     case 35:
     case 36:
     case 37:
-        D_8038CC10 = gobjCreateChild(other, D_80385540);
+        gBattleFxObj = gobjCreateChild(other, D_80385540);
         gobjSetMidProc(arg0, battleItemUseOnOpponent);
         break;
     default:
         gobjSetMidProc(arg0, battleItemUseSelfEnd);
         break;
     }
-    D_8038CC10->unk30 = type;
+    gBattleFxObj->unk30 = type;
 }

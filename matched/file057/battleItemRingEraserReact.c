@@ -26,10 +26,10 @@ typedef struct battleItemRingEraserReact_Globals {
     void *unkEC;
 } battleItemRingEraserReact_Globals;
 
-typedef struct battleItemRingEraserReact_D_8038CC10 {
+typedef struct battleItemRingEraserReact_gBattleFxObj {
     u8 pad0[0x4C];
     u16 unk4C;
-} battleItemRingEraserReact_D_8038CC10;
+} battleItemRingEraserReact_gBattleFxObj;
 
 void battleItemRingEraserReact(battleItemRingEraserReact_Struct *arg0, s32 arg1) {
     u8 *var_a3;
@@ -50,10 +50,10 @@ void battleItemRingEraserReact(battleItemRingEraserReact_Struct *arg0, s32 arg1)
     temp_v1 = var_a0->unk5C;
     gobjCollectDobjs(var_a0);
     if (D_801DB6B8(var_a0, gProcDobjs, 0) != 0) {
-        temp_a2 = ((battleItemRingEraserReact_D_8038CC10 *)D_8038CC10)->unk4C;
+        temp_a2 = ((battleItemRingEraserReact_gBattleFxObj *)gBattleFxObj)->unk4C;
         if (temp_a2 >= 2) {
             if (var_a3[0x2DA] != 0) {
-                ((battleItemRingEraserReact_D_8038CC10 *)D_8038CC10)->unk4C = temp_a2 + 1;
+                ((battleItemRingEraserReact_gBattleFxObj *)gBattleFxObj)->unk4C = temp_a2 + 1;
                 D_800058DC(arg0, battleItemRingEraserSucceed, temp_a2, var_a3);
             } else {
                 if (temp_v1->unk7C == D_803855A0) {

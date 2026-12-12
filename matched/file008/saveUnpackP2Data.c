@@ -7,7 +7,7 @@ typedef struct saveUnpackP2Data_StructC { u8 b[7]; } saveUnpackP2Data_StructC;
 extern u8 D_8017DCDE[];
 extern u8 gBattleModeRecord[];
 extern saveUnpackP2Data_StructC gCustomCombosP2[];
-extern u8 D_80183CE0[];
+extern u8 gTechSkillTables[];
 extern u8 gGameWork[];
 
 void saveUnpackP2Data(u8 **arg0) {
@@ -17,7 +17,7 @@ void saveUnpackP2Data(u8 **arg0) {
     *(saveUnpackP2Data_StructA *)D_8017DCDE = *(saveUnpackP2Data_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        p = (saveUnpackP2Data_StructB *)(D_80183CE0 + 0x204) + i;
+        p = (saveUnpackP2Data_StructB *)(gTechSkillTables + 0x204) + i;
         p->a = *(*arg0)++;
         p->b = *(*arg0)++;
         p->c = *(*arg0)++;

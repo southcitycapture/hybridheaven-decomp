@@ -61,18 +61,18 @@ extern s32 obj054OutOfRange(f32, f32, f32);
 extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, u32);
 extern u16 D_80217C70[];
 extern u16 roomGetStartRoom(void);
-extern u8 D_8017AF90[];
-extern u8 D_8017B5A8[];
+extern u8 gRenderFogOpaDl[];
+extern u8 gRenderSilhouetteXluDl[];
 extern u8 gGameWork[];
 extern u8 D_801BBD76;
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern u8 D_80217A00[];
 extern u8 D_80217B00[];
 extern u8 D_80217B60[];
 extern u8 D_80217C08[];
 extern u8 D_80217CA8;
-extern u8 D_80217CE0[];
-extern u8 D_80217DE8[];
+extern u8 gObj054TexFxDl[];
+extern u8 gObj054Kind27Dl[];
 extern u8 dobjCreateCount(s32, void *, s32, s16);
 extern u8 obj054Kind27Destruct[];
 extern void *gKindTable[];
@@ -249,7 +249,7 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
     objSetDobjKindModel(arg0, 2, 0xCF, 5);
     t = (0.01f);
     arg1->o[2]->unk30->unk24 |= 0x100;
-    arg1->o[2]->unk30->unk30 = (s32)D_8017B5A8 | 0x40000000;
+    arg1->o[2]->unk30->unk30 = (s32)gRenderSilhouetteXluDl | 0x40000000;
     arg1->o[2]->unk30->unk18 = t;
     arg1->o[2]->unk30->unk1C = t;
     arg1->o[2]->unk30->unk20 = (0.015f);
@@ -263,7 +263,7 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
     if (arg0->unkAC & 0x20) {
         objSetDobjKindModel(arg0, 3, 0xE2, 0);
         arg1->o[3]->unk30->unk24 |= 0x400;
-        arg1->o[3]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+        arg1->o[3]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
         arg1->o[3]->unk30->unk20 = (0.01f);
         t = arg1->o[3]->unk30->unk20;
         arg1->o[3]->unk30->unk1C = t;
@@ -588,7 +588,7 @@ void obj054Kind03Start(obj054Kind03Start_Arg0 *arg0, obj054Kind03Start_Outer **a
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk1C = (0.005f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
     (*arg1)->unk30->unk20 = (0.022f);
@@ -709,7 +709,7 @@ void obj054Kind04Start(obj054Kind04Start_Arg0 *arg0, obj054Kind04Start_Outer **a
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk1C = (0.001f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
     (*arg1)->unk30->unk20 = (0.01f);
@@ -842,7 +842,7 @@ void obj054Kind05Start(obj054Kind05Start_Arg0 *arg0, obj054Kind05Start_Outer **a
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0xC8, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk1C = (0.005f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
     (*arg1)->unk30->unk20 = (0.01f);
@@ -925,7 +925,7 @@ typedef struct {
 } obj054Kind06Start_Arg1;
 
 
-#define SETUP(o) o->unk30->unk24 |= 0x400; o->unk30->unk30 = (s32) D_8017AF90 | 0x40000000; o->unk30->unk18 = 0.01f; o->unk30->unk1C = 0.01f; o->unk30->unk20 = 0.01f; o->unk30->unk4C = gGameWork[0xF32]; o->unk30->unk4D = gGameWork[0xF33]; o->unk30->unk4E = gGameWork[0xF34]; o->unk30->unk4F = gGameWork[0xF35]; o->unk30->unk4 = arg0->unk94; o->unk30->unk8 = arg0->unk98; o->unk30->unkC = arg0->unk9C; o->unk30->unk12 = arg0->unkA2;
+#define SETUP(o) o->unk30->unk24 |= 0x400; o->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000; o->unk30->unk18 = 0.01f; o->unk30->unk1C = 0.01f; o->unk30->unk20 = 0.01f; o->unk30->unk4C = gGameWork[0xF32]; o->unk30->unk4D = gGameWork[0xF33]; o->unk30->unk4E = gGameWork[0xF34]; o->unk30->unk4F = gGameWork[0xF35]; o->unk30->unk4 = arg0->unk94; o->unk30->unk8 = arg0->unk98; o->unk30->unkC = arg0->unk9C; o->unk30->unk12 = arg0->unkA2;
 void obj054Kind06Start(obj054Kind06Start_Arg0 *arg0, obj054Kind06Start_Arg1 *arg1)
 {
     struct obj054Kind15Start_Local sp28;
@@ -1090,7 +1090,7 @@ void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xDA, 0);
     (*arg1)->unk30->unk24 = 0x13;
-    (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk20 = (0.009999999776482582f);
     temp_v0 = (*arg1)->unk30;
     temp_fv0 = temp_v0->unk20;
@@ -1224,7 +1224,7 @@ void obj054Kind17Start(struct obj054Kind17Start_Struct_A *arg0, struct obj054Kin
     objSetDobjKindModel(arg0, 0, 0xD7, 0);
     k = (0.009999999776482582f);
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1[0]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1[0]->unk30->unk20 = k;
     f = arg1[0]->unk30->unk20;
     arg1[0]->unk30->unk1C = f;
@@ -1572,7 +1572,7 @@ void obj054Kind22Start(obj054Kind22Start_Struct *arg0, obj054Kind22Start_StructO
   dobjCreate(arg0, &sp28);
   gobjCollectDobjs(arg0);
   objSetDobjKindModel(arg0, 0, 0xD8, 1);
- arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = gGameWork[0xF32]; arg1->unk0->unk30->unk4D = gGameWork[0xF33]; arg1->unk0->unk30->unk4E = gGameWork[0xF34]; arg1->unk0->unk30->unk4F = gGameWork[0xF35]; objSetDobjKindModel(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
+ arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) gRenderFogOpaDl) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = gGameWork[0xF32]; arg1->unk0->unk30->unk4D = gGameWork[0xF33]; arg1->unk0->unk30->unk4E = gGameWork[0xF34]; arg1->unk0->unk30->unk4F = gGameWork[0xF35]; objSetDobjKindModel(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) gRenderFogOpaDl) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
   arg1->unk4->unk30->unk8 = arg0->unk98 + 6.0f;
   arg1->unk4->unk30->unkC = arg0->unk9C;
   arg1->unk4->unk30->unk10 = 0;
@@ -1692,7 +1692,7 @@ void obj054Kind23Start(obj054Kind23Start_StructArg0 *arg0, obj054Kind23Start_Str
     k = 0.00999999978f;
     model = (*arg1)->unk30;
     model->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -1795,7 +1795,7 @@ void obj054Kind24Start(struct obj054Kind24Start_StructArg0 *arg0, struct obj054K
     }
     D_80006214(arg0);
     arg1->o[0]->unk30->unk24 = 0x400 | arg1->o[0]->unk30->unk24;
-    arg1->o[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1->o[0]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1->o[0]->unk30->unk10 = arg0->unkA0;
     arg1->o[0]->unk30->unk12 = arg0->unkA2;
     arg1->o[0]->unk30->unk14 = arg0->unkA4;
@@ -1917,7 +1917,7 @@ void obj054Kind25Start(struct obj054Kind25Start_StructArg0 *arg0, struct obj054K
     }
     D_80006214(arg0);
     arg1->o[0]->unk30->unk24 = 0x400 | arg1->o[0]->unk30->unk24;
-    arg1->o[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1->o[0]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1->o[0]->unk30->unk10 = arg0->unkA0;
     arg1->o[0]->unk30->unk12 = arg0->unkA2;
     arg1->o[0]->unk30->unk14 = arg0->unkA4;
@@ -2012,7 +2012,7 @@ void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Ki
     }
     D_80006214(arg0);
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1[0]->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1[0]->unk30->unk10 = arg0->unkA0;
     arg1[0]->unk30->unk12 = arg0->unkA2;
     arg1[0]->unk30->unk14 = arg0->unkA4;
@@ -2259,7 +2259,7 @@ void obj054Kind33Start(struct obj054Kind33Start_StructArg *arg0, struct obj054Ki
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xE2, 0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -2338,7 +2338,7 @@ void obj054Kind34Start(struct obj054Kind34Start_StructArg *arg0, struct obj054Ki
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xE3, 0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -2432,7 +2432,7 @@ void obj054Kind35Start(struct obj054Kind35Start_Arg0 *arg0, struct obj054Kind35S
     objSetDobjKindModel(arg0, 0, 0xE4, 0);
     temp_f0 = (0.009999999776482582f);
     (*arg1)->unk30->unk24 = (s32) ((*arg1)->unk30->unk24 | 0x400);
-    (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AF90 | 0x40000000);
+    (*arg1)->unk30->unk30 = (s32) ((s32) gRenderFogOpaDl | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -2534,7 +2534,7 @@ void obj054Kind36Start(struct obj054Kind36Start_Arg0 *arg0, struct obj054Kind36S
     objSetDobjKindModel(arg0, 0, 0xE5, 0);
     temp_f0 = (0.009999999776482582f);
     (*arg1)->unk30->unk24 = (s32) ((*arg1)->unk30->unk24 | 0x400);
-    (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AF90 | 0x40000000);
+    (*arg1)->unk30->unk30 = (s32) ((s32) gRenderFogOpaDl | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -2636,7 +2636,7 @@ void obj054Kind37Start(struct obj054Kind37Start_Arg0 *arg0, struct obj054Kind37S
     objSetDobjKindModel(arg0, 0, 0xE6, 0);
     temp_f0 = (0.009999999776482582f);
     (*arg1)->unk30->unk24 = (s32) ((*arg1)->unk30->unk24 | 0x400);
-    (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AF90 | 0x40000000);
+    (*arg1)->unk30->unk30 = (s32) ((s32) gRenderFogOpaDl | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -2737,7 +2737,7 @@ void obj054Kind38Start(struct obj054Kind38Start_StructArg0 *arg0, struct obj054K
   gobjCollectDobjs(arg0);
   objSetDobjKindModel(arg0, 0, 0xE7, 0);
   arg1[0]->unk30->unk24 |= 0x400;
-  arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;
+  arg1[0]->unk30->unk30 = ((s32) gRenderFogOpaDl) | 0x40000000;
   arg1[0]->unk30->unk4 = arg0->unk94;
   arg1[0]->unk30->unk8 = arg0->unk98;
   arg1[0]->unk30->unkC = arg0->unk9C;
@@ -2763,10 +2763,10 @@ void obj054Kind38Start(struct obj054Kind38Start_StructArg0 *arg0, struct obj054K
   arg1[1]->unk30->unk18 = 0.01f;
   arg1[1]->unk30->unk1C = 0.01f;
   arg1[1]->unk30->unk20 = 0.01f;
-  arg1[1]->unk30->unk48 = D_802179D8[arg0->unkA8 * 4];
-  arg1[1]->unk30->unk49 = D_802179D8[(arg0->unkA8 * 4) + 1];
-  arg1[1]->unk30->unk4A = D_802179D8[(arg0->unkA8 * 4) + 2];
-  arg1[1]->unk30->unk4B = D_802179D8[(arg0->unkA8 * 4) + 3];
+  arg1[1]->unk30->unk48 = gObjTintColors[arg0->unkA8 * 4];
+  arg1[1]->unk30->unk49 = gObjTintColors[(arg0->unkA8 * 4) + 1];
+  arg1[1]->unk30->unk4A = gObjTintColors[(arg0->unkA8 * 4) + 2];
+  arg1[1]->unk30->unk4B = gObjTintColors[(arg0->unkA8 * 4) + 3];
   arg0->unk3C = 0;
   }
 }
@@ -3187,7 +3187,7 @@ s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step
 
 #define B_801BBBF0 B_801BBBF0__obj054Kind01Step
 #define B_801BBCD0 B_801BBCD0__obj054Kind01Step
-#define D_8017B710 D_8017B710__obj054Kind01Step
+#define gRenderPrimTexDecalFogDl gRenderPrimTexDecalFogDl__obj054Kind01Step
 #define D_80217C68 D_80217C68__obj054Kind01Step
 #define dobjSetPriority dobjSetPriority__obj054Kind01Step
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj054Kind01Step
@@ -3263,7 +3263,7 @@ typedef struct obj054Kind01Step_StructO {
     obj054Kind01Step_StructI *pos;
     obj054Kind01Step_StructI *model;
 } obj054Kind01Step_StructO;
-extern u8 D_8017B710[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern u8 B_801BBBF0[];
 extern obj054Kind01Step_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
@@ -3292,7 +3292,7 @@ extern void dobjSetPriority(void *,s32);
     a->state = 0; a->vx = Z; a->vz = Z; \
     b[0]->visible = 0; objSetDobjKindModel(a,1,0xCF,4); \
     b[1]->model->flags |= 0x500; \
-    b[1]->model->data = (s32)D_8017B710 | 0x40000000; \
+    b[1]->model->data = (s32)gRenderPrimTexDecalFogDl | 0x40000000; \
     b[1]->model->ax = 0; b[1]->model->ay = 0; b[1]->model->az = 0; \
     b[1]->model->r = 0; b[1]->model->g = 0; b[1]->model->b = 0; b[1]->model->a = 180; \
     b[1]->model->r2 = gGameWork[0xF32]; b[1]->model->g2 = gGameWork[0xF33]; \
@@ -3302,7 +3302,7 @@ extern void dobjSetPriority(void *,s32);
 
 #undef B_801BBBF0
 #undef B_801BBCD0
-#undef D_8017B710
+#undef gRenderPrimTexDecalFogDl
 #undef D_80217C68
 #undef dobjSetPriority
 #undef mathAtan2Tbl13
@@ -3320,7 +3320,7 @@ extern void dobjSetPriority(void *,s32);
 #undef obj054GetSoundIndex
 #define B_801BBBF0 B_801BBBF0__obj054Kind01Step_1343dc0a
 #define B_801BBCD0 B_801BBCD0__obj054Kind01Step_1343dc0a
-#define D_8017B710 D_8017B710__obj054Kind01Step_1343dc0a
+#define gRenderPrimTexDecalFogDl gRenderPrimTexDecalFogDl__obj054Kind01Step_1343dc0a
 #define D_80217C68 D_80217C68__obj054Kind01Step_1343dc0a
 #define dobjSetPriority dobjSetPriority__obj054Kind01Step_1343dc0a
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj054Kind01Step_1343dc0a
@@ -3400,7 +3400,7 @@ typedef struct obj054Kind01Step_StructO {
     obj054Kind01Step_StructI *pos;
     obj054Kind01Step_StructI *model;
 } obj054Kind01Step_StructO;
-extern u8 D_8017B710[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern u8 B_801BBBF0[];
 extern obj054Kind01Step_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
@@ -3429,7 +3429,7 @@ extern void dobjSetPriority(void *,s32);
     a->state = 0; a->vx = mZ; a->vz = mZ; \
     b[0]->visible = 0; objSetDobjKindModel(a,1,0xCF,4); \
     b[1]->model->flags |= 0x500; \
-    b[1]->model->data = (s32)D_8017B710 | 0x40000000; \
+    b[1]->model->data = (s32)gRenderPrimTexDecalFogDl | 0x40000000; \
     b[1]->model->ax = 0; b[1]->model->ay = 0; b[1]->model->az = 0; \
     b[1]->model->r = 0; b[1]->model->g = 0; b[1]->model->b = 0; b[1]->model->a = 180; \
     b[1]->model->r2 = gGameWork[0xF32]; b[1]->model->g2 = gGameWork[0xF33]; \
@@ -3439,7 +3439,7 @@ extern void dobjSetPriority(void *,s32);
 
 #undef B_801BBBF0
 #undef B_801BBCD0
-#undef D_8017B710
+#undef gRenderPrimTexDecalFogDl
 #undef D_80217C68
 #undef dobjSetPriority
 #undef mathAtan2Tbl13
@@ -3457,7 +3457,7 @@ extern void dobjSetPriority(void *,s32);
 #undef obj054GetSoundIndex
 #define B_801BBBF0 B_801BBBF0__obj054Kind01Step_79045e83
 #define B_801BBCD0 B_801BBCD0__obj054Kind01Step_79045e83
-#define D_8017B710 D_8017B710__obj054Kind01Step_79045e83
+#define gRenderPrimTexDecalFogDl gRenderPrimTexDecalFogDl__obj054Kind01Step_79045e83
 #define D_80217C68 D_80217C68__obj054Kind01Step_79045e83
 #define dobjSetPriority dobjSetPriority__obj054Kind01Step_79045e83
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj054Kind01Step_79045e83
@@ -3536,7 +3536,7 @@ typedef struct func_8020CRAWLER_StructO {
     func_8020CRAWLER_StructI *pos;
     func_8020CRAWLER_StructI *model;
 } func_8020CRAWLER_StructO;
-extern u8 D_8017B710[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern u8 B_801BBBF0[];
 extern func_8020CRAWLER_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
@@ -3564,7 +3564,7 @@ extern void dobjSetPriority(void *,s32);
     a->state = 0; a->vx = mZ; a->vz = mZ; \
     b[0]->visible = 0; objSetDobjKindModel(a,1,0xCF,4); \
     b[1]->model->flags |= 0x500; \
-    b[1]->model->data = (s32)D_8017B710 | 0x40000000; \
+    b[1]->model->data = (s32)gRenderPrimTexDecalFogDl | 0x40000000; \
     b[1]->model->ax = 0; b[1]->model->ay = 0; b[1]->model->az = 0; \
     b[1]->model->r = 0; b[1]->model->g = 0; b[1]->model->b = 0; b[1]->model->a = 180; \
     b[1]->model->r2 = gGameWork[0xF32]; b[1]->model->g2 = gGameWork[0xF33]; \
@@ -3741,7 +3741,7 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef CRAWLER_FINISH
 #undef B_801BBBF0
 #undef B_801BBCD0
-#undef D_8017B710
+#undef gRenderPrimTexDecalFogDl
 #undef D_80217C68
 #undef dobjSetPriority
 #undef mathAtan2Tbl13
@@ -3759,7 +3759,7 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef obj054GetSoundIndex
 #define B_801BBBF0 B_801BBBF0__obj054Kind01Step_1343dc0a
 #define B_801BBCD0 B_801BBCD0__obj054Kind01Step_1343dc0a
-#define D_8017B710 D_8017B710__obj054Kind01Step_1343dc0a
+#define gRenderPrimTexDecalFogDl gRenderPrimTexDecalFogDl__obj054Kind01Step_1343dc0a
 #define D_80217C68 D_80217C68__obj054Kind01Step_1343dc0a
 #define dobjSetPriority dobjSetPriority__obj054Kind01Step_1343dc0a
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj054Kind01Step_1343dc0a
@@ -3780,7 +3780,7 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef A7D4_FINISH
 #undef B_801BBBF0
 #undef B_801BBCD0
-#undef D_8017B710
+#undef gRenderPrimTexDecalFogDl
 #undef D_80217C68
 #undef dobjSetPriority
 #undef mathAtan2Tbl13
@@ -3801,7 +3801,7 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef obj054GetSoundIndex
 #define B_801BBBF0 B_801BBBF0__obj054Kind01Step
 #define B_801BBCD0 B_801BBCD0__obj054Kind01Step
-#define D_8017B710 D_8017B710__obj054Kind01Step
+#define gRenderPrimTexDecalFogDl gRenderPrimTexDecalFogDl__obj054Kind01Step
 #define D_80217C68 D_80217C68__obj054Kind01Step
 #define dobjSetPriority dobjSetPriority__obj054Kind01Step
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj054Kind01Step
@@ -3822,7 +3822,7 @@ s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef FINISH
 #undef B_801BBBF0
 #undef B_801BBCD0
-#undef D_8017B710
+#undef gRenderPrimTexDecalFogDl
 #undef D_80217C68
 #undef dobjSetPriority
 #undef mathAtan2Tbl13
@@ -6932,9 +6932,9 @@ c7:
     }
 block:
     ang = (s16)(t * 150) & 0x1FFF;
-    arg1[1]->unk30->unk48 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4];
-    arg1[1]->unk30->unk49 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 1];
-    arg1[1]->unk30->unk4A = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 2];
+    arg1[1]->unk30->unk48 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4];
+    arg1[1]->unk30->unk49 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4 + 1];
+    arg1[1]->unk30->unk4A = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4 + 2];
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
         ret = obj054CheckShotHit((obj054Kind24Step_Struct *)arg0);
         if (ret != 0) {

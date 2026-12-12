@@ -12,12 +12,12 @@ typedef struct obj114BlendMotion20_StructMid {
     obj114BlendMotion20_StructNode *unk2C;
 } obj114BlendMotion20_StructMid;
 extern struct obj114BlendMotion20_StructMid *D_801BBCD0;
-extern u8 D_80258FE0[];
+extern u8 gObj114ChildGfx[];
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void gobjDestroy(void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 randInt(s32);
@@ -136,7 +136,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
         objSetDobjKindModel(arg0, i, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, i * 0.010, 2, i);
         arg1[i]->unk30->unk24 = 0x60300;
-        arg1[i]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[i]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->unk30->unk18 = 0.1f;
         arg1[i]->unk30->unk1C = 0.1f;
@@ -184,7 +184,7 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
             objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
             arg1[5]->unk30->unk24 = 0x80300;
-            arg1[5]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+            arg1[5]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1[5], 0x80000600);
             arg1[5]->unk30->unk18 = 0.2f;
             arg1[5]->unk30->unk1C = 0.0f;
@@ -203,6 +203,6 @@ void obj114ChildBExplode(obj114ChildBExplode_A0 *arg0, obj114ChildBExplode_Obj *
     }
     if (arg1[5]->unk30->unk4B == 0) {
         gobjDestroy(arg0);
-        ((obj114ChildBExplode_Tbl *)D_8025C728)[arg0->unk90].unk0 = 0;
+        ((obj114ChildBExplode_Tbl *)gObj114ChildSlots)[arg0->unk90].unk0 = 0;
     }
 }

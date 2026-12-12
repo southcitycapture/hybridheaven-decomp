@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern struct a05S04DemoWaitBattle_StructGlobal *D_8025DDB0;
 extern struct obj085Init_StructG gGameWork;
 struct obj084Init_StructG {
@@ -82,7 +82,7 @@ void obj084Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk98 = 348.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = mathCosTbl13((s16)arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13((s16)arg0->unk9C) * 46.0;

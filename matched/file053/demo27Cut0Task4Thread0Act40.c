@@ -24,12 +24,12 @@ struct demo27Cut0Task4Thread1Act1_Struct0 {
     u8 pad0[8];
     struct demo27Cut0Task4Thread1Act1_Struct1 *unk8;
 };
-extern struct demo27Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
+extern struct demo27Cut0Task4Thread1Act1_Struct0 *gDemoTask4Obj;
 struct demo27Cut0Task0Thread0Act4Camera_S4 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct demo27Cut0Task0Thread0Act4Camera_S3 { u8 pad0[0x2C]; struct demo27Cut0Task0Thread0Act4Camera_S4 *unk2C; };
 struct demo27Cut0Task0Thread0Act4Camera_S2 { u8 pad0[8]; struct demo27Cut0Task0Thread0Act4Camera_S2 *unk8; u8 pad0c[0x18]; struct demo27Cut0Task0Thread0Act4Camera_S3 *unk24; };
 struct demo27Cut0Task0Thread0Act4Camera_S1 { u8 pad0[8]; struct demo27Cut0Task0Thread0Act4Camera_S2 *unk8; };
-#define G ((struct demo27Cut0Task0Thread0Act4Camera_S1 *)D_801DAB14)
+#define G ((struct demo27Cut0Task0Thread0Act4Camera_S1 *)gDemoTask4Obj)
 s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 void demoFrameTimerStop(s32 a0, s32 a1);
 s32 demoFrameTimerGet(s32 a0, s32 a1);

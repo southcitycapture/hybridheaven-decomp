@@ -4,12 +4,12 @@
  * the unit's debug strings: "initobj  gmax%d dmax%d mmax%d normal_max%d small_max%d", "GOBJ work address",
  * "DOBJ work address", "NDATA/SDATA work address", "GMTX", "mid start syori Proc" / " pre" / " mid" / " aft".
  *
- * A GOBJ is a game object: a node of one tree (root: the GOBJ at D_800892B0 + 0xC8 = D_80089378) whose
+ * A GOBJ is a game object: a node of one tree (root: the GOBJ at gMainWork + 0xC8 = D_80089378) whose
  * siblings are kept in priority order, highest first. gobjRunAll walks the tree every frame (child first, then
  * the next sibling) and calls each object's pre, mid and aft procs. An object changes state by setting its
  * mid proc (gobjSetMidProc, main 0x800058DC: called from about 2,400 functions). A GOBJ owns a list of DOBJs.
  *
- * A DOBJ is a display part: a node of a second tree (root: D_800892B0 + 0x17C = D_8008942C), also priority
+ * A DOBJ is a display part: a node of a second tree (root: gMainWork + 0x17C = D_8008942C), also priority
  * ordered, and a member of its GOBJ's DOBJ list. Its kind (1-13) picks its setup function (dobjInit's switch)
  * and its data block: kinds 12 and 13 get an SDATA block (0x50 bytes), the others an NDATA block (0xB8).
  *

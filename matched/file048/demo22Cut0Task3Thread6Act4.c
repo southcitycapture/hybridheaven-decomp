@@ -21,12 +21,12 @@ s32 demo22Cut0Task3Thread6Act4(s32 arg0, s32 arg1) {
     if (demoFrameTimerElapsed(3, 6, 0x40) != 0) {
         demoFrameTimerStop(3, 6);
         demoFrameTimerStart(3, 6);
-        D_801EA5F8 = ((demo22Cut0Task3Thread6Act4_StructP *)D_8038D8D0)->unk24->unk30->unkC;
+        D_801EA5F8 = ((demo22Cut0Task3Thread6Act4_StructP *)gDemoMeshDobjs)->unk24->unk30->unkC;
         return 5;
     }
     {
         f32 q = demoFrameTimerGet(3, 6) / (f32)0x40;
-        ((demo22Cut0Task3Thread6Act4_StructP *)D_8038D8D0)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
+        ((demo22Cut0Task3Thread6Act4_StructP *)gDemoMeshDobjs)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
     }
     demo22Dobj9BrightenSpin();
     demo22Dobj9Bob();

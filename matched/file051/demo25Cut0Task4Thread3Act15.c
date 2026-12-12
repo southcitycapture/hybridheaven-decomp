@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern s32 demoFrameTimerGet(s32, s32);
@@ -10,7 +10,7 @@ extern f32 D_801E7930;
 typedef struct demo25Cut0Task4Thread3Act15_T { u8 pad[4]; f32 a; f32 b; f32 c; } demo25Cut0Task4Thread3Act15_T;
 typedef struct demo25Cut0Task4Thread3Act15_R { u8 pad[0x2C]; demo25Cut0Task4Thread3Act15_T *t; } demo25Cut0Task4Thread3Act15_R;
 typedef struct demo25Cut0Task4Thread3Act15_S { u8 pad[8]; struct demo25Cut0Task4Thread3Act15_S *n; u8 pad2[0x18]; demo25Cut0Task4Thread3Act15_R *m; } demo25Cut0Task4Thread3Act15_S;
-#define CH ((demo25Cut0Task4Thread3Act15_S *)D_801DAB14)->n->n->n->n->m->t
+#define CH ((demo25Cut0Task4Thread3Act15_S *)gDemoTask4Obj)->n->n->n->n->m->t
 s32 demo25Cut0Task4Thread3Act15(s32 arg0, s32 arg1) {
     u32 v = demoFrameTimerGet(4, 3);
     f32 q = (f32)v / 60.0f;

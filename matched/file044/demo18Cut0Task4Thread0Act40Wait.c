@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 extern s32 demoMotionBlend(s32, s32, s32, s32, f32);
 struct demo18Cut0Task4Thread0Act40Wait_StructE {
     u8 pad0[4];
@@ -24,10 +24,10 @@ struct demo18Cut0Task4Thread0Act40Wait_StructA {
 };
 s32 demo18Cut0Task4Thread0Act40Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x20CE70) != 0) {
-        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unk4 = 114.300003f;
-        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
-        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unkC = (-72.4000015f);
-        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1800;
+        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) gDemoTask4Obj)->unk8->unk24->unk2C->unk4 = 114.300003f;
+        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 0.0f;
+        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) gDemoTask4Obj)->unk8->unk24->unk2C->unkC = (-72.4000015f);
+        (*(struct demo18Cut0Task4Thread0Act40Wait_StructA **) gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1800;
         demoMotionBlend(0, 0x01B8003B, 0, 0, 3.0f);
         return 0x29;
     }

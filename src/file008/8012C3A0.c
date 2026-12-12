@@ -1525,7 +1525,7 @@ void humanoidBattleUpdate(struct humanoidBattleUpdate_StructA *arg0, s32 arg1) {
 }
 
 
-extern s32 D_8017BAD8;
+extern s32 gHumanoidFadeDl;
 extern u8 D_801BCC21;
 
 typedef struct humanoidFadeUpdate_StructData {
@@ -1615,7 +1615,7 @@ void humanoidFadeUpdate(void *arg0, s32 arg1) {
             }
             temp_v0_2 = ((humanoidFadeUpdate_StructNode **)arg1)[var_v1]->unk2C;
             temp_v0_2->unk24 |= 0x100;
-            temp_v0_2->unk30 = (s32) &D_8017BAD8 | 0x40000000;
+            temp_v0_2->unk30 = (s32) &gHumanoidFadeDl | 0x40000000;
             temp_v0_2->unk4B = var_t1;
         }
     }
@@ -1899,7 +1899,7 @@ void objPreCheckSignal(struct objPreCheckSignal_Obj *arg0) {
 #define D_80089474 D_80089474__roomFrameDebugHud
 #define D_80089494 D_80089494__roomFrameDebugHud
 #define D_800894D4 D_800894D4__roomFrameDebugHud
-#define D_80176090 D_80176090__roomFrameDebugHud
+#define gJoyNullState gJoyNullState__roomFrameDebugHud
 #define D_801760B0 D_801760B0__roomFrameDebugHud
 #define D_8018D38C D_8018D38C__roomFrameDebugHud
 #define D_8018D390 D_8018D390__roomFrameDebugHud
@@ -1995,7 +1995,7 @@ typedef struct roomFrameDebugHud_Glob {
 extern roomFrameDebugHud_Vec D_80089474;
 extern roomFrameDebugHud_Vec D_80089494;
 extern roomFrameDebugHud_Vec D_800894D4;
-extern roomFrameDebugHud_Vec D_80176090;
+extern roomFrameDebugHud_Vec gJoyNullState;
 extern s32 D_801760B0;
 extern const u8 D_8018D38C[];
 extern const u8 D_8018D390[];
@@ -2028,7 +2028,7 @@ extern roomFrameDebugHud_Glob B_801BBBF0[];
 extern roomFrameDebugHud_Glob func_801BBBF0[];
 #undef G
 #define G ((roomFrameDebugHud_Glob *)gGameWork)
-#define D_801760B0 (*(s32 *)((u8 *)&D_80176090 + 0x20))
+#define D_801760B0 (*(s32 *)((u8 *)&gJoyNullState + 0x20))
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 void roomFrameDebugHud(void) {
@@ -2055,7 +2055,7 @@ void roomFrameDebugHud(void) {
                 }
                 goto c1;
             }
-            D_801BBC8C = D_80176090;
+            D_801BBC8C = gJoyNullState;
             goto e1;
         c1:
             D_801BBC8C = D_80089474;
@@ -2083,7 +2083,7 @@ void roomFrameDebugHud(void) {
         D_801BBCAC = D_80089494;
     }
     D_801BBC6C = D_800894D4;
-    D_801BBC4C = D_80176090;
+    D_801BBC4C = gJoyNullState;
     if (G->unk40->unk24 == 0) {
         D_801760B0 += 1;
         return;
@@ -2137,7 +2137,7 @@ void roomFrameDebugHud(void) {
 #undef D_80089474
 #undef D_80089494
 #undef D_800894D4
-#undef D_80176090
+#undef gJoyNullState
 #undef D_801760B0
 #undef D_8018D38C
 #undef D_8018D390
@@ -2266,14 +2266,14 @@ typedef struct objBuildPrimColorDl_Struct {
     u8 pad2[0x74];
     objBuildPrimColorDl_Gfx dl[3];
 } objBuildPrimColorDl_Struct;
-extern u8 D_8017B4A0[];
+extern u8 gRenderPrimTexXluDl[];
 
 void *objBuildPrimColorDl(objBuildPrimColorDl_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     objBuildPrimColorDl_Gfx *gfx = arg0->dl;
     objBuildPrimColorDl_Struct2 *sub = arg0->unk24;
 
     sub->unk24 = 0x80000600;
-    { objBuildPrimColorDl_Gfx *_g = gfx++; _g->w0 = 0xDE000000; _g->w1 = (u32)D_8017B4A0; }
+    { objBuildPrimColorDl_Gfx *_g = gfx++; _g->w0 = 0xDE000000; _g->w1 = (u32)gRenderPrimTexXluDl; }
     { objBuildPrimColorDl_Gfx *_g = gfx++; _g->w0 = 0xFA000000; _g->w1 = (((u32)arg1 & 0xFF) << 24) | (((u32)arg2 & 0xFF) << 16) | (((u32)arg3 & 0xFF) << 8) | ((u32)arg4 & 0xFF); }
     { objBuildPrimColorDl_Gfx *_g = gfx++; _g->w0 = 0xDF000000; _g->w1 = 0; }
     return arg0->dl;

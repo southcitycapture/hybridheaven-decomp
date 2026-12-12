@@ -27,7 +27,7 @@ extern s32 objStructStart(s32, void *);
 extern s32 objSetVelToPoint(void *, f32, f32, f32, f32);
 extern s32 evtFlagTest(s32 arg0);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 D_80250F40[];
 extern u8 D_80250FA0[];
 extern u8 D_80251040[];
@@ -454,7 +454,7 @@ void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
     D_80257150 = 0;
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
     (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
@@ -676,7 +676,7 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
     gobjCollectDobjs(arg0);
     dobjSetPriority(*arg1, 0x80000C00);
     objSetDobjFromPlacement(arg0, 0);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
     (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
@@ -794,7 +794,7 @@ void obj139WaitFlag1A1(s32 arg0, obj139WaitFlag1A1_StructA *arg1) {
         arg1->unk4->unk30->unk8 = -504.0f;
         arg1->unk4->unk30->unkC = 171.600006f;
         arg1->unk4->unk30->unk12 = 0x5A3;
-        arg1->unk8->unk30->unk30 = (s32)D_8017AF38;
+        arg1->unk8->unk30->unk30 = (s32)gModelSetupDlLitFog;
         arg1->unk8->unk30->unk24 = 0x400;
         arg1->unk8->unk30->unk4C = F42FE8_GB(0xF32);
         arg1->unk8->unk30->unk4D = F42FE8_GB(0xF33);
@@ -988,7 +988,7 @@ void obj139HoldThenRestore(struct obj139HoldThenRestore_StructArg0 *arg0, struct
     if (temp_v0 == 0) {
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 0;
-        arg1->unk0->unk30->unk30 = D_8017AF38;
+        arg1->unk0->unk30->unk30 = gModelSetupDlLitFog;
         arg1->unk0->unk30->unk24 = 0x400;
         arg1->unk0->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
         arg1->unk0->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
@@ -1048,7 +1048,7 @@ void obj138Init(s32 arg0, struct obj138Init_Outer **arg1) {
         gobjCollectDobjs((void *) arg0);
         objSetDobjFromPlacement((void *) arg0, 0);
         dobjSetPriority((*arg1), 0x80000C00);
-        (*arg1)->unk30->unk30 = D_8017AF38;
+        (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
         (*arg1)->unk30->unk24 = 0x400;
         (*arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
         (*arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
@@ -1590,7 +1590,7 @@ void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructAr
         gobjCollectDobjs(arg0);
         objSetDobjFromPlacement(arg0, 0);
         dobjSetPriority(arg1->unk0, 0x80000C00);
-        arg1->unk0->unk30->unk30 = (void *)D_8017AF38;
+        arg1->unk0->unk30->unk30 = (void *)gModelSetupDlLitFog;
         arg1->unk0->unk30->unk24 = 0x400;
         arg1->unk0->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
         arg1->unk0->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];
@@ -1783,7 +1783,7 @@ void obj142Init(s32 arg0, obj142Init_Struct_Outer **arg1) {
     gobjCollectDobjs((void *) arg0);
     objSetDobjFromPlacement((void *) arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
     (*arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];
@@ -1855,7 +1855,7 @@ void obj143Init(obj143Init_Arg0 *arg0, obj142Init_Struct_Outer **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = *((u8 *)&gGameWork + 0xF32);
     (*arg1)->unk30->unk4D = *((u8 *)&gGameWork + 0xF33);
@@ -2334,7 +2334,7 @@ void obj147Init(obj147Init_Arg0 *arg0, obj147Init_StructA **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = gGameWork.pad1[0xF32 - 0xF26];
     (*arg1)->unk30->unk4D = gGameWork.pad1[0xF33 - 0xF26];
@@ -2415,7 +2415,7 @@ void obj148Init(obj148Init_Arg0 *arg0, obj148Init_StructA **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = gGameWork.pad1[0xF32 - 0xF26];
     (*arg1)->unk30->unk4D = gGameWork.pad1[0xF33 - 0xF26];

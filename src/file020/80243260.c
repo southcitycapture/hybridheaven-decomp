@@ -23,7 +23,7 @@ extern f64 D_80246C48;
 extern f64 D_80246C50;
 extern s16 D_80244738[];
 extern s32 D_801BBCCC;
-extern s32 D_80246C70;
+extern s32 gObj103MotionModel;
 extern s32 dobjFlagsToDisplayList(void *);
 extern s32 msgIsDone(void);
 extern s32 msgKeyPressed(void);
@@ -192,7 +192,7 @@ void obj103Init(void *arg0, s32 arg1) {
             gobjSetMidProc(arg0, obj103Idle);
             return;
         }
-        D_80246C70 = motionModelCreate(0x4057);
+        gObj103MotionModel = motionModelCreate(0x4057);
         D_801BC3D8[0x3BA] = 1;
         gobjSetMidProc(arg0, obj103PlaceActor);
     }
@@ -209,10 +209,10 @@ void obj103WaitPlayer(struct obj103WaitPlayer_Struct *arg0, s32 arg1);
 
 
 void obj103PlaceActor(void *arg0, s32 arg1) {
-    if (motionModelIsValid(D_80246C70) != 0) {
-        motionModelSetPos(D_80246C70, -323.1f, 0.0, 484.2f);
-        motionModelSetRotY(D_80246C70, 0xD55);
-        motionModelPlay(D_80246C70, D_80244430);
+    if (motionModelIsValid(gObj103MotionModel) != 0) {
+        motionModelSetPos(gObj103MotionModel, -323.1f, 0.0, 484.2f);
+        motionModelSetRotY(gObj103MotionModel, 0xD55);
+        motionModelPlay(gObj103MotionModel, D_80244430);
         gobjSetMidProc(arg0, &obj103WaitPlayer);
     }
 }
@@ -299,7 +299,7 @@ void obj103StartMessage(struct obj103StartMessage_Struct *arg0, s32 arg1) {
         msgStart(D_802444D0);
         camera_changeEX(D_80246B18, 0x1C2, (s32)arg0, 0, 1, 0.0f, (-301.600006f), 11.3999996f, 505.100006f, 0.0f, (-321.600006f), 12.5f, 482.200012f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
-        motionModelPlay(D_80246C70, D_80244430);
+        motionModelPlay(gObj103MotionModel, D_80244430);
         gobjSetMidProc(arg0, obj103Message);
     }
 }
@@ -313,19 +313,19 @@ extern void obj103Timeline();
 void obj103Message(obj103Message_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
-    if (motionModelIsBusy(D_80246C70) == 0) {
+    if (motionModelIsBusy(gObj103MotionModel) == 0) {
         temp_v0 = arg0->unk3C;
         arg0->unk3C = temp_v0 + 1;
         if (temp_v0 == 0) {
-            motionModelPlay(D_80246C70, D_8024443C);
+            motionModelPlay(gObj103MotionModel, D_8024443C);
         }
     }
     if (msgKeyPressed() != 0) {
-        motionModelPlay(D_80246C70, D_80244430);
+        motionModelPlay(gObj103MotionModel, D_80244430);
         arg0->unk3C = 0;
     }
     if (msgIsDone() != 0) {
-        motionModelBlendThenPlay(D_80246C70, D_80244448, 5);
+        motionModelBlendThenPlay(gObj103MotionModel, D_80244448, 5);
         arg0->unk3C = 0;
         gobjSetMidProc(arg0, obj103Timeline);
     }
@@ -352,11 +352,11 @@ void obj103Timeline(struct obj103Timeline_Struct *arg0, s32 arg1) {
     if (temp != 0x10E) goto end;
     if (1) goto c10E;
 c3C:
-    motionModelPlay(D_80246C70, D_80244454);
-    motionModelAddRotY(D_80246C70, -0x9C7);
+    motionModelPlay(gObj103MotionModel, D_80244454);
+    motionModelAddRotY(gObj103MotionModel, -0x9C7);
     if (1) goto end;
 c87:
-    motionModelBlendThenPlay(D_80246C70, D_80244460, 0x14);
+    motionModelBlendThenPlay(gObj103MotionModel, D_80244460, 0x14);
     if (1) goto end;
 cF0:
     encounterBannerShow();
@@ -419,7 +419,7 @@ extern void sndPlay2(s32);
 void obj103StartBattle(s32 arg0, s32 arg1) {
     obj103StartBattle_Struct2C *pos;
 
-    if (battleStartFromField(D_80246C70) != 0) {
+    if (battleStartFromField(gObj103MotionModel) != 0) {
         sndBgmSave();
         D_801BBF90.unk4 = 0x170;
         roomQueueStateMask(0);

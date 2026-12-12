@@ -781,6 +781,24 @@ each address once for all of them, so one address name stays until those referen
 
 `func_` left in the tree: 95 (the empty stubs of 6l-6n, the 13 shared addresses, `cosf`).
 
+## 6p. Branch `names-d`: the shared globals (data, 2026-12-12)
+
+The 544 `D_` symbols that 3+ source files use, proposed in three parts (rows00: main/file008/file025, rows01:
+file025 actor descriptors and single-scene cutscene data, rows02: file010-022/054/055/057/099/100 and the cutscene
+overlays) and reviewed together: 283 rows, 280 applied, 3 deferred. Each row names one object: where overlays share a
+RAM slot (or overlap, file055/file057 against file099/file100) and use one address for different objects, each owner
+has its own row (scoped, `overlap`), and segments that read the owner's object are its USERS (`file013+file008`,
+`file100+file026+...`); every row was checked so a global rename reaches only segments that mean the same object.
+
+Review changes: `osTvType` (D_80000300) dropped (build/libultra_syms.ld defines it, as with cosf; the file008/009
+tables' `(u32)D_80000300` words are the DOBJ priority constant); `gMainWork` (main D_800892B0) and `gGameWork` (file008
+D_801BBBF0) are two objects; file025 rows got their users; rows00's MotionSet/MotionBlend and rows02's Talk names
+follow rows01 (`...MotionSetReq`, `...Text`); single string literals (level-select names, battle help lines,
+`__FILE__` strings) are skipped like rodata constants; gGameWork field suggestions are struct work, not applied.
+
+Deferred: `gObj035Desc` (file014 defines it only under its srcbuild private name), `gSndBankCtlData` and
+`gItemUseReturnMotion` (other segments' .data words that splat names by address, so rename.py and data_to_c disagree).
+
 ## 7. Estimate for the whole game
 
 Counts: 15,938 functions (7,522 unique shapes, 2.4 MB of code), about 12,900 distinct `func_` names and 17,500 distinct

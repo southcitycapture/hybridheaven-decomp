@@ -20,7 +20,7 @@ s32 demo20Cut0Task3Thread6Act9(s32 arg0, s32 arg1) {
         return 0xA;
     }
     t = (f32)demoFrameTimerGet(3, 6) / 60.0f;
-    ((struct demo20Cut0Task3Thread6Act9_StructA *)D_8038D8D0)->unk18->unk30->unk4B = (u32)(255.0f * t);
+    ((struct demo20Cut0Task3Thread6Act9_StructA *)gDemoMeshDobjs)->unk18->unk30->unk4B = (u32)(255.0f * t);
     demo20Dobj6Spin();
     return 9;
 }

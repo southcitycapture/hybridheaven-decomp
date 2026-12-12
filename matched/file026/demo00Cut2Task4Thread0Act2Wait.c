@@ -20,7 +20,7 @@ struct demo00Cut2Task4Thread0Act2Wait_S0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act2Wait_S1 *unk8;
 };
-#define P414 ((struct demo00Cut2Task4Thread0Act2Wait_S0 *)D_801DAB14)
+#define P414 ((struct demo00Cut2Task4Thread0Act2Wait_S0 *)gDemoTask4Obj)
 extern f32 D_801FC860;
 extern f32 D_801FC864;
 

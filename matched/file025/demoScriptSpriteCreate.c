@@ -1,7 +1,7 @@
 #include "context.h"
 extern s32 gDemoScriptSpriteCount;
 extern s32 gDemoScriptSpriteOn[];
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern void *gobjCreateChild(s32, void *);
 
 typedef struct demoScriptSpriteCreate_Struct {
@@ -25,7 +25,7 @@ extern u8 D_801DA684[];
 s32 demoScriptSpriteCreate(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, s32 arg9, s32 arg10) {
     demoScriptSpriteCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA684);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA684);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_80171CF0[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoGlowXluDl[];
 extern u8 *D_801DAD50;
 extern s32 D_801DAD54;
 extern s32 D_801DAD58;
@@ -74,7 +74,7 @@ void demoActor2DAddChild(struct demoActor2DWaitModel_Struct *arg0, struct demoAc
             O->unk2C->unk28 = *S->unk4;
             O->unk2C->unk0 = *S->unk0;
             O->unk2C->unk2C = S->unk0[1];
-            O->unk2C->unk30 = (s32)D_801D9FE8 | 0x40000000;
+            O->unk2C->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
             O->unk2C->unk24 = 0x40300;
             O->unk2C->unk48 = 0;
             O->unk2C->unk49 = 0xFF;

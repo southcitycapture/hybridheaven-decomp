@@ -20,10 +20,10 @@ s32 demo00Cut2Task3Thread0Act4Wait(s32 arg0, s32 arg1)
 
     if (demoTimeElapsed(0x071E275A) != 0) {
         for (i = 0; i < 5; i++) {
-            ((demo00Cut2Task3Thread0Act4Wait_StructNode **)D_8038D8D0)[i]->unk30->unk4 = -374.0f;
+            ((demo00Cut2Task3Thread0Act4Wait_StructNode **)gDemoMeshDobjs)[i]->unk30->unk4 = -374.0f;
             D_801FD428[i] = 0;
         }
-        ((demo00Cut2Task3Thread0Act4Wait_StructNode **)D_8038D8D0)[0]->unk30->unk12 = 0;
+        ((demo00Cut2Task3Thread0Act4Wait_StructNode **)gDemoMeshDobjs)[0]->unk30->unk12 = 0;
         return 5;
     }
     return 4;

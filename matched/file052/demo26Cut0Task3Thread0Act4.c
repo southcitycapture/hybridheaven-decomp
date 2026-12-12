@@ -21,7 +21,7 @@ struct demo26Cut0Task3Thread0Act4_Struct_A {
 extern u32 demoFrameTimerGet(s32 a0, s32 a1);
 extern s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 extern void demoFrameTimerStop(s32 a0, s32 a1);
-extern struct demo26Cut0Task3Thread0Act4_Struct_A *D_8038D8D0;
+extern struct demo26Cut0Task3Thread0Act4_Struct_A *gDemoMeshDobjs;
 
 s32 demo26Cut0Task3Thread0Act4(s32 arg0, s32 arg1) {
     f32 temp_fv0;
@@ -30,11 +30,11 @@ s32 demo26Cut0Task3Thread0Act4(s32 arg0, s32 arg1) {
 
     temp_ft3 = (f32) demoFrameTimerGet(3, 0) / 30.0f;
     temp_fv0 = 30.0f * temp_ft3;
-    D_8038D8D0->unk24->unk30->unk18 = temp_fv0;
-    D_8038D8D0->unk24->unk30->unk1C = temp_fv0;
+    gDemoMeshDobjs->unk24->unk30->unk18 = temp_fv0;
+    gDemoMeshDobjs->unk24->unk30->unk1C = temp_fv0;
     if (demoFrameTimerElapsed(3, 0, 0x1E) != 0) {
         demoFrameTimerStop(3, 0);
-        D_8038D8D0->unk24->unk22 = 0;
+        gDemoMeshDobjs->unk24->unk22 = 0;
         return 5;
     }
     return 4;

@@ -6,7 +6,7 @@ struct obj054Kind15Start_Local {
     s32 unkC;
 };
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_80217CE0[];
+extern u8 gObj054TexFxDl[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
@@ -71,7 +71,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     objSetDobjKindModel(arg0, 0, 0x4B2, 0);
     objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, 0);
     arg1->unk0->unk30->unk24 |= 0x60300;
-    arg1->unk0->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk0->unk30->unk4 = arg0->unk94;
     arg1->unk0->unk30->unk8 = arg0->unk98;
     arg1->unk0->unk30->unkC = arg0->unk9C;
@@ -88,7 +88,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     objSetDobjKindModel(arg0, 1, 0x4B5, 0);
     dobjSetSegFromKind(arg0, 0x4B5, 1, 1, 0);
     arg1->unk4->unk30->unk24 |= 0x300;
-    arg1->unk4->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk4->unk30->unk4 = arg0->unk94;
     arg1->unk4->unk30->unk8 = arg0->unk98;
     arg1->unk4->unk30->unkC = arg0->unk9C;
@@ -104,7 +104,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     arg1->unk4->unk30->unk4E = 0x4C;
     objSetDobjKindModel(arg0, 2, 3, 3);
     arg1->unk8->unk30->unk24 |= 0x300;
-    arg1->unk8->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk8->unk30->unk4 = arg0->unk94;
     arg1->unk8->unk30->unk8 = arg0->unk98;
     arg1->unk8->unk30->unkC = arg0->unk9C;

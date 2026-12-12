@@ -2,7 +2,7 @@
 
 extern void D_8038BD88(f32, f32, f32);
 extern u8 func_801DAAF0[];
-extern struct demo27Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
+extern struct demo27Cut0Task4Thread1Act1_Struct0 *gDemoTask4Obj;
 struct demo27Cut0Task0Thread0Act2CameraWait_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -33,7 +33,7 @@ s32 demo27Cut0Task0Thread0Act2CameraWait(s32 arg0, s32 arg1)
     demoCamSetFov(33.2999992f);
     demoCamSetEye((-80.1999969f), 125.900002f, 83.6f);
     D_8038BD88(-0.5f, 16.1000004f, -41.7f);
-    pp = (struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **) &D_801DAB14;
+    pp = (struct demo27Cut0Task0Thread0Act2CameraWait_Struct0 **) &gDemoTask4Obj;
     (*pp)->unk8->unk24->unk2C->unk4 = 0.0f;
     (*pp)->unk8->unk24->unk2C->unk8 = 0.0f;
     (*pp)->unk8->unk24->unk2C->unkC = -39.5f;

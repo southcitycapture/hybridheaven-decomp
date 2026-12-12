@@ -11,11 +11,11 @@ typedef struct {
     u16 unkA0; u16 unkA2; u8 padA4[2]; u16 unkA6;
 } F_A0;
 extern s32 mapViewAddMarker(s32, s32, s32, s32, s32);
-extern u8 D_80217DE8[];
+extern u8 gObj054Kind27Dl[];
 extern f32 D_8021ADB0, D_8021ADB4, D_8021ADB8;
 extern u8 obj054Kind27Destruct[];
 
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
 {
   struct obj054Kind15Start_Local sp30;
@@ -29,7 +29,7 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   gobjCollectDobjs(arg0);
   objSetDobjKindModel(arg0, 0, 0xD9, 0);
   arg1[0]->unk30->unk24 = 0x13;
-  arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;
+  arg1[0]->unk30->unk30 = ((s32) gRenderFogOpaDl) | 0x40000000;
   arg1[0]->unk30->unk20 = 0.01f;
   t = arg1[0]->unk30->unk20;
   arg1[0]->unk30->unk1C = t;
@@ -43,7 +43,7 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   dobjSetSegFromKind(arg0, 0xD9, 2, 1, 0);
   t = 0.02f;
   arg1[1]->unk30->unk24 |= 0x4100;
-  arg1[1]->unk30->unk30 = ((s32) D_80217DE8) | 0x40000000;
+  arg1[1]->unk30->unk30 = ((s32) gObj054Kind27Dl) | 0x40000000;
   arg1[1]->unk30->unk18 = t;
   arg1[1]->unk30->unk1C = 0.01f;
   arg1[1]->unk30->unk20 = t;

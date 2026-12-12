@@ -34,12 +34,12 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 struct demo00Cut3Task4Thread0Act18Wait_S3 { u8 pad[4]; f32 u4; f32 u8_; f32 uC; u8 pad2[2]; s16 u12; };
 struct demo00Cut3Task4Thread0Act18Wait_S2 { u8 pad[0x2C]; struct demo00Cut3Task4Thread0Act18Wait_S3 *u2C; };
 struct demo00Cut3Task4Thread0Act18Wait_S1 { u8 pad[0x24]; struct demo00Cut3Task4Thread0Act18Wait_S2 *u24; };
 struct demo00Cut3Task4Thread0Act18Wait_S0 { u8 pad[8]; struct demo00Cut3Task4Thread0Act18Wait_S1 *u8_; };
-#define P (*(struct demo00Cut3Task4Thread0Act18Wait_S0 **)&D_801DAB14)
+#define P (*(struct demo00Cut3Task4Thread0Act18Wait_S0 **)&gDemoTask4Obj)
 #define Q P->u8_->u24->u2C
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();

@@ -27,10 +27,10 @@ typedef struct demo16Cut0Task4Thread0Act5Wait_StructTop {
 
 s32 demo16Cut0Task4Thread0Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x30D400) != 0) {
-        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unk4 = -2.0f;
-        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unkC = 205.0f;
-        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1AD8;
+        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)gDemoTask4Obj)->unk8->unk24->unk2C->unk4 = -2.0f;
+        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)gDemoTask4Obj)->unk8->unk24->unk2C->unkC = 205.0f;
+        ((demo16Cut0Task4Thread0Act5Wait_StructTop *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1AD8;
         demoMotionBlend(0, 0x03480066, 0, 0, 5.0f);
         return 6;
     }

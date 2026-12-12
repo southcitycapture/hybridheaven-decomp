@@ -18,7 +18,7 @@ typedef struct demo23Cut0Task4Thread0Act3_Struct {
     u8 pad[8];
     demo23Cut0Task4Thread0Act3_StructA *unk8;
 } demo23Cut0Task4Thread0Act3_Struct;
-#define R3 (*(demo23Cut0Task4Thread0Act3_Struct **)&D_801DAB14)
+#define R3 (*(demo23Cut0Task4Thread0Act3_Struct **)&gDemoTask4Obj)
 
 extern f32 D_801E76E4;
 extern f32 D_801E76E8;

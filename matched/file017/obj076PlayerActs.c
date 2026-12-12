@@ -84,7 +84,7 @@ typedef struct obj076PlayerActs_Struct2 {
     u8 pad[0x14];
 } obj076PlayerActs_Struct2;
 
-extern u8 D_802592E0[];
+extern u8 gObj076PlayerActsGfx[];
 extern u8 obj076PlayerAct5Orbit[];
 void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
     obj076PlayerActs_Struct2 sp38;
@@ -107,7 +107,7 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
         arg1->unk14->unk22 = 0;
         arg1->unk10->unk22 = 0;
         arg1->unkC->unk22 = 0;
-        arg1->unk0->unk30->unk30 = (u32)D_802592E0 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gObj076PlayerActsGfx | 0x40000000;
         sndPlay(0x18A);
         sp24 = evtFlagTest(0x135) == 0;
         sp28 = evtFlagTest(0x134) == 0;

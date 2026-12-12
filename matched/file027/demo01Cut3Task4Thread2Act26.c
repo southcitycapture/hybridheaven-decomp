@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801F4D08;
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 typedef struct demo01Cut2Task4Thread2Act9_Struct0 {
     u8 pad0[4];
     f32 unk4;
@@ -9,7 +9,7 @@ typedef struct demo01Cut2Task4Thread2Act9_Struct0 {
     u8 pad10[2];
     s16 unk12;
 } demo01Cut2Task4Thread2Act9_Struct0;
-#define OBJ ((demo01Cut2Task4Thread2Act9_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 0x24) + 0x2C)))
+#define OBJ ((demo01Cut2Task4Thread2Act9_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(gDemoTask4Obj + 8) + 8) + 8) + 0x24) + 0x2C)))
 extern void demoTimerStart(s32, s32);
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);

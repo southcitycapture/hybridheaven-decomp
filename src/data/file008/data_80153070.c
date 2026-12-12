@@ -4,10 +4,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_800F41C0[];
 extern void bootSoundInit();
 extern void bootStartLogo();
 extern void camChangeInit();
+extern u8 gFontGlyphTex[];
 extern void pakMenuInit();
 extern void pakMenuSetup();
 extern u32 D_80153290[];
@@ -13883,7 +13883,7 @@ u32 D_801628F4[0x13C] = {
 };
 
 u32 D_80162DE4[0x77] = {
-    0x40000001, (u32)D_800F41C0, 0x00000000, 0xDF000000,
+    0x40000001, (u32)gFontGlyphTex, 0x00000000, 0xDF000000,
     0x00000000, 0x00000000, 0x00000000, 0xFFFFFFFF,
     0xFFFFFFFF, 0x7BDF7BDF, 0x7BDF7BDF, 0x00010001,
     0x00010001, 0x0000FFFF, 0x7BDF0001, 0x0000FFFF,
@@ -14107,15 +14107,15 @@ u32 D_801636F0[0x1] = {
     0x01000000,
 };
 
-u32 D_801636F4[0x1] = {
+u32 gCamDebugModes[0x1] = {
     0x00000000,
 };
 
-u32 D_801636F8[0x1] = {
+u32 gCamDebugEyePush[0x1] = {
     0x00000000,
 };
 
-u32 D_801636FC[0x1] = {
+u32 gCamDebugAvoidWalls[0x1] = {
     0x00000000,
 };
 

@@ -38,7 +38,7 @@ typedef struct roomSpawnPlacementList_G {
     u16 unk104;
 } roomSpawnPlacementList_G;
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern roomSpawnPlacementList_Args *B_801760C0[];
 extern roomSpawnPlacementList_Obj *D_8012C4D0(void *arg0, roomSpawnPlacementList_Args arg1, s32 arg2);
 extern void debugHalt(s32);
@@ -58,7 +58,7 @@ u16 arg1;
       {
         if (var_v0 == 0xFFFF)
         {
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((arg0->unk2));
           }
@@ -77,7 +77,7 @@ u16 arg1;
           {
             debugHalt(1);
           }
-          if (D_80037744[0] != 0)
+          if (gDebugPrintOn[0] != 0)
           {
             DPRINT((temp_v0));
           }

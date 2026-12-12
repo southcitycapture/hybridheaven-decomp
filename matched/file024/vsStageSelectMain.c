@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void sndPlay(s32);
@@ -19,8 +19,8 @@ void vsStageSelectMain(vsStageSelectMain_Arg0 *arg0, s32 arg1) {
     u16 temp_a3;
     s32 var_a2;
 
-    temp_a1 = *(u16 *)&D_800892B0[0x1D0] | *(u16 *)&D_800892B0[0x1F0];
-    temp_a3 = *(u16 *)&D_800892B0[0x1C8] | *(u16 *)&D_800892B0[0x1E8];
+    temp_a1 = *(u16 *)&gMainWork[0x1D0] | *(u16 *)&gMainWork[0x1F0];
+    temp_a3 = *(u16 *)&gMainWork[0x1C8] | *(u16 *)&gMainWork[0x1E8];
     var_a2 = 0;
     if (temp_a1 & 0x100) {
         if (D_801CFDC0 == 7) {

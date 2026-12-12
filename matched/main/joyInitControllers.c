@@ -6,7 +6,7 @@ extern void joyResetRepeat(s32 arg0);
 extern u8 gSiMesgQueue[];
 extern u8 gJoyMesgBuf[];
 extern OSContStatus gJoyContStatus[];
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 
 void joyInitControllers(void) {
     u8 sp40[0x18];
@@ -20,7 +20,7 @@ void joyInitControllers(void) {
     osContInit(sp40, &sp37, gJoyContStatus);
     osCreateMesgQueue(gSiMesgQueue, gJoyMesgBuf, 1);
     osSetEventMesg(5, gSiMesgQueue, 0);
-    p = D_800892B0;
+    p = gMainWork;
     for (i = 0; i != 4; i++) {
         joyResetRepeat(i & 0xFF);
         if ((sp37 & (1 << i)) && !(gJoyContStatus[i].errno & 8)) {

@@ -18,7 +18,7 @@ typedef struct demoCrossFadeBoardAttach_StructA {
 extern s32 dobjCreate(s32, void *);
 extern void gobjCollectDobjs(s32);
 extern void gobjSetMidProc();
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern f32 gDemoCrossFadeBoardAlpha;
 extern s32 gDemoCrossFadeBoardGfx;
 extern u8 D_801DA52C[];
@@ -31,7 +31,7 @@ void demoCrossFadeBoardAttach(s32 arg0, void **arg1)
   if (dobjCreate(arg0, D_801DA52C) != 0)
   {
     gobjCollectDobjs(arg0);
-    p = D_800892B0;
+    p = gMainWork;
     new_var = 0;
     ((demoCrossFadeBoardAttach_StructA *) (*arg1))->unk30->unk30 = new_var;
     ((demoCrossFadeBoardAttach_StructA *) (*arg1))->unk30->unk28 = new_var;

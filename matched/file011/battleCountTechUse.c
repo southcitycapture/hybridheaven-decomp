@@ -7,7 +7,7 @@ typedef struct battleCountTechUse_Struct {
 } battleCountTechUse_Struct;
 
 extern s32 battleSavedTechSkillAddHalf(s32);
-extern battleCountTechUse_Struct D_80183CE0[];
+extern battleCountTechUse_Struct gTechSkillTables[];
 
 void battleCountTechUse(u8 arg0) {
     battleCountTechUse_Struct *temp_v0;
@@ -15,7 +15,7 @@ void battleCountTechUse(u8 arg0) {
     s32 temp_v1;
 
     temp_a0 = arg0;
-    temp_v0 = &D_80183CE0[temp_a0];
+    temp_v0 = &gTechSkillTables[temp_a0];
     temp_v1 = temp_v0->count;
     if (temp_v1 < 0xFF) {
         temp_v0->count = temp_v1 + 1;

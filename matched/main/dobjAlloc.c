@@ -19,10 +19,10 @@ void *dobjAlloc(void *arg0, u32 arg1)
 {
   struct dobjAlloc_Struct *node;
   ;
-  if (((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free != 0)
+  if (((struct dobjAlloc_StructGlobals *) (&gMainWork))->free != 0)
   {
-    node = ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free;
-    ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free = ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free->next;
+    node = ((struct dobjAlloc_StructGlobals *) (&gMainWork))->free;
+    ((struct dobjAlloc_StructGlobals *) (&gMainWork))->free = ((struct dobjAlloc_StructGlobals *) (&gMainWork))->free->next;
     node->unk24 = arg1;
     node->unk8 = 0;
     node->unk1C = 0;

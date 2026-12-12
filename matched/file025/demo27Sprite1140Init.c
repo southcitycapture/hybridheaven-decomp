@@ -12,7 +12,7 @@ void demo27Sprite1140Init(demo27Sprite1139Init_Struct *arg0, demo27Sprite1139Ini
   dobjCreate(arg0, D_801DA594);
   gobjCollectDobjs(arg0);
   (*arg1)->unk30->unk30 = 0;
-  (*arg1)->unk30->unk28 = D_801D9908;
+  (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
   (*arg1)->unk30->unk0 = 0;
   (*arg1)->unk30->unk2C = 0;
   kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x474, 0);

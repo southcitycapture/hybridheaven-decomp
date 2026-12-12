@@ -3,7 +3,7 @@
 extern u8 D_700000[];
 extern u8 D_CE9C0[];
 
-#define CMD(a, b) { gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)D_8008D5BC; D_8008D5BC += 2; _g->w0 = (a); _g->w1 = (u32)(b); }
+#define CMD(a, b) { gfxSetColorImage_Gfx *_g = (gfxSetColorImage_Gfx *)gDisplayListHead; gDisplayListHead += 2; _g->w0 = (a); _g->w1 = (u32)(b); }
 
 void gfxClearZBuffer(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     CMD(0xE7000000, 0);

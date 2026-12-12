@@ -11,7 +11,7 @@ extern void gobjSetMidProc(s32, void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern s32 evtFlagTest(s32 arg0);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 struct obj138AtTop_Arg0;
 void obj138AtTop(struct obj138AtTop_Arg0 *arg0, s32 arg1);
 
@@ -47,7 +47,7 @@ void obj138Init(s32 arg0, struct obj138Init_Outer **arg1) {
         gobjCollectDobjs((void *) arg0);
         objSetDobjFromPlacement((void *) arg0, 0);
         dobjSetPriority((*arg1), 0x80000C00);
-        (*arg1)->unk30->unk30 = D_8017AF38;
+        (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
         (*arg1)->unk30->unk24 = 0x400;
         (*arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
         (*arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];

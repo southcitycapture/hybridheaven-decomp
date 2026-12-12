@@ -24,18 +24,18 @@ typedef struct demo04Cut0Task4Thread0Act2_StructP1 {
     demo04Cut0Task4Thread0Act2_StructP2 *unk8;
 } demo04Cut0Task4Thread0Act2_StructP1;
 
-extern demo04Cut0Task4Thread0Act2_StructP1 *D_801DAB14;
+extern demo04Cut0Task4Thread0Act2_StructP1 *gDemoTask4Obj;
 extern s32 demoMotionSet(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
 
 s32 demo04Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     demo04Cut0Task4Thread0Act2_StructP3 *temp_v0;
 
-    temp_v0 = D_801DAB14->unk8->unk24;
+    temp_v0 = gDemoTask4Obj->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -2.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = 89.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1000;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk8 = 0.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unkC = 89.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk12 = 0x1000;
         demoMotionSet(0, 0x0168003F, 0, 0, 1.0f);
         return 3;
     }

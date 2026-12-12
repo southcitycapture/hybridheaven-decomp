@@ -10,7 +10,7 @@ struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
 struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 mathSinTbl13(s16);
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
@@ -23,7 +23,7 @@ extern s32 evtFlagTest();
 
     idx = arg0->unk38->unk10 & 0xFFFF;
     if (idx != 0) {
-        p = &D_802179D8[idx * 4];
+        p = &gObjTintColors[idx * 4];
         sp2E = p[1];
         sp2D = p[2];
         sp2F = p[0];

@@ -51,7 +51,7 @@ typedef struct demoSprite733Init_Struct {
     u16 unkB2;
 } demoSprite733Init_Struct;
 
-extern u8 D_801D8FA0[];
+extern u8 gDemoSprite733Dl[];
 extern s32 D_801DA234[];
 extern u8 D_801DA2F4[];
 extern s32 D_801DA2F8;
@@ -83,6 +83,6 @@ void demoSprite733Init(demoSprite733Init_Struct *arg0, demoSprite733Init_Struct2
   (*arg1)->unk30->unk18 = (arg0->unkA3 * 0.0625f) * 1.5f;
   (*arg1)->unk30->unk1C = (arg0->unkA7 * 0.0625f) * 1.5f;
   (*arg1)->unk30->unk20 = 1.0f;
-  (*arg1)->unk30->unk30 = ((s32) D_801D8FA0) | 0x40000000;
+  (*arg1)->unk30->unk30 = ((s32) gDemoSprite733Dl) | 0x40000000;
   gobjSetMidProc(arg0, (void *) demoSprite733Main);
 }

@@ -27,8 +27,8 @@ void battleShotFadeOut(battleShotFadeOut_Struct *arg0, s32 arg1) {
     extern void gobjDestroy();
 
     if (arg0->unk4C >= arg0->unk4E) {
-        if ((void *) arg0 == (void *) D_8038CC10) {
-            D_8038CC10 = 0;
+        if ((void *) arg0 == (void *) gBattleFxObj) {
+            gBattleFxObj = 0;
         }
         gobjDestroy(arg0);
         return;

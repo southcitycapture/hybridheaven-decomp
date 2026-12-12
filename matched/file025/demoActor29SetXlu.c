@@ -24,10 +24,10 @@ struct demoActor29SetXlu_StructObj {
     u8 pad[0x2C];
     struct demoActor29SetXlu_StructModel *unk2C;
 };
-extern u8 D_801D9160[];
-extern u8 D_801D91B8[];
-extern u8 D_801D9268[];
-extern u8 D_801D92C0[];
+extern u8 gDemoFadeFogNode15Dl[];
+extern u8 gDemoFadeXluNode15Dl[];
+extern u8 gDemoFadeFogNodeDl[];
+extern u8 gDemoFadeXluNodeDl[];
 
 void demoActor29SetXlu(s32 arg0) {
     s32 i;
@@ -44,14 +44,14 @@ void demoActor29SetXlu(s32 arg0) {
         } else {
             if (((*slot)->unk2C->unk24 & 0xFF) == 0x15) {
                 if (arg0 != 0) {
-                    (*slot)->unk2C->unk30 = (s32)D_801D91B8 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNode15Dl | 0x40000000;
                 } else {
-                    (*slot)->unk2C->unk30 = (s32)D_801D9160 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNode15Dl | 0x40000000;
                 }
             } else if (arg0 != 0) {
-                (*slot)->unk2C->unk30 = (s32)D_801D92C0 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNodeDl | 0x40000000;
             } else {
-                (*slot)->unk2C->unk30 = (s32)D_801D9268 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNodeDl | 0x40000000;
             }
             (*slot)->unk2C->unk4B = 0xFF;
         }

@@ -35,7 +35,7 @@ struct fxPoolType6Init_StructA {
     u8 unkA8;
 };
 extern struct fxPoolType6Init_Struct16 gSdataModelDobjDesc;
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
 extern void *dobjCreate(s32, void *);
@@ -55,7 +55,7 @@ void fxPoolType6Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Ini
     objSetDobjKindModel(arg0, 0, 3, 2);
     objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

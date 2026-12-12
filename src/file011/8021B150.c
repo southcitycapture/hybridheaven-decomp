@@ -1,6 +1,6 @@
 #include "common.h"
 /* hh-bss-storage begin (tools/hh/bss_splits.json) */
-u8 D_80240730[0x28];
+u8 gBattleGrowthLog[0x28];
 u64 D_80240758;
 /* hh-bss-storage end */
 
@@ -62,10 +62,10 @@ void battleMgrLoadMotionOverlay(s32 arg0, s32 arg1) {
 }
 
 #define gBattleModeRecord gBattleModeRecord__battleMgrInitBattle
-#define D_8017DDA4 D_8017DDA4__battleMgrInitBattle
+#define gPlayerBattleStats gPlayerBattleStats__battleMgrInitBattle
 #define gGameWork gGameWork__battleMgrInitBattle
 #define D_801BC03C D_801BC03C__battleMgrInitBattle
-#define D_80240730 D_80240730__battleMgrInitBattle
+#define gBattleGrowthLog gBattleGrowthLog__battleMgrInitBattle
 #define demoGetMode demoGetMode__battleMgrInitBattle
 #define battleModeCountCreatures battleModeCountCreatures__battleMgrInitBattle
 #define battleMgrCountTime_Struct battleMgrCountTime_Struct__battleMgrInitBattle
@@ -122,8 +122,8 @@ typedef struct battleMgrInitBattle_StructG {
 typedef struct battleMgrInitBattle_StructL { u8 unk0[0x14],unk14[6],unk1A[6],unk20,unk21,unk22; } battleMgrInitBattle_StructL;
 typedef struct battleMgrInitBattle_StructO { u8 pad0[0x90],unk90,pad91[0xAE-0x91],unkAE,padAF[3],unkB2; } battleMgrInitBattle_StructO;
 extern s32 battleModeCountCreatures(s32);
-extern u16 D_8017DDA4[];
-extern battleMgrInitBattle_StructL D_80240730;
+extern u16 gPlayerBattleStats[];
+extern battleMgrInitBattle_StructL gBattleGrowthLog;
 #define gg ((battleMgrInitBattle_StructG *)gGameWork)
 void battleMgrInitBattle(battleMgrInitBattle_StructO *arg0, s32 arg1) {
     u8 i;
@@ -170,22 +170,22 @@ reset:
     gg->unk479 = (gg->unk30 + 0x80) & 0xFF;
     gg->unk815 = gg->unk30 & 0xFF;
     gg->unk1032 = 0;
-    if (D_8017DDA4[2] < 0xFFFF && demoGetMode() != 2 &&
-        (s->unk16 == 0 || (s->unk16 != 0 && s->unk17 != 0)) && gg->unk2C != 0xA) D_8017DDA4[2]++;
-    for (i = 0; i < 0x14; i++) D_80240730.unk0[i] = 0;
-    for (i = 0; i < 6; i++) D_80240730.unk14[i] = 0;
-    for (i = 0; i < 6; i++) D_80240730.unk1A[i] = 0;
-    D_80240730.unk20 = D_80240730.unk21 = D_80240730.unk22 = 0;
+    if (gPlayerBattleStats[2] < 0xFFFF && demoGetMode() != 2 &&
+        (s->unk16 == 0 || (s->unk16 != 0 && s->unk17 != 0)) && gg->unk2C != 0xA) gPlayerBattleStats[2]++;
+    for (i = 0; i < 0x14; i++) gBattleGrowthLog.unk0[i] = 0;
+    for (i = 0; i < 6; i++) gBattleGrowthLog.unk14[i] = 0;
+    for (i = 0; i < 6; i++) gBattleGrowthLog.unk1A[i] = 0;
+    gBattleGrowthLog.unk20 = gBattleGrowthLog.unk21 = gBattleGrowthLog.unk22 = 0;
     gobjSetMidProc(arg0, battleMgrSetupGauge);
     gg->unk1031 = 1;
 }
 #undef s
 #undef gg
 #undef gBattleModeRecord
-#undef D_8017DDA4
+#undef gPlayerBattleStats
 #undef gGameWork
 #undef D_801BC03C
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef demoGetMode
 #undef battleModeCountCreatures
 #undef battleMgrCountTime_Struct
@@ -2102,11 +2102,11 @@ void battleExitFinish(s32 arg0, s32 arg1) {
 #define battleSeriesLossShowWindow battleSeriesLossShowWindow__battleSeriesLossStart
 
 extern s32 gobjCreateChild();
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern void battleSeriesLossShowWindow(s32 arg0, s32 arg1);
 
 void battleSeriesLossStart(s32 arg0, s32 arg1) {
-    gobjCreateChild(arg0, D_80044090);
+    gobjCreateChild(arg0, gMsgDesc);
     gobjSetMidProc(arg0, battleSeriesLossShowWindow);
 }
 #undef gobjCreateChild

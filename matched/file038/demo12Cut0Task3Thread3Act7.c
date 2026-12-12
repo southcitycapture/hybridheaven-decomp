@@ -23,6 +23,6 @@ s32 demo12Cut0Task3Thread3Act7(s32 arg0, s32 arg1) {
         return 8;
     }
     temp_ret = demoTimerGetMicros(3, 3);
-    ((struct demo12Cut0Task3Thread3Act7_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / (1000000.0)) / 2.5f) * -212.0f + 158.0f);
+    ((struct demo12Cut0Task3Thread3Act7_Struct0 *) gDemoMeshDobjs)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / (1000000.0)) / 2.5f) * -212.0f + 158.0f);
     return 7;
 }

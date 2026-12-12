@@ -16,7 +16,7 @@ typedef struct demo02Cut4Task4Thread4Act11_Struct {
 
 #define P801F8F14 ((demo02Cut4Task4Thread4Act11_Struct *)FUNC_801EEE98_H)
 
-#define Q801F8F14 ((demo02Cut4Task4Thread4Act11_Struct *)*(u8 **)(*(u8 **)(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT((u8 *)D_801DAB14)))) ) + 0x24) + 0x2C))
+#define Q801F8F14 ((demo02Cut4Task4Thread4Act11_Struct *)*(u8 **)(*(u8 **)(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT(FUNC_801EEE98_NEXT((u8 *)gDemoTask4Obj)))) ) + 0x24) + 0x2C))
 
 s32 demo02Cut4Task4Thread4Act11(s32 arg0, s32 arg1) {
     f32 d;

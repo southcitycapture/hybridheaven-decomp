@@ -4,8 +4,8 @@ extern s32 D_8038D8EC;
 extern s32 D_8038D8F0;
 extern s32 D_8038DB48;
 extern s32 D_8038DB4C;
-extern s32 D_8038DB50;
-extern s32 D_8038DB54;
+extern s32 gDemoCamChangeArg0;
+extern s32 gDemoCamChangeArg1;
 extern s32 D_8038E070;
 extern s32 demoTaskInit(s32);
 void demoCamSetFov(f32 arg0);
@@ -19,7 +19,7 @@ void demoCamInit(void) {
     D_8038D8EC = 0;
     D_8038DB48 = 0;
     D_8038DB4C = 0;
-    demoCamChange(D_8038DB50, D_8038DB54);
+    demoCamChange(gDemoCamChangeArg0, gDemoCamChangeArg1);
     demoTaskInit(0);
     D_8038D8F0 = 0;
     for (i = 0; i < 2; i++) {

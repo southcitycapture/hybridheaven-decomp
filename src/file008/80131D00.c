@@ -444,8 +444,8 @@ void wipeProcNop(s32 arg0, s32 arg1) {
 }
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__wipeFadeInit
-#define D_8038F800 D_8038F800__wipeFadeInit
-#define D_80400000 D_80400000__wipeFadeInit
+#define gFrameBuffers gFrameBuffers__wipeFadeInit
+#define gFrameBuffersHiRes gFrameBuffersHiRes__wipeFadeInit
 #define mainIsHiRes mainIsHiRes__wipeFadeInit
 #define dobjCreate dobjCreate__wipeFadeInit
 #define gobjCollectDobjs gobjCollectDobjs__wipeFadeInit
@@ -492,8 +492,8 @@ typedef struct wipeFadeInit_Struct {
 extern s32 mainIsHiRes(void);
 extern wipeFadeInit_Gfx *heapMallocClear(s32);
 extern s32 camera_create(u16);
-extern u8 D_80400000[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gFrameBuffers[];
 void wipeFadeStart(s32 arg0, s32 arg1);
 void wipeFadeWaitFrameBuffer(void *arg0, s32 arg1);
 
@@ -551,14 +551,14 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
         GFX(0xE3000C00, 0);
         if (mainIsHiRes() != 0) {
             for (i = 0; i < 153; i++) {
-                GFX(0xFD100000, (u32)D_80400000 + i * 0xF00 + 0x200000); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x000982A0); GFX(0xF2000000, 0x009FC008);
+                GFX(0xFD100000, (u32)gFrameBuffersHiRes + i * 0xF00 + 0x200000); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x000982A0); GFX(0xF2000000, 0x009FC008);
                 GFX(0xE4A00000 | (((u32)(((i + 1) * 3) << 2) & 0xFFF)), ((u32)((i * 3) << 2) & 0xFFF));
                 GFX(0xE1000000, 0);
                 GFX(0xF1000000, 0x04000400);
             }
         } else {
             for (i = 0; i < 39; i++) {
-                GFX(0xFD100000, (u32)D_8038F800 + (u32)i * 0xF00 + 0x4B000); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x00098290); GFX(0xF2000000, 0x004FC014);
+                GFX(0xFD100000, (u32)gFrameBuffers + (u32)i * 0xF00 + 0x4B000); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x00098290); GFX(0xF2000000, 0x004FC014);
                 GFX(0xE4500000 | (((u32)(((i + 1) * 6) << 2) & 0xFFF)), ((u32)((i * 6) << 2) & 0xFFF)); GFX(0xE1000000, 0); GFX(0xF1000000, 0x04000400);
             }
         }
@@ -572,8 +572,8 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
 }
 #undef GFX
 #undef gSdataModelDobjDesc
-#undef D_8038F800
-#undef D_80400000
+#undef gFrameBuffers
+#undef gFrameBuffersHiRes
 #undef mainIsHiRes
 #undef dobjCreate
 #undef gobjCollectDobjs
@@ -596,12 +596,12 @@ typedef struct wipeFadeWaitFrameBuffer_StructC {
 } wipeFadeWaitFrameBuffer_StructC;
 
 extern wipeFadeWaitFrameBuffer_StructC gMainSched;
-extern wipeFadeWaitFrameBuffer_Struct D_800892B0;
+extern wipeFadeWaitFrameBuffer_Struct gMainWork;
 
 void wipeFadeWaitFrameBuffer(void *arg0, s32 arg1) {
     if (gMainSched.unk898 == 0) {
-        D_800892B0.unkA6 = 1;
-        D_800892B0.unkA4 = 2;
+        gMainWork.unkA6 = 1;
+        gMainWork.unkA4 = 2;
         D_801BBD54 = 0;
         gobjDestroy(arg0);
     }
@@ -716,8 +716,8 @@ void wipeFadeFreeGfx(wipeFadeFreeGfx_Struct *arg0, s32 arg1) {
 #define D_80178CE0 D_80178CE0__wipeStripsInit
 #define D_80178D48 D_80178D48__wipeStripsInit
 #define D_80179708 D_80179708__wipeStripsInit
-#define D_8038F800 D_8038F800__wipeStripsInit
-#define D_80400000 D_80400000__wipeStripsInit
+#define gFrameBuffers gFrameBuffers__wipeStripsInit
+#define gFrameBuffersHiRes gFrameBuffersHiRes__wipeStripsInit
 #define mainIsHiRes mainIsHiRes__wipeStripsInit
 #define dobjCreate dobjCreate__wipeStripsInit
 #define gobjCollectDobjs gobjCollectDobjs__wipeStripsInit
@@ -728,8 +728,8 @@ void wipeFadeFreeGfx(wipeFadeFreeGfx_Struct *arg0, s32 arg1) {
 #define wipeStripsProcNop wipeStripsProcNop__wipeStripsInit
 #define GFX(a, b) { wipeFadeInit_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8038F800[];
-extern u8 D_80400000[];
+extern u8 gFrameBuffers[];
+extern u8 gFrameBuffersHiRes[];
 typedef struct wipeFadeInit_Gfx {
     u32 w0;
     u32 w1;
@@ -832,14 +832,14 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
                 arg1[i]->unk30->unk1C = 0.0117f;
                 arg1[i]->unk30->unk4 = 0.0f;
                 arg1[i]->unk30->unk8 = 0.2f;
-                { GFX(0xFD100000, (u32)(D_80400000 + 0x200000 + i * 0x1E00)); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x982A0); GFX(0xF2000000, 0x9FC008); }
+                { GFX(0xFD100000, (u32)(gFrameBuffersHiRes + 0x200000 + i * 0x1E00)); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x982A0); GFX(0xF2000000, 0x9FC008); }
                 GFX(0x01004008, (u32)D_80179708[i * 4]);
             } else {
                 arg1[i]->unk30->unk18 = 0.01f;
                 arg1[i]->unk30->unk1C = 0.01f;
                 arg1[i]->unk30->unk4 = 0.0f;
                 arg1[i]->unk30->unk8 = 0.0f;
-                { GFX(0xFD100000, (u32)(D_8038F800 + 0x4B000 + i * 0xF00)); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x98290); GFX(0xF2000000, 0x4FC014); }
+                { GFX(0xFD100000, (u32)(gFrameBuffers + 0x4B000 + i * 0xF00)); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x98290); GFX(0xF2000000, 0x4FC014); }
                 GFX(0x01004008, (u32)&D_80178D48[i * 4]);
             }
             GFX(0x06000204, 0x20604);
@@ -860,8 +860,8 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
 #undef D_80178CE0
 #undef D_80178D48
 #undef D_80179708
-#undef D_8038F800
-#undef D_80400000
+#undef gFrameBuffers
+#undef gFrameBuffersHiRes
 #undef mainIsHiRes
 #undef dobjCreate
 #undef gobjCollectDobjs
@@ -895,8 +895,8 @@ typedef struct wipeStripsWaitFrameBuffer_StructC {
 
 void wipeStripsWaitFrameBuffer(void *arg0, s32 arg1) {
     if (gMainSched.unk898 == 0) {
-        D_800892B0.unkA6 = 1;
-        D_800892B0.unkA4 = 2;
+        gMainWork.unkA6 = 1;
+        gMainWork.unkA4 = 2;
         D_801BBD54 = 0;
         gobjDestroy(arg0);
     }

@@ -35,9 +35,9 @@ void battleGrowTechSkillOnUse(void) {
                 } else if (*(u16 *)(P + 0x300) >= 0x64) {
                     p->ent[P[0x2D9]].a++;
                 } else {
-                    D_801840E8[P[0x2D9]] += *(u16 *)(P + 0x300);
-                    if (D_801840E8[P[0x2D9]] >= 0x64) {
-                        D_801840E8[P[0x2D9]] -= 0x64;
+                    gTechSkillGrowth[P[0x2D9]] += *(u16 *)(P + 0x300);
+                    if (gTechSkillGrowth[P[0x2D9]] >= 0x64) {
+                        gTechSkillGrowth[P[0x2D9]] -= 0x64;
                         p->ent[P[0x2D9]].a++;
                     }
                 }

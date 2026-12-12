@@ -1,6 +1,6 @@
 #include "common.h"
 
-#define D_8017B3E0 D_8017B3E0__obj052Init
+#define gRenderFxXluNoZDl gRenderFxXluNoZDl__obj052Init
 #define D_8017E484 D_8017E484__obj052Init
 #define D_8017E494 D_8017E494__obj052Init
 #define D_801BBCCC D_801BBCCC__obj052Init
@@ -71,9 +71,9 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
 extern void objSetDobjOwnKindModel(s32, s32, s32);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 
-#undef D_8017B3E0
+#undef gRenderFxXluNoZDl
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC
@@ -85,7 +85,7 @@ extern s32 D_8017B3E0;
 #undef objSetDobjKindModel
 #undef gfxIsHiResVariant1
 #undef obj052Main
-#define D_8017B3E0 D_8017B3E0__obj052Init_3411d235
+#define gRenderFxXluNoZDl gRenderFxXluNoZDl__obj052Init_3411d235
 #define D_8017E484 D_8017E484__obj052Init_3411d235
 #define D_8017E494 D_8017E494__obj052Init_3411d235
 #define D_801BBCCC D_801BBCCC__obj052Init_3411d235
@@ -162,7 +162,7 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
 extern void objSetDobjOwnKindModel(s32, s32, s32);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 
 void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
     s32 i;
@@ -178,7 +178,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         }
         gobjCollectDobjs(arg0);
         arg1[0]->unk22 = 0;
-        arg1[0]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        arg1[0]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg1[0]->unk30->unk24 |= 0x100;
         arg1[0]->unk30->unk48 = 0;
         arg1[0]->unk30->unk49 = 0xFF;
@@ -195,7 +195,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         }
         objSetDobjOwnKindModel(arg0, 0, 0);
         arg1[1]->unk22 = 0;
-        arg1[1]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        arg1[1]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg1[1]->unk30->unk24 |= 0x100;
         arg1[1]->unk30->unk48 = 0xFF;
         arg1[1]->unk30->unk49 = 0;
@@ -213,7 +213,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         objSetDobjKindModel(arg0, 1, 0x3F2, 0);
         for (i = 0; i < 3; i++) {
             arg1[i + 2]->unk22 = 0;
-            arg1[i + 2]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+            arg1[i + 2]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
             arg1[i + 2]->unk30->unk24 |= 0x100;
             arg1[i + 2]->unk30->unk48 = 0xFF;
             arg1[i + 2]->unk30->unk49 = 0xFF;
@@ -233,7 +233,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         gobjSetMidProc(arg0, (void (*)(void))obj052Main);
     }
 }
-#undef D_8017B3E0
+#undef gRenderFxXluNoZDl
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC
@@ -250,7 +250,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #undef obj052Init_StructA
 #undef obj052Init_StructB
 #undef obj052Main
-#define D_8017B3E0 D_8017B3E0__obj052Init
+#define gRenderFxXluNoZDl gRenderFxXluNoZDl__obj052Init
 #define D_8017E484 D_8017E484__obj052Init
 #define D_8017E494 D_8017E494__obj052Init
 #define D_801BBCCC D_801BBCCC__obj052Init
@@ -262,7 +262,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #define objSetDobjKindModel objSetDobjKindModel__obj052Init
 #define gfxIsHiResVariant1 gfxIsHiResVariant1__obj052Init
 #define obj052Main obj052Main__obj052Init
-#undef D_8017B3E0
+#undef gRenderFxXluNoZDl
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC

@@ -46,16 +46,16 @@ void *battleShotHitFxCreate(s32 arg0, u8 arg1)
   }
   else
   {
- sp24 = gGameWork.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); D_8038CC14 = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk40 = arg1; 
-    (*((battleShotHitFxCreate_Struct *) D_8038CC14)).unk7C = ((u8 *) var_a2)[0x2DA];
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk8C = sp24;
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk90 = (s32) arg0;
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk46 = 0;
+ sp24 = gGameWork.unkEC; } if (arg0 == unkDC) { var_a2 = D_801BC03C; } else { var_a2 = D_801BC3D8; } sp1F = ((u8 *) var_a2)[0x2D9]; temp_v0 = gobjCreateChild(sp24, &D_8038557C, var_a2, (void *) arg0); gBattleShotHitFxObj = (s32) temp_v0; var_a0 = temp_v0; if (temp_v0 != 0) { ((battleShotHitFxCreate_Struct *) temp_v0)->unk30 = sp1F; ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk40 = arg1; 
+    (*((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)).unk7C = ((u8 *) var_a2)[0x2DA];
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk8C = sp24;
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk90 = (s32) arg0;
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk46 = 0;
     ((battleShotHitFxCreate_Struct *) arg0)->unk44 = 0;
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk4C = 0;
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk4E = 0;
-    ((battleShotHitFxCreate_Struct *) D_8038CC14)->unk31 = 0;
-    var_a0 = (void *) D_8038CC14;
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk4C = 0;
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk4E = 0;
+    ((battleShotHitFxCreate_Struct *) gBattleShotHitFxObj)->unk31 = 0;
+    var_a0 = (void *) gBattleShotHitFxObj;
   }
   return var_a0;
 }

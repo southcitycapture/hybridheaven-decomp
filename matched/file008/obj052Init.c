@@ -59,7 +59,7 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(s32);
 extern void objSetDobjOwnKindModel(s32, s32, s32);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 
 void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
     s32 i;
@@ -75,7 +75,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         }
         gobjCollectDobjs(arg0);
         arg1[0]->unk22 = 0;
-        arg1[0]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        arg1[0]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg1[0]->unk30->unk24 |= 0x100;
         arg1[0]->unk30->unk48 = 0;
         arg1[0]->unk30->unk49 = 0xFF;
@@ -92,7 +92,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         }
         objSetDobjOwnKindModel(arg0, 0, 0);
         arg1[1]->unk22 = 0;
-        arg1[1]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        arg1[1]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg1[1]->unk30->unk24 |= 0x100;
         arg1[1]->unk30->unk48 = 0xFF;
         arg1[1]->unk30->unk49 = 0;
@@ -110,7 +110,7 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
         objSetDobjKindModel(arg0, 1, 0x3F2, 0);
         for (i = 0; i < 3; i++) {
             arg1[i + 2]->unk22 = 0;
-            arg1[i + 2]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+            arg1[i + 2]->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
             arg1[i + 2]->unk30->unk24 |= 0x100;
             arg1[i + 2]->unk30->unk48 = 0xFF;
             arg1[i + 2]->unk30->unk49 = 0xFF;

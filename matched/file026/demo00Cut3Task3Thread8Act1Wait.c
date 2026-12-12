@@ -24,11 +24,11 @@ s32 demo00Cut3Task3Thread8Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0208531F) != 0) {
         y = -420.0f;
         for (i = 0; i < 12; i++) {
-            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)D_8038D8D0)->unk20[i]->unk30->unk4 = 0.0f;
-            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)D_8038D8D0)->unk20[i]->unk30->unk8 = y;
+            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)gDemoMeshDobjs)->unk20[i]->unk30->unk4 = 0.0f;
+            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)gDemoMeshDobjs)->unk20[i]->unk30->unk8 = y;
             y += 70.0f;
-            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)D_8038D8D0)->unk20[i]->unk30->unkC = 0.0f;
-            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)D_8038D8D0)->unk20[i]->unk30->unk12 = 0;
+            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)gDemoMeshDobjs)->unk20[i]->unk30->unkC = 0.0f;
+            ((struct demo00Cut3Task3Thread8Act1Wait_StructA *)gDemoMeshDobjs)->unk20[i]->unk30->unk12 = 0;
         }
         return 2;
     }

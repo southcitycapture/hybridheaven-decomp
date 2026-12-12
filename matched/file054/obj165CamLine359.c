@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern u8 D_80246828[];
-extern u8 D_80246C10[];
+extern u8 gObj165MsgVengefulMan[];
 extern u8 D_802475C8[];
 extern u8 D_80247604[];
 extern f32 D_80248184;
@@ -48,7 +48,7 @@ void obj165CamLine359(obj165CamLine359_Struct *arg0, s32 arg1) {
         if (msgIsDone() != 0) {
             if (arg0->unk90 != 0) {
                 camera_changeEX(D_80247604, 0x35F, arg0, 0, 1, 0.0f, D_802481A0__load_obj165CamLine359, D_802481A4__load_obj165CamLine359, 10.0f, 0.0f, D_802481A8__load_obj165CamLine359, D_802481AC__load_obj165CamLine359, D_802481B0__load_obj165CamLine359, 0.0f, 35.0f, -1, -1);
-                msgStart(D_80246C10);
+                msgStart(gObj165MsgVengefulMan);
                 motionModelBlendThenPlay(D_80248804, D_802468D0, 5);
                 arg0->unk90 = 0;
                 gobjSetMidProc(arg0, (void (*)(void))obj165CamLine376);

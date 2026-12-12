@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 D_8038CC14;
+extern s32 gBattleShotHitFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_801CE4D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, f32 arg17, s32 arg18);
 typedef struct battleShotFadeOut_Struct {
@@ -78,10 +78,10 @@ void battleShotFly(battleShotFly_Struct *arg0, s32 arg1) {
             return;
         }
         v->unk2FA = 1;
-        if (D_8038CC14 == 0) {
+        if (gBattleShotHitFxObj == 0) {
             battleShotHitFxCreate((s32)arg0->unkC, arg0->unk40);
         } else {
-            *(u8 *)(D_8038CC14 + 0x31) = 1;
+            *(u8 *)(gBattleShotHitFxObj + 0x31) = 1;
         }
         battleShotHitTarget(arg0);
         func_801CE4D4(arg0, 0x11, arg0->unk80, arg0->unk84, arg0->unk88, arg0->unk34, arg0->unk35, arg0->unk36, 0xC0, 0, arg0->unk38, arg0->unk39, arg0->unk3A, 0xC0, 0, 0xA, 0x28, 0.00499999989f, 1);

@@ -19,7 +19,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 s32 demoTimeElapsed(u64 time);
 extern void demoActor11CSetChildVisible(s32 arg0);
 
@@ -52,7 +52,7 @@ s32 demo00Cut2Task4Thread2Act5Wait(s32 arg0, s32 arg1)
   if (demoTimeElapsed(0x05175ADA) != 0)
   {
     struct demo00Cut2Task4Thread2Act5Wait_StructObj **g;
-    g = (struct demo00Cut2Task4Thread2Act5Wait_StructObj **) &D_801DAB14;
+    g = (struct demo00Cut2Task4Thread2Act5Wait_StructObj **) &gDemoTask4Obj;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk4 = -197.0f;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unkC = (-5.5999999f);

@@ -3,7 +3,7 @@
 extern void joyResetRepeatAll();
 extern void gobjDestroy(void *);
 extern s8 D_8023E3A0;
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 extern s32 D_8023E3BC;
 
 typedef struct battleCmdClose_Inner {
@@ -25,7 +25,7 @@ void battleCmdClose(battleCmdClose_Struct *arg0, s32 arg1) {
     if (temp_v1 == 0 || temp_v1 == 1 || temp_v1 == 2) {
         joyResetRepeatAll();
         D_8023E3A0 = 0;
-        D_8023E3B8 = 0;
+        gBattleCmdObj = 0;
     }
     D_8023E3BC = 0;
     gobjDestroy(arg0);

@@ -15,7 +15,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     u8 pad0[0xC];
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
-extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
+extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *gDemoMeshDobjs;
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
@@ -29,7 +29,7 @@ typedef struct demo00Cut3Task3Thread4Act2Wait_Struct2 { u8 pad[0x30]; demo00Cut3
 typedef struct demo00Cut3Task3Thread4Act2Wait_Struct1 { u8 pad[0x10]; demo00Cut3Task3Thread4Act2Wait_Struct2 *unk10; } demo00Cut3Task3Thread4Act2Wait_Struct1;
 
 #define LERP(from, to, t) ((t) * ((to) - (from)) + (from))
-#define P ((demo00Cut3Task3Thread4Act2Wait_Struct1 *)D_8038D8D0)
+#define P ((demo00Cut3Task3Thread4Act2Wait_Struct1 *)gDemoMeshDobjs)
 
 s32 demo00Cut3Task3Thread4Act2Wait(s32 arg0, s32 arg1) {
     f32 f;

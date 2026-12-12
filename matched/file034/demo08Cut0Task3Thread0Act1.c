@@ -32,14 +32,14 @@ typedef struct demo08Cut0Task3Thread0Act1_Ret {
 } demo08Cut0Task3Thread0Act1_Ret;
 
 struct demo08Cut0Task3Thread2Act9Wait_Struct_A;
-extern struct demo08Cut0Task3Thread2Act9Wait_Struct_A *D_8038D8D0;
-extern s32 D_8038D8CC;
+extern struct demo08Cut0Task3Thread2Act9Wait_Struct_A *gDemoMeshDobjs;
+extern s32 gDemoMeshObj;
 extern u8 D_8038D8BC[];
 extern u8 D_8038D88C[];
 extern u8 D_8038D89C[];
-extern u8 D_8017B710[];
-extern u8 D_8017B148[];
-extern u8 D_801E8BC8[];
+extern u8 gRenderPrimTexDecalFogDl[];
+extern u8 gRenderFogDecalDl[];
+extern u8 gDemo08Cut0Task3Dobj6DL[];
 #define OBJ(i) ((*lst)[i])
 #define Q(i) (OBJ(i)->unk30)
 #define COMMON(i)               \
@@ -47,7 +47,7 @@ extern u8 D_801E8BC8[];
     Q(i)->unk1C = 1.0f;         \
     Q(i)->unk20 = 1.0f;         \
     Q(i)->unk24 = 0x13;         \
-    Q(i)->unk30 = (s32)D_8017AF38; \
+    Q(i)->unk30 = (s32)gModelSetupDlLitFog; \
     Q(i)->unk4C = 0;            \
     Q(i)->unk4D = 0;            \
     Q(i)->unk4E = 0;            \
@@ -72,29 +72,29 @@ s32 demo08Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     if (((demo08Cut0Task3Thread0Act1_Ret *)demoGetTask(2))->unkC <= 0) {
         return 1;
     }
-    dobjCreate(D_8038D8CC, D_8038D8BC);
+    dobjCreate(gDemoMeshObj, D_8038D8BC);
     for (i = 0; i < 5; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
     *(s32 *)(D_8038D8BC + 4) = 0x80000B00;
     for (i = 0; i != 2; i++) {
-        dobjCreate(D_8038D8CC, D_8038D8BC);
+        dobjCreate(gDemoMeshObj, D_8038D8BC);
     }
     *(s32 *)(D_8038D89C + 4) = 0x80000A00;
-    dobjCreate(D_8038D8CC, D_8038D89C);
-    dobjCreate(D_8038D8CC, D_8038D8BC);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x294, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x298, 2);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x298, 3);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x298, 0);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x298, 1);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x295, 0);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x288, 8);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x288, 3);
-    objSetDobjKindModel(D_8038D8CC, 8, 0x288, 6);
-    objSetDobjKindModel(D_8038D8CC, 9, 0x288, 7);
-    lst = (demo08Cut0Task3Thread0Act1_O ***)&D_8038D8D0;
+    dobjCreate(gDemoMeshObj, D_8038D89C);
+    dobjCreate(gDemoMeshObj, D_8038D8BC);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x294, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x298, 2);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x298, 3);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x298, 0);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x298, 1);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x295, 0);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x288, 8);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x288, 3);
+    objSetDobjKindModel(gDemoMeshObj, 8, 0x288, 6);
+    objSetDobjKindModel(gDemoMeshObj, 9, 0x288, 7);
+    lst = (demo08Cut0Task3Thread0Act1_O ***)&gDemoMeshDobjs;
     e0 = (-60.6f);
     e4 = (290.5f);
     e8 = (-63.6f);
@@ -135,9 +135,9 @@ s32 demo08Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     Q(5)->unk12 = 0xC00;
     COMMON(5)
 
-    TAIL(6, D_801E8BC8)
-    TAIL(7, D_801E8BC8)
-    TAIL(8, D_8017B710)
-    TAIL(9, D_8017B148)
+    TAIL(6, gDemo08Cut0Task3Dobj6DL)
+    TAIL(7, gDemo08Cut0Task3Dobj6DL)
+    TAIL(8, gRenderPrimTexDecalFogDl)
+    TAIL(9, gRenderFogDecalDl)
     return 2;
 }

@@ -4,7 +4,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_80164EF0[];
 extern void demoCamState5();
 extern void demoCamState6();
 extern void demoCamState7();
@@ -25,6 +24,7 @@ extern void demoSoundState7();
 extern void demoTalkState5();
 extern void demoTalkState6();
 extern void demoTalkState7();
+extern u8 gModelDobjArgs[];
 extern u32 D_8038D8F4[];
 extern u32 D_8038D964[];
 extern u32 D_8038D9F4[];
@@ -33,15 +33,15 @@ extern u32 D_8038DA94[];
 u32 D_8038D810[0x10] = {
     (u32)demoGroundState5, (u32)demoGroundState6Restart, (u32)demoGroundState7, 0x00002123,
     (u32)D_80000000, 0x00000000, (u32)demoGroundObjInit, 0x00000000,
-    0x00002124, 0x80000900, 0x10000006, (u32)D_80164EF0,
-    0x00002125, 0x80000C00, 0x10000006, (u32)D_80164EF0,
+    0x00002124, 0x80000900, 0x10000006, (u32)gModelDobjArgs,
+    0x00002125, 0x80000C00, 0x10000006, (u32)gModelDobjArgs,
 };
 
-u32 D_8038D850[0x1] = {
+u32 gDemoGroundObj[0x1] = {
     0x00000000,
 };
 
-u32 D_8038D854[0x3] = {
+u32 gDemoGroundDobjs[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -60,21 +60,21 @@ u32 D_8038D870[0x1] = {
 u32 D_8038D874[0x16] = {
     0x00000000, 0x00009090, (u32)D_80000000, 0x00000000,
     (u32)demoMeshObjInit, 0x00000000, 0x00001234, 0x80000900,
-    0x1000000C, (u32)D_80164EF0, 0x00001235, 0x80000600,
-    0x1000000C, (u32)D_80164EF0, 0x00001236, 0x80000500,
-    0x1000000C, (u32)D_80164EF0, 0x00001237, 0x80000C00,
-    0x1000000C, (u32)D_80164EF0,
+    0x1000000C, (u32)gModelDobjArgs, 0x00001235, 0x80000600,
+    0x1000000C, (u32)gModelDobjArgs, 0x00001236, 0x80000500,
+    0x1000000C, (u32)gModelDobjArgs, 0x00001237, 0x80000C00,
+    0x1000000C, (u32)gModelDobjArgs,
 };
 
-u32 D_8038D8CC[0x1] = {
+u32 gDemoMeshObj[0x1] = {
     0x00000000,
 };
 
-u32 D_8038D8D0[0x4] = {
+u32 gDemoMeshDobjs[0x4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038D8E0[0x3] = {
+u32 gDemoCamStates[0x3] = {
     (u32)demoCamState5, (u32)demoCamState6, (u32)demoCamState7,
 };
 
@@ -134,7 +134,7 @@ u32 D_8038DA94[0x28] = {
     0x00000001, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038DB34[0x5] = {
+u32 gDemoCamShakeTables[0x5] = {
     (u32)D_8038D8F4, (u32)D_8038D964, (u32)D_8038D9F4, (u32)D_8038DA94,
     0x00000000,
 };
@@ -147,11 +147,11 @@ u32 D_8038DB4C[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DB50[0x1] = {
+u32 gDemoCamChangeArg0[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DB54[0x3] = {
+u32 gDemoCamChangeArg1[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -163,7 +163,7 @@ u32 D_8038DB6C[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DB70[0x1] = {
+u32 gDemoFadeInitArg0[0x1] = {
     0x00000000,
 };
 
@@ -171,7 +171,7 @@ u32 D_8038DB74[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038DB80[0x3] = {
+u32 gDemoTalkStates[0x3] = {
     (u32)demoTalkState5, (u32)demoTalkState6, (u32)demoTalkState7,
 };
 
@@ -191,7 +191,7 @@ u32 D_8038DB98[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038DBA4[0x1] = {
+u32 gDemoTalkChoiceRangeState[0x1] = {
     0x00000000,
 };
 
@@ -203,39 +203,39 @@ u32 D_8038DBAC[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBB0[0x1] = {
+u32 gDemoTalkChoiceRangeLast[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBB4[0x1] = {
+u32 gDemoTalkChoiceRangeTimer[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBB8[0x1] = {
+u32 gDemoTalkChoiceRangeRunning[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBBC[0x3] = {
+u32 gDemoTalkChoiceHoldStates[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038DBC8[0x1] = {
+u32 gDemoTalkChoiceHoldState[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBCC[0x1] = {
+u32 gDemoTalkChoiceHoldTimer[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBD0[0x1] = {
+u32 gDemoTalkChoiceHoldFrames[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBD4[0x3] = {
+u32 gDemoTalkChoicePagesStates[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_8038DBE0[0x1] = {
+u32 gDemoTalkChoicePagesState[0x1] = {
     0x00000000,
 };
 
@@ -251,7 +251,7 @@ u32 D_8038DBEC[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBF0[0x3] = {
+u32 gDemoSoundStates[0x3] = {
     (u32)demoSoundState5, (u32)demoSoundState6, (u32)demoSoundState7,
 };
 

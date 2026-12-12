@@ -6,7 +6,7 @@ typedef struct battleLearnedTechResultWait_Struct {
     u8 padAA[6];
     s16 unkB0;
 } battleLearnedTechResultWait_Struct;
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern const u8 D_8038CB1C[];
 extern void msgPrintf();
 
@@ -15,11 +15,11 @@ void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 a
     s32 t;
 
     if (arg0->unkB0-- == 0 ||
-        (((*(u16 *)(D_800892B0 + 0x1C6) & 0x8000) || (*(u16 *)(D_800892B0 + 0x1C6) & 0x2000)) && (arg0->unkA9 % 4)) ||
-        (((*(u16 *)(D_800892B0 + 0x1C8) & 0x8000) || (*(u16 *)(D_800892B0 + 0x1C8) & 0x2000)) && !(arg0->unkA9 % 4))) {
+        (((*(u16 *)(gMainWork + 0x1C6) & 0x8000) || (*(u16 *)(gMainWork + 0x1C6) & 0x2000)) && (arg0->unkA9 % 4)) ||
+        (((*(u16 *)(gMainWork + 0x1C8) & 0x8000) || (*(u16 *)(gMainWork + 0x1C8) & 0x2000)) && !(arg0->unkA9 % 4))) {
         arg0->unkA9 += 1;
         t = arg0->unkA9;
-        if (t < D_80240730[0x20]) {
+        if (t < gBattleGrowthLog[0x20]) {
             i = 4;
             if ((t % 5) == 0) {
                 do {

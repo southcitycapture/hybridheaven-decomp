@@ -9,7 +9,7 @@ typedef struct demo09Cut0Task4Thread2Act3Wait_Struct {
 } demo09Cut0Task4Thread2Act3Wait_Struct;
 extern f32 D_801E8D40;
 extern f32 D_801E8D44;
-#define P (*(demo09Cut0Task4Thread2Act3Wait_Struct **)&D_801DAB14)
+#define P (*(demo09Cut0Task4Thread2Act3Wait_Struct **)&gDemoTask4Obj)
 s32 demo09Cut0Task4Thread2Act3Wait(s32 arg0, s32 arg1) {
     if (D_801E8718 == 0) goto c0;
     if (D_801E8718 != 1) return 3;

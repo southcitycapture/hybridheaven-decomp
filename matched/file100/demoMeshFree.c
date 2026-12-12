@@ -5,8 +5,8 @@ extern s32 demoFreeKindFile(void *);
 void demoMeshReset(void);
 extern s32 D_8038D870;
 extern s32 D_8038D874;
-extern u8 D_8038DD90[];
-extern u8 D_8038DF70[];
+extern u8 gDemoMeshObjSlots[];
+extern u8 gDemoMeshTexSlots[];
 
 s32 demoMeshFree(void) {
     s32 i;
@@ -15,7 +15,7 @@ s32 demoMeshFree(void) {
     if (D_8038D870 != 0) {
         i = 0;
         if (D_8038D870 > 0) {
-            p = D_8038DD90;
+            p = gDemoMeshObjSlots;
             do {
                 demoFreeKindFiles(p);
                 i += 1;
@@ -27,7 +27,7 @@ s32 demoMeshFree(void) {
     if (D_8038D874 != 0) {
         i = 0;
         if (D_8038D874 > 0) {
-            p = D_8038DF70;
+            p = gDemoMeshTexSlots;
             do {
                 demoFreeKindFile(p);
                 i += 1;

@@ -74,7 +74,7 @@ struct obj098ChildSetup_StructObj {
     struct obj098ChildSetup_StructData *unk30;
 };
 extern struct obj098ChildSetup_StructInit gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -94,7 +94,7 @@ void obj098ChildSetup(s32 arg0, struct obj098ChildSetup_StructObj **arg1) {
         objSetDobjKindModel((void *)arg0, 0, 0x3A0, 9);
     }
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = 0.0f;
     (*arg1)->unk30->unk8 = 0.0f;
     (*arg1)->unk30->unkC = 0.0f;

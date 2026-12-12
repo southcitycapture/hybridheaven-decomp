@@ -3,7 +3,7 @@ extern void sndPlay2(s32);
 extern void gobjSetMidProc();
 extern s8 D_8023E3A4;
 extern u8 D_80240828[];
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern s32 msgPrintf(s32, s16, s16, void *, ...);
 extern void battleCmdBuildWindow(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 typedef struct battleCmdComboSlotSelect_Part {

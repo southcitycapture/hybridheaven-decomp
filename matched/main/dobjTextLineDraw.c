@@ -23,13 +23,13 @@ typedef struct dobjTextLineDraw_Global { u8 pad[0x9C]; s16 unk9C; } dobjTextLine
 extern dobjTextLineDraw_Masks D_80043570;
 extern dobjTextLineDraw_State D_80043578;
 extern dobjTextLineDraw_Entry D_80043584;
-extern dobjTextLineDraw_Global D_800892B0;
-extern dobjTextLineDraw_Gfx *D_8008D5BC;
+extern dobjTextLineDraw_Global gMainWork;
+extern dobjTextLineDraw_Gfx *gDisplayListHead;
 extern u16 D_80162DF8[];
 extern s16 D_801BBF40;
 extern s32 mainIsHiRes(void);
 
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 #define G1(a, b) { dobjTextLineDraw_Gfx *_g = (dobjTextLineDraw_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define LOADBLOCK(img) { G1(0xFD500000, img); G1(0xF5500000, 0x07040100); G1(0xE6000000, 0); G1(0xF3000000, 0x073FF080); G1(0xE7000000, 0); G1(0xF5402000, 0x00040100); G1(0xF2000000, 0x003FC03C); }
 #define LOADTLUT(img) { G1(0xFD100000, img); G1(0xE8000000, 0); G1(0xF5000100, 0x07000000); G1(0xE6000000, 0); G1(0xF0000000, 0x0703C000); G1(0xE7000000, 0); }
@@ -141,7 +141,7 @@ void dobjTextLineDraw(dobjTextLineDraw_Arg *arg0) {
         }
     }
     base = arg0->unk2C->unk10;
-    clr = (u32 *)(base + (D_800892B0.unk9C & 1) * 0x700);
+    clr = (u32 *)(base + (gMainWork.unk9C & 1) * 0x700);
     src = arg0->unk2C->unkC;
     for (layer = 0; layer < 13; layer++) {
         for (j = 0; j < 32; j++) {
@@ -156,7 +156,7 @@ void dobjTextLineDraw(dobjTextLineDraw_Arg *arg0) {
         clr[layer * 32 + j] = 0;
         j++;
     } while (j < 32);
-    LOADBLOCK(base + (D_800892B0.unk9C & 1) * 0x700);
+    LOADBLOCK(base + (gMainWork.unk9C & 1) * 0x700);
     timer = arg0->unk2C->unk8;
     for (layer = 0; layer != 7; layer++) {
         e = arg0->unk2C->unk18;

@@ -13,10 +13,10 @@ s32 demo22Cut0Task3Thread5Act3(s32 arg0, s32 arg1) {
     }
     q = (f32)demoFrameTimerGet(3, 5) / 60.0f;
     v = (u32)(127.0f * q);
-#define U ((demo22Cut0Task3Thread5Act3_Top *)D_8038D8D0)
+#define U ((demo22Cut0Task3Thread5Act3_Top *)gDemoMeshDobjs)
     U->e[6]->unk30->unk4B = v;
     U->e[8]->unk30->unk4B = v;
     U->e[8]->unk22 = 1;
-    demo22Dobj6Kind46DFrameNext(&D_8038D8D0);
+    demo22Dobj6Kind46DFrameNext(&gDemoMeshDobjs);
     return 3;
 }

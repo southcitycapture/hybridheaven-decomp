@@ -2,7 +2,7 @@
 extern u8 gGameWork[];
 extern s32 D_8024086C;
 extern s32 D_80240870;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 u8 gobjCollectDobjs();
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);

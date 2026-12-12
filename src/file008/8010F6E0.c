@@ -131,12 +131,12 @@ typedef struct cam_danjon_init1_StructArg1 {
     cam_danjon_init1_StructB *f8;
 } cam_danjon_init1_StructArg1;
 
-extern u8 D_80163870;
-extern u8 D_80163874;
-extern u8 D_80163878;
-extern u8 D_8016387C;
-extern u8 D_80163880;
-extern f32 D_80163884;
+extern u8 gCamDanjonSlowRise;
+extern u8 gCamDanjonEyeYPending;
+extern u8 gCamDanjonAtYPending;
+extern u8 gCamDanjonWaitLand;
+extern u8 gCamDanjonAtYHold;
+extern f32 gCamDanjonPrevDist;
 extern u8 D_801638EC[];
 extern u8 D_801638FC[];
 extern f32 D_80187420;
@@ -243,17 +243,17 @@ typedef struct cam_danjon_init1_StructArg1 {
 
 void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1) {
 extern void camGetViewAngles();
-    D_8016387C = 1;
-    D_80163880 = 0;
+    gCamDanjonWaitLand = 1;
+    gCamDanjonAtYHold = 0;
     if (G->f2AC == 1) {
-        D_80163870 = D_80163874 = D_80163878 = 1;
+        gCamDanjonSlowRise = gCamDanjonEyeYPending = gCamDanjonAtYPending = 1;
         if (G->f2AC == 1) {
             G->f2AC = 0;
         }
     } else {
-        D_80163870 = D_80163874 = D_80163878 = 0;
+        gCamDanjonSlowRise = gCamDanjonEyeYPending = gCamDanjonAtYPending = 0;
     }
-    D_80163884 = 0.0f;
+    gCamDanjonPrevDist = 0.0f;
     dobjCreate(arg0, D_801638EC);
     dobjCreate(arg0, D_801638FC);
     dobjCreate(arg0, D_801638FC);
@@ -332,8 +332,8 @@ void camDanjonSmoothSwitch(void *arg0, s32 arg1) {
 
 #define D_80000000 D_80000000__cam_danjon_main
 #define D_80089474 D_80089474__cam_danjon_main
-#define D_801636F4 D_801636F4__cam_danjon_main
-#define D_801636F8 D_801636F8__cam_danjon_main
+#define gCamDebugModes gCamDebugModes__cam_danjon_main
+#define gCamDebugEyePush gCamDebugEyePush__cam_danjon_main
 #define D_80163888 D_80163888__cam_danjon_main
 #define D_8016388C D_8016388C__cam_danjon_main
 #define D_80163890 D_80163890__cam_danjon_main
@@ -342,7 +342,7 @@ void camDanjonSmoothSwitch(void *arg0, s32 arg1) {
 #define D_8016389C D_8016389C__cam_danjon_main
 #define D_801638EC D_801638EC__cam_danjon_main
 #define D_801638FC D_801638FC__cam_danjon_main
-#define D_80164EF0 D_80164EF0__cam_danjon_main
+#define gModelDobjArgs gModelDobjArgs__cam_danjon_main
 #define D_801BBAE0 D_801BBAE0__cam_danjon_main
 #define D_801BBAE4 D_801BBAE4__cam_danjon_main
 #define D_801BBAEC D_801BBAEC__cam_danjon_main
@@ -490,12 +490,12 @@ extern cam_danjon_main_G gGameWork;
 #define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define DPRINT(args) ((void)(args))
-#define DP(args) if (D_801636F4 != 0) { (void)(args); }
+#define DP(args) if (gCamDebugModes != 0) { (void)(args); }
 /* Prints 55-57 (d_hight / d_cp_y / prev-P) are guarded by the function static D_80163978, which the
-   target never references anywhere else: with the common flag D_801636F4 the flag value stays a CSE
-   candidate across the D_80163874 double test and uopt needs a sixth 4-byte temp slot (frame 0x1E0). */
+   target never references anywhere else: with the common flag gCamDebugModes the flag value stays a CSE
+   candidate across the gCamDanjonEyeYPending double test and uopt needs a sixth 4-byte temp slot (frame 0x1E0). */
 #define DQ(args) if (D_80163978 != 0) { (void)(args); }
-#define DPX(args) if (D_801636F4 != 0) (void)(args)
+#define DPX(args) if (gCamDebugModes != 0) (void)(args)
 #define SGN(a) ((WRAP(a) < 0) ? '-' : ' ')
 #define MAG(a) ABS(WRAP(a))
 #define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
@@ -524,9 +524,9 @@ extern void camPushEyeSides(f32, f32, f32, s16, s16, s32, s32);
 extern void camManagerPushEye(f32, f32, f32, s16, s32);
 extern void camFitEyeAt(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern void camAvoidWallsRotate(f32, f32);
-extern s32 D_801636F4;
-extern s32 D_801636F8[];
-#define DBG D_801636F4
+extern s32 gCamDebugModes;
+extern s32 gCamDebugEyePush[];
+#define DBG gCamDebugModes
 extern u8 D_80089474[];
 extern s16 D_80163888;
 extern u8 D_8016388C;
@@ -545,7 +545,7 @@ extern s16 D_801BBE22;
    names cam_danjon_init1, the parameter block it points to, and the two descriptors cam_danjon_init1 hands to
    dobjCreate. Raw words as in the generated data units (tools/hh/data_to_c.py); pointers stay relocations. */
 extern u8 D_80000000[];
-extern u8 D_80164EF0[];
+extern u8 gModelDobjArgs[];
 u32 gCamDescDanjon[5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_danjon_init1,
     0x00000000,
@@ -560,7 +560,7 @@ u32 D_801638EC[4] = {
     0x00000000, 0xFFFFFFFE, 0x10000001, (u32)D_801638B4,
 };
 u32 D_801638FC[4] = {
-    0x00000000, 0x80000900, 0x1000000C, (u32)D_80164EF0,
+    0x00000000, 0x80000900, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 #undef ABS
@@ -578,8 +578,8 @@ u32 D_801638FC[4] = {
 #undef DPX
 #undef DQ
 #undef D_80089474
-#undef D_801636F4
-#undef D_801636F8
+#undef gCamDebugModes
+#undef gCamDebugEyePush
 #undef D_80163888
 #undef D_8016388C
 #undef D_80163890
@@ -621,8 +621,8 @@ u32 D_801638FC[4] = {
 #undef camFitEyeAt
 #undef camAvoidWallsRotate
 #define D_80089474 D_80089474__cam_danjon_main_5bff46c7
-#define D_801636F4 D_801636F4__cam_danjon_main_5bff46c7
-#define D_801636F8 D_801636F8__cam_danjon_main_5bff46c7
+#define gCamDebugModes gCamDebugModes__cam_danjon_main_5bff46c7
+#define gCamDebugEyePush gCamDebugEyePush__cam_danjon_main_5bff46c7
 #define D_80163888 D_80163888__cam_danjon_main_5bff46c7
 #define D_8016388C D_8016388C__cam_danjon_main_5bff46c7
 #define D_80163890 D_80163890__cam_danjon_main_5bff46c7
@@ -747,12 +747,12 @@ extern cam_danjon_main_G gGameWork;
 #define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define DPRINT(args) ((void)(args))
-#define DP(args) if (D_801636F4 != 0) { (void)(args); }
+#define DP(args) if (gCamDebugModes != 0) { (void)(args); }
 /* Prints 55-57 (d_hight / d_cp_y / prev-P) are guarded by the function static D_80163978, which the
-   target never references anywhere else: with the common flag D_801636F4 the flag value stays a CSE
-   candidate across the D_80163874 double test and uopt needs a sixth 4-byte temp slot (frame 0x1E0). */
+   target never references anywhere else: with the common flag gCamDebugModes the flag value stays a CSE
+   candidate across the gCamDanjonEyeYPending double test and uopt needs a sixth 4-byte temp slot (frame 0x1E0). */
 #define DQ(args) if (D_80163978 != 0) { (void)(args); }
-#define DPX(args) if (D_801636F4 != 0) (void)(args)
+#define DPX(args) if (gCamDebugModes != 0) (void)(args)
 #define SGN(a) ((WRAP(a) < 0) ? '-' : ' ')
 #define MAG(a) ABS(WRAP(a))
 #define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
@@ -782,9 +782,9 @@ extern void camPushEyeSides(f32, f32, f32, s16, s32, s32, s32);
 extern void camManagerPushEye(f32, f32, f32, s16, s32);
 extern void camFitEyeAt(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern void camAvoidWallsRotate(f32, f32);
-extern s32 D_801636F4;
-extern s32 D_801636F8[];
-#define DBG D_801636F4
+extern s32 gCamDebugModes;
+extern s32 gCamDebugEyePush[];
+#define DBG gCamDebugModes
 extern u8 D_80089474[];
 extern s16 D_80163888;
 extern u8 D_8016388C;
@@ -938,7 +938,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
     }
     {
         D_80163944 = 0;
-        if ((D_8016387C != 0) && ((f64) func_8002FC20((f32) (f64) SQ(PL->unk8 - D_8016391C)) > 0.03)) {
+        if ((gCamDanjonWaitLand != 0) && ((f64) func_8002FC20((f32) (f64) SQ(PL->unk8 - D_8016391C)) > 0.03)) {
             DP((D_8016391C, PL->unk8, D_8016391C - PL->unk8)); /* 209 */
             D_80163918 = PL->unk4;
             D_8016391C = PL->unk8;
@@ -948,7 +948,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
             DP((0)); /* 210 */
             return;
         } else {
-            D_8016387C = 0;
+            gCamDanjonWaitLand = 0;
             sp1D6 = 0;
             sp1D0 = (s16) (0x800 - PL->unk12) & 0x1FFF;
             sp1C8 = func_8002FC20(SQ(PL->unk4 - D_80163918) + SQ(PL->unkC - D_80163920));
@@ -1001,7 +1001,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                 D_80163888 = WRAP((s16) (D_80163888 + 0x40));
                 D_80163934 ^= 1;
                 D_801BBAE4 = 37.5f;
-                D_80163870 = D_80163878 = D_80163874 = 0;
+                gCamDanjonSlowRise = gCamDanjonAtYPending = gCamDanjonEyeYPending = 0;
                 GG->unk2AC = 0;
             }
             if ((doorFlag == 0) && (D_80163934 != 0)) {
@@ -1022,7 +1022,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     DP((0)); /* 212 */
                     GG->unk2AC = 0;
                 }
-                if ((D_80163870 != 0) || (GG->unk2AC == 2)) {
+                if ((gCamDanjonSlowRise != 0) || (GG->unk2AC == 2)) {
                     D_80163928 = 0xC;
                 }
                 if (D_80163928 != 0) {
@@ -1103,7 +1103,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     if (D_80163934 == 0) {
                         sp11C = (f64) CAM->unk3C - ((f64) mathCosTbl13(sp1D6) * ((f64) sp1B4 + 5.0));
                         sp114 = (f64) CAM->unk44 - ((f64) mathSinTbl13(sp1D6) * ((f64) sp1B4 + 5.0));
-                        if (D_801636F4 != 0) {
+                        if (gCamDebugModes != 0) {
                             behindDist = func_8002FC20(SQ(sp11C - CAM->unk3C) + SQ(sp114 - CAM->unk44));
                             DPRINT((behindDist));
                         }
@@ -1139,7 +1139,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                             }
                         }
                         dbgPrintf(8, 0x14, 0x6E, "HIGH %d LOW %d", (s32) D_80163948, (s32) D_8016394C);
-                    } else if (D_80163870 == 0) {
+                    } else if (gCamDanjonSlowRise == 0) {
                         sp100 = (f64) CAM->unk34 - ((f64) PL->unk8 + 25.0 + (f64) GG->unk320);
                         if ((f64) sp100 > 1.0) {
                             CAM->unk34 = (f64) CAM->unk34 - (f64) sp158;
@@ -1154,7 +1154,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     D_80163930 = f0;
                     D_8016392C = f4;
                     f2 = func_8002FC20(SQ(f4) + SQ(f0));
-                    D_80163884 = (f32) ((-sp1CE < 0) ? -1 : 1) * f2;
+                    gCamDanjonPrevDist = (f32) ((-sp1CE < 0) ? -1 : 1) * f2;
                 }
                 GG->unk234 = 0;
                 GG->unk232 = sp1D6;
@@ -1169,23 +1169,23 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     if ((mapId == 0x0168003F) || (mapId == 0x01680040) || (mapId == 0x0168003E)) {
                         if ((f64) DABS(PL->unk8, D_8016391C) >= 2.0) {
                             DP((0)); /* 145 */
-                            D_80163880 = 1;
+                            gCamDanjonAtYHold = 1;
                         }
                     }
-                    if ((D_80163880 != 0) && (((((f64) PL->unk8 + 15.0) - (f64) arg0->unkA0) / 2) > 0.5)) {
+                    if ((gCamDanjonAtYHold != 0) && (((((f64) PL->unk8 + 15.0) - (f64) arg0->unkA0) / 2) > 0.5)) {
                         CAM->unk40 = (f64) arg0->unkA0 + 0.5;
                     } else {
-                        D_80163880 = 0;
+                        gCamDanjonAtYHold = 0;
                         CAM->unk40 = ((((f64) PL->unk8 + 15.0) - (f64) arg0->unkA0) / 2) + (f64) arg0->unkA0;
-                        D_80163878 = 0;
+                        gCamDanjonAtYPending = 0;
                     }
                     if (((sp14C->unk1C) == 0x01680011) || ((sp14C->unk1C) == 0x01680025) || ((sp14C->unk1C) == 0x01680026)) {
                         CAM->unk34 = (f32) (((((f64) PL->unk8 + 25.0 + (f64) GG->unk320) - ((f64) arg0->unk94)) * 0.125) + ((f64) arg0->unk94));
-                        D_80163874 = 0;
+                        gCamDanjonEyeYPending = 0;
                     } else {
                         dh = HB - 17.0;
                         sp100 = (f64) CAM->unk34 - TY;
-                        if (D_80163870 != 0) {
+                        if (gCamDanjonSlowRise != 0) {
                             heightStep = ABSD((f64) (sp1C8 * dh) * 0.00875);
                         } else {
                             heightStep = ABSD((f64) (sp1C8 * dh) * 0.0375);
@@ -1193,19 +1193,19 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                         DQ((sp1C8, heightStep)); /* 146 */
                         DQ((sp100, heightStep)); /* 147 */
                         DQ((D_8016391C, PL->unk8)); /* 148 */
-                        if ((D_80163874 != 0) && ((((f64) CAM->unk34 - ((f64) D_8016391C + 25.0 + (f64) GG->unk320)) * (f64) sp100) < 0.0)) {
+                        if ((gCamDanjonEyeYPending != 0) && ((((f64) CAM->unk34 - ((f64) D_8016391C + 25.0 + (f64) GG->unk320)) * (f64) sp100) < 0.0)) {
                             DP((0)); /* 149 */
                             CAM->unk34 = TY;
-                            D_80163874 = 0;
-                        } else if ((D_80163874 != 0) && ((f64) ABSF(sp100) > DABS(HB, 15.0))) {
+                            gCamDanjonEyeYPending = 0;
+                        } else if ((gCamDanjonEyeYPending != 0) && ((f64) ABSF(sp100) > DABS(HB, 15.0))) {
                             DP((0)); /* 150 */
-                            D_80163874 = 0;
+                            gCamDanjonEyeYPending = 0;
                         } else {
                             if (D_80163938 != 0) {
                                 DP((0)); /* 151 */
                                 CAM->unk34 = ((TY - (f64) arg0->unk94) * 0.125) + (f64) arg0->unk94;
                                 if ((f64) DABS(CAM->unk34, arg0->unk94) < 0.1) {
-                                    D_80163874 = 0;
+                                    gCamDanjonEyeYPending = 0;
                                     D_80163938 = 0;
                                 }
                             } else {
@@ -1214,7 +1214,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                                     CAM->unk34 -= heightStep * (f32) ((sp100 < 0.0f) ? -1 : 1);
                                 } else {
                                     CAM->unk34 = TY;
-                                    D_80163874 = 0;
+                                    gCamDanjonEyeYPending = 0;
                                 }
                             }
                         }
@@ -1231,12 +1231,12 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     } else {
                         DPRINT((0)); /* 56 */
                         CAM->unk40 = (f64) PL->unk8 + 15.0;
-                        D_80163878 = 0;
+                        gCamDanjonAtYPending = 0;
                     }
-                    if (!D_80163874 & !D_80163878) {
-                        D_80163870 = 0;
+                    if (!gCamDanjonEyeYPending & !gCamDanjonAtYPending) {
+                        gCamDanjonSlowRise = 0;
                     }
-                    DPRINT((D_80163874, D_80163878, D_80163870)); /* 57 */
+                    DPRINT((gCamDanjonEyeYPending, gCamDanjonAtYPending, gCamDanjonSlowRise)); /* 57 */
                     arg1->f8->f30->f4 = CAM->unk3C;
                     arg1->f8->f30->f8 = CAM->unk40;
                     arg1->f8->f30->fC = CAM->unk44;
@@ -1247,7 +1247,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     arg1->f8->f30->f4 = ox;
                     arg1->f8->f30->f8 = CAM->unk40;
                     arg1->f8->f30->fC = oz;
-                    df = spEC - D_80163884;
+                    df = spEC - gCamDanjonPrevDist;
                     if (((df < 0.0f) ? -1 : 1) != D_80163954) {
                         if (df < 0.0f) {
                             D_80163954 = -1;
@@ -1274,13 +1274,13 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     DPRINT((mv, halfDf)); /* 60 offset_1, offset_2 */
                     if (ABSF(mv) < ABSI(halfDf)) {
                         DPRINT((0)); /* 61 */
-                        D_80163884 += mv;
+                        gCamDanjonPrevDist += mv;
                     } else {
                         DPRINT((0)); /* 62 */
-                        D_80163884 += halfDf;
+                        gCamDanjonPrevDist += halfDf;
                     }
-                    D_8016392C = mathCosTbl13((s16) (sp1D6 - 0x800)) * D_80163884;
-                    D_80163930 = mathSinTbl13((s16) (sp1D6 - 0x800)) * D_80163884;
+                    D_8016392C = mathCosTbl13((s16) (sp1D6 - 0x800)) * gCamDanjonPrevDist;
+                    D_80163930 = mathSinTbl13((s16) (sp1D6 - 0x800)) * gCamDanjonPrevDist;
                     CAM->unk3C = ((f64) ((PL->unk4 + D_8016392C) - arg0->unk9C) * 0.25) + (f64) arg0->unk9C;
                     CAM->unk44 = ((f64) ((PL->unkC + D_80163930) - arg0->unkA4) * 0.25) + (f64) arg0->unkA4;
                     sp1C0 = CAM->unk3C - CAM->unk30;
@@ -1566,8 +1566,8 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
 #undef sp157
 #undef cs
 #undef D_80089474
-#undef D_801636F4
-#undef D_801636F8
+#undef gCamDebugModes
+#undef gCamDebugEyePush
 #undef D_80163888
 #undef D_8016388C
 #undef D_80163890
@@ -1750,16 +1750,16 @@ const u8 D_80186844[0xBDC] =
 #define CAM (GG->unkE8->unk2C)
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
-#define DBG D_801636F4
+#define DBG gCamDebugModes
 #define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
 #define DIS3(x1, y1, z1, x2, y2, z2) func_8002FC20(SQ((x2) - (x1)) + SQ((y2) - (y1)) + SQ((z2) - (z1)))
-#define DP(args) if (D_801636F4 != 0) { (void)(args); }
+#define DP(args) if (gCamDebugModes != 0) { (void)(args); }
 #define DPRINT(args) ((void)(args))
-#define DPX(args) if (D_801636F4 != 0) (void)(args)
+#define DPX(args) if (gCamDebugModes != 0) (void)(args)
 #define DQ(args) if (D_80163978 != 0) { (void)(args); }
 #define D_80089474 D_80089474__cam_danjon_main
-#define D_801636F4 D_801636F4__cam_danjon_main
-#define D_801636F8 D_801636F8__cam_danjon_main
+#define gCamDebugModes gCamDebugModes__cam_danjon_main
+#define gCamDebugEyePush gCamDebugEyePush__cam_danjon_main
 #define D_80163888 D_80163888__cam_danjon_main
 #define D_8016388C D_8016388C__cam_danjon_main
 #define D_80163890 D_80163890__cam_danjon_main
@@ -2079,8 +2079,8 @@ const u8 D_80186844[0xBDC] =
 #undef temp_fv0_35
 #undef D_80000000
 #undef D_80089474
-#undef D_801636F4
-#undef D_801636F8
+#undef gCamDebugModes
+#undef gCamDebugEyePush
 #undef D_80163888
 #undef D_8016388C
 #undef D_80163890
@@ -2089,7 +2089,7 @@ const u8 D_80186844[0xBDC] =
 #undef D_8016389C
 #undef D_801638EC
 #undef D_801638FC
-#undef D_80164EF0
+#undef gModelDobjArgs
 #undef D_801BBAE0
 #undef D_801BBAE4
 #undef D_801BBAEC

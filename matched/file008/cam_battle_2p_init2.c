@@ -70,7 +70,7 @@ typedef struct cam_battle_2p_init2_StructState {
 #define STATE (*(cam_battle_2p_init2_StructState *)&gGameWork)
 #define OLD_ANGLE (*(s16 *)D_801BBB40)
 
-extern volatile s32 D_801636F4[];
+extern volatile s32 gCamDebugModes[];
 #define DPRINT(args) ((void)(args))
 extern f32 D_801BBB44;
 extern f32 D_801BBB48;
@@ -140,7 +140,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         D_80163C20 = gGameWork.unkE8->p2C->f3C;
         D_80163C24 = gGameWork.unkE8->p2C->f40;
         D_80163C28 = gGameWork.unkE8->p2C->f44;
-        if (D_801636F4[0] != 0) {
+        if (gCamDebugModes[0] != 0) {
             DPRINT((dx, dy, dz, distance, heading));
         }
 
@@ -165,7 +165,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
                 } else {
                     angle = oldAngle - 0x30;
                 }
-                if (D_801636F4[0] != 0) {
+                if (gCamDebugModes[0] != 0) {
                     DPRINT((dx, dy, dz, heading, angle));
                 }
             } else {

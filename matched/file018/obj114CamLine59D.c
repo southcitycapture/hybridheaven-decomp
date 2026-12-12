@@ -21,9 +21,9 @@ extern s8 D_8025C704;
 extern u32 D_8025C708;
 extern f32 D_8025C70C;
 extern f32 D_8025C714;
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
@@ -94,25 +94,25 @@ void obj114CamLine59D(obj114CamLine59D_Struct *arg0, s32 arg1) {
             sp80->unk78 = 1;
             arg0->unk90 = 0x20;
             D_8013A334(sp74, arg1, (s32)sp80, 6);
-            D_8025C71C = sp74[0];
-            D_8025C720 = sp74[1];
-            D_8025C724 = sp74[2];
+            gObj114Node6X = sp74[0];
+            gObj114Node6Y = sp74[1];
+            gObj114Node6Z = sp74[2];
             p = D_801BBCD8;
             temp_fv0 = p->unk2C->f[0];
-            if (temp_fv0 < D_8025C71C) {
-                var_ft4 = -(temp_fv0 - D_8025C71C);
+            if (temp_fv0 < gObj114Node6X) {
+                var_ft4 = -(temp_fv0 - gObj114Node6X);
             } else {
-                var_ft4 = temp_fv0 - D_8025C71C;
+                var_ft4 = temp_fv0 - gObj114Node6X;
             }
             temp_fv1 = p->unk2C->f[2];
-            if (temp_fv1 < D_8025C724) {
-                var_fa1 = -(temp_fv1 - D_8025C724);
+            if (temp_fv1 < gObj114Node6Z) {
+                var_fa1 = -(temp_fv1 - gObj114Node6Z);
             } else {
-                var_fa1 = temp_fv1 - D_8025C724;
+                var_fa1 = temp_fv1 - gObj114Node6Z;
             }
             if ((var_fa1 + var_ft4) > 50.0f) {
                 D_8025C704 = 0;
-                camera_changeEX(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+                camera_changeEX(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
             }
             gobjSetMidProc(arg0, obj114CamLine5AE);
         }

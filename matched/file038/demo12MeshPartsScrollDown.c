@@ -11,7 +11,7 @@ struct func_801E3750_Struct0 {
     u8 pad[4];
     struct func_801E3750_Struct4 *unk4;
 };
-extern struct func_801E3750_Struct0 *D_8038D8D0;
+extern struct func_801E3750_Struct0 *gDemoMeshDobjs;
 
 
 extern f32 D_801E7298;
@@ -35,16 +35,16 @@ void demo12MeshPartsScrollDown(void) {
     s32 i;
 
     for (i = 0; i != 0xC; i += 2) {
-        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 = 1170.0f;
         }
-        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 - 1.0f;
 
-        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 = 1170.0f;
         }
-        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 - 1.0f;
     }
 }

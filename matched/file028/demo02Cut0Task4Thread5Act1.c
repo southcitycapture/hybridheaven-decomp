@@ -21,7 +21,7 @@ struct demo02Cut0Task4Thread5Act1_Node {
     struct demo02Cut0Task4Thread5Act1_Obj *unk24;
 };
 
-#define FUNC_801E5D08_BASE (((struct demo02Cut0Task4Thread5Act1_Node *)D_801DAB14)->unk8->unk8->unk8->unk8->unk8->unk8)
+#define FUNC_801E5D08_BASE (((struct demo02Cut0Task4Thread5Act1_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk8->unk8)
 
 s32 demo02Cut0Task4Thread5Act1(s32 arg0, s32 arg1) {
     struct demo02Cut0Task4Thread5Act1_Obj *temp_v0;

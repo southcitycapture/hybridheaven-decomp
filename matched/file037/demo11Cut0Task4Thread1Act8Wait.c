@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 extern s32 D_801E6AB8;
 s32 demoTimeElapsed(u64 time);
 extern void demoTimerStart(s32 arg0, s32 arg1);
@@ -18,7 +18,7 @@ struct demo11Cut0Task4Thread1Act8Wait_StructD { u8 pad0[0x2C]; struct demo11Cut0
 struct demo11Cut0Task4Thread1Act8Wait_StructC { u8 pad0[0x24]; struct demo11Cut0Task4Thread1Act8Wait_StructD *unk24; };
 struct demo11Cut0Task4Thread1Act8Wait_StructB { u8 pad0[8]; struct demo11Cut0Task4Thread1Act8Wait_StructC *unk8; };
 struct demo11Cut0Task4Thread1Act8Wait_StructA { u8 pad0[8]; struct demo11Cut0Task4Thread1Act8Wait_StructB *unk8; };
-#define CHAIN565C (*(struct demo11Cut0Task4Thread1Act8Wait_StructA **)D_801DAB14)
+#define CHAIN565C (*(struct demo11Cut0Task4Thread1Act8Wait_StructA **)gDemoTask4Obj)
 
 s32 demo11Cut0Task4Thread1Act8Wait(s32 arg0, s32 arg1) {
     f32 t;

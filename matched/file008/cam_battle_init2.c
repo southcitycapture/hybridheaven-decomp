@@ -3,7 +3,7 @@ extern u8 D_801BBAF8__cam_battle_init2_vec[], D_801BBB00__cam_battle_init2_vec[]
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_801BBAF0[];
 #define ANGLE (*(s16 *)D_801BBAF0)
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern f32 D_80163980;
 extern f32 D_80163984;
 extern f32 D_80163988;
@@ -202,13 +202,13 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         sp78 = mathAtan2Tbl13(sp64, sp6C);
         p = GW.unkE0->unk2C;
         DPRINT((D_8002FC20(SQ(p->unk4 - D_801639F4) + SQ(p->unkC - D_801639FC))));
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             camBattleStepSwitchStub();
         }
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             camBattleActionSwitchStub();
         }
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             DPRINT((GW.unk230 ? 1 : 2, GW.unk230, SGN(sp78 & 0x1FFF), ABS(sp78 & 0x1FFF), GW.unk231, sp60));
             if ((GW.unk231 != 0) && (GW.unkF5 != 0) && (GW.unkF4 != 0)) {
                 DPRINT((0));
@@ -220,7 +220,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         GW.unkE8->unk2C->unk40 = (D_801BBAF8 + D_801BBB04) * 0.5 + 8.0;
         GW.unkE8->unk2C->unk44 = D_80163988 + ((D_801BBAFC + D_801BBB08) * 0.5 - D_80163988) * 0.25;
         hn[1] = (s16)(sp78 - 0x200) & 0x1FFF;
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             DPRINT((hn[1]));
         }
         if ((ox != oz) && (oz != ox)) {
@@ -232,7 +232,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
             sp5C = 55.0f;
         }
         camBattlePickFreeDirection(hn[1], sp5C, (((Vec3f *)D_801BBAF8__cam_battle_init2_vec)->x + ((Vec3f *)D_801BBB00__cam_battle_init2_vec)->y) * 0.5 + 8.0, 0, hn);
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             dh = hn[0] - ANGLE;
             w = WRAP(dh);
             DPRINT((ANGLE, hn[0], SGN(w), ABS(w)));
@@ -251,7 +251,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((v));
             }
         }
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             dh = hn[0] - ANGLE;
             DPRINT((SGN(dh & 0x1FFF)));
             w = WRAP(dh);
@@ -265,7 +265,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
             }
         }
         if (D_80163A00 != 0 && battleFighterMotionIndex(sp54) == 1) {
-            if (D_801636F4 != 0) {
+            if (gCamDebugModes != 0) {
                 dh = hn[0] - ANGLE;
                 v = WRAP(dh);
                 DPRINT((SGN(v / 8)));
@@ -287,7 +287,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
                 DPRINT((w));
             }
             DPRINT((WRAP(dh), SGN(dh & 0x1FFF)));
-            if (*(u32 *)&D_801636F4 != 0) {
+            if (*(u32 *)&gCamDebugModes != 0) {
                 v = WRAP(dh);
                 DPRINT((SGN(v / 16)));
                 d = WRAP(dh);
@@ -295,7 +295,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
             }
             v = WRAP(dh);
             hn[0] = (s16)(v / 16 + w) & 0x1FFF;
-            if (D_801636F4 != 0) {
+            if (gCamDebugModes != 0) {
                 DPRINT((hn[0]));
             }
         }

@@ -23,7 +23,7 @@ extern u8 objCommonDestruct[];
 extern u8 obj004Main[];
 extern obj004Init_Vec gSdataModelDobjDesc;
 extern obj004Init_T *gKindTable[];
-extern u8 D_8017AE98[];
+extern u8 gModelSetupDlTexEdge[];
 extern obj004Init_G gGameWork;
 
 void obj004Init(obj004Init_A *arg0, obj004Init_D **arg1) {
@@ -51,7 +51,7 @@ void obj004Init(obj004Init_A *arg0, obj004Init_D **arg1) {
         arg0->s84 = 0;
         arg0->s86 = b->p30->s12;
         arg0->s88 = 0;
-        (*arg1)->p30->p30 = D_8017AE98;
+        (*arg1)->p30->p30 = gModelSetupDlTexEdge;
         a1 = arg0->p38->w10 & 0xFF;
         if (a1 & 1) {
             (*arg1)->p30->w24 = 0x13;

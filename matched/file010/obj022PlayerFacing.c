@@ -9,7 +9,7 @@ struct obj022CheckContact_Node {
     struct obj022CheckContact_Node *unk2C;
 };
 extern struct obj022CheckContact_Node *D_801BBCD0;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern s32 D_801F4658(void *);
 #define S13(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 typedef struct obj022VecToPoint_Struct2C {

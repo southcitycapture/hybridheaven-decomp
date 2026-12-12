@@ -22,7 +22,7 @@ typedef struct demo23Cut0Task4Thread1Act21_Struct {
     u8 pad[8];
     demo23Cut0Task4Thread1Act21_StructA *unk8;
 } demo23Cut0Task4Thread1Act21_Struct;
-#define R2 (*(demo23Cut0Task4Thread1Act21_Struct **)&D_801DAB14)
+#define R2 (*(demo23Cut0Task4Thread1Act21_Struct **)&gDemoTask4Obj)
 
 s32 demo23Cut0Task4Thread1Act21(s32 arg0, s32 arg1) {
     u32 v;

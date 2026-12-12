@@ -74,7 +74,7 @@ void obj054Kind37Start(struct obj054Kind37Start_Arg0 *arg0, struct obj054Kind37S
     objSetDobjKindModel(arg0, 0, 0xE6, 0);
     temp_f0 = (0.009999999776482582f);
     (*arg1)->unk30->unk24 = (s32) ((*arg1)->unk30->unk24 | 0x400);
-    (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AF90 | 0x40000000);
+    (*arg1)->unk30->unk30 = (s32) ((s32) gRenderFogOpaDl | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

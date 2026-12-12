@@ -3,7 +3,7 @@
 #define obj078Sound_Args obj078ChildGInit_ArgsQ
 typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } obj079Init_V;
 extern obj079Init_V gSdataModelDobjDesc;
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern u8 *D_8025DE20;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -66,7 +66,7 @@ void obj078ChildGInit(void *arg0, obj078ChildGInit_StructM **arg1) {
     objSetDobjKindModel(arg0, 0, 3, 2);
     objTexAnimStartRoot(arg0, 1, 7, 1.0f, 1);
     (*arg1)->p30->w24 |= 0x60300;
-    (*arg1)->p30->w30 = (u32)D_80175C58 | 0x40000000;
+    (*arg1)->p30->w30 = (u32)gParticleSetupDl | 0x40000000;
     (*arg1)->p30->f4 = *(f32 *)(D_8025DE20 + 0x98);
     (*arg1)->p30->f8 = *(f32 *)(D_8025DE20 + 0x9C) + 43.0f;
     (*arg1)->p30->fC = *(f32 *)(D_8025DE20 + 0xA0);

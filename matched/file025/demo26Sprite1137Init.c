@@ -53,7 +53,7 @@ typedef struct demo26Sprite1137Init_StructDisplacement {
 extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern demo18Sprite733AInit_StructE *D_801BBCD8;
-extern u8 D_801D9B60[];
+extern u8 gDemoBillboard16Dl[];
 extern u8 D_801DA9B0[];
 extern void demo26Sprite1137Main();
 
@@ -64,7 +64,7 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   dobjCreate((s32) arg0, D_801DA9B0);
   gobjCollectDobjs((s32) arg0);
   arg1->unk0->unk30->unk30 = 0;
-  arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
+  arg1->unk0->unk30->unk28 = (s32) gDemoBillboard16Dl;
   *((s16 *) arg1->unk0->unk30) = 0;
   arg1->unk0->unk30->unk2C = 0;
   kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);

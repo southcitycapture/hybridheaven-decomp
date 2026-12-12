@@ -34,17 +34,17 @@ struct demo22Cut0Task3Thread5Act4_P {
 
 extern void *demoGetTask();
 extern void demo22Dobj6Kind46DFrameNext();
-extern struct demo22Cut0Task3Thread5Act4_P *D_8038D8D0;
+extern struct demo22Cut0Task3Thread5Act4_P *gDemoMeshDobjs;
 extern f32 D_801EA53C;
 
 s32 demo22Cut0Task3Thread5Act4(s32 arg0, s32 arg1) {
     if (((struct demo22Cut0Task3Thread5Act4_Hdr *) demoGetTask(0))->unkC >= 7) {
-        D_8038D8D0->unk18->unk22 = 0;
-        D_8038D8D0->unk1C->unk30->unk4B = 0x7F;
-        D_8038D8D0->unk1C->unk30->unk1C = 0.949999988f;
-        D_8038D8D0->unk1C->unk30->unk4 = 0.0f;
-        D_8038D8D0->unk1C->unk30->unk8 = 1.5f;
-        D_8038D8D0->unk1C->unk30->unkC = 0.0f;
+        gDemoMeshDobjs->unk18->unk22 = 0;
+        gDemoMeshDobjs->unk1C->unk30->unk4B = 0x7F;
+        gDemoMeshDobjs->unk1C->unk30->unk1C = 0.949999988f;
+        gDemoMeshDobjs->unk1C->unk30->unk4 = 0.0f;
+        gDemoMeshDobjs->unk1C->unk30->unk8 = 1.5f;
+        gDemoMeshDobjs->unk1C->unk30->unkC = 0.0f;
         return 5;
     }
     demo22Dobj6Kind46DFrameNext();

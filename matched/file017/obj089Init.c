@@ -42,7 +42,7 @@ typedef struct obj089Init_StructO {
 
 extern u8 objCommonDestruct[];
 extern u8 a05S06DemoCamLine14E[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern s32 objStructStart();
 extern void evtFlagClear();
 extern f32 mathCosTbl13();
@@ -75,7 +75,7 @@ void obj089Init(obj089Init_StructO *arg0, obj089Init_StructP *arg1) {
         arg0->unk98 = 402.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = (f64)mathCosTbl13(arg0->unk9C) * 46.0 + (f64)arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = (f64)arg0->unk98 - (f64)mathSinTbl13(arg0->unk9C) * 46.0;

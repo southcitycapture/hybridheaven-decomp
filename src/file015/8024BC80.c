@@ -32,7 +32,7 @@ extern s32 motionModelIsValid(s32);
 extern s32 func_801C2FF8(void);
 extern s32 func_801C3044();
 extern s32 func_801C3DC8(s32, s32, s32, s32, f32, f32, f32, f32, f32);
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern u8 D_801BC3D8[];
 extern u8 D_80253954[];
 extern u8 D_80253968[];
@@ -126,7 +126,7 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
         dobjCreate(arg0, &sp);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x260, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 1.0f;
         tb = (*arg1)->unk30;
         t = tb->unk20;

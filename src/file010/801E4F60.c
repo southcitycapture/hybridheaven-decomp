@@ -54,13 +54,13 @@ const char D_80218120[0x128] =
     "\245\326\245\355\245\303\245\257\244\254\244\304\244\303\244\253\244\250\244\306\244\353\244\350\n\000\000";
 
 #define gPauseMenuDesc gPauseMenuDesc__playerMoveMain
-#define D_801E4010 D_801E4010__playerMoveMain
+#define gPlayerDemoCamMode gPlayerDemoCamMode__playerMoveMain
 #define D_801EDF0C D_801EDF0C__playerMoveMain
 #define D_801F1888 D_801F1888__playerMoveMain
 #define D_80216B9C D_80216B9C__playerMoveMain
 #define D_80216BF0 D_80216BF0__playerMoveMain
 #define D_80216BF4 D_80216BF4__playerMoveMain
-#define D_80216BF8 D_80216BF8__playerMoveMain
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveMain
 #define D_80218120 D_80218120__playerMoveMain
 #define D_8021AFB0 D_8021AFB0__playerMoveMain
 #define contPakRumbleStop contPakRumbleStop__playerMoveMain
@@ -142,7 +142,7 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B9C;
 extern u16 D_80216BF0;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern f32 D_8021AFB0;
 extern void gobjSetMidProc(void *, s32);
 extern s32 motionPlay(s32, void *);
@@ -415,7 +415,7 @@ extern s32 playerCheckNearItem(void);
 extern s32 camera_changeEX(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
-extern u8 D_801E4010;
+extern u8 gPlayerDemoCamMode;
 extern s16 D_80216BF4;
 extern void playerDamageDeathStart();
 extern void playerDemoCamLine21C();
@@ -428,13 +428,13 @@ extern void playerItemStart();
 
 #undef DPRINTF
 #undef gPauseMenuDesc
-#undef D_801E4010
+#undef gPlayerDemoCamMode
 #undef D_801EDF0C
 #undef D_801F1888
 #undef D_80216B9C
 #undef D_80216BF0
 #undef D_80216BF4
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80218120
 #undef D_8021AFB0
 #undef GG
@@ -513,13 +513,13 @@ extern void playerItemStart();
 #undef playerDemoCamLine21C
 #define gPauseMenuDesc gPauseMenuDesc__playerMoveMain_b4337f48
 #define gGameWork__g gGameWork__g__playerMoveMain_b4337f48
-#define D_801E4010 D_801E4010__playerMoveMain_b4337f48
+#define gPlayerDemoCamMode gPlayerDemoCamMode__playerMoveMain_b4337f48
 #define D_801EDF0C D_801EDF0C__playerMoveMain_b4337f48
 #define D_801F1888 D_801F1888__playerMoveMain_b4337f48
 #define D_80216B9C D_80216B9C__playerMoveMain_b4337f48
 #define D_80216BF0 D_80216BF0__playerMoveMain_b4337f48
 #define D_80216BF4 D_80216BF4__playerMoveMain_b4337f48
-#define D_80216BF8 D_80216BF8__playerMoveMain_b4337f48
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveMain_b4337f48
 #define D_80218120 D_80218120__playerMoveMain_b4337f48
 #define D_8021AFB0 D_8021AFB0__playerMoveMain_b4337f48
 #define contPakRumbleStop contPakRumbleStop__playerMoveMain_b4337f48
@@ -610,7 +610,7 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B9C;
 extern u16 D_80216BF0;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern f32 D_8021AFB0;
 extern void gobjSetMidProc(void *, s32);
 extern s32 motionPlay(s32, void *);
@@ -883,7 +883,7 @@ extern s32 playerCheckNearItem();
 extern s32 camera_changeEX(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
-extern u8 D_801E4010;
+extern u8 gPlayerDemoCamMode;
 extern s16 D_80216BF4;
 extern void playerDamageDeathStart();
 extern void playerDemoCamLine21C();
@@ -1029,13 +1029,13 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
     GG->unkEF0 = GG->unkEF0 & 0xEFFF;
     anim = &spC4->anim;
     if (GG->unkEF0 & 0x2000) {
-        D_80216BF8--;
-        if (D_80216BF8 <= 0) {
-            D_80216BF8 = 0;
+        gPlayerRecoverTimer--;
+        if (gPlayerRecoverTimer <= 0) {
+            gPlayerRecoverTimer = 0;
             GG->unkEF0 = GG->unkEF0 & 0xDFFF;
         }
     } else {
-        D_80216BF8 = 0;
+        gPlayerRecoverTimer = 0;
     }
     posx = PP5->unk4;
     posy = PP5->unk8;
@@ -1147,7 +1147,7 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
     case 0x1680011:
         GG->unkEF0 = GG->unkEF0 | 0x400;
         if (spB8->unk4 & 4) {
-            if (D_801E4010 == 10) {
+            if (gPlayerDemoCamMode == 10) {
                 func_801BF1A0(9);
             } else {
                 func_801BF1A0(10);
@@ -1461,13 +1461,13 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
 #undef PP5
 #undef gPauseMenuDesc
 #undef gGameWork__g
-#undef D_801E4010
+#undef gPlayerDemoCamMode
 #undef D_801EDF0C
 #undef D_801F1888
 #undef D_80216B9C
 #undef D_80216BF0
 #undef D_80216BF4
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80218120
 #undef D_8021AFB0
 #undef contPakRumbleStop
@@ -1553,13 +1553,13 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
 #undef playerDemoCamLine21C
 #define DPRINTF(args)
 #define gPauseMenuDesc gPauseMenuDesc__playerMoveMain
-#define D_801E4010 D_801E4010__playerMoveMain
+#define gPlayerDemoCamMode gPlayerDemoCamMode__playerMoveMain
 #define D_801EDF0C D_801EDF0C__playerMoveMain
 #define D_801F1888 D_801F1888__playerMoveMain
 #define D_80216B9C D_80216B9C__playerMoveMain
 #define D_80216BF0 D_80216BF0__playerMoveMain
 #define D_80216BF4 D_80216BF4__playerMoveMain
-#define D_80216BF8 D_80216BF8__playerMoveMain
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveMain
 #define D_80218120 D_80218120__playerMoveMain
 #define D_8021AFB0 D_8021AFB0__playerMoveMain
 #define GG (&gGameWork__g)
@@ -1640,13 +1640,13 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
 #undef GG
 #undef PP5
 #undef gPauseMenuDesc
-#undef D_801E4010
+#undef gPlayerDemoCamMode
 #undef D_801EDF0C
 #undef D_801F1888
 #undef D_80216B9C
 #undef D_80216BF0
 #undef D_80216BF4
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80218120
 #undef D_8021AFB0
 #undef contPakRumbleStop
@@ -1725,7 +1725,7 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
 #define D_80011140 D_80011140__playerMoveIdle
 #define D_80011198 D_80011198__playerMoveIdle
 #define D_80011258 D_80011258__playerMoveIdle
-#define D_80216B90 D_80216B90__playerMoveIdle
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveIdle
 #define D_80216B9C D_80216B9C__playerMoveIdle
 #define D_80216BA8 D_80216BA8__playerMoveIdle
 #define D_80216BE4 D_80216BE4__playerMoveIdle
@@ -1751,7 +1751,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216B9C;
 extern playerResumeEnd_Table D_80216BA8;
 extern void motionSetLoop(s32, void *);
@@ -1851,7 +1851,7 @@ u16 arg3;
             state = STATE;
             if (state->flags & 2) {
                 D_80216BF4 = 0;
-                MOVE(D_80216B90, 10);
+                MOVE(gPlayerIdleMotionReq, 10);
             } else {
                 state->id = 0x1680058;
                 state->frame = 0;
@@ -1931,7 +1931,7 @@ u16 arg3;
         break;
     case 0x168003E:
     default:
-        MOVE(D_80216B90, 5);
+        MOVE(gPlayerIdleMotionReq, 5);
         FLAGS |= 0x80;
         divisor = 1.2;
         X /= divisor;
@@ -1949,7 +1949,7 @@ u16 arg3;
 #undef D_80011140
 #undef D_80011198
 #undef D_80011258
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216B9C
 #undef D_80216BA8
 #undef D_80216BE4
@@ -2297,7 +2297,7 @@ void playerMoveRun(playerMoveJog_Arg0 *obj, s32 id, playerMoveJog_Arg2 *state, s
 #define D_80011198 D_80011198__playerMoveJumpForward
 #define gGameWork gGameWork__playerMoveJumpForward
 #define D_801E4011 D_801E4011__playerMoveJumpForward
-#define D_80216B90 D_80216B90__playerMoveJumpForward
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveJumpForward
 #define D_80216BF0 D_80216BF0__playerMoveJumpForward
 #define D_80216C00 D_80216C00__playerMoveJumpForward
 #define D_80216C08 D_80216C08__playerMoveJumpForward
@@ -2335,7 +2335,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 extern f32 D_8021AFB4;
@@ -2641,7 +2641,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
                     }
                 }
             }
-            motionBlendToAll(arg1, arg2, D_80216B90, 6);
+            motionBlendToAll(arg1, arg2, gPlayerIdleMotionReq, 6);
             d = B_8021AFC4;
             if ((!d) | (D_8021AFC4 = ++d, 0)) {
                 arg0->unk2C &= ~0x80;
@@ -2730,7 +2730,7 @@ void playerMoveJumpForward(playerMoveJumpForward_Arg0 *arg0, s32 arg1, playerMov
 #undef D_80011198
 #undef gGameWork
 #undef D_801E4011
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BF0
 #undef D_80216C00
 #undef D_80216C08
@@ -3157,7 +3157,7 @@ void playerMoveJumpUp(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
 
 
 #define gGameWork gGameWork__playerMoveCrawl
-#define D_80216B90 D_80216B90__playerMoveCrawl
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveCrawl
 #define motionSetReverse motionSetReverse__playerMoveCrawl
 #define motionClearReverse motionClearReverse__playerMoveCrawl
 #define motionSetHold motionSetHold__playerMoveCrawl
@@ -3204,7 +3204,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -3273,7 +3273,7 @@ extern void motionSetReverse(s32, u16 *);
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
 
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef GL
 #undef PP
 #undef PROBEMINUS
@@ -3293,7 +3293,7 @@ extern void motionSetReverse(s32, u16 *);
 #undef playerResumeEnd_Table
 #undef playerGetFloorType
 #define gGameWork gGameWork__playerMoveCrawl_6d409a6c
-#define D_80216B90 D_80216B90__playerMoveCrawl_6d409a6c
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveCrawl_6d409a6c
 #define motionSetReverse motionSetReverse__playerMoveCrawl_6d409a6c
 #define motionClearReverse motionClearReverse__playerMoveCrawl_6d409a6c
 #define motionSetHold motionSetHold__playerMoveCrawl_6d409a6c
@@ -3318,7 +3318,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern void motionSetReverse(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
 extern void motionSetHold(s32, u16 *);
@@ -3411,7 +3411,7 @@ extern void func_801C4A5C();
                     sub->flags=0;
                     SEND(sub);
                 } else {
-                    SEND(&D_80216B90);
+                    SEND(&gPlayerIdleMotionReq);
                     arg0->flags|=0x80;
                     arg0->x=0.0f;
                     arg0->z=0.0f;
@@ -3749,7 +3749,7 @@ extern void func_801C4A5C();
 #undef PROBEMINUS
 #undef UP
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionSetReverse
 #undef motionClearReverse
 #undef motionSetHold
@@ -3769,7 +3769,7 @@ extern void func_801C4A5C();
 #undef playerResumeEnd_Table
 #undef playerGetFloorType
 #define gGameWork gGameWork__playerMoveCrawl
-#define D_80216B90 D_80216B90__playerMoveCrawl
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveCrawl
 #define GL ((playerMoveCrawl_StructGlobal *)gGameWork)
 #define PP (GL->obj->pos)
 #define PROBEMINUS(h) func_801C5A1C(PP->x-mathSinTbl13(PP->angle)*6.0,PP->y+1.0,PP->z-mathCosTbl13(PP->angle)*6.0,PP->x-mathSinTbl13(PP->angle)*6.0,PP->y-(h),PP->z-mathCosTbl13(PP->angle)*6.0)
@@ -3797,7 +3797,7 @@ extern void func_801C4A5C();
 #undef PROBEMINUS
 #undef UP
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionSetReverse
 #undef motionClearReverse
 #undef motionSetHold
@@ -4151,10 +4151,10 @@ const char D_80218248[0x15C] =
 #define D_801BBCD0 D_801BBCD0__playerMoveCamOrbitMotion
 #define D_801BBF74 D_801BBF74__playerMoveCamOrbitMotion
 #define D_801BCAE0 D_801BCAE0__playerMoveCamOrbitMotion
-#define D_80216B90 D_80216B90__playerMoveCamOrbitMotion
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveCamOrbitMotion
 #define D_80216BCC D_80216BCC__playerMoveCamOrbitMotion
 #define D_80216BD8 D_80216BD8__playerMoveCamOrbitMotion
-#define D_80216BFC D_80216BFC__playerMoveCamOrbitMotion
+#define gPlayerCamOrbitTimer gPlayerCamOrbitTimer__playerMoveCamOrbitMotion
 #define D_80218248 D_80218248__playerMoveCamOrbitMotion
 #define motionBlendToAll motionBlendToAll__playerMoveCamOrbitMotion
 #define motionClearHold motionClearHold__playerMoveCamOrbitMotion
@@ -4183,7 +4183,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BCC;
 extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
@@ -4235,10 +4235,10 @@ extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const char D_80218248[];
 extern f32 D_801BBF74;
-extern u16 D_80216BFC;
+extern u16 gPlayerCamOrbitTimer;
 extern playerMoveCamOrbitMotion_Table D_80216BD8;
 #define POS (((playerMoveCamOrbitMotion_StructObj *)D_801BBCD0)->pos)
-#define TIMER D_80216BFC
+#define TIMER gPlayerCamOrbitTimer
 
 void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveCamOrbitMotion_StructArg2 *volatile arg2, u16 arg3) {
     s32 timer;
@@ -4311,7 +4311,7 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
     case 0x3480010:
         if (arg3 != 0) {
             D_801BCAE0 = 0x80;
-            motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216B90, 10);
+            motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&gPlayerIdleMotionReq, 10);
         }
         break;
     }
@@ -4321,10 +4321,10 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
 #undef D_801BBCD0
 #undef D_801BBF74
 #undef D_801BCAE0
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BCC
 #undef D_80216BD8
-#undef D_80216BFC
+#undef gPlayerCamOrbitTimer
 #undef D_80218248
 #undef motionBlendToAll
 #undef motionClearHold
@@ -4912,11 +4912,11 @@ s32 arg3;
 #undef playerMoveMain
 #undef playerMoveJog_Sub
 
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 
 extern u8 D_80216C0C;
 
-#define D_80216B90 D_80216B90__playerMoveClimbExit
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveClimbExit
 #define motionBlendToAll motionBlendToAll__playerMoveClimbExit
 #define humanoidSetBodyMotion humanoidSetBodyMotion__playerMoveClimbExit
 #define playerMoveJog_Arg0 playerMoveJog_Arg0__playerMoveClimbExit
@@ -4929,7 +4929,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
 typedef struct playerMoveJog_Sub {
     s32 unk0;
@@ -4990,7 +4990,7 @@ l7:
     return;
 l21:
     if (a3 != 0) {
-        motionBlendToAll(arg1, data, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+        motionBlendToAll(arg1, data, *(playerResumeEnd_Table *)&gPlayerIdleMotionReq, 0xA);
         arg0->unk2C |= 0x80;
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
@@ -5008,7 +5008,7 @@ lelse:
     arg0->unk48 = 0.0f;
     D_80216C0C = 0;
 }
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionBlendToAll
 #undef humanoidSetBodyMotion
 #undef playerMoveJog_Arg0
@@ -5560,7 +5560,7 @@ void playerMoveFaceWall(playerMoveFaceWall_StructObj *input, s32 arg1, s32 arg2,
 #undef playerMoveJog_Sub
 
 #define gGameWork gGameWork__playerMoveClimbStep
-#define D_80216B90 D_80216B90__playerMoveClimbStep
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveClimbStep
 #define D_8021AFB4 D_8021AFB4__playerMoveClimbStep
 #define D_8021AFB8 D_8021AFB8__playerMoveClimbStep
 #define D_8021AFBC D_8021AFBC__playerMoveClimbStep
@@ -5593,7 +5593,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern f32 D_8021AFB4;
 extern f32 D_8021AFB8;
 extern f32 D_8021AFBC;
@@ -5713,7 +5713,7 @@ extern void func_801C4A5C();
     case 0x1680023:
         arg0->flags |= 0x80;
         if (arg3 != 0) {
-            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 10);
+            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&gPlayerIdleMotionReq, 10);
             arg0->flags |= 0x60;
             playerSetFlags(LAST);
             FLAGS &= 0xFFF9;
@@ -5863,7 +5863,7 @@ extern void func_801C4A5C();
 #undef FLAGS
 #undef LAST
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_8021AFB4
 #undef D_8021AFB8
 #undef D_8021AFBC
@@ -5887,7 +5887,7 @@ extern void func_801C4A5C();
 
 #define gGameWork gGameWork__playerMoveFall
 #define D_801E4011 D_801E4011__playerMoveFall
-#define D_80216B90 D_80216B90__playerMoveFall
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveFall
 #define D_80216BC0 D_80216BC0__playerMoveFall
 #define D_80216BF0 D_80216BF0__playerMoveFall
 #define D_80216C00 D_80216C00__playerMoveFall
@@ -5929,7 +5929,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 extern f32 D_8021AFB4;
@@ -6061,7 +6061,7 @@ extern void camOperation3Start();
 
 #undef gGameWork
 #undef D_801E4011
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BC0
 #undef D_80216BF0
 #undef D_80216C00
@@ -6098,7 +6098,7 @@ extern void camOperation3Start();
 #undef g
 #define gGameWork gGameWork__playerMoveFall_7941f05e
 #define D_801E4011 D_801E4011__playerMoveFall_7941f05e
-#define D_80216B90 D_80216B90__playerMoveFall_7941f05e
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveFall_7941f05e
 #define D_80216BC0 D_80216BC0__playerMoveFall_7941f05e
 #define D_80216BF0 D_80216BF0__playerMoveFall_7941f05e
 #define D_80216C00 D_80216C00__playerMoveFall_7941f05e
@@ -6151,7 +6151,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern u16 D_80216BF0;
 extern s16 D_80216C00;
 extern f32 D_8021AFB4;
@@ -6465,7 +6465,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
     case 0x1680052:
         g->unkEF0 &= 0xFFF7;
         if (arg3 != 0) {
-            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&D_80216B90, 0xA);
+            motionBlendToAll(arg1, arg2, *(playerResumeEnd_Table *)&gPlayerIdleMotionReq, 0xA);
             arg0->unk2C |= 0x80;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
@@ -6487,7 +6487,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef SUBV
 #undef gGameWork
 #undef D_801E4011
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BC0
 #undef D_80216BF0
 #undef D_80216C00
@@ -6528,7 +6528,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef playerFireShot_Struct
 #define gGameWork gGameWork__playerMoveFall
 #define D_801E4011 D_801E4011__playerMoveFall
-#define D_80216B90 D_80216B90__playerMoveFall
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveFall
 #define D_80216BC0 D_80216BC0__playerMoveFall
 #define D_80216BF0 D_80216BF0__playerMoveFall
 #define D_80216C00 D_80216C00__playerMoveFall
@@ -6566,7 +6566,7 @@ void playerMoveFall(playerMoveFall_Arg0 *arg0, s32 arg1, playerMoveFall_Arg2 *ar
 #undef SUBV
 #undef gGameWork
 #undef D_801E4011
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BC0
 #undef D_80216BF0
 #undef D_80216C00
@@ -7612,7 +7612,7 @@ void playerResumeEnd(playerResumeEnd_Struct *arg0, s32 arg1) {
         motionBlendToAll(arg1, temp_a1, D_80216BCC, 0x14);
     } else {
         if (motionPlay(arg1, temp_a1) != 0) {
-            motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
+            motionBlendToAll(arg1, temp_a1, gPlayerIdleMotionReq, 0xA);
         }
     }
 }
@@ -7644,9 +7644,9 @@ void playerTurnByStick(f32 arg0) {
 #define B_80011140 B_80011140__playerMoveAim
 #define D_80011198 D_80011198__playerMoveAim
 #define gGameWork gGameWork__playerMoveAim
-#define D_80216B90 D_80216B90__playerMoveAim
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveAim
 #define D_80216BA8 D_80216BA8__playerMoveAim
-#define D_80216BF8 D_80216BF8__playerMoveAim
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveAim
 #define D_80216C14 D_80216C14__playerMoveAim
 #define D_80216C20 D_80216C20__playerMoveAim
 #define D_80216C2C D_80216C2C__playerMoveAim
@@ -7671,7 +7671,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BA8;
 extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
@@ -7701,7 +7701,7 @@ typedef struct playerMoveAim_StructObj {
  u8 pad[0x2C]; s32 unk2C, unk30; u8 pad2[0x40-0x34]; f32 unk40, unk44, unk48;
  u8 pad3[0x5C-0x4C]; playerMoveAim_StructData *unk5C;
 } playerMoveAim_StructObj;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern u8 D_8021AFC9;
 extern playerResumeEnd_Table D_80216C14;
 extern playerResumeEnd_Table D_80216C20;
@@ -7719,9 +7719,9 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #undef B_80011140
 #undef D_80011198
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BA8
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80216C14
 #undef D_80216C20
 #undef D_80216C2C
@@ -7744,9 +7744,9 @@ extern void func_801DC9C4(Vec3f, s32, f32);
 #define B_80011140 B_80011140__playerMoveAim_7c066be6
 #define D_80011198 D_80011198__playerMoveAim_7c066be6
 #define gGameWork gGameWork__playerMoveAim_7c066be6
-#define D_80216B90 D_80216B90__playerMoveAim_7c066be6
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveAim_7c066be6
 #define D_80216BA8 D_80216BA8__playerMoveAim_7c066be6
-#define D_80216BF8 D_80216BF8__playerMoveAim_7c066be6
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveAim_7c066be6
 #define D_80216C14 D_80216C14__playerMoveAim_7c066be6
 #define D_80216C20 D_80216C20__playerMoveAim_7c066be6
 #define D_80216C2C D_80216C2C__playerMoveAim_7c066be6
@@ -7779,7 +7779,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BA8;
 extern s32 motionClearHold(s32 *, u16 *);
 typedef struct playerMoveJog_Sub {
@@ -7810,7 +7810,7 @@ typedef struct playerMoveAim_StructObj {
  u8 pad[0x2C]; s32 unk2C, unk30; u8 pad2[0x40-0x34]; f32 unk40, unk44, unk48;
  u8 pad3[0x5C-0x4C]; playerMoveAim_StructData *unk5C;
 } playerMoveAim_StructObj;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern u8 D_8021AFC9;
 extern playerResumeEnd_Table D_80216C14;
 extern playerResumeEnd_Table D_80216C20;
@@ -7850,13 +7850,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         return;
     }
     if (G.unkEF0 & 0x2000) {
-        D_80216BF8--;
-        if (D_80216BF8 <= 0) {
+        gPlayerRecoverTimer--;
+        if (gPlayerRecoverTimer <= 0) {
             G.unkEF0 &= 0xDFFF;
-            D_80216BF8=0;
+            gPlayerRecoverTimer=0;
         }
     } else {
-        D_80216BF8=0;
+        gPlayerRecoverTimer=0;
     }
     p=G.unkE0->unk2C;
     if (!func_801C5A1C(p->x,p->y,p->z,p->x,p->y-5.0,p->z) && !(arg0->unk30 & 4)) {
@@ -7890,7 +7890,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         }
         if (motionPlay(arg1,data)) {
             if (anim->flags & 2) {
-                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216B90);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&gPlayerIdleMotionReq);
                 motionPlay(arg1,data);
                 motionPlay(arg1,data);
                 gobjSetMidProc(arg0,playerMoveMain);
@@ -8121,9 +8121,9 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef B_80011140
 #undef D_80011198
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BA8
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80216C14
 #undef D_80216C20
 #undef D_80216C2C
@@ -8153,9 +8153,9 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #define B_80011140 B_80011140__playerMoveAim
 #define D_80011198 D_80011198__playerMoveAim
 #define gGameWork gGameWork__playerMoveAim
-#define D_80216B90 D_80216B90__playerMoveAim
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerMoveAim
 #define D_80216BA8 D_80216BA8__playerMoveAim
-#define D_80216BF8 D_80216BF8__playerMoveAim
+#define gPlayerRecoverTimer gPlayerRecoverTimer__playerMoveAim
 #define D_80216C14 D_80216C14__playerMoveAim
 #define D_80216C20 D_80216C20__playerMoveAim
 #define D_80216C2C D_80216C2C__playerMoveAim
@@ -8179,9 +8179,9 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef B_80011140
 #undef D_80011198
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80216BA8
-#undef D_80216BF8
+#undef gPlayerRecoverTimer
 #undef D_80216C14
 #undef D_80216C20
 #undef D_80216C2C

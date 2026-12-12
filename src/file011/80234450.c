@@ -39,7 +39,7 @@ extern u8 D_802407E8[];
 extern u8 D_80240828[];
 extern u8 D_8038CD70[];
 extern u8 D_8038CE18[];
-extern u8 D_8038CEC0[];
+extern u8 gBattleTechList[];
 extern u8 gobjCollectDobjs();
 extern u8 battleCmdPageEntryCount(void *arg0);
 #define battleCmdFreeComboMenu battleCmdFreeComboMenu__decl
@@ -106,7 +106,7 @@ void battleCmdEnableAllEntries(void) {
 }
 
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdCreatePanelSprite
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -307,7 +307,7 @@ const u8 D_80240540[0x10] =
 #define battleComboCanUse battleComboCanUse__battleCmdBuildComboEntries
 #define battleComboIconString battleComboIconString__battleCmdBuildComboEntries
 #define battleSetFreeComboLength battleSetFreeComboLength__battleCmdBuildComboEntries
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 typedef struct battleCmdBuildComboEntries_Ent {
     s16 unk0;
@@ -1690,8 +1690,8 @@ typedef struct battleCmdBuildOtherTechList_Struct {
 
 void battleCmdBuildOtherTechList(battleCmdBuildOtherTechList_Struct *arg0, s32 arg1) {
     arg0->unkAA = 4;
-    arg0->unkB0 = D_8038CEC0;
-    arg0->unkA7 = D_8038CEC0[0];
+    arg0->unkB0 = gBattleTechList;
+    arg0->unkA7 = gBattleTechList[0];
     arg0->unkA3 = battleCmdPageEntryCount(arg0);
     battleCmdBuildWindow(arg0, arg1, 0, 1, 2);
 }
@@ -1728,7 +1728,7 @@ s32 battleCmdOpenFreeComboNext(s32 arg0) {
 #define battleCmdComboSlotSelect battleCmdComboSlotSelect__battleCmdGetHelpPage
 #define battleCmdDefenseMenuInit battleCmdDefenseMenuInit__battleCmdGetHelpPage
 #define battleCmdDefenseDir2Select battleCmdDefenseDir2Select__battleCmdGetHelpPage
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 
 struct battleCmdGetHelpPage_Part {
     u8 pad[0x38];
@@ -1751,7 +1751,7 @@ extern void battleCmdComboSlotSelect();
 extern void battleCmdDefenseDir2Select();
 extern void battleCmdDefenseMenuInit();
 extern void battleCmdAttackMenu();
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 
 u8 battleCmdGetHelpPage(void) {
     struct battleCmdGetHelpPage_Part *a2;
@@ -1913,7 +1913,7 @@ s32 battleCmdItemReloadFiles(s32 arg0) {
 #undef D_8023E510
 #undef fileLoadThrottled
 
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 s32 battleIsOutsideItemScreen(void) {
@@ -2506,7 +2506,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
             joySetRepeat(0x0F000000, 8, 2, D_801BCC20);
             camera_create(0x10);
             battleBuildTechList(sp2C);
-            D_8023E3B8 = (s32)arg0;
+            gBattleCmdObj = (s32)arg0;
             *(s32 *)(gGameWork + 0x720) = 0;
             *(s32 *)(gGameWork + 0xABC) = 0;
             sndPlay2(0x275);
@@ -2540,7 +2540,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
                 sp2C->u.c.b31 &= ~7;
                 gobjSetMidProc(arg0, battleCmdClose);
             }
-            D_8023E3B8 = (s32)arg0;
+            gBattleCmdObj = (s32)arg0;
             return;
         }
     }
@@ -5463,7 +5463,7 @@ void battleCmdDefenseDir8Init(battleCmdDefenseDir8Init_Self *arg0, battleCmdDefe
 #define battleCmdGetHelpPage_Struct battleCmdGetHelpPage_Struct__battleCmdDefenseDir2Init
 #define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdDefenseDir2Init
 #define battleCmdDefenseDir2Select battleCmdDefenseDir2Select__battleCmdDefenseDir2Init
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
 typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
 extern battleCmdSlideCursorPanel_S *D_80240874;
@@ -5485,7 +5485,7 @@ struct battleCmdGetHelpPage_Struct {
     u8 padA6[4];
     u8 unkAA;
 };
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 extern void joySetRepeat(s32, s32, s32, u8);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
@@ -5619,7 +5619,7 @@ extern s32 gfxIsHiResVariant1();
 #define battleCmdDefenseDir2Init_Struct4 battleCmdDefenseDir2Init_Struct4__battleCmdDefenseDir2Init_98c789e6
 #define battleCmdDefenseDir2Init_Struct5 battleCmdDefenseDir2Init_Struct5__battleCmdDefenseDir2Init_98c789e6
 #define battleCmdDefenseDir2Select battleCmdDefenseDir2Select__battleCmdDefenseDir2Init_98c789e6
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 typedef struct battleCmdDefenseDir8Init_Copy {
     s32 v[4];
 } battleCmdDefenseDir8Init_Copy;
@@ -5648,7 +5648,7 @@ struct battleCmdGetHelpPage_Struct {
     u8 padA6[4];
     u8 unkAA;
 };
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void *dobjCreate(s32, void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
@@ -5843,7 +5843,7 @@ void battleCmdDefenseDir2Init(battleCmdDefenseDir2Init_Struct *arg0, battleCmdDe
 #undef battleCmdGetHelpPage_Struct
 #undef battleCmdTopMenuInit_Struct
 #undef battleCmdDefenseDir2Select
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 
 #define D_8023E51C D_8023E51C__battleCmdDefenseDir8Select
 typedef struct battleCmdDefenseDir8Select_StructA { u8 b[9]; } battleCmdDefenseDir8Select_StructA;
@@ -6657,7 +6657,7 @@ void battleCmdClose(battleCmdClose_Struct *arg0, s32 arg1) {
     if (temp_v1 == 0 || temp_v1 == 1 || temp_v1 == 2) {
         joyResetRepeatAll();
         D_8023E3A0 = 0;
-        D_8023E3B8 = 0;
+        gBattleCmdObj = 0;
     }
     D_8023E3BC = 0;
     gobjDestroy(arg0);
@@ -6700,7 +6700,7 @@ void battleCmdCancel(battleCmdCancel_Struct *arg0, s32 arg1) {
     if (temp_a1 == 0 || temp_a1 == 1 || temp_a1 == 2) {
         joyResetRepeatAll(arg0);
         D_8023E3A0 = 0;
-        D_8023E3B8 = 0;
+        gBattleCmdObj = 0;
     }
     gobjDestroy(arg0);
 }

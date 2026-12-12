@@ -394,7 +394,7 @@ extern void func_80034F70(s32, s32);
 extern s32 alAudioFrame(s32, s32 *, s32, s16);
 extern void func_80026300(s32, void *, s32, s32);
 extern void func_800350D0(void);
-extern u8 D_800351A0[];
+extern u8 gGspF3dexFifoText[];
 extern u8 D_80036530[];
 extern s32 D_80047958;
 extern u8 D_8004D910[];
@@ -534,7 +534,7 @@ s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandle
     t->dataSize = ((cmdp - (s32) D_80091BD8.ACMDList[D_80047958]) >> 3) * 8;
     t->type = 2;
     t->ucodeBoot = func_800350D0;
-    t->ucodeBootSize = (s32) D_800351A0 - (s32) func_800350D0;
+    t->ucodeBootSize = (s32) gGspF3dexFifoText - (s32) func_800350D0;
     t->flags = 0;
     t->ucode = D_80036530;
     t->ucodeData = D_8004D910;

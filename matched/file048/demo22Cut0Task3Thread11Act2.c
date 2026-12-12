@@ -27,6 +27,6 @@ s32 demo22Cut0Task3Thread11Act2(s32 arg0, s32 arg1) {
     temp_v0 = demoFrameTimerGet(3, 0xB);
     var_ft1 = (f32) temp_v0;
     var_ft2 = var_ft1 / 70.0f;
-    ((struct demo22Cut0Task3Thread11Act2_StructA *) D_8038D8D0)->unk48->unk30->unk18 = scale * var_ft2;
+    ((struct demo22Cut0Task3Thread11Act2_StructA *) gDemoMeshDobjs)->unk48->unk30->unk18 = scale * var_ft2;
     return 2;
 }

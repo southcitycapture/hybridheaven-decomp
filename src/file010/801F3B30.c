@@ -29,7 +29,7 @@ s32 obj022FlagGet(void) {
     return 0;
 }
 
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 void obj022FlagSet(s32 arg0) {
@@ -2541,8 +2541,8 @@ void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1) {
     sp27 = (u8) (arg0->unk38->unk18 >> 0x18);
     obj022InitMotion();
     arg0->unkB0 = 0;
-    if (D_80216D10[sp27] != NULL) {
-        D_80216D10[sp27](arg0, arg1);
+    if (gObj022KindSetupProcs[sp27] != NULL) {
+        gObj022KindSetupProcs[sp27](arg0, arg1);
     }
     if ((obj022HasNoKillFlag(arg0) != 0) && (obj022TestFlag14Hi(arg0) == 0) && (sp27 != 2)) {
         obj022SetEventFlag(arg0, 1);

@@ -55,7 +55,7 @@ typedef struct {
     u8 unk7;
 } battleSaveResults_Flags;
 extern void battleSyncItemCounts(u8 *, s32, void *);
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 extern u8 D_8017DC50[];
 extern u8 D_8017DC5C[];
 extern u8 D_8017DC68[];
@@ -65,7 +65,7 @@ extern battleSaveResults_Flags gBattleModeRecord;
 
 #define DC40 ((battleSaveResults_Struct *)&gPlayerParams)
 #define SRC ((battleSaveResults_Entry *)(gGameWork + 0x4F4))
-#define DST ((battleSaveResults_Entry *)D_80183CE0)
+#define DST ((battleSaveResults_Entry *)gTechSkillTables)
 #define COPY(x) (*(battleSaveResults_Copy *)(x))
 
 void battleSaveResults(void) {

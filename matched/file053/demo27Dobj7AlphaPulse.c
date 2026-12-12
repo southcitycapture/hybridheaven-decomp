@@ -25,7 +25,7 @@ s32 demo27Dobj7AlphaPulse() {
     } else {
         v = (u8)(-255.0f * t + 255.0f);
     }
-    ((struct demo27Dobj7AlphaPulse_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
+    ((struct demo27Dobj7AlphaPulse_Struct3 *)gDemoMeshDobjs)->unk18->unk30->unk4B = v;
     D_801E9240 += 1;
     if (D_801E9240 >= 31) {
         if (D_801E9244 != 0) {

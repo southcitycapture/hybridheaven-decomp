@@ -102,7 +102,7 @@ void battleItemUseOnOpponent(void *arg0, s32 arg1)
   gobjCollectDobjs(sp2C);
   func_801CBE04(sp2C, gProcDobjs);
   gobjCollectDobjs(arg0);
-  hdr = (battleItemUseOnOpponent_Hdr *) D_8038CC10;
+  hdr = (battleItemUseOnOpponent_Hdr *) gBattleFxObj;
   if (hdr->unk4C != 0)
   {
     if (hdr->unk30 != 0x13)

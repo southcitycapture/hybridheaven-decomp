@@ -34,10 +34,10 @@ dobjCreateChild_Node *dobjCreateChild(s32 arg0, dobjCreateChild_Arg1 *arg1, dobj
     if (arg1->unk8 != NULL) {
         var_s0 = (dobjCreateChild_Node *) dobjAlloc(arg1->unk8, arg2->unk4);
     } else {
-        temp_v0 = ((dobjCreateChild_Pool *) &D_800892B0)->unkB0;
+        temp_v0 = ((dobjCreateChild_Pool *) &gMainWork)->unkB0;
         if (temp_v0 != NULL) {
             var_s0 = temp_v0;
-            ((dobjCreateChild_Pool *) &D_800892B0)->unkB0 = temp_v0->unk0;
+            ((dobjCreateChild_Pool *) &gMainWork)->unkB0 = temp_v0->unk0;
             arg1->unk8 = temp_v0;
             temp_v0->unk0 = NULL;
             temp_v0->unk4 = 0;

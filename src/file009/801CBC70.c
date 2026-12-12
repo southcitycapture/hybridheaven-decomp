@@ -51,13 +51,13 @@ extern s32 D_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, 
 extern s32 battleIsActive(void);
 extern s32 randInt(s32);
 extern s32 efSpawnConstColors(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
-extern u8 D_8017B768[];
+extern u8 gRoomLightsDl[];
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC25;
 extern u8 D_801E0CA0[];
-extern u8 D_801E0CB8[];
+extern u8 gItemUseLightDL[];
 extern u8 D_801E0CE8[];
 extern u8 D_801E0CFC[];
 extern u8 D_801E4070[];
@@ -193,8 +193,8 @@ void itemUseModelOnCamera(struct itemUseModelOnCamera_Outer *arg0, void **arg1) 
     objSetDobjCameraBits(arg0, arg1, 0x40);
     gobjClearDobjLights(arg0);
     fxLightReset();
-    ((struct itemUseModelOnCamera_Node *)*arg1)->unk2C->unk34 = D_801E0CB8;
-    ((struct itemUseModelOnCamera_Node *)arg1[sp1C->unkC - 1])->unk2C->unk34 = D_8017B768;
+    ((struct itemUseModelOnCamera_Node *)*arg1)->unk2C->unk34 = gItemUseLightDL;
+    ((struct itemUseModelOnCamera_Node *)arg1[sp1C->unkC - 1])->unk2C->unk34 = gRoomLightsDl;
 }
 #undef fxLightReset
 

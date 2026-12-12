@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801E72AC;
-extern void *D_8038D8D0;
+extern void *gDemoMeshDobjs;
 typedef struct demo25Cut0Task3Thread0Act1_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -29,7 +29,7 @@ typedef struct demo25Cut0Task3Thread0Act1_Struct1 {
     u8 pad0[0x30];
     demo25Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo25Cut0Task3Thread0Act1_Struct1;
-#define O(i) (((demo25Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)[i]->unk30)
+#define O(i) (((demo25Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)[i]->unk30)
 
 extern u32 demoFrameTimerGet(s32, s32);
 extern s32 demoFrameTimerElapsed(s32, s32, s32);

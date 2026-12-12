@@ -12,12 +12,12 @@ typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 p
 extern battleCmdSlideCursorPanel_S *D_80240874;
 extern battleCmdSlideCursorPanel_S *D_80240878;
 extern battleCmdSlideCursorPanel_S *D_8024087C;
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 struct battleCmdGetHelpPage_Part {
     u8 pad[0x38];
     u32 unk38;
 };
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 struct battleCmdGetHelpPage_Struct {
     u8 pad0[0x1C];
     void *unk1C;
@@ -30,7 +30,7 @@ struct battleCmdGetHelpPage_Struct {
     u8 padA6[4];
     u8 unkAA;
 };
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
 extern void *dobjCreate(s32, void *);

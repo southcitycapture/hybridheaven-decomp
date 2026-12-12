@@ -12,7 +12,7 @@ typedef struct obj063Init_Arg {
     s32 unk74; f32 unk78; f32 unk7C; f32 unk80; s16 unk84; s16 unk86; s16 unk88;
 } obj063Init_Arg;
 extern obj063Init_Vec gSdataModelDobjDesc;
-extern u8 D_802523C4[], D_802523D8[], D_802523EC[];
+extern u8 D_802523C4[], D_802523D8[], gObj063ScrollPartDesc[];
 extern s32 D_8025A280, D_8025A284, D_8025A288;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -64,7 +64,7 @@ void obj063Init(obj063Init_Arg *arg0, obj063Init_Mid **arg1) {
     evtFlagClear(0x77);
     D_8025A280 = gobjCreateChild(arg0, D_802523C4);
     D_8025A284 = gobjCreateChild(arg0, D_802523D8);
-    D_8025A288 = gobjCreateChild(arg0, D_802523EC);
+    D_8025A288 = gobjCreateChild(arg0, gObj063ScrollPartDesc);
     hudHpHide();
     sndPlay(0x1AD);
     gobjSetMidProc(arg0, obj063Main);

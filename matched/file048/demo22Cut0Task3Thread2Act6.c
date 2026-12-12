@@ -30,6 +30,6 @@ s32 demo22Cut0Task3Thread2Act6(s32 arg0, s32 arg1) {
     temp_v0 = demoFrameTimerGet(3, 2);
     var_ft1 = (f32) temp_v0;
     quot = var_ft1 / 3.0f;
-    ((demo22Cut0Task3Thread2Act6_Obj *) D_8038D8D0)->unkC->unk30->unk4 = ((-0.299999237f) * quot) + (-18.7000008f);
+    ((demo22Cut0Task3Thread2Act6_Obj *) gDemoMeshDobjs)->unkC->unk30->unk4 = ((-0.299999237f) * quot) + (-18.7000008f);
     return 6;
 }

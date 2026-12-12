@@ -26,7 +26,7 @@ extern void dobjSetPriority(void *, s32);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void obj156Main();
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj156Init(s32 arg0, void **arg1) {
@@ -36,7 +36,7 @@ void obj156Init(s32 arg0, void **arg1) {
     dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
     dobjSetPriority(*arg1, 0x80000C00);
-    ((obj156Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
+    ((obj156Init_Outer *) *arg1)->unk30->unk30 = gModelSetupDlLitFog;
     ((obj156Init_Outer *) *arg1)->unk30->unk24 = 0x400;
     ((obj156Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
     ((obj156Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];

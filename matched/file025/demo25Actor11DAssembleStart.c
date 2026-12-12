@@ -23,8 +23,8 @@ typedef struct demo25Actor11DAssembleStart_StructRoot {
     demo25Actor11DAssembleStart_StructList *list;
 } demo25Actor11DAssembleStart_StructRoot;
 extern demo25Actor11DAssembleStart_StructObject *gProcDobjs[];
-extern u8 D_801D9360[];
-extern u8 D_801D93B8[];
+extern u8 gDemoNoiseNode15Dl[];
+extern u8 gDemoNoiseNodeDl[];
 extern s32 D_801DBAF0;
 extern f32 D_801E17D8[3];
 
@@ -39,11 +39,11 @@ void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E17D8[1] = arg1;
   D_801E17D8[2] = arg2;
  gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
-          state->address = ((s32) D_801D9360) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNode15Dl) | 0x40000000;
         }
         else
         {
-          state->address = ((s32) D_801D93B8) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNodeDl) | 0x40000000;
         }
         (*object)->state->r = 0;
         (*object)->state->g = 0;

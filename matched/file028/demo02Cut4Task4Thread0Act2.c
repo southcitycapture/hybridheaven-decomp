@@ -1,7 +1,7 @@
 #include "context.h"
 
 #define FUNC_801F7074_NEXT(p, off) (*(u8 **)((u8 *)(p) + (off)))
-#define FUNC_801F7074_CHAIN() FUNC_801F7074_NEXT(FUNC_801F7074_NEXT((u8 *)D_801DAB14, 0x8), 0x24)
+#define FUNC_801F7074_CHAIN() FUNC_801F7074_NEXT(FUNC_801F7074_NEXT((u8 *)gDemoTask4Obj, 0x8), 0x24)
 
 s32 demo02Cut4Task4Thread0Act2(s32 arg0, s32 arg1) {
     u8 *temp_v0;

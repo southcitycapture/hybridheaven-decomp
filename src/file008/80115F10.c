@@ -190,7 +190,7 @@ const u8 D_80188A10[0x3D0] =
     "gw.battle_step == BT_WON or BT_LOST or BT_VSWON or BT_END\244\312\244\316\244\313\241\242\ngw.enemy_move_fg != 0 \241\251\241\252\n\000\000\000"
     "\245\327\245\354\245\244\245\344\241\274\302\256\305\331 = %f\n\000\000\000";
 
-#define D_801636F4 D_801636F4__cam_battle_2p_init2
+#define gCamDebugModes gCamDebugModes__cam_battle_2p_init2
 #define D_801BBB44 D_801BBB44__cam_battle_2p_init2
 #define D_801BBB48 D_801BBB48__cam_battle_2p_init2
 #define D_801BBB4C D_801BBB4C__cam_battle_2p_init2
@@ -267,7 +267,7 @@ typedef struct cam_battle_2p_init2_StructState {
 #define STATE (*(cam_battle_2p_init2_StructState *)&gGameWork)
 #define OLD_ANGLE (*(s16 *)D_801BBB40)
 
-extern volatile s32 D_801636F4[];
+extern volatile s32 gCamDebugModes[];
 #define DPRINT(args) ((void)(args))
 extern f32 D_801BBB44;
 extern f32 D_801BBB48;
@@ -337,7 +337,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         D_80163C20 = gGameWork.unkE8->p2C->f3C;
         D_80163C24 = gGameWork.unkE8->p2C->f40;
         D_80163C28 = gGameWork.unkE8->p2C->f44;
-        if (D_801636F4[0] != 0) {
+        if (gCamDebugModes[0] != 0) {
             DPRINT((dx, dy, dz, distance, heading));
         }
 
@@ -362,7 +362,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
                 } else {
                     angle = oldAngle - 0x30;
                 }
-                if (D_801636F4[0] != 0) {
+                if (gCamDebugModes[0] != 0) {
                     DPRINT((dx, dy, dz, heading, angle));
                 }
             } else {
@@ -399,7 +399,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #undef ANGLE
 #undef ANGLE_SIGN
 #undef ABS
-#undef D_801636F4
+#undef gCamDebugModes
 #undef D_801BBB44
 #undef D_801BBB48
 #undef D_801BBB4C
@@ -417,7 +417,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #undef cam_battle_2p_init1_StructB
 #undef cam_battle_2p_init1_StructC
 
-#define D_801636F4 D_801636F4__cam_battle_2p_main
+#define gCamDebugModes gCamDebugModes__cam_battle_2p_main
 #define D_80163C8C D_80163C8C__cam_battle_2p_main
 #define D_80163C90 D_80163C90__cam_battle_2p_main
 #define D_80163C94 D_80163C94__cam_battle_2p_main
@@ -512,7 +512,7 @@ extern f32 func_8002FC20(f32);
 extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 mathCosTbl13(s16), mathSinTbl13(s16);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern s32 D_80163C9C;
 extern f32 D_80163C8C;
 extern f32 D_80163C90;
@@ -572,8 +572,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             p = G.unkE0->p2C;
             dx = p->x - D_80163C8C; dz = p->z - D_80163C94;
             func_8002FC20(dx * dx + dz * dz);
-            if (D_801636F4) camBattleStepSwitchStub();
-            if (D_801636F4) camBattleActionSwitchStub();
+            if (gCamDebugModes) camBattleStepSwitchStub();
+            if (gCamDebugModes) camBattleActionSwitchStub();
             dist = sp48;
             G.unkE8->p2C->f3C = D_80163C20 + (((D_801BBB44 + D_801BBB50) * 0.5 - D_80163C20) * 0.25);
             G.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
@@ -585,7 +585,7 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             (void)"";
             if (dist > 20.0) sp44 = (((dist - 20.0) / 20.0) * 0.5 + 1.0) * 55.0;
             else sp44 = 55.0f;
-            if (D_801636F4) {
+            if (gCamDebugModes) {
                 diff = (s16)(sp64 - ANG);
                 if (diff & 0x1000) arg1 = (diff & 0x1fff) - 0x2000; else arg1 = diff & 0x1fff;
                 if (arg1 > 256) sp64 = 256;
@@ -614,7 +614,7 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #undef G
 #undef ANG
 #undef COPY_TARGET
-#undef D_801636F4
+#undef gCamDebugModes
 #undef D_80163C8C
 #undef D_80163C90
 #undef D_80163C94

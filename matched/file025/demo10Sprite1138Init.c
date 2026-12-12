@@ -47,14 +47,14 @@ typedef struct demo10Sprite1138Init_Arg {
 } demo10Sprite1138Init_Arg;
 
 extern u8 D_801DAA10[];
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern void demo10Sprite1138Main();
 
 void demo10Sprite1138Init(demo10Sprite1138Init_Arg *arg0, demo10Sprite1138Init_Outer **arg1) {
     dobjCreate((s32)arg0, D_801DAA10);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = (s32)D_801D9908;
+    (*arg1)->unk30->unk28 = (s32)gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);

@@ -12,13 +12,13 @@ extern void *gobjCreateChild(void *, s32 *);
 extern void demoActorsStart();
 extern void demoActor2DSetChild();
 extern void demoActor2DSetChildVisible();
-extern u8 D_801DAD14[];
+extern u8 gDemoActor2DDesc[];
 
 s32 demo19Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(func_801DAAF0.unk24, func_801DAC30 + 0x2C);
     demoActor2DSetChild(0);
     demoActor2DSetChildVisible(0);
-    gobjCreateChild(func_801DAAF0.unk24->unk8, D_801DAD14);
+    gobjCreateChild(func_801DAAF0.unk24->unk8, gDemoActor2DDesc);
     demoActorsStart();
     return 2;
 }

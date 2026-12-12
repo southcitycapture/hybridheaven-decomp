@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 gTechTable[];
 extern s32 D_80240870;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 typedef struct battleCmdDecide_StructInner {
     u8 pad[0x31];

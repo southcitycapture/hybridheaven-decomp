@@ -9,7 +9,7 @@ void pakMenuWaitMessage(s32 arg0, s32 arg1);
 void pakMenuExit(s32 arg0, s32 arg1);
 
 
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern u8 gPakMenuDir[];
 extern u8 D_801BB812[];
 extern u8 gGameWork[];
@@ -44,7 +44,7 @@ void pakMenuMain(void *arg0, s32 arg1)
 {
     s32 i;
     u8 text[3];
-    if ((*(u16 *)(D_800892B0 + 0x1C8) & 0xB000) && !U(D_801BBAC5) && !U(D_801BBAC4)) {
+    if ((*(u16 *)(gMainWork + 0x1C8) & 0xB000) && !U(D_801BBAC5) && !U(D_801BBAC4)) {
         if (!U(gPakMenuOption)) {
             if (!gPakMenuDir[0x200]) {
                 U(D_801BBAC4) = 1;
@@ -58,22 +58,22 @@ void pakMenuMain(void *arg0, s32 arg1)
             gobjSetMidProc(arg0, pakMenuExit);
         }
     } else {
-        if (*(u16 *)(D_800892B0 + 0x1D0) & 0x200) {
+        if (*(u16 *)(gMainWork + 0x1D0) & 0x200) {
             U(D_801BBAC4) = 1;
             U(gPakMenuOption)++;
             U(gPakMenuOption) &= 1;
         }
-        if (*(u16 *)(D_800892B0 + 0x1D0) & 0x100) {
+        if (*(u16 *)(gMainWork + 0x1D0) & 0x100) {
             U(D_801BBAC4) = 1;
             U(gPakMenuOption)--;
             U(gPakMenuOption) &= 1;
         }
-        if (*(u16 *)(D_800892B0 + 0x1D0) & 0x800) {
+        if (*(u16 *)(gMainWork + 0x1D0) & 0x800) {
             U(D_801BBAC4) = 1;
             U(gPakMenuCursor)--;
             U(gPakMenuCursor) &= 15;
         }
-        if (*(u16 *)(D_800892B0 + 0x1D0) & 0x400) {
+        if (*(u16 *)(gMainWork + 0x1D0) & 0x400) {
             U(D_801BBAC4) = 1;
             U(gPakMenuCursor)++;
             U(gPakMenuCursor) &= 15;

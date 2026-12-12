@@ -1,13 +1,13 @@
 #include "context.h"
 
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern u8 D_8017AE10[];
-extern u8 D_8017AE98[];
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_8017B330[];
 extern u8 D_8017B388[];
-extern u8 D_8017B4A0[];
+extern u8 gRenderPrimTexXluDl[];
 
 struct dobjFlagsToDisplayList_Sub {
     u8 pad[0x24];
@@ -31,15 +31,15 @@ void *dobjFlagsToDisplayList(struct dobjFlagsToDisplayList_Struct *arg0) {
     f = s->unk24;
     switch (f & 0xFF) {
     case 20:
-        return D_8017AD28;
+        return gModelSetupDlOpa;
     case 1:
-        return D_8017AE98;
+        return gModelSetupDlTexEdge;
     case 19:
         s->unk24 = f | 0x400;
-        return D_8017AF38;
+        return gModelSetupDlLitFog;
     case 21:
         s->unk24 = f | 0x400;
-        return D_8017AF90;
+        return gRenderFogOpaDl;
     case 2:
         return D_8017AE10;
     case 14:
@@ -50,7 +50,7 @@ void *dobjFlagsToDisplayList(struct dobjFlagsToDisplayList_Struct *arg0) {
         return (void *)((u32)D_8017B388 | 0x40000000);
     case 18:
         s->unk24 = f | 0x100;
-        return (void *)((u32)D_8017B4A0 | 0x40000000);
+        return (void *)((u32)gRenderPrimTexXluDl | 0x40000000);
     case 8:
         return NULL;
     default:

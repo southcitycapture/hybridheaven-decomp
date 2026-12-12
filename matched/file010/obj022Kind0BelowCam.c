@@ -1,5 +1,5 @@
 #include "common.h"
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 struct obj022CheckContact_Node {

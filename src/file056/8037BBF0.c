@@ -150,7 +150,7 @@ extern void func_801BF1A0(s32);
 extern void playerMoveClimbUpDown(void *,s32,void *,u8);
 extern void playerMoveFaceWall(void *,s32,void *,u8);
 extern void func_801C89D8(void);
-extern playerDemoPlace_Arg D_80216B90;
+extern playerDemoPlace_Arg gPlayerIdleMotionReq;
 extern f32 D_8038A944;
 extern s16 D_8038A94C;
 extern s16 D_80388A70;
@@ -167,7 +167,7 @@ extern s16 D_80388A70;
 #undef playerDemoFindSpot
 #undef playerDemoMoveToTarget
 #define gGameWork gGameWork__playerDemoSurfaceMain_39da8f43
-#define D_80216B90 D_80216B90__playerDemoSurfaceMain_39da8f43
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerDemoSurfaceMain_39da8f43
 #define motionBlendToAll motionBlendToAll__playerDemoSurfaceMain_39da8f43
 #define playerDemoFindSpot playerDemoFindSpot__playerDemoSurfaceMain_39da8f43
 #define playerDemoSurfaceMain_StructAnim playerDemoSurfaceMain_StructAnim__playerDemoSurfaceMain_39da8f43
@@ -187,7 +187,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } playerDemoMoveToTarget_StructArg;
-extern playerDemoMoveToTarget_StructArg D_80216B90;
+extern playerDemoMoveToTarget_StructArg gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, playerDemoMoveToTarget_StructArg, s32);
 s32 playerDemoFindSpot(f32 arg0, f32 arg1, u8 arg2);
 void playerDemoMoveToTarget(void *arg0, s32 arg1, void *arg2, s32 arg3);
@@ -296,7 +296,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
                 arg0->vz = arg0->vy = arg0->vx = 0.0f;
                 break;
             } else if (G->mode == 12) {
-                motionBlendToAll(arg1, anim, D_80216B90, 10);
+                motionBlendToAll(arg1, anim, gPlayerIdleMotionReq, 10);
                 if (playerEaseToPoint(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C) == 0) {
                     return;
                 }
@@ -446,7 +446,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
 #undef COSP
 #undef SINP
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionBlendToAll
 #undef playerDemoFindSpot
 #undef playerDemoSurfaceMain_StructAnim
@@ -467,7 +467,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
 #undef playerDemoMoveToTarget
 
 #define gGameWork gGameWork__playerDemoMoveToTarget
-#define D_80216B90 D_80216B90__playerDemoMoveToTarget
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerDemoMoveToTarget
 #define motionBlendToAll motionBlendToAll__playerDemoMoveToTarget
 
 typedef struct {
@@ -532,7 +532,7 @@ typedef struct playerDemoMoveToTarget_StructSub {
 #define SUB ((playerDemoMoveToTarget_StructSub *)((u8 *)arg2 + 0x1C))
 extern playerDemoMoveToTarget_StructArg D_80388BAC;
 extern playerDemoMoveToTarget_StructArg D_80388BB8;
-extern playerDemoMoveToTarget_StructArg D_80216B90;
+extern playerDemoMoveToTarget_StructArg gPlayerIdleMotionReq;
 extern playerDemoMoveToTarget_StructGlob gGameWork;
 extern f32 D_80388A74;
 extern s32 D_80010550(s32, void *);
@@ -541,13 +541,13 @@ extern u16 motionBlendToAll(s32, s32, playerDemoMoveToTarget_StructArg, s32);
 
 #undef ACT
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef GLB
 #undef POS
 #undef SUB
 #undef motionBlendToAll
 #define gGameWork gGameWork__playerDemoMoveToTarget_fb172e5a
-#define D_80216B90 D_80216B90__playerDemoMoveToTarget_fb172e5a
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerDemoMoveToTarget_fb172e5a
 #define D_80388BAC D_80388BAC__playerDemoMoveToTarget_fb172e5a
 #define D_80388BB8 D_80388BB8__playerDemoMoveToTarget_fb172e5a
 #define motionBlendToAll motionBlendToAll__playerDemoMoveToTarget_fb172e5a
@@ -604,7 +604,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } playerDemoMoveToTarget_StructArg;
-extern playerDemoMoveToTarget_StructArg D_80216B90;
+extern playerDemoMoveToTarget_StructArg gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, playerDemoMoveToTarget_StructArg, s32);
 typedef struct {
     s32 unk0;
@@ -798,7 +798,7 @@ void playerDemoMoveToTarget(void *arg0, s32 arg1, playerDemoMoveToTarget_Arg2 *a
         }
         break;
     case 8:
-        motionBlendToAll(arg1, arg2, D_80216B90, 5);
+        motionBlendToAll(arg1, arg2, gPlayerIdleMotionReq, 5);
         ((s16 *)arg2)[0x18 / 2] = 0;
         GLB->flags &= 0xFFBF;
         ACT->vx = 0.0f;
@@ -822,7 +822,7 @@ void playerDemoMoveToTarget(void *arg0, s32 arg1, playerDemoMoveToTarget_Arg2 *a
 #undef POS
 #undef SUB
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80388BAC
 #undef D_80388BB8
 #undef motionBlendToAll
@@ -841,13 +841,13 @@ void playerDemoMoveToTarget(void *arg0, s32 arg1, playerDemoMoveToTarget_Arg2 *a
 #undef playerDemoPlace_E0S
 #define ACT ((playerDemoMoveToTarget_StructActor *)arg0)
 #define gGameWork gGameWork__playerDemoMoveToTarget
-#define D_80216B90 D_80216B90__playerDemoMoveToTarget
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerDemoMoveToTarget
 #define GLB ((playerDemoMoveToTarget_StructGlob *)&gGameWork)
 #define POS (GLB->obj->unk2C)
 #define SUB ((playerDemoMoveToTarget_StructSub *)((u8 *)arg2 + 0x1C))
 #define motionBlendToAll motionBlendToAll__playerDemoMoveToTarget
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionBlendToAll
 
 #define func_801BF1A0 func_801BF1A0__obj068Main

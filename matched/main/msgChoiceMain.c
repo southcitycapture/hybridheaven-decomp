@@ -4,7 +4,7 @@ unsigned short resGetFile(int);
 int resSetFile(int, unsigned short);
 #endif
 extern void *D_80044124[];
-extern u16 D_800892B0[];
+extern u16 gMainWork[];
 extern u16 D_8008EBC0;
 extern s16 D_8008EBE6;
 extern s16 D_8008EBEC;
@@ -41,7 +41,7 @@ void msgChoiceMain(s32 arg0, s32 arg1) {
     u8 sp2E;
     u8 sp2D;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     sp2E = CUR;
     sp2F = TAB[CUR].b0;
     sp2D = TAB[CUR].b1;

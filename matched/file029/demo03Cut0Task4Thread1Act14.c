@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern void *D_801DAB14;
+extern void *gDemoTask4Obj;
 typedef struct demo03Cut0Task4Thread1Act14_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
 } demo03Cut0Task4Thread1Act14_Struct;
-#define CH ((demo03Cut0Task4Thread1Act14_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)((s32)D_801DAB14 + 8) + 8) + 0x24) + 0x2C)))
+#define CH ((demo03Cut0Task4Thread1Act14_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)((s32)gDemoTask4Obj + 8) + 8) + 0x24) + 0x2C)))
 extern s32 demoTimerElapsed(s32, s32, f32);
 void demoTimerStop(s32, s32);
 extern s32 demo02Actor11BIsAtMotionFrame(s32, s32);

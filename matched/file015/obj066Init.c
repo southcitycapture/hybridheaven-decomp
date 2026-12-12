@@ -36,7 +36,7 @@ typedef struct obj066Init_Struct4 {
     s32 w[4];
 } obj066Init_Struct4;
 extern obj066Init_Struct4 gSdataModelDobjDesc;
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern u8 D_801BC3D8[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -57,7 +57,7 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
         dobjCreate(arg0, &sp);
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x260, 0);
-        (*arg1)->unk30->unk30 = D_8017AD28;
+        (*arg1)->unk30->unk30 = gModelSetupDlOpa;
         (*arg1)->unk30->unk20 = 1.0f;
         tb = (*arg1)->unk30;
         t = tb->unk20;

@@ -1,6 +1,6 @@
 #include "common.h"
-extern s32 D_801DB084;
-extern s32 D_801DB088;
+extern s32 gDemoActor141MotionSetReq;
+extern s32 gDemoActor141MotionBlendReq;
 typedef struct demoActor141AddChild_StructData {
     u16 unk0;
     u8 pad2[2];
@@ -92,17 +92,17 @@ void demoActor141Main(struct demoActor141Main_StructT *arg0, struct demoActor141
         gobjSetMidProc(arg0, D_801D0F74);
         return;
     }
-    if (D_801DB084 != 0) {
+    if (gDemoActor141MotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor141Main_StructA *)D_801DB084);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor141Main_StructA *)gDemoActor141MotionSetReq);
         q = arg0->u5C;
         q->u76 = 1;
-        D_801DB084 = 0;
+        gDemoActor141MotionSetReq = 0;
     }
-    p = (struct demoActor141Main_StructB *)D_801DB088;
+    p = (struct demoActor141Main_StructB *)gDemoActor141MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
-            D_801DB088 = 0;
+            gDemoActor141MotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->u5C) != 0) {

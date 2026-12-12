@@ -23,7 +23,7 @@ typedef struct demo08Cut0Task4Thread0Act25Wait_StructA {
     demo08Cut0Task4Thread0Act25Wait_StructB *unk24;
 } demo08Cut0Task4Thread0Act25Wait_StructA;
 
-#define OBJECT ((demo08Cut0Task4Thread0Act25Wait_StructA *)D_801DAB14)
+#define OBJECT ((demo08Cut0Task4Thread0Act25Wait_StructA *)gDemoTask4Obj)
 
 extern s32 demoActor29IsMotion();
 s32 demo08Cut0Task4Thread0Act25Wait(s32 arg0, s32 arg1) {
@@ -32,7 +32,7 @@ s32 demo08Cut0Task4Thread0Act25Wait(s32 arg0, s32 arg1) {
 
     if (demoTimeElapsed(0xC042C0) != 0) {
         demoFrameTimerStop(4, 0);
-        D_801E8D50 = 0;
+        gDemo08Cut0Task4Thread0Step = 0;
         return 0x1A;
     }
     temp_fv0 = (f32) demoFrameTimerGet(4, 0) / 138.0f;

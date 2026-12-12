@@ -24,7 +24,7 @@ typedef struct demo09Cut0Task4Thread1Act1_Struct1 {
     u8 pad0[0x8];
     demo09Cut0Task4Thread1Act1_Struct2 *unk8;
 } demo09Cut0Task4Thread1Act1_Struct1;
-extern struct demo09Cut0Task4Thread1Act1_Struct1 *D_801DAB14;
+extern struct demo09Cut0Task4Thread1Act1_Struct1 *gDemoTask4Obj;
 extern void D_8038BD88(f32, f32, f32);
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern void demoCamSetEye(f32, f32, f32);
@@ -57,10 +57,10 @@ s32 demo09Cut0Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
         demoCamSetEye((-6.30000019f), 21.2000008f, -69.8f);
         D_8038BD88(2.9000001f, 12.1000004f, 0.0f);
         demoCamMoveStart();
-        ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk4 = (-3.70000005f);
-        ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk8 = (-4.0999999f);
-        ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unkC = (-7.69999981f);
-        ((demo09Cut0Task4Thread1Act1_Struct3 *)D_801DAB14->unk8)->unk24->unk2C->unk12 = 0;
+        ((demo09Cut0Task4Thread1Act1_Struct3 *)gDemoTask4Obj->unk8)->unk24->unk2C->unk4 = (-3.70000005f);
+        ((demo09Cut0Task4Thread1Act1_Struct3 *)gDemoTask4Obj->unk8)->unk24->unk2C->unk8 = (-4.0999999f);
+        ((demo09Cut0Task4Thread1Act1_Struct3 *)gDemoTask4Obj->unk8)->unk24->unk2C->unkC = (-7.69999981f);
+        ((demo09Cut0Task4Thread1Act1_Struct3 *)gDemoTask4Obj->unk8)->unk24->unk2C->unk12 = 0;
         demoMotionSet(0, 0x03480054, 0, 1, 1.0f);
         return 5;
     }

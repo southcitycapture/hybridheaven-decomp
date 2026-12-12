@@ -5,7 +5,7 @@ typedef struct demo23Cut0Task0Thread0Act6Camera_N { u8 pad0[8]; struct demo23Cut
 
 extern f32 D_801E7650, D_801E7654, D_801E7658, D_801E765C, D_801E7660, D_801E7664, D_801E7668, D_801E766C, D_801E7670;
 
-#define R (*(demo23Cut0Task0Thread0Act6Camera_N **)&D_801DAB14)
+#define R (*(demo23Cut0Task0Thread0Act6Camera_N **)&gDemoTask4Obj)
 
 s32 demo23Cut0Task0Thread0Act6Camera(s32 arg0, s32 arg1) {
     demoCamSetFov(33.2999992f);

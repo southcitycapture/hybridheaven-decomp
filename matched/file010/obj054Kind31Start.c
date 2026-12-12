@@ -6,7 +6,7 @@ struct obj054Kind15Start_Local {
     s32 unkC;
 };
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_80217CE0[];
+extern u8 gObj054TexFxDl[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
@@ -53,7 +53,7 @@ void obj054Kind31Start(obj054Kind31Start_StructArg *arg0, obj054Kind31Start_Stru
     objSetDobjKindModel(arg0, 0, 3, 0);
     dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     (*arg1)->unk30->unk18 = 0.002000000095f;
     (*arg1)->unk30->unk1C = 0.002000000095f;
     (*arg1)->unk30->unk20 = 0.002000000095f;

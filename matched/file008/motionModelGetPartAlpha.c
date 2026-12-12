@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 gobjCollectDobjs(void *);
-extern void *D_8008D5D4;
+extern void *gGobjCurrent;
 
 typedef struct motionModelGetPartAlpha_StructValue {
     u8 pad[0x4B];
@@ -31,7 +31,7 @@ u16 motionModelGetPartAlpha(void *arg0, u8 arg1) {
     if ((motionModelIsValid(arg0) != 0) && ((s32)arg1 < (s32)sp1C->unkC)) {
         gobjCollectDobjs(arg0);
         sp1B = ((motionModelGetPartAlpha_StructMid **)gProcDobjs)[arg1]->unk2C->unk4B;
-        gobjCollectDobjs(D_8008D5D4);
+        gobjCollectDobjs(gGobjCurrent);
         return sp1B;
     }
     return 0xFFFF;

@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern u8 D_801D8FA0[];
-extern u8 D_801D9110[];
+extern u8 gDemoSprite733Dl[];
+extern u8 gDemoPrimXluDl[];
 extern u8 D_8038D88C[];
 extern u8 D_8038D89C[];
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 typedef struct demo01Cut0Task3Thread0Act10_Struct3 {
     u8 pad0[8];
     f32 unk8;
@@ -16,7 +16,7 @@ typedef struct demo01Cut0Task3Thread0Act10_Struct2 {
 typedef struct demo01Cut0Task3Thread0Act10_Struct1 {
     demo01Cut0Task3Thread0Act10_Struct2 *unk0;
 } demo01Cut0Task3Thread0Act10_Struct1;
-extern struct demo01Cut0Task3Thread0Act10_Struct1 *D_8038D8D0;
+extern struct demo01Cut0Task3Thread0Act10_Struct1 *gDemoMeshDobjs;
 typedef struct demo01Cut1Task3Thread0Act1_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -37,7 +37,7 @@ typedef struct demo01Cut1Task3Thread0Act1_Struct3 {
     u8 unk4A;
     u8 unk4B;
 } demo01Cut1Task3Thread0Act1_Struct3;
-#define OBJ(i) ((demo01Cut1Task3Thread0Act1_Struct3 *)((demo01Cut0Task3Thread0Act10_Struct2 **)D_8038D8D0)[i]->unk30)
+#define OBJ(i) ((demo01Cut1Task3Thread0Act1_Struct3 *)((demo01Cut0Task3Thread0Act10_Struct2 **)gDemoMeshDobjs)[i]->unk30)
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
@@ -49,21 +49,21 @@ s32 demo01Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     f32 s;
 
     for (i = 0; i < 5; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    dobjCreate(D_8038D8CC, D_8038D89C);
+    dobjCreate(gDemoMeshObj, D_8038D89C);
     for (i = 0; i != 12; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x2D2, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x2D4, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x2D4, 1);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x2D4, 5);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x2D4, 6);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x2D4, 7);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x2D2, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x2D4, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x2D4, 1);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x2D4, 5);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x2D4, 6);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x2D4, 7);
     for (i = 0; i != 12; i++) {
-        objSetDobjKindModel(D_8038D8CC, i + 6, 0x2D4, 4);
+        objSetDobjKindModel(gDemoMeshObj, i + 6, 0x2D4, 4);
     }
     s = 0.0500000007f;
     OBJ(0)->unk4 = 0.0f;
@@ -93,7 +93,7 @@ s32 demo01Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ(5)->unk1C = s;
     OBJ(5)->unk20 = s;
     OBJ(5)->unk12 = 0;
-    OBJ(5)->unk30 = (s32)D_801D9110 | 0x40000000;
+    OBJ(5)->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     OBJ(5)->unk24 = 0x100;
     OBJ(5)->unk48 = 0x66;
     OBJ(5)->unk49 = 0xE5;
@@ -107,9 +107,9 @@ s32 demo01Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
         OBJ(j + 6)->unkC = 0.0f;
         OBJ(j + 6)->unk12 = 0;
     }
-    demo01Sprite732Create(D_8038D8D0->unk0, 10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    demo01Sprite732Create(D_8038D8D0->unk0, 10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    demo01Sprite732Create(D_8038D8D0->unk0, -10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
-    demo01Sprite732Create(D_8038D8D0->unk0, -10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, D_801D8FA0, 0x64);
+    demo01Sprite732Create(gDemoMeshDobjs->unk0, 10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, gDemoSprite733Dl, 0x64);
+    demo01Sprite732Create(gDemoMeshDobjs->unk0, 10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, gDemoSprite733Dl, 0x64);
+    demo01Sprite732Create(gDemoMeshDobjs->unk0, -10, 0x2D, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, gDemoSprite733Dl, 0x64);
+    demo01Sprite732Create(gDemoMeshDobjs->unk0, -10, 0x12, 0, 0xFE, 0xF4, 0xC5, 0xFF, 0xD0, 0x6C, 0, 0xFF, gDemoSprite733Dl, 0x64);
     return 2;
 }

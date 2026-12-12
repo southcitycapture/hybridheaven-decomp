@@ -31,7 +31,7 @@ extern s32 camera_create(u16);
 extern s32 battleSetActive(s32);
 extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 gobjCollectDobjs(void *);
-extern u8 D_80044434[];
+extern u8 gMsgLinesCamDesc[];
 extern void obj176Main();
 extern void gobjSetMidProc(void *, void *);
 extern void *gobjCreateChild(void *, s32 *);
@@ -43,7 +43,7 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
     u8 c;
 
     battleSetActive(0);
-    gobjCreateChild(arg0, D_80044434);
+    gobjCreateChild(arg0, gMsgLinesCamDesc);
     camera_create(0x80);
     camera_create(0x100);
     ((struct obj176Init_StructArg0 *) arg0)->unk90 = 0;
@@ -373,13 +373,13 @@ void obj176WaitFile(void *arg0, void **arg1) {
 
 
 extern u8 D_8017DD93;
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern void obj176SaveInit(s32 arg0, s32 arg1);
 extern void obj176Leave();
 
 void obj176EndChoose(void *arg0, void *arg1) {
     if (D_8017DD93 != 0) {
-        gobjCreateChild(arg0, D_80044090);
+        gobjCreateChild(arg0, gMsgDesc);
         gobjSetMidProc(arg0, obj176SaveInit);
         return;
     }

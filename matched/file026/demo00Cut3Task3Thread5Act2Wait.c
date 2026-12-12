@@ -26,10 +26,10 @@ s32 demo00Cut3Task3Thread5Act2Wait(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
     if (demoTimeElapsed(0xC7E3DF) != 0) {
-        ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) D_8038D8D0)->unk14->unk30->unk4 = 5120.0f;
+        ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) gDemoMeshDobjs)->unk14->unk30->unk4 = 5120.0f;
         return 3;
     }
     temp_ret = demoTimeGetMicros();
-    ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) D_8038D8D0)->unk14->unk30->unk8 = (f32) ((((f64) (f32) ((func_80034C24(temp_ret) / 1000000.0) - 9.1) / 3.9999999999999982) * 13.0) + 5.0);
+    ((struct demo00Cut3Task3Thread5Act2Wait_Struct1 *) gDemoMeshDobjs)->unk14->unk30->unk8 = (f32) ((((f64) (f32) ((func_80034C24(temp_ret) / 1000000.0) - 9.1) / 3.9999999999999982) * 13.0) + 5.0);
     return 2;
 }

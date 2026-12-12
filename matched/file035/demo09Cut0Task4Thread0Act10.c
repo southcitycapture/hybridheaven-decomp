@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 D_801E85F4;
+extern s32 gDemo09Cut0Task4Thread0Step;
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
 extern s32 demoActor29IsBlending();
@@ -7,7 +7,7 @@ s32 demoActor29MotionDone(void);
 extern void demoActor29TalkAnim(s32 arg0);
 
 s32 demo09Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
-    s32 state = D_801E85F4;
+    s32 state = gDemo09Cut0Task4Thread0Step;
 
     if (state == 0) {
         goto case0;
@@ -23,7 +23,7 @@ case0:
     }
     demoActor29TalkAnim(0);
     demoMotionBlend(0, 0x03480053, 0, 0, 5.0f);
-    D_801E85F4 = 1;
+    gDemo09Cut0Task4Thread0Step = 1;
     goto ret10;
 
 case1:

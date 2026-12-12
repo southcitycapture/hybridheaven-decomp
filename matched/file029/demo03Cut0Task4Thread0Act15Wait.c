@@ -22,16 +22,16 @@ struct demo03Cut0Task4Thread0Act15Wait_Struct8 {
     u8 pad[0x8];
     struct demo03Cut0Task4Thread0Act15Wait_Struct24 *unk8;
 };
-extern void *D_801DAB14;
+extern void *gDemoTask4Obj;
 s32 demo03Cut0Task4Thread0Act15Wait(s32 arg0, s32 arg1)
 {
   if (demoTimeElapsed(0x39FBBF))
   {
     demoMotionSet(0, 0x0168001F, 0, 1, 1.0f);
-    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (-54.5999985f);
-    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 23.0f;
-    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unkC = -41.0f;
-    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1800;
+    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)gDemoTask4Obj)->unk8->unk24->unk2C->unk4 = (-54.5999985f);
+    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 23.0f;
+    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)gDemoTask4Obj)->unk8->unk24->unk2C->unkC = -41.0f;
+    ((struct demo03Cut0Task4Thread0Act15Wait_Struct8 *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1800;
     return 0x10;
   }
   return 0xF;

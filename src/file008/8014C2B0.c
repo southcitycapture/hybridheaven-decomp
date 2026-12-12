@@ -25,7 +25,7 @@ extern s32 func_801C3D90(u64 arg0);                          /* extern */
 extern u16 D_801BBDA0;
 extern u16 D_801BBFA8;
 extern u32 D_801BBFAC[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 gDoorFrontCamDesc[];
 extern u8 D_801826D8[];
 extern u8 gMsgEnterCodeKey[];
@@ -222,7 +222,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
                 arg1[i]->unk30->unk30 = (s32)D_801826D8;
             } else {
                 arg1[i]->unk30->unk24 |= 0x400;
-                arg1[i]->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
+                arg1[i]->unk30->unk30 = (s32)gModelSetupDlLitFog | 0x40000000;
                 arg1[i]->unk30->unk4C = G->unkF32;
                 arg1[i]->unk30->unk4D = G->unkF33;
                 arg1[i]->unk30->unk4E = G->unkF34;

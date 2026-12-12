@@ -34,7 +34,7 @@ void battleCmdCancel(battleCmdCancel_Struct *arg0, s32 arg1) {
     if (temp_a1 == 0 || temp_a1 == 1 || temp_a1 == 2) {
         joyResetRepeatAll(arg0);
         D_8023E3A0 = 0;
-        D_8023E3B8 = 0;
+        gBattleCmdObj = 0;
     }
     gobjDestroy(arg0);
 }

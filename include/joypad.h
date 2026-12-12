@@ -4,7 +4,7 @@
 /* The controllers (main/800020B0: joy*, docs/NAMING.md). Names follow the Goemon's Great Adventure decomp's joypad.c
  * where HH does the same thing; HH keeps a different per-port state (no 64-frame history, an auto-repeat instead). */
 
-/* One controller's state. Four of them at D_80089474 (= D_800892B0 + 0x1C4, which joyInitControllers indexes).
+/* One controller's state. Four of them at D_80089474 (= gMainWork + 0x1C4, which joyInitControllers indexes).
  * Every field is named from the functions that write it: joyInitControllers (connected), joyReadControllers (held to
  * stickPressed), joySetRepeat (main 0x80002364) and joyUpdateRepeat (the repeat fields). */
 typedef struct Joy {

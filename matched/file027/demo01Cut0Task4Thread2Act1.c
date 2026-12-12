@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 struct demo01Cut0Task4Thread2Act1_Y {
     u8 pad0[4];
     f32 unk4;
@@ -19,7 +19,7 @@ struct demo01Cut0Task4Thread2Act1_Node {
     u8 pad1[0x18];
     struct demo01Cut0Task4Thread2Act1_Ext *unk24;
 };
-#define ROOT (*(struct demo01Cut0Task4Thread2Act1_Node **) &D_801DAB14)
+#define ROOT (*(struct demo01Cut0Task4Thread2Act1_Node **) &gDemoTask4Obj)
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 s32 demo01Cut0Task4Thread2Act1(s32 arg0, s32 arg1)
 {

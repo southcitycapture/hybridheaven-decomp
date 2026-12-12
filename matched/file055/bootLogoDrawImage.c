@@ -30,7 +30,7 @@ typedef struct bootLogoDrawImage_StructSpr {
     u16 t;
 } bootLogoDrawImage_StructSpr;
 extern s32 mainIsHiRes();
-extern u8 D_8038DBE0[];
+extern u8 gBootLogoImageDl[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define GP (*(bootLogoDrawImage_Gfx **)&D_8038DDC0)
@@ -154,7 +154,7 @@ void bootLogoDrawImage(void *arg0, void *arg1, void *arg2, u8 alpha) {
     } else {
         scale = 0x400;
     }
-    gDma0p(GP++, 0xDE, D_8038DBE0, 0);
+    gDma0p(GP++, 0xDE, gBootLogoImageDl, 0);
     gDPSetPrimColor(GP++, 0, 0, 255, 255, 255, alpha);
     gSetImage(GP++, 0xFD, 0, 2, 1, arg1);
     gDPNoParam(GP++, 0xE8);

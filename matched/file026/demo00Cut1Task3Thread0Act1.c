@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_8038D88C[];
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 typedef struct demo00Cut3Task3Thread3Act4Wait_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -17,7 +17,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     u8 pad0[0xC];
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
-extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
+extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *gDemoMeshDobjs;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32 a, s32 b, s32 c, s32 d);
@@ -52,7 +52,7 @@ struct demo00Cut1Task3Thread0Act1_StructRoot {
     struct demo00Cut1Task3Thread0Act1_StructNode *items[7];
 };
 
-#define FUNC_801E3B30_ROOT ((struct demo00Cut1Task3Thread0Act1_StructRoot *)D_8038D8D0)
+#define FUNC_801E3B30_ROOT ((struct demo00Cut1Task3Thread0Act1_StructRoot *)gDemoMeshDobjs)
 #define FUNC_801E3B30_LEAF(i) (FUNC_801E3B30_ROOT->items[i]->unk30)
 
 s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
@@ -61,19 +61,19 @@ s32 demo00Cut1Task3Thread0Act1(s32 arg0, s32 arg1) {
 
     buffer = D_8038D88C;
     for (i = 0; 6 > i; i++) {
-        dobjCreate(D_8038D8CC, buffer);
+        dobjCreate(gDemoMeshObj, buffer);
     }
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x6C);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0xA3, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x25A, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x25C, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x25D, 0);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x25E, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x25F, 0);
-    objSetDobjKindModel(D_8038D8CC, 6, 0xA4, 0);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x6C);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0xA3, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x25A, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x25C, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x25D, 0);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x25E, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x25F, 0);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0xA4, 0);
     do {
-        kindGetSegAddr(D_8038D8CC, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
+        kindGetSegAddr(gDemoMeshObj, (s32)((u8 *)FUNC_801E3B30_LEAF(1) + 0x40), 0x25B, 1);
     } while (0);
 
     FUNC_801E3B30_LEAF(0)->unk4 = 4096.0f;

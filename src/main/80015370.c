@@ -1223,9 +1223,9 @@ s32 picIsWritten(s32 arg0, s32 arg1) {
 
 s32 mainIsHiRes();                                /* extern */
 s32 *heapMalloc(u32, s32 *);                     /* extern */
-extern u16 D_800892B0[];
-extern u8 D_80400000[];
-extern u8 D_8038F800[];
+extern u16 gMainWork[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gFrameBuffers[];
 
 struct picScratchAlloc_Struct {
     u8 pad[0xA0];
@@ -1248,23 +1248,23 @@ s32 *picScratchAlloc(u32 arg0, s32 *arg1) {
     temp_v0 = heapMalloc(arg0, arg1);
     var_a1 = temp_v0;
     if (temp_v0 == NULL) {
-        if (((struct picScratchAlloc_Struct *)D_800892B0)->unkA4 != 0) {
+        if (((struct picScratchAlloc_Struct *)gMainWork)->unkA4 != 0) {
             if (mainIsHiRes() != 0) {
-                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)gMainWork)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
                     var_v1 = idx + 1;
                 }
-                var_a1 = (s32 *)(D_80400000 + (var_v1 << 20));
+                var_a1 = (s32 *)(gFrameBuffersHiRes + (var_v1 << 20));
             } else {
-                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)gMainWork)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
                     var_v1 = idx + 1;
                 }
-                var_a1 = (s32 *)(D_8038F800 + var_v1 * 0x25800);
+                var_a1 = (s32 *)(gFrameBuffers + var_v1 * 0x25800);
             }
         } else {
             return NULL;
@@ -1761,9 +1761,9 @@ s32 resRefRegister(u16 arg0, s32 arg1)
 {
   D_80016EAC(arg0, arg1);
   do {
-    D_8008E7C0[D_800892B0[0x217E]] = arg0;
-    D_8008E9C0[D_800892B0[0x217E]]++;
-    D_800892B0[0x217E]++;
+    D_8008E7C0[gMainWork[0x217E]] = arg0;
+    D_8008E9C0[gMainWork[0x217E]]++;
+    gMainWork[0x217E]++;
   } while (0);
   return 1;
 }
@@ -1790,7 +1790,7 @@ s32 resRefRetain(u16 arg0) {
     return 0;
 }
 
-#define D_800892B0 D_800892B0__resRefFreeAll
+#define gMainWork gMainWork__resRefFreeAll
 #define D_8008E7C0 D_8008E7C0__resRefFreeAll
 #define D_8008E9C0 D_8008E9C0__resRefFreeAll
 #define resFree resFree__resRefFreeAll
@@ -1801,11 +1801,11 @@ struct resRefFreeAll_Struct {
 };
 
 extern s32 resFree(u16);
-extern struct resRefFreeAll_Struct D_800892B0;
+extern struct resRefFreeAll_Struct gMainWork;
 extern u8 D_8008E7C0[];
 extern u8 D_8008E9C0[];
 
-#undef D_800892B0
+#undef gMainWork
 #undef D_8008E7C0
 #undef D_8008E9C0
 #undef resFree
@@ -1826,28 +1826,28 @@ s32 resRefFreeAll(void)
 {
     u16 temp_s0;
 
-    temp_s0 = ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC;
+    temp_s0 = ((struct resRefFreeAll_Struct *) gMainWork)->unk42FC;
     if (temp_s0 != 0) {
         do {
-            ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC--;
-            resFree(D_8008E7C0[((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC]);
-            temp_s0 = ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC;
+            ((struct resRefFreeAll_Struct *) gMainWork)->unk42FC--;
+            resFree(D_8008E7C0[((struct resRefFreeAll_Struct *) gMainWork)->unk42FC]);
+            temp_s0 = ((struct resRefFreeAll_Struct *) gMainWork)->unk42FC;
             D_8008E9C0[temp_s0] = 0;
             D_8008E7C0[temp_s0] = 0;
         } while (temp_s0 != 0);
     }
-    ((struct resRefFreeAll_Struct *) D_800892B0)->unk42FC = 0;
+    ((struct resRefFreeAll_Struct *) gMainWork)->unk42FC = 0;
     return 1;
 }
 #undef D_8008E7C0
 #undef resFree
 #define resFree resFree__merge_frozen
 #undef resRefFreeAll_Struct
-#define D_800892B0 D_800892B0__resRefFreeAll
+#define gMainWork gMainWork__resRefFreeAll
 #define D_8008E7C0 D_8008E7C0__resRefFreeAll
 #define D_8008E9C0 D_8008E9C0__resRefFreeAll
 #define resFree resFree__resRefFreeAll
-#undef D_800892B0
+#undef gMainWork
 #undef D_8008E7C0
 #undef D_8008E9C0
 #undef resFree
@@ -1858,18 +1858,18 @@ s32 resRefRelease(u16 arg0) {
     s32 i;
     s32 j;
 
-    for (i = 0; i <= (s32)D_800892B0[0x217E]; i++) {
+    for (i = 0; i <= (s32)gMainWork[0x217E]; i++) {
         if (arg0 == D_8008E7C0[i]) {
             D_8008E9C0[i]--;
             if (D_8008E9C0[i] <= 0) {
                 D_800170C8(arg0);
-                for (j = i; j < (s32)D_800892B0[0x217E]; j++) {
+                for (j = i; j < (s32)gMainWork[0x217E]; j++) {
                     D_8008E9C0[j] = D_8008E9C0[j + 1];
                     D_8008E7C0[j] = D_8008E7C0[j + 1];
                 }
-                D_8008E9C0[D_800892B0[0x217E]] = 0;
-                D_8008E7C0[D_800892B0[0x217E]] = 0;
-                D_800892B0[0x217E] = D_800892B0[0x217E] - 1;
+                D_8008E9C0[gMainWork[0x217E]] = 0;
+                D_8008E7C0[gMainWork[0x217E]] = 0;
+                gMainWork[0x217E] = gMainWork[0x217E] - 1;
             }
             return 1;
         }
@@ -3200,7 +3200,7 @@ extern s16 D_8008EBFC;
 void msgWaitText(s32 arg0, s32 arg1) {
     u16 temp_v0;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     if (msgIsTextAnimating() == 0) {
         gobjSetMidProc(arg0, msgMain);
         return;
@@ -3230,7 +3230,7 @@ typedef struct msgWaitKey_Struct {
 void msgWaitKey(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     if (msgIsTextAnimating() != 0) {
         D_8008EE82 = 0;
     } else {
@@ -3330,7 +3330,7 @@ void msgScrollStart(s32 arg0, s32 arg1) {
     msgScrollStart_Struct8 sp2C = D_80044204;
     msgScrollStart_Struct5 sp24 = D_8004420C;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     if (msgIsTextAnimating() == 0) {
         for (i = 0, p = msgGetLine(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
             arg1 = 1;
@@ -3768,7 +3768,7 @@ void msgChoiceMain(s32 arg0, s32 arg1) {
     u8 sp2E;
     u8 sp2D;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     sp2E = CUR;
     sp2F = TAB[CUR].b0;
     sp2D = TAB[CUR].b1;

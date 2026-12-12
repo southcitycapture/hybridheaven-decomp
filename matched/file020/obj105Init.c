@@ -28,7 +28,7 @@ extern s32 objStructStart(s32, void *);
 extern u8 objCommonDestruct[];
 extern s32 evtFlagTest(s32);
 extern void evtFlagSet(s32);
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 
 void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
@@ -41,7 +41,7 @@ void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
         gobjCollectDobjs(arg0);
         objSetDobjKindModel((void *)arg0, 0, 0x292, 4);
         (*arg1)->unk30->unk24 |= 0x400;
-        (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
         (*arg1)->unk30->unk4 = 0.0f;
         (*arg1)->unk30->unk8 = 0.0f;
         (*arg1)->unk30->unkC = 0.0f;

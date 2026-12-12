@@ -125,11 +125,11 @@ struct obj019Main_StructP {
 };
 struct obj019WaitPlayerNear_Struct;
 extern void obj019WaitPlayerNear(struct obj019WaitPlayerNear_Struct *arg0, s32 arg1);
-extern u8 D_80245D68[], D_80245D7C[], D_80245DA4[], gSdataModelDobjDesc[], D_8017B388[], D_8017B7F8[];
+extern u8 gObj018Desc[], gObj020Desc[], D_80245DA4[], gSdataModelDobjDesc[], D_8017B388[], D_8017B7F8[];
 
 void obj019Main(s32 arg0, struct obj019Main_StructP *arg1) {
-    gobjCreateChild(D_801BBC30[1], D_80245D7C);
-    gobjCreateChild(D_801BBC30[1], D_80245D68);
+    gobjCreateChild(D_801BBC30[1], gObj020Desc);
+    gobjCreateChild(D_801BBC30[1], gObj018Desc);
     gobjCreateChild(D_801BBC40, D_80245DA4);
     dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     dobjCreateWrapper(arg0, gSdataModelDobjDesc);

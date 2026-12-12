@@ -444,7 +444,7 @@ void pakBattleLoadInit(void) {
 #undef msgStart
 
 
-#define D_800692B0 D_800692B0__pakBattleLoadUpdate
+#define gGfxFrameBufs gGfxFrameBufs__pakBattleLoadUpdate
 #define D_80089494 D_80089494__pakBattleLoadUpdate
 #define D_8014307C D_8014307C__pakBattleLoadUpdate
 #define D_801812D8 D_801812D8__pakBattleLoadUpdate
@@ -465,7 +465,7 @@ void pakBattleLoadInit(void) {
 #define pakReadDirCheckEmpty pakReadDirCheckEmpty__pakBattleLoadUpdate
 #define pakLoadBattleSlot pakLoadBattleSlot__pakBattleLoadUpdate
 #define pakSlotUnhighlight pakSlotUnhighlight__pakBattleLoadUpdate
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern u8 *D_801812E8[];
 extern u8 D_801BEBAC[];
 extern s32 contPakProbe(u8);
@@ -490,9 +490,9 @@ extern void pakSlotUnhighlight(s32);
 extern void D_8014307C(u8, u8, void *);
 extern s32 contPakInitRepair(u8);
 
-#define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
+#define PRESS (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201C8) & 0xB000)
 #define TOGGLE(n) \
-    if (*(u16 *)(D_800692B0 + (i << 5) + 0x201D0) & 0xC00) { \
+    if (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201D0) & 0xC00) { \
         *choices.p[i] += 1; *choices.p[i] &= 1; \
         pakBattleDrawCursor(i, *choices.p[i] + (n)); \
     }
@@ -665,7 +665,7 @@ s32 pakBattleLoadUpdate(void)
             *states.p[i] = 201;
             break;
         case 201:
-            if (*(u16 *)(D_800692B0 + (i << 5) + 0x201D0) & 0xC00) { }
+            if (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201D0) & 0xC00) { }
             if (i == 0) { pakCursorMoveLeft(0, 4, (s32)D_801812E8[0]); pakSlotHighlight(0, (u8)D_801BEC04); }
             else { pakCursorMoveRight(1, 4, (s32)D_801812E8[1]); pakSlotHighlight(1, D_801BEC00); }
             if (PRESS) { pakBattlePrintMsg(i, 17); pakBattleDrawCursor(i, 1); *choices.p[i] = 0; *states.p[i] = 202; }
@@ -725,7 +725,7 @@ s32 pakBattleLoadUpdate(void)
 #undef ENDSTATE
 #undef RESET
 #undef CHOOSE
-#undef D_800692B0
+#undef gGfxFrameBufs
 #undef D_80089494
 #undef D_8014307C
 #undef D_801812D8
@@ -1199,11 +1199,11 @@ s32 pakEditMenuUpdate(void)
 #undef pakSlotUnhighlight
 #undef pakRedrawSlots
 
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern void pakScrollStart();
 
 void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2) {
-    if ((*(u16 *)(D_800692B0 + 0x20000 + (arg0 << 5) + 0x1D0) & 0x800) && ((u8)gPakCursorLeft > 0)) {
+    if ((*(u16 *)(gGfxFrameBufs + 0x20000 + (arg0 << 5) + 0x1D0) & 0x800) && ((u8)gPakCursorLeft > 0)) {
         if ((u8)D_801BEC04 == 1) {
             gPakCursorLeft = (u8)gPakCursorLeft - 1;
             D_801BEC04 = 0;
@@ -1213,7 +1213,7 @@ void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2) {
             D_801BEC03 = 1;
         }
     }
-    if ((*(u16 *)(D_800692B0 + 0x20000 + (arg0 << 5) + 0x1D0) & 0x400) && ((u8)gPakCursorLeft < arg1 - 1)) {
+    if ((*(u16 *)(gGfxFrameBufs + 0x20000 + (arg0 << 5) + 0x1D0) & 0x400) && ((u8)gPakCursorLeft < arg1 - 1)) {
         if ((u8)D_801BEC04 == 0) {
             D_801BEC04 = 1;
             gPakCursorLeft = (u8)gPakCursorLeft + 1;
@@ -1227,7 +1227,7 @@ void pakCursorMoveLeft(u8 arg0, u8 arg1, s32 arg2) {
 
 
 void pakCursorMoveRight(u8 arg0, s32 arg1, s32 arg2) {
-    if ((*(u16 *)(D_800692B0 + 0x20000 + (arg0 << 5) + 0x1D0) & 0x800) && (gPakCursorRight > 0)) {
+    if ((*(u16 *)(gGfxFrameBufs + 0x20000 + (arg0 << 5) + 0x1D0) & 0x800) && (gPakCursorRight > 0)) {
         if (D_801BEC00 == 1) {
             gPakCursorRight -= 1;
             D_801BEC00 = 0;
@@ -1237,7 +1237,7 @@ void pakCursorMoveRight(u8 arg0, s32 arg1, s32 arg2) {
             D_801BEBFF = 1;
         }
     }
-    if ((*(u16 *)(D_800692B0 + 0x20000 + (arg0 << 5) + 0x1D0) & 0x400) && (gPakCursorRight < ((u8)arg1 - 1))) {
+    if ((*(u16 *)(gGfxFrameBufs + 0x20000 + (arg0 << 5) + 0x1D0) & 0x400) && (gPakCursorRight < ((u8)arg1 - 1))) {
         if (D_801BEC00 == 0) {
             D_801BEC00 = 1;
             gPakCursorRight += 1;

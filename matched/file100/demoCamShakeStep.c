@@ -2,7 +2,7 @@
 
 extern s32 demoCamShakeValid(s32, s32);
 extern s32 D_8038D8F0;
-extern s32 *D_8038DB34[];
+extern s32 *gDemoCamShakeTables[];
 
 struct demoCamShakeStep_StructEntry {
     s32 a;
@@ -24,11 +24,11 @@ struct demoCamShakeUpdate_StructC *demoCamShakeStep(void)
     b = entry[-1].b;
     if (demoCamShakeValid(a, b))
     {
-      base = D_8038DB34[a];
+      base = gDemoCamShakeTables[a];
       offset = b * 0x10;
       if ((*((s32 *) (((u8 *) base) + offset))) == 0)
       {
-        base = D_8038DB34[a];
+        base = gDemoCamShakeTables[a];
         return (struct demoCamShakeUpdate_StructC *) (((u8 *) base) + offset);
       }
       D_8038D8F0--;

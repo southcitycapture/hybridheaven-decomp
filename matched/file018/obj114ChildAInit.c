@@ -4,7 +4,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern obj114ChildAHit_StructTbl D_8025C728[];
+extern obj114ChildAHit_StructTbl gObj114ChildSlots[];
 typedef struct obj114ChildAAppear_S30 {
     u8 pad0[0x4];
     f32 unk4;
@@ -99,7 +99,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     for (i = 0; i != 0xB; ) {
         if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
             gobjDestroy(arg0);
-            D_8025C728[arg0->unk90].unk0 = 0;
+            gObj114ChildSlots[arg0->unk90].unk0 = 0;
             return;
         }
         i++;
@@ -108,7 +108,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     objSetDobjKindModel(arg0, 1, 3, 2);
     kindGetSegAddr(arg0, (s32)arg1->unk4->unk30 + 0x40, 0x3D0, 0);
     arg1->unk4->unk30->unk24 = 0x100;
-    arg1->unk4->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
     D_800062F8(arg1->unk4, 0x80000A00);
     k = 0.100000001f;
     arg1->unk4->unk30->unk18 = k;
@@ -120,7 +120,7 @@ void obj114ChildAInit(obj114ChildAInit_StructA0 *arg0, obj114ChildAInit_StructA1
     arg1->unk4->unk30->unk4A = 0;
     arg1->unk4->unk30->unk4B = 0xFF;
     c = arg0->unk90;
-    e = (obj114ChildAInit_StructEnt *)((u8 *)D_8025C728 + c * 0x14);
+    e = (obj114ChildAInit_StructEnt *)((u8 *)gObj114ChildSlots + c * 0x14);
     arg1->unk4->unk30->unk4 = e->unk4;
     arg1->unk4->unk30->unk8 = e->unk8;
     arg1->unk4->unk30->unkC = e->unkC;

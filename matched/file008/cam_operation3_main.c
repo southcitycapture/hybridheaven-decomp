@@ -115,7 +115,7 @@ extern void cam_operation1_selfview_init(void *, void *);
 extern void camGetViewAngles(void *, void *);
 extern void camUpFromRoll(s16, s16, s16, void *, void *, void *);
 extern void camFitEyeAt(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern const u8 D_80189A14[];
 extern f64 D_80189B48;
 extern f32 D_801BBBB4;
@@ -178,7 +178,7 @@ extern void camOperationPlayerMotion();
     spB8 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C + (D_801BBCD0->unk2C->unk4 - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk3C) * 0.25;
     spB4 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40 + ((D_801BBCD0->unk2C->unk8 + 15.0) - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk40) * 0.25;
     spB0 = ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44 + (D_801BBCD0->unk2C->unkC - ((cam_operation3_main_Struct1 *)D_801BBCD8)->unk2C->unk44) * 0.25;
-    if (D_801636F4 != 0) {
+    if (gCamDebugModes != 0) {
         dx = spC4 - spB8;
         dz = spBC - spB0;
         if (mathAtan2Tbl13(spB4 - spC0, func_8002FC20(dx * dx + dz * dz)) & 0x1000) {

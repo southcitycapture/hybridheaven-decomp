@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo15Cut0Task3Thread1Act7_Struct0 *D_8038D8D0;
+extern struct demo15Cut0Task3Thread1Act7_Struct0 *gDemoMeshDobjs;
 
 extern f32 D_801E883C;
 extern f32 D_801E8840;
@@ -21,10 +21,10 @@ struct demo15Cut0Task3Thread0Act5Wait_Mid {
 
 s32 demo15Cut0Task3Thread0Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xE4E1C0) != 0) {
-        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) D_8038D8D0)->unk30->unk4 = 451.0f;
-        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) D_8038D8D0)->unk30->unk8 = 707.0f;
-        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) D_8038D8D0)->unk30->unkC = 549.0f;
-        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) D_8038D8D0)->unk30->unk12 = 0x1000;
+        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) gDemoMeshDobjs)->unk30->unk4 = 451.0f;
+        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) gDemoMeshDobjs)->unk30->unk8 = 707.0f;
+        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) gDemoMeshDobjs)->unk30->unkC = 549.0f;
+        ((struct demo15Cut0Task3Thread0Act5Wait_Mid *) *(void **) gDemoMeshDobjs)->unk30->unk12 = 0x1000;
         return 6;
     }
     return 5;

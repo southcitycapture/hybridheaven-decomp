@@ -7,7 +7,7 @@ typedef union dobjSprite2DDraw_Gfx {
     dobjSprite2DDraw_Words words;
     long long force_align;
 } dobjSprite2DDraw_Gfx;
-extern dobjSprite2DDraw_Gfx *D_8008D5BC;
+extern dobjSprite2DDraw_Gfx *gDisplayListHead;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 typedef struct dobjSprite2DInit_StructOut {
     f32 unk0;
@@ -53,8 +53,8 @@ extern Elem *resSegToAddr(u16, s32);
 extern void dobjSprite2DDrawPart(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
 extern u8 D_80043760[];
 extern u8 D_80043778[];
-extern View D_800892B0;
-#define DL(a,b) { dobjSprite2DDraw_Gfx *g = D_8008D5BC++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
+extern View gMainWork;
+#define DL(a,b) { dobjSprite2DDraw_Gfx *g = gDisplayListHead++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
 
 void dobjSprite2DDraw(dobjSprite2DInit_StructArg0 *arg0) {
     Elem *e;
@@ -105,7 +105,7 @@ void dobjSprite2DDraw(dobjSprite2DInit_StructArg0 *arg0) {
             c = arg0->unk2C->unk14;
         }
         flip = (arg0->unk2C->unk16 ^ e->flip) & 0xff;
-        if (x1 >= D_800892B0.left && D_800892B0.right >= x0 && y1 >= D_800892B0.top && D_800892B0.bottom >= y0) {
+        if (x1 >= gMainWork.left && gMainWork.right >= x0 && y1 >= gMainWork.top && gMainWork.bottom >= y0) {
             dobjSprite2DDrawPart(x0, y0, x1, y1, e->w, e->h, k, flip, e->image, c);
         }
     }

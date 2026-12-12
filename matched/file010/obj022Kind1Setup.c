@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 motionPlay();
 extern s32 humanoidSetNodesMotion();
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void obj022FlagSet(s32 arg0);
 typedef struct obj022Kind1Sub1WaitContact_Struct {
     u8 pad0[0x90];

@@ -22,7 +22,7 @@ struct demo22Cut0Task3Thread5Act4_P {
     struct demo22Cut0Task3Thread5Act4_Q *unk18;
     struct demo22Cut0Task3Thread5Act4_R *unk1C;
 };
-extern struct demo22Cut0Task3Thread5Act4_P *D_8038D8D0;
+extern struct demo22Cut0Task3Thread5Act4_P *gDemoMeshDobjs;
 extern s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 extern void demoFrameTimerStop(s32 a0, s32 a1);
 extern u32 demoFrameTimerGet(s32 a0, s32 a1);
@@ -56,8 +56,8 @@ s32 demo22Cut0Task3Thread9Act2(s32 arg0, s32 arg1) {
     }
     f = (f32)demoFrameTimerGet(3, 9) / 30.0f;
     arg0 = (u32)(127.0f * f);
-    ((demo22Cut0Task3Thread9Act2_StructA *)D_8038D8D0)->unk30->unk30->unk4B = arg0;
-    ((demo22Cut0Task3Thread9Act2_StructA *)D_8038D8D0)->unk30->unk30->unk4F = arg0;
-    ((demo22Cut0Task3Thread9Act2_StructA *)D_8038D8D0)->unk30->unk30->unk12 += 0x22;
+    ((demo22Cut0Task3Thread9Act2_StructA *)gDemoMeshDobjs)->unk30->unk30->unk4B = arg0;
+    ((demo22Cut0Task3Thread9Act2_StructA *)gDemoMeshDobjs)->unk30->unk30->unk4F = arg0;
+    ((demo22Cut0Task3Thread9Act2_StructA *)gDemoMeshDobjs)->unk30->unk30->unk12 += 0x22;
     return 2;
 }

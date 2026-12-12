@@ -21,7 +21,7 @@ extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void kindGetSegAddr(void *, s32 *, s32, s32);
-extern u8 D_801D8FA0[];
+extern u8 gDemoSprite733Dl[];
 extern u8 D_801DA818[];
 extern u8 demoScriptSpriteMain[];
 
@@ -55,6 +55,6 @@ void demoScriptSpriteInit(demoScriptSpriteInit_Struct0 *arg0, demoScriptSpriteIn
     (*arg1)->unk30->unk4D = 0xFF;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    (*arg1)->unk30->unk30 = (u32)D_801D8FA0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gDemoSprite733Dl | 0x40000000;
     gobjSetMidProc((s32)arg0, (void (*)(void))demoScriptSpriteMain);
 }

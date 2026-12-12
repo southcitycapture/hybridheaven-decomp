@@ -6,7 +6,7 @@ typedef struct baseInitFromSelect_Struct {
     s16 unk96;
     s16 unk98;
 } baseInitFromSelect_Struct;
-extern struct baseInitFromSelect_Struct D_800892B0;
+extern struct baseInitFromSelect_Struct gMainWork;
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -64,7 +64,7 @@ extern void baseCreateStageTasks();
 typedef struct baseInitStage_Struct32 {
     u32 w[8];
 } baseInitStage_Struct32;
-extern baseInitStage_Struct32 D_80176090;
+extern baseInitStage_Struct32 gJoyNullState;
 extern u8 gBattleModeRecord[];
 extern u8 D_801BBBF6[];
 extern u8 D_801BBC18[];
@@ -78,9 +78,9 @@ extern s32 D_801BBDFC;
 extern s32 D_801BBE00;
 extern s32 D_801BBE04;
 extern s32 D_801BBE08;
-extern void *D_801BCD48;
-extern void *D_801BCD4C;
-extern void *D_801BCD50;
+extern void *gHiliteLookAt;
+extern void *gHilite;
+extern void *gHiliteMtx;
 
 #define F(T, o) (*(T *)((u8 *)&gGameWork + (o)))
 typedef struct baseInitStage_StructA {
@@ -112,7 +112,7 @@ typedef struct baseInitStage_StructM {
 } baseInitStage_StructM;
 #define M ((baseInitStage_StructM *)&gGameWork)
 #undef G
-#define G(T, o) (*(T *)((u8 *)&D_800892B0 + (o)))
+#define G(T, o) (*(T *)((u8 *)&gMainWork + (o)))
 
 void baseInitStage(s32 arg0, s32 arg1) {
     s32 i;
@@ -132,11 +132,11 @@ void baseInitStage(s32 arg0, s32 arg1) {
     F(u16, 0x2E) = F(u16, 4);
     F(s32, 0x22C) = 0x46;
     F(f32, 0x100) = 10.0f;
-    D_801BBC4C = D_80176090;
-    D_801BBC8C = D_80176090;
-    D_801BBC6C = D_80176090;
-    D_801BBCAC = D_80176090;
-    if (roomGetEntryKind(&D_800892B0) != 0x18) {
+    D_801BBC4C = gJoyNullState;
+    D_801BBC8C = gJoyNullState;
+    D_801BBC6C = gJoyNullState;
+    D_801BBCAC = gJoyNullState;
+    if (roomGetEntryKind(&gMainWork) != 0x18) {
         F(f32, 0x198) = 0.0f;
         F(f32, 0x19C) = 0.0f;
         F(f32, 0x1A0) = 0.0f;
@@ -185,9 +185,9 @@ void baseInitStage(s32 arg0, s32 arg1) {
     F(s8, 0xF2D) = (s32)((25.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(s8, 0xF2E) = (s32)((-30.0f / func_8002FC20((1694.0f))) * 100.0f);
     F(u8, 0x164) = 0;
-    D_801BCD48 = ((baseInitStage_StructA *)&gGameWork)->r32[G(s16, 0x9C)];
-    D_801BCD4C = ((baseInitStage_StructA *)&gGameWork)->r16[G(s16, 0x9C)];
-    D_801BCD50 = ((baseInitStage_StructA *)&gGameWork)->r64[G(s16, 0x9C)];
+    gHiliteLookAt = ((baseInitStage_StructA *)&gGameWork)->r32[G(s16, 0x9C)];
+    gHilite = ((baseInitStage_StructA *)&gGameWork)->r16[G(s16, 0x9C)];
+    gHiliteMtx = ((baseInitStage_StructA *)&gGameWork)->r64[G(s16, 0x9C)];
     F(u8, 0xF32) = 0;
     F(u8, 0xF33) = 0;
     F(u8, 0xF34) = 0;

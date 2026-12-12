@@ -25,7 +25,7 @@ typedef struct battleListDownAttackTechs_StructOutput {
     battleListDownAttackTechs_StructEntry *entry;
 } battleListDownAttackTechs_StructOutput;
 
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 extern battleListDownAttackTechs_StructOutput D_8038CEC4[];
 
 typedef struct battleListHoldTechs_StructArg {
@@ -92,7 +92,7 @@ void battleListHoldTechs(void *a0) {
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         for (i = 0, n = count, out = D_8038CEC4; i < n; i++) {
             out->entry = entries.items[i];
             if (arg0->value >= entries.items[i]->value && *(f32 *)(gGameWork + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {

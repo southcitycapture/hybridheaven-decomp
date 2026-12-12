@@ -36,7 +36,7 @@ typedef struct obj071Model9Setup_Arg {
 } obj071Model9Setup_Arg;
 
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_80254470[];
+extern u8 gObj071Model9Gfx[];
 extern u8 D_80254520[];
 extern u8 D_80254580[];
 extern void *dobjCreateWrapper(s32, void *);
@@ -59,7 +59,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
         objSetDobjKindModel((s32)arg0, i, 9, 1);
         dobjSetPriority(arg1[i], 0x80000500);
         arg1[i]->unk30->unk24 |= 0x100;
-        arg1[i]->unk30->unk30 = (s32)D_80254470 | 0x40000000;
+        arg1[i]->unk30->unk30 = (s32)gObj071Model9Gfx | 0x40000000;
         arg1[i]->unk30->unk48 = 0;
         arg1[i]->unk30->unk49 = 0xFF;
         arg1[i]->unk30->unk4A = 0;

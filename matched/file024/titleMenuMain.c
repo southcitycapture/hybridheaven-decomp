@@ -19,7 +19,7 @@ extern void titleResolutionMenuInit(s32, s32);
 extern void titleStartLoopDemo(void);
 
 extern u8 D_801BBD54;
-extern u16 D_800892B0[];
+extern u16 gMainWork[];
 extern const u8 D_801CED0C[];
 extern const u8 D_801CECFC[];
 extern const u8 D_801CECEC[];
@@ -37,7 +37,7 @@ s32 arg1;
     s32 var_s0;
 
     if (D_801BBD54 == 0) {
-        if (((D_800892B0[0xE3] & 0xF) == 0xF) && ((D_800892B0[0xF3] & 0xF) == 0xF) && ((D_800892B0[0x103] & 0xF) == 0xF)) {
+        if (((gMainWork[0xE3] & 0xF) == 0xF) && ((gMainWork[0xF3] & 0xF) == 0xF) && ((gMainWork[0x103] & 0xF) == 0xF)) {
             msgPrintf(0xA, 0x14, 0x14, D_801CECEC);
         }
         if (titleStickPressed() & 0x800) {

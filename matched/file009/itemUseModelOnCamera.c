@@ -24,8 +24,8 @@ extern s32 camera_create(u16);
 extern void objSetDobjCameraBits(void *, void **, s32);
 extern s32 gobjClearDobjLights(void *);
 extern void fxLightReset(void);
-extern u8 D_8017B768[];
-extern u8 D_801E0CB8[];
+extern u8 gRoomLightsDl[];
+extern u8 gItemUseLightDL[];
 
 void itemUseModelOnCamera(struct itemUseModelOnCamera_Outer *arg0, void **arg1) {
     struct itemUseModelOnCamera_Inner *sp1C;
@@ -35,6 +35,6 @@ void itemUseModelOnCamera(struct itemUseModelOnCamera_Outer *arg0, void **arg1) 
     objSetDobjCameraBits(arg0, arg1, 0x40);
     gobjClearDobjLights(arg0);
     fxLightReset();
-    ((struct itemUseModelOnCamera_Node *)*arg1)->unk2C->unk34 = D_801E0CB8;
-    ((struct itemUseModelOnCamera_Node *)arg1[sp1C->unkC - 1])->unk2C->unk34 = D_8017B768;
+    ((struct itemUseModelOnCamera_Node *)*arg1)->unk2C->unk34 = gItemUseLightDL;
+    ((struct itemUseModelOnCamera_Node *)arg1[sp1C->unkC - 1])->unk2C->unk34 = gRoomLightsDl;
 }

@@ -29,13 +29,13 @@ typedef struct dobjTextLineDraw_Global { u8 pad[0x9C]; s16 unk9C; } dobjTextLine
 extern dobjTextLineDraw_Masks D_80043570;
 extern dobjTextLineDraw_State D_80043578;
 extern dobjTextLineDraw_Entry D_80043584;
-extern dobjTextLineDraw_Global D_800892B0;
-extern dobjTextLineDraw_Gfx *D_8008D5BC;
+extern dobjTextLineDraw_Global gMainWork;
+extern dobjTextLineDraw_Gfx *gDisplayListHead;
 extern u16 D_80162DF8[];
 extern s16 D_801BBF40;
 extern s32 mainIsHiRes(void);
 
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 #define G1(a, b) { dobjTextLineDraw_Gfx *_g = (dobjTextLineDraw_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define LOADBLOCK(img) { G1(0xFD500000, img); G1(0xF5500000, 0x07040100); G1(0xE6000000, 0); G1(0xF3000000, 0x073FF080); G1(0xE7000000, 0); G1(0xF5402000, 0x00040100); G1(0xF2000000, 0x003FC03C); }
 #define LOADTLUT(img) { G1(0xFD100000, img); G1(0xE8000000, 0); G1(0xF5000100, 0x07000000); G1(0xE6000000, 0); G1(0xF0000000, 0x0703C000); G1(0xE7000000, 0); }
@@ -147,7 +147,7 @@ void dobjTextLineDraw(dobjTextLineDraw_Arg *arg0) {
         }
     }
     base = arg0->unk2C->unk10;
-    clr = (u32 *)(base + (D_800892B0.unk9C & 1) * 0x700);
+    clr = (u32 *)(base + (gMainWork.unk9C & 1) * 0x700);
     src = arg0->unk2C->unkC;
     for (layer = 0; layer < 13; layer++) {
         for (j = 0; j < 32; j++) {
@@ -162,7 +162,7 @@ void dobjTextLineDraw(dobjTextLineDraw_Arg *arg0) {
         clr[layer * 32 + j] = 0;
         j++;
     } while (j < 32);
-    LOADBLOCK(base + (D_800892B0.unk9C & 1) * 0x700);
+    LOADBLOCK(base + (gMainWork.unk9C & 1) * 0x700);
     timer = arg0->unk2C->unk8;
     for (layer = 0; layer != 7; layer++) {
         e = arg0->unk2C->unk18;
@@ -301,7 +301,7 @@ void dobjFontTextInit(u8 *arg0, s32 arg1) {
     arg0[0x22] = 0;
 }
 
-#define D_8008D5BC D_8008D5BC__dobjFontTextDraw
+#define gDisplayListHead gDisplayListHead__dobjFontTextDraw
 #define fontEucToGlyph fontEucToGlyph__dobjFontTextDraw
 u16 fontEucToGlyph(u16 arg0);
 struct dobjBoxInit_Dst2 {
@@ -327,9 +327,9 @@ struct dobjBoxInit_Dst {
 };
 
 typedef struct dobjFontTextDraw_StructGfx { u32 unk0; u32 unk4; } dobjFontTextDraw_StructGfx;
-extern dobjFontTextDraw_StructGfx *D_8008D5BC;
+extern dobjFontTextDraw_StructGfx *gDisplayListHead;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define CMD(a,b) { dobjFontTextDraw_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
+#define CMD(a,b) { dobjFontTextDraw_StructGfx *_g = gDisplayListHead++; _g->unk0 = (a); _g->unk4 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SCIS_TEXTURE_RECTANGLE(pkt,xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
@@ -411,7 +411,7 @@ void dobjFontTextDraw(struct dobjBoxInit_Dst *arg0) {
                         if ((v & 0xC0) == (j << 6)) {
                             texS = ((s8)v & 0xF) * 256;
                             texT = ((s16)v & 0x30) * 16;
-                            SCIS_TEXTURE_RECTANGLE(D_8008D5BC++,x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, texS, texT, 0x1000, 0x400);
+                            SCIS_TEXTURE_RECTANGLE(gDisplayListHead++,x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, texS, texT, 0x1000, 0x400);
                         }
                         x += 8;
                     }
@@ -422,7 +422,7 @@ void dobjFontTextDraw(struct dobjBoxInit_Dst *arg0) {
         }
     }
 }
-#undef D_8008D5BC
+#undef gDisplayListHead
 #undef fontEucToGlyph
 
 #define dobjBoxInit_Dst dobjBoxInit_Dst__dobjBoxInit
@@ -486,7 +486,7 @@ void dobjBoxInit(struct dobjBoxInit_Dst *arg0, struct dobjBoxInit_Src *arg1) {
 #undef dobjBoxInit_Dst
 #undef dobjBoxInit_Dst2
 
-#define D_8008D5BC D_8008D5BC__dobjBoxDraw
+#define gDisplayListHead gDisplayListHead__dobjBoxDraw
 #define mainIsHiRes mainIsHiRes__dobjBoxDraw
 #define dobjBoxInit_Dst dobjBoxInit_Dst__dobjBoxDraw
 #define dobjBoxInit_Dst2 dobjBoxInit_Dst2__dobjBoxDraw
@@ -514,10 +514,10 @@ struct dobjBoxInit_Dst {
 
 
 typedef struct dobjBoxDraw_StructCmd { u32 unk0, unk4; } dobjBoxDraw_StructCmd;
-extern dobjBoxDraw_StructCmd *D_8008D5BC;
+extern dobjBoxDraw_StructCmd *gDisplayListHead;
 extern s32 mainIsHiRes(struct dobjBoxInit_Dst *arg0);
 
-#define BEGIN { dobjBoxDraw_StructCmd *p = D_8008D5BC++;
+#define BEGIN { dobjBoxDraw_StructCmd *p = gDisplayListHead++;
 #define END }
 #define SYNC() BEGIN p->unk4 = 0; p->unk0 = 0xE7000000; END
 #define COLOR(a,b,c,d) BEGIN p->unk0 = 0xFA000000;  p->unk4 = ((arg0->unk2C->a & 0xFF) << 24) | ((arg0->unk2C->b & 0xFF) << 16) | ((arg0->unk2C->c & 0xFF) << 8) | (arg0->unk2C->d & 0xFF); END
@@ -579,7 +579,7 @@ void dobjBoxDraw(struct dobjBoxInit_Dst *arg0) {
         }
     }
 }
-#undef D_8008D5BC
+#undef gDisplayListHead
 #undef mainIsHiRes
 #undef dobjBoxInit_Dst
 #undef dobjBoxInit_Dst2

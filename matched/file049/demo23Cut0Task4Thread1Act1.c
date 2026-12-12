@@ -35,12 +35,12 @@ extern f32 D_801E7728;
 s32 demo23Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     demo23Cut0Task4Thread1Act1_StructD *temp_v0;
 
-    temp_v0 = ((demo23Cut0Task4Thread1Act1_StructA *) D_801DAB14)->unk8->unk8->unk24;
+    temp_v0 = ((demo23Cut0Task4Thread1Act1_StructA *) gDemoTask4Obj)->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = (-8.69999981f);
-        ((demo23Cut0Task4Thread1Act1_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((demo23Cut0Task4Thread1Act1_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = 101.300003f;
-        ((demo23Cut0Task4Thread1Act1_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0xD55;
+        ((demo23Cut0Task4Thread1Act1_StructA *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((demo23Cut0Task4Thread1Act1_StructA *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unkC = 101.300003f;
+        ((demo23Cut0Task4Thread1Act1_StructA *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 = 0xD55;
         demoMotionSet(1, 0x02A80045, 0, 0x100, 10.0f);
         return 2;
     }

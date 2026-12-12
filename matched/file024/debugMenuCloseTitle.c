@@ -13,14 +13,14 @@ typedef struct debugMenuCloseTitle_Struct {
     s16 unk98;
 } debugMenuCloseTitle_Struct;
 
-extern debugMenuCloseTitle_Struct D_800892B0;
+extern debugMenuCloseTitle_Struct gMainWork;
 
 void debugMenuCloseTitle(s32 arg0, s32 arg1) {
     camera_delete(0x80);
-    D_800892B0.unk92 = 0;
-    D_800892B0.unk94 = 0;
-    D_800892B0.unk96 = 0;
-    D_800892B0.unk98 = 0;
+    gMainWork.unk92 = 0;
+    gMainWork.unk94 = 0;
+    gMainWork.unk96 = 0;
+    gMainWork.unk98 = 0;
     titleDestroy();
     gobjSetMidProc(arg0, debugMenuDraw);
 }

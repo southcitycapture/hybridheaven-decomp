@@ -78,7 +78,7 @@ extern f32 func_8002FC20(f32);
 extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 mathCosTbl13(s16), mathSinTbl13(s16);
 extern void dbgPrintf(s32, s32, s32, char *, ...);
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern s32 D_80163C9C;
 extern f32 D_80163C8C;
 extern f32 D_80163C90;
@@ -138,8 +138,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             p = G.unkE0->p2C;
             dx = p->x - D_80163C8C; dz = p->z - D_80163C94;
             func_8002FC20(dx * dx + dz * dz);
-            if (D_801636F4) camBattleStepSwitchStub();
-            if (D_801636F4) camBattleActionSwitchStub();
+            if (gCamDebugModes) camBattleStepSwitchStub();
+            if (gCamDebugModes) camBattleActionSwitchStub();
             dist = sp48;
             G.unkE8->p2C->f3C = D_80163C20 + (((D_801BBB44 + D_801BBB50) * 0.5 - D_80163C20) * 0.25);
             G.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
@@ -151,7 +151,7 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             (void)"";
             if (dist > 20.0) sp44 = (((dist - 20.0) / 20.0) * 0.5 + 1.0) * 55.0;
             else sp44 = 55.0f;
-            if (D_801636F4) {
+            if (gCamDebugModes) {
                 diff = (s16)(sp64 - ANG);
                 if (diff & 0x1000) arg1 = (diff & 0x1fff) - 0x2000; else arg1 = diff & 0x1fff;
                 if (arg1 > 256) sp64 = 256;

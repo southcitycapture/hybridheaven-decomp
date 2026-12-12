@@ -8,12 +8,12 @@ extern void demoMotionBindReset(void);
 extern void demoBlinkReset(void);
 extern void obj041Main(s32 arg0, s32 arg1);
 extern s32 D_801DAABC;
-extern s32 D_801DAB14;
+extern s32 gDemoTask4Obj;
 extern s32 D_801DAB18;
 
 void obj041Init(s32 arg0, s32 arg1) {
     D_801DAABC = 0;
-    D_801DAB14 = 0;
+    gDemoTask4Obj = 0;
     D_801DAB18 = 0;
     demoTaskInit(4);
     demoTask4FilesReset();
@@ -41,7 +41,7 @@ extern u8 gDemoTask4Cmds[];
 extern u8 D_801E0BB0[];
 
 void obj041RunTask4(s32 arg0, s32 arg1) {
-    D_801DAB14 = arg0;
+    gDemoTask4Obj = arg0;
     D_801DAB18 = arg1;
     demoTaskDispatch(gDemoTask4Cmds, 4, D_801E0BB0);
 }
@@ -66,7 +66,7 @@ s32 demoTask4FilesAdd(void) {
     return (D_801DAAC4 = D_801DAAC4 + 1) < 0xA;
 }
 
-extern u8 D_801E0A48[];
+extern u8 gDemoTask4KindFiles[];
 extern u8 D_801E0B38[];
 
 extern void func_800279F0(void *, s32);
@@ -94,7 +94,7 @@ s32 demoTask4Cleanup(void) {
     if (D_801DAAC0 != 0) {
         i = 0;
         if (D_801DAAC0 > 0) {
-            entry = D_801E0A48;
+            entry = gDemoTask4KindFiles;
             do {
                 demoFreeKindFiles(entry);
                 i++;
@@ -458,7 +458,7 @@ extern void demoKindFileSlotsInit(s32, void *);
 void demoTask4FilesReset(void) {
     D_801DAAC0 = 0;
     D_801DAAC4 = 0;
-    demoKindFilesSlotsInit(0xA, D_801E0A48);
+    demoKindFilesSlotsInit(0xA, gDemoTask4KindFiles);
     demoKindFileSlotsInit(0xA, D_801E0B38);
 }
 
@@ -535,7 +535,7 @@ void obj041Cmd5Nop(s32 arg0, s32 arg1) {
 
 
 void obj041Cmd6Restart(s32 arg0, s32 arg1) {
-    s32 temp = D_801DAB14;
+    s32 temp = gDemoTask4Obj;
 
     gobjSetMidProc(temp, (void *) obj041Main);
 }

@@ -5,7 +5,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BA8;
 extern void gobjSetMidProc(void *, s32);
 extern s32 motionPlay(s32, void *);
@@ -39,7 +39,7 @@ typedef struct playerMoveAim_StructObj {
  u8 pad[0x2C]; s32 unk2C, unk30; u8 pad2[0x40-0x34]; f32 unk40, unk44, unk48;
  u8 pad3[0x5C-0x4C]; playerMoveAim_StructData *unk5C;
 } playerMoveAim_StructObj;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern u8 D_8021AFC9;
 extern playerResumeEnd_Table D_80216C14;
 extern playerResumeEnd_Table D_80216C20;
@@ -79,13 +79,13 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         return;
     }
     if (G.unkEF0 & 0x2000) {
-        D_80216BF8--;
-        if (D_80216BF8 <= 0) {
+        gPlayerRecoverTimer--;
+        if (gPlayerRecoverTimer <= 0) {
             G.unkEF0 &= 0xDFFF;
-            D_80216BF8=0;
+            gPlayerRecoverTimer=0;
         }
     } else {
-        D_80216BF8=0;
+        gPlayerRecoverTimer=0;
     }
     p=G.unkE0->unk2C;
     if (!func_801C5A1C(p->x,p->y,p->z,p->x,p->y-5.0,p->z) && !(arg0->unk30 & 4)) {
@@ -119,7 +119,7 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
         }
         if (motionPlay(arg1,data)) {
             if (anim->flags & 2) {
-                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&D_80216B90);
+                humanoidSetBodyMotion(arg1, *(playerMoveJog_Sub *)&gPlayerIdleMotionReq);
                 motionPlay(arg1,data);
                 motionPlay(arg1,data);
                 gobjSetMidProc(arg0,playerMoveMain);

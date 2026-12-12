@@ -23,10 +23,10 @@ struct dobjBoxInit_Dst {
 };
 
 typedef struct dobjFontTextDraw_StructGfx { u32 unk0; u32 unk4; } dobjFontTextDraw_StructGfx;
-extern dobjFontTextDraw_StructGfx *D_8008D5BC;
+extern dobjFontTextDraw_StructGfx *gDisplayListHead;
 extern s32 mainIsHiRes(void);
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define CMD(a,b) { dobjFontTextDraw_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
+#define CMD(a,b) { dobjFontTextDraw_StructGfx *_g = gDisplayListHead++; _g->unk0 = (a); _g->unk4 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SCIS_TEXTURE_RECTANGLE(pkt,xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
@@ -108,7 +108,7 @@ void dobjFontTextDraw(struct dobjBoxInit_Dst *arg0) {
                         if ((v & 0xC0) == (j << 6)) {
                             texS = ((s8)v & 0xF) * 256;
                             texT = ((s16)v & 0x30) * 16;
-                            SCIS_TEXTURE_RECTANGLE(D_8008D5BC++,x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, texS, texT, 0x1000, 0x400);
+                            SCIS_TEXTURE_RECTANGLE(gDisplayListHead++,x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, texS, texT, 0x1000, 0x400);
                         }
                         x += 8;
                     }

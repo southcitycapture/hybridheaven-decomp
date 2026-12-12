@@ -12,8 +12,8 @@ typedef struct demo02Actor2F148CollapseStart_StructObject {
     demo02Actor2F148CollapseStart_StructState *state;
 } demo02Actor2F148CollapseStart_StructObject;
 extern struct demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
-extern u8 D_801D9360[];
-extern u8 D_801D93B8[];
+extern u8 gDemoNoiseNode15Dl[];
+extern u8 gDemoNoiseNodeDl[];
 extern s32 D_801DB388;
 extern s32 D_801DB390;
 extern s32 D_801E14A0;
@@ -94,9 +94,9 @@ s32 demo02Actor2F148CollapseStep(void) {
                 t = (f32)frameCounter / 120.0f;
                 color = 255.0f * t;
                 if ((OBJS[i]->state->flags & 0xFF) == 0x15) {
-                    OBJS[i]->state->address = (s32)D_801D9360 | 0x40000000;
+                    OBJS[i]->state->address = (s32)gDemoNoiseNode15Dl | 0x40000000;
                 } else {
-                    OBJS[i]->state->address = (s32)D_801D93B8 | 0x40000000;
+                    OBJS[i]->state->address = (s32)gDemoNoiseNodeDl | 0x40000000;
                 }
                 OBJS[i]->state->r = color;
                 OBJS[i]->state->g = color;

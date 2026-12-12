@@ -44,7 +44,7 @@ typedef struct obj078ChildAInit_Args {
     obj078ChildAInit_Node *unk8;
 } obj078ChildAInit_Args;
 
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern u8 D_80259920[];
 extern u8 D_80259978[];
 extern f32 D_8025DBF8;
@@ -68,7 +68,7 @@ void obj078ChildAInit(obj078ChildAInit_Struct *arg0, obj078ChildAInit_Args *arg1
     kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
     k = 0.0399999991f;
     arg1->unk0->unk30->unk24 |= 0x60300;
-    arg1->unk0->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
     arg1->unk0->unk30->unk18 = k;
     arg1->unk0->unk30->unk1C = k;
     arg1->unk0->unk30->unk20 = k;

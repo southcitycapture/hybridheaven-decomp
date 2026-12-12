@@ -36,29 +36,29 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void demoSoundPlay(s32);
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern u8 D_8038D88C[];
-extern u8 D_801D9040[];
-extern struct demo12Cut0Task3Thread2Act7_Struct0 *D_8038D8D0;
+extern u8 gDemoLitAddPrimDl[];
+extern struct demo12Cut0Task3Thread2Act7_Struct0 *gDemoMeshDobjs;
 
-#define P ((demo12Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)
+#define P ((demo12Cut0Task3Thread0Act1_Struct0 *)gDemoMeshDobjs)
 
 s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
     for (i = 0; i < 12; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x267, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x267, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x267, 0);
     for (i = 0; i < 12; i++) {
-        objSetDobjKindModel(D_8038D8CC, i + 4, 0x445, 0);
+        objSetDobjKindModel(gDemoMeshObj, i + 4, 0x445, 0);
     }
     P->unk0[0]->unk30->unk4 = -49.0f;
     P->unk0[0]->unk30->unk8 = 0.0f;
@@ -71,7 +71,7 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     P->unk0[1]->unk30->unk8 = 0.0f;
     P->unk0[1]->unk30->unkC = 49.0f;
     P->unk0[1]->unk30->unk12 = 0x1000;
-    P->unk0[1]->unk30->unk30 = (s32)D_801D9040 | 0x40000000;
+    P->unk0[1]->unk30->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     P->unk0[1]->unk30->unk24 = 0x100;
     P->unk0[1]->unk30->unk48 = 0;
     P->unk0[1]->unk30->unk49 = 0;
@@ -89,7 +89,7 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     P->unk0[3]->unk30->unk8 = 97.0f;
     P->unk0[3]->unk30->unkC = -49.0f;
     P->unk0[3]->unk30->unk12 = 0x800;
-    P->unk0[3]->unk30->unk30 = (s32)D_801D9040 | 0x40000000;
+    P->unk0[3]->unk30->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     P->unk0[3]->unk30->unk24 = 0x100;
     P->unk0[3]->unk30->unk48 = 0;
     P->unk0[3]->unk30->unk49 = 0;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern void D_8038BD88(f32, f32, f32);
 extern s32 demoTimeElapsed(u64);
 extern void demoCamSetEye(f32, f32, f32);
@@ -16,8 +16,8 @@ extern f32 D_801E78E4__load_demo25Cut0Task0Thread0Act22CameraWait;
 extern f32 D_801E78E8__load_demo25Cut0Task0Thread0Act22CameraWait;
 
 #define P(p, o) (*(u8 **)((p) + (o)))
-#define A (P(P(P(D_801DAB14, 8), 8), 0x24))
-#define B (P(P(P(P(P(D_801DAB14, 8), 8), 8), 8), 0x24))
+#define A (P(P(P(gDemoTask4Obj, 8), 8), 0x24))
+#define B (P(P(P(P(P(gDemoTask4Obj, 8), 8), 8), 8), 0x24))
 
 s32 demo25Cut0Task0Thread0Act22CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x029F6300) != 0) {

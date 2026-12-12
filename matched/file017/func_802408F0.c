@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_80006214(void *);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
@@ -87,7 +87,7 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

@@ -13,7 +13,7 @@ struct obj022EncounterStart_StructArg {
     u8 pad1[0xAF - 0x60];
     u8 unkAF;
 };
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 #include "common.h"
 
 struct obj022CheckContact_Node {

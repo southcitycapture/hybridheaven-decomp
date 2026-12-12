@@ -7,7 +7,7 @@ extern void joyResetRepeat(s32 arg0);
 extern u8 gSiMesgQueue[];
 extern u8 gJoyMesgBuf[];
 extern OSContStatus gJoyContStatus[];
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 
 void joyInitControllers(void) {
     u8 sp40[0x18];
@@ -21,7 +21,7 @@ void joyInitControllers(void) {
     osContInit(sp40, &sp37, gJoyContStatus);
     osCreateMesgQueue(gSiMesgQueue, gJoyMesgBuf, 1);
     osSetEventMesg(5, gSiMesgQueue, 0);
-    p = D_800892B0;
+    p = gMainWork;
     for (i = 0; i != 4; i++) {
         joyResetRepeat(i & 0xFF);
         if ((sp37 & (1 << i)) && !(gJoyContStatus[i].errno & 8)) {
@@ -106,7 +106,7 @@ void joyReadControllers(void) {
 #undef joyUpdateRepeat
 #undef demoJoyReadPad
 
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 
 typedef struct joySetRepeat_Struct {
     u8 pad[0x1D2];
@@ -121,7 +121,7 @@ typedef struct joySetRepeat_Struct {
 void joySetRepeat(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     joySetRepeat_Struct *temp_v0;
 
-    temp_v0 = (joySetRepeat_Struct *)(D_800692B0 + ((arg3 << 5) + 0x20000));
+    temp_v0 = (joySetRepeat_Struct *)(gGfxFrameBufs + ((arg3 << 5) + 0x20000));
     temp_v0->unk1D8 = 0;
     temp_v0->unk1D4 = arg0;
     temp_v0->unk1DC = arg1;
@@ -140,7 +140,7 @@ void joyResetRepeat(s32 arg0) {
 
     temp_p = &arg0;
     *temp_p &= 0xFF;
-    temp_v0 = (arg0 << 5) + 0x20000 + D_800692B0;
+    temp_v0 = (arg0 << 5) + 0x20000 + gGfxFrameBufs;
     *(s32 *)(temp_v0 + 0x1D8) = 0;
     *(s32 *)(temp_v0 + 0x1D4) = 0;
     *(s16 *)(temp_v0 + 0x1DC) = 0xA;

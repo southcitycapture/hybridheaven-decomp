@@ -2,7 +2,7 @@
 
 extern void gfxSetHiResVariant(s32);
 extern s32 gfxIsHiRes(void);
-extern s16 D_80037750;
+extern s16 gResolutionChangeReq;
 extern const u8 D_801CF088[];
 extern const u8 D_801CF08C[];
 extern const u8 D_801CF09C[];
@@ -70,7 +70,7 @@ void titleResolutionMenuMain(s32 arg0, s32 arg1) {
             } else {
                 gfxSetHiResVariant(0);
             }
-            D_80037750 = D_801CFD0E + 1;
+            gResolutionChangeReq = D_801CFD0E + 1;
             gobjSetMidProc(arg0, titleResolutionIdle);
             break;
         }

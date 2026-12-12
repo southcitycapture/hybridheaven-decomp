@@ -102,8 +102,8 @@ extern s32 dobjFlagsToDisplayList(obj151Init_Obj *);
 extern void gobjSetPausable();
 extern void objSetDobjOwnKindModel(s32, s32, u8);
 extern obj151Init_Copy gSdataModelDobjDesc;
-extern u8 D_8017AE98[];
-extern u8 D_8017B608[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gRenderSilhouetteFogXluDl[];
 extern obj151Init_Entry D_80250428[];
 extern u8 D_802528C3;
 extern u8 D_802528C4;
@@ -131,7 +131,7 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
         switch (e->unk0) {
         case 3:
             p->unk4 = 0x80000400;
-            addr = (s32) D_8017B608 | 0x40000000;
+            addr = (s32) gRenderSilhouetteFogXluDl | 0x40000000;
             dobjCreate(arg0, p);
             gobjCollectDobjs(arg0);
             arg1[i]->unk30->unkC = 0.0f;
@@ -153,7 +153,7 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
             continue;
         case 7:
             p->unk4 = 0x80000C00;
-            addr = (s32) D_8017AE98;
+            addr = (s32) gModelSetupDlTexEdge;
             dobjCreate(arg0, p);
             gobjCollectDobjs(arg0);
             arg1[i]->unk30->unkC = 0.0f;

@@ -19,12 +19,12 @@ void bootLogoViewIdle(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-extern u8 D_8038DBB0;
-extern s32 D_8038DBB8;
+extern u8 gBootLogoDone;
+extern s32 gBootLogoFirstStep;
 extern u8 D_8038DBC0;
-extern s32 D_8038DBC8;
-extern s32 D_8038DBCC;
-extern u8 D_8038DBD4;
+extern s32 gBootLogoInputDelay;
+extern s32 gBootLogoSecondStep;
+extern u8 gBootLogoSecondAlpha;
 extern void *D_8038DDC4;
 
 typedef struct bootLogoInit_StructB {
@@ -46,7 +46,7 @@ extern void osViSetSpecialFeatures(s32, void *);
 extern u8 gNdataModelDobjDesc[];
 void bootLogoMain(s32 arg0, s32 arg1);
 void *bootLogoBuildDisplayList(void *arg0, void *arg1);
-extern s32 D_8038DBB4;
+extern s32 gBootLogoFirstTimer;
 extern s32 D_8038DBC4;
 
 void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
@@ -58,14 +58,14 @@ void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
     (*arg1)->f28 = 2;
     osViSetSpecialFeatures(6, arg1);
     sndPlay2(1);
-    D_8038DBB0 = 0;
-    D_8038DBB4 = 0;
-    D_8038DBB8 = 0;
+    gBootLogoDone = 0;
+    gBootLogoFirstTimer = 0;
+    gBootLogoFirstStep = 0;
     D_8038DBC0 = 0;
     D_8038DBC4 = 0;
-    D_8038DBC8 = 0x14;
-    D_8038DBCC = 0;
-    D_8038DBD4 = 0;
+    gBootLogoInputDelay = 0x14;
+    gBootLogoSecondStep = 0;
+    gBootLogoSecondAlpha = 0;
     bootLogoBuildDisplayList(0, D_8038DDC4);
     gobjSetMidProc((void *)arg0, bootLogoMain);
 }
@@ -82,138 +82,138 @@ void bootLogoMain(s32 arg0, s32 arg1) {
     u16 buttons;
 
     buttons = 0;
-    if (D_8038DBC8 == 0) {
+    if (gBootLogoInputDelay == 0) {
         buttons = *(u16 *)(D_80089474 + 4);
     } else {
-        D_8038DBC8 -= 1;
+        gBootLogoInputDelay -= 1;
     }
     if (buttons & 0x1000) {
-        if (D_8038DBB8 < 3) {
-            D_8038DBB8 = 3;
-            D_8038DBCC = 2;
-        } else if (D_8038DBCC == 1) {
-            D_8038DBCC = 2;
-        } else if (D_8038DBCC == 2) {
-            D_8038DBCC = 3;
+        if (gBootLogoFirstStep < 3) {
+            gBootLogoFirstStep = 3;
+            gBootLogoSecondStep = 2;
+        } else if (gBootLogoSecondStep == 1) {
+            gBootLogoSecondStep = 2;
+        } else if (gBootLogoSecondStep == 2) {
+            gBootLogoSecondStep = 3;
         }
     }
     bootLogoStepFirst();
     bootLogoStepSecond();
     bootLogoBuildDisplayList(NULL, D_8038DDC4);
-    if (D_8038DBB0 != 0) {
+    if (gBootLogoDone != 0) {
         gameSetFrameInterval(2);
         gobjReplace(arg0, D_80164E30);
     }
 }
 
-#define D_8038DBBC D_8038DBBC__bootLogoStepFirst
+#define gBootLogoFirstVisible gBootLogoFirstVisible__bootLogoStepFirst
 #define D_8038DBD8 D_8038DBD8__bootLogoStepFirst
-extern s32 D_8038DBBC;
+extern s32 gBootLogoFirstVisible;
 extern s32 D_8038DBD8;
 
 
-#undef D_8038DBBC
+#undef gBootLogoFirstVisible
 #undef D_8038DBD8
-#define D_8038DBBC D_8038DBBC__bootLogoStepFirst_2ece3390
+#define gBootLogoFirstVisible gBootLogoFirstVisible__bootLogoStepFirst_2ece3390
 #define D_8038DBD8 D_8038DBD8__bootLogoStepFirst_2ece3390
-extern s32 D_8038DBBC;
+extern s32 gBootLogoFirstVisible;
 extern s32 D_8038DBD8;
 
 
 void bootLogoStepFirst(void) {
 
-    switch (D_8038DBB8) {
+    switch (gBootLogoFirstStep) {
     case 0:
-        D_8038DBBC = 1;
+        gBootLogoFirstVisible = 1;
         D_8038DBC0 += 0xC;
         if (D_8038DBC0 >= 0xF1) {
             D_8038DBC0 = 0xFF;
-            D_8038DBB8++;
+            gBootLogoFirstStep++;
         }
-        D_8038DBB4 = 0;
+        gBootLogoFirstTimer = 0;
         break;
     case 1:
-        D_8038DBBC = 1;
-        D_8038DBB4 += 1;
+        gBootLogoFirstVisible = 1;
+        gBootLogoFirstTimer += 1;
         D_8038DBC0 = 0xFF;
         D_8038DBD8 = 1;
-        if (D_8038DBB4 >= 0xA9) {
-            D_8038DBB8++;
-            D_8038DBB4 = 0;
+        if (gBootLogoFirstTimer >= 0xA9) {
+            gBootLogoFirstStep++;
+            gBootLogoFirstTimer = 0;
         }
         break;
     case 2:
-        D_8038DBBC = 1;
-        D_8038DBB4 += 1;
+        gBootLogoFirstVisible = 1;
+        gBootLogoFirstTimer += 1;
         D_8038DBC0 -= 9;
         if (D_8038DBC0 < 0xA) {
             D_8038DBC0 = 0;
-            D_8038DBB8++;
-            D_8038DBCC = 1;
+            gBootLogoFirstStep++;
+            gBootLogoSecondStep = 1;
         }
         break;
     case 3:
-        D_8038DBBC = 0;
+        gBootLogoFirstVisible = 0;
         break;
     default:
-        D_8038DBBC = 0;
+        gBootLogoFirstVisible = 0;
         break;
     }
 }
-#undef D_8038DBBC
+#undef gBootLogoFirstVisible
 #undef D_8038DBD8
-#define D_8038DBBC D_8038DBBC__bootLogoStepFirst
+#define gBootLogoFirstVisible gBootLogoFirstVisible__bootLogoStepFirst
 #define D_8038DBD8 D_8038DBD8__bootLogoStepFirst
-#undef D_8038DBBC
+#undef gBootLogoFirstVisible
 #undef D_8038DBD8
 
-#define D_8038DBD0 D_8038DBD0__bootLogoStepSecond
+#define gBootLogoSecondVisible gBootLogoSecondVisible__bootLogoStepSecond
 #define D_8038DBD8 D_8038DBD8__bootLogoStepSecond
-extern s32 D_8038DBD0;
+extern s32 gBootLogoSecondVisible;
 extern s32 D_8038DBD8;
 
 
 void bootLogoStepSecond(void) {
-    switch (D_8038DBCC) {
+    switch (gBootLogoSecondStep) {
     case 0:
-        D_8038DBD0 = 0;
+        gBootLogoSecondVisible = 0;
         return;
     case 1:
-        D_8038DBD0 = 1;
-        D_8038DBD4 += 3;
-        if (D_8038DBD4 >= 0xF1) {
-            D_8038DBD4 = 0xFF;
-            D_8038DBCC += 1;
+        gBootLogoSecondVisible = 1;
+        gBootLogoSecondAlpha += 3;
+        if (gBootLogoSecondAlpha >= 0xF1) {
+            gBootLogoSecondAlpha = 0xFF;
+            gBootLogoSecondStep += 1;
         }
         D_8038DBC4 = 0;
         return;
     case 2:
-        D_8038DBD0 = 1;
-        D_8038DBD4 = 0xFF;
+        gBootLogoSecondVisible = 1;
+        gBootLogoSecondAlpha = 0xFF;
         D_8038DBC4 += 1;
         D_8038DBD8 = 0;
         if (D_8038DBC4 >= 0x61) {
-            D_8038DBCC += 1;
+            gBootLogoSecondStep += 1;
             return;
         }
     default:
         return;
     case 3:
-        D_8038DBD0 = 1;
-        D_8038DBD4 -= 0xC;
-        if (D_8038DBD4 < 0xA) {
-            D_8038DBD4 = 0;
-            D_8038DBCC += 1;
+        gBootLogoSecondVisible = 1;
+        gBootLogoSecondAlpha -= 0xC;
+        if (gBootLogoSecondAlpha < 0xA) {
+            gBootLogoSecondAlpha = 0;
+            gBootLogoSecondStep += 1;
         }
         D_8038DBC4 = 0;
         return;
     case 4:
-        D_8038DBB0 = 1;
+        gBootLogoDone = 1;
         sndPlay2(1);
         break;
     }
 }
-#undef D_8038DBD0
+#undef gBootLogoSecondVisible
 #undef D_8038DBD8
 
 
@@ -231,9 +231,9 @@ extern u8 D_8038D2BC[];
 extern u8 D_8038D73C[];
 extern u8 D_8038DAFC[];
 extern u8 D_8038DB44[];
-extern u8 D_8038DBA4[];
-extern s32 D_8038DBBC;
-extern s32 D_8038DBD0;
+extern u8 gBootLogoImage3Tex[];
+extern s32 gBootLogoFirstVisible;
+extern s32 gBootLogoSecondVisible;
 extern s32 D_8038DBD8;
 extern void *D_8038DDC0;
 
@@ -252,15 +252,15 @@ void *bootLogoBuildDisplayList(void *arg0, void *arg1)
   D_8038DDC0 = arg1;
   if (D_8038DBD8 == 1)
   {
-    bootLogoDrawImage(D_8038DBA4, D_8038BD30, D_8038D73C, 0xFF);
+    bootLogoDrawImage(gBootLogoImage3Tex, D_8038BD30, D_8038D73C, 0xFF);
   }
-  if (D_8038DBBC == 1)
+  if (gBootLogoFirstVisible == 1)
   {
     bootLogoDrawImage(D_8038DAFC, D_80385070, D_8038BF30, D_8038DBC0);
   }
-  if (D_8038DBD0 == 1)
+  if (gBootLogoSecondVisible == 1)
   {
-    bootLogoDrawImage(D_8038DB44, D_80387D30, D_8038D2BC, D_8038DBD4);
+    bootLogoDrawImage(D_8038DB44, D_80387D30, D_8038D2BC, gBootLogoSecondAlpha);
   }
   {
     bootLogoBuildDisplayList_Struct *g = D_8038DDC0++;
@@ -272,7 +272,7 @@ void *bootLogoBuildDisplayList(void *arg0, void *arg1)
 #undef D_8038DDC0
 #undef bootLogoBuildDisplayList_Struct
 
-#define D_8038DBE0 D_8038DBE0__bootLogoDrawImage
+#define gBootLogoImageDl gBootLogoImageDl__bootLogoDrawImage
 #define mainIsHiRes mainIsHiRes__bootLogoDrawImage
 
 
@@ -304,7 +304,7 @@ typedef struct bootLogoDrawImage_StructSpr {
     u16 t;
 } bootLogoDrawImage_StructSpr;
 extern s32 mainIsHiRes();
-extern u8 D_8038DBE0[];
+extern u8 gBootLogoImageDl[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define GP (*(bootLogoDrawImage_Gfx **)&D_8038DDC0)
@@ -428,7 +428,7 @@ void bootLogoDrawImage(void *arg0, void *arg1, void *arg2, u8 alpha) {
     } else {
         scale = 0x400;
     }
-    gDma0p(GP++, 0xDE, D_8038DBE0, 0);
+    gDma0p(GP++, 0xDE, gBootLogoImageDl, 0);
     gDPSetPrimColor(GP++, 0, 0, 255, 255, 255, alpha);
     gSetImage(GP++, 0xFD, 0, 2, 1, arg1);
     gDPNoParam(GP++, 0xE8);
@@ -482,6 +482,6 @@ void bootLogoDrawImage(void *arg0, void *arg1, void *arg2, u8 alpha) {
 #undef DPRINT
 #undef tex
 #undef spr
-#undef D_8038DBE0
+#undef gBootLogoImageDl
 #undef mainIsHiRes
 

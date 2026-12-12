@@ -22,7 +22,7 @@ s32 battleLevelCapByDifficulty(void) {
 #define D_801BC432 D_801BC432__battleAwardWinStatExp
 #define D_801BC434 D_801BC434__battleAwardWinStatExp
 #define D_801BC70C D_801BC70C__battleAwardWinStatExp
-#define D_80388410 D_80388410__battleAwardWinStatExp
+#define gBattleStatExpTables gBattleStatExpTables__battleAwardWinStatExp
 #define battleLevelCapByDifficulty battleLevelCapByDifficulty__battleAwardWinStatExp
 #define battleRaisePlayerLevel_Struct battleRaisePlayerLevel_Struct__battleAwardWinStatExp
 struct battleRaisePlayerLevel_Struct {
@@ -41,7 +41,7 @@ struct battleRaisePlayerLevel_Struct {
 extern struct battleRaisePlayerLevel_Struct gPlayerParams;
 extern u8 gGameWork[];
 extern u8 D_801BC3D8[];
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 s32 battleLevelCapByDifficulty(void);
 
 
@@ -128,7 +128,7 @@ struct battleAwardWinStatExp_Tables {
 #define P (*(struct battleAwardWinStatExp_Player *)&gPlayerParams)
 #define G (*(struct battleAwardWinStatExp_Global *)gGameWork)
 #define B (*(struct battleAwardWinStatExp_Battle *)D_801BC3D8)
-#define T (*(struct battleAwardWinStatExp_Tables *)D_80388410)
+#define T (*(struct battleAwardWinStatExp_Tables *)gBattleStatExpTables)
 
 u8 battleAwardWinStatExp(void) {
     u8 result;
@@ -295,14 +295,14 @@ u8 battleAwardWinStatExp(void) {
 #undef D_801BC432
 #undef D_801BC434
 #undef D_801BC70C
-#undef D_80388410
+#undef gBattleStatExpTables
 #undef battleLevelCapByDifficulty
 #undef battleRaisePlayerLevel_Struct
 
 #define gGameWork gGameWork__battleGainAttackPartExp
 #define D_801BC03C D_801BC03C__battleGainAttackPartExp
 #define D_801BC3D8 D_801BC3D8__battleGainAttackPartExp
-#define D_80240730 D_80240730__battleGainAttackPartExp
+#define gBattleGrowthLog gBattleGrowthLog__battleGainAttackPartExp
 #define D_80388D56 D_80388D56__battleGainAttackPartExp
 #define D_80388E1C D_80388E1C__battleGainAttackPartExp
 #define D_80388EE2 D_80388EE2__battleGainAttackPartExp
@@ -316,7 +316,7 @@ extern u8 D_801BC3D8[];
 
 u16 battleLevelCapByDifficulty();
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u16 D_80388D56[];
 extern u16 D_80388E1C[];
 extern u16 D_80388EE2[];
@@ -359,7 +359,7 @@ struct battleGainAttackPartExp_StructStats {
     u8 total;
 };
 
-#define STATS ((struct battleGainAttackPartExp_StructStats *)D_80240730)
+#define STATS ((struct battleGainAttackPartExp_StructStats *)gBattleGrowthLog)
 #define BYTE(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define WORD(p, o) (*(u32 *)((u8 *)(p) + (o)))
@@ -367,7 +367,7 @@ struct battleGainAttackPartExp_StructStats {
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef D_80388D56
 #undef D_80388E1C
 #undef D_80388EE2
@@ -380,7 +380,7 @@ struct battleGainAttackPartExp_StructStats {
 #define gGameWork gGameWork__battleGainAttackPartExp_83c0ae83
 #define D_801BC03C D_801BC03C__battleGainAttackPartExp_83c0ae83
 #define D_801BC3D8 D_801BC3D8__battleGainAttackPartExp_83c0ae83
-#define D_80240730 D_80240730__battleGainAttackPartExp_83c0ae83
+#define gBattleGrowthLog gBattleGrowthLog__battleGainAttackPartExp_83c0ae83
 #define D_80388D56 D_80388D56__battleGainAttackPartExp_83c0ae83
 #define D_80388E1C D_80388E1C__battleGainAttackPartExp_83c0ae83
 #define D_80388EE2 D_80388EE2__battleGainAttackPartExp_83c0ae83
@@ -399,7 +399,7 @@ extern u8 D_801BC3D8[];
 
 u16 battleLevelCapByDifficulty();
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u16 D_80388D56[];
 extern u16 D_80388E1C[];
 extern u16 D_80388EE2[];
@@ -442,7 +442,7 @@ struct battleGainAttackPartExp_StructStats {
     u8 total;
 };
 
-#define STATS ((struct battleGainAttackPartExp_StructStats *)D_80240730)
+#define STATS ((struct battleGainAttackPartExp_StructStats *)gBattleGrowthLog)
 #define BYTE(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
 u8 battleGainAttackPartExp(struct battleGainAttackPartExp_StructActor *arg0)
@@ -561,7 +561,7 @@ check5:
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef D_80388D56
 #undef D_80388E1C
 #undef D_80388EE2
@@ -577,7 +577,7 @@ check5:
 #define gGameWork gGameWork__battleGainAttackPartExp
 #define D_801BC03C D_801BC03C__battleGainAttackPartExp
 #define D_801BC3D8 D_801BC3D8__battleGainAttackPartExp
-#define D_80240730 D_80240730__battleGainAttackPartExp
+#define gBattleGrowthLog gBattleGrowthLog__battleGainAttackPartExp
 #define D_80388D56 D_80388D56__battleGainAttackPartExp
 #define D_80388E1C D_80388E1C__battleGainAttackPartExp
 #define D_80388EE2 D_80388EE2__battleGainAttackPartExp
@@ -585,7 +585,7 @@ check5:
 #define D_8038906E D_8038906E__battleGainAttackPartExp
 #define D_80389134 D_80389134__battleGainAttackPartExp
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
-#define STATS ((struct battleGainAttackPartExp_StructStats *)D_80240730)
+#define STATS ((struct battleGainAttackPartExp_StructStats *)gBattleGrowthLog)
 #define battleLevelCapByDifficulty battleLevelCapByDifficulty__battleGainAttackPartExp
 #undef STATS
 #undef BYTE
@@ -594,7 +594,7 @@ check5:
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef D_80388D56
 #undef D_80388E1C
 #undef D_80388EE2
@@ -606,7 +606,7 @@ check5:
 #define gGameWork gGameWork__battleGainDefensePartExp
 #define D_801BC03C D_801BC03C__battleGainDefensePartExp
 #define D_801BC3D8 D_801BC3D8__battleGainDefensePartExp
-#define D_80240730 D_80240730__battleGainDefensePartExp
+#define gBattleGrowthLog gBattleGrowthLog__battleGainDefensePartExp
 #define D_803891FA D_803891FA__battleGainDefensePartExp
 #define D_803892C0 D_803892C0__battleGainDefensePartExp
 #define D_80389386 D_80389386__battleGainDefensePartExp
@@ -645,7 +645,7 @@ struct battleGainDefensePartExp_Struct {
     u8 unk2E0[1];
 };
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u16 D_803891FA[];
 extern u16 D_803892C0[];
 extern u16 D_80389386[];
@@ -766,40 +766,40 @@ u8 battleGainDefensePartExp(void) {
         {
             result = 1;
             levels[0]++;
-            D_80240730[0x1A]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1A]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip0:; }
     if (points[1]>= D_803892C0[levels[1]] && levels[1] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 2;
             levels[1]++;
-            D_80240730[0x1B]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1B]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip1:; }
     if (points[2]>= D_80389386[levels[2]] && levels[2] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 4;
             levels[2]++;
-            D_80240730[0x1C]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1C]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip2:; }
     if (points[3]>= D_8038944C[levels[3]] && levels[3] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 8;
             levels[3]++;
-            D_80240730[0x1D]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1D]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip3:; }
     if (points[4]>= D_80389512[levels[4]] && levels[4] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 0x10;
             levels[4]++;
-            D_80240730[0x1E]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1E]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip4:; }
     if (points[5]>= D_803895D8[levels[5]]) {
@@ -807,8 +807,8 @@ u8 battleGainDefensePartExp(void) {
         if (levels[5] < limit) {
             result |= 0x20;
             levels[5]++;
-            D_80240730[0x1F]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1F]++;
+            gBattleGrowthLog[0x22]++;
         }
     }
     return result;
@@ -816,7 +816,7 @@ u8 battleGainDefensePartExp(void) {
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef D_803891FA
 #undef D_803892C0
 #undef D_80389386
@@ -852,12 +852,12 @@ void battleRaisePlayerLevel(void) {
 
 #define gGameWork gGameWork__battleLearnOpponentTechnique
 #define D_801BC03C D_801BC03C__battleLearnOpponentTechnique
-#define D_80240730 D_80240730__battleLearnOpponentTechnique
+#define gBattleGrowthLog gBattleGrowthLog__battleLearnOpponentTechnique
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 
 typedef struct battleLearnOpponentTechnique_StructEnt {
     u8 unk0;
@@ -939,9 +939,9 @@ s32 battleLearnOpponentTechnique(void) {
                     a0 = 2;
                     ENT(p->unkA)->unk0 = a0;
                     tab[p->unkA ^ 1].unk0 = a0;
-                    D_80240730[D_80240730[0x20]] = p->unkA;
-                    D_80240730[D_80240730[0x20] + 1] = p->unkA ^ 1;
-                    D_80240730[0x20] = D_80240730[0x20] + 2;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20]] = p->unkA;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20] + 1] = p->unkA ^ 1;
+                    gBattleGrowthLog[0x20] = gBattleGrowthLog[0x20] + 2;
                     lv = p->unkA;
                     if ((s32)lv < 0xE) {
                         g->unk7D1 = g->unk7D1 + 2;
@@ -956,8 +956,8 @@ s32 battleLearnOpponentTechnique(void) {
                 if ((s32)lv < 0x52) {
                     a0 = 2;
                     ENT(p->unkA)->unk0 = a0;
-                    D_80240730[D_80240730[0x20]] = p->unkA;
-                    D_80240730[0x20]++;
+                    gBattleGrowthLog[gBattleGrowthLog[0x20]] = p->unkA;
+                    gBattleGrowthLog[0x20]++;
                     g->unk7D7++;
                     goto ret1;
                 }
@@ -971,7 +971,7 @@ s32 battleLearnOpponentTechnique(void) {
 #undef ENT
 #undef gGameWork
 #undef D_801BC03C
-#undef D_80240730
+#undef gBattleGrowthLog
 
 
 
@@ -1016,7 +1016,7 @@ s32 battleTechSkillGrowthAllowed(void *arg0, u8 arg1) {
 }
 #undef battleTechSkillGrowthAllowed_Struct
 
-extern u8 D_801840E8[];
+extern u8 gTechSkillGrowth[];
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -1055,9 +1055,9 @@ void battleGrowTechSkillOnUse(void) {
                 } else if (*(u16 *)(P + 0x300) >= 0x64) {
                     p->ent[P[0x2D9]].a++;
                 } else {
-                    D_801840E8[P[0x2D9]] += *(u16 *)(P + 0x300);
-                    if (D_801840E8[P[0x2D9]] >= 0x64) {
-                        D_801840E8[P[0x2D9]] -= 0x64;
+                    gTechSkillGrowth[P[0x2D9]] += *(u16 *)(P + 0x300);
+                    if (gTechSkillGrowth[P[0x2D9]] >= 0x64) {
+                        gTechSkillGrowth[P[0x2D9]] -= 0x64;
                         p->ent[P[0x2D9]].a++;
                     }
                 }
@@ -1088,7 +1088,7 @@ struct battleSavedTechSkillAddHalf_Entry {
 extern struct battleSavedTechSkillAddHalf_Struct D_801BC03C;
 extern struct battleSavedTechSkillAddHalf_Struct D_801BC3D8;
 extern u8 D_801BCC20;
-extern struct battleSavedTechSkillAddHalf_Entry D_80183CE0[];
+extern struct battleSavedTechSkillAddHalf_Entry gTechSkillTables[];
 
 void battleSavedTechSkillAddHalf(void) {
     struct battleSavedTechSkillAddHalf_Struct *var_v0;
@@ -1102,13 +1102,13 @@ void battleSavedTechSkillAddHalf(void) {
     } else {
         var_v0 = &D_801BC3D8;
     }
-    temp_v1 = &D_801840E8[var_v0->unk2D9];
+    temp_v1 = &gTechSkillGrowth[var_v0->unk2D9];
     *temp_v1 += 0x32;
-    temp_v1 = &D_801840E8[var_v0->unk2D9];
+    temp_v1 = &gTechSkillGrowth[var_v0->unk2D9];
     temp_a0 = *temp_v1;
     if (temp_a0 >= 0x64) {
         *temp_v1 = temp_a0 - 0x64;
-        temp_a1 = &D_80183CE0[var_v0->unk2D9];
+        temp_a1 = &gTechSkillTables[var_v0->unk2D9];
         temp_a2 = temp_a1->unk2;
         if (temp_a2 < 0xFF) {
             temp_a1->unk2 = temp_a2 + 1;
@@ -1229,7 +1229,7 @@ u16 battleGetStatValue(s32 arg0) {
 #undef battleAwardWinStatExp_Player
 #undef battleRaisePlayerLevel_Struct
 
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 
 struct battleLevelFromStat52_Struct {
     u8 pad[0x52];
@@ -1247,7 +1247,7 @@ s32 battleLevelFromStat52(struct battleLevelFromStat52_Struct *arg0) {
     total.value = 100;
     if (arg0->unk52 > 100) {
         while (i < battleLevelCapByDifficulty()) {
-            total.value += ((u16 *)(D_80388410 + 0x3DE))[i];
+            total.value += ((u16 *)(gBattleStatExpTables + 0x3DE))[i];
             i++;
             if (total.value >= arg0->unk52) {
                 break;
@@ -1264,37 +1264,37 @@ void battleSetAttackPartExpForLevel(u8 *arg0) {
 
     temp_v0 = *(u16 *)(arg0 + 0x82);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x6A) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0x944);
+        *(u16 *)(arg0 + 0x6A) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0x944);
     } else {
         *(u16 *)(arg0 + 0x6A) = 0;
     }
     temp_v0 = *(u16 *)(arg0 + 0x84);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x6C) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0xA0A);
+        *(u16 *)(arg0 + 0x6C) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0xA0A);
     } else {
         *(u16 *)(arg0 + 0x6C) = 0;
     }
     temp_v0 = *(u16 *)(arg0 + 0x86);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x6E) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0xAD0);
+        *(u16 *)(arg0 + 0x6E) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0xAD0);
     } else {
         *(u16 *)(arg0 + 0x6E) = 0;
     }
     temp_v0 = *(u16 *)(arg0 + 0x88);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x70) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0xB96);
+        *(u16 *)(arg0 + 0x70) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0xB96);
     } else {
         *(u16 *)(arg0 + 0x70) = 0;
     }
     temp_v0 = *(u16 *)(arg0 + 0x8A);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x72) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0xC5C);
+        *(u16 *)(arg0 + 0x72) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0xC5C);
     } else {
         *(u16 *)(arg0 + 0x72) = 0;
     }
     temp_v0 = *(u16 *)(arg0 + 0x8C);
     if (temp_v0 - 1) {
-        *(u16 *)(arg0 + 0x74) = *(u16 *)(D_80388410 + (temp_v0 << 1) + 0xD22);
+        *(u16 *)(arg0 + 0x74) = *(u16 *)(gBattleStatExpTables + (temp_v0 << 1) + 0xD22);
         return;
     }
     *(u16 *)(arg0 + 0x74) = 0;

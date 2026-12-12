@@ -14,11 +14,11 @@ s32 demo13Cut0Task3Thread8Act6Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xB8A19F) != 0) {
         f = (-1170.0f);
         for (i = 0; i < 12; i++) {
-            ((demo13Cut0Task3Thread8Act6Wait_Struct *)D_8038D8D0)->unk20[i]->unk30->unk4 = 0.0f;
-            ((demo13Cut0Task3Thread8Act6Wait_Struct *)D_8038D8D0)->unk20[i]->unk30->unk8 = f;
+            ((demo13Cut0Task3Thread8Act6Wait_Struct *)gDemoMeshDobjs)->unk20[i]->unk30->unk4 = 0.0f;
+            ((demo13Cut0Task3Thread8Act6Wait_Struct *)gDemoMeshDobjs)->unk20[i]->unk30->unk8 = f;
             f += 195.0f;
-            ((demo13Cut0Task3Thread8Act6Wait_Struct *)D_8038D8D0)->unk20[i]->unk30->unkC = 0.0f;
-            ((demo13Cut0Task3Thread8Act6Wait_Struct *)D_8038D8D0)->unk20[i]->unk30->unk12 = 0;
+            ((demo13Cut0Task3Thread8Act6Wait_Struct *)gDemoMeshDobjs)->unk20[i]->unk30->unkC = 0.0f;
+            ((demo13Cut0Task3Thread8Act6Wait_Struct *)gDemoMeshDobjs)->unk20[i]->unk30->unk12 = 0;
         }
         return 7;
     }

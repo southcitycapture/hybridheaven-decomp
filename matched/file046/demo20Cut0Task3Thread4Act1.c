@@ -21,8 +21,8 @@ extern f32 D_801EB3A0;
 extern f32 D_801EB3A4;
 
 s32 demo20Cut0Task3Thread4Act1(s32 arg0, s32 arg1) {
-    ((demo20Cut0Task3Thread4Act1_Outer *) D_8038D8D0)->unk10->unk30->unk4 = (-33.20000076293945f);
-    ((demo20Cut0Task3Thread4Act1_Outer *) D_8038D8D0)->unk10->unk30->unk8 = 18.0f;
-    ((demo20Cut0Task3Thread4Act1_Outer *) D_8038D8D0)->unk10->unk30->unkC = (208.60000610351562f);
+    ((demo20Cut0Task3Thread4Act1_Outer *) gDemoMeshDobjs)->unk10->unk30->unk4 = (-33.20000076293945f);
+    ((demo20Cut0Task3Thread4Act1_Outer *) gDemoMeshDobjs)->unk10->unk30->unk8 = 18.0f;
+    ((demo20Cut0Task3Thread4Act1_Outer *) gDemoMeshDobjs)->unk10->unk30->unkC = (208.60000610351562f);
     return 2;
 }

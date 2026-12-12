@@ -19,7 +19,7 @@ typedef struct demo10FallSpriteInit_K {
 
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
-extern u8 D_801D8E60[];
+extern u8 gDemoSprite168Dl[];
 extern void demo10FallSpriteMain();
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
@@ -50,7 +50,7 @@ void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_S
     *(f32 *)(P + 0x18) = k[5];
     *(f32 *)(P + 0x1C) = k[5];
     *(f32 *)(P + 0x20) = k[5];
-    *(s32 *)(P + 0x30) = (s32)D_801D8E60 | 0x40000000;
+    *(s32 *)(P + 0x30) = (s32)gDemoSprite168Dl | 0x40000000;
     gobjSetMidProc((s32)arg0, demo10FallSpriteMain);
 }
 #undef k

@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u8 D_801D96C8[];
-extern u8 D_801D9768[];
-extern u8 D_801DA058[];
-extern u8 D_801DA0B8[];
+extern u8 gDemoTexPrimAlphaXluDl[];
+extern u8 gDemoTexCutoutDl[];
+extern u8 gDemoTexDecalCutoutDl[];
+extern u8 gDemoGlowDecalXluDl[];
 typedef struct demo27Cut0Task3Thread0Act1_Vec {
     s32 v[4];
 } demo27Cut0Task3Thread0Act1_Vec;
@@ -15,7 +15,7 @@ extern demo27Cut0Task3Thread0Act1_Vec D_801E80DC;
 extern demo27Cut0Task3Thread0Act1_Vec D_801E80EC;
 extern demo27Cut0Task3Thread0Act1_Vec D_801E80FC;
 extern demo27Cut0Task3Thread0Act1_Vec D_801E810C;
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 struct demo27Cut0Task3Thread0Act9_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -28,7 +28,7 @@ struct demo27Cut0Task3Thread0Act9_Struct0 {
     u8 pad0[0x24];
     struct demo27Cut0Task3Thread0Act9_Struct1 *unk24;
 };
-extern struct demo27Cut0Task3Thread0Act9_Struct0 *D_8038D8D0;
+extern struct demo27Cut0Task3Thread0Act9_Struct0 *gDemoMeshDobjs;
 typedef struct demo27Cut0Task3Thread0Act1_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -57,7 +57,7 @@ typedef struct demo27Cut0Task3Thread0Act1_Struct1 {
     u8 pad0[0x30];
     demo27Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo27Cut0Task3Thread0Act1_Struct1;
-#define O(i) (((demo27Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)[i]->unk30)
+#define O(i) (((demo27Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)[i]->unk30)
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
@@ -75,37 +75,37 @@ s32 demo27Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     L.v48 = D_801E80EC;
     L.v38 = D_801E80FC;
     L.v28 = D_801E810C;
-    dobjCreate(D_8038D8CC, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v88);
     goto l1;
 l1:
-    dobjCreate(D_8038D8CC, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v88);
     goto l2;
 l2:
-    dobjCreate(D_8038D8CC, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v88);
     goto l3;
 l3:
-    dobjCreate(D_8038D8CC, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v88);
     goto l4;
 l4:
-    dobjCreate(D_8038D8CC, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v88);
     goto l5;
 l5:
-    dobjCreate(D_8038D8CC, &L.v88);
-    dobjCreate(D_8038D8CC, &L.v58);
-    dobjCreate(D_8038D8CC, &L.v48);
-    dobjCreate(D_8038D8CC, &L.v48);
-    dobjCreate(D_8038D8CC, &L.v88);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x470, 6);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x470, 7);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x470, 6);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x470, 7);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x470, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x470, 2);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x470, 3);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x470, 4);
-    objSetDobjKindModel(D_8038D8CC, 8, 0x470, 8);
-    objSetDobjKindModel(D_8038D8CC, 9, 0x470, 5);
+    dobjCreate(gDemoMeshObj, &L.v88);
+    dobjCreate(gDemoMeshObj, &L.v58);
+    dobjCreate(gDemoMeshObj, &L.v48);
+    dobjCreate(gDemoMeshObj, &L.v48);
+    dobjCreate(gDemoMeshObj, &L.v88);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x470, 6);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x470, 7);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x470, 6);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x470, 7);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x470, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x470, 2);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x470, 3);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x470, 4);
+    objSetDobjKindModel(gDemoMeshObj, 8, 0x470, 8);
+    objSetDobjKindModel(gDemoMeshObj, 9, 0x470, 5);
     O(0)->unk4 = 0.0f;
     O(0)->unk8 = 0.0f;
     O(0)->unkC = 125.0f;
@@ -145,7 +145,7 @@ l5:
     O(5)->unk8 = 0.0f;
     O(5)->unkC = 0.0f;
     O(5)->unk12 = 0;
-    O(5)->unk30 = (s32)D_801D9768 | 0x40000000;
+    O(5)->unk30 = (s32)gDemoTexCutoutDl | 0x40000000;
     O(5)->unk24 = 0x100;
     O(5)->unk48 = 0xFF;
     O(5)->unk49 = 0xFF;
@@ -158,7 +158,7 @@ l5:
     O(6)->unk8 = 0.0f;
     O(6)->unkC = 0.0f;
     O(6)->unk12 = 0;
-    O(6)->unk30 = (s32)D_801D96C8 | 0x40000000;
+    O(6)->unk30 = (s32)gDemoTexPrimAlphaXluDl | 0x40000000;
     O(6)->unk24 = 0x100;
     O(6)->unk48 = 0xFF;
     O(6)->unk49 = 0xFF;
@@ -168,7 +168,7 @@ l5:
     O(7)->unk8 = 0.0f;
     O(7)->unkC = 0.0f;
     O(7)->unk12 = 0;
-    O(7)->unk30 = (s32)D_801DA058 | 0x40000000;
+    O(7)->unk30 = (s32)gDemoTexDecalCutoutDl | 0x40000000;
     O(7)->unk24 = 0x100;
     O(7)->unk48 = 0xFF;
     O(7)->unk49 = 0xFF;
@@ -178,7 +178,7 @@ l5:
     O(8)->unk8 = 0.0f;
     O(8)->unkC = 43.0999985f;
     O(8)->unk12 = 0;
-    O(8)->unk30 = (s32)D_801DA0B8 | 0x40000000;
+    O(8)->unk30 = (s32)gDemoGlowDecalXluDl | 0x40000000;
     O(8)->unk24 = 0x300;
     O(8)->unk48 = 0;
     O(8)->unk49 = 0;

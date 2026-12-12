@@ -79,11 +79,11 @@ extern f32 obj054DamageForLevel(u8);
 extern s32 playerShotRemove(s32);
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
-extern u8 D_80217DE8[];
+extern u8 gObj054Kind27Dl[];
 extern u8 obj054Kind27Destruct[];
-extern u8 D_80217CE0[];
+extern u8 gObj054TexFxDl[];
 extern f32 D_801BBF74;
 extern void *gKindTable[];
 
@@ -114,7 +114,7 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   gobjCollectDobjs(arg0);
   objSetDobjKindModel(arg0, 0, 0xD9, 0);
   arg1[0]->unk30->unk24 = 0x13;
-  arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;
+  arg1[0]->unk30->unk30 = ((s32) gRenderFogOpaDl) | 0x40000000;
   arg1[0]->unk30->unk20 = 0.01f;
   t = arg1[0]->unk30->unk20;
   arg1[0]->unk30->unk1C = t;
@@ -128,7 +128,7 @@ void obj054Kind27Start(F_A0 *arg0, F_Out **arg1)
   dobjSetSegFromKind(arg0, 0xD9, 2, 1, 0);
   t = 0.02f;
   arg1[1]->unk30->unk24 |= 0x4100;
-  arg1[1]->unk30->unk30 = ((s32) D_80217DE8) | 0x40000000;
+  arg1[1]->unk30->unk30 = ((s32) gObj054Kind27Dl) | 0x40000000;
   arg1[1]->unk30->unk18 = t;
   arg1[1]->unk30->unk1C = 0.01f;
   arg1[1]->unk30->unk20 = t;
@@ -230,7 +230,7 @@ void obj054Kind28Start(obj054Kind28Start_Struct0 *arg0, obj054Kind28Start_Struct
     objSetDobjKindModel(arg0, 0, 3, 0);
     dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     ((s32 *)(*arg1)->unk30)[9] |= 0x60300;
-    ((s32 *)(*arg1)->unk30)[12] = (s32)D_80217CE0 | 0x40000000;
+    ((s32 *)(*arg1)->unk30)[12] = (s32)gObj054TexFxDl | 0x40000000;
     ((f32 *)(*arg1)->unk30)[6] = 0.07f;
     ((f32 *)(*arg1)->unk30)[7] = 0.07f;
     ((f32 *)(*arg1)->unk30)[8] = 0.07f;
@@ -330,7 +330,7 @@ void obj054Kind29Start(obj054Kind29Start_Arg0 *arg0, obj054Kind29Start_Outer **a
     objSetDobjKindModel(arg0, 0, 3, 0);
     dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (u32)D_80217CE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gObj054TexFxDl | 0x40000000;
     (*arg1)->unk30->unk18 = 0.04f;
     (*arg1)->unk30->unk1C = 0.04f;
     (*arg1)->unk30->unk20 = 0.04f;
@@ -416,7 +416,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     objSetDobjKindModel(arg0, 0, 0x4B2, 0);
     objTexAnimStart(arg0, 0x4B2, 1, 1.0f, 1, 0);
     arg1->unk0->unk30->unk24 |= 0x60300;
-    arg1->unk0->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk0->unk30->unk4 = arg0->unk94;
     arg1->unk0->unk30->unk8 = arg0->unk98;
     arg1->unk0->unk30->unkC = arg0->unk9C;
@@ -433,7 +433,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     objSetDobjKindModel(arg0, 1, 0x4B5, 0);
     dobjSetSegFromKind(arg0, 0x4B5, 1, 1, 0);
     arg1->unk4->unk30->unk24 |= 0x300;
-    arg1->unk4->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk4->unk30->unk4 = arg0->unk94;
     arg1->unk4->unk30->unk8 = arg0->unk98;
     arg1->unk4->unk30->unkC = arg0->unk9C;
@@ -449,7 +449,7 @@ void obj054Kind30Start(obj054Kind30Start_Arg0 *arg0, obj054Kind30Start_Arg1 *arg
     arg1->unk4->unk30->unk4E = 0x4C;
     objSetDobjKindModel(arg0, 2, 3, 3);
     arg1->unk8->unk30->unk24 |= 0x300;
-    arg1->unk8->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     arg1->unk8->unk30->unk4 = arg0->unk94;
     arg1->unk8->unk30->unk8 = arg0->unk98;
     arg1->unk8->unk30->unkC = arg0->unk9C;
@@ -521,7 +521,7 @@ void obj054Kind31Start(obj054Kind31Start_StructArg *arg0, obj054Kind31Start_Stru
     objSetDobjKindModel(arg0, 0, 3, 0);
     dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gObj054TexFxDl | 0x40000000;
     (*arg1)->unk30->unk18 = 0.002000000095f;
     (*arg1)->unk30->unk1C = 0.002000000095f;
     (*arg1)->unk30->unk20 = 0.002000000095f;

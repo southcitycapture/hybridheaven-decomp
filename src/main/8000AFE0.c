@@ -627,9 +627,9 @@ struct gmtxAllocBuffers_Struct {
     s32 start2;
     s32 end2;
 };
-extern struct gmtxAllocBuffers_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct gMainWork[];
 
-#define D_800892B0 D_800892B0__gmtxAllocBuffers
+#define gMainWork gMainWork__gmtxAllocBuffers
 #define gmtxAllocBuffers_Struct gmtxAllocBuffers_Struct__gmtxAllocBuffers
 struct gmtxAllocBuffers_Struct {
     u8 pad[0x4280];
@@ -638,25 +638,25 @@ struct gmtxAllocBuffers_Struct {
     s32 start2;
     s32 end2;
 };
-extern struct gmtxAllocBuffers_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct gMainWork[];
 
 
 #define DPRINT(args)
 
 void gmtxAllocBuffers(u16 arg0) {
-    D_800892B0->start1 = heapMalloc(arg0 << 6);
-    if (D_800892B0->start1) {
-        DPRINT((D_800892B0->start1));
+    gMainWork->start1 = heapMalloc(arg0 << 6);
+    if (gMainWork->start1) {
+        DPRINT((gMainWork->start1));
     }
-    D_800892B0->end1 = D_800892B0->start1 + (arg0 << 6);
-    D_800892B0->start2 = heapMalloc(arg0 << 6);
-    if (D_800892B0->start2) {
-        DPRINT((D_800892B0->start2));
+    gMainWork->end1 = gMainWork->start1 + (arg0 << 6);
+    gMainWork->start2 = heapMalloc(arg0 << 6);
+    if (gMainWork->start2) {
+        DPRINT((gMainWork->start2));
     }
-    D_800892B0->end2 = D_800892B0->start2 + (arg0 << 6);
+    gMainWork->end2 = gMainWork->start2 + (arg0 << 6);
 }
 #undef DPRINT
-#undef D_800892B0
+#undef gMainWork
 #undef gmtxAllocBuffers_Struct
 
 
@@ -689,7 +689,7 @@ struct gmtxAllocBuffers_Struct {
     s32 end2;
 };
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
 struct vtxResetFlagColor_Struct {
     u8 pad0[6];
     u16 unk6;
@@ -749,7 +749,7 @@ typedef struct dobjDrawSpriteTiles_Global {
 } dobjDrawSpriteTiles_Global;
 extern dobjDrawSpriteTiles_Header *resSegToAddr(u16, s32);
 
-#define gVtxPtr (((dobjDrawSpriteTiles_Global *)D_800892B0)->vtx)
+#define gVtxPtr (((dobjDrawSpriteTiles_Global *)gMainWork)->vtx)
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -893,12 +893,12 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         hdr = resSegToAddr(arg0->unk30->unk0, arg0->unk30->unk28);
         flags = arg0->unk30->unk24;
     }
-    gDPSetTextureImage(D_8008D5BC++, 0, 2, 1, 0x04000000);
-    gDPTileSync(D_8008D5BC++);
-    gDPSetTile(D_8008D5BC++, 0, 0, 0, 256, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
-    gDPLoadSync(D_8008D5BC++);
-    gDPLoadTLUTCmd(D_8008D5BC++, G_TX_LOADTILE, 255);
-    gDPPipeSync(D_8008D5BC++);
+    gDPSetTextureImage(gDisplayListHead++, 0, 2, 1, 0x04000000);
+    gDPTileSync(gDisplayListHead++);
+    gDPSetTile(gDisplayListHead++, 0, 0, 0, 256, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadSync(gDisplayListHead++);
+    gDPLoadTLUTCmd(gDisplayListHead++, G_TX_LOADTILE, 255);
+    gDPPipeSync(gDisplayListHead++);
     z = 0;
     count = hdr->count;
     fmt = hdr->fmt;
@@ -943,13 +943,13 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         }
         switch (fmt) {
         case 0:
-            gDPLoadTextureBlock_4b(D_8008D5BC++, tile->img, G_IM_FMT_CI, width, height, tile->pal, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
+            gDPLoadTextureBlock_4b(gDisplayListHead++, tile->img, G_IM_FMT_CI, width, height, tile->pal, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
             break;
         case 1:
-            gDPLoadTextureBlock(D_8008D5BC++, tile->img, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
+            gDPLoadTextureBlock(gDisplayListHead++, tile->img, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
             break;
         }
-        gfx = D_8008D5BC++;
+        gfx = gDisplayListHead++;
         gfx->w0 = 0x01004008;
         gfx->w1 = (u32)gVtxPtr;
         gVtxPtr->x = x1;
@@ -980,7 +980,7 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         gVtxPtr->t = t2;
         vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
-        gfx = D_8008D5BC++; gfx->w0 = 0x06000206; gfx->w1 = 0x00060400;
+        gfx = gDisplayListHead++; gfx->w0 = 0x06000206; gfx->w1 = 0x00060400;
         tile++;
         z++;
     }
@@ -990,14 +990,14 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
 #undef vtxResetFlagColor_Struct
 
 
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 extern u8 D_8017AE10[];
-extern u8 D_8017AE98[];
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_8017B330[];
 extern u8 D_8017B388[];
-extern u8 D_8017B4A0[];
+extern u8 gRenderPrimTexXluDl[];
 
 struct dobjFlagsToDisplayList_Sub {
     u8 pad[0x24];
@@ -1021,15 +1021,15 @@ void *dobjFlagsToDisplayList(struct dobjFlagsToDisplayList_Struct *arg0) {
     f = s->unk24;
     switch (f & 0xFF) {
     case 20:
-        return D_8017AD28;
+        return gModelSetupDlOpa;
     case 1:
-        return D_8017AE98;
+        return gModelSetupDlTexEdge;
     case 19:
         s->unk24 = f | 0x400;
-        return D_8017AF38;
+        return gModelSetupDlLitFog;
     case 21:
         s->unk24 = f | 0x400;
-        return D_8017AF90;
+        return gRenderFogOpaDl;
     case 2:
         return D_8017AE10;
     case 14:
@@ -1040,7 +1040,7 @@ void *dobjFlagsToDisplayList(struct dobjFlagsToDisplayList_Struct *arg0) {
         return (void *)((u32)D_8017B388 | 0x40000000);
     case 18:
         s->unk24 = f | 0x100;
-        return (void *)((u32)D_8017B4A0 | 0x40000000);
+        return (void *)((u32)gRenderPrimTexXluDl | 0x40000000);
     case 8:
         return NULL;
     default:
@@ -1065,14 +1065,14 @@ extern void D_8000B578(f32 *, void *);
 #define dobjBuildLocalMtx(a, b) D_8000B1E8(a, b)
 #define dobjMtxMulParent(a, b) D_8000B578(a, b)
 
-#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = gDisplayListHead++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
 
 #undef EMIT
 #undef dobjBuildLocalMtx
 #undef dobjMtxMulParent
 #undef mathMtxFToL
 #undef dobjEmitMtx_StructCmd
-#define D_8008D5BC D_8008D5BC__dobjEmitMtx_df1a76b1
+#define gDisplayListHead gDisplayListHead__dobjEmitMtx_df1a76b1
 #define dobjBuildLocalMtx dobjBuildLocalMtx__dobjEmitMtx_df1a76b1
 #define dobjBuildLocalMtx_Outer dobjBuildLocalMtx_Outer__dobjEmitMtx_df1a76b1
 #define dobjBuildLocalMtx_Sub dobjBuildLocalMtx_Sub__dobjEmitMtx_df1a76b1
@@ -1088,11 +1088,11 @@ extern void D_8000B578(f32 *, void *);
 #define dobjEmitMtx_StructCmd dobjEmitMtx_StructCmd__dobjEmitMtx_df1a76b1
 #define dobjEmitMtx_StructObj dobjEmitMtx_StructObj__dobjEmitMtx_df1a76b1
 #define dobjEmitMtx_StructSub dobjEmitMtx_StructSub__dobjEmitMtx_df1a76b1
-#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
-#define GP D_8008D5BC
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = gDisplayListHead++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#define GP gDisplayListHead
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
-#define GP D_8008D5BC
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
+#define GP gDisplayListHead
 struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
@@ -1214,7 +1214,7 @@ void dobjEmitMtx(struct dobjBuildLocalMtx_Outer *transform, s32 flags, s32 *out)
 #undef MATRIX
 #undef BUILD
 #undef APPLY
-#undef D_8008D5BC
+#undef gDisplayListHead
 #undef dobjBuildLocalMtx
 #undef dobjBuildLocalMtx_Outer
 #undef dobjBuildLocalMtx_Sub
@@ -1230,7 +1230,7 @@ void dobjEmitMtx(struct dobjBuildLocalMtx_Outer *transform, s32 flags, s32 *out)
 #undef dobjEmitMtx_StructCmd
 #undef dobjEmitMtx_StructObj
 #undef dobjEmitMtx_StructSub
-#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = D_8008D5BC++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
+#define EMIT(cmd, addr) { dobjEmitMtx_StructCmd *_g = gDisplayListHead++; _g->w0 = (cmd); _g->w1 = (s32)(addr) + (s32)0x80000000; }
 #define dobjBuildLocalMtx(a, b) D_8000B1E8(a, b)
 #define dobjMtxMulParent(a, b) D_8000B578(a, b)
 #define mathMtxFToL mathMtxFToL__dobjEmitMtx
@@ -1254,14 +1254,14 @@ extern s32 resFileAddr(u16);
 extern s32 gmtxAlloc(void);
 extern void dobjDrawSpriteTiles(dobjDraw_StructObj *);
 extern dobjDraw_StructGfx D_80043750, D_80043758;
-extern s32 D_801BCD48;
+extern s32 gHiliteLookAt;
 typedef struct dobjDraw_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } dobjDraw_StructTile;
 typedef struct dobjDraw_StructRaw { u32 x, y, x2, y2; } dobjDraw_StructRaw;
-extern dobjDraw_StructTile *D_801BCD4C;
+extern dobjDraw_StructTile *gHilite;
 extern u8 D_801BCD58[], D_801BCD60[], D_801BCD70[];
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; } dobjDraw_StructState;
-#define CUR (((dobjDraw_StructState *)D_800892B0)->cur)
+#define CUR (((dobjDraw_StructState *)gMainWork)->cur)
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
@@ -1273,9 +1273,9 @@ typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; }
 #undef dobjDrawSpriteTiles
 #define D_80043750 D_80043750__dobjDraw_eeb0d06a
 #define D_80043758 D_80043758__dobjDraw_eeb0d06a
-#define D_800892B0 D_800892B0__dobjDraw_eeb0d06a
-#define D_8008D5BC D_8008D5BC__dobjDraw_eeb0d06a
-#define D_801BCD4C D_801BCD4C__dobjDraw_eeb0d06a
+#define gMainWork gMainWork__dobjDraw_eeb0d06a
+#define gDisplayListHead gDisplayListHead__dobjDraw_eeb0d06a
+#define gHilite gHilite__dobjDraw_eeb0d06a
 #define D_801BCD58 D_801BCD58__dobjDraw_eeb0d06a
 #define D_801BCD60 D_801BCD60__dobjDraw_eeb0d06a
 #define D_801BCD70 D_801BCD70__dobjDraw_eeb0d06a
@@ -1293,8 +1293,8 @@ typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; }
 #define dobjDraw_StructState dobjDraw_StructState__dobjDraw_eeb0d06a
 #define dobjDraw_StructSub dobjDraw_StructSub__dobjDraw_eeb0d06a
 #define dobjDraw_StructTile dobjDraw_StructTile__dobjDraw_eeb0d06a
-#define CUR (((dobjDraw_StructState *)D_800892B0)->cur)
-#define GP D_8008D5BC
+#define CUR (((dobjDraw_StructState *)gMainWork)->cur)
+#define GP gDisplayListHead
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
@@ -1305,10 +1305,10 @@ struct gmtxAllocBuffers_Struct {
     s32 start2;
     s32 end2;
 };
-extern struct gmtxAllocBuffers_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct gMainWork[];
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
-#define GP D_8008D5BC
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
+#define GP gDisplayListHead
 struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
@@ -1356,12 +1356,12 @@ extern dobjDraw_StructGfx D_80043750;
 extern dobjDraw_StructGfx D_80043758;
 typedef struct dobjDraw_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } dobjDraw_StructTile;
 typedef struct dobjDraw_StructRaw { u32 x, y, x2, y2; } dobjDraw_StructRaw;
-extern dobjDraw_StructTile *D_801BCD4C;
+extern dobjDraw_StructTile *gHilite;
 extern u8 D_801BCD58[];
 extern u8 D_801BCD60[];
 extern u8 D_801BCD70[];
 typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; } dobjDraw_StructState;
-#define CUR (((dobjDraw_StructState *)D_800892B0)->cur)
+#define CUR (((dobjDraw_StructState *)gMainWork)->cur)
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
@@ -1419,14 +1419,14 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
         if (t3->unk24 & 0x100) { G2(0xFA000000, SHL(t3->unk4B, 0, 8) | SHL(t3->unk48, 24, 8) | SHL(t3->unk49, 16, 8) | SHL(t3->unk4A, 8, 8)); }
         if (t3->unk24 & 0x800) {
             arg0->unk24 = 0x80000500;
-            G2(0xDC08000A, D_801BCD48);
-            G2(0xDC08030A, D_801BCD48 + 0x10);
-            G2(SHL(D_801BCD4C->x, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y, 0, 12),
-               SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
-            G2(SHL(D_801BCD4C->x2, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y2, 0, 12),
-               SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->y2 + 0x7C), 0, 12));
+            G2(0xDC08000A, gHiliteLookAt);
+            G2(0xDC08030A, gHiliteLookAt + 0x10);
+            G2(SHL(gHilite->x, 12, 12) | 0xF2000000 | SHL(gHilite->y, 0, 12),
+               SHL((u16)(((dobjDraw_StructRaw *)gHilite)->x + 0x7C), 12, 12) | SHL((u16)(((dobjDraw_StructRaw *)gHilite)->y + 0x7C), 0, 12));
+            G2(SHL(gHilite->x2, 12, 12) | 0xF2000000 | SHL(gHilite->y2, 0, 12),
+               SHL((u16)(((dobjDraw_StructRaw *)gHilite)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((dobjDraw_StructRaw *)gHilite)->y2 + 0x7C), 0, 12));
         }
-        if (t3->unk24 & 0x1000) { G2(0xDC08000A, D_801BCD48); G2(0xDC08030A, D_801BCD48 + 0x10); }
+        if (t3->unk24 & 0x1000) { G2(0xDC08000A, gHiliteLookAt); G2(0xDC08030A, gHiliteLookAt + 0x10); }
         if (t3->unk24 & 0x2000) { G2(0xDB020000, 0x30); G2(0xDC08060A, (u32)D_801BCD60); G2(0xDC08090A, (u32)D_801BCD70); G2(0xDC080C0A, (u32)D_801BCD58); }
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }
@@ -1443,9 +1443,9 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
 #undef FOGPOS
 #undef D_80043750
 #undef D_80043758
-#undef D_800892B0
-#undef D_8008D5BC
-#undef D_801BCD4C
+#undef gMainWork
+#undef gDisplayListHead
+#undef gHilite
 #undef D_801BCD58
 #undef D_801BCD60
 #undef D_801BCD70
@@ -1463,10 +1463,10 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
 #undef dobjDraw_StructState
 #undef dobjDraw_StructSub
 #undef dobjDraw_StructTile
-#define CUR (((dobjDraw_StructState *)D_800892B0)->cur)
+#define CUR (((dobjDraw_StructState *)gMainWork)->cur)
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define dobjDrawSpriteTiles dobjDrawSpriteTiles__dobjDraw
 #undef dobjDrawSpriteTiles

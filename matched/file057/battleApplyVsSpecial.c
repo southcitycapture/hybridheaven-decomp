@@ -2,8 +2,8 @@
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_802176F0[];
-extern u8 D_803896DC[];
+extern u8 gHudHpPopupDesc[];
+extern u8 gBattleStatusPopupDesc[];
 extern void *gobjCreateChild(void *, void *);
 extern void battleSetHitReaction(u16, void *);
 u16 battleItemDamage(u8 *arg0, u16 arg1, u8 arg2, f32 arg3);
@@ -69,13 +69,13 @@ extern void func_803796C8();
     case 2:
     case 7:
         enemy->timer = 160;
-        out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, D_803896DC);
+        out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, gBattleStatusPopupDesc);
         out->unk90 = 0;
         func_803796C8(enemy);
         return;
     }
     enemy->deltaHP = battleItemDamage(arg1, ((struct battleApplyVsSpecial_Struct *)arg1)->unk4E * 0.6, v, factor);
-    out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, D_802176F0);
+    out = (struct battleApplyVsSpecial_Struct *)gobjCreateChild(arg0, gHudHpPopupDesc);
     out->amount = enemy->damage = enemy->deltaHP;
     if (gGameWork == arg1 - 0x44C) {
         out->side = 1;

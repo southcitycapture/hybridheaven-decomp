@@ -3,7 +3,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 D_80164EF0[];
 extern void demo20Cut0Task0Thread0Act0CameraWait();
 extern void demo20Cut0Task0Thread0Act10();
 extern void demo20Cut0Task0Thread0Act11Camera();
@@ -425,6 +424,7 @@ extern void demo20Cut0Task7Thread0Act97();
 extern void demo20Cut0Task7Thread0Act98();
 extern void demo20Cut0Task7Thread0Act99();
 extern u8 entrypoint[];
+extern u8 gModelDobjArgs[];
 extern u32 D_801EA56C[];
 extern u32 D_801EA5F4[];
 extern u32 D_801EA5FC[];
@@ -719,7 +719,7 @@ u32 D_801E9F6C[0x6D] = {
     0xFFFFFFFF,
 };
 
-u32 D_801EA120[0x81] = {
+u32 gDemo20Cut0Task7Thread0Act73Text[0x81] = {
     0x00001503, 0x00101403, 0x00000000, 0xF000FC00,
     0x00000000, 0xA3CEA3EF, 0xA3F7A1A4, 0xA1A1A3C8,
     0xA3F5A3EE, 0xA3F4A3E5, 0xA3F2A1A4, 0xF300A3F4,
@@ -854,18 +854,18 @@ u32 D_801EA690[0x2] = {
 
 u32 D_801EA698[0x10] = {
     0x00000000, 0x00000000, 0x0000001F, 0x0000001F,
-    0x00000321, 0x80000C00, 0x1000000C, (u32)D_80164EF0,
-    0x00000321, 0x80000800, 0x1000000C, (u32)D_80164EF0,
-    0x00000321, 0x80000700, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000C00, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000321, 0x80000800, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000321, 0x80000700, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801EA6D8[0x4] = {
-    0x00000322, 0x80000500, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, 0x80000500, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801EA6E8[0x8] = {
-    0x00000322, (u32)entrypoint, 0x1000000C, (u32)D_80164EF0,
-    0x00000322, 0x80000A00, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, (u32)entrypoint, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000322, 0x80000A00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801EA708[0x1] = {

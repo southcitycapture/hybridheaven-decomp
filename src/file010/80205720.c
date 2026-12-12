@@ -36,7 +36,7 @@ void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
 #undef obj169Main
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj169Main
 #define D_80217978 D_80217978__obj169Main
-#define D_802179D8 D_802179D8__obj169Main
+#define gObjTintColors gObjTintColors__obj169Main
 #define dobjCreate dobjCreate__obj169Main
 #define gobjCollectDobjs gobjCollectDobjs__obj169Main
 #define objStructStart objStructStart__obj169Main
@@ -66,7 +66,7 @@ extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern s32 kindGetAddr(s32, s32);
 extern struct obj169Main_V gSdataModelDobjDesc;
 extern u8 D_80217978[];
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern void obj169Glow();
 
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
@@ -86,9 +86,9 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         (*arg1)->unk30->unk10 = 0;
         (*arg1)->unk30->unk12 = arg0->unk38->unkC;
         (*arg1)->unk30->unk14 = 0;
-        (*arg1)->unk30->unk48 = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4];
-        (*arg1)->unk30->unk49 = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4 + 1];
-        (*arg1)->unk30->unk4A = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4 + 2];
+        (*arg1)->unk30->unk48 = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4];
+        (*arg1)->unk30->unk49 = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4 + 1];
+        (*arg1)->unk30->unk4A = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4 + 2];
         (*arg1)->unk30->unk4B = 0xFF;
         (*arg1)->unk30->unk4C = (*arg1)->unk30->unk48;
         (*arg1)->unk30->unk4D = (*arg1)->unk30->unk49;
@@ -107,7 +107,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
 }
 #undef gSdataModelDobjDesc
 #undef D_80217978
-#undef D_802179D8
+#undef gObjTintColors
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef objStructStart
@@ -117,7 +117,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
 #undef obj169Glow
 #define obj169Main obj169Main__decl
 
-#define D_802179D8 D_802179D8__obj169Glow
+#define gObjTintColors gObjTintColors__obj169Glow
 #define mathSinTbl13 mathSinTbl13__obj169Glow
 #define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
@@ -129,14 +129,14 @@ struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
 struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 mathSinTbl13(s16);
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
-#undef D_802179D8
+#undef gObjTintColors
 #undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169FadeOut
-#define D_802179D8 D_802179D8__obj169Glow_7938ba68
+#define gObjTintColors gObjTintColors__obj169Glow_7938ba68
 #define mathSinTbl13 mathSinTbl13__obj169Glow_7938ba68
 #define sndPlayAtRange sndPlayAtRange__obj169Glow_7938ba68
 #define obj169Glow_Inner obj169Glow_Inner__obj169Glow_7938ba68
@@ -154,7 +154,7 @@ struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
 struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 mathSinTbl13(s16);
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern void sndPlayAtRange(f32, f32, f32, f32, u16);
 
 void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
@@ -167,7 +167,7 @@ extern s32 evtFlagTest();
 
     idx = arg0->unk38->unk10 & 0xFFFF;
     if (idx != 0) {
-        p = &D_802179D8[idx * 4];
+        p = &gObjTintColors[idx * 4];
         sp2E = p[1];
         sp2D = p[2];
         sp2F = p[0];
@@ -189,7 +189,7 @@ extern s32 evtFlagTest();
         gobjSetMidProc(arg0, (void *)obj169FadeOut);
     }
 }
-#undef D_802179D8
+#undef gObjTintColors
 #undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169Glow_Inner
@@ -198,11 +198,11 @@ extern s32 evtFlagTest();
 #undef obj169Glow_Out
 #undef obj169Glow_Pos
 #undef obj169FadeOut
-#define D_802179D8 D_802179D8__obj169Glow
+#define gObjTintColors gObjTintColors__obj169Glow
 #define mathSinTbl13 mathSinTbl13__obj169Glow
 #define sndPlayAtRange sndPlayAtRange__obj169Glow
 #define obj169FadeOut obj169FadeOut__obj169Glow
-#undef D_802179D8
+#undef gObjTintColors
 #undef mathSinTbl13
 #undef sndPlayAtRange
 #undef obj169FadeOut

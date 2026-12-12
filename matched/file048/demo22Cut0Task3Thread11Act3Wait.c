@@ -22,7 +22,7 @@ typedef struct demo22Cut0Task3Thread11Act3Wait_StructA {
     demo22Cut0Task3Thread11Act3Wait_StructB *unk50;
 } demo22Cut0Task3Thread11Act3Wait_StructA;
 
-#define G (*(demo22Cut0Task3Thread11Act3Wait_StructA **)&D_8038D8D0)
+#define G (*(demo22Cut0Task3Thread11Act3Wait_StructA **)&gDemoMeshDobjs)
 
 s32 demo22Cut0Task3Thread11Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0246E2BC) != 0) {

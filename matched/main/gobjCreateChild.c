@@ -7,7 +7,7 @@ struct sdataAlloc_Struct {
     u8 padC0[0x4];
     u8 *unkC4;
 };
-extern struct sdataAlloc_Struct D_800892B0;
+extern struct sdataAlloc_Struct gMainWork;
 extern s32 gobjAlloc(void *, s32);
 extern void gobjSetup();
 typedef struct gobjCreateChild_StructNode {
@@ -29,10 +29,10 @@ gobjCreateChild_StructNode *gobjCreateChild(gobjCreateChild_StructNode *arg0, s3
     if (arg0->unk8 != NULL) {
         var_a0 = (gobjCreateChild_StructNode *)gobjAlloc(arg0->unk8, arg1[1]);
     } else {
-        temp_v0 = ((gobjCreateChild_StructPool *)&D_800892B0)->unkAC;
+        temp_v0 = ((gobjCreateChild_StructPool *)&gMainWork)->unkAC;
         if (temp_v0 != NULL) {
             var_a0 = temp_v0;
-            ((gobjCreateChild_StructPool *)&D_800892B0)->unkAC = temp_v0->unk0;
+            ((gobjCreateChild_StructPool *)&gMainWork)->unkAC = temp_v0->unk0;
             arg0->unk8 = temp_v0;
             temp_v0->unk0 = NULL;
             temp_v0->unk4 = 0;

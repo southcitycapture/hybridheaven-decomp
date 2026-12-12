@@ -65,7 +65,7 @@ typedef struct roomFrameDebugHud_Glob {
 extern roomFrameDebugHud_Vec D_80089474;
 extern roomFrameDebugHud_Vec D_80089494;
 extern roomFrameDebugHud_Vec D_800894D4;
-extern roomFrameDebugHud_Vec D_80176090;
+extern roomFrameDebugHud_Vec gJoyNullState;
 extern s32 D_801760B0;
 extern const u8 D_8018D38C[];
 extern const u8 D_8018D390[];
@@ -99,7 +99,7 @@ extern roomFrameDebugHud_Glob B_801BBBF0[];
 extern roomFrameDebugHud_Glob func_801BBBF0[];
 #undef G
 #define G ((roomFrameDebugHud_Glob *)gGameWork)
-#define D_801760B0 (*(s32 *)((u8 *)&D_80176090 + 0x20))
+#define D_801760B0 (*(s32 *)((u8 *)&gJoyNullState + 0x20))
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 void roomFrameDebugHud(void) {
@@ -126,7 +126,7 @@ void roomFrameDebugHud(void) {
                 }
                 goto c1;
             }
-            D_801BBC8C = D_80176090;
+            D_801BBC8C = gJoyNullState;
             goto e1;
         c1:
             D_801BBC8C = D_80089474;
@@ -154,7 +154,7 @@ void roomFrameDebugHud(void) {
         D_801BBCAC = D_80089494;
     }
     D_801BBC6C = D_800894D4;
-    D_801BBC4C = D_80176090;
+    D_801BBC4C = gJoyNullState;
     if (G->unk40->unk24 == 0) {
         D_801760B0 += 1;
         return;

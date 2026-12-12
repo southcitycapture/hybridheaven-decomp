@@ -16,7 +16,7 @@ struct demo08Cut0Task4Thread1Act5_StructA {
     u8 pad1[0x18];
     struct demo08Cut0Task4Thread1Act5_StructB *unk24;
 };
-extern struct demo08Cut0Task4Thread1Act5_StructA *D_801DAB14;
+extern struct demo08Cut0Task4Thread1Act5_StructA *gDemoTask4Obj;
 extern s32 D_801E8DF8;
 extern f64 func_80034C24();
 void demoTimerStart(s32 arg0, s32 arg1);
@@ -51,7 +51,7 @@ c1:
     }
     t = demoTimerGetMicros(4, 1);
     f = (func_80034C24(t) / 1000000.0) / 2;
-    ((demo08Cut0Task4Thread1Act31_S0 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 =
+    ((demo08Cut0Task4Thread1Act31_S0 *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 =
         (s16)(s32)((((-90.0f * f) + 406.6f) * 2048.0f) / 90.0f);
     goto done;
 c2:

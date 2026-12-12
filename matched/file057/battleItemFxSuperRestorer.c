@@ -5,7 +5,7 @@ typedef struct battleItemFxRestorer_StructA {
     u8 pad1[0x4C - 0x31];
     s16 unk4C;
 } battleItemFxRestorer_StructA;
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 void sndPlay(s32 arg0);
 s32 func_801CE3F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, f32 arg15, s32 arg16);
@@ -23,6 +23,6 @@ void battleItemFxSuperRestorer(battleItemFxRestorer_StructArg *arg0, s32 arg1) {
                   0xFF, 0xD7, 0, 0xA0, 0xFF, 0xFF, 0xFF,
                   0x20, 6, 0x3C, 0.01f, 0xC);
     sndPlay(0x111);
-    D_8038CC10->unk4C = 1;
+    gBattleFxObj->unk4C = 1;
     gobjSetMidProc(arg0, battleItemFxWaitEnd);
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 typedef struct battleCmdTechChosen_StructData {
     u8 pad[0xA];

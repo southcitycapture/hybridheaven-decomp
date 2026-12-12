@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_802407E8[];
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void sndPlay2(s32);
 typedef struct battleCmdEnableAllEntries_Struct {
     u8 pad[0x8];

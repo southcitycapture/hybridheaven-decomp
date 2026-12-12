@@ -18,7 +18,7 @@ typedef struct obj022VecToPoint_StructA1 {
     f32 unk4;
     f32 unk8;
 } obj022VecToPoint_StructA1;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void obj022VecToPoint(obj022VecToPoint_StructA0 *arg0, obj022VecToPoint_StructA1 *arg1, f32 arg2, f32 arg3);
 typedef struct obj022VecAngle_Struct {
     f32 unk0;

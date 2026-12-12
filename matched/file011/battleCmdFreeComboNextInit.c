@@ -6,7 +6,7 @@ extern s8 D_8023E3A4;
 extern u8 D_8023E3AC;
 extern s32 D_8024086C;
 extern s32 D_80240870;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 u8 gobjCollectDobjs();
 extern void dobjSetPaletteColors(s32, s32, s32);

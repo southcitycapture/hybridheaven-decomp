@@ -30,8 +30,8 @@ s32 demo22Cut0Task4Thread0Act44(s32 arg0, s32 arg1) {
     if (demoActor29MotionDone() != 0) {
         return 0x2D;
     }
-    if (++D_801EA000 == 0x24) {
-        temp_v0 = ((demo22Cut0Task4Thread0Act44_StructA *)D_801DAB14)->unk8->unk24->unk2C;
+    if (++gDemo22Cut0Task4Thread0Count == 0x24) {
+        temp_v0 = ((demo22Cut0Task4Thread0Act44_StructA *)gDemoTask4Obj)->unk8->unk24->unk2C;
         demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67C, 1.20000005f, 1.0f);
     }
     return 0x2C;

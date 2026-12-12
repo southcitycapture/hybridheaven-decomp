@@ -7,7 +7,7 @@ extern u8 D_8017DC92[];
 extern u8 D_8017DC93[];
 extern u8 D_8017DC94[];
 extern u8 D_8017DC95[];
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 
 s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
     s32 var_sp34;
@@ -20,27 +20,27 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
     switch (arg0) {
     case 0:
         var_sp32 = D_8017DC44[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x6F6;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x6F6;
         break;
     case 1:
         var_sp32 = D_8017DC4A[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x882;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x882;
         break;
     case 2:
         var_sp32 = D_8017DC92[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0xC6;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0xC6;
         break;
     case 3:
         var_sp32 = D_8017DC93[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x252;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x252;
         break;
     case 4:
         var_sp32 = D_8017DC95[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x56A;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x56A;
         break;
     case 5:
         var_sp32 = D_8017DC94[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x3DE;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x3DE;
         break;
     }
     count = 0;

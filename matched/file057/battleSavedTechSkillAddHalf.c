@@ -14,8 +14,8 @@ struct battleSavedTechSkillAddHalf_Entry {
 extern struct battleSavedTechSkillAddHalf_Struct D_801BC03C;
 extern struct battleSavedTechSkillAddHalf_Struct D_801BC3D8;
 extern u8 D_801BCC20;
-extern u8 D_801840E8[];
-extern struct battleSavedTechSkillAddHalf_Entry D_80183CE0[];
+extern u8 gTechSkillGrowth[];
+extern struct battleSavedTechSkillAddHalf_Entry gTechSkillTables[];
 
 void battleSavedTechSkillAddHalf(void) {
     struct battleSavedTechSkillAddHalf_Struct *var_v0;
@@ -29,13 +29,13 @@ void battleSavedTechSkillAddHalf(void) {
     } else {
         var_v0 = &D_801BC3D8;
     }
-    temp_v1 = &D_801840E8[var_v0->unk2D9];
+    temp_v1 = &gTechSkillGrowth[var_v0->unk2D9];
     *temp_v1 += 0x32;
-    temp_v1 = &D_801840E8[var_v0->unk2D9];
+    temp_v1 = &gTechSkillGrowth[var_v0->unk2D9];
     temp_a0 = *temp_v1;
     if (temp_a0 >= 0x64) {
         *temp_v1 = temp_a0 - 0x64;
-        temp_a1 = &D_80183CE0[var_v0->unk2D9];
+        temp_a1 = &gTechSkillTables[var_v0->unk2D9];
         temp_a2 = temp_a1->unk2;
         if (temp_a2 < 0xFF) {
             temp_a1->unk2 = temp_a2 + 1;

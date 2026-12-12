@@ -21,7 +21,7 @@
  *                 (battleMgrPaused; file057's pause object resumes step 5 or 6)
  * The labels stay until the object at gGameWork gets its struct (it is used by almost every overlay). */
 
-/* One entry of a fighter's technique table (BattleFighter.techSkill, 0x56 entries copied from D_80183CE0 by
+/* One entry of a fighter's technique table (BattleFighter.techSkill, 0x56 entries copied from gTechSkillTables by
  * battleFighterCopyTechSkills, which counts the entries with `known` set per technique group into techGroupCount). */
 typedef struct BattleTechSkill {
     /* 0x0 */ u8 known;

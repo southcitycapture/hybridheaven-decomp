@@ -3,7 +3,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 D_80164EF0[];
 extern void demo22Cut0Task0Thread0Act0CameraWait();
 extern void demo22Cut0Task0Thread0Act10CameraWait();
 extern void demo22Cut0Task0Thread0Act11Goto12();
@@ -270,6 +269,7 @@ extern void demo22Cut0Task7Thread0Act7();
 extern void demo22Cut0Task7Thread0Act8Talk();
 extern void demo22Cut0Task7Thread0Act9Talk();
 extern u8 entrypoint[];
+extern u8 gModelDobjArgs[];
 extern u32 D_801E999C[];
 extern u32 D_801E99D4[];
 extern u32 D_801E99E4[];
@@ -469,12 +469,12 @@ u32 D_801E9D5C[0x3] = {
 };
 
 u32 D_801E9D68[0x4] = {
-    0x00000321, 0x80000C00, 0x1000000C, (u32)D_80164EF0,
+    0x00000321, 0x80000C00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E9D78[0x8] = {
-    0x00000322, (u32)entrypoint, 0x1000000C, (u32)D_80164EF0,
-    0x00000322, 0x80000A00, 0x1000000C, (u32)D_80164EF0,
+    0x00000322, (u32)entrypoint, 0x1000000C, (u32)gModelDobjArgs,
+    0x00000322, 0x80000A00, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E9D98[0x6] = {
@@ -578,11 +578,11 @@ u32 D_801E9FC8[0xD] = {
     0x00000000,
 };
 
-u32 D_801E9FFC[0x1] = {
+u32 gDemo22Cut0Task4Thread0Step[0x1] = {
     0x00000000,
 };
 
-u32 D_801EA000[0x1] = {
+u32 gDemo22Cut0Task4Thread0Count[0x1] = {
     0x00000000,
 };
 

@@ -35,12 +35,12 @@ extern f32 D_801E7910;
 s32 demo25Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     demo25Cut0Task4Thread1Act1_StructD *temp_v0;
 
-    temp_v0 = (*(demo25Cut0Task4Thread1Act1_StructA **) D_801DAB14)->unk8->unk8->unk24;
+    temp_v0 = (*(demo25Cut0Task4Thread1Act1_StructA **) gDemoTask4Obj)->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = (-6.19999981f);
-        (*(demo25Cut0Task4Thread1Act1_StructA **) D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        (*(demo25Cut0Task4Thread1Act1_StructA **) D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = (-16.8999996f);
-        (*(demo25Cut0Task4Thread1Act1_StructA **) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0x800;
+        (*(demo25Cut0Task4Thread1Act1_StructA **) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        (*(demo25Cut0Task4Thread1Act1_StructA **) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unkC = (-16.8999996f);
+        (*(demo25Cut0Task4Thread1Act1_StructA **) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 = 0x800;
         demoMotionSet(1, 0x02A80046, 0, 0x100, 3.0f);
         return 2;
     }

@@ -14,7 +14,7 @@ extern f64 D_8025D7C8;
 extern f64 D_8025D7D0;
 extern f64 D_8025D7D8;
 extern f64 D_8025D7E0;
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 extern u8 obj077Effects[];
 #define G ((obj077Sound_Struct0 *)gGameWork)
 
@@ -47,7 +47,7 @@ void obj077Sound(obj077Main_Obj *arg0, s32 arg1)
       do
       {
         t = i & 0xFF;
-        motionModelSetPartDisplayList(D_8025DE10, t, D_8017BAD8);
+        motionModelSetPartDisplayList(D_8025DE10, t, gHumanoidFadeDl);
         motionModelSetPartAlpha(D_8025DE10, t & 0xFF, 0);
         i++;
       }

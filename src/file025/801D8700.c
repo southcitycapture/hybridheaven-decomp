@@ -3,16 +3,16 @@
 extern s32 modelCreate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 extern s32 D_801E1BB0;
-extern s32 D_801DBB74;
-extern s32 D_801DBB78;
+extern s32 gDemo26Actor11EMotionSetReq;
+extern s32 gDemo26Actor11EMotionBlendReq;
 extern s32 D_801DBB7C;
 extern s32 D_801DBB80;
 extern void demo26Actor11EWaitBuilt();
 
 void demo26Actor11EInit(s32 arg0, s32 arg1) {
     D_801E1BB0 = arg0;
-    D_801DBB74 = 0;
-    D_801DBB78 = 0;
+    gDemo26Actor11EMotionSetReq = 0;
+    gDemo26Actor11EMotionBlendReq = 0;
     D_801DBB7C = 1;
     D_801DBB80 = 0;
     modelCreate(arg0, 0x11E, 0, 4, demo26Actor11EWaitBuilt);
@@ -57,17 +57,17 @@ void demo26Actor11EMain(struct demo26Actor11EMain_A *arg0, void *arg1) {
         gobjSetMidProc(arg0, (void (*)())D_801D87AC);
         return;
     }
-    if (D_801DBB74 != 0) {
+    if (gDemo26Actor11EMotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo26Actor11EMain_V *)D_801DBB74);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo26Actor11EMain_V *)gDemo26Actor11EMotionSetReq);
         v = arg0->p;
         ((struct demo26Actor11EMain_B *)v)->f = 1;
-        D_801DBB74 = 0;
+        gDemo26Actor11EMotionSetReq = 0;
     }
-    v = (void *)D_801DBB78;
+    v = (void *)gDemo26Actor11EMotionBlendReq;
     if (v != 0) {
         if (motionBlendToAll(arg1, arg0->p, *(struct demo26Actor11EMain_F *)v, (u32)((struct demo26Actor11EMain_F *)v)->c) != 0) {
-            D_801DBB78 = 0;
+            gDemo26Actor11EMotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->p) != 0) {
@@ -86,16 +86,16 @@ void demo26Actor11EMain(struct demo26Actor11EMain_A *arg0, void *arg1) {
 
 
 s32 demo26Actor11EIsBlending(void) {
-    return D_801DBB78 != 0;
+    return gDemo26Actor11EMotionBlendReq != 0;
 }
 
 
 
 s32 demo26Actor11EIsMotionEnded(void) {
-    if (D_801DBB78 != 0) {
+    if (gDemo26Actor11EMotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DBB74 != 0) {
+    if (gDemo26Actor11EMotionSetReq != 0) {
         return 0;
     }
     return D_801DBB7C;
@@ -162,7 +162,7 @@ struct demo26Actor11ESetWhiteAlpha_StructRoot {
     u8 pad[0x5C];
     struct demo26Actor11ESetWhiteAlpha_StructList *list;
 };
-extern u8 D_801DA138[];
+extern u8 gDemoWhiteFadeDl[];
 
 void demo26Actor11ESetWhiteAlpha(u8 arg0) {
     s32 offset;
@@ -182,7 +182,7 @@ void demo26Actor11ESetWhiteAlpha(u8 arg0) {
             } else {
                 data = (*object)->data;
                 data->flags |= 0x100;
-                (*object)->data->callback = (s32)D_801DA138 | 0x40000000;
+                (*object)->data->callback = (s32)gDemoWhiteFadeDl | 0x40000000;
                 (*object)->data->r = 0xFF;
                 (*object)->data->g = 0xFF;
                 (*object)->data->b = 0xFF;

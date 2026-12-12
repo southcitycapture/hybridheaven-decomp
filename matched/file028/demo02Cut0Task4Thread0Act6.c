@@ -17,7 +17,7 @@ struct demo02Cut0Task4Thread0Act6_S2 { u8 pad[0x2C]; struct demo02Cut0Task4Threa
 struct demo02Cut0Task4Thread0Act6_S1 { u8 pad[0x24]; struct demo02Cut0Task4Thread0Act6_S2 *u24; };
 struct demo02Cut0Task4Thread0Act6_S0 { u8 pad[8]; struct demo02Cut0Task4Thread0Act6_S1 *u8; };
 
-#define B ((struct demo02Cut0Task4Thread0Act6_S0 *)D_801DAB14)
+#define B ((struct demo02Cut0Task4Thread0Act6_S0 *)gDemoTask4Obj)
 
 extern s32 demoActor11CIsMotion(s32, u16);
 s32 demo02Cut0Task4Thread0Act6(s32 arg0, s32 arg1) {

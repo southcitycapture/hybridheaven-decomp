@@ -69,8 +69,8 @@ extern s32 kindGetAddr(s32, s32);
 extern void obj075Main();
 extern obj075Init_V gSdataModelDobjDesc;
 extern u8 gGameWork[];
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_80259070[];
 extern u8 D_80259110[];
 extern u8 D_802591B0[];
@@ -107,7 +107,7 @@ void obj075Init(obj075Init_Ctx *arg0, obj075Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xF);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -115,7 +115,7 @@ void obj075Init(obj075Init_Ctx *arg0, obj075Init_Args *arg1) {
     arg1->unk4->unk22 = 0;
     objSetDobjKindModel(arg0, 2, 0x302, 0x15);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
-    arg1->unk8->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unk8->unk30->unk4C = gGameWork[0xF32];
     arg1->unk8->unk30->unk4D = gGameWork[0xF33];
     arg1->unk8->unk30->unk4E = gGameWork[0xF34];
@@ -389,7 +389,7 @@ void obj075CamLine25D(obj075CamLine25D_Arg *arg0, s32 arg1) {
 #undef obj075Sound
 
 #define mathAtan2Tbl13 mathAtan2Tbl13__obj075Sound
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 
 typedef struct obj075Sound_Struct { u8 pad0[0x3C]; u16 unk3C; } obj075Sound_Struct;
 typedef struct obj075Sound_P { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } obj075Sound_P;
@@ -428,7 +428,7 @@ void obj075Sound(obj075Sound_Struct *arg0, s32 arg1) {
         i = 0;
         if (motionModelGetPartCount(D_8025DDF0) > 0) {
             do {
-                D_80151700(D_8025DDF0, i, D_8017BAD8);
+                D_80151700(D_8025DDF0, i, gHumanoidFadeDl);
                 motionModelSetPartAlpha(D_8025DDF0, i, 0);
                 i += 1;
             } while (i < motionModelGetPartCount(D_8025DDF0));
@@ -679,7 +679,7 @@ void obj075SetFlag132(struct obj075SetFlag132_Struct *arg0, struct obj075SetFlag
         arg0->unk3C = 0;
         arg1->unk1C->unk22 = 1;
         for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DDF0); var_s0++) {
-            motionModelSetPartDisplayList(D_8025DDF0, var_s0 & 0xFF, D_8017BAD8);
+            motionModelSetPartDisplayList(D_8025DDF0, var_s0 & 0xFF, gHumanoidFadeDl);
         }
         gobjSetMidProc(arg0, obj075Effects3);
     }

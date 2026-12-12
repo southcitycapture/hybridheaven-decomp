@@ -3,8 +3,8 @@
 
 extern s32 D_801DB640;
 extern s32 D_801DB648;
-extern s32 D_801DB660;
-extern s32 D_801DB664;
+extern s32 gDemo02Actor11BMotionSetReq;
+extern s32 gDemo02Actor11BMotionBlendReq;
 extern s32 D_801DB684;
 extern s32 D_801DB688;
 extern void demo02Actor11BWaitBuilt();
@@ -13,8 +13,8 @@ extern void *modelCreate(void *, u16, u8, u8, s32);
 
 void demo02Actor11BInit(s32 arg0, s32 arg1) {
     D_801DB640 = arg0;
-    D_801DB660 = 0;
-    D_801DB664 = 0;
+    gDemo02Actor11BMotionSetReq = 0;
+    gDemo02Actor11BMotionBlendReq = 0;
     D_801DB684 = 1;
     D_801DB648 = 0;
     D_801DB688 = demoBlinkAdd(arg0, 0x118, 0, 0x118, 3, 0x118, 0, 0x118, 3, 1, 0, 0);
@@ -141,17 +141,17 @@ void demo02Actor11BMain(struct demo02Actor11BMain_S *arg0, struct demo02Actor11B
         gobjSetMidProc(arg0, (void (*)(void))D_801D4F1C);
         return;
     }
-    if (D_801DB660 != 0) {
+    if (gDemo02Actor11BMotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo02Actor11BMain_V *)D_801DB660);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo02Actor11BMain_V *)gDemo02Actor11BMotionSetReq);
         p = arg0->p5C;
         p[0x76] = 1;
-        D_801DB660 = 0;
+        gDemo02Actor11BMotionSetReq = 0;
     }
-    p = (u8 *)D_801DB664;
+    p = (u8 *)gDemo02Actor11BMotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->p5C, *(struct demo02Actor11BMain_V *)p, (u32)*(f32 *)(p + 8)) != 0) {
-            D_801DB664 = 0;
+            gDemo02Actor11BMotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->p5C) != 0) {
@@ -189,16 +189,16 @@ void demo02Actor11BSetPropVisible(s32 arg0) {
 
 
 s32 demo02Actor11BIsBlending(void) {
-    return D_801DB664 != 0;
+    return gDemo02Actor11BMotionBlendReq != 0;
 }
 
 
 
 s32 demo02Actor11BIsMotionEnded(void) {
-    if (D_801DB664 != 0) {
+    if (gDemo02Actor11BMotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DB660 != 0) {
+    if (gDemo02Actor11BMotionSetReq != 0) {
         return 0;
     }
     return D_801DB684;

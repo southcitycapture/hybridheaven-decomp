@@ -1280,17 +1280,17 @@ extern u8 gPlayerParams[];
 extern u8 gBattleModeRecord[];
 extern saveUnpackPlayerData_StructB gCustomCombosP1[];
 extern saveUnpackPlayerData_StructD gItemInventory[];
-extern saveUnpackPlayerData_StructC D_80183CE0[];
+extern saveUnpackPlayerData_StructC gTechSkillTables[];
 
 #define gCustomCombosP1 gCustomCombosP1__saveUnpackPlayerData
 #define gItemInventory gItemInventory__saveUnpackPlayerData
-#define D_80183CE0 D_80183CE0__saveUnpackPlayerData
+#define gTechSkillTables gTechSkillTables__saveUnpackPlayerData
 #define saveUnpackPlayerData_StructA saveUnpackPlayerData_StructA__saveUnpackPlayerData
 #define saveUnpackPlayerData_StructB saveUnpackPlayerData_StructB__saveUnpackPlayerData
 #define saveUnpackPlayerData_StructC saveUnpackPlayerData_StructC__saveUnpackPlayerData
 #define saveUnpackPlayerData_StructD saveUnpackPlayerData_StructD__saveUnpackPlayerData
 #define saveUnpackPlayerData_StructE saveUnpackPlayerData_StructE__saveUnpackPlayerData
-extern u8 D_80183CE0[];
+extern u8 gTechSkillTables[];
 
 
 typedef struct { u8 b[0x9C]; u16 h; } saveUnpackPlayerData_StructA;
@@ -1308,9 +1308,9 @@ void saveUnpackPlayerData(u8 **arg0) {
     *(saveUnpackPlayerData_StructA *)gPlayerParams = *(saveUnpackPlayerData_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].a = *(*arg0)++;
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].h = *(*arg0)++;
-        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].c = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].a = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].h = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)gTechSkillTables)[i].c = *(*arg0)++;
     }
     for (i = 0; i < 0x2D; i++) {
         gItemInventory[i].b = *(*arg0)++;
@@ -1325,14 +1325,14 @@ void saveUnpackPlayerData(u8 **arg0) {
 }
 #undef gCustomCombosP1
 #undef gItemInventory
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef saveUnpackPlayerData_StructA
 #undef saveUnpackPlayerData_StructB
 #undef saveUnpackPlayerData_StructC
 #undef saveUnpackPlayerData_StructD
 #undef saveUnpackPlayerData_StructE
 
-#define D_80183CE0 D_80183CE0__saveUnpackP2Data
+#define gTechSkillTables gTechSkillTables__saveUnpackP2Data
 
 typedef struct saveUnpackP2Data_StructA { s16 b[0x4F]; } saveUnpackP2Data_StructA;
 typedef struct saveUnpackP2Data_StructB { u8 a; u8 pad; u16 b; u8 c; } saveUnpackP2Data_StructB;
@@ -1340,7 +1340,7 @@ typedef struct saveUnpackP2Data_StructC { u8 b[7]; } saveUnpackP2Data_StructC;
 
 extern u8 D_8017DCDE[];
 extern saveUnpackP2Data_StructC gCustomCombosP2[];
-extern u8 D_80183CE0[];
+extern u8 gTechSkillTables[];
 extern u8 gGameWork[];
 
 void saveUnpackP2Data(u8 **arg0) {
@@ -1350,7 +1350,7 @@ void saveUnpackP2Data(u8 **arg0) {
     *(saveUnpackP2Data_StructA *)D_8017DCDE = *(saveUnpackP2Data_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        p = (saveUnpackP2Data_StructB *)(D_80183CE0 + 0x204) + i;
+        p = (saveUnpackP2Data_StructB *)(gTechSkillTables + 0x204) + i;
         p->a = *(*arg0)++;
         p->b = *(*arg0)++;
         p->c = *(*arg0)++;
@@ -1366,7 +1366,7 @@ void saveUnpackP2Data(u8 **arg0) {
         (gBattleModeRecord + 8)[i] = *(*arg0)++;
     }
 }
-#undef D_80183CE0
+#undef gTechSkillTables
 
 
 

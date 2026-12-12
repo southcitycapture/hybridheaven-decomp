@@ -2,9 +2,9 @@
 
 s32 mainIsHiRes();                                /* extern */
 s32 *heapMalloc(u32, s32 *);                     /* extern */
-extern u16 D_800892B0[];
-extern u8 D_80400000[];
-extern u8 D_8038F800[];
+extern u16 gMainWork[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gFrameBuffers[];
 
 struct picScratchAlloc_Struct {
     u8 pad[0xA0];
@@ -27,23 +27,23 @@ s32 *picScratchAlloc(u32 arg0, s32 *arg1) {
     temp_v0 = heapMalloc(arg0, arg1);
     var_a1 = temp_v0;
     if (temp_v0 == NULL) {
-        if (((struct picScratchAlloc_Struct *)D_800892B0)->unkA4 != 0) {
+        if (((struct picScratchAlloc_Struct *)gMainWork)->unkA4 != 0) {
             if (mainIsHiRes() != 0) {
-                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)gMainWork)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
                     var_v1 = idx + 1;
                 }
-                var_a1 = (s32 *)(D_80400000 + (var_v1 << 20));
+                var_a1 = (s32 *)(gFrameBuffersHiRes + (var_v1 << 20));
             } else {
-                idx = ((struct picScratchAlloc_Struct *)D_800892B0)->unkA0;
+                idx = ((struct picScratchAlloc_Struct *)gMainWork)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
                 } else {
                     var_v1 = idx + 1;
                 }
-                var_a1 = (s32 *)(D_8038F800 + var_v1 * 0x25800);
+                var_a1 = (s32 *)(gFrameBuffers + var_v1 * 0x25800);
             }
         } else {
             return NULL;

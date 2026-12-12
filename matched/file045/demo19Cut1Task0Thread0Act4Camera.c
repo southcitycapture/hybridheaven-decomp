@@ -20,7 +20,7 @@ struct demo19Cut0Task4Thread0Act2_Node {
     u8 pad0[0x8];
     struct demo19Cut0Task4Thread0Act2_Mid *unk8;
 };
-extern struct demo19Cut0Task4Thread0Act2_Node *D_801DAB14;
+extern struct demo19Cut0Task4Thread0Act2_Node *gDemoTask4Obj;
 extern void D_8038BD88(f32, f32, f32);
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern void demoCamSetEye(f32, f32, f32);
@@ -44,7 +44,7 @@ s32 demo19Cut1Task0Thread0Act4Camera(s32 arg0, s32 arg1) {
         struct demo19Cut1Task0Thread0Act4Camera_StructD *unk2C;
     };
 
-#define P ((struct demo19Cut1Task0Thread0Act4Camera_StructN *)D_801DAB14)
+#define P ((struct demo19Cut1Task0Thread0Act4Camera_StructN *)gDemoTask4Obj)
     demoCamSetNear(5.0f);
     demoCamSetFov(33.2999992f);
     demoCamSetEye((-223.100006f), 12.8999996f, -3.9f);

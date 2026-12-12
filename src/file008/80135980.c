@@ -54,7 +54,7 @@ void obj024Init(s32 arg0, s32 arg1) {
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj024Main
 #define gKindTable gKindTable__obj024Main
-#define D_8017AE98 D_8017AE98__obj024Main
+#define gModelSetupDlTexEdge gModelSetupDlTexEdge__obj024Main
 #define gGameWork gGameWork__obj024Main
 #define resSegToAddr resSegToAddr__obj024Main
 #define dobjCreateWrapper dobjCreateWrapper__obj024Main
@@ -125,7 +125,7 @@ struct obj024Main_StructAnimData { u8 pad[12]; s32 unkC; };
 typedef struct obj024Main_StructAnim { u16 *unk0; struct obj024Main_StructAnimData *unk4; } obj024Main_StructAnim;
 extern u8 gSdataModelDobjDesc[];
 extern u8 D_3000210[];
-extern u8 D_8017AE98[];
+extern u8 gModelSetupDlTexEdge[];
 extern obj024Main_StructAnim *gKindTable[];
 extern void *dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -169,7 +169,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk20 = f;
         (*arg1)->unk30->unk1C = f;
         (*arg1)->unk30->unk18 = f;
-        (*arg1)->unk30->unk30 = (s32)D_8017AE98;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlTexEdge;
         objSetDobjFromPlacement(arg0, 0);
         (*arg1)->unk22 = 0;
         gobjSetMidProc(arg0, obj024TriggerMain);
@@ -237,7 +237,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
 #undef INIT_ANIM
 #undef gSdataModelDobjDesc
 #undef gKindTable
-#undef D_8017AE98
+#undef gModelSetupDlTexEdge
 #undef gGameWork
 #undef resSegToAddr
 #undef dobjCreateWrapper

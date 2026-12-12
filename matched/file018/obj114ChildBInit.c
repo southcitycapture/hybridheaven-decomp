@@ -8,13 +8,13 @@ typedef struct obj114ChildCInit_StructGlobal {
     u8 unkBA2;
 } obj114ChildCInit_StructGlobal;
 extern obj114ChildCInit_StructGlobal gGameWork;
-extern u8 D_80258FE0[];
-extern u8 *D_8025C6F0;
+extern u8 gObj114ChildGfx[];
+extern u8 *gObj114Instance;
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void gobjDestroy(void *);
 extern void gobjSetMidProc(void *, void *);
 extern s32 dobjCreateWrapper(void *, void *);
@@ -154,7 +154,7 @@ void obj114ChildBInit(obj114ChildBInit_StructArg *arg0, obj114ChildBInit_StructO
 loop:
     if (dobjCreateWrapper(arg0, gSdataModelDobjDesc) == 0) {
         gobjDestroy(arg0);
-        D_8025C728[arg0->unk90].unk0 = 0;
+        gObj114ChildSlots[arg0->unk90].unk0 = 0;
         return;
     }
     i++;
@@ -163,7 +163,7 @@ loop:
     }
     gobjCollectDobjs(arg0);
     arg0->unk44 = 10.0f;
-    base = ((obj114ChildBInit_StructGlobal *)D_8025C6F0)->unk24->unk2C->unk12;
+    base = ((obj114ChildBInit_StructGlobal *)gObj114Instance)->unk24->unk2C->unk12;
     switch (arg0->unk92) {
     case 0:
         angle = base + -256.0;
@@ -187,9 +187,9 @@ loop:
         break;
     }
     arg0->unk2C |= 0x60;
-    if (D_8025C6F0 != NULL) {
-        value = ((obj114ChildBInit_StructGlobal *)D_8025C6F0)->unk5C;
-        gobjCollectDobjs(D_8025C6F0);
+    if (gObj114Instance != NULL) {
+        value = ((obj114ChildBInit_StructGlobal *)gObj114Instance)->unk5C;
+        gobjCollectDobjs(gObj114Instance);
         humanoidGetNodePos(pos, (s32)arg1, value, 6);
         gobjCollectDobjs(arg0);
     }
@@ -197,7 +197,7 @@ loop:
     kindGetSegAddr(arg0, (s32)(*arg1)->unk30->unk40, 0x3D0, 6);
     (*arg1)->unk30->unk3A = 0;
     (*arg1)->unk30->unk24 = 0x60300;
-    (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
     D_800062F8(*arg1, 0x80000600);
     scale = (0.10000000149011612f);
     (*arg1)->unk30->unk18 = scale;
@@ -213,7 +213,7 @@ loop:
     (*arg1)->unk30->unk4 = pos[0];
     (*arg1)->unk30->unk8 = pos[1];
     (*arg1)->unk30->unkC = pos[2];
-    D_8025C728[arg0->unk90].unk0 = 1;
+    gObj114ChildSlots[arg0->unk90].unk0 = 1;
     arg0->unk92 = 2;
     arg0->unk94 = 0;
     obj114ChildTakeSlot((struct obj114ChildTakeSlot_Struct *)arg0);

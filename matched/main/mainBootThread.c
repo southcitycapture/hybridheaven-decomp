@@ -35,11 +35,11 @@ extern u8 D_8005C2A0[];
 extern u8 gMainSched[];
 extern s32 D_8005CD78;
 extern u8 D_800CE9C0[];
-extern u8 D_800F41C0[];
-extern u8 D_800F51C0[];
+extern u8 gFontGlyphTex[];
+extern u8 gMsgLineTex[];
 extern u8 D_80107830[];
 extern u8 D_80162DD0[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffers[];
 extern u8 func_801BF1A0[];
 
 void mainBootThread(s32 arg0) {
@@ -76,11 +76,11 @@ void mainBootThread(s32 arg0) {
     joyInitControllers();
     resClearTable();
     fileLoad(2, D_800CE9C0);
-    fileLoad(4, D_800F41C0);
-    fileLoad(5, D_8038F800);
-    fileLoad(7, D_800F51C0);
+    fileLoad(4, gFontGlyphTex);
+    fileLoad(5, gFrameBuffers);
+    fileLoad(7, gMsgLineTex);
     fileLoad(8, D_80107830);
-    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    heapInit(func_801BF1A0, gFrameBuffers - func_801BF1A0);
     initobj(0xA, 0x64, 0xA, 0xA, 0xA);
     gobjCreate(D_80162DD0);
     gameSetFrameInterval(2);

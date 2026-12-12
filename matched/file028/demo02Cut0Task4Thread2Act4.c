@@ -22,10 +22,10 @@ typedef struct demo02Cut0Task4Thread2Act4_StructA {
 } demo02Cut0Task4Thread2Act4_StructA;
 
 s32 demo02Cut0Task4Thread2Act4(s32 arg0, s32 arg1) {
-    ((demo02Cut0Task4Thread2Act4_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk4 = -79.0f;
-    ((demo02Cut0Task4Thread2Act4_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-    ((demo02Cut0Task4Thread2Act4_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = -29.0f;
-    ((demo02Cut0Task4Thread2Act4_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0;
+    ((demo02Cut0Task4Thread2Act4_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk4 = -79.0f;
+    ((demo02Cut0Task4Thread2Act4_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+    ((demo02Cut0Task4Thread2Act4_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unkC = -29.0f;
+    ((demo02Cut0Task4Thread2Act4_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0;
     demoMotionSet(2, 0x03200031, 0, 0x1001, 1.0f);
     return 5;
 }

@@ -13,7 +13,7 @@ struct battleCmdCButtonSetLayout_Struct {
     u8 unk6B;
 };
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 s32 battleCmdFailMarkExists(void);
 s32 battleCmdFailMarkCreate(void);
 

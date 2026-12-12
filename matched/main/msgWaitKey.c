@@ -8,7 +8,7 @@ typedef struct msgWaitKey_Struct {
 void msgWaitKey(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     if (msgIsTextAnimating() != 0) {
         D_8008EE82 = 0;
     } else {

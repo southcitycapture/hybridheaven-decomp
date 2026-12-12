@@ -1,7 +1,7 @@
 #include "context.h"
 extern u16 *D_801CFCF0;
 void debugMenuState2(s32 arg0, s32 arg1);
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern s32 gobjCreateChild(s32, void *);
 
 extern void joySetRepeat(s32, s32, s32, s32);
@@ -12,7 +12,7 @@ typedef struct debugMenuInit_Arg0 {
 } debugMenuInit_Arg0;
 
 void debugMenuInit(debugMenuInit_Arg0 *arg0, s32 arg1) {
-    gobjCreateChild(arg0, D_80044090);
+    gobjCreateChild(arg0, gMsgDesc);
     D_801CFCF0 = &arg0->unk90;
     *D_801CFCF0 = 0;
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);

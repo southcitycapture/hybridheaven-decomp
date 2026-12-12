@@ -3,7 +3,7 @@
 extern f32 D_801FC908;
 extern f32 D_801FC90C;
 
-#define FUNC_801EF330_NDATA (((GObj *)D_801DAB14)->child->child->child->child->child->dobjs->ndata)
+#define FUNC_801EF330_NDATA (((GObj *)gDemoTask4Obj)->child->child->child->child->child->dobjs->ndata)
 
 s32 demo00Cut2Task4Thread4Act7Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x05E5593A) != 0) {

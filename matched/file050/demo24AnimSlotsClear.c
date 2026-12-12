@@ -21,6 +21,6 @@ void demo24AnimSlotsClear(void) {
     for (i = 0; i < 14; i++) {
         D_801E3D90[i] = 0;
         D_801E3DC8[i] = 0;
-        ((demo24AnimSlotsClear_Struct0 *)D_8038D8D0)->items[i]->flag = 0;
+        ((demo24AnimSlotsClear_Struct0 *)gDemoMeshDobjs)->items[i]->flag = 0;
     }
 }

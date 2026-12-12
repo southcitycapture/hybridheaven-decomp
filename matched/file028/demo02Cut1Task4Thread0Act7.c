@@ -6,7 +6,7 @@ struct demo02Cut1Task4Thread0Act7_Struct { u8 pad[8]; struct demo02Cut1Task4Thre
 extern s32 demo02Actor2FIsAtMotionFrame(s32, s32);
 extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 extern f32 D_802089D4;
-#define ROOT ((struct demo02Cut1Task4Thread0Act7_Struct *)D_801DAB14)
+#define ROOT ((struct demo02Cut1Task4Thread0Act7_Struct *)gDemoTask4Obj)
 
 s32 demo02Cut1Task4Thread0Act7(s32 arg0, s32 arg1) {
     s32 v = D_80206298;

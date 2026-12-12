@@ -20,8 +20,8 @@ struct demo17Cut0Task3Thread1Act1Wait_Struct3 {
     u8 pad0[4];
     struct demo17Cut0Task3Thread1Act1Wait_Struct2 *unk4;
 };
-extern struct demo17Cut0Task3Thread1Act1Wait_Struct3 *D_8038D8D0;
-#define ENTRY(off) (*(struct demo17Cut0Task3Thread1Act1Wait_Struct2 **)((u8 *)D_8038D8D0 + (off)))
+extern struct demo17Cut0Task3Thread1Act1Wait_Struct3 *gDemoMeshDobjs;
+#define ENTRY(off) (*(struct demo17Cut0Task3Thread1Act1Wait_Struct2 **)((u8 *)gDemoMeshDobjs + (off)))
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32, s32, s32);
 extern void demoTimerStop(s32, s32);

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 
 
@@ -17,7 +17,7 @@ extern f32 D_801E7918;
 extern f32 D_801E791C;
 extern f32 D_801E7920;
 
-#define ROOT ((demo25Cut0Task4Thread1Act29_S0 *)D_801DAB14)
+#define ROOT ((demo25Cut0Task4Thread1Act29_S0 *)gDemoTask4Obj)
 
 s32 demo25Cut0Task4Thread1Act29(s32 arg0, s32 arg1) {
     f32 t;

@@ -4,7 +4,7 @@ extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
 struct debugObjMoveByPad_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
-extern struct debugObjMoveByPad_G D_800892B0;
+extern struct debugObjMoveByPad_G gMainWork;
 extern u8 D_801E3B00[];
 extern u8 D_801E3B0C[];
 extern u8 D_801E3B18[];
@@ -15,7 +15,7 @@ struct debugObjMoveByPad_S0 { u8 pad0[8]; struct debugObjMoveByPad_S1 *unk8; };
 extern struct debugObjMoveByPad_S0 *D_801BBC40;
 
 #define CNT (*(u8 *)&D_801E4A90)
-#define BTN (D_800892B0.unk1C6)
+#define BTN (gMainWork.unk1C6)
 #define P (s0->unk24->unk30)
 
 void debugObjMoveByPad(void) {
@@ -24,7 +24,7 @@ void debugObjMoveByPad(void) {
     s32 n;
     u16 b;
 
-    b = D_800892B0.unk1C8;
+    b = gMainWork.unk1C8;
     if (b & 0x800) {
         CNT += 1;
     }

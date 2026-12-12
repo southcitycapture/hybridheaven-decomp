@@ -24,9 +24,9 @@ void demo20Dobj3ScalePulse(void) {
     }
     d = (f32) v / 60.0f;
     t = 4.0f * d + 1.0f;
-    ((struct demo20Dobj3ScalePulse_StructA *)D_8038D8D0->unkC)->unk30->a = t;
-    ((struct demo20Dobj3ScalePulse_StructA *)D_8038D8D0->unkC)->unk30->b = t;
-    ((struct demo20Dobj3ScalePulse_StructA *)D_8038D8D0->unkC)->unk30->c = t;
+    ((struct demo20Dobj3ScalePulse_StructA *)gDemoMeshDobjs->unkC)->unk30->a = t;
+    ((struct demo20Dobj3ScalePulse_StructA *)gDemoMeshDobjs->unkC)->unk30->b = t;
+    ((struct demo20Dobj3ScalePulse_StructA *)gDemoMeshDobjs->unkC)->unk30->c = t;
     D_801EA7A4 += 1;
     v1 = D_801EA7A4;
     if (v1 >= 0x3C) {

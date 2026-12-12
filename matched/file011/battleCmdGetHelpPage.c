@@ -29,7 +29,7 @@ extern void battleCmdAttackMenu();
 extern void battleCmdTechList();
 extern void battleCmdDefenseDir8Select();
 extern void battleCmdDefenseDir2Init();
-#define G ((struct battleCmdGetHelpPage_Struct *)D_8023E3B8)
+#define G ((struct battleCmdGetHelpPage_Struct *)gBattleCmdObj)
 
 u8 battleCmdGetHelpPage(void) {
     struct battleCmdGetHelpPage_Part *a2;

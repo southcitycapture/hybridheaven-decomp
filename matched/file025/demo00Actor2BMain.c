@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
-extern s32 D_801DB164;
+extern s32 gDemo00Actor2BMotionSetReq;
 extern s32 D_801DB168;
 extern s32 D_801DB16C;
 extern s32 D_801DB170;
@@ -39,12 +39,12 @@ void demo00Actor2BMain(struct demo00Actor2BMain_StructT *arg0, struct demo00Acto
         gobjSetMidProc(arg0, (void (*)(void))D_801D182C);
         return;
     }
-    if (D_801DB164 != 0) {
+    if (gDemo00Actor2BMotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo00Actor2BMain_StructA *)D_801DB164);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo00Actor2BMain_StructA *)gDemo00Actor2BMotionSetReq);
         q = arg0->u5C;
         q->u76 = 1;
-        D_801DB164 = 0;
+        gDemo00Actor2BMotionSetReq = 0;
     }
     p = (struct demo00Actor2BMain_StructB *)D_801DB168;
     if (p != 0) {

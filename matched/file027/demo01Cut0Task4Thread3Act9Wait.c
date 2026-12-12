@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 demoTimeElapsed(u64);
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 typedef struct demo01Cut0Task4Thread3Act9Wait_Detail {
@@ -23,10 +23,10 @@ typedef struct demo01Cut0Task4Thread3Act9Wait_Node {
 } demo01Cut0Task4Thread3Act9Wait_Node;
 s32 demo01Cut0Task4Thread3Act9Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0) != 0) {
-        ((demo01Cut0Task4Thread3Act9Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = (-3.4000001f);
-        ((demo01Cut0Task4Thread3Act9Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((demo01Cut0Task4Thread3Act9Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 14.6999998f;
-        ((demo01Cut0Task4Thread3Act9Wait_Node *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
+        ((demo01Cut0Task4Thread3Act9Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = (-3.4000001f);
+        ((demo01Cut0Task4Thread3Act9Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((demo01Cut0Task4Thread3Act9Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 14.6999998f;
+        ((demo01Cut0Task4Thread3Act9Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
         demoMotionSet(3, 0x01B8001A, 0, 0, 1.5f);
         return 0xA;
     }

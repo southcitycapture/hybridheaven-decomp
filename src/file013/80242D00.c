@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern f32 D_80249B30;
-extern s32 D_8008D5D4;
+extern s32 gGobjCurrent;
 extern s32 D_801BCC78;
 extern s32 objStructStart(void *arg0, void *arg1);
 extern s32 evtFlagTest(s32 arg0);
@@ -29,11 +29,11 @@ typedef struct func_80242D00_Struct {
 void func_80242D00(void) {
     void *temp_a0;
 
-    fxSpawnJointSpark((s32)D_8008D5D4, 0.0f);
-    temp_a0 = ((func_80242D00_Struct *)D_8008D5D4)->unk64;
+    fxSpawnJointSpark((s32)gGobjCurrent, 0.0f);
+    temp_a0 = ((func_80242D00_Struct *)gGobjCurrent)->unk64;
     if (temp_a0 != NULL) {
         gobjDestroy(temp_a0);
-        ((func_80242D00_Struct *)D_8008D5D4)->unk64 = NULL;
+        ((func_80242D00_Struct *)gGobjCurrent)->unk64 = NULL;
     }
 }
 
@@ -41,7 +41,7 @@ void func_80242D00(void) {
 extern s32 fxCreatureDissolve(void *, s32, s32);
 
 void func_80242D50(void) {
-    fxCreatureDissolve(D_8008D5D4, 0xFF, 0x40);
+    fxCreatureDissolve(gGobjCurrent, 0xFF, 0x40);
 }
 
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern struct demo04Cut0Task3Thread3Act13_StructC *D_8038D8D0;
+extern struct demo04Cut0Task3Thread3Act13_StructC *gDemoMeshDobjs;
 extern f64 func_80034C24();
 extern s32 demoTimeElapsed(u64);
 extern void demoTimerStop(s32, s32);
@@ -17,13 +17,13 @@ s32 demo04Cut0Task3Thread1Act12Wait(s32 arg0, s32 arg1) {
 
     if (demoTimeElapsed(0x0138CE20) != 0) {
         demoTimerStop(3, 1);
-        ((demo04Cut0Task3Thread1Act10_StructB *)(*(demo04Cut0Task3Thread1Act10_StructD **)&D_8038D8D0)->unk4->unk30)->unk4B = 0x7F;
+        ((demo04Cut0Task3Thread1Act10_StructB *)(*(demo04Cut0Task3Thread1Act10_StructD **)&gDemoMeshDobjs)->unk4->unk30)->unk4B = 0x7F;
         return 0xD;
     }
     r = demoTimerGetMicros(3, 1);
     t = (func_80034C24(r) / 1000000.0 / four) * 24.0;
     d = func_80034C24(r);
-    ((demo04Cut0Task3Thread1Act10_StructA *)(*(demo04Cut0Task3Thread1Act10_StructD **)&D_8038D8D0)->unk4->unk30)->unk12 = ((demo04Cut0Task3Thread1Act10_StructA *)(*(demo04Cut0Task3Thread1Act10_StructD **)&D_8038D8D0)->unk4->unk30)->unk12 - (s16)(2048.0f * t / 90.0f);
-    ((demo04Cut0Task3Thread1Act10_StructB *)(*(demo04Cut0Task3Thread1Act10_StructD **)&D_8038D8D0)->unk4->unk30)->unk4B = (u32)(f32)(d / 1000000.0 / four * 127.0);
+    ((demo04Cut0Task3Thread1Act10_StructA *)(*(demo04Cut0Task3Thread1Act10_StructD **)&gDemoMeshDobjs)->unk4->unk30)->unk12 = ((demo04Cut0Task3Thread1Act10_StructA *)(*(demo04Cut0Task3Thread1Act10_StructD **)&gDemoMeshDobjs)->unk4->unk30)->unk12 - (s16)(2048.0f * t / 90.0f);
+    ((demo04Cut0Task3Thread1Act10_StructB *)(*(demo04Cut0Task3Thread1Act10_StructD **)&gDemoMeshDobjs)->unk4->unk30)->unk4B = (u32)(f32)(d / 1000000.0 / four * 127.0);
     return 0xC;
 }

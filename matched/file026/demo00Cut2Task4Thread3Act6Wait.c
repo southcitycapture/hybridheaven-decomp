@@ -18,7 +18,7 @@ struct demo00Cut2Task4Thread3Act6Wait_N {
     u8 pad2[4];
     struct demo00Cut2Task4Thread3Act6Wait_S2 *unk2C;
 };
-#define P ((*(struct demo00Cut2Task4Thread3Act6Wait_N **)&D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C)
+#define P ((*(struct demo00Cut2Task4Thread3Act6Wait_N **)&gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk24->unk2C)
 
 s32 demo00Cut2Task4Thread3Act6Wait(s32 arg0, s32 arg1) {
     s32 v = D_801FB5FC;

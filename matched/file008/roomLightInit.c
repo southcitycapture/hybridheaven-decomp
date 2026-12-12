@@ -16,13 +16,13 @@ extern void gobjSetMidProc(void *, s32);
 extern s32 dobjCreateWrapper(s32, void *);
 extern s32 gobjCollectDobjs(s32);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017B768[];
+extern u8 gRoomLightsDl[];
 extern u8 roomLightMain[];
 
 void roomLightInit(s32 arg0, roomLightInit_StructA **arg1) {
     dobjCreateWrapper(arg0, gSdataModelDobjDesc);
     gobjCollectDobjs(arg0);
-    (*arg1)->unk30->unk30 = D_8017B768;
+    (*arg1)->unk30->unk30 = gRoomLightsDl;
     (*arg1)->unk24 = -3;
     gobjSetMidProc(arg0, roomLightMain);
 }

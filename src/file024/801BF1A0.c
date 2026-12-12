@@ -20,7 +20,7 @@ void obj005Main(s32 arg0, s32 arg1) {
 #define debugMenuState2 debugMenuState2__debugMenuInit
 extern u16 *D_801CFCF0;
 void debugMenuState2(s32 arg0, s32 arg1);
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern s32 gobjCreateChild(s32, void *);
 
 extern void joySetRepeat(s32, s32, s32, s32);
@@ -30,7 +30,7 @@ typedef struct debugMenuInit_Arg0 {
     u16 unk90;
 } debugMenuInit_Arg0;
 void debugMenuInit(debugMenuInit_Arg0 *arg0, s32 arg1) {
-    gobjCreateChild(arg0, D_80044090);
+    gobjCreateChild(arg0, gMsgDesc);
     D_801CFCF0 = &arg0->unk90;
     *D_801CFCF0 = 0;
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
@@ -67,14 +67,14 @@ typedef struct debugMenuCloseTitle_Struct {
     s16 unk98;
 } debugMenuCloseTitle_Struct;
 
-extern debugMenuCloseTitle_Struct D_800892B0;
+extern debugMenuCloseTitle_Struct gMainWork;
 
 void debugMenuCloseTitle(s32 arg0, s32 arg1) {
     camera_delete(0x80);
-    D_800892B0.unk92 = 0;
-    D_800892B0.unk94 = 0;
-    D_800892B0.unk96 = 0;
-    D_800892B0.unk98 = 0;
+    gMainWork.unk92 = 0;
+    gMainWork.unk94 = 0;
+    gMainWork.unk96 = 0;
+    gMainWork.unk98 = 0;
     titleDestroy();
     gobjSetMidProc(arg0, debugMenuDraw);
 }
@@ -146,7 +146,7 @@ void debugMenuDraw(s32 arg0, s32 arg1) {
     gobjSetMidProc(arg0, debugMenuMain);
 }
 
-#define D_800892B0 D_800892B0__debugMenuMain
+#define gMainWork gMainWork__debugMenuMain
 #define gGameWork gGameWork__debugMenuMain
 #define D_801CE8A8 D_801CE8A8__debugMenuMain
 #define D_801CE8B0 D_801CE8B0__debugMenuMain
@@ -175,7 +175,7 @@ typedef struct debugMenuCloseTitle_Struct {
     s16 unk96;
     s16 unk98;
 } debugMenuCloseTitle_Struct;
-extern debugMenuCloseTitle_Struct D_800892B0;
+extern debugMenuCloseTitle_Struct gMainWork;
 
 
 typedef struct debugMenuMain_StructInput {
@@ -217,7 +217,7 @@ typedef struct debugMenuMain_Menu {
     u16 selection;
 } debugMenuMain_Menu;
 #define MENU (*(debugMenuMain_Menu *)D_801CFCF0)
-#define INPUT (*(debugMenuMain_StructInput *)&D_800892B0)
+#define INPUT (*(debugMenuMain_StructInput *)&gMainWork)
 
 void debugMenuMain(s32 arg0, s32 arg1) {
     if ((INPUT.buttons & 0x808) || (INPUT.repeat & 0x800)) {
@@ -311,7 +311,7 @@ void debugMenuMain(s32 arg0, s32 arg1) {
 }
 #undef MENU
 #undef INPUT
-#undef D_800892B0
+#undef gMainWork
 #undef gGameWork
 #undef D_801CE8A8
 #undef D_801CE8B0
@@ -338,8 +338,8 @@ void debugMenuMain(s32 arg0, s32 arg1) {
 #define D_80005E44 D_80005E44__obj006Init
 #define D_8012C784 D_8012C784__obj006Init
 #define gNdataModelDobjDesc gNdataModelDobjDesc__obj006Init
-#define D_8017AE98 D_8017AE98__obj006Init
-#define D_8017B558 D_8017B558__obj006Init
+#define gModelSetupDlTexEdge gModelSetupDlTexEdge__obj006Init
+#define gRenderPrimTexXluNoCullDl gRenderPrimTexXluNoCullDl__obj006Init
 #define dobjCreateChild dobjCreateChild__obj006Init
 #define gobjCollectDobjs gobjCollectDobjs__obj006Init
 #define objSetDobjFromPlacement objSetDobjFromPlacement__obj006Init
@@ -399,12 +399,12 @@ typedef struct obj006Init_Struct_B {
 extern void *dobjCreateChild(s32, void *, void *);
 extern s32 D_80005E44(void *, void *);
 extern void D_8012C784(void *, s32, s32);
-extern u8 D_8017AE98[];
-extern u8 D_8017B558[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gRenderPrimTexXluNoCullDl[];
 #undef D_80005E44
 #undef gNdataModelDobjDesc
-#undef D_8017AE98
-#undef D_8017B558
+#undef gModelSetupDlTexEdge
+#undef gRenderPrimTexXluNoCullDl
 #undef dobjCreateChild
 #undef gobjCollectDobjs
 #undef objSetDobjFromPlacement
@@ -415,8 +415,8 @@ extern u8 D_8017B558[];
 #undef obj006Main_S2
 #define D_80005E44 D_80005E44__obj006Init_8805a62e
 #define gNdataModelDobjDesc gNdataModelDobjDesc__obj006Init_8805a62e
-#define D_8017AE98 D_8017AE98__obj006Init_8805a62e
-#define D_8017B558 D_8017B558__obj006Init_8805a62e
+#define gModelSetupDlTexEdge gModelSetupDlTexEdge__obj006Init_8805a62e
+#define gRenderPrimTexXluNoCullDl gRenderPrimTexXluNoCullDl__obj006Init_8805a62e
 #define dobjCreateChild dobjCreateChild__obj006Init_8805a62e
 #define gobjCollectDobjs gobjCollectDobjs__obj006Init_8805a62e
 #define objSetDobjFromPlacement objSetDobjFromPlacement__obj006Init_8805a62e
@@ -479,8 +479,8 @@ typedef struct obj006Init_Struct_B {
 } obj006Init_Struct_B;
 extern void *dobjCreateChild(s32, void *, void *);
 extern s32 D_80005E44(void *, void *);
-extern u8 D_8017AE98[];
-extern u8 D_8017B558[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gRenderPrimTexXluNoCullDl[];
 void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     f32 k;
     s32 c = 0x64;
@@ -500,7 +500,7 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg0->unk24->unk2C->unkC = -34.0f;
     arg0->unk24->unk2C->unk10 += 0x155;
     arg1->unk0->unk2C->unk24 |= 0x100;
-    arg1->unk0->unk2C->unk30 = D_8017B558;
+    arg1->unk0->unk2C->unk30 = gRenderPrimTexXluNoCullDl;
     arg1->unk0->unk2C->unk48 = 0;
     arg1->unk0->unk2C->unk49 = c;
     arg1->unk0->unk2C->unk4A = c;
@@ -515,13 +515,13 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg1->unk4->unk2C->unk18 = k;
     arg1->unk4->unk2C->unk1C = k;
     arg1->unk4->unk2C->unk20 = k;
-    arg1->unk4->unk2C->unk30 = D_8017AE98;
+    arg1->unk4->unk2C->unk30 = gModelSetupDlTexEdge;
     gobjSetMidProc((s32)arg0, obj006Main);
 }
 #undef D_80005E44
 #undef gNdataModelDobjDesc
-#undef D_8017AE98
-#undef D_8017B558
+#undef gModelSetupDlTexEdge
+#undef gRenderPrimTexXluNoCullDl
 #undef dobjCreateChild
 #undef gobjCollectDobjs
 #undef objSetDobjFromPlacement
@@ -536,8 +536,8 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
 #undef obj006Main_S2
 #define D_80005E44 D_80005E44__obj006Init
 #define gNdataModelDobjDesc gNdataModelDobjDesc__obj006Init
-#define D_8017AE98 D_8017AE98__obj006Init
-#define D_8017B558 D_8017B558__obj006Init
+#define gModelSetupDlTexEdge gModelSetupDlTexEdge__obj006Init
+#define gRenderPrimTexXluNoCullDl gRenderPrimTexXluNoCullDl__obj006Init
 #define dobjCreateChild dobjCreateChild__obj006Init
 #define gobjCollectDobjs gobjCollectDobjs__obj006Init
 #define objSetDobjFromPlacement objSetDobjFromPlacement__obj006Init
@@ -549,8 +549,8 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
 #undef D_80005E44
 #undef D_8012C784
 #undef gNdataModelDobjDesc
-#undef D_8017AE98
-#undef D_8017B558
+#undef gModelSetupDlTexEdge
+#undef gRenderPrimTexXluNoCullDl
 #undef dobjCreateChild
 #undef gobjCollectDobjs
 #undef objSetDobjFromPlacement

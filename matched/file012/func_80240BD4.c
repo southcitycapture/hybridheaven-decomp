@@ -5,7 +5,7 @@ extern s32 motionPlay(s32 a0, void *a1);
 extern u16 motionScaleFrames(u16 a0);
 extern void modelPlayVoiceResetExtra(void *a0, s32 a1, u8 a2);
 extern void battlePlaySoundAtObj(void *, u16, f32);
-extern u8 D_80248C48[];
+extern u8 gCpuKindMotionTable[];
 extern u16 D_80249500;
 void func_80240D98(s32 arg0, s32 arg1);
 
@@ -14,7 +14,7 @@ void func_80240BD4(func_802408F0_Struct *arg0, s32 arg1) {
     func_80240BD4_StructB *sb;
 
     sa = arg0->unk5C;
-    sb = (func_80240BD4_StructB *)(D_80248C48 + D_80249500 * 16);
+    sb = (func_80240BD4_StructB *)(gCpuKindMotionTable + D_80249500 * 16);
     if (sa->w20 == motionScaleFrames((u32)(sa->f24 * sb->b8))) {
         if ((D_80249500 == 2) || (D_80249500 == 3)) {
             battlePlaySoundAtObj(arg0, 0x509, 1.0f);

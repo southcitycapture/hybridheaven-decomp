@@ -8,7 +8,7 @@ struct obj022CheckContact_Node {
     struct obj022CheckContact_Node *unk2C;
 };
 extern struct obj022CheckContact_Node *D_801BBCD0;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 
 extern void *humanoidGetNodePos(void *, void *, void *, u16);

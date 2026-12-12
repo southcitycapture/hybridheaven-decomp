@@ -11,7 +11,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216B9C;
 extern playerResumeEnd_Table D_80216BA8;
 extern void motionSetLoop(s32, void *);
@@ -111,7 +111,7 @@ u16 arg3;
             state = STATE;
             if (state->flags & 2) {
                 D_80216BF4 = 0;
-                MOVE(D_80216B90, 10);
+                MOVE(gPlayerIdleMotionReq, 10);
             } else {
                 state->id = 0x1680058;
                 state->frame = 0;
@@ -191,7 +191,7 @@ u16 arg3;
         break;
     case 0x168003E:
     default:
-        MOVE(D_80216B90, 5);
+        MOVE(gPlayerIdleMotionReq, 5);
         FLAGS |= 0x80;
         divisor = 1.2;
         X /= divisor;

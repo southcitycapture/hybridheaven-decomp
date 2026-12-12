@@ -613,12 +613,12 @@ u32 D_80245AD0[0xA6] = {
     0xF000FD00, 0xFFFFFFFF,
 };
 
-u32 D_80245D68[0x5] = {
+u32 gObj018Desc[0x5] = {
     0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj018Init,
     (u32)objCommonAft,
 };
 
-u32 D_80245D7C[0xA] = {
+u32 gObj020Desc[0xA] = {
     0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj020Init,
     (u32)objCommonAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
     (u32)func_802408F0, (u32)objCommonAft,
@@ -906,7 +906,7 @@ u32 D_80246C64[0x3] = {
     0x01910023, 0x00000100, 0x3F800000,
 };
 
-u32 D_80246C70[0x3] = {
+u32 gObj045TurnBackMotion[0x3] = {
     0x01910024, 0x00000000, 0x3F800000,
 };
 

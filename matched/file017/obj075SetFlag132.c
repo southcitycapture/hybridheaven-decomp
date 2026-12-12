@@ -21,7 +21,7 @@ extern void evtFlagSet(s32 arg0);
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 motionModelGetPartCount(s32 arg0);
 extern s32 motionModelSetPartDisplayList(void *, s32, s32);
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 extern s32 D_8025DDF0;
 extern void obj075Effects3();
 
@@ -35,7 +35,7 @@ void obj075SetFlag132(struct obj075SetFlag132_Struct *arg0, struct obj075SetFlag
         arg0->unk3C = 0;
         arg1->unk1C->unk22 = 1;
         for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DDF0); var_s0++) {
-            motionModelSetPartDisplayList(D_8025DDF0, var_s0 & 0xFF, D_8017BAD8);
+            motionModelSetPartDisplayList(D_8025DDF0, var_s0 & 0xFF, gHumanoidFadeDl);
         }
         gobjSetMidProc(arg0, obj075Effects3);
     }

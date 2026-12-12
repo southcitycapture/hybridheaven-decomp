@@ -5,7 +5,7 @@ typedef struct playerDamageAltRecover_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]
 extern u16 motionBlendToAll(s32, s32, playerDamageAltRecover_V, s32);
 extern playerDamageAltRecover_V D_80388A44;
 extern playerDamageAltRecover_V D_80388A38;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 struct playerDamageRequest_StructBBBF0;
 extern struct playerDamageRequest_StructBBBF0 gGameWork;
 typedef struct playerDamageAltRecover_B { u8 pad[0xEF0]; u16 unkEF0; } playerDamageAltRecover_B;
@@ -23,7 +23,7 @@ void playerDamageAltRecover(playerDamageAltRecover_O *arg0, s32 arg1) {
         arg0->unk2C |= 0x40;
         arg0->unk2C |= 0x20;
         arg0->unk2C |= 0x80;
-        D_80216BF8 = 0x5A;
+        gPlayerRecoverTimer = 0x5A;
         ((playerDamageAltRecover_B *)&gGameWork)->unkEF0 |= 0x2000;
         ((playerDamageAltRecover_B *)&gGameWork)->unkEF0 &= 0xEFFF;
         gobjSetMidProc(arg0, playerMoveMain);

@@ -4,7 +4,7 @@ extern s32 D_801E96B8;
 extern f32 D_801E96BC;
 extern s32 demoTimeElapsed(u64 time);
 
-#define ENTRY(off) (*(struct demo17Cut0Task3Thread1Act1Wait_Struct2 **)((u8 *)D_8038D8D0 + (off)))
+#define ENTRY(off) (*(struct demo17Cut0Task3Thread1Act1Wait_Struct2 **)((u8 *)gDemoMeshDobjs + (off)))
 
 s32 demo17Cut0Task3Thread1Act4Wait(s32 arg0, s32 arg1) {
     s32 i;

@@ -10,7 +10,7 @@ typedef struct obj063WaitCue_Struct {
 } obj063WaitCue_Struct;
 void obj063WaitCue(obj063WaitCue_Struct *arg0, s32 arg1);
 
-extern u8 D_80252454[];
+extern u8 gObj063MsgYoureTheOriginal[];
 
 typedef struct obj063StartMessage_Struct {
     u8 pad[0x3C];
@@ -53,7 +53,7 @@ void obj063StartMessage(obj063StartMessage_Struct *arg0, s32 arg1) {
         sp20.unk8 = 10.0f;
         func_801C2F0C(4, &sp20.unk0);
         arg0->unk3C = 0;
-        msgStart(D_80252454);
+        msgStart(gObj063MsgYoureTheOriginal);
         evtFlagSet(0x73);
         gobjSetMidProc(arg0, obj063WaitCue);
     }

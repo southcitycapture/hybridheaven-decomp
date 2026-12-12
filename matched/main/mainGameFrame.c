@@ -3,7 +3,7 @@ extern s32 D_80000300;
 extern s32 D_80037730;
 extern u16 gHiRes;
 extern u8 gMainSched[];
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 u16 mainIsHiRes(void);
 void mainSelectFrameBuffers(void);
 extern void mainInitGfxTasks(void);
@@ -22,7 +22,7 @@ extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
 extern s32 D_80037738;
-extern u16 D_80037750;
+extern u16 gResolutionChangeReq;
 u64 D_80037760, D_80037768;
 extern u64 D_80037760;
 extern u64 D_80037768;
@@ -52,7 +52,7 @@ typedef struct mainGameFrame_StructGlobals {
     u8 pad2[0x42D0-0x4296];
     s32 flag42D0;
 } mainGameFrame_StructGlobals;
-#define GLOBALS ((mainGameFrame_StructGlobals *)D_800892B0)
+#define GLOBALS ((mainGameFrame_StructGlobals *)gMainWork)
 #define CLOCK ((mainGameFrame_StructClock *)gGameWork)
 
 void mainGameFrame(void) {
@@ -60,7 +60,7 @@ void mainGameFrame(void) {
     u64 t;
     u16 *clk = &D_801BBBFC;
     GLOBALS->flag42D0 = 0;
-    if (D_80037730 != 0 || D_80037750 == 1) {
+    if (D_80037730 != 0 || gResolutionChangeReq == 1) {
         switch ((u32)D_80037730) {
         case 0:
             fadeReset();
@@ -91,11 +91,11 @@ void mainGameFrame(void) {
             GLOBALS->flagA4 = 1;
             roomRequestChange(0x17,0x73,1,6,0);
             D_80037730 = 0;
-            D_80037750 = 0;
+            gResolutionChangeReq = 0;
             break;
         }
     }
-    if (D_80037738 != 0 || D_80037750 == 2) {
+    if (D_80037738 != 0 || gResolutionChangeReq == 2) {
         switch ((u32)D_80037738) {
         case 0:
             fadeReset();
@@ -126,7 +126,7 @@ void mainGameFrame(void) {
             GLOBALS->flagA4 = 1;
             roomRequestChange(0x17,0x73,1,6,0);
             D_80037738 = 0;
-            D_80037750 = 0;
+            gResolutionChangeReq = 0;
             break;
         }
     }

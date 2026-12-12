@@ -1,7 +1,7 @@
 #include "context.h"
 
 struct obj113BlendMotion13_Top;
-extern struct obj113BlendMotion13_Top *D_8025C6F0;
+extern struct obj113BlendMotion13_Top *gObj114Instance;
 void gobjSetMidProc(void *, void (*)());
 extern void sndPlay2(s16 arg0);
 extern void obj113BlendMotion11();
@@ -32,7 +32,7 @@ s32 obj113CheckInterrupt(arg)
 void *arg;
 {
     struct obj113CheckInterrupt_Inner *p;
-    struct obj113CheckInterrupt_Top *o = (struct obj113CheckInterrupt_Top *)D_8025C6F0;
+    struct obj113CheckInterrupt_Top *o = (struct obj113CheckInterrupt_Top *)gObj114Instance;
     struct obj113CheckInterrupt_Leaf *a;
     struct obj113CheckInterrupt_Leaf *b;
     f32 dx;

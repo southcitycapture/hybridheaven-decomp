@@ -2,7 +2,7 @@
 struct obj022Kind0CamRise_B { u8 pad0[0x30]; f32 f30; f32 f34; f32 f38; f32 f3c; f32 f40; f32 f44; };
 struct obj022Kind0CamRise_A { u8 pad0[0x2C]; struct obj022Kind0CamRise_B *unk2C; };
 extern struct obj022Kind0CamRise_A *D_801BBCD8;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct obj022Kind0CamRise_C { u8 pad0[0x50]; f32 unk50; };

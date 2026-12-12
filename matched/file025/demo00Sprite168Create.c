@@ -17,13 +17,13 @@ typedef struct demo00Sprite168Create_Struct {
 } demo00Sprite168Create_Struct;
 
 extern void *gobjCreateChild(void *, void *);
-extern void *D_8038D8CC;
+extern void *gDemoMeshObj;
 extern u8 D_801DA23C[];
 
 s32 demo00Sprite168Create(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7, u16 arg8) {
     demo00Sprite168Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA23C);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA23C);
     if (temp_v0 == NULL) {
         return 0;
     }

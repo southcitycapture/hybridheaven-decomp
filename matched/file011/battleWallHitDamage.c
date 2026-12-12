@@ -8,7 +8,7 @@ struct battleCheckPartBreaks_Ret {
     u8 unk90;
 };
 
-extern u8 D_802176F0[];
+extern u8 gHudHpPopupDesc[];
 extern struct battleCheckPartBreaks_Ret *gobjCreateChild();
 struct battleWallHitDamage_StructS {
     u8 pad0[0x40];
@@ -37,7 +37,7 @@ s32 battleWallHitDamage(void *arg0) {
         s->unk2FA = 0;
         v = (u32)((f64)(((f32)s->unk9A * 3.0f) / 10.0f) + 0.5);
         s->unk40 = v;
-        r = (struct battleWallHitDamage_StructR *)gobjCreateChild(arg0, D_802176F0);
+        r = (struct battleWallHitDamage_StructR *)gobjCreateChild(arg0, gHudHpPopupDesc);
         r->unk94 = v;
         if ((u32)s == (u32)gGameWork + 0x44C) {
             r->unk96 = 0;

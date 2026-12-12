@@ -1,7 +1,7 @@
 #include "context.h"
 
 #define E8044_P8(p) (*(u8 **)((u8 *)(p) + 8))
-#define E8044_NODE (*(u8 **)(*(u8 **)(E8044_P8(E8044_P8(E8044_P8(E8044_P8(*(u8 **)&D_801DAB14)))) + 0x24) + 0x2C))
+#define E8044_NODE (*(u8 **)(*(u8 **)(E8044_P8(E8044_P8(E8044_P8(E8044_P8(*(u8 **)&gDemoTask4Obj)))) + 0x24) + 0x2C))
 
 s32 demo00Cut2Task0Thread0Act13CameraWait(s32 arg0, s32 arg1) {
     s32 v = D_801FB394;

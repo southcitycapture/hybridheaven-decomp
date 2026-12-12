@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 D_801F3E38;
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 typedef struct S5670c { u8 pad0[4]; f32 f4; f32 f8; f32 fC; u8 pad10[2]; s16 s12; } S5670c;
 typedef struct S5670Root { u8 pad0[8]; struct { u8 pad[8]; struct { u8 pad[0x24]; struct { u8 pad[0x2C]; S5670c *c; } *p24; } *p8; } *p8; } S5670Root;
-#define R (*(S5670Root **)&D_801DAB14)
+#define R (*(S5670Root **)&gDemoTask4Obj)
 extern s32 demoTimeElapsed(u64);
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern void demo01Actor31SetPropVisible();

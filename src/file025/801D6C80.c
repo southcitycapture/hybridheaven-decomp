@@ -5,8 +5,8 @@
 extern s32 demoBlinkAdd(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void *modelCreate(void *, u16, u8, u8, s32);
 extern void demo10Actor142WaitBuilt();
-extern s32 D_801DBA24;
-extern s32 D_801DBA28;
+extern s32 gDemo10Actor142MotionSetReq;
+extern s32 gDemo10Actor142MotionBlendReq;
 extern s32 D_801DBA2C;
 extern s32 D_801DBA34;
 extern s32 D_801E1770;
@@ -14,8 +14,8 @@ extern s32 D_801E1774;
 
 void demo10Actor142Init(s32 arg0, s32 arg1) {
     D_801E1770 = arg0;
-    D_801DBA24 = 0;
-    D_801DBA28 = 0;
+    gDemo10Actor142MotionSetReq = 0;
+    gDemo10Actor142MotionBlendReq = 0;
     D_801DBA2C = 1;
     D_801E1774 = 0;
     D_801DBA34 = demoBlinkAdd(arg0, 0x140, 0, 0x140, 1, 0x140, 2, 0x140, 1, 1, 1, 0);
@@ -71,17 +71,17 @@ void demo10Actor142Main(struct demo10Actor142Main_StructT *arg0, struct demo10Ac
         gobjSetMidProc(arg0, D_801D6D98);
         return;
     }
-    if (D_801DBA24 != 0) {
+    if (gDemo10Actor142MotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo10Actor142Main_StructA *)D_801DBA24);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo10Actor142Main_StructA *)gDemo10Actor142MotionSetReq);
         q = arg0->u5C;
         q->u76 = 1;
-        D_801DBA24 = 0;
+        gDemo10Actor142MotionSetReq = 0;
     }
-    p = (struct demo10Actor142Main_StructB *)D_801DBA28;
+    p = (struct demo10Actor142Main_StructB *)gDemo10Actor142MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->u5C, *p, (u32)p->c) != 0) {
-            D_801DBA28 = 0;
+            gDemo10Actor142MotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->u5C) != 0) {
@@ -101,16 +101,16 @@ void demo10Actor142Main(struct demo10Actor142Main_StructT *arg0, struct demo10Ac
 
 
 s32 demo10Actor142IsBlending(void) {
-    return D_801DBA28 != 0;
+    return gDemo10Actor142MotionBlendReq != 0;
 }
 
 
 
 s32 demo10Actor142IsMotionEnded(void) {
-    if (D_801DBA28 != 0) {
+    if (gDemo10Actor142MotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DBA24 != 0) {
+    if (gDemo10Actor142MotionSetReq != 0) {
         return 0;
     }
     return D_801DBA2C;

@@ -14,7 +14,7 @@ extern s32 randInt(s32);
 extern s32 evtFlagTest(u32);
 extern s32 obj054HitPlayer(f32, f32, f32, f32, s32, f32, f32, s32);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 gGameWork[];
 extern u8 objCommonDestruct[];
 #define obj152Main obj152Main__decl
@@ -72,7 +72,7 @@ void obj160Init(struct obj160Init_Struct0 *arg0, struct obj160Init_Struct1 **arg
     gobjCollectDobjs(arg0);
     objSetDobjFromPlacement(arg0, 0);
     dobjSetPriority(*arg1, 0x80000C00);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = gGameWork[0xF32];
     (*arg1)->unk30->unk4D = gGameWork[0xF33];

@@ -15,7 +15,7 @@ extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 extern void func_801C4908(void *, s32, s32, s32);
 extern s32 objIsFartherXZ(void *, s32, s32, f32);
 extern void savePointCamSet();
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 
 struct savePointWalkTo_Obj {
     u8 pad0[0x1C];
@@ -35,7 +35,7 @@ void savePointWalkTo(struct savePointWalkTo_Struct *arg0, s32 arg1) {
     func_801C4908(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 0x80);
     if (objIsFartherXZ(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 3.0f) == 0) {
         motionResetBlend(arg1, (s32)temp_s0);
-        motionBlendToAll(arg1, temp_s0, D_80216B90, 5);
+        motionBlendToAll(arg1, temp_s0, gPlayerIdleMotionReq, 5);
         gobjSetMidProc(arg0, &savePointCamSet);
     }
     if (temp_s0->unk1C == 0x0168003E) {

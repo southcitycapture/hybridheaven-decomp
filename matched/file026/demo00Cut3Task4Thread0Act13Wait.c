@@ -5,7 +5,7 @@ struct demo00Cut3Task4Thread0Act13Wait_S1 { u8 pad[0x24]; struct demo00Cut3Task4
 struct demo00Cut3Task4Thread0Act13Wait_S0 { u8 pad[8]; struct demo00Cut3Task4Thread0Act13Wait_S1 *u8; };
 extern f32 D_801FD3C0;
 extern f32 D_801FD3C4;
-#define P (*(struct demo00Cut3Task4Thread0Act13Wait_S0 **)&D_801DAB14)
+#define P (*(struct demo00Cut3Task4Thread0Act13Wait_S0 **)&gDemoTask4Obj)
 
 s32 demo00Cut3Task4Thread0Act13Wait(s32 arg0, s32 arg1) {
     if (D_801FB9C8 == 0) goto c0;

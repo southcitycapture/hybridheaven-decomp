@@ -15,7 +15,7 @@ struct demo08Cut0Task4Thread1Act5_StructA {
     u8 pad1[0x18];
     struct demo08Cut0Task4Thread1Act5_StructB *unk24;
 };
-extern struct demo08Cut0Task4Thread1Act5_StructA *D_801DAB14;
+extern struct demo08Cut0Task4Thread1Act5_StructA *gDemoTask4Obj;
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern u32 demoFrameTimerGet(s32, s32);
@@ -48,7 +48,7 @@ s32 demo08Cut0Task4Thread2Act18(s32 arg0, s32 arg1) {
         return 0x13;
     }
     temp_fv0 = (f32) demoFrameTimerGet(4, 2) / 55.0f;
-    root = (demo08Cut0Task4Thread2Act18_StructA **)&D_801DAB14;
+    root = (demo08Cut0Task4Thread2Act18_StructA **)&gDemoTask4Obj;
     (*root)->unk8->unk8->unk8->unk24->unk2C->unk4 = (f32)((-1.8999977f) * temp_fv0 + (-52.2f));
     (*root)->unk8->unk8->unk8->unk24->unk2C->unkC = (f32)(1.5f * temp_fv0 + (295.7f));
     return 0x12;

@@ -1,9 +1,9 @@
 #include "context.h"
 extern void demoMeshCountTex(void);
-extern s32 D_8038DF70[];
+extern s32 gDemoMeshTexSlots[];
 extern s32 D_801C2570(s32, void *);
 s32 demo00Cut2Task3Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0xA6, D_8038DD90);
+    demoLoadKindFiles(0xA6, gDemoMeshObjSlots);
     D_8038BA70();
     demoLoadKindFiles(0x261, D_8038DDA8);
     D_8038BA70();
@@ -13,8 +13,8 @@ s32 demo00Cut2Task3Thread0Act0(s32 arg0, s32 arg1) {
     D_8038BA70();
     demoLoadKindFiles(3, D_8038DDF0);
     D_8038BA70();
-    D_8038DF70[1] = 0x4000;
-    if (D_801C2570(0xAA, D_8038DF70) != 0) {
+    gDemoMeshTexSlots[1] = 0x4000;
+    if (D_801C2570(0xAA, gDemoMeshTexSlots) != 0) {
         demoMeshCountTex();
     }
     return 1;

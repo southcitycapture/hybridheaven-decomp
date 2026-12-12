@@ -12,7 +12,7 @@ typedef struct demo09Cut0Task4Thread2Act5Wait_Obj {
 } demo09Cut0Task4Thread2Act5Wait_Obj;
 
 #define FUNC_801E6D5C_GET(p, off) (*(u8 **)((u8 *)(p) + (off)))
-#define FUNC_801E6D5C_OBJ ((demo09Cut0Task4Thread2Act5Wait_Obj *) FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(D_801DAB14, 8), 8), 8), 0x24), 0x2C))
+#define FUNC_801E6D5C_OBJ ((demo09Cut0Task4Thread2Act5Wait_Obj *) FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(FUNC_801E6D5C_GET(gDemoTask4Obj, 8), 8), 8), 0x24), 0x2C))
 
 s32 demo09Cut0Task4Thread2Act5Wait(s32 arg0, s32 arg1) {
     if (D_801E8718 == 0) goto case0;

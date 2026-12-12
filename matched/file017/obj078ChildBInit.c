@@ -55,7 +55,7 @@ typedef struct obj078ChildBInit_Obj {
     u16 unk90;
 } obj078ChildBInit_Obj;
 
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern f32 D_8025DC48;
 
 void obj078ChildBInit(obj078ChildBInit_Obj *arg0, obj078ChildBInit_StructA **arg1) {
@@ -68,7 +68,7 @@ void obj078ChildBInit(obj078ChildBInit_Obj *arg0, obj078ChildBInit_StructA **arg
     objSetDobjKindModel(arg0, 0, 3, 2);
     objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
     (*arg1)->unk30->unk4 = *(f32 *)(D_8025DE20 + 0x98);
     (*arg1)->unk30->unk8 = *(f32 *)(D_8025DE20 + 0x9C) + 43.0f;
     (*arg1)->unk30->unkC = *(f32 *)(D_8025DE20 + 0xA0);

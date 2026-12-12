@@ -6,10 +6,10 @@ struct gmtxAllocBuffers_Struct {
     s32 start2;
     s32 end2;
 };
-extern struct gmtxAllocBuffers_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct gMainWork[];
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
-#define GP D_8008D5BC
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
+#define GP gDisplayListHead
 struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;
@@ -57,15 +57,15 @@ extern s32 resFileAddr(u16);
 extern s32 gmtxAlloc(void);
 extern dobjDraw_StructGfx D_80043750;
 extern dobjDraw_StructGfx D_80043758;
-extern s32 D_801BCD48;
+extern s32 gHiliteLookAt;
 typedef struct dobjDraw_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } dobjDraw_StructTile;
 typedef struct dobjDraw_StructRaw { u32 x, y, x2, y2; } dobjDraw_StructRaw;
-extern dobjDraw_StructTile *D_801BCD4C;
+extern dobjDraw_StructTile *gHilite;
 extern u8 D_801BCD58[];
 extern u8 D_801BCD60[];
 extern u8 D_801BCD70[];
 typedef struct dobjDraw_StructState { u8 pad[0x4298]; dobjDraw_StructGfx *cur; } dobjDraw_StructState;
-#define CUR (((dobjDraw_StructState *)D_800892B0)->cur)
+#define CUR (((dobjDraw_StructState *)gMainWork)->cur)
 #define G2(a,b) { dobjDraw_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
@@ -123,14 +123,14 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
         if (t3->unk24 & 0x100) { G2(0xFA000000, SHL(t3->unk4B, 0, 8) | SHL(t3->unk48, 24, 8) | SHL(t3->unk49, 16, 8) | SHL(t3->unk4A, 8, 8)); }
         if (t3->unk24 & 0x800) {
             arg0->unk24 = 0x80000500;
-            G2(0xDC08000A, D_801BCD48);
-            G2(0xDC08030A, D_801BCD48 + 0x10);
-            G2(SHL(D_801BCD4C->x, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y, 0, 12),
-               SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
-            G2(SHL(D_801BCD4C->x2, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y2, 0, 12),
-               SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((dobjDraw_StructRaw *)D_801BCD4C)->y2 + 0x7C), 0, 12));
+            G2(0xDC08000A, gHiliteLookAt);
+            G2(0xDC08030A, gHiliteLookAt + 0x10);
+            G2(SHL(gHilite->x, 12, 12) | 0xF2000000 | SHL(gHilite->y, 0, 12),
+               SHL((u16)(((dobjDraw_StructRaw *)gHilite)->x + 0x7C), 12, 12) | SHL((u16)(((dobjDraw_StructRaw *)gHilite)->y + 0x7C), 0, 12));
+            G2(SHL(gHilite->x2, 12, 12) | 0xF2000000 | SHL(gHilite->y2, 0, 12),
+               SHL((u16)(((dobjDraw_StructRaw *)gHilite)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((dobjDraw_StructRaw *)gHilite)->y2 + 0x7C), 0, 12));
         }
-        if (t3->unk24 & 0x1000) { G2(0xDC08000A, D_801BCD48); G2(0xDC08030A, D_801BCD48 + 0x10); }
+        if (t3->unk24 & 0x1000) { G2(0xDC08000A, gHiliteLookAt); G2(0xDC08030A, gHiliteLookAt + 0x10); }
         if (t3->unk24 & 0x2000) { G2(0xDB020000, 0x30); G2(0xDC08060A, (u32)D_801BCD60); G2(0xDC08090A, (u32)D_801BCD70); G2(0xDC080C0A, (u32)D_801BCD58); }
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }

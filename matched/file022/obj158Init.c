@@ -5,7 +5,7 @@ extern s32 gobjCollectDobjs(void *);
 extern void dobjSetPriority(void *, s32);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern void obj158Main();
 
 typedef struct obj158Init_Inner {
@@ -46,7 +46,7 @@ void obj158Init(void *arg0, void **arg1) {
     dobjCreateWrapper((s32) arg0, gSdataModelDobjDesc);
     gobjCollectDobjs((s32) arg0);
     dobjSetPriority(*arg1, 0x80000C00);
-    ((obj158Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
+    ((obj158Init_Outer *) *arg1)->unk30->unk30 = gModelSetupDlLitFog;
     ((obj158Init_Outer *) *arg1)->unk30->unk24 = 0x400;
     ((obj158Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
     ((obj158Init_Outer *) *arg1)->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];

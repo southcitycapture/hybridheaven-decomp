@@ -8,7 +8,7 @@ extern void demoMotionBindReset(void);
 extern void demoBlinkReset(void);
 extern s32 D_801DAAC0;
 extern s32 D_801DAAC4;
-extern u8 D_801E0A48[];
+extern u8 gDemoTask4KindFiles[];
 extern u8 D_801E0B38[];
 extern u8 gModels[];
 extern u8 gModelsUsed[];
@@ -21,7 +21,7 @@ s32 demoTask4Cleanup(void) {
     if (D_801DAAC0 != 0) {
         i = 0;
         if (D_801DAAC0 > 0) {
-            entry = D_801E0A48;
+            entry = gDemoTask4KindFiles;
             do {
                 demoFreeKindFiles(entry);
                 i++;

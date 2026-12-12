@@ -2,7 +2,7 @@
 
 extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 extern s32 camera_changeEX(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s16 D_80037750;
+extern s16 gResolutionChangeReq;
 extern u16 D_80089474[];
 extern const u8 D_801CFB44[];
 extern const u8 D_801CFB80[];
@@ -30,14 +30,14 @@ void obj181Main(void *arg0, s32 arg1) {
             camera_changeEX(D_801CFB44, 0xC1, arg0, 0, 2, 0.0f, 15.0f, 226.0f, 860.0f, 0.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
             msgPrintf(0xF, 0x7D0, 0xB4, D_801CFB80, 0xFF, 4, 1);
         } else {
-            D_80037750 = 1;
+            gResolutionChangeReq = 1;
             return;
         }
     }
     if (ST == 4) {
         v = TMR++ >= 0x97;
         if (v) {
-            D_80037750 = 1;
+            gResolutionChangeReq = 1;
             return;
         }
     }

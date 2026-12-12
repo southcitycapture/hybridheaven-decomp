@@ -2,7 +2,7 @@
 
 #define D_80006214 D_80006214__func_802408F0
 #define gSdataModelDobjDesc gSdataModelDobjDesc__func_802408F0
-#define D_8017AF90 D_8017AF90__func_802408F0
+#define gRenderFogOpaDl gRenderFogOpaDl__func_802408F0
 #define gGameWork gGameWork__func_802408F0
 #define gobjSetMidProc gobjSetMidProc__func_802408F0
 #define dobjCreate dobjCreate__func_802408F0
@@ -15,7 +15,7 @@
 #define obj082LightsReset_Struct obj082LightsReset_Struct__func_802408F0
 extern s32 D_80006214(void *);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
@@ -101,7 +101,7 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -122,7 +122,7 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
 }
 #undef D_80006214
 #undef gSdataModelDobjDesc
-#undef D_8017AF90
+#undef gRenderFogOpaDl
 #undef gGameWork
 #undef gobjSetMidProc
 #undef dobjCreate
@@ -604,7 +604,7 @@ void a05DemoIdle(s32 arg0, s32 arg1) {
 
 #define D_80006214 D_80006214__a05DemoChild2Init
 #define gSdataModelDobjDesc gSdataModelDobjDesc__a05DemoChild2Init
-#define D_8017AF90 D_8017AF90__a05DemoChild2Init
+#define gRenderFogOpaDl gRenderFogOpaDl__a05DemoChild2Init
 #define gGameWork gGameWork__a05DemoChild2Init
 #define dobjCreate dobjCreate__a05DemoChild2Init
 #define objSetDobjKindModel objSetDobjKindModel__a05DemoChild2Init
@@ -616,7 +616,7 @@ void a05DemoIdle(s32 arg0, s32 arg1) {
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
@@ -673,7 +673,7 @@ void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChi
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4C = gGameWork.unkF32;
     (*arg1)->unk30->unk4D = gGameWork.unkF33;
     (*arg1)->unk30->unk4E = gGameWork.unkF34;
@@ -691,7 +691,7 @@ void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChi
 #undef CAT
 #undef D_80006214
 #undef gSdataModelDobjDesc
-#undef D_8017AF90
+#undef gRenderFogOpaDl
 #undef gGameWork
 #undef dobjCreate
 #undef objSetDobjKindModel

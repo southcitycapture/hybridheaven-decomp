@@ -28,7 +28,7 @@ u32 D_803896C8[0x5] = {
     (u32)battleActionBannerCheckEnd,
 };
 
-u32 D_803896DC[0x5] = {
+u32 gBattleStatusPopupDesc[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)battleStatusPopupInit,
     0x00000000,
 };

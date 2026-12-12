@@ -38,11 +38,11 @@ extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern void kindGetSegAddr(s32, void *, s32, s32);
 extern s32 func_8038D8B8[];
-extern u8 D_801D96C8[];
-extern u8 D_801D9768[];
-extern u8 D_801D9908[];
-extern u8 D_801DA058[];
-extern u8 D_801DA0B8[];
+extern u8 gDemoTexPrimAlphaXluDl[];
+extern u8 gDemoTexCutoutDl[];
+extern u8 gDemoBillboard32Dl[];
+extern u8 gDemoTexDecalCutoutDl[];
+extern u8 gDemoGlowDecalXluDl[];
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E5738;
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E5748;
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E5758;
@@ -51,10 +51,10 @@ extern demo26Cut0Task3Thread0Act1_StructInit D_801E5778;
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E5788;
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E5798;
 extern demo26Cut0Task3Thread0Act1_StructInit D_801E57A8;
-extern s32 D_8038D8CC;
-extern struct demo26Cut0Task3Thread0Act4_Struct_A *D_8038D8D0;
-#define HANDLE D_8038D8CC
-#define NODE(i) (((demo26Cut0Task3Thread0Act1_StructRoot *)D_8038D8D0)->nodes[i])
+extern s32 gDemoMeshObj;
+extern struct demo26Cut0Task3Thread0Act4_Struct_A *gDemoMeshDobjs;
+#define HANDLE gDemoMeshObj
+#define NODE(i) (((demo26Cut0Task3Thread0Act1_StructRoot *)gDemoMeshDobjs)->nodes[i])
 #define DATA(i) (NODE(i)->unk30)
 #define POS(i,z) DATA(i)->unk4 = 0.0f; DATA(i)->unk8 = 0.0f; DATA(i)->unkC = z; DATA(i)->unk12 = 0
 #define SCALE(i) DATA(i)->unk18 = 1.0f; DATA(i)->unk1C = 1.0f; DATA(i)->unk20 = 1.0f
@@ -92,7 +92,7 @@ s32 demo26Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     objSetDobjKindModel(HANDLE, 7, 0x470, 4);
     objSetDobjKindModel(HANDLE, 8, 0x470, 8);
     DATA(9)->unk30 = 0;
-    DATA(9)->unk28 = D_801D9908;
+    DATA(9)->unk28 = gDemoBillboard32Dl;
     DATA(9)->unk0 = 0;
     DATA(9)->unk2C = 0;
     kindGetSegAddr(HANDLE, (u8 *)DATA(9) + 0x40, 0x378, 0);
@@ -102,20 +102,20 @@ s32 demo26Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     POS(3,-125.0f); SCALE(3);
     POS(4,0.0f); SCALE(4);
     POS(5,0.0f);
-    DATA(5)->unk30 = (s32)D_801D9768 | 0x40000000;
+    DATA(5)->unk30 = (s32)gDemoTexCutoutDl | 0x40000000;
     DATA(5)->unk24 = 0x100;
     COLOR(5,255,255,255,255);
     SCALE(5);
     POS(6,0.0f);
-    DATA(6)->unk30 = (s32)D_801D96C8 | 0x40000000;
+    DATA(6)->unk30 = (s32)gDemoTexPrimAlphaXluDl | 0x40000000;
     DATA(6)->unk24 = 0x100;
     COLOR(6,255,255,255,255);
     POS(7,0.0f);
-    DATA(7)->unk30 = (s32)D_801DA058 | 0x40000000;
+    DATA(7)->unk30 = (s32)gDemoTexDecalCutoutDl | 0x40000000;
     DATA(7)->unk24 = 0x100;
     COLOR(7,255,255,255,127);
     POS(8,0.0f);
-    DATA(8)->unk30 = (s32)D_801DA0B8 | 0x40000000;
+    DATA(8)->unk30 = (s32)gDemoGlowDecalXluDl | 0x40000000;
     DATA(8)->unk24 = 0x300;
     COLOR(8,0,0,0,127);
     DATA(8)->unk4C = 0x3F;

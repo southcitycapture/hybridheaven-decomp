@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 gProcDobjs[];
-extern u8 D_801D9360[];
-extern u8 D_801D93B8[];
+extern u8 gDemoNoiseNode15Dl[];
+extern u8 gDemoNoiseNodeDl[];
 extern s32 D_801DBAEC;
 extern s32 D_801DBAF0;
 extern s32 gobjCollectDobjs(void *);
@@ -88,8 +88,8 @@ s32 demo25Actor11DAssembleStep(void)
                 if (*entries0 < 0) {
                 } else {
                     OBJB0->state->flags |= 0x100;
-                    if ((OBJB0->state->flags & 0xFF) == 0x15) OBJB0->state->address = (u32)D_801D9360 | 0x40000000;
-                    else OBJB0->state->address = (u32)D_801D93B8 | 0x40000000;
+                    if ((OBJB0->state->flags & 0xFF) == 0x15) OBJB0->state->address = (u32)gDemoNoiseNode15Dl | 0x40000000;
+                    else OBJB0->state->address = (u32)gDemoNoiseNodeDl | 0x40000000;
                     OBJB0->state->r = 255;
                     OBJB0->state->g = 255;
                     OBJB0->state->b = 255;
@@ -210,8 +210,8 @@ s32 demo25Actor11DAssembleStep(void)
             t = (f32)sT / 90.0f;
             OBJB(i5)->state->flags |= 0x100;
             i3 = (u32)(-255.0f * t + 255.0f);
-            if ((OBJB(i5)->state->flags & 0xFF) == 0x15) OBJB(i5)->state->address = (u32)D_801D9360 | 0x40000000;
-            else OBJB(i5)->state->address = (u32)D_801D93B8 | 0x40000000;
+            if ((OBJB(i5)->state->flags & 0xFF) == 0x15) OBJB(i5)->state->address = (u32)gDemoNoiseNode15Dl | 0x40000000;
+            else OBJB(i5)->state->address = (u32)gDemoNoiseNodeDl | 0x40000000;
             OBJB(i5)->state->r = i3;
             OBJB(i5)->state->g = i3;
             OBJB(i5)->state->b = i3;

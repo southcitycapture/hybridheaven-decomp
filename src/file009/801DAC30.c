@@ -254,12 +254,12 @@ struct padWalkerMove_StructH {
 extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
-extern struct debugObjMoveByPad_G D_800892B0;
+extern struct debugObjMoveByPad_G gMainWork;
 extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colPointTestMoving(f32, f32, f32);
 
 #define G ((struct padWalkerMove_StructG *)gGameWork)
-#define H ((struct padWalkerMove_StructH *)&D_800892B0)
+#define H ((struct padWalkerMove_StructH *)&gMainWork)
 
 void padWalkerMove(s32 arg0, s32 arg1) {
     f32 sp3C;
@@ -326,7 +326,7 @@ struct debugObjMoveByPad_S0 { u8 pad0[8]; struct debugObjMoveByPad_S1 *unk8; };
 extern struct debugObjMoveByPad_S0 *D_801BBC40;
 
 #define CNT (*(u8 *)&D_801E4A90)
-#define BTN (D_800892B0.unk1C6)
+#define BTN (gMainWork.unk1C6)
 #define P (s0->unk24->unk30)
 
 void debugObjMoveByPad(void) {
@@ -335,7 +335,7 @@ void debugObjMoveByPad(void) {
     s32 n;
     u16 b;
 
-    b = D_800892B0.unk1C8;
+    b = gMainWork.unk1C8;
     if (b & 0x800) {
         CNT += 1;
     }

@@ -19,7 +19,7 @@ extern void camChangeFinishInstant();
 extern void camBattleGetPlayerStart(f32 *, f32 *, f32 *, void *);
 extern void camBattleGetEnemyStart(f32 *, f32 *, f32 *, void *);
 extern void camBattleFrameFighters(f32, f32, s32, s32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern f32 D_80163980;
 extern f32 D_80163984;
 extern f32 D_80163988;
@@ -51,10 +51,10 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
         camBattleGetPlayerStart(&D_801BBB0C, &D_801BBB10, &D_801BBB14, &sp56);
         camBattleGetEnemyStart(&D_801BBB18, &D_801BBB1C, &D_801BBB20, &sp56);
     }
-    if (D_801636F4 != 0) {
+    if (gCamDebugModes != 0) {
         camBattleStepSwitchStub();
     }
-    if (D_801636F4 != 0) {
+    if (gCamDebugModes != 0) {
         camBattleActionSwitchStub();
     }
     if (gGameWork.unk1031 == 0) {

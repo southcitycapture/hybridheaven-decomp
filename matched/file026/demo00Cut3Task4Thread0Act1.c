@@ -8,7 +8,7 @@ extern void demoActor57ASetChild(s32 a);
 extern void demoActor57ASetChildVisible(s32 a);
 extern void demoActor57ASetPartSwap(s32 a);
 extern void demoActor57BSetPartSwap(s32 a);
-extern u8 D_801DAFC4[];
+extern u8 gDemoActor57BDesc[];
 
 s32 demo00Cut3Task4Thread0Act1(s32 arg0, s32 arg1) {
     demoActor11CSetChild(0);
@@ -19,7 +19,7 @@ s32 demo00Cut3Task4Thread0Act1(s32 arg0, s32 arg1) {
     demoActor57ASetChildVisible(0);
     gobjCreateChild(func_801DAAF0.unk24->unk8, func_801DAEE8 + 0x1C);
     demoActor57BSetPartSwap(1);
-    gobjCreateChild(((GObj *)func_801DAAF0.unk24->unk8)->child, D_801DAFC4);
+    gobjCreateChild(((GObj *)func_801DAAF0.unk24->unk8)->child, gDemoActor57BDesc);
     demoActorsStart();
     return 2;
 }

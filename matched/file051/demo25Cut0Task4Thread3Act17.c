@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern void demoFrameTimerStart(s32, s32);
 
 
@@ -18,7 +18,7 @@ s32 demo25Cut0Task4Thread3Act17(s32 arg0, s32 arg1) {
 
     demoFrameTimerStart(4, 3);
     if ((demo25Actor11DIsAtMotionFrame(0x01B80047, 6) != 0) || (demo25Actor11DIsAtMotionFrame(0x01B80047, 0x24) != 0)) {
-        temp_v0 = (demo25Cut0Task4Thread3Act17_Struct *)*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 8) + 0x24) + 0x2C);
+        temp_v0 = (demo25Cut0Task4Thread3Act17_Struct *)*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(gDemoTask4Obj + 8) + 8) + 8) + 8) + 0x24) + 0x2C);
         demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x654, 1.20000005f, 1.0f);
     }
     return 0x12;

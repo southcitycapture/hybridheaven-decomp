@@ -19,7 +19,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 s32 demoTimeElapsed(u64 time);
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
@@ -27,7 +27,7 @@ extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern f32 D_801FC8F8;
 
 #define LW(p, off) (*(s32 *)((u8 *)(p) + (off)))
-#define FUNC_801EEBFC_NODE LW(LW(LW(LW(LW(D_801DAB14, 8), 8), 8), 8), 0x24)
+#define FUNC_801EEBFC_NODE LW(LW(LW(LW(LW(gDemoTask4Obj, 8), 8), 8), 8), 0x24)
 
 s32 demo00Cut2Task4Thread3Act19Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x06670C5A) != 0) {

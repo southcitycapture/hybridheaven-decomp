@@ -20,7 +20,7 @@ void battleItemFxRingEraserMiss(battleItemFxRingEraserMiss_StructArg *arg0, s32 
 
     x = 0.0f;
     z = 0.0f;
-    if ((s32)(u16)D_8038CC10->unk4C >= 3) {
+    if ((s32)(u16)gBattleFxObj->unk4C >= 3) {
         if (arg0->kind == 0x11D) {
             x = mathCosTbl13(arg0->angle);
             z = mathSinTbl13(arg0->angle);

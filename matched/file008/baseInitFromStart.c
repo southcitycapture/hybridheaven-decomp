@@ -48,14 +48,14 @@ typedef struct baseInitFromStart_Struct2 {
 } baseInitFromStart_Struct2;
 
 #define G (*(baseInitFromStart_Struct *)&gGameWork)
-#define H (*(baseInitFromStart_Struct2 *)&D_800892B0)
+#define H (*(baseInitFromStart_Struct2 *)&gMainWork)
 
 struct baseInitFromSelect_Struct;
 struct baseWaitFadeIn_Struct;
-extern struct baseInitFromSelect_Struct D_800892B0;
+extern struct baseInitFromSelect_Struct gMainWork;
 extern struct baseWaitFadeIn_Struct gGameWork;
-extern s32 D_8008D5D4;
-extern u8 D_8038F800[];
+extern s32 gGobjCurrent;
+extern u8 gFrameBuffers[];
 extern u8 func_801BF1A0[];
 extern s32 fileLoadAtHeapTop();
 extern void initobj(s32, s32, s32, s32, s32);
@@ -116,7 +116,7 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unk1C = 1;
     resClearTable();
     G.unk20 = 0;
-    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    heapInit(func_801BF1A0, gFrameBuffers - func_801BF1A0);
     initobj(0x64, 0xC8, 0x190, 0xC8, 0x64);
     resAllocTop(0xC000);
     fileLoadAtHeapTop(0x37);
@@ -124,5 +124,5 @@ void baseInitFromStart(s32 arg0, s32 arg1) {
     G.unkEF2 = 0;
     doorSetCodeKeyLevel(0);
     G.unk17A = 0;
-    D_8008D5D4 = gobjCreate(gBaseLoadStageDesc);
+    gGobjCurrent = gobjCreate(gBaseLoadStageDesc);
 }

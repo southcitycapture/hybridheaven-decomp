@@ -45,7 +45,7 @@ typedef struct demo18Sprite733BInit_Root {
     demo18Sprite733BInit_Cam *unk2C;
 } demo18Sprite733BInit_Root;
 extern demo18Sprite733AInit_StructE *D_801BBCD8;
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern u8 D_801DA950[];
 extern u8 demo18Sprite733BMain[];
 extern s32 mathAtan2Tbl13(f32, f32);
@@ -59,7 +59,7 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     dobjCreate((s32)arg0, D_801DA950);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);

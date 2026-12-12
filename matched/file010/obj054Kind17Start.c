@@ -52,7 +52,7 @@ void obj054Kind17Start(struct obj054Kind17Start_Struct_A *arg0, struct obj054Kin
     objSetDobjKindModel(arg0, 0, 0xD7, 0);
     k = (0.009999999776482582f);
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    arg1[0]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     arg1[0]->unk30->unk20 = k;
     f = arg1[0]->unk30->unk20;
     arg1[0]->unk30->unk1C = f;

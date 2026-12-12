@@ -6,7 +6,7 @@ struct obj054Kind15Start_Local {
     s32 unkC;
 };
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -75,7 +75,7 @@ void obj054Kind22Start(obj054Kind22Start_Struct *arg0, obj054Kind22Start_StructO
   dobjCreate(arg0, &sp28);
   gobjCollectDobjs(arg0);
   objSetDobjKindModel(arg0, 0, 0xD8, 1);
- arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = gGameWork[0xF32]; arg1->unk0->unk30->unk4D = gGameWork[0xF33]; arg1->unk0->unk30->unk4E = gGameWork[0xF34]; arg1->unk0->unk30->unk4F = gGameWork[0xF35]; objSetDobjKindModel(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
+ arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) gRenderFogOpaDl) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = gGameWork[0xF32]; arg1->unk0->unk30->unk4D = gGameWork[0xF33]; arg1->unk0->unk30->unk4E = gGameWork[0xF34]; arg1->unk0->unk30->unk4F = gGameWork[0xF35]; objSetDobjKindModel(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) gRenderFogOpaDl) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
   arg1->unk4->unk30->unk8 = arg0->unk98 + 6.0f;
   arg1->unk4->unk30->unkC = arg0->unk9C;
   arg1->unk4->unk30->unk10 = 0;

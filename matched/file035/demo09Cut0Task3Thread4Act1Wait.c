@@ -20,27 +20,27 @@ typedef struct demo09Cut0Task3Thread4Act1Wait_StructD {
 } demo09Cut0Task3Thread4Act1Wait_StructD;
 
 extern s32 kindGetSegAddr(s32, void *, s32, s32);
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 
 s32 demo09Cut0Task3Thread4Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x022E78BE) != 0) {
-        ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk22 = 0;
+        ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk22 = 0;
         return 2;
     }
     if (demoTimeElapsed(0x0200B1FE) != 0) {
-        ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk22 = 1;
+        ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk22 = 1;
         if (D_801E8584 >= 3) {
-            D_801E8580 = D_801E8580 ^ 1;
-            if (D_801E8580 != 0) {
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk48 = 0xCD;
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk49 = 0xDA;
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk4A = 0xDF;
-                kindGetSegAddr(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 1);
+            gDemo09Cut0Task3Thread4Blink = gDemo09Cut0Task3Thread4Blink ^ 1;
+            if (gDemo09Cut0Task3Thread4Blink != 0) {
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk48 = 0xCD;
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk49 = 0xDA;
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk4A = 0xDF;
+                kindGetSegAddr(gDemoMeshObj, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30 + 0x40, 0x441, 1);
             } else {
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk48 = 0xD1;
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk49 = 0xE4;
-                ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30->unk4A = 0xEB;
-                kindGetSegAddr(D_8038D8CC, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) D_8038D8D0)->unk10->unk30 + 0x40, 0x441, 0);
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk48 = 0xD1;
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk49 = 0xE4;
+                ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30->unk4A = 0xEB;
+                kindGetSegAddr(gDemoMeshObj, (u8 *) ((demo09Cut0Task3Thread4Act1Wait_StructD *) gDemoMeshDobjs)->unk10->unk30 + 0x40, 0x441, 0);
             }
             D_801E8584 = 0;
             return 1;

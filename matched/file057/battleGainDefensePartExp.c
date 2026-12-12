@@ -30,7 +30,7 @@ struct battleGainDefensePartExp_Struct {
     u8 unk2E0[1];
 };
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u16 D_803891FA[];
 extern u16 D_803892C0[];
 extern u16 D_80389386[];
@@ -151,40 +151,40 @@ u8 battleGainDefensePartExp(void) {
         {
             result = 1;
             levels[0]++;
-            D_80240730[0x1A]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1A]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip0:; }
     if (points[1]>= D_803892C0[levels[1]] && levels[1] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 2;
             levels[1]++;
-            D_80240730[0x1B]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1B]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip1:; }
     if (points[2]>= D_80389386[levels[2]] && levels[2] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 4;
             levels[2]++;
-            D_80240730[0x1C]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1C]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip2:; }
     if (points[3]>= D_8038944C[levels[3]] && levels[3] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 8;
             levels[3]++;
-            D_80240730[0x1D]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1D]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip3:; }
     if (points[4]>= D_80389512[levels[4]] && levels[4] < battleLevelCapByDifficulty() + 1) {
         {
             result |= 0x10;
             levels[4]++;
-            D_80240730[0x1E]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1E]++;
+            gBattleGrowthLog[0x22]++;
         }
     } else { skip4:; }
     if (points[5]>= D_803895D8[levels[5]]) {
@@ -192,8 +192,8 @@ u8 battleGainDefensePartExp(void) {
         if (levels[5] < limit) {
             result |= 0x20;
             levels[5]++;
-            D_80240730[0x1F]++;
-            D_80240730[0x22]++;
+            gBattleGrowthLog[0x1F]++;
+            gBattleGrowthLog[0x22]++;
         }
     }
     return result;

@@ -12,7 +12,7 @@ typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 p
 extern battleCmdSlideCursorPanel_S *D_80240874;
 extern battleCmdSlideCursorPanel_S *D_80240878;
 extern battleCmdSlideCursorPanel_S *D_8024087C;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void *dobjCreate(s32, void *);
 u8 gobjCollectDobjs();
 extern void objSetDobjKindModel(void *, s32, s32, s32);

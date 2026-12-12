@@ -23,7 +23,7 @@ typedef struct demo02Cut0Task4Thread1Act1_StructA {
     u8 pad0[8];
     demo02Cut0Task4Thread1Act1_StructB *unk8;
 } demo02Cut0Task4Thread1Act1_StructA;
-extern struct demo02Cut0Task4Thread1Act1_StructA *D_801DAB14;
+extern struct demo02Cut0Task4Thread1Act1_StructA *gDemoTask4Obj;
 extern s32 demoTimeElapsed(u64);
 
 
@@ -32,7 +32,7 @@ extern f32 D_802089E4;
 extern void demoTimerStart(s32, s32);
 extern s32 demoMotionSet(s32, s32, s32, s32, f32);
 
-#define FUNC_801EE778_NDATA ((*(GObj **)&D_801DAB14)->child->child->child->child->dobjs->ndata)
+#define FUNC_801EE778_NDATA ((*(GObj **)&gDemoTask4Obj)->child->child->child->child->dobjs->ndata)
 
 s32 demo02Cut1Task4Thread3Act2Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x5B8D80) != 0) {

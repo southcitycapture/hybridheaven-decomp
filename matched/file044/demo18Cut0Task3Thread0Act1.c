@@ -30,15 +30,15 @@ struct demo18Cut0Task3Thread7Act5_Obj {
 extern u8 func_8038D830[];
 #define A (func_8038D830 + 0x5C)
 #define B (func_8038D830 + 0x6C)
-extern u8 D_801D9768[];
-extern u8 D_801D9908[];
-extern u8 D_801D9FE8[];
-extern u8 D_801DA088[];
+extern u8 gDemoTexCutoutDl[];
+extern u8 gDemoBillboard32Dl[];
+extern u8 gDemoGlowXluDl[];
+extern u8 gDemoTexDecalXluDl[];
 extern u8 D_801ECAD8[];
 extern u8 D_801ECAF8[];
-extern s32 D_8038D8CC;
-#define Q D_8038D8CC
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern s32 gDemoMeshObj;
+#define Q gDemoMeshObj
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 struct demo18Cut0Task3Thread0Act1_Leaf {
     s16 unk0;
     u8 pad2[2];
@@ -75,7 +75,7 @@ struct demo18Cut0Task3Thread0Act1_Mid {
 struct demo18Cut0Task3Thread0Act1_Obj {
     struct demo18Cut0Task3Thread0Act1_Mid *m0, *m4, *m8, *mC, *m10, *m14, *m18, *m1C, *m20, *m24;
 };
-#define R ((struct demo18Cut0Task3Thread0Act1_Obj *)D_8038D8D0)
+#define R ((struct demo18Cut0Task3Thread0Act1_Obj *)gDemoMeshDobjs)
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
@@ -128,7 +128,7 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     R->m0->l->unk8 = 0.0f;
     R->m0->l->unkC = 0.0f;
     R->m0->l->unk12 = 0;
-    R->m0->l->unk30 = (s32)D_801D9768 | 0x40000000;
+    R->m0->l->unk30 = (s32)gDemoTexCutoutDl | 0x40000000;
     R->m0->l->unk24 = 0x100;
     R->m0->l->unk48 = 0xFF;
     R->m0->l->unk49 = 0xFF;
@@ -139,7 +139,7 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     R->m0->l->unk20 = 1.0f;
     R->m4->l->unk4 = 0.0f;
     R->m4->l->unk8 = 0.0f;
-    ta2 = (s32)D_801D9FE8 | 0x40000000;
+    ta2 = (s32)gDemoGlowXluDl | 0x40000000;
     R->m4->l->unkC = 0.0f;
     R->m4->l->unk12 = 0;
     R->m4->l->unk30 = ta2;
@@ -170,7 +170,7 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     R->mC->l->unk8 = 0.0f;
     R->mC->l->unkC = 0.0f;
     R->mC->l->unk12 = 0;
-    R->mC->l->unk30 = (s32)D_801DA088 | 0x40000000;
+    R->mC->l->unk30 = (s32)gDemoTexDecalXluDl | 0x40000000;
     R->mC->l->unk24 = 0x100;
     R->mC->l->unk48 = 0xFF;
     R->mC->l->unk49 = 0xFF;
@@ -206,7 +206,7 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     R->m1C->l->unk18 = 1.0f;
     R->m1C->l->unk1C = 1.0f;
     R->m1C->l->unk20 = 1.0f;
-    R->m1C->l->unk28 = D_801D9908;
+    R->m1C->l->unk28 = gDemoBillboard32Dl;
     R->m1C->l->unk24 = 0x300;
     R->m1C->l->unk48 = 0xFF;
     R->m1C->l->unk49 = 0xFF;
@@ -224,7 +224,7 @@ s32 demo18Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     R->m20->l->unk18 = 1.0f;
     R->m20->l->unk1C = 1.0f;
     R->m20->l->unk20 = 1.0f;
-    R->m20->l->unk28 = D_801D9908;
+    R->m20->l->unk28 = gDemoBillboard32Dl;
     R->m20->l->unk24 = 0x300;
     R->m20->l->unk48 = 0xFF;
     R->m20->l->unk49 = 0xFF;

@@ -3,7 +3,7 @@
 
 extern void *modelCreate(void *, u16, u8, u8, s32);
 extern s32 D_801DB590;
-extern s32 D_801DB5A8;
+extern s32 gDemo02Actor30MotionSetReq;
 extern s32 D_801DB5AC;
 extern s32 D_801DB5B4;
 extern s32 D_801DB5B8;
@@ -12,7 +12,7 @@ extern void demo02Actor30WaitBuilt();
 
 void demo02Actor30Init(s32 arg0, s32 arg1) {
     D_801E1600 = arg0;
-    D_801DB5A8 = 0;
+    gDemo02Actor30MotionSetReq = 0;
     D_801DB5AC = 0;
     D_801DB5B4 = 1;
     D_801DB590 = 0;
@@ -62,12 +62,12 @@ void demo02Actor30Main(demo02Actor30Main_StructA *arg0, s32 arg1) {
         gobjSetMidProc(arg0, (void (*)(void))D_801D47B8);
         return;
     }
-    if (D_801DB5A8 != 0) {
+    if (gDemo02Actor30MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(demo02Actor30Main_Struct3 *)D_801DB5A8);
+        humanoidSetBodyMotion(gProcDobjs, *(demo02Actor30Main_Struct3 *)gDemo02Actor30MotionSetReq);
         f = arg0->p;
         ((demo02Actor30Main_StructB *)f)->unk76 = 1;
-        D_801DB5A8 = 0;
+        gDemo02Actor30MotionSetReq = 0;
     }
     f = (void *)D_801DB5AC;
     if (f != 0) {
@@ -102,7 +102,7 @@ s32 demo02Actor30IsMotionEnded(void) {
     if (D_801DB5AC != 0) {
         return 0;
     }
-    if (D_801DB5A8 != 0) {
+    if (gDemo02Actor30MotionSetReq != 0) {
         return 0;
     }
     return D_801DB5B4;

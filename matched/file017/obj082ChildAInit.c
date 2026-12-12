@@ -3,7 +3,7 @@ extern struct obj082LightsReset_Struct gGameWork;
 
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern void obj082ChildAEffects();
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 
 struct obj082ChildAInit_Struct2 {
     u8 pad0[0x4];
@@ -49,7 +49,7 @@ void obj082ChildAInit(struct obj082ChildAInit_Struct3 *arg0, struct obj082ChildA
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0x2FA, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x400;
-    (*arg1)->unk30->unk30 = (s32) D_8017AD28 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gModelSetupDlOpa | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

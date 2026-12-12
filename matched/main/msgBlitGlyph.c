@@ -1,7 +1,7 @@
 #include "common.h"
 extern void fontLoadGlyph(u8 arg0, u16 arg1);
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 extern s64 D_801077C0[];
 
 typedef struct msgBlitGlyph_Struct { u8 d[6]; } msgBlitGlyph_Struct;
@@ -27,7 +27,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         if (!(arg3 & 1)) {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0x33;
                     dst[idx + j]|= src[k] & 0xCC;
@@ -37,7 +37,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         } else {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0x33;
                     dst[idx + j]|= (src[k] & 0x33) << 2;
@@ -49,7 +49,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         if (!(arg3 & 1)) {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0xCC;
                     dst[idx + j]|= (src[k] & 0xCC) >> 2;
@@ -59,7 +59,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         } else {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0xCC;
                     dst[idx + j]|= src[k] & 0x33;

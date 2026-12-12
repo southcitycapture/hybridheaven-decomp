@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern u8 D_801CD0D0;
 extern const u8 D_801CF30C[];
 extern const u8 D_801CF314[];
@@ -30,7 +30,7 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
     extern void gobjSetMidProc();
 
     index = arg0->unk90;
-    input = (vsPanelMain_StructInput *) (D_800692B0 + (index << 5) + 0x20000);
+    input = (vsPanelMain_StructInput *) (gGfxFrameBufs + (index << 5) + 0x20000);
     buttons = input->unk1D0;
     color = 0xFF;
     pressed = input->unk1C8;

@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo12Cut0Task4Thread1Act1_A *D_801DAB14;
+extern struct demo12Cut0Task4Thread1Act1_A *gDemoTask4Obj;
 struct demo12Cut0Task4Thread1Act1_E {
     u8 pad0[4];
     f32 unk4;
@@ -30,7 +30,7 @@ extern f32 D_801E7150;
 extern f32 D_801E7154;
 extern f32 D_801E7158;
 extern f32 D_801E715C;
-#define P ((struct demo12Cut0Task0Thread0Act25CameraWait_S *)D_801DAB14)
+#define P ((struct demo12Cut0Task0Thread0Act25CameraWait_S *)gDemoTask4Obj)
 
 s32 demo12Cut0Task0Thread0Act25CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x53EC60) != 0) {

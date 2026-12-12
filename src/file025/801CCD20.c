@@ -15,8 +15,8 @@ extern f64 D_801DD3F0;
 extern f64 D_801DD3F8;
 extern f64 func_80034C24(u64);
 extern s32 gDemoLightCount;
-extern s32 D_801DABB8;
-extern s32 D_801DABBC;
+extern s32 gDemoTask1Obj;
+extern s32 gDemoTask1ProcArg;
 extern s32 D_801E0C38;
 extern s32 demoIsRunning();
 extern s32 demoTimerElapsed(s32, s32, f32);
@@ -71,8 +71,8 @@ void obj037Main(s32 arg0, s32 arg1) {
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
 
 void obj037RunTask1(s32 arg0, s32 arg1) {
-    D_801DABB8 = arg0;
-    D_801DABBC = arg1;
+    gDemoTask1Obj = arg0;
+    gDemoTask1ProcArg = arg1;
     demoTaskDispatch(gDemoTask1Cmds, 1, D_801E0CF8);
     demoLightSpinStep();
     demoLightsBuildDL();
@@ -653,7 +653,7 @@ void obj037Cmd5Nop(s32 arg0, s32 arg1) {
 extern void obj037Main();
 
 void obj037Cmd6Restart(s32 arg0, s32 arg1) {
-    s32 temp = D_801DABB8;
+    s32 temp = gDemoTask1Obj;
 
     gobjSetMidProc(temp, (void *) obj037Main);
 }

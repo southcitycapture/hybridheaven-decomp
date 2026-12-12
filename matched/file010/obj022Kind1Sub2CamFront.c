@@ -14,7 +14,7 @@ typedef struct obj022VecDiff_Struct {
     f32 unk8;
 } obj022VecDiff_Struct;
 #define VEC ((obj022VecDiff_Struct *)&D_8021B028)
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 motionPlay();
 extern void *humanoidGetNodePos(void *, void *, void *, u16);

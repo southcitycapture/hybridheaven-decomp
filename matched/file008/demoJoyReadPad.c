@@ -57,7 +57,7 @@ typedef struct demoJoyReadPad_Holder {
 #define G_PTR(o) (*(demoJoyReadPad_Holder **)((u8 *)&gGameWork + (o)))
 
 extern demoJoyReadPad_Struct D_80089474;
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern const u8 D_801909F0[];
 extern const u8 D_801909FC[];
 extern const u8 D_80190A08[];
@@ -83,7 +83,7 @@ demoJoyReadPad_Struct demoJoyReadPad(void) {
 
     s = D_80089474;
     if (gGameWork.unk170 != 0) {
-        if ((*(u16 *)(D_800892B0 + 0xA8) % 21) < 18) {
+        if ((*(u16 *)(gMainWork + 0xA8) % 21) < 18) {
             if (G_U16(0x2C) != 5) {
                 msgPrintf(0xF, 0x7C, 0x74, D_801909F0);
             } else {
@@ -92,7 +92,7 @@ demoJoyReadPad_Struct demoJoyReadPad(void) {
         } else {
             msgPrintf(0xF, 0, 0, D_80190A08);
         }
-        if (roomIsTransitionActive() == 0 && (*(u16 *)(D_800892B0 + 0x1C8) & 0xF000)) {
+        if (roomIsTransitionActive() == 0 && (*(u16 *)(gMainWork + 0x1C8) & 0xF000)) {
             G_U16(4) = 0x73;
             roomRequestChange(2, G_U16(4), 1, 1, 2);
             sndPlay(0xA);

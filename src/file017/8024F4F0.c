@@ -69,10 +69,10 @@ extern s32 kindGetAddr(s32, s32);
 extern void obj076Main();
 extern obj076Init_V gSdataModelDobjDesc;
 extern u8 gGameWork[];
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_80259290[];
-extern u8 D_80259330[];
+extern u8 gObj076InitGfx[];
 extern u8 D_802593D8[];
 extern u8 D_80259428[];
 
@@ -107,7 +107,7 @@ void obj076Init(obj076Init_Ctx *arg0, obj076Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0x10);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -115,7 +115,7 @@ void obj076Init(obj076Init_Ctx *arg0, obj076Init_Args *arg1) {
     arg1->unk4->unk22 = 0;
     objSetDobjKindModel(arg0, 2, 0x302, 0x2B);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
-    arg1->unk8->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk8->unk30->unk4C = gGameWork[0xF32];
     arg1->unk8->unk30->unk4D = gGameWork[0xF33];
     arg1->unk8->unk30->unk4E = gGameWork[0xF34];
@@ -123,7 +123,7 @@ void obj076Init(obj076Init_Ctx *arg0, obj076Init_Args *arg1) {
     arg1->unk8->unk22 = 0;
     objSetDobjKindModel(arg0, 3, 0x302, 0x17);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unkC->unk30->unk4C = gGameWork[0xF32];
     arg1->unkC->unk30->unk4D = gGameWork[0xF33];
     arg1->unkC->unk30->unk4E = gGameWork[0xF34];
@@ -131,7 +131,7 @@ void obj076Init(obj076Init_Ctx *arg0, obj076Init_Args *arg1) {
     objSetDobjKindModel(arg0, 4, 0x302, 0x13);
     kindGetSegAddr(arg0, &arg1->unk10->unk30->unk40, 0x2F8, 0x13);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x4100;
-    arg1->unk10->unk30->unk30 = (s32) D_80259330 | 0x40000000;
+    arg1->unk10->unk30->unk30 = (s32) gObj076InitGfx | 0x40000000;
     arg1->unk10->unk30->unk48 = 0x14;
     arg1->unk10->unk30->unk49 = 0x14;
     arg1->unk10->unk30->unk4A = 0xFF;
@@ -144,7 +144,7 @@ void obj076Init(obj076Init_Ctx *arg0, obj076Init_Args *arg1) {
     objSetDobjKindModel(arg0, 5, 0x302, 0x19);
     kindGetSegAddr(arg0, &arg1->unk14->unk30->unk40, 0x2F8, 0x11);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x4100;
-    arg1->unk14->unk30->unk30 = (s32) D_80259330 | 0x40000000;
+    arg1->unk14->unk30->unk30 = (s32) gObj076InitGfx | 0x40000000;
     arg1->unk14->unk30->unk48 = 0xFF;
     arg1->unk14->unk30->unk49 = 0x64;
     arg1->unk14->unk30->unk4A = 0xAA;
@@ -346,7 +346,7 @@ extern s32 motionModelSetPartAlpha(void *, u8, u8);
 extern s32 motionModelGetPartCount(s32);
 extern s32 D_80151700(void *, u8, s32);
 extern s32 motionModelIsValid(s32);
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 
 #define obj076Effects obj076Effects__decl339
 extern u8 obj076Effects[];
@@ -374,7 +374,7 @@ void obj076Sound(obj076Sound_Struct *arg0, s32 arg1) {
         if (motionModelGetPartCount(D_8025DE00) > 0) {
             do {
                 j = i;
-                D_80151700(D_8025DE00, j, D_8017BAD8);
+                D_80151700(D_8025DE00, j, gHumanoidFadeDl);
                 motionModelSetPartAlpha(D_8025DE00, j, 0);
                 i++;
             } while (i < motionModelGetPartCount(D_8025DE00));
@@ -627,7 +627,7 @@ void obj076SetFlag132(struct obj076SetFlag132_Struct *arg0, struct obj076SetFlag
         arg0->unk3C = 0;
         arg1->unk1C->unk22 = 1;
         for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DE00); var_s0++) {
-            motionModelSetPartDisplayList(D_8025DE00, var_s0 & 0xFF, D_8017BAD8);
+            motionModelSetPartDisplayList(D_8025DE00, var_s0 & 0xFF, gHumanoidFadeDl);
         }
         gobjSetMidProc(arg0, obj076Effects3);
     }
@@ -1025,7 +1025,7 @@ void obj076CamReturn(obj076CamReturn_StructObj *arg0) {
 
 
 
-#define D_802592E0 D_802592E0__obj076PlayerActs
+#define gObj076PlayerActsGfx gObj076PlayerActsGfx__obj076PlayerActs
 #define D_8025D570 D_8025D570__obj076PlayerActs
 #define D_8025D578 D_8025D578__obj076PlayerActs
 #define D_8025D580 D_8025D580__obj076PlayerActs
@@ -1120,13 +1120,13 @@ typedef struct obj076PlayerActs_Struct2 {
     u8 pad[0x14];
 } obj076PlayerActs_Struct2;
 
-extern u8 D_802592E0[];
+extern u8 gObj076PlayerActsGfx[];
 extern u8 obj076PlayerAct5Orbit[];
 extern f64 D_8025D570;
 extern f64 D_8025D578;
 extern f64 D_8025D580;
 
-#undef D_802592E0
+#undef gObj076PlayerActsGfx
 #undef obj076Init_Args
 #undef obj076Init_Inner
 #undef obj076Init_Node
@@ -1137,7 +1137,7 @@ extern f64 D_8025D580;
 #undef obj076PartsAnimate_StructC
 #undef obj076PartsAnimate_StructD
 #undef obj076PartsAnimate_StructE
-#define D_802592E0 D_802592E0__obj076PlayerActs_a6b9404d
+#define gObj076PlayerActsGfx gObj076PlayerActsGfx__obj076PlayerActs_a6b9404d
 #define obj076Init_Args obj076Init_Args__obj076PlayerActs_a6b9404d
 #define obj076Init_Inner obj076Init_Inner__obj076PlayerActs_a6b9404d
 #define obj076Init_Node obj076Init_Node__obj076PlayerActs_a6b9404d
@@ -1231,7 +1231,7 @@ typedef struct obj076PlayerActs_Struct2 {
     u8 pad[0x14];
 } obj076PlayerActs_Struct2;
 
-extern u8 D_802592E0[];
+extern u8 gObj076PlayerActsGfx[];
 extern u8 obj076PlayerAct5Orbit[];
 void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
     obj076PlayerActs_Struct2 sp38;
@@ -1254,7 +1254,7 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
         arg1->unk14->unk22 = 0;
         arg1->unk10->unk22 = 0;
         arg1->unkC->unk22 = 0;
-        arg1->unk0->unk30->unk30 = (u32)D_802592E0 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gObj076PlayerActsGfx | 0x40000000;
         sndPlay(0x18A);
         sp24 = evtFlagTest(0x135) == 0;
         sp28 = evtFlagTest(0x134) == 0;
@@ -1285,7 +1285,7 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
         gobjSetMidProc(arg0, obj076PlayerAct5Orbit);
     }
 }
-#undef D_802592E0
+#undef gObj076PlayerActsGfx
 #undef obj076Init_Args
 #undef obj076Init_Inner
 #undef obj076Init_Node
@@ -1298,7 +1298,7 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
 #undef obj076PartsAnimate_StructC
 #undef obj076PartsAnimate_StructD
 #undef obj076PartsAnimate_StructE
-#define D_802592E0 D_802592E0__obj076PlayerActs
+#define gObj076PlayerActsGfx gObj076PlayerActsGfx__obj076PlayerActs
 #define obj076Init_Args obj076Init_Args__obj076PlayerActs
 #define obj076Init_Inner obj076Init_Inner__obj076PlayerActs
 #define obj076Init_Node obj076Init_Node__obj076PlayerActs
@@ -1309,7 +1309,7 @@ void obj076PlayerActs(obj076PlayerActs_Struct *a0, obj076Init_Args *arg1) {
 #define obj076PartsAnimate_StructC obj076PartsAnimate_StructC__obj076PlayerActs
 #define obj076PartsAnimate_StructD obj076PartsAnimate_StructD__obj076PlayerActs
 #define obj076PartsAnimate_StructE obj076PartsAnimate_StructE__obj076PlayerActs
-#undef D_802592E0
+#undef gObj076PlayerActsGfx
 #undef D_8025D570
 #undef D_8025D578
 #undef D_8025D580

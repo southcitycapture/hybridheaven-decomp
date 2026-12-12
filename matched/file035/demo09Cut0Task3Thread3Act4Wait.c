@@ -10,11 +10,11 @@ typedef struct demo09Cut0Task3Thread3Act4Wait_Struct {
     demo09Cut0Task3Thread3Act4Wait_StructInner *unkC;
 } demo09Cut0Task3Thread3Act4Wait_Struct;
 
-extern demo09Cut0Task3Thread3Act4Wait_Struct *D_8038D8D0;
+extern demo09Cut0Task3Thread3Act4Wait_Struct *gDemoMeshDobjs;
 
 s32 demo09Cut0Task3Thread3Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x02CF3293) != 0) {
-        D_8038D8D0->unkC->unk22 = 0;
+        gDemoMeshDobjs->unkC->unk22 = 0;
         return 5;
     }
     return 4;

@@ -47,7 +47,7 @@ extern s32 kindGetAddr(s32, s32);
 extern void *a05DemoCreateChild2(f32, f32, f32, u16, u16, u16, u16);
 extern u8 D_80258918[];
 extern u8 D_802589B8[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 obj088ChangeRoom[];
 
 void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg1) {
@@ -114,7 +114,7 @@ void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg
     arg1[3]->unk30->unk4F = 0xFF;
     objSetDobjKindModel(arg0, 4, 0x2FD, 2);
     dobjSetSegFromKind((s32)arg0, 0x2F8, 1, 4, 0);
-    sp30 = (u32)D_8017AF90 | 0x40000000;
+    sp30 = (u32)gRenderFogOpaDl | 0x40000000;
     arg1[4]->unk30->unk24 |= 0x400;
     arg1[4]->unk30->unk30 = sp30;
     arg1[4]->unk30->unk4C = gGameWork.unkF32;
@@ -429,7 +429,7 @@ typedef struct obj089Init_StructO {
 
 extern u8 objCommonDestruct[];
 extern u8 a05S06DemoCamLine14E[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern s32 objStructStart();
 extern void evtFlagClear();
 extern f32 mathCosTbl13();
@@ -462,7 +462,7 @@ void obj089Init(obj089Init_StructO *arg0, obj089Init_StructP *arg1) {
         arg0->unk98 = 402.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = (f64)mathCosTbl13(arg0->unk9C) * 46.0 + (f64)arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = (f64)arg0->unk98 - (f64)mathSinTbl13(arg0->unk9C) * 46.0;
@@ -586,7 +586,7 @@ void obj090Init(struct obj090Init_StructO *arg0, struct obj090Init_StructP *arg1
         arg0->unk98 = -402.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = mathCosTbl13(arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13(arg0->unk9C) * 46.0;

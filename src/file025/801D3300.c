@@ -13,8 +13,8 @@ f32 D_801E14C8[3];
 #define demo02Actor2F148WaitBuilt demo02Actor2F148WaitBuilt__demo02Actor2F148Init
 
 extern void *modelCreate(void *, u16, u8, u8, s32);
-extern s32 D_801DB374;
-extern s32 D_801DB378;
+extern s32 gDemo02Actor2F148MotionSetReq;
+extern s32 gDemo02Actor2F148MotionBlendReq;
 extern s32 D_801DB37C;
 extern s32 D_801DB380;
 extern s32 D_801DB384;
@@ -25,8 +25,8 @@ extern void demo02Actor2F148WaitBuilt();
 
 void demo02Actor2F148Init(s32 arg0, s32 arg1) {
     D_801E14A0 = arg0;
-    D_801DB374 = 0;
-    D_801DB378 = 0;
+    gDemo02Actor2F148MotionSetReq = 0;
+    gDemo02Actor2F148MotionBlendReq = 0;
     D_801DB37C = 1;
     D_801DB384 = 0;
     D_801DB388 = 0;
@@ -85,17 +85,17 @@ void demo02Actor2F148Main(struct demo02Actor2F148Main_Struct2 *arg0, struct demo
             gobjSetMidProc(arg0, D_801D33EC);
             return;
         }
-        if (D_801DB374 != 0) {
+        if (gDemo02Actor2F148MotionSetReq != 0) {
             gobjCollectDobjs((s32)arg0);
-            humanoidSetBodyMotion(gProcDobjs, *(demo02Actor2F148Main_Struct0 *)D_801DB374);
+            humanoidSetBodyMotion(gProcDobjs, *(demo02Actor2F148Main_Struct0 *)gDemo02Actor2F148MotionSetReq);
             q = arg0->unk5C;
             q->unk76 = 1;
-            D_801DB374 = 0;
+            gDemo02Actor2F148MotionSetReq = 0;
         }
-        p = (demo02Actor2F148Main_Struct0 *)D_801DB378;
+        p = (demo02Actor2F148Main_Struct0 *)gDemo02Actor2F148MotionBlendReq;
         if (p != 0) {
             if (motionBlendToAll(arg1, arg0->unk5C, *p, p->unk8) != 0) {
-                D_801DB378 = 0;
+                gDemo02Actor2F148MotionBlendReq = 0;
             }
         } else {
             if (motionPlay(arg1, arg0->unk5C) != 0) {
@@ -120,16 +120,16 @@ void demo02Actor2F148Main(struct demo02Actor2F148Main_Struct2 *arg0, struct demo
 
 
 s32 demo02Actor2F148IsBlending(void) {
-    return D_801DB378 != 0;
+    return gDemo02Actor2F148MotionBlendReq != 0;
 }
 
 
 
 s32 demo02Actor2F148IsMotionEnded(void) {
-    if (D_801DB378 != 0) {
+    if (gDemo02Actor2F148MotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DB374 != 0) {
+    if (gDemo02Actor2F148MotionSetReq != 0) {
         return 0;
     }
     return D_801DB37C;
@@ -219,8 +219,8 @@ typedef struct demo02Actor2F148CollapseStart_StructRoot {
     demo02Actor2F148CollapseStart_StructList *list;
 } demo02Actor2F148CollapseStart_StructRoot;
 extern demo02Actor2F148CollapseStart_StructObject *gProcDobjs[];
-extern u8 D_801D9360[];
-extern u8 D_801D93B8[];
+extern u8 gDemoNoiseNode15Dl[];
+extern u8 gDemoNoiseNodeDl[];
 extern s32 D_801DB390;
 extern f32 D_801E14C8[3];
 
@@ -235,11 +235,11 @@ void demo02Actor2F148CollapseStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E14C8[1] = arg1;
   D_801E14C8[2] = arg2;
  gobjCollectDobjs(D_801E14A0); list = ((demo02Actor2F148CollapseStart_StructRoot *) D_801E14A0)->list; offset = 4; object = (demo02Actor2F148CollapseStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo02Actor2F148CollapseStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
-          state->address = ((s32) D_801D9360) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNode15Dl) | 0x40000000;
         }
         else
         {
-          state->address = ((s32) D_801D93B8) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNodeDl) | 0x40000000;
         }
         (*object)->state->r = 0;
         (*object)->state->g = 0;
@@ -378,9 +378,9 @@ s32 demo02Actor2F148CollapseStep(void) {
                 t = (f32)frameCounter / 120.0f;
                 color = 255.0f * t;
                 if ((OBJS[i]->state->flags & 0xFF) == 0x15) {
-                    OBJS[i]->state->address = (s32)D_801D9360 | 0x40000000;
+                    OBJS[i]->state->address = (s32)gDemoNoiseNode15Dl | 0x40000000;
                 } else {
-                    OBJS[i]->state->address = (s32)D_801D93B8 | 0x40000000;
+                    OBJS[i]->state->address = (s32)gDemoNoiseNodeDl | 0x40000000;
                 }
                 OBJS[i]->state->r = color;
                 OBJS[i]->state->g = color;

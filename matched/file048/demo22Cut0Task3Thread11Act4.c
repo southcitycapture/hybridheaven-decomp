@@ -32,7 +32,7 @@ s32 demo22Cut0Task3Thread11Act4(s32 arg0, s32 arg1) {
     scale = 1.0f;
     quot = (f32) demoFrameTimerGet(3, 0xB) / 60.0f;
     temp_fv0 = scale * quot;
-    ((demo22Cut0Task3Thread11Act4_Root *) D_8038D8D0)->unk4C->unk30->unk18 = temp_fv0;
-    ((demo22Cut0Task3Thread11Act4_Root *) D_8038D8D0)->unk50->unk30->unk18 = temp_fv0;
+    ((demo22Cut0Task3Thread11Act4_Root *) gDemoMeshDobjs)->unk4C->unk30->unk18 = temp_fv0;
+    ((demo22Cut0Task3Thread11Act4_Root *) gDemoMeshDobjs)->unk50->unk30->unk18 = temp_fv0;
     return 4;
 }

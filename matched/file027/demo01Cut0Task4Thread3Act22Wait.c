@@ -24,7 +24,7 @@ s32 demo01Cut0Task4Thread3Act22Wait(s32 arg0, s32 arg1)
   struct demo01Cut0Task4Thread3Act22Wait_Node **pp;
   if (demoTimeElapsed(0x1E8480) != 0)
   {
-    pp = (struct demo01Cut0Task4Thread3Act22Wait_Node **)&D_801DAB14;
+    pp = (struct demo01Cut0Task4Thread3Act22Wait_Node **)&gDemoTask4Obj;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = 30.2999992f;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = -32.0f;

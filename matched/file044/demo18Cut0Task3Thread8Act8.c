@@ -21,7 +21,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad14[0x8];
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);
 extern s32 demoFrameTimerGet(s32, s32);
@@ -56,13 +56,13 @@ s32 demo18Cut0Task3Thread8Act8(s32 arg0, s32 arg1) {
 
     if (demoFrameTimerElapsed(3, 8, 10) != 0) {
         demoFrameTimerStop(3, 8);
-        ((struct demo18Cut0Task3Thread8Act5_Obj *)D_8038D8D0)->unk20->unk22 = 0;
+        ((struct demo18Cut0Task3Thread8Act5_Obj *)gDemoMeshDobjs)->unk20->unk22 = 0;
         return 9;
     }
     ratio = (f32)(u32)demoFrameTimerGet(3, 8) / 10.0f;
     scale = 19.0f * ratio + 1.0f;
-    ((struct demo18Cut0Task3Thread8Act5_Obj *)D_8038D8D0)->unk20->unk30->unk18 = scale;
-    ((struct demo18Cut0Task3Thread8Act5_Obj *)D_8038D8D0)->unk20->unk30->unk1C = scale;
-    ((struct demo18Cut0Task3Thread8Act5_Obj *)D_8038D8D0)->unk20->unk30->unk4B = (u32)(-255.0f * ratio + 255.0f);
+    ((struct demo18Cut0Task3Thread8Act5_Obj *)gDemoMeshDobjs)->unk20->unk30->unk18 = scale;
+    ((struct demo18Cut0Task3Thread8Act5_Obj *)gDemoMeshDobjs)->unk20->unk30->unk1C = scale;
+    ((struct demo18Cut0Task3Thread8Act5_Obj *)gDemoMeshDobjs)->unk20->unk30->unk4B = (u32)(-255.0f * ratio + 255.0f);
     return 8;
 }

@@ -4,17 +4,17 @@ s32 demo01Cut2Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i != 8; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x2D2, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x2D4, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x2D4, 1);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x2D4, 2);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x2D4, 3);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x2D4, 5);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x2D4, 6);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x84, 0);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x2D2, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x2D4, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x2D4, 1);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x2D4, 2);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x2D4, 3);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x2D4, 5);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x2D4, 6);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x84, 0);
     O(0)->unk4 = 5120.0f;
     O(0)->unk8 = 0.0f;
     O(0)->unkC = 0.0f;

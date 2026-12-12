@@ -16,7 +16,7 @@ extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 #define B ((u8 *)&D_80240880)
 extern s32 gProcDobjs[];
 extern u8 gobjCollectDobjs(s32);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 extern s32 D_8023E548;

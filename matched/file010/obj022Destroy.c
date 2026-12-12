@@ -1,7 +1,7 @@
 #include "context.h"
 void gobjSetMidProc(void *, s32);                    /* extern */
 void obj022FlagSet(s32 a0);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 extern void objCommonHumanDestruct();
 

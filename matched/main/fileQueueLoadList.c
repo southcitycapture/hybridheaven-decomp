@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern s32 D_800894F4[];
 
 
@@ -11,7 +11,7 @@ typedef struct fileQueueLoadList_StructState {
 } fileQueueLoadList_StructState;
 
 void fileQueueLoadList(s32 arg0) {
-    s8 *counter = (s8 *) &D_800892B0[0x1BD];
+    s8 *counter = (s8 *) &gMainWork[0x1BD];
     D_800894F4[*(u8 *) counter] = arg0;
     *counter = (u8) *counter + 1;
 }

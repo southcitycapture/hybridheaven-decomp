@@ -887,7 +887,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk8;
 } savePointStepOff_Glob;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 
 struct savePointStart_Obj {
     u8 pad0[0x1C];
@@ -902,7 +902,7 @@ void savePointStart(struct savePointStart_Struct *arg0, s32 arg1) {
     struct savePointStart_Obj *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
+    motionBlendToAll(arg1, temp_a1, gPlayerIdleMotionReq, 0xA);
     if ((temp_a1->unk1C == 0x01680041) && (fileLoadThrottled(arg0, 0x1AB, 0) != 0)) {
         itemObjBoxOpen(D_801BBBF8);
         gobjSetMidProc(arg0, (void *)savePointWaitOpen);
@@ -944,7 +944,7 @@ struct savePointWalkTo_Struct {
 };
 
 #undef savePointCamSet
-#define D_80216B90 D_80216B90__savePointWalkTo_414511cc
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__savePointWalkTo_414511cc
 #define D_80388778 D_80388778__savePointWalkTo_414511cc
 #define motionBlendToAll motionBlendToAll__savePointWalkTo_414511cc
 #define savePointWalkTo_Obj savePointWalkTo_Obj__savePointWalkTo_414511cc
@@ -959,7 +959,7 @@ typedef struct savePointStepOff_Glob {
 extern savePointStepOff_Glob D_80388778;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 extern void savePointCamSet();
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 
 struct savePointWalkTo_Obj {
     u8 pad0[0x1C];
@@ -979,7 +979,7 @@ void savePointWalkTo(struct savePointWalkTo_Struct *arg0, s32 arg1) {
     func_801C4908(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 0x80);
     if (objIsFartherXZ(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 3.0f) == 0) {
         motionResetBlend(arg1, (s32)temp_s0);
-        motionBlendToAll(arg1, temp_s0, D_80216B90, 5);
+        motionBlendToAll(arg1, temp_s0, gPlayerIdleMotionReq, 5);
         gobjSetMidProc(arg0, &savePointCamSet);
     }
     if (temp_s0->unk1C == 0x0168003E) {
@@ -988,7 +988,7 @@ void savePointWalkTo(struct savePointWalkTo_Struct *arg0, s32 arg1) {
     }
     motionBlendToAll(arg1, temp_s0, D_80388778, 0xA);
 }
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80388778
 #undef motionBlendToAll
 #undef savePointWalkTo_Obj
@@ -1010,7 +1010,7 @@ struct savePointCamSet_Struct {
     struct savePointStart_Obj *unk5C;
 };
 
-#define D_80216B90 D_80216B90__savePointCamSet
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__savePointCamSet
 #define motionBlendToAll motionBlendToAll__savePointCamSet
 #define savePointStart_Obj savePointStart_Obj__savePointCamSet
 #define savePointCamSet_Struct savePointCamSet_Struct__savePointCamSet
@@ -1021,7 +1021,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 struct savePointStart_Obj {
     u8 pad0[0x1C];
@@ -1046,7 +1046,7 @@ void savePointCamSet(struct savePointCamSet_Struct *arg0, s32 arg1) {
     struct savePointCamSet_Pos pos;
 
     obj = arg0->unk5C;
-    motionBlendToAll(arg1, obj, D_80216B90, 5);
+    motionBlendToAll(arg1, obj, gPlayerIdleMotionReq, 5);
     if (obj->unk1C == 0x01680041) {
         itemObjBoxClose(D_801BBBF8, obj);
         itemObjGetPos(D_801BBBF8, (f32 *)&sp6C);
@@ -1058,7 +1058,7 @@ void savePointCamSet(struct savePointCamSet_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, savePointHeal);
     }
 }
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionBlendToAll
 #undef savePointStart_Obj
 #undef savePointCamSet_Struct
@@ -1328,7 +1328,7 @@ void savePointWaitMotion(struct savePointWaitMotion_Struct *arg0, s32 arg1) {
     temp = arg0->unk5C;
     if (temp->unk1C != 0x01680041) {
         if (motionPlay(arg1, temp) != 0 &&
-            D_80011140(arg1, temp, D_80216B90, 15) != 0) {
+            D_80011140(arg1, temp, gPlayerIdleMotionReq, 15) != 0) {
             gobjSetMidProc(arg0, savePointSaveMenuInit);
         }
     }
@@ -1658,7 +1658,7 @@ const u8 D_80389230[0x140] =
 
 #define D_8014C194 D_8014C194__savePointEnd
 #define gGameWork gGameWork__savePointEnd
-#define D_80216B90 D_80216B90__savePointEnd
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__savePointEnd
 #define D_80389230 D_80389230__savePointEnd
 #define motionBlendToAll motionBlendToAll__savePointEnd
 #define gobjPauseOff gobjPauseOff__savePointEnd
@@ -1679,7 +1679,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 
 
@@ -1703,7 +1703,7 @@ extern u8 playerMoveMain[];
 
 #undef D_8014C194
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80389230
 #undef motionBlendToAll
 #undef gobjPauseOff
@@ -1715,7 +1715,7 @@ extern u8 playerMoveMain[];
 #undef savePointStepOff_Glob
 #define D_8014C194 D_8014C194__savePointEnd_057cc768
 #define gGameWork gGameWork__savePointEnd_057cc768
-#define D_80216B90 D_80216B90__savePointEnd_057cc768
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__savePointEnd_057cc768
 #define D_80389230 D_80389230__savePointEnd_057cc768
 #define motionBlendToAll motionBlendToAll__savePointEnd_057cc768
 #define gobjPauseOff gobjPauseOff__savePointEnd_057cc768
@@ -1738,7 +1738,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 
 struct savePointEnd_StructV {
@@ -1793,7 +1793,7 @@ void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
     }
     camera_changeEX(D_80389230, 0x265, (s32) arg0, 2, 1, 10.0f, sp70, sp6C, sp68, 10.0f, sp64, sp60, sp5C, 0.0f, 35.0f, -1, -1);
     *((u16 *) (((u8 *) (&gGameWork)) + 0xEF0)) = (*((u16 *) (((u8 *) (&gGameWork)) + 0xEF0))) & 0xFFAF;
-    motionBlendToAll(arg1, (void *) sp8C, D_80216B90, 5);
+    motionBlendToAll(arg1, (void *) sp8C, gPlayerIdleMotionReq, 5);
     gobjPauseOff();
     gobjSetPausable(*((void **) (((u8 *) (&gGameWork)) + 0xDC)));
     gobjSetMidProc(arg0, playerMoveMain);
@@ -1801,7 +1801,7 @@ void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
 }
 #undef D_8014C194
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80389230
 #undef motionBlendToAll
 #undef gobjPauseOff
@@ -1815,7 +1815,7 @@ void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
 #undef savePointEnd_StructV
 #define D_8014C194 D_8014C194__savePointEnd
 #define gGameWork gGameWork__savePointEnd
-#define D_80216B90 D_80216B90__savePointEnd
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__savePointEnd
 #define D_80389230 D_80389230__savePointEnd
 #define motionBlendToAll motionBlendToAll__savePointEnd
 #define gobjPauseOff gobjPauseOff__savePointEnd
@@ -1827,7 +1827,7 @@ void savePointEnd(struct savePointEnd_Struct *arg0, s32 arg1)
 #define savePointStepOff_Glob savePointStepOff_Glob__savePointEnd
 #undef D_8014C194
 #undef gGameWork
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef D_80389230
 #undef motionBlendToAll
 #undef gobjPauseOff

@@ -16,7 +16,7 @@ extern s32 evtFlagTest(u16);
 extern s32 func_801C3044();
 extern s32 func_801C3D20(f32, f32, f32);
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern const u8 D_8025C890[];
 extern u8 objCommonDestruct[];
 #define a05S04DemoPlayerAct4 a05S04DemoPlayerAct4__decl
@@ -133,7 +133,7 @@ void obj084Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk98 = 348.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = mathCosTbl13((s16)arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13((s16)arg0->unk9C) * 46.0;
@@ -248,7 +248,7 @@ void obj085Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk9C = 0x1D55;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (s32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = mathCosTbl13((s16)arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13((s16)arg0->unk9C) * 46.0;
@@ -313,7 +313,7 @@ void obj086Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk9C = 0x12AA;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = mathCosTbl13(arg0->unk9C) * 46.0 + arg0->unk90;
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = arg0->unk98 - mathSinTbl13(arg0->unk9C) * 46.0;
@@ -378,7 +378,7 @@ void obj087Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unk9C = 0xD55;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         arg1->unk0->unk30->unk24 |= 0x400;
-        arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
         arg1->unk0->unk30->unk4 = (f32)((f64)mathCosTbl13(arg0->unk9C) * 46.0 + (f64)arg0->unk90);
         arg1->unk0->unk30->unk8 = arg0->unk94;
         arg1->unk0->unk30->unkC = (f32)((f64)arg0->unk98 - (f64)mathSinTbl13(arg0->unk9C) * 46.0);

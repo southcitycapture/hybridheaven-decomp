@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 D_801F3DDC;
 extern s32 demoTimeElapsed(u64);
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
@@ -29,7 +29,7 @@ s32 demo01Cut0Task4Thread0Act16Wait(s32 arg0, s32 arg1) {
     struct demo01Cut0Task4Thread0Act16Wait_X **p;
 
     if (demoTimeElapsed(0x1E8480) != 0) {
-        p = (struct demo01Cut0Task4Thread0Act16Wait_X **) &D_801DAB14;
+        p = (struct demo01Cut0Task4Thread0Act16Wait_X **) &gDemoTask4Obj;
         (*p)->y->z->w->f4 = 0.0f;
         (*p)->y->z->w->f8 = 10.6999998f;
         (*p)->y->z->w->fC = -45.0f;

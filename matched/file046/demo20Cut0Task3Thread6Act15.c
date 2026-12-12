@@ -37,9 +37,9 @@ s32 demo20Cut0Task3Thread6Act15(s32 arg0, s32 arg1) {
     val = demoFrameTimerGet(3, 6);
     ratio = (f32) val / (f32) max;
     temp_fv0 = ((0.20000004768371582f) * ratio) + 1.0f;
-    ((demo20Cut0Task3Thread6Act15_X *) D_8038D8D0)->unk18->unk30->unk18 = temp_fv0;
-    ((demo20Cut0Task3Thread6Act15_X *) D_8038D8D0)->unk18->unk30->unk1C = temp_fv0;
-    ((demo20Cut0Task3Thread6Act15_X *) D_8038D8D0)->unk18->unk30->unk20 = temp_fv0;
+    ((demo20Cut0Task3Thread6Act15_X *) gDemoMeshDobjs)->unk18->unk30->unk18 = temp_fv0;
+    ((demo20Cut0Task3Thread6Act15_X *) gDemoMeshDobjs)->unk18->unk30->unk1C = temp_fv0;
+    ((demo20Cut0Task3Thread6Act15_X *) gDemoMeshDobjs)->unk18->unk30->unk20 = temp_fv0;
     demo20Dobj6Spin();
     return 0xF;
 }

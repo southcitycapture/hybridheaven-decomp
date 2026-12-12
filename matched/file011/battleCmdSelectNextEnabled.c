@@ -10,7 +10,7 @@ struct battleCmdSelectNextEnabled_Struct {
     s8 unkA4;
     s8 unkA5;
 };
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 void battleCmdSelectNextEnabled(struct battleCmdSelectNextEnabled_Struct *arg0, s8 arg1) {

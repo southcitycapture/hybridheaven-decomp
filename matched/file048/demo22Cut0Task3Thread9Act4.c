@@ -10,7 +10,7 @@ typedef struct demo22Cut0Task3Thread9Act4_Struct {
 s32 demo22Cut0Task3Thread9Act4(s32 arg0, s32 arg1) {
     demo22Cut0Task3Thread9Act4_Struct *temp_v1;
 
-    temp_v1 = ((demo22Cut0Task3Thread9Act4_Struct *)((demo22Cut0Task3Thread9Act4_Struct *)((demo22Cut0Task3Thread9Act4_Struct *)D_8038D8D0)->unk30)->unk30);
+    temp_v1 = ((demo22Cut0Task3Thread9Act4_Struct *)((demo22Cut0Task3Thread9Act4_Struct *)((demo22Cut0Task3Thread9Act4_Struct *)gDemoMeshDobjs)->unk30)->unk30);
     temp_v1->unk12 = (s16) (temp_v1->unk12 + 0x22);
     return 5;
 }

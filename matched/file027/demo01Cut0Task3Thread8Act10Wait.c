@@ -20,7 +20,7 @@ struct demo01Cut0Task3Thread8Act10Wait_Struct1 {
 extern s32 demo01FallIsActive(void);
 s32 demo01Cut0Task3Thread8Act10Wait(s32 arg0, s32 arg1) {
     if ((demoTimeElapsed(0x18CBA80) != 0) && (demo01FallIsActive() != 0)) {
-        D_801F3D44 = ((struct demo01Cut0Task3Thread8Act10Wait_Struct1 *)D_8038D8D0)->unk20->unk30->unk8;
+        D_801F3D44 = ((struct demo01Cut0Task3Thread8Act10Wait_Struct1 *)gDemoMeshDobjs)->unk20->unk30->unk8;
         return 0xB;
     }
     return 0xA;

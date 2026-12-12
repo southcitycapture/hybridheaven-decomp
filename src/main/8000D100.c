@@ -75,7 +75,7 @@ typedef union dobjSprite2DDraw_Gfx {
 } dobjSprite2DDraw_Gfx;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
-#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(gDisplayListHead++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 
 typedef struct dobjSprite2DDraw_Elem {
     s32 unk0;
@@ -123,20 +123,20 @@ extern dobjSprite2DDraw_Elem *resSegToAddr(u16, s32);
 extern void dobjSprite2DDrawPart(s16, s16, s16, s16, s32, s32, s32, s32, s32, s32);
 extern u8 D_80043760[];
 extern u8 D_80043778[];
-extern dobjSprite2DDraw_View D_800892B0;
-extern dobjSprite2DDraw_Gfx *D_8008D5BC;
+extern dobjSprite2DDraw_View gMainWork;
+extern dobjSprite2DDraw_Gfx *gDisplayListHead;
 
 #undef DL
 #undef _SHIFTL
-#define D_800892B0 D_800892B0__dobjSprite2DDraw
-#define D_8008D5BC D_8008D5BC__dobjSprite2DDraw
+#define gMainWork gMainWork__dobjSprite2DDraw
+#define gDisplayListHead gDisplayListHead__dobjSprite2DDraw
 #define resSegToAddr resSegToAddr__dobjSprite2DDraw
 #define dobjSprite2DInit_StructArg0 dobjSprite2DInit_StructArg0__dobjSprite2DDraw
 #define dobjSprite2DInit_StructOut dobjSprite2DInit_StructOut__dobjSprite2DDraw
 #define dobjSprite2DDraw_Gfx dobjSprite2DDraw_Gfx__dobjSprite2DDraw
 #define dobjSprite2DDraw_Words dobjSprite2DDraw_Words__dobjSprite2DDraw
 #define dobjSprite2DDrawPart dobjSprite2DDrawPart__dobjSprite2DDraw
-#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(gDisplayListHead++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 typedef struct dobjSprite2DDraw_Words {
     u32 w0;
@@ -146,7 +146,7 @@ typedef union dobjSprite2DDraw_Gfx {
     dobjSprite2DDraw_Words words;
     long long force_align;
 } dobjSprite2DDraw_Gfx;
-extern dobjSprite2DDraw_Gfx *D_8008D5BC;
+extern dobjSprite2DDraw_Gfx *gDisplayListHead;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 typedef struct dobjSprite2DInit_StructOut {
     f32 unk0;
@@ -189,8 +189,8 @@ typedef struct dobjSprite2DDraw_StructView {
 } View;
 extern Elem *resSegToAddr(u16, s32);
 extern void dobjSprite2DDrawPart(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
-extern View D_800892B0;
-#define DL(a,b) { dobjSprite2DDraw_Gfx *g = D_8008D5BC++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
+extern View gMainWork;
+#define DL(a,b) { dobjSprite2DDraw_Gfx *g = gDisplayListHead++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
 
 void dobjSprite2DDraw(dobjSprite2DInit_StructArg0 *arg0) {
     Elem *e;
@@ -241,26 +241,26 @@ void dobjSprite2DDraw(dobjSprite2DInit_StructArg0 *arg0) {
             c = arg0->unk2C->unk14;
         }
         flip = (arg0->unk2C->unk16 ^ e->flip) & 0xff;
-        if (x1 >= D_800892B0.left && D_800892B0.right >= x0 && y1 >= D_800892B0.top && D_800892B0.bottom >= y0) {
+        if (x1 >= gMainWork.left && gMainWork.right >= x0 && y1 >= gMainWork.top && gMainWork.bottom >= y0) {
             dobjSprite2DDrawPart(x0, y0, x1, y1, e->w, e->h, k, flip, e->image, c);
         }
     }
 }
 #undef DL
 #undef _SHIFTL
-#undef D_800892B0
-#undef D_8008D5BC
+#undef gMainWork
+#undef gDisplayListHead
 #undef resSegToAddr
 #undef dobjSprite2DInit_StructArg0
 #undef dobjSprite2DInit_StructOut
 #undef dobjSprite2DDraw_Gfx
 #undef dobjSprite2DDraw_Words
 #undef dobjSprite2DDrawPart
-#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(D_8008D5BC++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
+#define DL(a, b) { dobjSprite2DDraw_Gfx *_g = (dobjSprite2DDraw_Gfx *)(gDisplayListHead++); _g->words.w0 = (a); _g->words.w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
 #undef _SHIFTL
-#define D_8008D5BC D_8008D5BC__dobjSprite2DDrawPart
+#define gDisplayListHead gDisplayListHead__dobjSprite2DDrawPart
 #define dobjSprite2DDraw_Gfx dobjSprite2DDraw_Gfx__dobjSprite2DDrawPart
 #define dobjSprite2DDraw_Words dobjSprite2DDraw_Words__dobjSprite2DDrawPart
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
@@ -272,7 +272,7 @@ typedef union dobjSprite2DDraw_Gfx {
     dobjSprite2DDraw_Words words;
     long long force_align;
 } dobjSprite2DDraw_Gfx;
-extern dobjSprite2DDraw_Gfx *D_8008D5BC;
+extern dobjSprite2DDraw_Gfx *gDisplayListHead;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 
 
@@ -309,30 +309,30 @@ typedef dobjSprite2DDraw_Gfx F638Gfx;
 #define F638_CALC_DXT_4b(width) (((1 << 11) + F638_TXL2WORDS_4b(width) - 1) / F638_TXL2WORDS_4b(width))
 
 #define F638_LoadTextureBlock(timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
-    F638_SetTImg(D_8008D5BC++, fmt, 2, 1, timg); \
-    F638_SetTile(D_8008D5BC++, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
-    F638_NoOp(D_8008D5BC++, 0xE6); \
-    F638_LoadBlock(D_8008D5BC++, 7, 0, 0, (((width) * (height) + 1) >> 1) - 1, F638_CALC_DXT(width, 1)); \
-    F638_NoOp(D_8008D5BC++, 0xE7); \
-    F638_SetTile(D_8008D5BC++, fmt, 1, (((width) * 1) + 7) >> 3, 0, 0, 0, cmt, maskt, shiftt, cms, masks, shifts); \
-    F638_SetTileSize(D_8008D5BC++, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
+    F638_SetTImg(gDisplayListHead++, fmt, 2, 1, timg); \
+    F638_SetTile(gDisplayListHead++, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    F638_NoOp(gDisplayListHead++, 0xE6); \
+    F638_LoadBlock(gDisplayListHead++, 7, 0, 0, (((width) * (height) + 1) >> 1) - 1, F638_CALC_DXT(width, 1)); \
+    F638_NoOp(gDisplayListHead++, 0xE7); \
+    F638_SetTile(gDisplayListHead++, fmt, 1, (((width) * 1) + 7) >> 3, 0, 0, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    F638_SetTileSize(gDisplayListHead++, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
 
 #define F638_LoadTextureBlock_4b(timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { \
-    F638_SetTImg(D_8008D5BC++, fmt, 2, 1, timg); \
-    F638_SetTile(D_8008D5BC++, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
-    F638_NoOp(D_8008D5BC++, 0xE6); \
-    F638_LoadBlock(D_8008D5BC++, 7, 0, 0, (((width) * (height) + 3) >> 2) - 1, F638_CALC_DXT_4b(width)); \
-    F638_NoOp(D_8008D5BC++, 0xE7); \
-    F638_SetTile(D_8008D5BC++, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
-    F638_SetTileSize(D_8008D5BC++, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
+    F638_SetTImg(gDisplayListHead++, fmt, 2, 1, timg); \
+    F638_SetTile(gDisplayListHead++, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    F638_NoOp(gDisplayListHead++, 0xE6); \
+    F638_LoadBlock(gDisplayListHead++, 7, 0, 0, (((width) * (height) + 3) >> 2) - 1, F638_CALC_DXT_4b(width)); \
+    F638_NoOp(gDisplayListHead++, 0xE7); \
+    F638_SetTile(gDisplayListHead++, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    F638_SetTileSize(gDisplayListHead++, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
 
 #define F638_ScisTextureRectangle(xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { \
-    F638Gfx *_g = (F638Gfx *)(D_8008D5BC++); \
+    F638Gfx *_g = (F638Gfx *)(gDisplayListHead++); \
     _g->words.w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(F638_MAX((s16)(xh), 0), 12, 12) | _SHIFTL(F638_MAX((s16)(yh), 0), 0, 12)); \
     _g->words.w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(F638_MAX((s16)(xl), 0), 12, 12) | _SHIFTL(F638_MAX((s16)(yl), 0), 0, 12)); \
-    F638_DMA1(D_8008D5BC++, _SHIFTL(0xE1, 24, 8), 0, (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (F638_MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (F638_MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | \
+    F638_DMA1(gDisplayListHead++, _SHIFTL(0xE1, 24, 8), 0, (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (F638_MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (F638_MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | \
         _SHIFTL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (F638_MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (F638_MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); \
-    F638_DMA1(D_8008D5BC++, _SHIFTL(0xF1, 24, 8), 0, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); }
+    F638_DMA1(gDisplayListHead++, _SHIFTL(0xF1, 24, 8), 0, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); }
 
 void dobjSprite2DDrawPart(arg0, arg1, arg2, arg3, arg4, arg5, siz, flip, timg, pal)
     s16 arg0;
@@ -393,7 +393,7 @@ void dobjSprite2DDrawPart(arg0, arg1, arg2, arg3, arg4, arg5, siz, flip, timg, p
 #undef F638_ScisTextureRectangle
 #undef width
 #undef height
-#undef D_8008D5BC
+#undef gDisplayListHead
 #undef dobjSprite2DDraw_Gfx
 #undef dobjSprite2DDraw_Words
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))

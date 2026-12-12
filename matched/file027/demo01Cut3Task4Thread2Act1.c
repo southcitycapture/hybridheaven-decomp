@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_801DAB14;
+extern u8 *gDemoTask4Obj;
 extern s32 demoMotionSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 
 
@@ -24,7 +24,7 @@ struct demo01Cut3Task4Thread2Act1_Node {
     struct demo01Cut3Task4Thread2Act1_Ext *unk24;
 };
 
-#define N ((struct demo01Cut3Task4Thread2Act1_Node *)D_801DAB14)
+#define N ((struct demo01Cut3Task4Thread2Act1_Node *)gDemoTask4Obj)
 
 s32 demo01Cut3Task4Thread2Act1(s32 arg0, s32 arg1)
 {

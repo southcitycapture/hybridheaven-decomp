@@ -1277,7 +1277,7 @@ typedef struct battleHitPatternEffect_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } battleHitPatternEffect_StructGlobal;
-extern s32 D_8038CC10;
+extern s32 gBattleFxObj;
 
 
 
@@ -1373,22 +1373,22 @@ void *battleBreathCreate(battleBreathCreate_StructArg *arg0, void **arg1) {
     sp58 = mathCosTbl13((s16)sp5C->unk12) * sp28 + sp34;
     idx = sp60->unk2D9;
     sp26 = (u8)battleSpecialShotElement(idx);
-    D_8038CC10 = (s32)D_80005670(arg0, D_80387C3C);
-    if (D_8038CC10 != 0) {
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk40 = sp26;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk6C = sp2C;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk70 = sp30;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk74 = sp34;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk80 = sp50;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk84 = sp54;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk88 = sp58;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk8C = arg0;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk90 = sp6C;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk3C = 0;
-        ((battleBreathCreate_StructResult *)D_8038CC10)->unk7C = 0;
+    gBattleFxObj = (s32)D_80005670(arg0, D_80387C3C);
+    if (gBattleFxObj != 0) {
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk40 = sp26;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk6C = sp2C;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk70 = sp30;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk74 = sp34;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk80 = sp50;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk84 = sp54;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk88 = sp58;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk8C = arg0;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk90 = sp6C;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk3C = 0;
+        ((battleBreathCreate_StructResult *)gBattleFxObj)->unk7C = 0;
         sp60->unk2FA = 0;
     }
-    ret = (void *)D_8038CC10;
+    ret = (void *)gBattleFxObj;
     return ret;
 }
 #undef mathSinTbl13
@@ -1886,7 +1886,7 @@ void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1) {
     }
     if ((s32) arg0->unk4C >= (s32) arg0->unk4E) {
 extern void gobjDestroy();
-        D_8038CC10 = 0;
+        gBattleFxObj = 0;
         gobjDestroy(arg0);
     }
 }

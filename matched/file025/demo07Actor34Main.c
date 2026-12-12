@@ -3,8 +3,8 @@ extern u8 gProcDobjs[];
 extern u8 D_801BC025[];
 extern s32 D_801DB714;
 extern s32 D_801DB718;
-extern s32 D_801DB730;
-extern s32 D_801DB734;
+extern s32 gDemo07Actor34MotionSetReq;
+extern s32 gDemo07Actor34MotionBlendReq;
 extern s32 D_801DB74C;
 extern s32 D_801DB750;
 extern s32 D_801DB754;
@@ -70,17 +70,17 @@ void demo07Actor34Main(void *arg0, void *arg1) {
         gobjSetMidProc(arg0, (void (*)(void))D_801D5658);
         return;
     }
-    if (D_801DB730 != 0) {
+    if (gDemo07Actor34MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetNodesMotion(gProcDobjs, *(struct demo07Actor34Main_S12 *)D_801DB730, 0x1BFFFF);
+        humanoidSetNodesMotion(gProcDobjs, *(struct demo07Actor34Main_S12 *)gDemo07Actor34MotionSetReq, 0x1BFFFF);
         p = ((struct demo07Actor34Main_Obj *)arg0)->unk5C;
         ((u8 *)p)[0x76] = 1;
-        D_801DB730 = 0;
+        gDemo07Actor34MotionSetReq = 0;
     }
-    p = (struct demo07Actor34Main_S12F *)D_801DB734;
+    p = (struct demo07Actor34Main_S12F *)gDemo07Actor34MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C, *(struct demo07Actor34Main_S12 *)p, (u32)((struct demo07Actor34Main_S12F *)p)->c) != 0) {
-            D_801DB734 = 0;
+            gDemo07Actor34MotionBlendReq = 0;
         }
     } else {
         if (motionPlay((s32)arg1, ((struct demo07Actor34Main_Obj *)arg0)->unk5C) != 0) {

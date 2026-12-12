@@ -32,12 +32,12 @@ struct demo05Cut0Task4Thread1Act1_StructB {
 s32 demo05Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     struct demo05Cut0Task4Thread1Act1_Struct24 *temp_v0;
 
-    temp_v0 = ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24;
+    temp_v0 = ((struct demo05Cut0Task4Thread1Act1_StructB *)gDemoTask4Obj)->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 0.0f;
-        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = -45.0f;
-        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unkC = -45.0f;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 = 0;
         demoMotionSet(1, 0x02A8005C, 0, 0x100, 10.0f);
         return 2;
     }

@@ -4,7 +4,7 @@ extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);
 extern u64 demoTimerGetMicros(s32, s32);
 extern s32 demoActor29IsMotion(s32, s32);
-extern s32 D_801E9FFC;
+extern s32 gDemo22Cut0Task4Thread0Step;
 extern f64 D_801EA598;
 extern f32 D_801EA5A0;
 extern f32 D_801EA5A4;
@@ -17,7 +17,7 @@ typedef struct demo22Cut0Task4Thread0Act10_S1 { u8 pad[0x24]; demo22Cut0Task4Thr
 typedef struct demo22Cut0Task4Thread0Act10_S0 { u8 pad[8]; demo22Cut0Task4Thread0Act10_S1 *p; } demo22Cut0Task4Thread0Act10_S0;
 typedef struct demo22Cut0Task4Thread0Act10_S { u8 pad[0x24]; demo22Cut0Task4Thread0Act10_S0 *p; } demo22Cut0Task4Thread0Act10_S;
 
-#define CH (((demo22Cut0Task4Thread0Act10_S0 *)D_801DAB14)->p->p->p)
+#define CH (((demo22Cut0Task4Thread0Act10_S0 *)gDemoTask4Obj)->p->p->p)
 
 s32 demo22Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     f32 t;
@@ -29,7 +29,7 @@ s32 demo22Cut0Task4Thread0Act10(s32 arg0, s32 arg1) {
     if (demoTimerElapsed(4, 0, 3.0f) != 0) {
         demoTimerStop(4, 0);
         demoMotionBlend(0, 0x0348005E, 0, 0, 3.0f);
-        D_801E9FFC = 0;
+        gDemo22Cut0Task4Thread0Step = 0;
         return 0xB;
     }
     if (demoActor29IsMotion(0x01B8001B, 0xC) != 0 || demoActor29IsMotion(0x01B8001B, 0x1E) != 0) {

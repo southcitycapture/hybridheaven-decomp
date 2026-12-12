@@ -1,11 +1,11 @@
 #include "context.h"
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 extern f32 D_801E7904;
 extern f32 D_801E7908;
 
-#define FUNC_801E46A4_BASE (*(u8 **)D_801DAB14)
+#define FUNC_801E46A4_BASE (*(u8 **)gDemoTask4Obj)
 #define FUNC_801E46A4_OBJ (*(u8 **)(FUNC_801E46A4_BASE + 8))
 #define FUNC_801E46A4_SUB (*(u8 **)(*(u8 **)(FUNC_801E46A4_OBJ + 0x24) + 0x2C))
 

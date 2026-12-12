@@ -158,11 +158,11 @@ class Fields(unittest.TestCase):
         F.convert.cast = True
         try:
             new, edits, done, left = conv("struct g_Arg;\nvoid f(s32 arg0, struct g_Arg *arg1) {\n    *(s16 *)((u8 *)arg0 + 0x90) = 0;\n"
-                                          "    k(*(s32 *)((u8 *)arg0 + 0x5C), *(u16 *)((u8 *)arg1 + 0x3C), *(u16 *)((u8 *)D_8038CC10 + 0x4C));\n}\n")
+                                          "    k(*(s32 *)((u8 *)arg0 + 0x5C), *(u16 *)((u8 *)arg1 + 0x3C), *(u16 *)((u8 *)D_80000FF0 + 0x4C));\n}\n")
             self.assertEqual((done, left), (4, []))
             self.assertIn("void f(s32 arg0, struct g_Arg *arg1) {", new)
             self.assertIn("    ((f_Arg0 *)arg0)->unk90 = 0;", new)
-            self.assertIn("k(((f_Arg0 *)arg0)->unk5C, ((f_Arg1 *)arg1)->unk3C, ((f_D_8038CC10 *)D_8038CC10)->unk4C);", new)
+            self.assertIn("k(((f_Arg0 *)arg0)->unk5C, ((f_Arg1 *)arg1)->unk3C, ((f_D_80000FF0 *)D_80000FF0)->unk4C);", new)
             self.assertIn("    s32 unk5C;\n    u8 pad60[0x30];\n    s16 unk90;\n} f_Arg0;", new)
         finally:
             F.convert.cast = False

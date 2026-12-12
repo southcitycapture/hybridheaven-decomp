@@ -38,18 +38,18 @@ typedef struct {
 } demo00Cut1Task5Thread0Act2Wait_Struct4;
 
 extern s16 D_8008934C;
-extern u8 D_801E0D10[];
+extern u8 gDemoTask5DList0[];
 extern u8 D_801E0F10[];
 extern f64 D_801FC000;
-extern u8 D_801DABE8[];
+extern u8 gDemoTask5GfxCursor[];
 extern u8 D_801DAC10[];
 extern demo00Cut1Task5Thread0Act2Wait_Struct4 D_80171CF0;
 extern s32 mainIsHiRes(void);
 extern s32 gfxIsHiResVariant1(void);
 extern u32 resSegToAddr(s32, s32);
 
-#define GP (*(demo00Cut1Task5Thread0Act2Wait_Gfx **)D_801DABE8)
-#define OBJ5848 (*(demo00Cut1Task5Thread0Act2Wait_Struct1 **)&D_801DAC4C)
+#define GP (*(demo00Cut1Task5Thread0Act2Wait_Gfx **)gDemoTask5GfxCursor)
+#define OBJ5848 (*(demo00Cut1Task5Thread0Act2Wait_Struct1 **)&gDemoTask5ProcArg)
 
 extern const f64 D_801FC000__load_demo00Cut1Task5Thread0Act2Wait;
 s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
@@ -75,8 +75,8 @@ s32 demo00Cut1Task5Thread0Act2Wait(s32 arg0, s32 arg1) {
     f64 k;
 
     if (D_8008934C == 0) {
-        b = (demo00Cut1Task5Thread0Act2Wait_Gfx *)D_801E0D10;
-        a = (demo00Cut1Task5Thread0Act2Wait_Gfx *)D_801E0D10;
+        b = (demo00Cut1Task5Thread0Act2Wait_Gfx *)gDemoTask5DList0;
+        a = (demo00Cut1Task5Thread0Act2Wait_Gfx *)gDemoTask5DList0;
     } else {
         b = (demo00Cut1Task5Thread0Act2Wait_Gfx *)D_801E0F10;
         a = (demo00Cut1Task5Thread0Act2Wait_Gfx *)D_801E0F10;

@@ -72,12 +72,12 @@ typedef struct cam_danjon_init1_StructArg1 {
     cam_danjon_init1_StructB *f8;
 } cam_danjon_init1_StructArg1;
 
-extern u8 D_80163870;
-extern u8 D_80163874;
-extern u8 D_80163878;
-extern u8 D_8016387C;
-extern u8 D_80163880;
-extern f32 D_80163884;
+extern u8 gCamDanjonSlowRise;
+extern u8 gCamDanjonEyeYPending;
+extern u8 gCamDanjonAtYPending;
+extern u8 gCamDanjonWaitLand;
+extern u8 gCamDanjonAtYHold;
+extern f32 gCamDanjonPrevDist;
 extern u8 D_801638EC[];
 extern u8 D_801638FC[];
 extern void gobjSetMidProc();
@@ -95,17 +95,17 @@ extern void cam_danjon_main();
 
 void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1) {
     extern void camGetViewAngles();
-    D_8016387C = 1;
-    D_80163880 = 0;
+    gCamDanjonWaitLand = 1;
+    gCamDanjonAtYHold = 0;
     if (G->f2AC == 1) {
-        D_80163870 = D_80163874 = D_80163878 = 1;
+        gCamDanjonSlowRise = gCamDanjonEyeYPending = gCamDanjonAtYPending = 1;
         if (G->f2AC == 1) {
             G->f2AC = 0;
         }
     } else {
-        D_80163870 = D_80163874 = D_80163878 = 0;
+        gCamDanjonSlowRise = gCamDanjonEyeYPending = gCamDanjonAtYPending = 0;
     }
-    D_80163884 = 0.0f;
+    gCamDanjonPrevDist = 0.0f;
     dobjCreate(arg0, D_801638EC);
     dobjCreate(arg0, D_801638FC);
     dobjCreate(arg0, D_801638FC);

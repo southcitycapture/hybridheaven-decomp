@@ -3,7 +3,7 @@ typedef struct pauseTechListBuild_StructEnt {
     u8 unk0;
     u8 pad[5];
 } pauseTechListBuild_StructEnt;
-extern pauseTechListBuild_StructEnt D_80183CE0[];
+extern pauseTechListBuild_StructEnt gTechSkillTables[];
 extern u8 D_8038A960[];
 void pauseTextPadRight(u8 *arg0, u8 *arg1, s32 arg2);
 
@@ -40,7 +40,7 @@ void pauseTechDrawList(void *arg0) {
     for (i = 0, idx = ((pauseTechDrawList_Struct *)arg0)->unk96; i < 10; idx++, i++) {
         v = D_8038A960[idx];
         if ((s32)v < 0xFF && done == 0) {
-            pauseTextPadRight(sp60, gTechNames[v], (u8)(s1 = ((pauseTechDrawList_StructEntry *)D_80183CE0)[v].unk3));
+            pauseTextPadRight(sp60, gTechNames[v], (u8)(s1 = ((pauseTechDrawList_StructEntry *)gTechSkillTables)[v].unk3));
             B_8001B204(j++, 0x37, (y << 16) >> 16, D_803899FC, 0xFF, 0, sp60, s1);
         } else {
             done = 1;

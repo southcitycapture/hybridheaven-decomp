@@ -32,12 +32,12 @@ void demoActor11CMain(struct demoActor11CMain_S *arg0, struct demoActor11CMain_A
         gobjSetMidProc(arg0, (void (*)(void))D_801CFAC8);
         return;
     }
-    if (D_801DAECC != 0) {
+    if (gDemoActor11CMotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor11CMain_V *)D_801DAECC);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demoActor11CMain_V *)gDemoActor11CMotionSetReq);
         p = arg0->p5C;
         p[0x76] = 1;
-        D_801DAECC = 0;
+        gDemoActor11CMotionSetReq = 0;
     }
     p = (u8 *)D_801DAED0;
     if (p != 0) {

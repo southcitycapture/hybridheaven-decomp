@@ -15,12 +15,12 @@ typedef struct demo03Strip1122Create_Struct {
 
 extern void *gobjCreateChild(void *, void *);
 extern u8 D_801DA4C0[];
-extern void *D_8038D8CC;
+extern void *gDemoMeshObj;
 
 s32 demo03Strip1122Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
     demo03Strip1122Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA4C0);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA4C0);
     if (temp_v0 == NULL) {
         return 0;
     }

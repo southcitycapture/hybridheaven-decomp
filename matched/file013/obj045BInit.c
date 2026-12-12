@@ -10,7 +10,7 @@ extern void objSetDobjFromPlacement(void *, s32);
 extern void humanoidSetNodesMotion();
 extern void gobjSetMidProc(void *, void *);
 extern void obj045BIdle();
-extern obj045BInit_StructD D_8017DC2C;
+extern obj045BInit_StructD gExtraNodeResetMotion;
 
 void obj045BInit(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -21,6 +21,6 @@ void obj045BInit(u8 *arg0, s32 arg1) {
     *(f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x24) + 0x2C) + 0xC) = -30.0f;
     arg0[0x94] = 0;
     arg0[0x91] = 0;
-    humanoidSetNodesMotion(arg1, D_8017DC2C, 0xE00000);
+    humanoidSetNodesMotion(arg1, gExtraNodeResetMotion, 0xE00000);
     gobjSetMidProc(arg0, (void *)obj045BIdle);
 }

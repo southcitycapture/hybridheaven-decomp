@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_8017B768[];
+extern u8 gRoomLightsDl[];
 
 struct gobjResetDobjLights_Obj { u8 pad[0x34]; u32 unk34; };
 struct gobjResetDobjLights_Node {
@@ -19,9 +19,9 @@ s32 gobjResetDobjLights(struct gobjResetDobjLights_Struct *arg0, u8 arg1, u8 arg
         n = arg0->unk24;
         if (n != NULL) {
             do {
-                if (i == arg1) n->unk2C->unk34 = (u32)D_8017B768 | 0x40000000;
+                if (i == arg1) n->unk2C->unk34 = (u32)gRoomLightsDl | 0x40000000;
                 if (i == arg2) {
-                    n->unk2C->unk34 = (u32)D_8017B768 | 0x40000000;
+                    n->unk2C->unk34 = (u32)gRoomLightsDl | 0x40000000;
                 }
                 n = n->unk10;
                 i++;

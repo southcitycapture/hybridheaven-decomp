@@ -22,10 +22,10 @@ typedef struct demo13Cut0Task3Thread8Act1_StructRoot {
     demo13Cut0Task3Thread8Act1_StructNode *unk2C;
 } demo13Cut0Task3Thread8Act1_StructRoot;
 
-extern u8 *D_8038D8D0;
+extern u8 *gDemoMeshDobjs;
 extern f32 D_801EB35C;
 
-#define ROOT ((demo13Cut0Task3Thread8Act1_StructRoot *)(D_8038D8D0 + offset * 4))
+#define ROOT ((demo13Cut0Task3Thread8Act1_StructRoot *)(gDemoMeshDobjs + offset * 4))
 
 s32 demo13Cut0Task3Thread8Act1(s32 arg0, s32 arg1) {
     f32 value;

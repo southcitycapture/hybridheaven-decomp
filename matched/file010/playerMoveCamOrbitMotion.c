@@ -14,7 +14,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BCC;
 extern s32 motionClearHold(s32 *, u16 *);
 extern f32 mathSinTbl13(s16);
@@ -70,10 +70,10 @@ extern f64 D_802185C8;
 extern f64 D_802185D0;
 extern const char D_80218248[];
 extern f32 D_801BBF74;
-extern u16 D_80216BFC;
+extern u16 gPlayerCamOrbitTimer;
 extern playerMoveCamOrbitMotion_Table D_80216BD8;
 #define POS (((playerMoveCamOrbitMotion_StructObj *)D_801BBCD0)->pos)
-#define TIMER D_80216BFC
+#define TIMER gPlayerCamOrbitTimer
 
 void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveCamOrbitMotion_StructArg2 *volatile arg2, u16 arg3) {
     s32 timer;
@@ -146,7 +146,7 @@ void playerMoveCamOrbitMotion(playerMoveJumpUp_Arg0 *arg0, s32 arg1, playerMoveC
     case 0x3480010:
         if (arg3 != 0) {
             D_801BCAE0 = 0x80;
-            motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&D_80216B90, 10);
+            motionBlendToAll(arg1, arg2, *(playerMoveCamOrbitMotion_Table *)&gPlayerIdleMotionReq, 10);
         }
         break;
     }

@@ -11,7 +11,7 @@ typedef struct battleCmdSlideWindow_Struct {
 #define ARG0_80235394 ((battleCmdSlideWindow_Struct *)arg0)
 extern u8 D_802407E8[];
 u8 gobjCollectDobjs();
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 typedef struct battleCmdBuildListEntries_Obj {
     u8 pad[0xA1];

@@ -26,7 +26,7 @@ typedef struct demo02Cut4Task4Thread3Act4Wait_Node {
 s32 demo02Cut4Task4Thread3Act4Wait(s32 arg0, s32 arg1) {
     demo02Cut4Task4Thread3Act4Wait_Node **pp;
     if (demoTimeElapsed(0x39FBBF) != 0) {
-        pp = (demo02Cut4Task4Thread3Act4Wait_Node **)&D_801DAB14;
+        pp = (demo02Cut4Task4Thread3Act4Wait_Node **)&gDemoTask4Obj;
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = -1.0f;
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 49.0f;

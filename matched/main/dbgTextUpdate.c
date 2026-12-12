@@ -15,13 +15,13 @@ typedef struct dbgTextUpdate_StructObject {
     s16 *coords;
 } dbgTextUpdate_StructObject;
 
-extern u8 D_80037744;
+extern u8 gDebugPrintOn;
 
 void dbgTextUpdate(s32 arg0, dbgTextUpdate_StructObject **arg1) {
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (D_80037744 != 0) {
+        if (gDebugPrintOn != 0) {
             arg1[i]->flag = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].flag;
         } else {
             arg1[i]->flag = 0;

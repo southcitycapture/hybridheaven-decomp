@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void *D_8038D8D0;
+extern void *gDemoMeshDobjs;
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32 arg0, s32 arg1, f32 arg2);
 extern void demoTimerStop(s32 arg0, s32 arg1);
@@ -21,6 +21,6 @@ s32 demo11Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
         return 4;
     }
     temp_ret = demoTimerGetMicros(3, 0);
-    (*(struct demo11Cut0Task3Thread0Act3_Struct2 **)D_8038D8D0)->unk30->unk4 = (f32) ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 7.5f) * 20.0f + -25.0f);
+    (*(struct demo11Cut0Task3Thread0Act3_Struct2 **)gDemoMeshDobjs)->unk30->unk4 = (f32) ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 7.5f) * 20.0f + -25.0f);
     return 3;
 }

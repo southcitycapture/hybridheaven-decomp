@@ -52,7 +52,7 @@ typedef struct obj054Kind09Start_StructG {
     u8 pad0[0xE0];
     u8 **unkE0;
 } obj054Kind09Start_StructG;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern f32 D_8024F054;
 extern f64 D_8024F058;
@@ -74,7 +74,7 @@ void obj054Kind09Start(obj054Kind09Start_StructObj *arg0, obj054Kind09Start_Stru
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xD1, 0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk20 = 0.00999999978f;
     k = (*arg1)->unk30->unk20;
     (*arg1)->unk30->unk1C = k;

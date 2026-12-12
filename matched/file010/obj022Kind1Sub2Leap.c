@@ -11,7 +11,7 @@ extern struct obj022CheckContact_Node *D_801BBCD0;
 extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 motionPlay();
 void sndPlay2(s32);

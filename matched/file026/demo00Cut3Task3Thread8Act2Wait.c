@@ -17,7 +17,7 @@ struct demo00Cut3Task3Thread8Act2Wait_StructA {
     struct demo00Cut3Task3Thread8Act2Wait_StructB *unk20[12];
 };
 
-#define A ((struct demo00Cut3Task3Thread8Act2Wait_StructA *)D_8038D8D0)
+#define A ((struct demo00Cut3Task3Thread8Act2Wait_StructA *)gDemoMeshDobjs)
 
 s32 demo00Cut3Task3Thread8Act2Wait(s32 arg0, s32 arg1) {
     s32 i;

@@ -13,7 +13,7 @@ extern f32 D_801FBFCC;
 extern f32 D_801FBFD0;
 
 #define FUNC_801E4AB4_PTR(p, off) (*(u8 **)((u8 *)(p) + (off)))
-#define FUNC_801E4AB4_E ((struct demo00Cut1Task4Thread0Act3Wait_StructE *)FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(*(u8 **)&D_801DAB14, 8), 0x24), 0x2C))
+#define FUNC_801E4AB4_E ((struct demo00Cut1Task4Thread0Act3Wait_StructE *)FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(*(u8 **)&gDemoTask4Obj, 8), 0x24), 0x2C))
 
 extern const f32 D_801FBFCC__load_demo00Cut1Task4Thread0Act3Wait;
 extern const f32 D_801FBFD0__load_demo00Cut1Task4Thread0Act3Wait;

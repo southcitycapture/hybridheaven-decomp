@@ -98,14 +98,14 @@ extern s32 fileLoadThrottled(s32, s32, s32);
 #define obj064CamLine26A obj064CamLine26A__decl91
 extern u8 obj064CamLine26A[];
 extern u8 D_80254A54[];
-extern u8 D_80254A68[];
+extern u8 gObj101Desc[];
 extern s32 D_8025A2F4;
 extern s32 D_8025A2F8;
 
 void obj064CreateChild(s32 arg0, s32 arg1) {
     if (fileLoadThrottled(arg0, 0x85, 0) != 0) {
         D_8025A2F4 = gobjCreateChild(arg0, D_80254A54);
-        D_8025A2F8 = gobjCreateChild(arg0, D_80254A68);
+        D_8025A2F8 = gobjCreateChild(arg0, gObj101Desc);
         gobjSetMidProc(arg0, obj064CamLine26A);
     }
 }
@@ -2060,7 +2060,7 @@ extern s32 motionModelSetRotY(void *, u16);
 extern s32 motionModelGetPartCount(s32);
 extern s32 motionModelSetPartDisplayList(void *, s32, s32);
 extern void fadeStart(void *, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_80254B48[];
 extern const u8 D_80259E9C[];
 
@@ -2077,7 +2077,7 @@ void obj101Main(obj101Main_Struct *arg0, s32 arg1) {
         i = 0;
         if (motionModelGetPartCount(D_8025A2FC) > 0) {
             do {
-                motionModelSetPartDisplayList(D_8025A2FC, i & 0xFF, D_8017AF90);
+                motionModelSetPartDisplayList(D_8025A2FC, i & 0xFF, gRenderFogOpaDl);
                 i += 1;
             } while (i < motionModelGetPartCount(D_8025A2FC));
         }

@@ -1197,7 +1197,7 @@ void battleGrappleMoveAttempt(s32 arg0, s32 arg1) {
 #define D_801BC03C D_801BC03C__battleGrappleMoveResolve
 #define D_801BC3D8 D_801BC3D8__battleGrappleMoveResolve
 #define D_803677B0 D_803677B0__battleGrappleMoveResolve
-#define D_80385650 D_80385650__battleGrappleMoveResolve
+#define gBattleGrappleIdleMotionReq gBattleGrappleIdleMotionReq__battleGrappleMoveResolve
 #define humanoidSetBodyMotion humanoidSetBodyMotion__battleGrappleMoveResolve
 #define battleCommitCommandCost battleCommitCommandCost__battleGrappleMoveResolve
 #define battleCountCommands battleCountCommands__battleGrappleMoveResolve
@@ -1262,7 +1262,7 @@ extern void battleCommitCommandCost(void);
 extern void battleCountCommands(void);
 extern void battleGrappleBreak();
 extern u8 gTechTable[];
-extern battleGrappleMoveLand_Struct D_80385650;
+extern battleGrappleMoveLand_Struct gBattleGrappleIdleMotionReq;
 extern void battleGrappleControl();
 extern struct battleGrappleMoveLandByTech_Struct *D_803677B0(u8);
 #define G ((battleGrappleMoveResolve_StructG *)gGameWork)
@@ -1321,13 +1321,13 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
             return;
         }
         t = &sa->v;
-        *t = D_80385650;
+        *t = gBattleGrappleIdleMotionReq;
         if (a->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
         humanoidSetBodyMotion(arg1, *t);
         a->b30_7 = 0;
         a->b38_0 = 1;
         gobjSetMidProc((s32)arg0, battleGrappleControl);
-        sb->v = D_80385650;
+        sb->v = gBattleGrappleIdleMotionReq;
         t = &sb->v;
         if (b->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
         gobjCollectDobjs(o);
@@ -1343,7 +1343,7 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef D_803677B0
-#undef D_80385650
+#undef gBattleGrappleIdleMotionReq
 #undef humanoidSetBodyMotion
 #undef battleCommitCommandCost
 #undef battleCountCommands

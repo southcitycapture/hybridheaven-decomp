@@ -14,7 +14,7 @@ typedef struct battleItemFxRestorer_StructA {
     u8 pad1[0x4C - 0x31];
     s16 unk4C;
 } battleItemFxRestorer_StructA;
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 void sndPlay(s32 arg0);
 typedef struct battleItemFxStart_Pos {
@@ -161,6 +161,6 @@ void battleItemFxRingEraser(battleItemFxRingEraser_Arg *arg0, s32 arg1) {
     lifetime = k * 10 + 0x28;
     func_801CE1C8(arg0, 0xB, ((battleItemFxStart_Arg *)arg0)->unk6C, ((battleItemFxStart_Arg *)arg0)->unk70, arg0->unk74, 0x70, 0xFF, 0xFF, 0, 0x70, 0xFF, 0xFF, 0xC0, 0, 0xA0, 0xFF, 0, 0, 0xA0, 0xFF, 0, n, lifetime, m, m, m, arg0->unk7C ? 1 : 0, 0xC);
     sndPlay(0x10D);
-    D_8038CC10->unk4C = 1;
+    gBattleFxObj->unk4C = 1;
     gobjSetMidProc(arg0, arg0->unk7C ? (void *)battleItemFxRingEraserHitEnd : (void *)battleItemFxRingEraserMiss);
 }

@@ -127,8 +127,8 @@ void obj153SpawnParticles(u16 temp_a0) {
 }
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj153Init
-#define D_8017AE98 D_8017AE98__obj153Init
-#define D_8017B608 D_8017B608__obj153Init
+#define gModelSetupDlTexEdge gModelSetupDlTexEdge__obj153Init
+#define gRenderSilhouetteFogXluDl gRenderSilhouetteFogXluDl__obj153Init
 #define gGameWork gGameWork__obj153Init
 #define D_80250454 D_80250454__obj153Init
 #define D_802528D0 D_802528D0__obj153Init
@@ -218,8 +218,8 @@ typedef struct obj153Init_StructGlobal {
 extern obj153Init_StructConfig gSdataModelDobjDesc;
 extern obj153Init_StructEntry D_80250454[];
 extern obj153Init_StructGlobal gGameWork;
-extern u8 D_8017B608[];
-extern u8 D_8017AE98[];
+extern u8 gRenderSilhouetteFogXluDl[];
+extern u8 gModelSetupDlTexEdge[];
 extern s16 D_802528D0[];
 extern f32 D_802528E8[];
 extern u8 D_80252914;
@@ -257,7 +257,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
             arg1[i]->object->flags |= 0x100;
-            arg1[i]->object->model = (u32)D_8017B608 | 0x40000000;
+            arg1[i]->object->model = (u32)gRenderSilhouetteFogXluDl | 0x40000000;
             arg1[i]->object->color3 = entry->mode;
             arg1[i]->object->color0 = entry->scale;
             arg1[i]->object->color1 = entry->color1;
@@ -275,7 +275,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             gobjCollectDobjs(arg0);
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
-            arg1[i]->object->model = (u32)D_8017AE98;
+            arg1[i]->object->model = (u32)gModelSetupDlTexEdge;
             if (entry->mode == 1) {
                 arg1[i]->object->flags = 0x13;
                 arg1[i]->object->model = dobjFlagsToDisplayList(*arg1);
@@ -309,8 +309,8 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
     gobjSetMidProc(arg0, obj153Main);
 }
 #undef gSdataModelDobjDesc
-#undef D_8017AE98
-#undef D_8017B608
+#undef gModelSetupDlTexEdge
+#undef gRenderSilhouetteFogXluDl
 #undef gGameWork
 #undef D_80250454
 #undef D_802528D0

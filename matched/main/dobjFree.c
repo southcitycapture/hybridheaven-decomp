@@ -26,7 +26,7 @@ struct dobjFree_Globals {
     u8 *unkC4;
 };
 
-#define FUNC800064C4_G ((struct dobjFree_Globals *) &D_800892B0)
+#define FUNC800064C4_G ((struct dobjFree_Globals *) &gMainWork)
 
 void dobjFree(struct dobjFree_Struct *arg0) {
     struct dobjFree_Struct *temp_v0;

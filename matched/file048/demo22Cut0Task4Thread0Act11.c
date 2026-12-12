@@ -9,7 +9,7 @@ typedef struct demo22Cut0Task4Thread0Act11_StructV { u8 pad0[8]; demo22Cut0Task4
 
 s32 demo22Cut0Task4Thread0Act11(s32 arg0, s32 arg1) {
     demo22Cut0Task4Thread0Act11_StructC *p;
-    s32 v = D_801E9FFC;
+    s32 v = gDemo22Cut0Task4Thread0Step;
 
     if (v == 0) goto c0;
     if (v == 1) goto c1;
@@ -17,15 +17,15 @@ s32 demo22Cut0Task4Thread0Act11(s32 arg0, s32 arg1) {
     return 0xB;
 c0:
     if (demoActor29IsBlending() == 0) {
-        p = ((demo22Cut0Task4Thread0Act11_StructV *)D_801DAB14)->unk8->unk24->unk2C;
+        p = ((demo22Cut0Task4Thread0Act11_StructV *)gDemoTask4Obj)->unk8->unk24->unk2C;
         demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x67C, 1.20000005f, 1.0f);
         demoMotionSet(0, 0x0348005E, 0, 0, 6.0f);
-        D_801E9FFC = 1;
+        gDemo22Cut0Task4Thread0Step = 1;
     }
     goto out;
 c1:
     demoMotionBlend(0, 0x04100034, 0, 0, 5.0f);
-    D_801E9FFC = 2;
+    gDemo22Cut0Task4Thread0Step = 2;
     goto out;
 c2:
     if (demoActor29IsBlending() == 0) {

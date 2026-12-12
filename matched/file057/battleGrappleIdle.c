@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_80385650[];
+extern u8 gBattleGrappleIdleMotionReq[];
 extern s32 motionPlay(s32, s32);
 typedef struct battleGrappleBreakRecover_Copy {
     s32 unk0;
@@ -136,7 +136,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
             b->B = 0;
             a->B = b->B;
             battleGrappleAlign((battleGrappleAlign_StructObj *) arg0, 0);
-            *v = *(battleGrappleIdle_Vec *) D_80385650;
+            *v = *(battleGrappleIdle_Vec *) gBattleGrappleIdleMotionReq;
             if (a->J == 1) {
                 if (a->I == 1) {
                     v->unk0 = 0x19000C9;
@@ -153,7 +153,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
         }
         break;
     default:
-        sp38 = *(battleGrappleIdle_Vec *) D_80385650;
+        sp38 = *(battleGrappleIdle_Vec *) gBattleGrappleIdleMotionReq;
         if (a->J == 1) {
             if (a->I == 1) {
                 sp38.unk0 = 0x19000C9;

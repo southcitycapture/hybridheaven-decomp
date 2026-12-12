@@ -63,8 +63,8 @@ extern void gobjSetPausable(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern s32 kindGetAddr(s32, s32);
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern u8 D_802594D0[];
 extern u8 D_80259520[];
@@ -105,7 +105,7 @@ void obj077Init(obj077Init_Ctx *arg0, obj077Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xD);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -122,7 +122,7 @@ void obj077Init(obj077Init_Ctx *arg0, obj077Init_Args *arg1) {
     arg1->unk8->unk22 = 0;
     objSetDobjKindModel(arg0, 3, 0x302, 0x18);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unkC->unk30->unk4C = gGameWork[0xF32];
     arg1->unkC->unk30->unk4D = gGameWork[0xF33];
     arg1->unkC->unk30->unk4E = gGameWork[0xF34];

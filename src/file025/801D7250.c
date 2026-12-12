@@ -16,8 +16,8 @@ f32 D_801E17D8[3];
 #define demo25Actor11DWaitBuilt demo25Actor11DWaitBuilt__demo25Actor11DInit
 
 extern void *modelCreate(void *, u16, u8, u8, s32);
-extern s32 D_801DBAD4;
-extern s32 D_801DBAD8;
+extern s32 gDemo25Actor11DMotionSetReq;
+extern s32 gDemo25Actor11DMotionBlendReq;
 extern s32 D_801DBADC;
 extern s32 D_801DBAE0;
 extern s32 D_801DBAE4;
@@ -27,8 +27,8 @@ extern void demo25Actor11DWaitBuilt();
 
 void demo25Actor11DInit(s32 arg0, s32 arg1) {
     D_801E17B0 = arg0;
-    D_801DBAD4 = 0;
-    D_801DBAD8 = 0;
+    gDemo25Actor11DMotionSetReq = 0;
+    gDemo25Actor11DMotionBlendReq = 0;
     D_801DBADC = 1;
     D_801DBAE0 = 0;
     D_801DBAE4 = 0;
@@ -73,7 +73,7 @@ extern s32 motionBlendToAll();
 extern s32 motionPlay();
 extern u8 D_801BC025[];
 extern u8 D_801D7314[];
-extern struct demo25Actor11DMain_StructA *D_801DBAD4_p;
+extern struct demo25Actor11DMain_StructA *gDemo25Actor11DMotionSetReq_p;
 
 void demo25Actor11DMain(struct demo25Actor11DMain_StructP *arg0, struct demo25Actor11DMain_StructR *arg1) {
     struct demo25Actor11DMain_StructB *p;
@@ -82,17 +82,17 @@ void demo25Actor11DMain(struct demo25Actor11DMain_StructP *arg0, struct demo25Ac
             gobjSetMidProc(arg0, D_801D7314);
             return;
         }
-        if (D_801DBAD4 != 0) {
+        if (gDemo25Actor11DMotionSetReq != 0) {
             gobjCollectDobjs((s32)arg0);
-            humanoidSetAllMotion(gProcDobjs, *(struct demo25Actor11DMain_StructA *)D_801DBAD4);
+            humanoidSetAllMotion(gProcDobjs, *(struct demo25Actor11DMain_StructA *)gDemo25Actor11DMotionSetReq);
             p = (struct demo25Actor11DMain_StructB *)arg0->u5C;
             ((struct demo25Actor11DMain_StructQ *)p)->u76 = 1;
-            D_801DBAD4 = 0;
+            gDemo25Actor11DMotionSetReq = 0;
         }
-        p = (struct demo25Actor11DMain_StructB *)D_801DBAD8;
+        p = (struct demo25Actor11DMain_StructB *)gDemo25Actor11DMotionBlendReq;
         if (p != 0) {
             if (motionBlendToAll(arg1, arg0->u5C, *(struct demo25Actor11DMain_StructA *)p, (u32)p->c) != 0) {
-                D_801DBAD8 = 0;
+                gDemo25Actor11DMotionBlendReq = 0;
             }
         } else {
             if (motionPlay(arg1, arg0->u5C) != 0) {
@@ -113,16 +113,16 @@ void demo25Actor11DMain(struct demo25Actor11DMain_StructP *arg0, struct demo25Ac
 
 
 s32 demo25Actor11DIsBlending(void) {
-    return D_801DBAD8 != 0;
+    return gDemo25Actor11DMotionBlendReq != 0;
 }
 
 
 
 s32 demo25Actor11DIsMotionEnded(void) {
-    if (D_801DBAD8 != 0) {
+    if (gDemo25Actor11DMotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DBAD4 != 0) {
+    if (gDemo25Actor11DMotionSetReq != 0) {
         return 0;
     }
     return D_801DBADC;
@@ -199,8 +199,8 @@ typedef struct demo25Actor11DAssembleStart_StructRoot {
     demo25Actor11DAssembleStart_StructList *list;
 } demo25Actor11DAssembleStart_StructRoot;
 extern demo25Actor11DAssembleStart_StructObject *gProcDobjs[];
-extern u8 D_801D9360[];
-extern u8 D_801D93B8[];
+extern u8 gDemoNoiseNode15Dl[];
+extern u8 gDemoNoiseNodeDl[];
 extern s32 D_801DBAF0;
 
 void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
@@ -214,11 +214,11 @@ void demo25Actor11DAssembleStart(f32 arg0, f32 arg1, f32 arg2)
   D_801E17D8[1] = arg1;
   D_801E17D8[2] = arg2;
  gobjCollectDobjs(D_801E17B0); list = ((demo25Actor11DAssembleStart_StructRoot *) D_801E17B0)->list; offset = 4; object = (demo25Actor11DAssembleStart_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (demo25Actor11DAssembleStart_StructObject **) (((u8 *) gProcDobjs) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
-          state->address = ((s32) D_801D9360) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNode15Dl) | 0x40000000;
         }
         else
         {
-          state->address = ((s32) D_801D93B8) | 0x40000000;
+          state->address = ((s32) gDemoNoiseNodeDl) | 0x40000000;
         }
         (*object)->state->r = 0;
         (*object)->state->g = 0;
@@ -332,8 +332,8 @@ s32 demo25Actor11DAssembleStep(void)
                 if (*entries0 < 0) {
                 } else {
                     OBJB0->state->flags |= 0x100;
-                    if ((OBJB0->state->flags & 0xFF) == 0x15) OBJB0->state->address = (u32)D_801D9360 | 0x40000000;
-                    else OBJB0->state->address = (u32)D_801D93B8 | 0x40000000;
+                    if ((OBJB0->state->flags & 0xFF) == 0x15) OBJB0->state->address = (u32)gDemoNoiseNode15Dl | 0x40000000;
+                    else OBJB0->state->address = (u32)gDemoNoiseNodeDl | 0x40000000;
                     OBJB0->state->r = 255;
                     OBJB0->state->g = 255;
                     OBJB0->state->b = 255;
@@ -454,8 +454,8 @@ s32 demo25Actor11DAssembleStep(void)
             t = (f32)sT / 90.0f;
             OBJB(i5)->state->flags |= 0x100;
             i3 = (u32)(-255.0f * t + 255.0f);
-            if ((OBJB(i5)->state->flags & 0xFF) == 0x15) OBJB(i5)->state->address = (u32)D_801D9360 | 0x40000000;
-            else OBJB(i5)->state->address = (u32)D_801D93B8 | 0x40000000;
+            if ((OBJB(i5)->state->flags & 0xFF) == 0x15) OBJB(i5)->state->address = (u32)gDemoNoiseNode15Dl | 0x40000000;
+            else OBJB(i5)->state->address = (u32)gDemoNoiseNodeDl | 0x40000000;
             OBJB(i5)->state->r = i3;
             OBJB(i5)->state->g = i3;
             OBJB(i5)->state->b = i3;
@@ -482,7 +482,7 @@ s32 demo25Actor11DAssembleStep(void)
 #undef demo25Actor11DMtxDecompose_Struct
 
 
-extern s32 D_801DA138;
+extern s32 gDemoWhiteFadeDl;
 
 #define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(gProcDobjs + i * 4))
 
@@ -502,7 +502,7 @@ void demo25Actor11DSetWhiteAlpha(u8 arg0) {
         if (*(s32 *)(entries + i * 4) < 0) {
         } else {
             OBJ->state->flags |= 0x100;
-            OBJ->state->address = (s32)&D_801DA138 | 0x40000000;
+            OBJ->state->address = (s32)&gDemoWhiteFadeDl | 0x40000000;
             OBJ->state->r = 0xFF;
             OBJ->state->g = 0xFF;
             OBJ->state->b = 0xFF;

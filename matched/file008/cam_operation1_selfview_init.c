@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern u8 D_801BBB98[];
 typedef struct camOperationClaim_Struct {
     u8 pad0[0x18E];
@@ -46,7 +46,7 @@ extern void dbgPrintf();
             A1 = t;
         }
     }
-    if (D_801636F4 != 0) {
+    if (gCamDebugModes != 0) {
         DPRINT(D_801895E0 + 0x14, (A0 < 0) ? D_801895E0 + 0x34 : D_801895E0 + 0x38, ABS(A0), (A1 < 0) ? D_801895E0 + 0x3C : D_801895E0 + 0x40, ABS(A1));
     }
     DPRINT(D_801895E0 + 0x44);

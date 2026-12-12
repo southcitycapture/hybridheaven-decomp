@@ -4,23 +4,23 @@ void demoTask5FilesReset(void);
 
 
 extern s32 demoFreeKindFile(void *);
-extern demoTask5Cleanup_StructGfx *D_801DABE8;
-extern demoTask5Cleanup_StructGfx D_801E0D10[];
+extern demoTask5Cleanup_StructGfx *gDemoTask5GfxCursor;
+extern demoTask5Cleanup_StructGfx gDemoTask5DList0[];
 extern demoTask5Cleanup_StructGfx D_801E0F10[];
 
 s32 demoTask5Cleanup(void) {
     u8 *var_s1;
     s32 var_s0;
 
-    D_801DABE8 = D_801E0D10;
+    gDemoTask5GfxCursor = gDemoTask5DList0;
     {
-    demoTask5Cleanup_StructGfx *gfx = D_801DABE8;
+    demoTask5Cleanup_StructGfx *gfx = gDemoTask5GfxCursor;
     gfx->w0 = 0xDF000000;
     gfx->w1 = 0;
     }
-    D_801DABE8 = D_801E0F10;
+    gDemoTask5GfxCursor = D_801E0F10;
     {
-    demoTask5Cleanup_StructGfx *gfx = D_801DABE8++;
+    demoTask5Cleanup_StructGfx *gfx = gDemoTask5GfxCursor++;
     gfx->w1 = 0;
     gfx->w0 = 0xDF000000;
     }

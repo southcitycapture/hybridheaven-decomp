@@ -3,7 +3,7 @@ typedef struct {
     u32 w0;
     u32 w1;
 } dobjScreenRectDraw_Gfx;
-extern dobjScreenRectDraw_Gfx *D_8008D5BC;
+extern dobjScreenRectDraw_Gfx *gDisplayListHead;
 extern s32 mainIsHiRes(void);
 extern s32 resSegToAddr(u16, s32);
 struct dobjTileMapInit_Struct1 {
@@ -44,12 +44,12 @@ typedef struct {
     s16 y1;
 } dobjTileMapDraw_Clip;
 
-extern dobjTileMapDraw_Clip D_800892B0;
+extern dobjTileMapDraw_Clip gMainWork;
 extern u8 D_80043830[];
 extern u8 D_80043848[];
 extern s32 resFileAddr(u16);
 
-#define GP D_8008D5BC
+#define GP gDisplayListHead
 
 void dobjTileMapDraw(struct dobjTileMapInit_Struct0 *arg0) {
     s32 dsdx;
@@ -137,8 +137,8 @@ void dobjTileMapDraw(struct dobjTileMapInit_Struct0 *arg0) {
         for (col = 0; col < 11; col++) {
             x = xoff + (col << 5);
             y = yoff + (i << 5);
-            if (!(done[i] & bit) && x <= D_800892B0.x1 && x + 32 >= D_800892B0.x0 && y <= D_800892B0.y1 &&
-                y + 32 >= D_800892B0.y0) {
+            if (!(done[i] & bit) && x <= gMainWork.x1 && x + 32 >= gMainWork.x0 && y <= gMainWork.y1 &&
+                y + 32 >= gMainWork.y0) {
                 tile = ((u16 *)map)[i * 11 + col] & 0xF3FF;
                 switch (arg0->unk2C->unk1C & 3) {
                     case 1:

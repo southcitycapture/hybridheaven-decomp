@@ -29,22 +29,22 @@ struct demo06Cut0Task3Thread0Act1_StructA {
     struct demo06Cut0Task3Thread0Act1_StructB *unk0;
     struct demo06Cut0Task3Thread0Act1_StructB *unk4;
 };
-extern s32 D_8038D8CC;
-extern struct demo06Cut0Task3Thread1Act4Wait_StructA *D_8038D8D0;
+extern s32 gDemoMeshObj;
+extern struct demo06Cut0Task3Thread1Act4Wait_StructA *gDemoMeshDobjs;
 extern u8 gGameWork[];
 extern u8 D_801DA0E8[];
 
-#define P ((struct demo06Cut0Task3Thread0Act1_StructA **)&D_8038D8D0)
+#define P ((struct demo06Cut0Task3Thread0Act1_StructA **)&gDemoMeshDobjs)
 
 s32 demo06Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i != 2; i++) {
-        dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+        dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x43A, 2);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x43A, 1);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x43A, 2);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x43A, 1);
     P[0]->unk0->unk30->unk4 = 0.0f;
     P[0]->unk0->unk30->unk8 = 0.0f;
     P[0]->unk0->unk30->unkC = 65.0f;

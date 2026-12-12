@@ -25,8 +25,8 @@ s32 demo22Cut0Task3Thread6Act8(s32 arg0, s32 arg1) {
     }
     ratio = (f32) demoFrameTimerGet(3, 6) / 60.0f;
     temp_v1 = (u32) (-127.0f * ratio + 127.0f);
-    ((struct demo22Cut0Task3Thread6Act8_StructTop *) D_8038D8D0)->unk24->unk30->unk4B = (s8) temp_v1;
-    ((struct demo22Cut0Task3Thread6Act8_StructTop *) D_8038D8D0)->unk24->unk30->unk4F = (s8) temp_v1;
+    ((struct demo22Cut0Task3Thread6Act8_StructTop *) gDemoMeshDobjs)->unk24->unk30->unk4B = (s8) temp_v1;
+    ((struct demo22Cut0Task3Thread6Act8_StructTop *) gDemoMeshDobjs)->unk24->unk30->unk4F = (s8) temp_v1;
     demo22Dobj9BrightenSpin();
     return 8;
 }

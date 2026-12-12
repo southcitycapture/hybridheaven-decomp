@@ -15,8 +15,8 @@ extern s32 battleIsActive(void);
 extern s32 kindGetAddr(s32, s32);
 extern s32 evtFlagTest(s32);
 extern s32 motionModelGetPartCount(s32);
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern u8 D_801BBDA0[];
 extern u8 D_802594B4[];
@@ -147,7 +147,7 @@ void obj077Init(obj077Init_Ctx *arg0, obj077Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xD);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -164,7 +164,7 @@ void obj077Init(obj077Init_Ctx *arg0, obj077Init_Args *arg1) {
     arg1->unk8->unk22 = 0;
     objSetDobjKindModel(arg0, 3, 0x302, 0x18);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unkC->unk30->unk4C = gGameWork[0xF32];
     arg1->unkC->unk30->unk4D = gGameWork[0xF33];
     arg1->unkC->unk30->unk4E = gGameWork[0xF34];
@@ -400,7 +400,7 @@ extern s32 motionModelSetPartAlpha(void *, s32, s32);
 extern s32 motionModelSetPartDisplayList(void *, u8, s32);
 extern s32 motionModelIsValid(s32);
 
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 extern u8 obj077Effects[];
 #define G ((obj077Sound_Struct0 *)gGameWork)
 
@@ -433,7 +433,7 @@ void obj077Sound(obj077Main_Obj *arg0, s32 arg1)
       do
       {
         t = i & 0xFF;
-        motionModelSetPartDisplayList(D_8025DE10, t, D_8017BAD8);
+        motionModelSetPartDisplayList(D_8025DE10, t, gHumanoidFadeDl);
         motionModelSetPartAlpha(D_8025DE10, t & 0xFF, 0);
         i++;
       }
@@ -685,7 +685,7 @@ void obj077SetFlag132(struct obj077SetFlag132_Struct *arg0, struct obj077SetFlag
         arg0->unk3C = 0;
         arg1->unk1C->unk22 = 1;
         for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DE10); var_s0++) {
-            motionModelSetPartDisplayList(D_8025DE10, var_s0, D_8017BAD8);
+            motionModelSetPartDisplayList(D_8025DE10, var_s0, gHumanoidFadeDl);
         }
         gobjSetMidProc(arg0, obj077Effects3);
     }

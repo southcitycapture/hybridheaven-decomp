@@ -1193,7 +1193,7 @@ u32 D_801EB908[0x7] = {
     (u32)D_801EB8A0, (u32)D_801EB8D4, 0x00000000,
 };
 
-u32 D_801EB924[0x1] = {
+u32 gDemo04Cut0Task4Thread0Step[0x1] = {
     0x00000000,
 };
 
@@ -1208,7 +1208,7 @@ u32 D_801EB928[0x1F] = {
     (u32)demo04Cut0Task4Thread0Act28, (u32)demo04Cut0Task4Thread0Act29Hold, (u32)demo04Cut0Task4Thread0Act30Hold,
 };
 
-u32 D_801EB9A4[0x1] = {
+u32 gDemo04Cut0Task4Thread1Step[0x1] = {
     0x00000000,
 };
 

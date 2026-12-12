@@ -82,7 +82,7 @@ extern void func_801BF1A0(s32);
 extern s32 motionClearHold(s32 *, u16 *);
 extern void motionResetBlend(s32, void *);
 extern s32 mathAtan2Tbl13(f32, f32);
-extern u8 D_801E4010;
+extern u8 gPlayerDemoCamMode;
 
 typedef struct playerDamageStart_StructV { u8 pad[0x12]; s16 unk12; } playerDamageStart_StructV;
 typedef struct playerDamageStart_StructE {
@@ -141,7 +141,7 @@ void playerDamageStart(playerDamageRecover_O *arg0, s32 arg1) {
     }
     motionClearHold(arg1, &p->h6);
     D_801BCAE0 = gGameWork.unkEF0 & 0xFEFF;
-    if (D_801E4010 != 0) {
+    if (gPlayerDemoCamMode != 0) {
         func_801BF1A0(0xD);
     }
     arg0->unk2C |= 0x40;

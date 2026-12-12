@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_80248C48[];
+extern u8 gCpuKindMotionTable[];
 extern u16 D_80249500;
 extern void gobjSetMidProc(void *a0, void *a1);
 typedef struct func_802408F0_Struct {
@@ -98,7 +98,7 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
         break;
     }
 
-    entry = &((func_8024092C_StructC *) D_80248C48)[D_80249500];
+    entry = &((func_8024092C_StructC *) gCpuKindMotionTable)[D_80249500];
     local.value = entry->value;
     local.f = entry->f;
     local.y = 0;

@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 D_801DBB78;
+extern s32 gDemo26Actor11EMotionBlendReq;
 
 s32 demo26Actor11EIsBlending(void) {
-    return D_801DBB78 != 0;
+    return gDemo26Actor11EMotionBlendReq != 0;
 }

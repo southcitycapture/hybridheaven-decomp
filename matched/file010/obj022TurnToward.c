@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 randInt(s32);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 typedef struct obj022TurnToward_StructInner {

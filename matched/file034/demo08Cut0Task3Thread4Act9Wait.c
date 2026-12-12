@@ -22,11 +22,11 @@ s32 demo08Cut0Task3Thread4Act9Wait(s32 arg0, s32 arg1) {
 
     temp_ret = demoTimerGetMicros(3, 4);
     temp_fv1 = (f32) ((func_80034C24(temp_ret) / (1e+06)) / (13.5 - 12.5));
-    ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) D_8038D8D0)->unk10->unk30->unk4 = (f32) (((10.300003f) * temp_fv1) + (-73.9f));
-    ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) D_8038D8D0)->unk10->unk30->unkC = (f32) (((f64) temp_fv1 * (10.400006103515636)) + (283.20001220703125));
+    ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) gDemoMeshDobjs)->unk10->unk30->unk4 = (f32) (((10.300003f) * temp_fv1) + (-73.9f));
+    ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) gDemoMeshDobjs)->unk10->unk30->unkC = (f32) (((f64) temp_fv1 * (10.400006103515636)) + (283.20001220703125));
     if (demoTimeElapsed(0xCDFE60) != 0) {
-        ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) D_8038D8D0)->unk10->unk30->unk4 = (-63.6f);
-        ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) D_8038D8D0)->unk10->unk30->unkC = (293.6f);
+        ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) gDemoMeshDobjs)->unk10->unk30->unk4 = (-63.6f);
+        ((demo08Cut0Task3Thread4Act9Wait_Struct_P *) gDemoMeshDobjs)->unk10->unk30->unkC = (293.6f);
         demoTimerStop(3, 4);
         return 0xA;
     }

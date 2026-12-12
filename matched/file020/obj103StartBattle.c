@@ -6,7 +6,7 @@ typedef struct obj161ChangeRoom_Struct {
     u8 unk434;
 } obj161ChangeRoom_Struct;
 extern struct obj161ChangeRoom_Struct gGameWork;
-extern s32 D_80246C70;
+extern s32 gObj103MotionModel;
 extern void gobjSetMidProc(void *, void *);
 extern void obj103Idle(s32 arg0, s32 arg1);
 
@@ -42,7 +42,7 @@ extern s32 battleStartFromField(s32);
 void obj103StartBattle(s32 arg0, s32 arg1) {
     obj103StartBattle_Struct2C *pos;
 
-    if (battleStartFromField(D_80246C70) != 0) {
+    if (battleStartFromField(gObj103MotionModel) != 0) {
         sndBgmSave();
         D_801BBF90.unk4 = 0x170;
         roomQueueStateMask(0);

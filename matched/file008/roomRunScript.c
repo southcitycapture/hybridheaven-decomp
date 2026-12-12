@@ -8,7 +8,7 @@ typedef struct roomSpawnPlacements_Struct {
 } roomSpawnPlacements_Struct;
 extern void (*gOverlayLoadPtr)(void);
 
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 extern u8 D_8008D54C[];
 extern s32 D_8008D558[];
 extern u16 **gKindTable[];
@@ -106,10 +106,10 @@ s32 roomRunScript(u16 arg0, u16 arg1)
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
                 H(0x32) = *++p;
-                if (D_80037744) {
+                if (gDebugPrintOn) {
                     DPRINT((op));
                 }
-                if (D_80037744[0] != 0) {
+                if (gDebugPrintOn[0] != 0) {
                     DPRINT((cam, H(0x32)));
                 }
             } else {
@@ -132,10 +132,10 @@ s32 roomRunScript(u16 arg0, u16 arg1)
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
                 F(0x1128) = *++p;
-                if (D_80037744) {
+                if (gDebugPrintOn) {
                     DPRINT((op));
                 }
-                if (D_80037744[0] != 0) {
+                if (gDebugPrintOn[0] != 0) {
                     DPRINT((cam, H(0x32)));
                 }
             } else {

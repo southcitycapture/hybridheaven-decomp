@@ -34,7 +34,7 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
     gobjCollectDobjs(arg0);
     dobjSetPriority(*arg1, 0x80000C00);
     objSetDobjFromPlacement(arg0, 0);
-    (*arg1)->unk30->unk30 = D_8017AF38;
+    (*arg1)->unk30->unk30 = gModelSetupDlLitFog;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = ((u8 *)&gGameWork)[0xF32];
     (*arg1)->unk30->unk4D = ((u8 *)&gGameWork)[0xF33];

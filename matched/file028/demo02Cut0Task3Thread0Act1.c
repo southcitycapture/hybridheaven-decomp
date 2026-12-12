@@ -23,29 +23,29 @@ typedef struct demo02Cut0Task3Thread0Act1_Struct1 {
     demo02Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo02Cut0Task3Thread0Act1_Struct1;
 
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern u8 D_8038D89C[];
-extern u8 D_801D9110[];
-extern struct demo02Cut5Task3Thread6Act2Wait_Struct *D_8038D8D0;
+extern u8 gDemoPrimXluDl[];
+extern struct demo02Cut5Task3Thread6Act2Wait_Struct *gDemoMeshDobjs;
 
-#define OBJ ((demo02Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
+#define OBJ ((demo02Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)
 
 s32 demo02Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+        dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
     }
     for (i = 0; i != 3; i++) {
-        dobjCreate(D_8038D8CC, D_8038D89C);
+        dobjCreate(gDemoMeshObj, D_8038D89C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x2D6, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x2D6, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x2D6, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x2D7, 0);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x2D7, 0);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x2D6, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x2D6, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x2D6, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x2D7, 0);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x2D7, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x2D7, 0);
     OBJ[0]->unk30->unk4 = -100.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
     OBJ[0]->unk30->unkC = -28.0f;
@@ -62,7 +62,7 @@ s32 demo02Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[3]->unk30->unk8 = -2.0f;
     OBJ[3]->unk30->unkC = -29.0f;
     OBJ[3]->unk30->unk12 = 0;
-    OBJ[3]->unk30->unk30 = (s32)D_801D9110 | 0x40000000;
+    OBJ[3]->unk30->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     OBJ[3]->unk30->unk24 = 0x100;
     OBJ[3]->unk30->unk48 = 0x66;
     OBJ[3]->unk30->unk49 = 0xE5;
@@ -72,7 +72,7 @@ s32 demo02Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[4]->unk30->unk8 = -2.0f;
     OBJ[4]->unk30->unkC = -29.0f;
     OBJ[4]->unk30->unk12 = 0;
-    OBJ[4]->unk30->unk30 = (s32)D_801D9110 | 0x40000000;
+    OBJ[4]->unk30->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     OBJ[4]->unk30->unk24 = 0x100;
     OBJ[4]->unk30->unk48 = 0x66;
     OBJ[4]->unk30->unk49 = 0xE5;
@@ -82,7 +82,7 @@ s32 demo02Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[5]->unk30->unk8 = -2.0f;
     OBJ[5]->unk30->unkC = -29.0f;
     OBJ[5]->unk30->unk12 = 0;
-    OBJ[5]->unk30->unk30 = (s32)D_801D9110 | 0x40000000;
+    OBJ[5]->unk30->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     OBJ[5]->unk30->unk24 = 0x100;
     OBJ[5]->unk30->unk48 = 0x66;
     OBJ[5]->unk30->unk49 = 0xE5;

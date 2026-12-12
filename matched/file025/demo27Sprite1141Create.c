@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 D_801DA5C4[];
-extern void *D_8038D8CC;
+extern void *gDemoMeshObj;
 extern void *gobjCreateChild(void *, void *);
 typedef struct demo27Sprite1141Create_Struct {
     u8 pad[0x90];
@@ -14,7 +14,7 @@ extern f32 demoRandFloat(void);
 s32 demo27Sprite1141Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
     demo27Sprite1141Create_Struct *p;
 
-    p = gobjCreateChild(D_8038D8CC, D_801DA5C4);
+    p = gobjCreateChild(gDemoMeshObj, D_801DA5C4);
     if (p == NULL) {
         return 0;
     }

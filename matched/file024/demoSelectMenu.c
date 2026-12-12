@@ -11,7 +11,7 @@ void demoSelectChoose(s32 arg0, s32 arg1);
 
 extern u8 D_801CF674[];
 extern u8 D_801CF684[];
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 
 void demoSelectMenu(s32 arg0, s32 arg1) {
     u8 *p;
@@ -26,7 +26,7 @@ void demoSelectMenu(s32 arg0, s32 arg1) {
     k = d;
     t = -(*(u8 *)&D_801CFDE2 * 0xD);
     if (D_801CFDE4 == t) {
-        if ((*(u16 *)(D_800892B0 + 0x1D0) & 0x800) && *(u8 *)&D_801CFDE0 > 0) {
+        if ((*(u16 *)(gMainWork + 0x1D0) & 0x800) && *(u8 *)&D_801CFDE0 > 0) {
             *(u8 *)&D_801CFDE0 -= 1;
             if (*(u8 *)&D_801CFDE1 > 0) {
                 *(u8 *)&D_801CFDE1 -= 1;
@@ -34,7 +34,7 @@ void demoSelectMenu(s32 arg0, s32 arg1) {
                 *(u8 *)&D_801CFDE2 -= 1;
             }
         }
-        if ((*(u16 *)(D_800892B0 + 0x1D0) & 0x400) && *(u8 *)&D_801CFDE0 < 0xA) {
+        if ((*(u16 *)(gMainWork + 0x1D0) & 0x400) && *(u8 *)&D_801CFDE0 < 0xA) {
             *(u8 *)&D_801CFDE0 += 1;
             if (*(u8 *)&D_801CFDE1 < 4) {
                 *(u8 *)&D_801CFDE1 += 1;
@@ -42,7 +42,7 @@ void demoSelectMenu(s32 arg0, s32 arg1) {
                 *(u8 *)&D_801CFDE2 += 1;
             }
         }
-        if (*(u16 *)(D_800892B0 + 0x1C8) & 0xB000) {
+        if (*(u16 *)(gMainWork + 0x1C8) & 0xB000) {
             gobjSetMidProc(arg0, demoSelectChoose);
             return;
         }

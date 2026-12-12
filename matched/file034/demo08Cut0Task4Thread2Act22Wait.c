@@ -31,7 +31,7 @@ s32 demo08Cut0Task4Thread2Act22Wait(s32 arg0, s32 arg1) {
         return 0x17;
     }
     temp_fv0 = (f32) demoFrameTimerGet(4, 2) / 138.0f;
-    ((demo08Cut0Task4Thread2Act22Wait_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk4 = (-6.5999985f) * temp_fv0 + -56.0f;
-    ((demo08Cut0Task4Thread2Act22Wait_StructA *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (5.799988f) * temp_fv0 + (298.7f);
+    ((demo08Cut0Task4Thread2Act22Wait_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk4 = (-6.5999985f) * temp_fv0 + -56.0f;
+    ((demo08Cut0Task4Thread2Act22Wait_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unkC = (5.799988f) * temp_fv0 + (298.7f);
     return 0x16;
 }

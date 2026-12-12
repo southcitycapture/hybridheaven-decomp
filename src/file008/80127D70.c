@@ -26,14 +26,14 @@ extern f64 D_8018CD08;
 extern f64 D_8018CD10;
 extern f64 D_8018CD18;
 extern f64 D_8018CD20;
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 extern void gobjDestroy(void *);
 extern s32 dobjFlagsToDisplayList(void *);
 extern s32 objBuildPrimColorDl(void *, s32, s32, s32, s32);
 extern s8 randInt(s32);
 extern u8 gProcDobjs[];
 extern u8 D_8017B4F8[];
-extern u8 D_8017B558[];
+extern u8 gRenderPrimTexXluNoCullDl[];
 #define fxType3Main fxType3Main__decl
 extern u8 fxType3Main[];
 extern void gobjSetMidProc(void *, void *);
@@ -119,7 +119,7 @@ void fxType1Init(fxType1Init_Struct *arg0, fxType0Init_StructC **arg1) {
         arg0->unk2C |= 0x20;
         objTexAnimStartRoot(arg0, 1, 4, 1.4f, 2);
         arg0->unk24->unk30->unk24 = 0x60100;
-        (*arg1)->unk30->unk30 = (s32) &D_8017B3E0 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32) &gRenderFxXluNoZDl | 0x40000000;
         gobjSetMidProc(arg0, fxType1Main);
     }
 }
@@ -738,7 +738,7 @@ void fxType6Init(fxType6Init_Arg0 *arg0, fxType6Init_StructP **arg1) {
         objSetDobjKindModel(arg0, 0, 3, 3);
         obj = (*arg1)->unk30;
         obj->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) D_8017B558 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32) gRenderPrimTexXluNoCullDl | 0x40000000;
         arg0->unk24->unk30->unk4B = 0x80;
         arg0->unk24->unk30->unk48 = 0xFF;
         arg0->unk24->unk30->unk49 = 0x50;
@@ -871,7 +871,7 @@ void fxType7Init(fxType7Init_Struct *arg0, fxType7Init_Root **arg1) {
         arg0->unk2C |= 0x20;
         objTexAnimStartRoot(arg0, 1, 4, 1.0f, 2);
         ((fxType7Init_StructB *)arg0->unk24->unk30)->unk24 = 0x60100;
-        (*arg1)->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg0->unk24->unk24 = 0x80000500;
         arg0->unk40 = ((f32)randInt(200) - 100.0) / 4000.0;
         if (arg0->unk9C != 0.0f) {

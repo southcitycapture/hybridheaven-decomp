@@ -13,7 +13,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk8;
 } savePointStepOff_Glob;
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern s32 itemObjBoxOpen(u16);
 
 struct savePointStart_Obj {
@@ -30,7 +30,7 @@ void savePointStart(struct savePointStart_Struct *arg0, s32 arg1) {
     struct savePointStart_Obj *temp_a1;
 
     temp_a1 = arg0->unk5C;
-    motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
+    motionBlendToAll(arg1, temp_a1, gPlayerIdleMotionReq, 0xA);
     if ((temp_a1->unk1C == 0x01680041) && (fileLoadThrottled(arg0, 0x1AB, 0) != 0)) {
         itemObjBoxOpen(D_801BBBF8);
         gobjSetMidProc(arg0, (void *)savePointWaitOpen);

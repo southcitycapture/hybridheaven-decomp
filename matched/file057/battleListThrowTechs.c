@@ -16,7 +16,7 @@ typedef struct {
 } battleListThrowTechs_A;
 
 extern battleListThrowTechs_S8 D_80388400;
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 extern battleListThrowTechs_E D_8038CEC4[];
 
 #define OUT ((battleListThrowTechs_E *)p)
@@ -45,7 +45,7 @@ void battleListThrowTechs(battleListThrowTechs_A *arg0) {
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         p = (u8 *)D_8038CEC4;
         for (i = 0, n = count; i < n; i++) {
             OUT->p = entries[i];

@@ -40,7 +40,7 @@ void obj075Sound(obj075Sound_Struct *arg0, s32 arg1) {
         i = 0;
         if (motionModelGetPartCount(D_8025DDF0) > 0) {
             do {
-                D_80151700(D_8025DDF0, i, D_8017BAD8);
+                D_80151700(D_8025DDF0, i, gHumanoidFadeDl);
                 motionModelSetPartAlpha(D_8025DDF0, i, 0);
                 i += 1;
             } while (i < motionModelGetPartCount(D_8025DDF0));

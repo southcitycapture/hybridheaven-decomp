@@ -35,7 +35,7 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern f32 D_8021A804;
 
@@ -50,7 +50,7 @@ void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xDA, 0);
     (*arg1)->unk30->unk24 = 0x13;
-    (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk20 = (0.009999999776482582f);
     temp_v0 = (*arg1)->unk30;
     temp_fv0 = temp_v0->unk20;

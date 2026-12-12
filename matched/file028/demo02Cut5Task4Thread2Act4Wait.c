@@ -25,7 +25,7 @@ extern f32 D_80208DF4;
 extern f32 D_80208DF8;
 extern f32 D_80208DFC;
 
-#define FUNC_802003A0_ROOT ((struct demo02Cut5Task4Thread2Act4Wait_Struct1 *)D_801DAB14)
+#define FUNC_802003A0_ROOT ((struct demo02Cut5Task4Thread2Act4Wait_Struct1 *)gDemoTask4Obj)
 
 s32 demo02Cut5Task4Thread2Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xA4CB80) != 0) {

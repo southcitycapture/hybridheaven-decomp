@@ -19,7 +19,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 s32 demoTimeElapsed(u64 time);
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
@@ -31,7 +31,7 @@ s32 demo00Cut3Task4Thread0Act10Wait(s32 arg0, s32 arg1)
     struct demo00Cut2Task4Thread0Act3Wait_Struct0 **p;
 
     if (demoTimeElapsed(0x017EFEDF) != 0) {
-        p = &D_801DAB14;
+        p = &gDemoTask4Obj;
         (*p)->unk8->unk24->unk2C->unk4 = -2.0f;
         (*p)->unk8->unk24->unk2C->unk8 = 0.0f;
         (*p)->unk8->unk24->unk2C->unkC = (-1.29999995f);

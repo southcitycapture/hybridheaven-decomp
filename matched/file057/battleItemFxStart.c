@@ -112,7 +112,7 @@ typedef struct battleItemFxStart_G {
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 void battleItemFxRestorer(battleItemFxRestorer_StructArg *arg0, s32 arg1);
 void battleItemFxSuperRestorer(void *arg0, s32 arg1);
@@ -130,7 +130,7 @@ void battleItemFxStart(battleItemFxStart_Arg *arg0, s32 arg1) {
     sp30 = arg0->unkC->unk24->unk2C;
     sp34 = (arg0->unkC != ((battleItemFxStart_G *) gGameWork)->unkDC) ? D_801BC03C : D_801BC3D8;
     sp2C = arg0->unkC->unk5C;
-    D_8038CC10->unk4C = 0;
+    gBattleFxObj->unk4C = 0;
     if (((battleItemFxStart_G *) gGameWork)->unk1035 == 1) {
         arg0->unk6C = sp30->unk4;
         arg0->unk70 = sp30->unk8;
@@ -139,7 +139,7 @@ void battleItemFxStart(battleItemFxStart_Arg *arg0, s32 arg1) {
         arg0->unk7A = sp2C->unkE;
         arg0->unk7C = sp34[0x2DA];
         arg0->unk8C = arg0->unkC;
-        switch (D_8038CC10->unk30) {
+        switch (gBattleFxObj->unk30) {
         case 13:
         case 14:
             gobjSetMidProc(arg0, battleItemFxRestorer);

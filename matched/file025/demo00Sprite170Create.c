@@ -8,7 +8,7 @@ extern f32 D_801DEF88;
 s32 demo00Sprite170Create(f32 arg0, f32 arg1, f32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7, u16 arg8) {
     demo00Sprite168Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA270);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA270);
     if (temp_v0 == NULL) {
         return 0;
     }

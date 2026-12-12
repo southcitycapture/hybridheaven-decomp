@@ -33,7 +33,7 @@ struct humanoidSetNode19Motion_Local {
     s32 unkC;
     s32 unk10;
 };
-extern struct modelGetExtraMotion_Struct D_8017DC2C;
+extern struct modelGetExtraMotion_Struct gExtraNodeResetMotion;
 extern void humanoidSetNodesMotion();
 
 void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
@@ -46,7 +46,7 @@ void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
         temp_a0 = ((struct humanoidSetNode19Motion_Obj *)arg0)->unk36;
         if ((temp_a0 & 0xFFF) != 0x57) {
             if (arg2 != 0) {
-                loc.s = D_8017DC2C;
+                loc.s = gExtraNodeResetMotion;
             } else {
                 loc.s = *D_8017D478[skeletonSetupFind(temp_a0)].unk0;
             }

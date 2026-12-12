@@ -48,7 +48,7 @@ typedef struct demo15Sprite733Init_Arg {
 
 extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern u8 D_801DA7B8[];
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern f32 D_801DD2DC;
 extern void demo15Sprite733Main();
 
@@ -56,7 +56,7 @@ void demo15Sprite733Init(demo15Sprite733Init_Arg *arg0, demo15Sprite733Init_Oute
     dobjCreate((s32)arg0, D_801DA7B8);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = (s32)D_801D9908;
+    (*arg1)->unk30->unk28 = (s32)gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);

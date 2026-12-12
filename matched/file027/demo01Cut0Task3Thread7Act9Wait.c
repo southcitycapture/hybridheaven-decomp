@@ -11,11 +11,11 @@ typedef struct demo01Cut0Task3Thread0Act10_Struct2 {
 typedef struct demo01Cut0Task3Thread0Act10_Struct1 {
     demo01Cut0Task3Thread0Act10_Struct2 *unk0;
 } demo01Cut0Task3Thread0Act10_Struct1;
-extern struct demo01Cut0Task3Thread0Act10_Struct1 *D_8038D8D0;
+extern struct demo01Cut0Task3Thread0Act10_Struct1 *gDemoMeshDobjs;
 struct demo01Cut0Task3Thread7Act9Wait_S2 { u8 pad0[4]; f32 u4; f32 u8; u8 padC[6]; s16 u12; };
 struct demo01Cut0Task3Thread7Act9Wait_S1 { u8 pad[0x30]; struct demo01Cut0Task3Thread7Act9Wait_S2 *u30; };
 struct demo01Cut0Task3Thread7Act9Wait_S0 { u8 pad[0x1C]; struct demo01Cut0Task3Thread7Act9Wait_S1 *u1C; };
-#define G (*(struct demo01Cut0Task3Thread7Act9Wait_S0 **)&D_8038D8D0)
+#define G (*(struct demo01Cut0Task3Thread7Act9Wait_S0 **)&gDemoMeshDobjs)
 extern f64 func_80034C24();
 extern u64 demoTimeGetMicros();
 extern s32 demoTimeElapsed(u64);

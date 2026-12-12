@@ -4,8 +4,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_80164EF0[];
 extern void fxWallHitInit();
+extern u8 gModelDobjArgs[];
 extern void itemUseFxInit();
 extern void obj043Main();
 extern void obj046Init();
@@ -46,7 +46,7 @@ u32 D_801E0BD0[0x5] = {
 };
 
 u32 D_801E0BE4[0x4] = {
-    0x00000000, 0x80000900, 0x1000000C, (u32)D_80164EF0,
+    0x00000000, 0x80000900, 0x1000000C, (u32)gModelDobjArgs,
 };
 
 u32 D_801E0BF4[0x3] = {
@@ -91,7 +91,7 @@ u32 D_801E0CA8[0x4] = {
     0x50FFFF00, 0x50FFFF00, 0x00810000, 0x00000000,
 };
 
-u32 D_801E0CB8[0xC] = {
+u32 gItemUseLightDL[0xC] = {
     0xE7000000, 0x00000000, 0xDB020000, 0x00000018,
     0xDC08060A, (u32)D_801E0CA8, 0xDC08090A, (u32)D_801E0CA0,
     0xDB020000, 0x00000018, 0xDF000000, 0x00000000,

@@ -39,8 +39,8 @@ typedef struct wipeFadeInit_Struct {
 extern s32 mainIsHiRes(void);
 extern wipeFadeInit_Gfx *heapMallocClear(s32);
 extern s32 camera_create(u16);
-extern u8 D_80400000[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffersHiRes[];
+extern u8 gFrameBuffers[];
 void wipeFadeStart(s32 arg0, s32 arg1);
 void wipeFadeWaitFrameBuffer(void *arg0, s32 arg1);
 
@@ -98,14 +98,14 @@ void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
         GFX(0xE3000C00, 0);
         if (mainIsHiRes() != 0) {
             for (i = 0; i < 153; i++) {
-                GFX(0xFD100000, (u32)D_80400000 + i * 0xF00 + 0x200000); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x000982A0); GFX(0xF2000000, 0x009FC008);
+                GFX(0xFD100000, (u32)gFrameBuffersHiRes + i * 0xF00 + 0x200000); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x000982A0); GFX(0xF2000000, 0x009FC008);
                 GFX(0xE4A00000 | (((u32)(((i + 1) * 3) << 2) & 0xFFF)), ((u32)((i * 3) << 2) & 0xFFF));
                 GFX(0xE1000000, 0);
                 GFX(0xF1000000, 0x04000400);
             }
         } else {
             for (i = 0; i < 39; i++) {
-                GFX(0xFD100000, (u32)D_8038F800 + (u32)i * 0xF00 + 0x4B000); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x00098290); GFX(0xF2000000, 0x004FC014);
+                GFX(0xFD100000, (u32)gFrameBuffers + (u32)i * 0xF00 + 0x4B000); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x00098290); GFX(0xF2000000, 0x004FC014);
                 GFX(0xE4500000 | (((u32)(((i + 1) * 6) << 2) & 0xFFF)), ((u32)((i * 6) << 2) & 0xFFF)); GFX(0xE1000000, 0); GFX(0xF1000000, 0x04000400);
             }
         }

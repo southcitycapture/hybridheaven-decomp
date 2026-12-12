@@ -52,7 +52,7 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
             dx = D_8025C70C - D_801BBCD0->unk2C->unk4;
             dz = D_8025C714 - D_801BBCD0->unk2C->unkC;
             if (dx * dx + dz * dz < 10000.0f) {
-                for (i = 0, e = (obj114BlendMotion21_StructE *)D_8025C728; i != 8; i++) {
+                for (i = 0, e = (obj114BlendMotion21_StructE *)gObj114ChildSlots; i != 8; i++) {
                     if (e->unk0 == 0) break;
                     e++;
                 }

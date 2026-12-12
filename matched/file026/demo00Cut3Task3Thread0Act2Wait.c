@@ -14,7 +14,7 @@ struct demo00Cut3Task3Thread0Act2Wait_Struct1 {
 
 s32 demo00Cut3Task3Thread0Act2Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x043440D5) != 0) {
-        ((struct demo00Cut3Task3Thread0Act2Wait_Struct1 *)D_8038D8D0)->unk0->unk30->unk4 = 5120.0f;
+        ((struct demo00Cut3Task3Thread0Act2Wait_Struct1 *)gDemoMeshDobjs)->unk0->unk30->unk4 = 5120.0f;
         return 3;
     }
     return 2;

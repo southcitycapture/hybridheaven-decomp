@@ -26,7 +26,7 @@ extern void demo02Actor30FadeStart(s32, s32, f32, u8, u8, s32);
 s32 demo02Cut0Task4Thread6Act4(s32 arg0, s32 arg1) {
     demo02Cut0Task4Thread6Act4_Node **pp;
 
-    pp = (demo02Cut0Task4Thread6Act4_Node **)&D_801DAB14;
+    pp = (demo02Cut0Task4Thread6Act4_Node **)&gDemoTask4Obj;
     (*pp)->unk8->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = -9.0f;
     (*pp)->unk8->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*pp)->unk8->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = -25.5f;

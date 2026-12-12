@@ -1,6 +1,6 @@
 #include "context.h"
 
-#define demo02Cut4Task4Thread6Act1_GOBJ (((GObj *)D_801DAB14)->child->child->child->child->child->child->child)
+#define demo02Cut4Task4Thread6Act1_GOBJ (((GObj *)gDemoTask4Obj)->child->child->child->child->child->child->child)
 
 s32 demo02Cut4Task4Thread6Act1(s32 arg0, s32 arg1) {
     DObj *obj;

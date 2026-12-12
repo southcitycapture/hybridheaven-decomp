@@ -37,7 +37,7 @@ typedef struct obj157Init_A0 {
 } obj157Init_A0;
 
 extern void objTexAnimStart(s32, s32, s32, f32, s32, s32);
-extern u8 D_80250310[];
+extern u8 gObj157InitGfx[];
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
@@ -47,7 +47,7 @@ void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
         objSetDobjKindModel(arg0, 0, 9, 3);
         objTexAnimStart(arg0, 9, 0, 1.0f, 1, 0);
         arg1->unk0->unk30->unk24 |= 0x300;
-        arg1->unk0->unk30->unk30 = (s32)D_80250310 | 0x40000000;
+        arg1->unk0->unk30->unk30 = (s32)gObj157InitGfx | 0x40000000;
         arg1->unk0->unk30->unk48 = 0xFF;
         arg1->unk0->unk30->unk49 = 0;
         arg1->unk0->unk30->unk4A = 0;

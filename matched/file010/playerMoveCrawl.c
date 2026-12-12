@@ -6,7 +6,7 @@ typedef struct playerResumeEnd_Table {
     s32 unk4;
     s32 unk8;
 } playerResumeEnd_Table;
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern void motionSetReverse(s32, u16 *);
 extern s32 motionClearReverse(s32 *, u16 *);
 extern void motionSetHold(s32, u16 *);
@@ -102,7 +102,7 @@ extern void func_801C4A5C();
                     sub->flags=0;
                     SEND(sub);
                 } else {
-                    SEND(&D_80216B90);
+                    SEND(&gPlayerIdleMotionReq);
                     arg0->flags|=0x80;
                     arg0->x=0.0f;
                     arg0->z=0.0f;

@@ -28,7 +28,7 @@ s32 demo01Sprite732Create(s32 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5,
     demo01Sprite732Create_Struct *temp_v0;
     demo01Sprite732Create_Struct *temp_v1;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA28C);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA28C);
     temp_v1 = temp_v0;
     if (temp_v0 == NULL) {
         return 0;

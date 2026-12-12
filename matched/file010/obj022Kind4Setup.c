@@ -9,7 +9,7 @@ typedef struct obj022InitMotion_Struct {
 extern obj022InitMotion_Struct D_8021B018;
 extern s32 motionPlay();
 extern s32 humanoidSetNodesMotion();
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 s32 func_801DBE94(void *arg0, s32 arg1);
 typedef struct obj022SetTargetHome_SubStruct {
     u8 pad0[6];

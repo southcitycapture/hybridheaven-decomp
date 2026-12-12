@@ -21,7 +21,7 @@ extern struct battleCheckPartBreaks_Ret *gobjCreateChild();
 extern s16 battlePartBreakDuration();
 extern f64 D_8023FAF8;
 extern f64 D_8023FB00;
-extern u8 D_803896DC[];
+extern u8 gBattleStatusPopupDesc[];
 
 void battleCheckPartBreaks(s32 arg0, struct battleCheckPartBreaks_Struct *arg1) {
     if ((arg1->unk2B8[0] < 0) && (arg1->unk2AC[0] == 0)) {
@@ -48,11 +48,11 @@ void battleCheckPartBreaks(s32 arg0, struct battleCheckPartBreaks_Struct *arg1) 
     if ((arg1->unk2B8[4] < 0) && (arg1->unk2AC[4] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[4] = battlePartBreakDuration(arg1, 4);
-        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, gBattleStatusPopupDesc)->unk90 = 1;
     }
     if ((arg1->unk2B8[5] < 0) && (arg1->unk2AC[5] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[5] = battlePartBreakDuration(arg1, 5);
-        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, gBattleStatusPopupDesc)->unk90 = 1;
     }
 }

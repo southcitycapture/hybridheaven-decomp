@@ -20,14 +20,14 @@ void demoTalkInit(void) {
 extern s32 demoIsRunning(void);
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
 extern s32 demoTalkRunHook(void);
-extern u8 D_8038DB80[];
+extern u8 gDemoTalkStates[];
 extern u8 D_8038E118[];
 
 void demoTalkRun(void) {
     if (demoIsRunning() != 0) {
         D_8038DB90 = 0;
         D_8038DB94 = 0;
-        demoTaskDispatch(D_8038DB80, 7, D_8038E118);
+        demoTaskDispatch(gDemoTalkStates, 7, D_8038E118);
         demoTalkRunHook();
     }
 }
@@ -155,62 +155,62 @@ s32 demoTalkSetChoice(s32 arg0) {
     D_801BBF42 = arg0;
 }
 
-extern s32 D_8038DBA4;
-extern s32 D_8038DBB8;
+extern s32 gDemoTalkChoiceRangeState;
+extern s32 gDemoTalkChoiceRangeRunning;
 s32 demoTalkChoiceRangeState0(void);
 s32 demoTalkChoiceRangeState2(void);
 
 extern void *D_8038DB98[];
 extern s32 D_8038DBA8;
 extern s32 D_8038DBAC;
-extern s32 D_8038DBB0;
+extern s32 gDemoTalkChoiceRangeLast;
 extern s32 demoTalkChoiceRangeState1(void);
 
 void demoTalkChoiceRangeStart(s32 *arg0) {
     D_8038DBA8 = arg0[2] / (arg0[1] - arg0[0] + 1);
     D_8038DBAC = arg0[0];
-    D_8038DBB0 = arg0[1];
+    gDemoTalkChoiceRangeLast = arg0[1];
     D_8038DB98[0] = demoTalkChoiceRangeState0;
     D_8038DB98[1] = demoTalkChoiceRangeState1;
     D_8038DB98[2] = demoTalkChoiceRangeState2;
-    D_8038DBA4 = 0;
-    D_8038DBB8 = 0x22222;
+    gDemoTalkChoiceRangeState = 0;
+    gDemoTalkChoiceRangeRunning = 0x22222;
 }
 
 
 void demoTalkChoiceRangeStep(void) {
-    ((void (*)(void))D_8038DB98[D_8038DBA4])();
+    ((void (*)(void))D_8038DB98[gDemoTalkChoiceRangeState])();
 }
 
 
-extern s32 D_8038DBB4;
+extern s32 gDemoTalkChoiceRangeTimer;
 
 s32 demoTalkChoiceRangeState0(void) {
-    D_8038DBB4 = 0;
-    D_8038DBA4 = 1;
+    gDemoTalkChoiceRangeTimer = 0;
+    gDemoTalkChoiceRangeState = 1;
     return 0;
 }
 
 
 s32 demoTalkChoiceRangeState1(void) {
-    if (D_8038DBA8 < D_8038DBB4) {
+    if (D_8038DBA8 < gDemoTalkChoiceRangeTimer) {
         D_8038DBAC++;
-        if (D_8038DBB0 < D_8038DBAC) {
-            D_8038DBA4 = 2;
+        if (gDemoTalkChoiceRangeLast < D_8038DBAC) {
+            gDemoTalkChoiceRangeState = 2;
             return 0;
         }
-        D_8038DBA4 = 0;
+        gDemoTalkChoiceRangeState = 0;
     } else {
         demoTalkSetChoice(D_8038DBAC);
     }
-    D_8038DBB4++;
+    gDemoTalkChoiceRangeTimer++;
     return 0;
 }
 
 
 
 s32 demoTalkChoiceRangeState2(void) {
-    D_8038DBB8 = 0;
+    gDemoTalkChoiceRangeRunning = 0;
     demoTalkSetChoice(0);
     return 1;
 }
@@ -226,41 +226,41 @@ extern s32 demoTalkChoiceHoldState0(void);
 extern s32 demoTalkChoiceHoldState1(void);
 #define demoTalkChoiceHoldState2 demoTalkChoiceHoldState2__decl226
 extern s32 demoTalkChoiceHoldState2(void);
-extern demoTalkChoiceHoldStart_Struct D_8038DBBC;
-extern s32 D_8038DBC8;
-extern s32 D_8038DBD0;
+extern demoTalkChoiceHoldStart_Struct gDemoTalkChoiceHoldStates;
+extern s32 gDemoTalkChoiceHoldState;
+extern s32 gDemoTalkChoiceHoldFrames;
 
 void demoTalkChoiceHoldStart(s32 arg0, s32 arg1) {
-    D_8038DBBC.unk0 = demoTalkChoiceHoldState0;
-    D_8038DBBC.unk4 = demoTalkChoiceHoldState1;
-    D_8038DBBC.unk8 = demoTalkChoiceHoldState2;
-    D_8038DBC8 = 0;
-    D_8038DBD0 = arg1;
+    gDemoTalkChoiceHoldStates.unk0 = demoTalkChoiceHoldState0;
+    gDemoTalkChoiceHoldStates.unk4 = demoTalkChoiceHoldState1;
+    gDemoTalkChoiceHoldStates.unk8 = demoTalkChoiceHoldState2;
+    gDemoTalkChoiceHoldState = 0;
+    gDemoTalkChoiceHoldFrames = arg1;
     demoTalkSetChoice(arg0);
 }
 #undef demoTalkChoiceHoldState2
 
 
 void demoTalkChoiceHoldStep(void) {
-    ((void (*)(void))((void **)&D_8038DBBC)[D_8038DBC8])();
+    ((void (*)(void))((void **)&gDemoTalkChoiceHoldStates)[gDemoTalkChoiceHoldState])();
 }
 
 
-extern s32 D_8038DBCC;
+extern s32 gDemoTalkChoiceHoldTimer;
 
 s32 demoTalkChoiceHoldState0(void) {
-    D_8038DBCC = 0;
-    D_8038DBC8 = 1;
+    gDemoTalkChoiceHoldTimer = 0;
+    gDemoTalkChoiceHoldState = 1;
     return 0;
 }
 
 
 
 s32 demoTalkChoiceHoldState1(void) {
-    if (D_8038DBD0 < D_8038DBCC) {
-        D_8038DBC8 = 2;
+    if (gDemoTalkChoiceHoldFrames < gDemoTalkChoiceHoldTimer) {
+        gDemoTalkChoiceHoldState = 2;
     }
-    D_8038DBCC += 1;
+    gDemoTalkChoiceHoldTimer += 1;
     return 0;
 }
 
@@ -270,11 +270,11 @@ s32 demoTalkChoiceHoldState2(void) {
     return 1;
 }
 
-extern s32 D_8038DBE0;
+extern s32 gDemoTalkChoicePagesState;
 extern s32 D_8038DBE4;
 s32 demoTalkChoicePagesState0(void);
 
-extern void *D_8038DBD4[];
+extern void *gDemoTalkChoicePagesStates[];
 extern s32 D_8038DBE8;
 extern s32 D_8038DBEC;
 #define demoTalkChoicePagesState1 demoTalkChoicePagesState1__decl279
@@ -284,24 +284,24 @@ extern s32 demoTalkChoicePagesState2(void);
 void demoTalkChoicePagesStart(s32 *arg0) {
     D_8038DBE4 = arg0[0];
     D_8038DBE8 = arg0[1];
-    D_8038DBD4[0] = (void *)demoTalkChoicePagesState0;
-    D_8038DBD4[1] = (void *)demoTalkChoicePagesState1;
-    D_8038DBD4[2] = (void *)demoTalkChoicePagesState2;
-    D_8038DBE0 = 0;
+    gDemoTalkChoicePagesStates[0] = (void *)demoTalkChoicePagesState0;
+    gDemoTalkChoicePagesStates[1] = (void *)demoTalkChoicePagesState1;
+    gDemoTalkChoicePagesStates[2] = (void *)demoTalkChoicePagesState2;
+    gDemoTalkChoicePagesState = 0;
     D_8038DBEC = 0x22355;
 }
 #undef demoTalkChoicePagesState1
 
 
 void demoTalkChoicePagesStep(void) {
-    ((void (*)(void))D_8038DBD4[D_8038DBE0])();
+    ((void (*)(void))gDemoTalkChoicePagesStates[gDemoTalkChoicePagesState])();
 }
 
 
 
 s32 demoTalkChoicePagesState0(void) {
     demoTalkSetChoice(D_8038DBE4);
-    D_8038DBE0 = 1;
+    gDemoTalkChoicePagesState = 1;
     return 0;
 }
 
@@ -312,10 +312,10 @@ s32 msgChoiceMatches();                                /* extern */
 s32 demoTalkChoicePagesState1(void) {
     if (msgChoiceMatches() != 0) {
         if (D_8038DBE8 < ++D_8038DBE4) {
-            D_8038DBE0 = 2;
+            gDemoTalkChoicePagesState = 2;
             return 0;
         }
-        D_8038DBE0 = 0;
+        gDemoTalkChoicePagesState = 0;
     }
     return 0;
 }

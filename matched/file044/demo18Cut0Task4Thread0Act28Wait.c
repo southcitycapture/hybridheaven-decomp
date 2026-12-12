@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 
 extern void demoTimerStart(s32, s32);
 extern f32 D_801EDD5C;
@@ -34,7 +34,7 @@ s32 demo18Cut0Task4Thread0Act28Wait(s32 arg0, s32 arg1)
   demo18Cut0Task4Thread0Act28Wait_Struct0 **base;
   if (demoTimeElapsed(0x440DE0) != 0)
   {
-    base = (demo18Cut0Task4Thread0Act28Wait_Struct0 **) D_801DAB14;
+    base = (demo18Cut0Task4Thread0Act28Wait_Struct0 **) gDemoTask4Obj;
     (*base)->unk8->unk24->unk2C->unk4 = 114.699997f;
     (*base)->unk8->unk24->unk2C->unk8 = 13.5f;
     (*base)->unk8->unk24->unk2C->unkC = (-72.8000031f);

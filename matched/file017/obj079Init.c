@@ -28,8 +28,8 @@ typedef struct {
 } obj079Init_A0;
 
 extern obj079Init_V gSdataModelDobjDesc;
-extern u8 D_8017AF38[];
-extern u8 D_8025A1D8[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gObj079InitGfx[];
 extern u8 D_8025A228[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -51,14 +51,14 @@ void obj079Init(obj079Init_A0 *arg0, obj079Init_A1 *arg1) {
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0x302, 0);
     arg1->unk0->unk30->unk24 |= 0x400;
-    arg1->unk0->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (u32)gModelSetupDlLitFog | 0x40000000;
     arg1->unk0->unk30->unk4C = gGameWork[0xF32];
     arg1->unk0->unk30->unk4D = gGameWork[0xF33];
     arg1->unk0->unk30->unk4E = gGameWork[0xF34];
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xC);
     arg1->unk4->unk30->unk24 |= 0x400;
-    arg1->unk4->unk30->unk30 = (u32)D_8025A1D8 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (u32)gObj079InitGfx | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];

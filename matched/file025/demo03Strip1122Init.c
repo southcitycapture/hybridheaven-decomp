@@ -5,7 +5,7 @@ extern demo03Strip1122Init_StructV D_801DA3A0[];
 typedef struct demo03Strip1122Init_StructG { u32 w0, w1; } demo03Strip1122Init_StructG;
 extern demo03Strip1122Init_StructG D_801DA400[];
 extern u8 D_801DA4D4[];
-extern void *D_8038D8CC;
+extern void *gDemoMeshObj;
 extern u8 D_801DF7A0[];
 typedef struct demo03Strip1122Init_Entry {
     s32 unk0;
@@ -60,7 +60,7 @@ void demo03Strip1122Init(demo03Strip1122Init_Struct *arg0, demo03Strip1122Init_S
     dobjCreate(arg0, D_801DA4D4);
     gobjCollectDobjs(arg0);
     buf = (*arg1)->unk30->unk40;
-    kindGetSegAddr(D_8038D8CC, buf, 0x462, 0);
+    kindGetSegAddr(gDemoMeshObj, buf, 0x462, 0);
     sc = 0.100000001f;
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = 0;

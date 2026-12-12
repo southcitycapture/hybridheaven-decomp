@@ -1,7 +1,7 @@
 #include "context.h"
 
 /* Exact declaration from context.h (line 237); needed so the in-file build can see the name. */
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 
 extern f32 D_801FBE10;
 extern f32 D_801FBE14;
@@ -9,7 +9,7 @@ extern f32 D_801FBE18;
 extern f32 D_801FBE1C;
 extern f32 D_801FBE20;
 
-#define FUNC_801E2CAC_NODE ((u8 *)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)D_801DAB14 + 8) + 0x24) + 0x2C)))
+#define FUNC_801E2CAC_NODE ((u8 *)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)gDemoTask4Obj + 8) + 0x24) + 0x2C)))
 
 extern const f32 D_801FBE10__load_demo00Cut1Task0Thread0Act10CameraWait;
 extern const f32 D_801FBE14__load_demo00Cut1Task0Thread0Act10CameraWait;

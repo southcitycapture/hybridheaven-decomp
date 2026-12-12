@@ -29,7 +29,7 @@ extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f
 extern void func_801C3B10(s32);
 extern void battleFighterInit();
 extern const u8 D_8018C734[];
-extern u8 D_8023C250[];
+extern u8 gBattleMgrDesc[];
 extern s32 D_801BBCCC;
 extern battleStartFromField_StructMid *D_801BBCD8;
 
@@ -37,7 +37,7 @@ s32 battleStartFromField(battleStartFromField_StructObj *arg0) {
 
     hudHpShow();
     ((battleStartFromField_StructGlobal *)&gGameWork)->unk1031 = 0;
-    gobjCreateChild(((battleStartFromField_StructGlobal *)&gGameWork)->unk58, D_8023C250);
+    gobjCreateChild(((battleStartFromField_StructGlobal *)&gGameWork)->unk58, gBattleMgrDesc);
     camera_changeEX(D_8018C734, 0x674, arg0, 3, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
     arg0->unk2C = 0x83E0;
     arg0->unk4C = 0xA;

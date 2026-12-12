@@ -154,14 +154,14 @@ extern f64 D_801E7288;
 extern f64 func_80034C24();
 extern s16 D_80089354;
 extern s32 gDemoObj;
-extern s32 D_801DABB8;
-extern s32 D_801DABBC;
+extern s32 gDemoTask1Obj;
+extern s32 gDemoTask1ProcArg;
 extern s32 D_801E6A50;
 extern s32 D_801E6B48;
 extern s32 D_801E6B4C;
 extern s32 D_801E6C34;
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern void demoTimerStart(s32, s32);
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern s32 demoSyncClear();
@@ -180,20 +180,20 @@ extern void demo12MeshPartsScrollDown(void);
 extern s32 demoTalkUpdate(void);
 extern u64 demoTimerGetMicros(s32, s32);
 extern u8 D_801BBD54;
-extern u8 D_801D9040[];
-extern u8 D_801DAD14[];
-extern u8 D_801DAD28[];
-extern u8 D_801DAD2C[];
-extern u8 D_801DB64C[];
-extern u8 D_801DB660[];
-extern u8 D_801DB664[];
-extern u8 D_801E0A48[];
+extern u8 gDemoLitAddPrimDl[];
+extern u8 gDemoActor2DDesc[];
+extern u8 gDemoActor2DMotionSetReq[];
+extern u8 gDemoActor2DMotionBlendReq[];
+extern u8 gDemo02Actor11BDesc[];
+extern u8 gDemo02Actor11BMotionSetReq[];
+extern u8 gDemo02Actor11BMotionBlendReq[];
+extern u8 gDemoTask4KindFiles[];
 extern u8 D_801E68C0[];
 extern u8 D_801E6920[];
 extern u8 D_801E6978[];
 extern u8 D_801E6D38[];
 extern u8 D_8038D88C[];
-extern u8 D_8038DD90[];
+extern u8 gDemoMeshObjSlots[];
 extern u8 D_8038DDA8[];
 extern u8 D_8038DDC0[];
 extern u8 func_801DAC30[];
@@ -466,7 +466,7 @@ s32 demo12Cut0Task0Thread0Act24Camera(s32 arg0, s32 arg1) {
     return 0x18;
 }
 
-extern struct demo12Cut0Task4Thread1Act1_A *D_801DAB14;
+extern struct demo12Cut0Task4Thread1Act1_A *gDemoTask4Obj;
 struct demo12Cut0Task4Thread1Act1_E {
     u8 pad0[4];
     f32 unk4;
@@ -493,7 +493,7 @@ struct demo12Cut0Task4Thread1Act1_A {
 };
 struct demo12Cut0Task0Thread0Act25CameraWait_Q { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct demo12Cut0Task0Thread0Act25CameraWait_S { u8 pad0[8]; struct demo12Cut0Task0Thread0Act25CameraWait_S *unk8; u8 pad1[0x18]; struct demo12Cut0Task0Thread0Act25CameraWait_S *unk24; u8 pad2[4]; struct demo12Cut0Task0Thread0Act25CameraWait_Q *unk2C; };
-#define P ((struct demo12Cut0Task0Thread0Act25CameraWait_S *)D_801DAB14)
+#define P ((struct demo12Cut0Task0Thread0Act25CameraWait_S *)gDemoTask4Obj)
 
 s32 demo12Cut0Task0Thread0Act25CameraWait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x53EC60) != 0) {
@@ -598,7 +598,7 @@ s32 demo12Cut0Task0Thread0Act33Hold(s32 arg0, s32 arg1) {
 
 s32 demo12Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
     demoRoomLightsClear();
-    D_801CCF48(D_801DABB8, D_801DABBC);
+    D_801CCF48(gDemoTask1Obj, gDemoTask1ProcArg);
     return 1;
 }
 
@@ -661,7 +661,7 @@ s32 demo12Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
 extern s32 demoLoadKindFiles(s32 id, void *data);
 
 s32 demo12Cut0Task3Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0x263, D_8038DD90);
+    demoLoadKindFiles(0x263, gDemoMeshObjSlots);
     D_8038BA70();
     demoLoadKindFiles(0x267, D_8038DDA8);
     D_8038BA70();
@@ -703,26 +703,26 @@ typedef struct demo12Cut0Task3Thread0Act1_Struct0 {
     demo12Cut0Task3Thread0Act1_Struct1 *unk0[16];
 } demo12Cut0Task3Thread0Act1_Struct0;
 
-extern struct demo12Cut0Task3Thread2Act7_Struct0 *D_8038D8D0;
+extern struct demo12Cut0Task3Thread2Act7_Struct0 *gDemoMeshDobjs;
 
-#define P ((demo12Cut0Task3Thread0Act1_Struct0 *)D_8038D8D0)
+#define P ((demo12Cut0Task3Thread0Act1_Struct0 *)gDemoMeshDobjs)
 
 s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
     for (i = 0; i < 12; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x267, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x267, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x267, 0);
     for (i = 0; i < 12; i++) {
-        objSetDobjKindModel(D_8038D8CC, i + 4, 0x445, 0);
+        objSetDobjKindModel(gDemoMeshObj, i + 4, 0x445, 0);
     }
     P->unk0[0]->unk30->unk4 = -49.0f;
     P->unk0[0]->unk30->unk8 = 0.0f;
@@ -735,7 +735,7 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     P->unk0[1]->unk30->unk8 = 0.0f;
     P->unk0[1]->unk30->unkC = 49.0f;
     P->unk0[1]->unk30->unk12 = 0x1000;
-    P->unk0[1]->unk30->unk30 = (s32)D_801D9040 | 0x40000000;
+    P->unk0[1]->unk30->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     P->unk0[1]->unk30->unk24 = 0x100;
     P->unk0[1]->unk30->unk48 = 0;
     P->unk0[1]->unk30->unk49 = 0;
@@ -753,7 +753,7 @@ s32 demo12Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     P->unk0[3]->unk30->unk8 = 97.0f;
     P->unk0[3]->unk30->unkC = -49.0f;
     P->unk0[3]->unk30->unk12 = 0x800;
-    P->unk0[3]->unk30->unk30 = (s32)D_801D9040 | 0x40000000;
+    P->unk0[3]->unk30->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     P->unk0[3]->unk30->unk24 = 0x100;
     P->unk0[3]->unk30->unk48 = 0;
     P->unk0[3]->unk30->unk49 = 0;
@@ -878,11 +878,11 @@ struct demo12Cut0Task3Thread2Act5Wait_Struct0 {
 
 s32 demo12Cut0Task3Thread2Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x2DC6C0) != 0) {
-        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)D_8038D8D0)->unk8->unk30->unk4 = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)D_8038D8D0)->unk8->unk30->unk8 = 158.0f;
-        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)D_8038D8D0)->unk8->unk30->unkC = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)D_8038D8D0)->unk8->unk30->unk12 = 0x1800;
-        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)D_8038D8D0)->unk8->unk22 = 1;
+        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)gDemoMeshDobjs)->unk8->unk30->unk4 = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)gDemoMeshDobjs)->unk8->unk30->unk8 = 158.0f;
+        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)gDemoMeshDobjs)->unk8->unk30->unkC = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)gDemoMeshDobjs)->unk8->unk30->unk12 = 0x1800;
+        ((struct demo12Cut0Task3Thread2Act5Wait_Struct0 *)gDemoMeshDobjs)->unk8->unk22 = 1;
         return 6;
     }
     return 5;
@@ -919,7 +919,7 @@ s32 demo12Cut0Task3Thread2Act7(s32 arg0, s32 arg1) {
         demoTimerStop(3, 2);
         return 8;
     }
-    D_8038D8D0->unk8->unk30->unk8 = (f32) ((((f32) (func_80034C24(demoTimerGetMicros(3, 2)) / (1000000.0))) / 2.5f) * -212.0f) + 158.0f;
+    gDemoMeshDobjs->unk8->unk30->unk8 = (f32) ((((f32) (func_80034C24(demoTimerGetMicros(3, 2)) / (1000000.0))) / 2.5f) * -212.0f) + 158.0f;
     return 7;
 }
 
@@ -935,10 +935,10 @@ struct demo12Cut0Task3Thread2Act8Wait_Struct {
 
 s32 demo12Cut0Task3Thread2Act8Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x53EC60) != 0) {
-        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) D_8038D8D0->unk8->unk30)->unk4 = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) D_8038D8D0->unk8->unk30)->unk8 = -69.0f;
-        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) D_8038D8D0->unk8->unk30)->unkC = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) D_8038D8D0->unk8->unk30)->unk12 = 0x1800;
+        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) gDemoMeshDobjs->unk8->unk30)->unk4 = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) gDemoMeshDobjs->unk8->unk30)->unk8 = -69.0f;
+        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) gDemoMeshDobjs->unk8->unk30)->unkC = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act8Wait_Struct *) gDemoMeshDobjs->unk8->unk30)->unk12 = 0x1800;
         return 9;
     }
     return 8;
@@ -963,7 +963,7 @@ s32 demo12Cut0Task3Thread2Act10(s32 arg0, s32 arg1) {
         return 0xB;
     }
     temp_ret = demoTimerGetMicros(3, 2);
-    D_8038D8D0->unk8->unk30->unk8 = (((f32) (func_80034C24(temp_ret) / (1000000.0)) / (0.33333349227905273f)) * -105.0f) + -69.0f;
+    gDemoMeshDobjs->unk8->unk30->unk8 = (((f32) (func_80034C24(temp_ret) / (1000000.0)) / (0.33333349227905273f)) * -105.0f) + -69.0f;
     return 0xA;
 }
 
@@ -979,10 +979,10 @@ struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf {
 
 s32 demo12Cut0Task3Thread2Act11Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x6E5F35) != 0) {
-        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)D_8038D8D0->unk8->unk30)->unk4 = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)D_8038D8D0->unk8->unk30)->unk8 = -116.0f;
-        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)D_8038D8D0->unk8->unk30)->unkC = 49.0f;
-        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)D_8038D8D0->unk8->unk30)->unk12 = 0x1800;
+        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)gDemoMeshDobjs->unk8->unk30)->unk4 = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)gDemoMeshDobjs->unk8->unk30)->unk8 = -116.0f;
+        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)gDemoMeshDobjs->unk8->unk30)->unkC = 49.0f;
+        ((struct demo12Cut0Task3Thread2Act11Wait_Struct_Leaf *)gDemoMeshDobjs->unk8->unk30)->unk12 = 0x1800;
         return 0xC;
     }
     return 0xB;
@@ -1008,7 +1008,7 @@ s32 demo12Cut0Task3Thread2Act13(s32 arg0, s32 arg1) {
         return 0xE;
     }
     temp_ret = demoTimerGetMicros(3, 2);
-    D_8038D8D0->unk8->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.7666664123535156f)) * -102.0f + -116.0f);
+    gDemoMeshDobjs->unk8->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.7666664123535156f)) * -102.0f + -116.0f);
     return 0xD;
 }
 
@@ -1071,11 +1071,11 @@ struct demo12Cut0Task3Thread3Act5Wait_Struct0 {
 
 s32 demo12Cut0Task3Thread3Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x2DC6C0) != 0) {
-        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk4 = 49.0f;
-        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk8 = 158.0f;
-        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unkC = 49.0f;
-        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk12 = 0x1800;
-        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)D_8038D8D0)->unkC->unk22 = 1;
+        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk4 = 49.0f;
+        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk8 = 158.0f;
+        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unkC = 49.0f;
+        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk12 = 0x1800;
+        ((struct demo12Cut0Task3Thread3Act5Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk22 = 1;
         return 6;
     }
     return 5;
@@ -1113,7 +1113,7 @@ s32 demo12Cut0Task3Thread3Act7(s32 arg0, s32 arg1) {
         return 8;
     }
     temp_ret = demoTimerGetMicros(3, 3);
-    ((struct demo12Cut0Task3Thread3Act7_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / (1000000.0)) / 2.5f) * -212.0f + 158.0f);
+    ((struct demo12Cut0Task3Thread3Act7_Struct0 *) gDemoMeshDobjs)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / (1000000.0)) / 2.5f) * -212.0f + 158.0f);
     return 7;
 }
 
@@ -1139,10 +1139,10 @@ struct demo12Cut0Task3Thread3Act8Wait_Struct0 {
 
 s32 demo12Cut0Task3Thread3Act8Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x53EC60) != 0) {
-        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk4 = 49.0f;
-        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk8 = -69.0f;
-        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unkC = 49.0f;
-        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk12 = 0x1800;
+        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk4 = 49.0f;
+        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk8 = -69.0f;
+        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unkC = 49.0f;
+        ((struct demo12Cut0Task3Thread3Act8Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk12 = 0x1800;
         return 9;
     }
     return 8;
@@ -1172,7 +1172,7 @@ s32 demo12Cut0Task3Thread3Act10(s32 arg0, s32 arg1) {
         return 0xB;
     }
     temp_ret = demoTimerGetMicros(3, 3);
-    ((struct demo12Cut0Task3Thread3Act10_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.33333349227905273f)) * -105.0f + -69.0f);
+    ((struct demo12Cut0Task3Thread3Act10_Struct0 *) gDemoMeshDobjs)->unkC->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.33333349227905273f)) * -105.0f + -69.0f);
     return 0xA;
 }
 
@@ -1198,10 +1198,10 @@ typedef struct demo12Cut0Task3Thread3Act11Wait_Struct0 {
 
 s32 demo12Cut0Task3Thread3Act11Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x6E5F35) != 0) {
-        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk4 = 49.0f;
-        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk8 = -116.0f;
-        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unkC = 49.0f;
-        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)D_8038D8D0)->unkC->unk30->unk12 = 0x1800;
+        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk4 = 49.0f;
+        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk8 = -116.0f;
+        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unkC = 49.0f;
+        ((demo12Cut0Task3Thread3Act11Wait_Struct0 *)gDemoMeshDobjs)->unkC->unk30->unk12 = 0x1800;
         return 0xC;
     }
     return 0xB;
@@ -1232,7 +1232,7 @@ s32 demo12Cut0Task3Thread3Act13(s32 arg0, s32 arg1) {
         return 0xE;
     }
     temp_ret = demoTimerGetMicros(3, 3);
-    ((struct demo12Cut0Task3Thread3Act13_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.7666664123535156f)) * -102.0f + -116.0f);
+    ((struct demo12Cut0Task3Thread3Act13_Struct0 *) gDemoMeshDobjs)->unkC->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / (1000000.0))) / (0.7666664123535156f)) * -102.0f + -116.0f);
     return 0xD;
 }
 
@@ -1272,7 +1272,7 @@ s32 demo12Cut0Task3Thread4Act1(s32 arg0, s32 arg1) {
 
 
 #define D_801E7298 D_801E7298__demo12MeshPartsScrollDown
-#define D_8038D8D0 D_8038D8D0__demo12MeshPartsScrollDown
+#define gDemoMeshDobjs gDemoMeshDobjs__demo12MeshPartsScrollDown
 struct func_801E3750_Struct8 {
     u8 pad[8];
     f32 unk8;
@@ -1285,7 +1285,7 @@ struct func_801E3750_Struct0 {
     u8 pad[4];
     struct func_801E3750_Struct4 *unk4;
 };
-extern struct func_801E3750_Struct0 *D_8038D8D0;
+extern struct func_801E3750_Struct0 *gDemoMeshDobjs;
 
 
 extern f32 D_801E7298;
@@ -1309,21 +1309,21 @@ void demo12MeshPartsScrollDown(void) {
     s32 i;
 
     for (i = 0; i != 0xC; i += 2) {
-        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 = 1170.0f;
         }
-        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i]->unk30->unk8 - 1.0f;
 
-        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 = 1170.0f;
         }
-        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
-            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&gDemoMeshDobjs)->unkC[i + 1]->unk30->unk8 - 1.0f;
     }
 }
 #undef D_801E7298
-#undef D_8038D8D0
+#undef gDemoMeshDobjs
 #define demo12MeshPartsScrollDown demo12MeshPartsScrollDown__decl
 
 
@@ -1353,18 +1353,18 @@ s32 demo12Cut0Task3Thread4Act5(s32 arg0, s32 arg1) {
 
 
 s32 demo12Cut0Task4Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0x29, D_801E0A48);
+    demoLoadKindFiles(0x29, gDemoTask4KindFiles);
     demoTask4ModelsAdd();
     demoMotionBindSet(0, func_801DAC30 + 0x40);
     demoMotionBindBlend(0, func_801DAC30 + 0x44);
-    demoLoadKindFiles(0x2D, D_801E0A48 + 0x18);
+    demoLoadKindFiles(0x2D, gDemoTask4KindFiles + 0x18);
     demoTask4ModelsAdd();
-    demoMotionBindSet(1, D_801DAD28);
-    demoMotionBindBlend(1, D_801DAD2C);
-    demoLoadKindFiles(0x11B, D_801E0A48 + 0x30);
+    demoMotionBindSet(1, gDemoActor2DMotionSetReq);
+    demoMotionBindBlend(1, gDemoActor2DMotionBlendReq);
+    demoLoadKindFiles(0x11B, gDemoTask4KindFiles + 0x30);
     demoTask4ModelsAdd();
-    demoMotionBindSet(2, D_801DB660);
-    demoMotionBindBlend(2, D_801DB664);
+    demoMotionBindSet(2, gDemo02Actor11BMotionSetReq);
+    demoMotionBindBlend(2, gDemo02Actor11BMotionBlendReq);
     return 1;
 }
 
@@ -1391,10 +1391,10 @@ s32 demo12Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(func_801DAAF0.unk24, func_801DAC30 + 0x2C);
     demoActor2DSetChild(0);
     demoActor2DSetChildVisible(0);
-    gobjCreateChild(func_801DAAF0.unk24->unk8, D_801DAD14);
+    gobjCreateChild(func_801DAAF0.unk24->unk8, gDemoActor2DDesc);
     demo02Actor11BSetPropEnabled(0);
     demo02Actor11BSetPropVisible(0);
-    gobjCreateChild(((struct demo12Cut0Task4Thread0Act1_Struct1 *)func_801DAAF0.unk24->unk8)->unk8, D_801DB64C);
+    gobjCreateChild(((struct demo12Cut0Task4Thread0Act1_Struct1 *)func_801DAAF0.unk24->unk8)->unk8, gDemo02Actor11BDesc);
     demoActorsStart();
     return 2;
 }
@@ -1427,12 +1427,12 @@ struct demo12Cut0Task4Thread0Act2_B {
 s32 demo12Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     struct demo12Cut0Task4Thread0Act2_D *temp_v0;
 
-    temp_v0 = ((struct demo12Cut0Task4Thread0Act2_B *)D_801DAB14)->unk8->unk24;
+    temp_v0 = ((struct demo12Cut0Task4Thread0Act2_B *)gDemoTask4Obj)->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -51.0f;
-        ((struct demo12Cut0Task4Thread0Act2_B *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct demo12Cut0Task4Thread0Act2_B *)D_801DAB14)->unk8->unk24->unk2C->unkC = 46.0f;
-        ((struct demo12Cut0Task4Thread0Act2_B *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1C12;
+        ((struct demo12Cut0Task4Thread0Act2_B *)gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((struct demo12Cut0Task4Thread0Act2_B *)gDemoTask4Obj)->unk8->unk24->unk2C->unkC = 46.0f;
+        ((struct demo12Cut0Task4Thread0Act2_B *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1C12;
         demoMotionSet(0, 0x0348007B, 0, 0, 10.0f);
         return 3;
     }
@@ -1501,7 +1501,7 @@ struct demo12Cut0Task4Thread0Act7_X {
 s32 demo12Cut0Task4Thread0Act7(s32 arg0, s32 arg1) {
     if (D_801E6B48 == 0) {
         if (demoActor29MotionDone() != 0) {
-            ((struct demo12Cut0Task4Thread0Act7_X *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0xC12;
+            ((struct demo12Cut0Task4Thread0Act7_X *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0xC12;
             demoMotionSet(0, 0x0348005E, 0, 0x100, 6.0f);
             return 8;
         }
@@ -1749,12 +1749,12 @@ s32 demo12Cut0Task4Thread1Act0(s32 arg0, s32 arg1) {
 s32 demo12Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     struct demo12Cut0Task4Thread1Act1_D *temp_v0;
 
-    temp_v0 = D_801DAB14->unk8->unk8->unk24;
+    temp_v0 = gDemoTask4Obj->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -62.0f;
-        D_801DAB14->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk8->unk24->unk2C->unkC = 61.0f;
-        D_801DAB14->unk8->unk8->unk24->unk2C->unk12 = 0xB0E;
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unkC = 61.0f;
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk12 = 0xB0E;
         demoMotionSet(1, 0x02A80059, 0, 0x100, 6.0f);
         return 2;
     }
@@ -1884,10 +1884,10 @@ s32 demo12Cut0Task4Thread1Act19(s32 arg0, s32 arg1) {
 
 s32 demo12Cut0Task4Thread1Act20Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x79D0E5) != 0) {
-        D_801DAB14->unk8->unk8->unk24->unk2C->unk4 = (-42.20000076293945f);
-        D_801DAB14->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk8->unk24->unk2C->unkC = (42.79999923706055f);
-        D_801DAB14->unk8->unk8->unk24->unk2C->unk12 = 0xC66;
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk4 = (-42.20000076293945f);
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unkC = (42.79999923706055f);
+        gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk12 = 0xC66;
         demoMotionSet(1, 0x02A80033, 0, 0x100, 6.0f);
         return 0x15;
     }
@@ -1953,12 +1953,12 @@ typedef struct demo12Cut0Task4Thread2Act1_Node {
 s32 demo12Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
     demo12Cut0Task4Thread2Act1_Node *temp_v0;
 
-    temp_v0 = ((demo12Cut0Task4Thread2Act1_Node *)D_801DAB14)->unk8->unk8->unk8->unk24;
+    temp_v0 = ((demo12Cut0Task4Thread2Act1_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -36.0f;
-        ((demo12Cut0Task4Thread2Act1_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = -23.0f;
-        ((demo12Cut0Task4Thread2Act1_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = 36.0f;
-        ((demo12Cut0Task4Thread2Act1_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1B8E;
+        ((demo12Cut0Task4Thread2Act1_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk8 = -23.0f;
+        ((demo12Cut0Task4Thread2Act1_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unkC = 36.0f;
+        ((demo12Cut0Task4Thread2Act1_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1B8E;
         demoMotionSet(2, 0x03480063, 0, 1, 1.0f);
         return 2;
     }

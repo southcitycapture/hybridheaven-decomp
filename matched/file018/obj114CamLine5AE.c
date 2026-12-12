@@ -29,7 +29,7 @@ typedef struct obj114CamLine5AE_StructQ {
     struct { u8 pad0[4]; f32 unk4; f32 unk8; s32 unkC; } *unk2C;
 } obj114CamLine5AE_StructQ;
 extern obj114CamLine5AE_StructG *D_801BBCD8;
-extern obj114BlendMotion16_StructGlobal D_80258F30;
+extern obj114BlendMotion16_StructGlobal gObj114Motion0E;
 extern const u8 D_8025C468[];
 extern f32 D_8025C5D8;
 extern void sndPlayPositional(f32, f32, s32, s32, f32, f32);
@@ -44,20 +44,20 @@ void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
     sp5C = arg0->unk5C;
     arg0->unk2C |= 0x80;
     v = D_801BBCD8->unk2C;
-    if (v->unk30 < D_8025C71C) {
-        a = -(v->unk30 - D_8025C71C);
+    if (v->unk30 < gObj114Node6X) {
+        a = -(v->unk30 - gObj114Node6X);
     } else {
-        a = v->unk30 - D_8025C71C;
+        a = v->unk30 - gObj114Node6X;
     }
-    if (v->unk38 < D_8025C724) {
-        b = -(v->unk38 - D_8025C724);
+    if (v->unk38 < gObj114Node6Z) {
+        b = -(v->unk38 - gObj114Node6Z);
     } else {
-        b = v->unk38 - D_8025C724;
+        b = v->unk38 - gObj114Node6Z;
     }
     if (b + a > 50.0f) {
-        camera_changeEX(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
     }
-    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp5C, D_80258F30, 0xA) == 0) {
+    if (obj114FightUpdate(arg0) == 0 && objMotionStep(arg1, sp5C, gObj114Motion0E, 0xA) == 0) {
         motionPlay(arg1, sp5C);
         t = arg0->unk90;
         arg0->unk90 = t - 1;

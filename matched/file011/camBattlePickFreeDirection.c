@@ -11,7 +11,7 @@ typedef struct camBattlePickFreeDirection_StructA {
     camBattlePickFreeDirection_StructB *unk2C;
 } camBattlePickFreeDirection_StructA;
 extern camBattlePickFreeDirection_StructA *D_801BBCD8;
-extern s32 D_801636F8;
+extern s32 gCamDebugEyePush;
 extern u8 D_8023E390;
 #define direction D_8023E390
 extern f32 mathSinTbl13(s16);
@@ -26,7 +26,7 @@ extern void dbgPrintf(s32, s32, s32, char *, ...);
 #define MARK(n) (direction == n ? "*" : " ")
 #define CLEAR(a,b,c) (a == NULL && b == NULL && c == NULL)
 #define DPRINT(args) ((void)(args))
-#define DEBUG_ANGLE(a) if (D_801636F8 != 0) { mk++; }
+#define DEBUG_ANGLE(a) if (gCamDebugEyePush != 0) { mk++; }
 
 void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
     f32 x0,y0,z0,x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,x5,y5,z5,x6,y6,z6,x7,y7,z7;
@@ -56,7 +56,7 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
     switch (direction) {
     case 4:
         if (p0 != NULL) {
-            if (D_801636F8 != 0) { DPRINT((arg0)); }
+            if (gCamDebugEyePush != 0) { DPRINT((arg0)); }
             if (p5 == NULL) {
                 *arg4 = a50;
             } else if (p2 == NULL) {
@@ -77,7 +77,7 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         } else {
             *arg4 = arg0;
         }
-        if (D_801636F8 != 0) { DPRINT((arg0)); }
+        if (gCamDebugEyePush != 0) { DPRINT((arg0)); }
         break;
     case 3:
         if (p2 != NULL) {
@@ -91,15 +91,15 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         if (p3 != NULL) {
             SELECT(p0,arg0) else SELECT(p2,a5C) else SELECT(p4,a54) else SELECT(p1,a44) else SELECT(p5,a50) else SELECT(p7,a48) else SELECT(p6,a4C) else { *arg4 = a58; }
         } else {
-            if (D_801636F8 != 0) { DPRINT((a58)); }
+            if (gCamDebugEyePush != 0) { DPRINT((a58)); }
             *arg4 = a58;
             if (p0 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             if (CLEAR(p0,p2,p5)) { *arg4 = arg0;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
@@ -110,24 +110,24 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         if (p4 != NULL) {
             SELECT(p0,arg0) else SELECT(p3,a58) else SELECT(p1,a44) else SELECT(p2,a5C) else SELECT(p7,a48) else SELECT(p6,a4C) else SELECT(p5,a50) else { *arg4 = a54; }
         } else {
-            if (D_801636F8 != 0) { DPRINT((a54)); }
+            if (gCamDebugEyePush != 0) { DPRINT((a54)); }
             *arg4 = a54;
             if (p0 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              } else if (p2 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             if (CLEAR(p0,p2,p5)) { *arg4 = arg0;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             else if (CLEAR(p2,p0,p3)) { *arg4 = a5C;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
@@ -146,15 +146,15 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         if (p6 != NULL) {
             SELECT(p0,arg0) else SELECT(p5,a50) else SELECT(p7,a48) else SELECT(p1,a44) else SELECT(p2,a5C) else SELECT(p4,a54) else SELECT(p3,a58) else { *arg4 = a4C; }
         } else {
-            if (D_801636F8 != 0) { DPRINT((a4C)); }
+            if (gCamDebugEyePush != 0) { DPRINT((a4C)); }
             *arg4 = a4C;
             if (p0 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             if (CLEAR(p0,p2,p5)) { *arg4 = arg0;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
@@ -165,24 +165,24 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         if (p7 != NULL) {
             SELECT(p0,arg0) else SELECT(p6,a4C) else SELECT(p1,a44) else SELECT(p5,a50) else SELECT(p4,a54) else SELECT(p3,a58) else SELECT(p2,a5C) else { *arg4 = a48; }
         } else {
-            if (D_801636F8 != 0) { DPRINT((a48)); }
+            if (gCamDebugEyePush != 0) { DPRINT((a48)); }
             *arg4 = a48;
             if (p0 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk += mk;
             }
              } else if (p5 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             if (CLEAR(p0,p2,p5)) { *arg4 = arg0;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             else if (CLEAR(p5,p0,p6)) { *arg4 = a50;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
@@ -193,15 +193,15 @@ void camBattlePickFreeDirection(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg
         if (p1 != NULL) {
             SELECT(p7,a48) else SELECT(p4,a54) else SELECT(p6,a4C) else SELECT(p3,a58) else SELECT(p5,a50) else SELECT(p2,a5C) else { *arg4 = a44; }
         } else {
-            if (D_801636F8 != 0) { DPRINT((a44)); }
+            if (gCamDebugEyePush != 0) { DPRINT((a44)); }
             *arg4 = a44;
             if (p6 == NULL) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }
             if (CLEAR(p6,p5,p7)) { *arg4 = a4C;
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mk++;
             }
              }

@@ -6,7 +6,7 @@ typedef struct resultFavoriteFinisher_Struct {
     u8 pad5;
 } resultFavoriteFinisher_Struct;
 
-extern resultFavoriteFinisher_Struct D_80183CE0[];
+extern resultFavoriteFinisher_Struct gTechSkillTables[];
 extern s32 gTechNames[];
 
 s32 resultFavoriteFinisher(void) {
@@ -17,7 +17,7 @@ s32 resultFavoriteFinisher(void) {
 
     best = 0;
     for (i = 0; i < 0x55; i++) {
-        value = D_80183CE0[i].value;
+        value = gTechSkillTables[i].value;
         if (value >= best) {
             selected = i;
             best = value;

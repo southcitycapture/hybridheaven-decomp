@@ -15,8 +15,8 @@ void gobjDestroy(void *arg0) {
     gobjDestroy_Struct *tmp;
 
     n = 0;
-    if (arg0 == D_8008D5D4) {
-        D_8008D5D4 = NULL;
+    if (arg0 == gGobjCurrent) {
+        gGobjCurrent = NULL;
     }
     gobjFree(arg0);
     tmp = ((gobjDestroy_Struct *)arg0)->unk8;

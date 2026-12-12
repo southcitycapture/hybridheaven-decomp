@@ -2,7 +2,7 @@
 extern u8 gProcDobjs[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_80385650[];
+extern u8 gBattleGrappleIdleMotionReq[];
 extern u8 gGameWork[];
 typedef struct battleGrabTry_Leaf {
     u8 pad0[0x12];
@@ -259,7 +259,7 @@ void battleGrappleStep(battleGrabTry_Obj *arg0, s32 arg1, s16 arg2) {
         gobjCollectDobjs(arg0);
         break;
     default:
-        sp58 = *(battleGrappleBreakRecover_Copy *) D_80385650;
+        sp58 = *(battleGrappleBreakRecover_Copy *) gBattleGrappleIdleMotionReq;
         if (ent->J == 1) {
             if (ent->I == 1) {
                 sp58.unk0 = 0x19000C9;

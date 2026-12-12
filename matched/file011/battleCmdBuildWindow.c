@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct battleCmdSlideCursorPanel_StructP { s16 x; s16 y; s16 w; s16 h; } battleCmdSlideCursorPanel_P;
 typedef struct battleCmdSlideCursorPanel_StructS { u8 pad[0x10]; s32 unk10; u8 pad2[0x1C]; battleCmdSlideCursorPanel_P *unk30; } battleCmdSlideCursorPanel_S;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern battleCmdSlideCursorPanel_S *D_8023448C(void *, s32 *, s32, s16, s32, s32, s32);
 struct battleCmdPlaceArrowPair_StructPart {
     s16 unk0;

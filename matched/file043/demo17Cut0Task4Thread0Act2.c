@@ -20,9 +20,9 @@ typedef struct demo17Cut0Task4Thread0Act6Wait_StructTop {
     u8 pad0[0x8];
     struct demo17Cut0Task4Thread0Act6Wait_StructMid *unk8;
 } demo17Cut0Task4Thread0Act6Wait_StructTop;
-extern struct demo17Cut0Task4Thread0Act6Wait_StructTop *D_801DAB14;
+extern struct demo17Cut0Task4Thread0Act6Wait_StructTop *gDemoTask4Obj;
 #define FUNC_801E42BC_NEXT(p, off) (*(u8 **)((u8 *)(p) + (off)))
-#define FUNC_801E42BC_CHAIN() FUNC_801E42BC_NEXT(FUNC_801E42BC_NEXT((u8 *)D_801DAB14, 0x8), 0x24)
+#define FUNC_801E42BC_CHAIN() FUNC_801E42BC_NEXT(FUNC_801E42BC_NEXT((u8 *)gDemoTask4Obj, 0x8), 0x24)
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 s32 demo17Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     u8 *temp_v0;

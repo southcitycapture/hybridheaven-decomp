@@ -3,10 +3,10 @@
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32 a0, s32 a1, s32 a2, s32 a3);
-extern u8 D_8017AE98[];
+extern u8 gModelSetupDlTexEdge[];
 extern u8 D_8038D840[];
-extern s32 D_8038D850;
-extern struct demo11Cut0Task2Thread0Act1_Obj **D_8038D854;
+extern s32 gDemoGroundObj;
+extern struct demo11Cut0Task2Thread0Act1_Obj **gDemoGroundDobjs;
 
 struct demo11Cut0Task2Thread0Act1_Obj {
     u8 pad0[0x2C];
@@ -28,16 +28,16 @@ struct demo11Cut0Task2Thread0Act1_Data {
 };
 
 s32 demo11Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
-    dobjCreate(D_8038D850, D_8038D840);
-    gobjCollectDobjs(D_8038D850);
-    objSetDobjKindModel(D_8038D850, 0, 0x443, 0);
-    (*D_8038D854)->unk2C->unk4 = 0.0f;
-    (*D_8038D854)->unk2C->unk8 = 0.0f;
-    (*D_8038D854)->unk2C->unkC = 0.0f;
-    (*D_8038D854)->unk2C->unk18 = 1.0f;
-    (*D_8038D854)->unk2C->unk1C = 1.0f;
-    (*D_8038D854)->unk2C->unk20 = 1.0f;
-    (*D_8038D854)->unk2C->unk12 = 0;
-    (*D_8038D854)->unk2C->unk30 = D_8017AE98;
+    dobjCreate(gDemoGroundObj, D_8038D840);
+    gobjCollectDobjs(gDemoGroundObj);
+    objSetDobjKindModel(gDemoGroundObj, 0, 0x443, 0);
+    (*gDemoGroundDobjs)->unk2C->unk4 = 0.0f;
+    (*gDemoGroundDobjs)->unk2C->unk8 = 0.0f;
+    (*gDemoGroundDobjs)->unk2C->unkC = 0.0f;
+    (*gDemoGroundDobjs)->unk2C->unk18 = 1.0f;
+    (*gDemoGroundDobjs)->unk2C->unk1C = 1.0f;
+    (*gDemoGroundDobjs)->unk2C->unk20 = 1.0f;
+    (*gDemoGroundDobjs)->unk2C->unk12 = 0;
+    (*gDemoGroundDobjs)->unk2C->unk30 = gModelSetupDlTexEdge;
     return 2;
 }

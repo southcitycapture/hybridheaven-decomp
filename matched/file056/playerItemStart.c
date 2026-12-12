@@ -14,7 +14,7 @@ extern void savePointStart();
 extern void playerItemReach();
 extern u8 D_80388954[];
 extern struct playerItemEnd_Globals gGameWork;
-extern struct playerItemWaitMotion_Struct2 D_80216B90;
+extern struct playerItemWaitMotion_Struct2 gPlayerIdleMotionReq;
 extern struct playerItemWaitMotion_Struct2 D_8038897C;
 extern struct playerItemWaitMotion_Struct2 D_80388994;
 extern struct playerItemWaitMotion_Struct2 *D_8038A904;
@@ -72,7 +72,7 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
                     if (v != 1) {
                         if (v == 2) {
                             *(u16 *)(G + 8) = *(u16 *)(G + 0x244);
-                            CALL_80011140(arg1, sp, VEC(&D_80216B90), 0xA);
+                            CALL_80011140(arg1, sp, VEC(&gPlayerIdleMotionReq), 0xA);
                             gobjSetMidProc((s32)arg0, savePointStart);
                             return;
                         }

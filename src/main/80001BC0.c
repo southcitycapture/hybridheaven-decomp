@@ -23,9 +23,9 @@ typedef struct mainInitGfxTasks_Struct {
 
 extern s32 mainIsHiRes();
 extern u8 func_800350D0[];
-extern u8 D_800351A0[], D_8004D4F0[], D_8005C288[], D_80063EB0[], D_800642B0[], D_800682B0[];
-extern u8 D_80400000[];
-extern u16 D_8038F800[][0x12C00];
+extern u8 gGspF3dexFifoText[], D_8004D4F0[], D_8005C288[], D_80063EB0[], D_800642B0[], D_800682B0[];
+extern u8 gFrameBuffersHiRes[];
+extern u16 gFrameBuffers[][0x12C00];
 extern s16 D_8005C3A0[];
 extern mainInitGfxTasks_Struct D_8005C3A8[];
 
@@ -41,13 +41,13 @@ void mainInitGfxTasks(void) {
         p->f4 = 0;
         p->f8 = 0x40;
         if (mainIsHiRes() != 0) {
-            p->fC = D_80400000 + (i << 20);
+            p->fC = gFrameBuffersHiRes + (i << 20);
         } else {
-            p->fC = D_8038F800[i];
+            p->fC = gFrameBuffers[i];
         }
         q->f10 = 1;
         q->f18 = func_800350D0;
-        q->f20 = D_800351A0;
+        q->f20 = gGspF3dexFifoText;
         q->f24 = 0x1000;
         q->f14 = 0;
         q->f1C = 0;
@@ -73,30 +73,30 @@ extern void mainSchedSendTask();
 extern void func_800349E0();
 extern u8 gMainSched[];
 extern s32 D_8005CD78;
-extern dmaSubmitFrame_Gfx D_800692B0[][0x2009];
+extern dmaSubmitFrame_Gfx gGfxFrameBufs[][0x2009];
 extern s16 D_8008934C;
-extern dmaSubmitFrame_Gfx *D_8008D5BC;
+extern dmaSubmitFrame_Gfx *gDisplayListHead;
 
 /* GGA: dmaSubmitFrame */
 void dmaSubmitFrame(void) {
     mainInitGfxTasks_Struct *a2;
     dmaSubmitFrame_Gfx *g;
-    g = D_8008D5BC;
-    D_8008D5BC = g + 1;
+    g = gDisplayListHead;
+    gDisplayListHead = g + 1;
     g->w0 = 0xE9000000;
     g->w1 = 0;
-    g = D_8008D5BC;
-    D_8008D5BC = g + 1;
+    g = gDisplayListHead;
+    gDisplayListHead = g + 1;
     g->w1 = 0;
     g->w0 = 0xDF000000;
     func_800349E0();
     a2 = &D_8005C3A8[mainSchedGetBufferIndex(gMainSched)];
-    a2->f40 = (s32)D_800692B0[D_8008934C];
-    a2->f44 = (D_8008D5BC - D_800692B0[D_8008934C]) * sizeof(dmaSubmitFrame_Gfx);
-    a2->f1C = D_800351A0 - func_800350D0;
+    a2->f40 = (s32)gGfxFrameBufs[D_8008934C];
+    a2->f44 = (gDisplayListHead - gGfxFrameBufs[D_8008934C]) * sizeof(dmaSubmitFrame_Gfx);
+    a2->f1C = gGspF3dexFifoText - func_800350D0;
     a2->f38 = D_800642B0;
     a2->f3C = (s32)D_800642B0 + 0x4000;
     a2->f8 = 0x40;
-    mainSchedSendTask(gMainSched, D_8005CD78, a2, &D_8008D5BC);
+    mainSchedSendTask(gMainSched, D_8005CD78, a2, &gDisplayListHead);
 }
 

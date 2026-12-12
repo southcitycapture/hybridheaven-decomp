@@ -1,9 +1,9 @@
 #include "context.h"
 
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern u8 D_8038D88C[];
 extern u8 D_8038D8AC[];
-extern u8 D_801D9040[];
+extern u8 gDemoLitAddPrimDl[];
 extern u8 D_801D9080[];
 extern u8 D_801D90B8[];
 
@@ -30,32 +30,32 @@ typedef struct demo00Cut3Task3Thread0Act1_Struct2 {
     demo00Cut3Task3Thread0Act1_Struct3 *unk30;
 } demo00Cut3Task3Thread0Act1_Struct2;
 
-#define OBJ ((demo00Cut3Task3Thread0Act1_Struct2 **)D_8038D8D0)
+#define OBJ ((demo00Cut3Task3Thread0Act1_Struct2 **)gDemoMeshDobjs)
 
 s32 demo00Cut3Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 5; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    dobjCreate(D_8038D8CC, D_8038D8AC);
-    dobjCreate(D_8038D8CC, D_8038D88C);
-    dobjCreate(D_8038D8CC, D_8038D88C);
+    dobjCreate(gDemoMeshObj, D_8038D8AC);
+    dobjCreate(gDemoMeshObj, D_8038D88C);
+    dobjCreate(gDemoMeshObj, D_8038D88C);
     for (i = 0; i != 12; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x264, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x266, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x267, 0);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x268, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x269, 0);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x84, 0);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x84, 2);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x264, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x266, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x267, 0);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x268, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x269, 0);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x84, 0);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x84, 2);
     for (i = 0; i != 12; i++) {
-        objSetDobjKindModel(D_8038D8CC, i + 8, 0x265, 0);
+        objSetDobjKindModel(gDemoMeshObj, i + 8, 0x265, 0);
     }
     OBJ[0]->unk30->unk4 = 0.0f;
     OBJ[0]->unk30->unk8 = 0.0f;
@@ -73,7 +73,7 @@ s32 demo00Cut3Task3Thread0Act1(s32 arg0, s32 arg1) {
     OBJ[3]->unk30->unk8 = 0.0f;
     OBJ[3]->unk30->unkC = 0.0f;
     OBJ[3]->unk30->unk12 = 0;
-    OBJ[3]->unk30->unk30 = (s32)D_801D9040 | 0x40000000;
+    OBJ[3]->unk30->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     OBJ[3]->unk30->unk24 = 0x100;
     OBJ[3]->unk30->unk48 = 0;
     OBJ[3]->unk30->unk49 = 0;

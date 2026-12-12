@@ -15,7 +15,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     u8 pad0[0xC];
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
-extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
+extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *gDemoMeshDobjs;
 s32 demoTimeElapsed(u64 time);
 
 
@@ -30,7 +30,7 @@ s32 demo00Cut1Task3Thread5Act1Wait(s32 arg0, s32 arg1) {
     struct demo00Cut1Task3Thread5Act1Wait_S2 *p;
 
     if (demoTimeElapsed(0x3F3A860) != 0) {
-        p = ((struct demo00Cut1Task3Thread5Act1Wait_S0 *)(void *)D_8038D8D0)->unk14->unk30;
+        p = ((struct demo00Cut1Task3Thread5Act1Wait_S0 *)(void *)gDemoMeshDobjs)->unk14->unk30;
         p->unk12 = (s16)(p->unk12 - (s16)(s32)step);
         if (demoTimeElapsed(0x46DBA60) != 0) {
             return 2;

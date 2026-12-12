@@ -6,9 +6,9 @@ struct gmtxAllocBuffers_Struct {
     s32 start2;
     s32 end2;
 };
-extern struct gmtxAllocBuffers_Struct D_800892B0[];
+extern struct gmtxAllocBuffers_Struct gMainWork[];
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
 struct vtxResetFlagColor_Struct {
     u8 pad0[6];
     u16 unk6;
@@ -68,7 +68,7 @@ typedef struct dobjDrawSpriteTiles_Global {
 } dobjDrawSpriteTiles_Global;
 extern dobjDrawSpriteTiles_Header *resSegToAddr(u16, s32);
 
-#define gVtxPtr (((dobjDrawSpriteTiles_Global *)D_800892B0)->vtx)
+#define gVtxPtr (((dobjDrawSpriteTiles_Global *)gMainWork)->vtx)
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -212,12 +212,12 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         hdr = resSegToAddr(arg0->unk30->unk0, arg0->unk30->unk28);
         flags = arg0->unk30->unk24;
     }
-    gDPSetTextureImage(D_8008D5BC++, 0, 2, 1, 0x04000000);
-    gDPTileSync(D_8008D5BC++);
-    gDPSetTile(D_8008D5BC++, 0, 0, 0, 256, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
-    gDPLoadSync(D_8008D5BC++);
-    gDPLoadTLUTCmd(D_8008D5BC++, G_TX_LOADTILE, 255);
-    gDPPipeSync(D_8008D5BC++);
+    gDPSetTextureImage(gDisplayListHead++, 0, 2, 1, 0x04000000);
+    gDPTileSync(gDisplayListHead++);
+    gDPSetTile(gDisplayListHead++, 0, 0, 0, 256, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadSync(gDisplayListHead++);
+    gDPLoadTLUTCmd(gDisplayListHead++, G_TX_LOADTILE, 255);
+    gDPPipeSync(gDisplayListHead++);
     z = 0;
     count = hdr->count;
     fmt = hdr->fmt;
@@ -262,13 +262,13 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         }
         switch (fmt) {
         case 0:
-            gDPLoadTextureBlock_4b(D_8008D5BC++, tile->img, G_IM_FMT_CI, width, height, tile->pal, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
+            gDPLoadTextureBlock_4b(gDisplayListHead++, tile->img, G_IM_FMT_CI, width, height, tile->pal, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
             break;
         case 1:
-            gDPLoadTextureBlock(D_8008D5BC++, tile->img, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
+            gDPLoadTextureBlock(gDisplayListHead++, tile->img, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, G_TX_CLAMP | G_TX_MIRROR, G_TX_CLAMP | G_TX_MIRROR, 7, 7, G_TX_NOLOD, G_TX_NOLOD);
             break;
         }
-        gfx = D_8008D5BC++;
+        gfx = gDisplayListHead++;
         gfx->w0 = 0x01004008;
         gfx->w1 = (u32)gVtxPtr;
         gVtxPtr->x = x1;
@@ -299,7 +299,7 @@ void dobjDrawSpriteTiles(dobjDrawSpriteTiles_Arg *arg0) {
         gVtxPtr->t = t2;
         vtxResetFlagColor((struct vtxResetFlagColor_Struct *)gVtxPtr);
         gVtxPtr++;
-        gfx = D_8008D5BC++; gfx->w0 = 0x06000206; gfx->w1 = 0x00060400;
+        gfx = gDisplayListHead++; gfx->w0 = 0x06000206; gfx->w1 = 0x00060400;
         tile++;
         z++;
     }

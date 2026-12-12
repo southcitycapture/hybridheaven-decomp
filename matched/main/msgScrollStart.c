@@ -2,7 +2,7 @@
 unsigned short resGetFile(int arg0);            /* identical to context.h:323 */
 int resSetFile(int arg0, unsigned short arg1);  /* identical to context.h:378 */
 extern void *D_80044124[];
-extern u16 D_800892B0[];
+extern u16 gMainWork[];
 extern u16 D_8008EBC0;
 extern u16 D_8008EBC2;
 extern u16 D_8008EBCC;
@@ -57,7 +57,7 @@ void msgScrollStart(s32 arg0, s32 arg1) {
     msgScrollStart_Struct8 sp2C = D_80044204;
     msgScrollStart_Struct5 sp24 = D_8004420C;
 
-    D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
+    D_8008EBFC = gMainWork[0x1E8 / 2] | gMainWork[0x1C8 / 2];
     if (msgIsTextAnimating() == 0) {
         for (i = 0, p = msgGetLine(D_8008EBC2 * 4); i < D_8008EC18[D_8008EBC2].unk4; i++, p++) {
             arg1 = 1;

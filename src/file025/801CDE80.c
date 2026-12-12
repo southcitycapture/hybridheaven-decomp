@@ -6,8 +6,8 @@ extern s32 modelCreate(s32, s32, s32, s32, void (*)());
 extern s32 demoBlinkAdd(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_801DAC50;
 extern s32 D_801DAC58;
-extern s32 D_801DAC70;
-extern s32 D_801DAC74;
+extern s32 gDemoActor29MotionSetReq;
+extern s32 gDemoActor29MotionBlendReq;
 extern s32 D_801DAC78;
 extern s32 D_801DAC7C;
 extern s32 D_801DAC84;
@@ -17,8 +17,8 @@ extern void demoActor29WaitModel();
 
 void demoActor29Init(s32 arg0, s32 arg1) {
     D_801DAC50 = arg0;
-    D_801DAC70 = 0;
-    D_801DAC74 = 0;
+    gDemoActor29MotionSetReq = 0;
+    gDemoActor29MotionBlendReq = 0;
     D_801DAC78 = 1;
     D_801DAC7C = 0;
     D_801DAC58 = 0;
@@ -138,17 +138,17 @@ void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A 
         gobjSetMidProc(arg0, (void (*)(void))D_801CDFAC);
         return;
     }
-    if (D_801DAC70 != 0) {
+    if (gDemoActor29MotionSetReq != 0) {
         gobjCollectDobjs(arg0);
-        humanoidSetBodyMotion(&gProcDobjs, *(demoActor29Main_W *)D_801DAC70);
+        humanoidSetBodyMotion(&gProcDobjs, *(demoActor29Main_W *)gDemoActor29MotionSetReq);
         o = arg0->unk5C;
         o->unk76 = 1;
-        D_801DAC70 = 0;
+        gDemoActor29MotionSetReq = 0;
     }
-    p = (demoActor29Main_V *)D_801DAC74;
+    p = (demoActor29Main_V *)gDemoActor29MotionBlendReq;
     if (p != 0) {
         if (motionBlendToAll(arg1, arg0->unk5C, *p, (u32)p->z) != 0) {
-            D_801DAC74 = 0;
+            gDemoActor29MotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->unk5C) != 0) {
@@ -202,16 +202,16 @@ void demoActor29Main(struct demoActor29Main_Obj *arg0, struct demoActor29Main_A 
 
 
 s32 demoActor29IsBlending(void) {
-    return D_801DAC74 != 0;
+    return gDemoActor29MotionBlendReq != 0;
 }
 
 
 
 s32 demoActor29MotionDone(void) {
-    if (D_801DAC74 != 0) {
+    if (gDemoActor29MotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DAC70 != 0) {
+    if (gDemoActor29MotionSetReq != 0) {
         return 0;
     }
     return D_801DAC78;
@@ -316,10 +316,10 @@ void demoActor29SetPartSwap(s32 arg0) {
     D_801DAC88 = arg0;
 }
 
-#define D_801D9160 D_801D9160__demoActor29SetXlu
-#define D_801D91B8 D_801D91B8__demoActor29SetXlu
-#define D_801D9268 D_801D9268__demoActor29SetXlu
-#define D_801D92C0 D_801D92C0__demoActor29SetXlu
+#define gDemoFadeFogNode15Dl gDemoFadeFogNode15Dl__demoActor29SetXlu
+#define gDemoFadeXluNode15Dl gDemoFadeXluNode15Dl__demoActor29SetXlu
+#define gDemoFadeFogNodeDl gDemoFadeFogNodeDl__demoActor29SetXlu
+#define gDemoFadeXluNodeDl gDemoFadeXluNodeDl__demoActor29SetXlu
 #define gobjCollectDobjs gobjCollectDobjs__demoActor29SetXlu
 extern s32 gobjCollectDobjs(void *);
 
@@ -345,10 +345,10 @@ struct demoActor29SetXlu_StructObj {
     u8 pad[0x2C];
     struct demoActor29SetXlu_StructModel *unk2C;
 };
-extern u8 D_801D9160[];
-extern u8 D_801D91B8[];
-extern u8 D_801D9268[];
-extern u8 D_801D92C0[];
+extern u8 gDemoFadeFogNode15Dl[];
+extern u8 gDemoFadeXluNode15Dl[];
+extern u8 gDemoFadeFogNodeDl[];
+extern u8 gDemoFadeXluNodeDl[];
 
 void demoActor29SetXlu(s32 arg0) {
     s32 i;
@@ -365,23 +365,23 @@ void demoActor29SetXlu(s32 arg0) {
         } else {
             if (((*slot)->unk2C->unk24 & 0xFF) == 0x15) {
                 if (arg0 != 0) {
-                    (*slot)->unk2C->unk30 = (s32)D_801D91B8 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNode15Dl | 0x40000000;
                 } else {
-                    (*slot)->unk2C->unk30 = (s32)D_801D9160 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNode15Dl | 0x40000000;
                 }
             } else if (arg0 != 0) {
-                (*slot)->unk2C->unk30 = (s32)D_801D92C0 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNodeDl | 0x40000000;
             } else {
-                (*slot)->unk2C->unk30 = (s32)D_801D9268 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNodeDl | 0x40000000;
             }
             (*slot)->unk2C->unk4B = 0xFF;
         }
     }
 }
-#undef D_801D9160
-#undef D_801D91B8
-#undef D_801D9268
-#undef D_801D92C0
+#undef gDemoFadeFogNode15Dl
+#undef gDemoFadeXluNode15Dl
+#undef gDemoFadeFogNodeDl
+#undef gDemoFadeXluNodeDl
 #undef gobjCollectDobjs
 
 

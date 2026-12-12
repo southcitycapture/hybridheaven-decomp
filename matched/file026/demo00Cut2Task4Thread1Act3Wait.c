@@ -26,10 +26,10 @@ struct demo00Cut2Task4Thread1Act3Wait_Node {
 
 s32 demo00Cut2Task4Thread1Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x01406F40) != 0) {
-        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = 73.3000031f;
-        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = (-11.1999998f);
-        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
+        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk4 = 73.3000031f;
+        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unkC = (-11.1999998f);
+        (*(struct demo00Cut2Task4Thread1Act3Wait_Node **)&gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
         return 4;
     }
     return 3;

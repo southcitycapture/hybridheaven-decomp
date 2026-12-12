@@ -20,7 +20,7 @@ typedef struct obj058Init_StructSub {
 } obj058Init_StructSub;
 typedef struct obj058Init_StructMid { u8 pad0[0x30]; obj058Init_StructSub *unk30; } obj058Init_StructMid;
 typedef struct obj058Init_Vec { s32 w[4]; } obj058Init_Vec;
-extern u8 D_8017B710[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern struct obj063Init_Vec gSdataModelDobjDesc;
 extern void obj058WaitPlayer();
 extern void obj058Idle();
@@ -43,7 +43,7 @@ l2:
             gobjCollectDobjs(arg0);
             objSetDobjKindModel(arg0, 0, 0x286, 4);
             arg1[0]->unk30->unk24 |= 0x500;
-            arg1[0]->unk30->unk30 = (s32)D_8017B710 | 0x40000000;
+            arg1[0]->unk30->unk30 = (s32)gRenderPrimTexDecalFogDl | 0x40000000;
             arg1[0]->unk30->unk20 = 1.0f;
             arg1[0]->unk30->unk18 = arg1[0]->unk30->unk1C = arg1[0]->unk30->unk20;
             arg1[0]->unk30->unk48 = 0;
@@ -56,7 +56,7 @@ l2:
             arg1[0]->unk30->unk4F = gGameWork[0xF35];
             objSetDobjKindModel(arg0, 1, 0x286, 3);
             arg1[1]->unk30->unk24 |= 0x500;
-            arg1[1]->unk30->unk30 = (s32)D_8017B710 | 0x40000000;
+            arg1[1]->unk30->unk30 = (s32)gRenderPrimTexDecalFogDl | 0x40000000;
             arg1[1]->unk30->unk20 = 1.0f;
             arg1[1]->unk30->unk18 = arg1[1]->unk30->unk1C = arg1[1]->unk30->unk20;
             arg1[1]->unk30->unk48 = 0;

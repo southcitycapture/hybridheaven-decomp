@@ -13,7 +13,7 @@ typedef struct pauseTechListBuild_StructEnt {
     u8 pad[5];
 } pauseTechListBuild_StructEnt;
 
-extern pauseTechListBuild_StructEnt D_80183CE0[];
+extern pauseTechListBuild_StructEnt gTechSkillTables[];
 extern pauseTechListBuild_StructTable D_80388CD8;
 extern pauseTechListBuild_StructTable D_80388CDC;
 extern u8 D_8038A960[];
@@ -28,7 +28,7 @@ u8 pauseTechListBuild(void *arg0) {
     count = 0;
     for (i = sp34.data[((pauseTechListBuild_StructObj *)arg0)->unk97];
          i < sp30.data[((pauseTechListBuild_StructObj *)arg0)->unk97]; i++) {
-        if (D_80183CE0[i].unk0 != 0) {
+        if (gTechSkillTables[i].unk0 != 0) {
             D_8038A960[count] = i;
             count++;
         }

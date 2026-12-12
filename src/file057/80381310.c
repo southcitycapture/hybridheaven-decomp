@@ -513,13 +513,13 @@ extern s32 battleGetStatValue();
 extern s8 battleAwardWinStatExp(void);
 extern u16 D_80089474[];
 extern u32 gProcDobjs[];
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC338;
 extern u8 D_801BC339;
 extern u8 D_801BC33A;
 extern u8 D_801BC3D8[];
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u8 D_803898E0[];
 extern u8 D_80389AD8[];
 extern u8 D_80389B14[];
@@ -1889,7 +1889,7 @@ void battlePartResultAddFigurePiece(void *arg0, s16 arg1, s16 arg2, u8 arg3, s8 
 #define D_80006214 D_80006214__battlePartResultInit
 #define gProcDobjs gProcDobjs__battlePartResultInit
 #define D_801BCC20 D_801BCC20__battlePartResultInit
-#define D_80240730 D_80240730__battlePartResultInit
+#define gBattleGrowthLog gBattleGrowthLog__battlePartResultInit
 #define battlePartLevelUpAddSprite battlePartLevelUpAddSprite__battlePartResultInit
 #define battleResultAddSprite battleResultAddSprite__battlePartResultInit
 #define battlePartResultAddFigurePiece battlePartResultAddFigurePiece__battlePartResultInit
@@ -1905,7 +1905,7 @@ typedef struct battlePartResultShowAttackUps_StructGlobal {
     u8 unk21;
     u8 unk22;
 } battlePartResultShowAttackUps_StructGlobal;
-extern battlePartResultShowAttackUps_StructGlobal D_80240730;
+extern battlePartResultShowAttackUps_StructGlobal gBattleGrowthLog;
 extern void battleResultAddSprite(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, u8 *a7);
 typedef struct battlePartResultShowAttackUps_Struct {
     u8 pad0[0x9C];
@@ -1949,7 +1949,7 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
     s8 sp77;
     s32 i;
 
-    if ((D_80240730.unk21 == 0) && (D_80240730.unk22 == 0)) {
+    if ((gBattleGrowthLog.unk21 == 0) && (gBattleGrowthLog.unk22 == 0)) {
         arg0->unkB0 = 0;
         gobjSetMidProc(arg0, battlePartResultWait);
         return;
@@ -1989,7 +1989,7 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
     arg0->unkA9 = 0;
     arg0->unk9C = 0;
     arg0->unkB0 = 0xA;
-    if (D_80240730.unk21 == 0) {
+    if (gBattleGrowthLog.unk21 == 0) {
         gobjSetMidProc(arg0, battlePartResultShowDefenseUps);
         return;
     }
@@ -1998,7 +1998,7 @@ void battlePartResultInit(struct battlePartResultInit_Struct *arg0, s32 arg1) {
 #undef D_80006214
 #undef gProcDobjs
 #undef D_801BCC20
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef battlePartLevelUpAddSprite
 #undef battleResultAddSprite
 #undef battlePartResultAddFigurePiece
@@ -2045,7 +2045,7 @@ u8 battlePartResultNextPart(struct battlePartResultNextPart_Struct *arg0, u8 *ar
 }
 #undef battlePartResultNextPart_Struct
 
-#define D_80240730 D_80240730__battlePartResultShowAttackUps
+#define gBattleGrowthLog gBattleGrowthLog__battlePartResultShowAttackUps
 #define gobjCreateChild gobjCreateChild__battlePartResultShowAttackUps
 #define gobjSetMidProc gobjSetMidProc__battlePartResultShowAttackUps
 #define battlePartResultNextPart battlePartResultNextPart__battlePartResultShowAttackUps
@@ -2069,17 +2069,17 @@ typedef struct battlePartResultShowAttackUps_StructGlobal {
 extern void *gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
 extern s8 battlePartResultNextPart(void *, void *);
-extern battlePartResultShowAttackUps_StructGlobal D_80240730;
+extern battlePartResultShowAttackUps_StructGlobal gBattleGrowthLog;
 extern u8 D_80389B28;
 extern void battlePartResultShowDefenseUps();
 extern void battlePartResultWait();
 
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef battlePartResultNextPart
 #undef battlePartResultWait
-#define D_80240730 D_80240730__battlePartResultShowAttackUps_a5d4853e
+#define gBattleGrowthLog gBattleGrowthLog__battlePartResultShowAttackUps_a5d4853e
 #define gobjCreateChild gobjCreateChild__battlePartResultShowAttackUps_a5d4853e
 #define gobjSetMidProc gobjSetMidProc__battlePartResultShowAttackUps_a5d4853e
 #define battlePartResultNextPart battlePartResultNextPart__battlePartResultShowAttackUps_a5d4853e
@@ -2105,7 +2105,7 @@ typedef struct battlePartResultShowAttackUps_StructGlobal {
 extern void *gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
 extern s8 battlePartResultNextPart(void *, void *);
-extern battlePartResultShowAttackUps_StructGlobal D_80240730;
+extern battlePartResultShowAttackUps_StructGlobal gBattleGrowthLog;
 extern void battlePartResultShowDefenseUps();
 extern void battlePartResultWait();
 
@@ -2116,14 +2116,14 @@ void battlePartResultShowAttackUps(battlePartResultShowAttackUps_Struct *arg0, v
   if (arg0->unkB0 < 0)
   {
     sp24 = gobjCreateChild(arg0, &D_80389B28);
-    sp24->unkA9 = battlePartResultNextPart(arg0, (((u8 *) (&D_80240730)) + arg0->unk9C) + 0x14);
+    sp24->unkA9 = battlePartResultNextPart(arg0, (((u8 *) (&gBattleGrowthLog)) + arg0->unk9C) + 0x14);
     sp24->unkB0 = 0;
     arg0->unkA9 = arg0->unkA9 + 1;
-    if (arg0->unkA9 >= D_80240730.unk21)
+    if (arg0->unkA9 >= gBattleGrowthLog.unk21)
     {
       arg0->unkA9 = 0;
       arg0->unk9C = 0;
-      if (D_80240730.unk22 != 0)
+      if (gBattleGrowthLog.unk22 != 0)
       {
         gobjSetMidProc(arg0, battlePartResultShowDefenseUps);
       }
@@ -2136,7 +2136,7 @@ void battlePartResultShowAttackUps(battlePartResultShowAttackUps_Struct *arg0, v
     arg0->unkB0 = 0x1F;
   }
 }
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef battlePartResultNextPart
@@ -2144,18 +2144,18 @@ void battlePartResultShowAttackUps(battlePartResultShowAttackUps_Struct *arg0, v
 #undef battlePartResultShowAttackUps_StructGlobal
 #undef battlePartResultShowDefenseUps
 #undef battlePartResultWait
-#define D_80240730 D_80240730__battlePartResultShowAttackUps
+#define gBattleGrowthLog gBattleGrowthLog__battlePartResultShowAttackUps
 #define gobjCreateChild gobjCreateChild__battlePartResultShowAttackUps
 #define gobjSetMidProc gobjSetMidProc__battlePartResultShowAttackUps
 #define battlePartResultNextPart battlePartResultNextPart__battlePartResultShowAttackUps
 #define battlePartResultWait battlePartResultWait__battlePartResultShowAttackUps
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef gobjCreateChild
 #undef gobjSetMidProc
 #undef battlePartResultNextPart
 #undef battlePartResultWait
 
-#define D_80240730 D_80240730__battlePartResultShowDefenseUps
+#define gBattleGrowthLog gBattleGrowthLog__battlePartResultShowDefenseUps
 #define D_80389B3C D_80389B3C__battlePartResultShowDefenseUps
 #define gobjCreateChild gobjCreateChild__battlePartResultShowDefenseUps
 #define battlePartResultNextPart battlePartResultNextPart__battlePartResultShowDefenseUps
@@ -2168,7 +2168,7 @@ typedef struct battlePartResultShowAttackUps_StructGlobal {
     u8 unk21;
     u8 unk22;
 } battlePartResultShowAttackUps_StructGlobal;
-extern battlePartResultShowAttackUps_StructGlobal D_80240730;
+extern battlePartResultShowAttackUps_StructGlobal gBattleGrowthLog;
 extern void *gobjCreateChild(void *, void *);
 struct battlePartResultNextPart_Struct {
     u8 pad0[0x9C];
@@ -2193,10 +2193,10 @@ void battlePartResultShowDefenseUps(battlePartResultShowAttackUps_Struct *arg0, 
     arg0->unkB0--;
     if (arg0->unkB0 < 0) {
         sp1C = gobjCreateChild(arg0, D_80389B3C);
-        sp1C->unkA9 = battlePartResultNextPart((struct battlePartResultNextPart_Struct *)arg0, arg0->unk9C + 0x1A + (u8 *)&D_80240730);
+        sp1C->unkA9 = battlePartResultNextPart((struct battlePartResultNextPart_Struct *)arg0, arg0->unk9C + 0x1A + (u8 *)&gBattleGrowthLog);
         sp1C->unkB0 = 0;
         arg0->unkA9++;
-        if (arg0->unkA9 < D_80240730.unk22) {
+        if (arg0->unkA9 < gBattleGrowthLog.unk22) {
             arg0->unkB0 = 0x1F;
             return;
         }
@@ -2204,7 +2204,7 @@ void battlePartResultShowDefenseUps(battlePartResultShowAttackUps_Struct *arg0, 
         gobjSetMidProc(arg0, (void *)battlePartResultWait);
     }
 }
-#undef D_80240730
+#undef gBattleGrowthLog
 #undef D_80389B3C
 #undef gobjCreateChild
 #undef battlePartResultNextPart
@@ -2611,7 +2611,7 @@ void battleLearnedTechResultInit(battleLearnedTechResultInit_Struct *arg0, s32 a
     u8 sp2F;
 
     arg0->unkA9 = 0;
-    if (D_80240730[0x20] != 0) {
+    if (gBattleGrowthLog[0x20] != 0) {
         battleResultAddSprite(arg0, 0, 0x48, 0xA0, 0xA0, 0xA0, 0x17, &sp2F);
         battleResultAddSprite(arg0, 0x2E, 0x48, 0xFF, 0xFF, 0xFF, 0x19, &sp2F);
         arg0->unkB0 = 0xA;
@@ -2664,7 +2664,7 @@ void battleLearnedTechResultShow(battleLearnedTechResultShow_Struct *arg0, s32 a
     u8 sp37;
 
     battleResultAddSprite(arg0, 0x28, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5A), 0xA0, 0xA0, 0xA0, 0x17, &sp37);
-    msgPrintf((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[D_80240730[arg0->unkA9]].ptr);
+    msgPrintf((arg0->unkA9 % 5) & 0xFF, 0x5C, (s16) (((arg0->unkA9 % 5) * 0x14) + 0x5D), D_8038CB14, 4, *gTechTable[gBattleGrowthLog[arg0->unkA9]].ptr);
     if ((arg0->unkA9 % 5) == 4) {
         arg0->unkB0 = 0x32;
     } else {
@@ -2692,11 +2692,11 @@ void battleLearnedTechResultWait(battleLearnedTechResultWait_Struct *arg0, s32 a
     s32 t;
 
     if (arg0->unkB0-- == 0 ||
-        (((*(u16 *)(D_800892B0 + 0x1C6) & 0x8000) || (*(u16 *)(D_800892B0 + 0x1C6) & 0x2000)) && (arg0->unkA9 % 4)) ||
-        (((*(u16 *)(D_800892B0 + 0x1C8) & 0x8000) || (*(u16 *)(D_800892B0 + 0x1C8) & 0x2000)) && !(arg0->unkA9 % 4))) {
+        (((*(u16 *)(gMainWork + 0x1C6) & 0x8000) || (*(u16 *)(gMainWork + 0x1C6) & 0x2000)) && (arg0->unkA9 % 4)) ||
+        (((*(u16 *)(gMainWork + 0x1C8) & 0x8000) || (*(u16 *)(gMainWork + 0x1C8) & 0x2000)) && !(arg0->unkA9 % 4))) {
         arg0->unkA9 += 1;
         t = arg0->unkA9;
-        if (t < D_80240730[0x20]) {
+        if (t < gBattleGrowthLog[0x20]) {
             i = 4;
             if ((t % 5) == 0) {
                 do {

@@ -116,7 +116,7 @@ s32 func_8024402C(u8 arg0) {
 #define D_8017DC93 D_8017DC93__func_80244174
 #define D_8017DC94 D_8017DC94__func_80244174
 #define D_8017DC95 D_8017DC95__func_80244174
-#define D_80388410 D_80388410__func_80244174
+#define gBattleStatExpTables gBattleStatExpTables__func_80244174
 #define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174
 extern s32 battleLevelCapByDifficulty(void);
 extern u8 D_8017DC44[];
@@ -125,7 +125,7 @@ extern u8 D_8017DC92[];
 extern u8 D_8017DC93[];
 extern u8 D_8017DC94[];
 extern u8 D_8017DC95[];
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 
 #undef D_8017DC44
 #undef D_8017DC4A
@@ -133,7 +133,7 @@ extern u8 D_80388410[];
 #undef D_8017DC93
 #undef D_8017DC94
 #undef D_8017DC95
-#undef D_80388410
+#undef gBattleStatExpTables
 #undef battleLevelCapByDifficulty
 #define D_8017DC44 D_8017DC44__func_80244174_8b1c8a88
 #define D_8017DC4A D_8017DC4A__func_80244174_8b1c8a88
@@ -141,7 +141,7 @@ extern u8 D_80388410[];
 #define D_8017DC93 D_8017DC93__func_80244174_8b1c8a88
 #define D_8017DC94 D_8017DC94__func_80244174_8b1c8a88
 #define D_8017DC95 D_8017DC95__func_80244174_8b1c8a88
-#define D_80388410 D_80388410__func_80244174_8b1c8a88
+#define gBattleStatExpTables gBattleStatExpTables__func_80244174_8b1c8a88
 #define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174_8b1c8a88
 extern s32 battleLevelCapByDifficulty(void);
 extern u8 D_8017DC44[];
@@ -150,7 +150,7 @@ extern u8 D_8017DC92[];
 extern u8 D_8017DC93[];
 extern u8 D_8017DC94[];
 extern u8 D_8017DC95[];
-extern u8 D_80388410[];
+extern u8 gBattleStatExpTables[];
 
 s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
     s32 var_sp34;
@@ -163,27 +163,27 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
     switch (arg0) {
     case 0:
         var_sp32 = D_8017DC44[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x6F6;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x6F6;
         break;
     case 1:
         var_sp32 = D_8017DC4A[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x882;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x882;
         break;
     case 2:
         var_sp32 = D_8017DC92[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0xC6;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0xC6;
         break;
     case 3:
         var_sp32 = D_8017DC93[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x252;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x252;
         break;
     case 4:
         var_sp32 = D_8017DC95[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x56A;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x56A;
         break;
     case 5:
         var_sp32 = D_8017DC94[arg1 * 158];
-        var_sp34 = (s32)&D_80388410[0] + (s32)var_sp32 * 2 + 0x3DE;
+        var_sp34 = (s32)&gBattleStatExpTables[0] + (s32)var_sp32 * 2 + 0x3DE;
         break;
     }
     count = 0;
@@ -212,7 +212,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #undef D_8017DC93
 #undef D_8017DC94
 #undef D_8017DC95
-#undef D_80388410
+#undef gBattleStatExpTables
 #undef battleLevelCapByDifficulty
 #define D_8017DC44 D_8017DC44__func_80244174
 #define D_8017DC4A D_8017DC4A__func_80244174
@@ -220,7 +220,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #define D_8017DC93 D_8017DC93__func_80244174
 #define D_8017DC94 D_8017DC94__func_80244174
 #define D_8017DC95 D_8017DC95__func_80244174
-#define D_80388410 D_80388410__func_80244174
+#define gBattleStatExpTables gBattleStatExpTables__func_80244174
 #define battleLevelCapByDifficulty battleLevelCapByDifficulty__func_80244174
 #undef D_8017DC44
 #undef D_8017DC4A
@@ -228,7 +228,7 @@ s32 func_80244174(u8 arg0, u8 arg1, s8 arg2) {
 #undef D_8017DC93
 #undef D_8017DC94
 #undef D_8017DC95
-#undef D_80388410
+#undef gBattleStatExpTables
 #undef battleLevelCapByDifficulty
 
 #define gPlayerParams gPlayerParams__func_80244410

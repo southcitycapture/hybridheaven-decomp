@@ -63,7 +63,7 @@ extern void savePointStart();
 extern void playerItemReach();
 extern u8 D_80388954[];
 extern struct playerItemEnd_Globals gGameWork;
-extern struct playerItemWaitMotion_Struct2 D_80216B90;
+extern struct playerItemWaitMotion_Struct2 gPlayerIdleMotionReq;
 extern struct playerItemWaitMotion_Struct2 D_8038897C;
 extern struct playerItemWaitMotion_Struct2 D_80388994;
 extern struct playerItemWaitMotion_Struct2 *D_8038A904;
@@ -120,7 +120,7 @@ void playerItemStart(playerItemStart_Struct *arg0, s32 arg1) {
                     if (v != 1) {
                         if (v == 2) {
                             *(u16 *)(G + 8) = *(u16 *)(G + 0x244);
-                            CALL_80011140(arg1, sp, VEC(&D_80216B90), 0xA);
+                            CALL_80011140(arg1, sp, VEC(&gPlayerIdleMotionReq), 0xA);
                             gobjSetMidProc((s32)arg0, savePointStart);
                             return;
                         }
@@ -1053,14 +1053,14 @@ void playerItemShowIcon(s32 arg0, s32 arg1) {
 #undef itemGetPopupInit_StructB
 #undef itemGetPopupInit_StructG
 
-#define D_80216B90 D_80216B90__playerItemWaitMotion
+#define gPlayerIdleMotionReq gPlayerIdleMotionReq__playerItemWaitMotion
 #define motionBlendToAll motionBlendToAll__playerItemWaitMotion
 #define playerItemEnd playerItemEnd__playerItemWaitMotion
 
 
 extern void msgPrintf(s32, s32, s32, void *);
 extern u16 motionBlendToAll(s32, s32, playerItemWaitMotion_Struct2, s32);
-extern playerItemWaitMotion_Struct2 D_80216B90;
+extern playerItemWaitMotion_Struct2 gPlayerIdleMotionReq;
 extern s32 D_8038A90C;
 extern void playerItemEnd();
 
@@ -1071,7 +1071,7 @@ void playerItemWaitMotion(s32 arg0, s32 arg1) {
     if (motionPlay(arg1, temp_a1) != 0) {
         msgPrintf(0xF, 0, 0, "");
         gobjDestroy(D_8038A90C);
-        motionBlendToAll(arg1, temp_a1, D_80216B90, 5);
+        motionBlendToAll(arg1, temp_a1, gPlayerIdleMotionReq, 5);
         gobjSetMidProc(arg0, playerItemEnd);
     }
 }
@@ -1079,7 +1079,7 @@ void playerItemWaitMotion(s32 arg0, s32 arg1) {
 /* Readonly diagnostic no code reads, formerly frozen rodata_80378340_803893C0. */
 const u8 D_803894D4[0x1C] =
     "\245\306\245\257\245\271\245\301\245\343\245\307\241\274\245\277\305\270\263\253\264\260\316\273\241\252";
-#undef D_80216B90
+#undef gPlayerIdleMotionReq
 #undef motionBlendToAll
 #undef playerItemEnd
 
@@ -1108,7 +1108,7 @@ void playerItemEnd(playerItemEnd_Arg *arg0, s32 arg1) {
 
     temp_a1 = arg0->unk5C;
     gGameWork.unkEF0 = (u16) (gGameWork.unkEF0 & 0xFFAF);
-    motionBlendToAll(arg1, (s32) temp_a1, D_80216B90, 5);
+    motionBlendToAll(arg1, (s32) temp_a1, gPlayerIdleMotionReq, 5);
     if (temp_a1->unk1C == 0x01680041) {
         gobjPauseOff();
         gobjSetPausable(D_801BBCCC);

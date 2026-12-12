@@ -125,7 +125,7 @@ typedef struct {
 
 #define BASE ((u8 *)&gGameWork)
 
-extern u8 D_8017B608[];
+extern u8 gRenderSilhouetteFogXluDl[];
 
 void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
     void *x;
@@ -175,7 +175,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             objSetDobjFromPlacement(arg0, 1);
             (*(obj012Init_Mid **)x)->unk30->unk8 = arg1[0]->unk30->unk8;
             (*(obj012Init_Mid **)x)->unk30->unk24 |= 0x100;
-            (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+            (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
             (*(obj012Init_Mid **)x)->unk30->unk4B = 0x40;
             (*(obj012Init_Mid **)x)->unk30->unk48 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk49 = 0xFF;

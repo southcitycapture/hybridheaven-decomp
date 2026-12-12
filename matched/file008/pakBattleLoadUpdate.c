@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern u8 *D_801812E8[];
 extern u8 D_801BEB84[];
 extern u8 D_801BEBAC[];
@@ -38,9 +38,9 @@ extern void joyResetRepeat(s32);
 extern void msgStartIfIdle(void *);
 extern s32 contPakInitRepair(u8);
 
-#define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
+#define PRESS (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201C8) & 0xB000)
 #define TOGGLE(n) \
-    if (*(u16 *)(D_800692B0 + (i << 5) + 0x201D0) & 0xC00) { \
+    if (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201D0) & 0xC00) { \
         *choices.p[i] += 1; *choices.p[i] &= 1; \
         pakBattleDrawCursor(i, *choices.p[i] + (n)); \
     }
@@ -213,7 +213,7 @@ s32 pakBattleLoadUpdate(void)
             *states.p[i] = 201;
             break;
         case 201:
-            if (*(u16 *)(D_800692B0 + (i << 5) + 0x201D0) & 0xC00) { }
+            if (*(u16 *)(gGfxFrameBufs + (i << 5) + 0x201D0) & 0xC00) { }
             if (i == 0) { pakCursorMoveLeft(0, 4, (s32)D_801812E8[0]); pakSlotHighlight(0, (u8)D_801BEC04); }
             else { pakCursorMoveRight(1, 4, (s32)D_801812E8[1]); pakSlotHighlight(1, D_801BEC00); }
             if (PRESS) { pakBattlePrintMsg(i, 17); pakBattleDrawCursor(i, 1); *choices.p[i] = 0; *states.p[i] = 202; }

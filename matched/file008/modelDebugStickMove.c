@@ -3,7 +3,7 @@
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
 extern s16 mathAtan2Tbl13(f32, f32, s16);
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern s16 D_801BBE22;
 
 typedef struct modelDebugStickMove_Struct {
@@ -34,7 +34,7 @@ void modelDebugStickMove(s32 arg0, u16 arg1) {
 
     v1 = *(modelDebugStickMove_Struct **)((u8 *)*(void **)arg0 + 0x2C);
     a2 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
-    p = (modelDebugStickMove_Struct2 *)((arg1 << 5) + 0x20000 + D_800692B0);
+    p = (modelDebugStickMove_Struct2 *)((arg1 << 5) + 0x20000 + gGfxFrameBufs);
     fa0 = -p->unk1CA / 20;
     fa1 = p->unk1CC / 20;
     if (((fa0 < 0.0f) ? -fa0 : fa0) >= 1.0 || ((fa1 < 0.0f) ? -fa1 : fa1) >= 1.0) {

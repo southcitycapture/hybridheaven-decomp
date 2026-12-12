@@ -14,9 +14,9 @@ s32 demo14MeshPart6PulseStep() {
 l1:
     v = (u32)(-128.0f * t + 255.0f);
 done:
-    ((DObj **)D_8038D8D0)[6]->sdata->r = v;
-    ((DObj **)D_8038D8D0)[6]->sdata->g = v;
-    ((DObj **)D_8038D8D0)[6]->sdata->b = v;
+    ((DObj **)gDemoMeshDobjs)[6]->sdata->r = v;
+    ((DObj **)gDemoMeshDobjs)[6]->sdata->g = v;
+    ((DObj **)gDemoMeshDobjs)[6]->sdata->b = v;
     D_801E82DC = D_801E82DC + 1;
     if ((u32)D_801E82DC >= 0x1F) {
         D_801E82DC = 0;

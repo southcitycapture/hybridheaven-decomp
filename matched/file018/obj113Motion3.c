@@ -7,7 +7,7 @@ typedef struct {
 } func_802455D8_Sub;
 #define ZPX(a, b) a##b
 #define ZP(a, b) ZPX(a, b)
-#define zD_216 D_80258DA4_unused
+#define zD_216 gObj113Motion05_unused
 #define zD_631 D_80258D8C
 struct obj113BlendMotion5_Leaf {
     u8 pad0[4];

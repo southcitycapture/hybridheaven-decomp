@@ -29,7 +29,7 @@ typedef struct obj164Init_Obj {
 } obj164Init_Obj;
 void obj164CheckFlagBD(void *arg0, void *arg1);
 void obj164Idle(s32 arg0, s32 arg1);
-extern u8 D_8017B608[];
+extern u8 gRenderSilhouetteFogXluDl[];
 extern s32 kindGetAddr(s32, s32);
 
 void obj164Init(obj164Init_Obj *arg0, obj164Init_Struct1 **arg1) {
@@ -46,7 +46,7 @@ void obj164Init(obj164Init_Obj *arg0, obj164Init_Struct1 **arg1) {
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x39E, 5);
         (*arg1)->unk30->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
         (*arg1)->unk30->unk48 = 0;
         (*arg1)->unk30->unk49 = 0xFE;
         (*arg1)->unk30->unk4A = 0xFF;

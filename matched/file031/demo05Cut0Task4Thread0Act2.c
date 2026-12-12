@@ -24,18 +24,18 @@ struct demo05Cut0Task4Thread0Act2_StructA {
     struct demo05Cut0Task4Thread0Act2_StructB *unk8;
 };
 
-extern struct demo05Cut0Task4Thread0Act2_StructA *D_801DAB14;
+extern struct demo05Cut0Task4Thread0Act2_StructA *gDemoTask4Obj;
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
 s32 demo05Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     struct demo05Cut0Task4Thread0Act2_StructC *temp_v0;
 
-    temp_v0 = D_801DAB14->unk8->unk24;
+    temp_v0 = gDemoTask4Obj->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 11.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = -30.0f;
-        D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1333;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk8 = 0.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unkC = -30.0f;
+        gDemoTask4Obj->unk8->unk24->unk2C->unk12 = 0x1333;
         demoMotionSet(0, 0x0348007A, 0, 0x100, 10.0f);
         return 3;
     }

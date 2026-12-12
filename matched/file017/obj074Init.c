@@ -67,11 +67,11 @@ extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern s32 kindGetAddr(s32, s32);
 extern void obj074Main();
 extern obj074Init_V gSdataModelDobjDesc;
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_80258DE8[];
 extern u8 D_80258E88[];
-extern u8 D_80258F30[];
+extern u8 gObj074InitGfx[];
 extern u8 D_80258F80[];
 
 void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
@@ -103,7 +103,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xE);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -111,7 +111,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk4->unk22 = 0;
     objSetDobjKindModel(arg0, 2, 0x302, 0x2A);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
-    arg1->unk8->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk8->unk30->unk4C = gGameWork[0xF32];
     arg1->unk8->unk30->unk4D = gGameWork[0xF33];
     arg1->unk8->unk30->unk4E = gGameWork[0xF34];
@@ -119,7 +119,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk8->unk22 = 0;
     objSetDobjKindModel(arg0, 3, 0x302, 0x16);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unkC->unk30->unk4C = gGameWork[0xF32];
     arg1->unkC->unk30->unk4D = gGameWork[0xF33];
     arg1->unkC->unk30->unk4E = gGameWork[0xF34];
@@ -142,7 +142,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk10->unk22 = 0;
     objSetDobjKindModel(arg0, 5, 0x302, 0x2D);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x100;
-    arg1->unk14->unk30->unk30 = (s32) D_80258F30 | 0x40000000;
+    arg1->unk14->unk30->unk30 = (s32) gObj074InitGfx | 0x40000000;
     arg1->unk14->unk30->unk48 = 0;
     arg1->unk14->unk30->unk49 = 0;
     arg1->unk14->unk30->unk4A = 0;

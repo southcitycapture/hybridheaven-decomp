@@ -13,7 +13,7 @@ extern s32 motionModelGetPartCount(s32);
 extern s32 motionModelSetPartDisplayList(void *, s32, s32);
 extern void fadeStart(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s16 D_80089354;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 D_80254B48[];
 extern const u8 D_80259E9C[];
 extern f32 D_8025A168;
@@ -34,7 +34,7 @@ void obj101Main(obj101Main_Struct *arg0, s32 arg1) {
         i = 0;
         if (motionModelGetPartCount(D_8025A2FC) > 0) {
             do {
-                motionModelSetPartDisplayList(D_8025A2FC, i & 0xFF, D_8017AF90);
+                motionModelSetPartDisplayList(D_8025A2FC, i & 0xFF, gRenderFogOpaDl);
                 i += 1;
             } while (i < motionModelGetPartCount(D_8025A2FC));
         }

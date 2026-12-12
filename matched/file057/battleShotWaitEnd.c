@@ -7,8 +7,8 @@ typedef struct battleShotWaitEnd_Struct {
 } battleShotWaitEnd_Struct;
 
 extern s32 D_801BBCCC;
-extern s32 D_8038CC10;
-extern void *D_8038CC14;
+extern s32 gBattleFxObj;
+extern void *gBattleShotHitFxObj;
 extern void humanoidSetHandModels();
 extern void gobjSetMidProc();
 extern void battleFighterEndAction();
@@ -29,10 +29,10 @@ void battleShotWaitEnd(s32 arg0, s32 arg1) {
         a3 = D_801BC3D8;
     }
     v0[0x392] = 0;
-    if (D_8038CC10 != NULL) {
+    if (gBattleFxObj != NULL) {
         return;
     }
-    p = (battleShotWaitEnd_Struct *)D_8038CC14;
+    p = (battleShotWaitEnd_Struct *)gBattleShotHitFxObj;
     if (p != NULL) {
         if (p->unk4C >= p->unk4E) {
             p->unk4C |= 0x8000;
@@ -52,7 +52,7 @@ void battleShotWaitEnd(s32 arg0, s32 arg1) {
         a3[0x30] &= 0xFE;
         a3[0x31] &= 0x7F;
     }
-    p = (battleShotWaitEnd_Struct *)D_8038CC14;
+    p = (battleShotWaitEnd_Struct *)gBattleShotHitFxObj;
     if (p != NULL) {
         p->unk4C |= 0x8000;
     }

@@ -23,8 +23,8 @@ void paramInitKiosk(void) {
         gCustomCombosP1[i] = b.e[i];
     }
     for (i = 0; i < 0x56; i++) {
-        D_80183CE0[0][i] = c.e[i];
-        D_801840E8[i] = 0;
+        gTechSkillTables[0][i] = c.e[i];
+        gTechSkillGrowth[i] = 0;
     }
     gBattleModeRecord = d;
 }

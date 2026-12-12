@@ -40,7 +40,7 @@ void objSetDobjKindModel(void *, s32, s32, s32);
 void dobjSetSegFromKind(void *, s32, s32, s32, s32);
 extern void obj139SegIdle();
 
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 
 void obj139HoldThenRestore(struct obj139HoldThenRestore_StructArg0 *arg0, struct obj139HoldThenRestore_StructArg1 *arg1) {
     f32 temp_fv0;
@@ -51,7 +51,7 @@ void obj139HoldThenRestore(struct obj139HoldThenRestore_StructArg0 *arg0, struct
     if (temp_v0 == 0) {
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 0;
-        arg1->unk0->unk30->unk30 = D_8017AF38;
+        arg1->unk0->unk30->unk30 = gModelSetupDlLitFog;
         arg1->unk0->unk30->unk24 = 0x400;
         arg1->unk0->unk30->unk4C = ((u8 *) &gGameWork)[0xF32];
         arg1->unk0->unk30->unk4D = ((u8 *) &gGameWork)[0xF33];

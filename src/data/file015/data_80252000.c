@@ -6,11 +6,11 @@ typedef unsigned char u8;
 extern u8 D_80000000[];
 extern u8 D_8004FBD0[];
 extern u8 D_8005D050[];
-extern u8 D_800692B0[];
 extern u8 D_800792F0[];
 extern u8 D_8008EF82[];
-extern u8 D_80164EF0[];
 extern void func_802408F0();
+extern u8 gGfxFrameBufs[];
+extern u8 gModelDobjArgs[];
 extern void humanoidAft();
 extern void humanoidPre();
 extern void obj049Actor30Init();
@@ -197,7 +197,7 @@ u32 D_802523D8[0x5] = {
     (u32)humanoidAft,
 };
 
-u32 D_802523EC[0x5] = {
+u32 gObj063ScrollPartDesc[0x5] = {
     0x00000000, (u32)D_80000000, (u32)objCommonPre, (u32)obj063ScrollPartSetup,
     (u32)objCommonAft,
 };
@@ -206,7 +206,7 @@ u32 D_80252400[0x3] = {
     0x01B80013, 0x00000000, 0x41200000,
 };
 
-u32 D_8025240C[0x3] = {
+u32 gObj063Actor30Motion[0x3] = {
     0x04100002, 0x00000000, 0x40A00000,
 };
 
@@ -227,7 +227,7 @@ u32 D_80252448[0x3] = {
     0x01B80013, 0x00000000, 0x40E00000,
 };
 
-u32 D_80252454[0x2F] = {
+u32 gObj063MsgYoureTheOriginal[0x2F] = {
     0x00091E03, 0x00000000, 0xF000FC00, 0x00000000,
     0xA3D9A3EF, 0xA3F5A1AD, 0xA3F2A3E5, 0xA1A1A3F4,
     0xA3E8A3E5, 0xA1A1A3EF, 0xA3F2A3E9, 0xA3E7A3E9,
@@ -926,7 +926,7 @@ u32 D_802540D0[0x3D] = {
 };
 
 u32 D_802541C4[0xC] = {
-    0x00003039, 0x80000900, 0x10000006, (u32)D_80164EF0,
+    0x00003039, 0x80000900, 0x10000006, (u32)gModelDobjArgs,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     (u32)D_80000000, (u32)objCommonPre, (u32)obj067Init, (u32)objCommonAft,
 };
@@ -1010,7 +1010,7 @@ u32 D_8025438C[0x39] = {
     0xFFFFFFFF,
 };
 
-u32 D_80254470[0x19] = {
+u32 gObj067ChildAMsgBrilliant[0x19] = {
     0x00091E03, 0x00000000, 0xA3D7A3E8, 0xA3E1A3F4,
     0xA1A1A3E4, 0xA3EFA1A1, 0xA3F9A3EF, 0xA3F5A1A1,
     0xA3F4A3E8, 0xA3E9A3EE, 0xA3EBA1A9, 0xF300A3C2,
@@ -1139,7 +1139,7 @@ u32 D_80254A54[0x5] = {
     (u32)humanoidAft,
 };
 
-u32 D_80254A68[0xF] = {
+u32 gObj101Desc[0xF] = {
     0x00000000, (u32)D_80000000, (u32)humanoidPre, (u32)obj101Init,
     (u32)humanoidAft, 0x00000000, (u32)D_80000000, (u32)objCommonPre,
     (u32)obj064ChildAInit, (u32)objCommonAft, 0x00000000, (u32)D_80000000,
@@ -1678,7 +1678,7 @@ u32 gRoom23Placements[0x120] = {
     0x00AB0057, 0x00030000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0xFFFF0008,
     0x002A0000, 0x0003F18C, 0xEDA41A5E, 0x10000000,
-    0x02000000, (u32)D_800692B0 + 0x6D51, 0x00020000, 0xFFFF0000,
+    0x02000000, (u32)gGfxFrameBufs + 0x6D51, 0x00020000, 0xFFFF0000,
     0x003600CF, 0x0001ECDC, 0xEF3413BA, 0x0C000000,
     0x00210000, 0x00000000, 0x00000000, 0xFFFF0002,
     0x003600CF, 0x0001ECDC, 0xEF341518, 0x0C000000,

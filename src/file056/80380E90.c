@@ -116,7 +116,7 @@ void fxPoolType0Init(s32 arg0, s32 arg1) {
 }
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__fxPoolType3Init
-#define D_8017B5A8 D_8017B5A8__fxPoolType3Init
+#define gRenderSilhouetteXluDl gRenderSilhouetteXluDl__fxPoolType3Init
 #define D_80389AC8 D_80389AC8__fxPoolType3Init
 #define D_80389ACC D_80389ACC__fxPoolType3Init
 #define dobjCreate dobjCreate__fxPoolType3Init
@@ -169,18 +169,18 @@ struct fxPoolType3Init_StructCopy {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 extern f32 D_80389AC8;
 extern f32 D_80389ACC;
 
 #undef gSdataModelDobjDesc
-#undef D_8017B5A8
+#undef gRenderSilhouetteXluDl
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef objSetDobjKindModel
 #undef fxPoolType6Init_Struct16
 #define gSdataModelDobjDesc gSdataModelDobjDesc__fxPoolType3Init_fbdd6f74
-#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_fbdd6f74
+#define gRenderSilhouetteXluDl gRenderSilhouetteXluDl__fxPoolType3Init_fbdd6f74
 #define dobjCreate dobjCreate__fxPoolType3Init_fbdd6f74
 #define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_fbdd6f74
 #define objSetDobjKindModel objSetDobjKindModel__fxPoolType3Init_fbdd6f74
@@ -235,9 +235,9 @@ struct fxPoolType3Init_StructCopy {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 #undef gSdataModelDobjDesc
-#undef D_8017B5A8
+#undef gRenderSilhouetteXluDl
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef objSetDobjKindModel
@@ -247,7 +247,7 @@ extern u8 D_8017B5A8[];
 #undef fxPoolType3Init_StructOuter
 #undef fxPoolType6Init_Struct16
 #define gSdataModelDobjDesc gSdataModelDobjDesc__fxPoolType3Init_946200c1
-#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_946200c1
+#define gRenderSilhouetteXluDl gRenderSilhouetteXluDl__fxPoolType3Init_946200c1
 #define dobjCreate dobjCreate__fxPoolType3Init_946200c1
 #define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_946200c1
 #define objSetDobjKindModel objSetDobjKindModel__fxPoolType3Init_946200c1
@@ -302,7 +302,7 @@ struct fxPoolType3Init_StructCopy {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3Init_StructOuter **arg1) {
     struct fxPoolType6Init_Struct16 sp20;
 
@@ -312,7 +312,7 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -328,7 +328,7 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
     (*arg1)->unk30->unk4B = 0xAC;
 }
 #undef gSdataModelDobjDesc
-#undef D_8017B5A8
+#undef gRenderSilhouetteXluDl
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef objSetDobjKindModel
@@ -338,7 +338,7 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
 #undef fxPoolType3Init_StructOuter
 #undef fxPoolType6Init_Struct16
 #define gSdataModelDobjDesc gSdataModelDobjDesc__fxPoolType3Init_fbdd6f74
-#define D_8017B5A8 D_8017B5A8__fxPoolType3Init_fbdd6f74
+#define gRenderSilhouetteXluDl gRenderSilhouetteXluDl__fxPoolType3Init_fbdd6f74
 #define dobjCreate dobjCreate__fxPoolType3Init_fbdd6f74
 #define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init_fbdd6f74
 #define objSetDobjKindModel objSetDobjKindModel__fxPoolType3Init_fbdd6f74
@@ -348,7 +348,7 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
 #define fxPoolType3Init_StructOuter fxPoolType3Init_StructOuter__fxPoolType3Init_fbdd6f74
 #define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init_fbdd6f74
 #undef gSdataModelDobjDesc
-#undef D_8017B5A8
+#undef gRenderSilhouetteXluDl
 #undef dobjCreate
 #undef gobjCollectDobjs
 #undef objSetDobjKindModel
@@ -358,13 +358,13 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
 #undef fxPoolType3Init_StructOuter
 #undef fxPoolType6Init_Struct16
 #define gSdataModelDobjDesc gSdataModelDobjDesc__fxPoolType3Init
-#define D_8017B5A8 D_8017B5A8__fxPoolType3Init
+#define gRenderSilhouetteXluDl gRenderSilhouetteXluDl__fxPoolType3Init
 #define dobjCreate dobjCreate__fxPoolType3Init
 #define gobjCollectDobjs gobjCollectDobjs__fxPoolType3Init
 #define objSetDobjKindModel objSetDobjKindModel__fxPoolType3Init
 #define fxPoolType6Init_Struct16 fxPoolType6Init_Struct16__fxPoolType3Init
 #undef gSdataModelDobjDesc
-#undef D_8017B5A8
+#undef gRenderSilhouetteXluDl
 #undef D_80389AC8
 #undef D_80389ACC
 #undef dobjCreate
@@ -498,7 +498,7 @@ struct fxPoolType6Init_StructA {
     u8 unkA8;
 };
 extern struct fxPoolType6Init_Struct16 gSdataModelDobjDesc;
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
 extern void *dobjCreate(s32, void *);
@@ -518,7 +518,7 @@ void fxPoolType6Init(struct fxPoolType6Init_StructA *arg0, struct fxPoolType6Ini
     objSetDobjKindModel(arg0, 0, 3, 2);
     objTexAnimStartRoot(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
-    (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -1846,7 +1846,7 @@ void fxPoolType9Step(struct fxPoolType9Step_StructA *arg0, struct fxPoolType9Ste
         (*arg1)->unk30->unk20 = (*arg1)->unk30->unk20 - 0.004;
         if (arg0->unk3C++ >= 4) {
             arg0->unkA8 = 2;
-            (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
+            (*arg1)->unk30->unk30 = (u32)gParticleSetupDl | 0x40000000;
         }
         break;
     case 2:

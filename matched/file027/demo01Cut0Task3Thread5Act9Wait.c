@@ -11,7 +11,7 @@ typedef struct demo01Cut0Task3Thread0Act10_Struct2 {
 typedef struct demo01Cut0Task3Thread0Act10_Struct1 {
     demo01Cut0Task3Thread0Act10_Struct2 *unk0;
 } demo01Cut0Task3Thread0Act10_Struct1;
-extern struct demo01Cut0Task3Thread0Act10_Struct1 *D_8038D8D0;
+extern struct demo01Cut0Task3Thread0Act10_Struct1 *gDemoMeshDobjs;
 extern f64 func_80034C24();
 extern u64 demoTimeGetMicros();
 extern s32 demoTimeElapsed(u64);
@@ -35,7 +35,7 @@ s32 demo01Cut0Task3Thread5Act9Wait(s32 arg0, s32 arg1) {
     }
     if (demoTimeElapsed(0xC65D40) != 0) {
         temp_ret = demoTimeGetMicros();
-        ((struct demo01Cut0Task3Thread5Act9Wait_Top *)D_8038D8D0)->unk14->unk30->unk12 =
+        ((struct demo01Cut0Task3Thread5Act9Wait_Top *)gDemoMeshDobjs)->unk14->unk30->unk12 =
             (s16)(s32)(((f32)(((f64)func_80034C24(temp_ret) / 1000000.0) - 13.0) / 9.0f) * 180.0f * 2048.0f / 90.0f);
     }
     return 9;

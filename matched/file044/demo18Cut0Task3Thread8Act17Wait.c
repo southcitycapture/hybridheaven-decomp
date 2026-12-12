@@ -22,7 +22,7 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad14[0x8];
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 extern void demoFrameTimerStart(s32, s32);                       /* extern */
 typedef struct demo18Cut0Task3Thread8Act17Wait_Leaf {
     u8 pad0[0x4];
@@ -49,14 +49,14 @@ typedef struct demo18Cut0Task3Thread8Act17Wait_Obj {
 } demo18Cut0Task3Thread8Act17Wait_Obj;
 s32 demo18Cut0Task3Thread8Act17Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x118C2F) != 0) {
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk4 = 42.7999992f;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk8 = 11.6999998f;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unkC = 1.70000005f;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk12 = 0x878;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk18 = 1.0f;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk1C = 1.0f;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk30->unk4B = 0xFF;
-        ((demo18Cut0Task3Thread8Act17Wait_Obj *) D_8038D8D0)->unk20->unk22 = 1;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk4 = 42.7999992f;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk8 = 11.6999998f;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unkC = 1.70000005f;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk12 = 0x878;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk18 = 1.0f;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk1C = 1.0f;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk30->unk4B = 0xFF;
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *) gDemoMeshDobjs)->unk20->unk22 = 1;
         demoFrameTimerStart(3, 8);
         return 0x12;
     }

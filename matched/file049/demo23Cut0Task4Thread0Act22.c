@@ -3,7 +3,7 @@ extern f32 D_801E7768;
 extern f32 D_801E771C;
 extern f32 D_801E7720;
 
-#define CHAIN (*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 0x24) + 0x2C))
+#define CHAIN (*(u8 **)(*(u8 **)(*(u8 **)(gDemoTask4Obj + 8) + 0x24) + 0x2C))
 
 s32 demo23Cut0Task4Thread0Act22(s32 arg0, s32 arg1) {
     s32 v;

@@ -6,7 +6,7 @@ extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 extern f32 D_8020884C;
 extern f32 D_80208850;
 
-#define B() ((u8 *)D_801DAB14)
+#define B() ((u8 *)gDemoTask4Obj)
 #define P(b) (*(u8 **)((b) + 8))
 #define Q() (*(u8 **)(P(P(B())) + 0x24))
 #define OBJ() (*(u8 **)(Q() + 0x2C))

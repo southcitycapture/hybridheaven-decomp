@@ -7,8 +7,8 @@ struct sdataAlloc_Struct {
     u8 padC0[0x4];
     u8 *unkC4;
 };
-extern struct sdataAlloc_Struct D_800892B0;
-#define G8 ((u8 *)&D_800892B0)
+extern struct sdataAlloc_Struct gMainWork;
+#define G8 ((u8 *)&gMainWork)
 
 extern void func_800279F0(void *, s32);
 extern s32 D_80043394;
@@ -60,12 +60,12 @@ void initobj(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     size = count * sizeof(u8);
     *(void **)(G8 + 0xC0) = heapMalloc(size);
     func_800279F0(*(void **)(G8 + 0xC0), size);
-    D_800892B0.unkB6 = arg4;
+    gMainWork.unkB6 = arg4;
     count = arg4;
-    D_800892B0.unkBC = (s32)heapMalloc(count * 0x50);
-    size = count * sizeof(*D_800892B0.unkC4);
-    D_800892B0.unkC4 = heapMalloc(size);
-    func_800279F0(D_800892B0.unkC4, size);
+    gMainWork.unkBC = (s32)heapMalloc(count * 0x50);
+    size = count * sizeof(*gMainWork.unkC4);
+    gMainWork.unkC4 = heapMalloc(size);
+    func_800279F0(gMainWork.unkC4, size);
     count = arg2 << 6;
     D_800792F0 = heapMalloc(count);
     D_80089338 = heapMalloc(count);

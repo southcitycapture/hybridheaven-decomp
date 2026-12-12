@@ -11,7 +11,7 @@ typedef struct fileFillTextures_Node {
 } fileFillTextures_Node;
 
 extern fileFillTextures_Node *gFileTextureLists[];
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 
 /* stripped debug print: the flag test stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
@@ -24,7 +24,7 @@ s32 fileFillTextures(u16 arg0, s32 arg1) {
 
     i = 0;
     p = gFileTextureLists[arg0];
-    if (D_80037744[0] != 0) {
+    if (gDebugPrintOn[0] != 0) {
         DPRINT((arg0, arg1));
     }
     while (arg0 >= gFileSegmentRanges[i]) {

@@ -1,14 +1,14 @@
 #include "context.h"
 
-extern s32 D_801E8570;
+extern s32 gDemo19Cut1Task4Thread3Step;
 extern s32 demo02Actor2FCopy2IsBlending();
 extern s32 demo02Actor2FCopy2IsMotionEnded();
 
 s32 demo19Cut1Task4Thread3Act13(s32 arg0, s32 arg1) {
-    if (D_801E8570 == 0) {
+    if (gDemo19Cut1Task4Thread3Step == 0) {
         goto case0;
     }
-    if (D_801E8570 == 1) {
+    if (gDemo19Cut1Task4Thread3Step == 1) {
         goto case1;
     }
     return 0xD;
@@ -16,7 +16,7 @@ s32 demo19Cut1Task4Thread3Act13(s32 arg0, s32 arg1) {
 case0:
     if (demo02Actor2FCopy2IsMotionEnded() != 0) {
         demoMotionBlend(3, 0x0320001A, 0, 0, 30.0f);
-        D_801E8570 = 1;
+        gDemo19Cut1Task4Thread3Step = 1;
     }
     goto done;
 

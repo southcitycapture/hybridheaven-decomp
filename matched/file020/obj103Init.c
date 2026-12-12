@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 D_80246C70;
+extern s32 gObj103MotionModel;
 void obj103PlaceActor(void *arg0, s32 arg1);
 extern void obj103Idle(s32 arg0, s32 arg1);
 void obj103Idle(s32 arg0, s32 arg1);
@@ -15,7 +15,7 @@ void obj103Init(void *arg0, s32 arg1) {
             gobjSetMidProc(arg0, obj103Idle);
             return;
         }
-        D_80246C70 = motionModelCreate(0x4057);
+        gObj103MotionModel = motionModelCreate(0x4057);
         D_801BC3D8[0x3BA] = 1;
         gobjSetMidProc(arg0, obj103PlaceActor);
     }

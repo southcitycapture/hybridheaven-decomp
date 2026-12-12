@@ -26,7 +26,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
         *(s32 *)B = 0;
     }
     if (battleCmdSelfFlag38Bit31(arg0) != 0) {
-        battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+        battleCmdCButtonTechListSetup(arg0, gBattleTechList);
         gobjSetMidProc(arg0, (void *)battleCmdCButtonTechList);
         return;
     }

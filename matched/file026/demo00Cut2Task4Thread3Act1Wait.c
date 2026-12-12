@@ -2,8 +2,8 @@
 extern f32 D_801FC8E0;
 extern f32 D_801FC8E4;
 #define H(p, o) (*(u8 **)((p) + (o)))
-#define N24 H(H(H(H(*(u8 **)&D_801DAB14, 8), 8), 8), 8), 0x24)
-#define NODE H(H(H(H(H(*(u8 **)&D_801DAB14, 8), 8), 8), 8), 0x24)
+#define N24 H(H(H(H(*(u8 **)&gDemoTask4Obj, 8), 8), 8), 8), 0x24)
+#define NODE H(H(H(H(H(*(u8 **)&gDemoTask4Obj, 8), 8), 8), 8), 0x24)
 #define F(o) (*(f32 *)(H(NODE, 0x2C) + (o)))
 
 s32 demo00Cut2Task4Thread3Act1Wait(s32 arg0, s32 arg1) {

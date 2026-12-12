@@ -23,7 +23,7 @@ struct demo22Cut0Task4Thread1Act1_Struct0 {
     u8 pad0[8];
     struct demo22Cut0Task4Thread1Act1_Struct1 *unk8;
 };
-extern struct demo22Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
+extern struct demo22Cut0Task4Thread1Act1_Struct0 *gDemoTask4Obj;
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);
@@ -46,8 +46,8 @@ s32 demo22Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
     d = func_80034C24(r);
     k = D_801EA0D4;
     temp = (f32)(d / 1000000.0) / k;
-    D_801DAB14->unk8->unk8->unk24->unk2C->unk4 = temp * -7.0f + (-3.79999995f);
-    D_801DAB14->unk8->unk8->unk24->unk2C->unkC = temp * -6.0f + 81.4000015f;
+    gDemoTask4Obj->unk8->unk8->unk24->unk2C->unk4 = temp * -7.0f + (-3.79999995f);
+    gDemoTask4Obj->unk8->unk8->unk24->unk2C->unkC = temp * -6.0f + 81.4000015f;
     goto L;
 L:
     if (demoTimerElapsed(4, 1, k) != 0) {

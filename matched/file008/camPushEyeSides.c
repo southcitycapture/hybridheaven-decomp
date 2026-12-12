@@ -32,7 +32,7 @@ typedef struct camPushEyeSides_Struct {
 } camPushEyeSides_Struct;
 
 extern camPushEyeSides_Struct gGameWork;
-extern s32 D_801636F8;
+extern s32 gCamDebugEyePush;
 extern f32 D_80164DF0;
 extern f32 B_80164DF0;
 
@@ -148,7 +148,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
     spB8 = mathSinTbl13(arg3) * (D_80164DF0 * sp34) + N->unk38;
     if (colLineTest(sp84, sp80, sp7C, spC0, spBC, spB8) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -160,7 +160,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     } else if (colLineTest(arg0, arg1, arg2, spC0, spBC, spB8) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -211,7 +211,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
     spAC = mathSinTbl13(arg3) * (D_80164DF0 * sp34) + N->unk38;
     if (colLineTest(sp78, sp74, sp70, spB4, spB0, spAC) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -223,7 +223,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     } else if (colLineTest(arg0, arg1, arg2, spB4, spB0, spAC) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -249,10 +249,10 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
     sp88 = mathSinTbl13(ang) * D_80164DF0 + N->unk38;
     if (colLineTest(sp54, sp50, sp4C, sp90, sp8C, sp88) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 dx = sp90 - sp54;
                 dz = sp88 - sp4C;
                 func_8002FC20(dx * dx + dz * dz);
@@ -272,7 +272,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     } else if (colLineTest(arg0, arg1, arg2, sp90, sp8C, sp88) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -298,7 +298,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
     spA0 = mathSinTbl13(ang) * D_80164DF0 + N->unk38;
     if (colLineTest(sp6C, sp68, sp64, spA8, spA4, spA0) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -310,7 +310,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     } else if (colLineTest(arg0, arg1, arg2, spA8, spA4, spA0) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -336,7 +336,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
     sp94 = mathSinTbl13(ang) * D_80164DF0 + N->unk38;
     if (colLineTest(sp60, sp5C, sp58, sp9C, sp98, sp94) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -348,7 +348,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     } else if (colLineTest(arg0, arg1, arg2, sp9C, sp98, sp94) == 1) {
         if ((P.unk35A != 2) && (P.unk35A != 0x12) && (P.unk35A != 0x21)) {
-            if (D_801636F8 != 0) {
+            if (gCamDebugEyePush != 0) {
                 mathAtan2Tbl13(P.unk370, P.unk368);
             }
             N->unk30 += P.unk368;
@@ -359,7 +359,7 @@ void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5,
             sp38 += P.unk370;
         }
     }
-    if ((sp40 == 0.0f || sp3C == 0.0f || sp38 == 0.0f) && D_801636F8 && sp4A && sp48) {
+    if ((sp40 == 0.0f || sp3C == 0.0f || sp38 == 0.0f) && gCamDebugEyePush && sp4A && sp48) {
         t = 1;
     }
 }

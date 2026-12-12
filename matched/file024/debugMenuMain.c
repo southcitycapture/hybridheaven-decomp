@@ -6,7 +6,7 @@ typedef struct debugMenuCloseTitle_Struct {
     s16 unk96;
     s16 unk98;
 } debugMenuCloseTitle_Struct;
-extern debugMenuCloseTitle_Struct D_800892B0;
+extern debugMenuCloseTitle_Struct gMainWork;
 extern u16 *D_801CFCF0;
 extern s32 msgPrintf(u8, s16, s16, u8 *, ...);
 
@@ -50,7 +50,7 @@ typedef struct debugMenuMain_Menu {
     u16 selection;
 } debugMenuMain_Menu;
 #define MENU (*(debugMenuMain_Menu *)D_801CFCF0)
-#define INPUT (*(debugMenuMain_StructInput *)&D_800892B0)
+#define INPUT (*(debugMenuMain_StructInput *)&gMainWork)
 
 void debugMenuMain(s32 arg0, s32 arg1) {
     if ((INPUT.buttons & 0x808) || (INPUT.repeat & 0x800)) {

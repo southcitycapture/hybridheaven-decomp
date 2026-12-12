@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo04Cut0Task3Thread3Act13_StructC *D_8038D8D0;
+extern struct demo04Cut0Task3Thread3Act13_StructC *gDemoMeshDobjs;
 extern void demoTimerStart(s32, s32);
 
 typedef struct demo04Cut0Task3Thread1Act11Wait_Struct3 {
@@ -21,9 +21,9 @@ typedef struct demo04Cut0Task3Thread1Act11Wait_Struct1 {
 
 s32 demo04Cut0Task3Thread1Act11Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xFBC520) != 0) {
-        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk48 = 0xFF;
-        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk49 = 0xFF;
-        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) D_8038D8D0)->unk4->unk30->unk4A = 0;
+        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) gDemoMeshDobjs)->unk4->unk30->unk48 = 0xFF;
+        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) gDemoMeshDobjs)->unk4->unk30->unk49 = 0xFF;
+        ((demo04Cut0Task3Thread1Act11Wait_Struct1 *) gDemoMeshDobjs)->unk4->unk30->unk4A = 0;
         demoTimerStart(3, 1);
         return 0xC;
     }

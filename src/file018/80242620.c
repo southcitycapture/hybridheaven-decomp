@@ -35,7 +35,7 @@ extern s32 obj113CheckInterrupt(void *);
 extern s8 D_8025C6F8;
 extern s8 D_8025C6F9;
 extern s8 D_8025C6FA;
-extern s8 D_8025C6FB;
+extern s8 gObj114Stage;
 extern s8 D_8025C6FC;
 extern s8 D_8025C6FD;
 extern s8 D_8025C704;
@@ -145,7 +145,7 @@ struct obj113HitPlayerNear_Top *arg;
 #define obj113BlendMotion11 obj113BlendMotion11__obj113Sound
 
 struct obj113BlendMotion13_Top;
-extern struct obj113BlendMotion13_Top *D_8025C6F0;
+extern struct obj113BlendMotion13_Top *gObj114Instance;
 extern void obj113BlendMotion11();
 
 struct obj113CheckInterrupt_Inner {
@@ -173,7 +173,7 @@ s32 obj113CheckInterrupt(arg)
 void *arg;
 {
     struct obj113CheckInterrupt_Inner *p;
-    struct obj113CheckInterrupt_Top *o = (struct obj113CheckInterrupt_Top *)D_8025C6F0;
+    struct obj113CheckInterrupt_Top *o = (struct obj113CheckInterrupt_Top *)gObj114Instance;
     struct obj113CheckInterrupt_Leaf *a;
     struct obj113CheckInterrupt_Leaf *b;
     f32 dx;
@@ -237,7 +237,7 @@ struct obj113Main_Elem {
 
 extern void obj113Destroy();
 extern void *D_8025C6EC;
-extern struct obj113Main_Elem D_8025C728[];
+extern struct obj113Main_Elem gObj114ChildSlots[];
 
 s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
     s32 ret;
@@ -260,17 +260,17 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
         D_8025C6F8 = 0;
         D_8025C6F9 = 0;
         D_8025C6FA = 0;
-        D_8025C6FB = 0;
+        gObj114Stage = 0;
         D_8025C6FC = 0;
         D_8025C6FD = 0;
         D_8025C700 = 0;
         D_8025C708 = 0;
         D_8025C704 = 0;
         for (i = 0; i < 2; i++) {
-            D_8025C728[i].b = 0;
-            D_8025C728[i].c = 0;
-            D_8025C728[i].d = 0;
-            D_8025C728[i].a = 0;
+            gObj114ChildSlots[i].b = 0;
+            gObj114ChildSlots[i].c = 0;
+            gObj114ChildSlots[i].d = 0;
+            gObj114ChildSlots[i].a = 0;
         }
         D_8025C6EC = arg0;
         arg0->unk2C |= 0x80;
@@ -364,7 +364,7 @@ struct obj113BlendMotion2_Struct {
     u16 unk94;
 };
 void obj113BlendMotion2(struct obj113BlendMotion2_Struct *arg0, s32 arg1);
-extern struct obj113WaitFlag140_Cfg D_80258DA4;
+extern struct obj113WaitFlag140_Cfg gObj113Motion05;
 struct obj113BlendMotion_Leaf {
     u8 pad0[4];
     f32 unk4;
@@ -387,7 +387,7 @@ struct obj113BlendMotion_Top {
 void obj113BlendMotion(struct obj113BlendMotion_Top *arg0, s32 arg1) {
     struct obj113BlendMotion2_Inner *p = arg0->unk5C;
     struct obj113BlendMotion_Leaf *l;
-    if (objMotionStep(arg1, p, D_80258DA4, 10) == 0) {
+    if (objMotionStep(arg1, p, gObj113Motion05, 10) == 0) {
         motionPlay(arg1, p);
         if (arg0->unk94--) {
         } else {
@@ -404,14 +404,14 @@ void obj113BlendMotion(struct obj113BlendMotion_Top *arg0, s32 arg1) {
 
 
 
-extern struct obj113WaitFlag140_Cfg D_80258D80;
+extern struct obj113WaitFlag140_Cfg gObj113Motion04;
 extern void obj113BlendMotion3();
 
 void obj113BlendMotion2(struct obj113BlendMotion2_Struct *arg0, s32 arg1) {
     struct obj113BlendMotion2_Inner *sp24;
 
     sp24 = arg0->unk5C;
-    if ((objMotionStep(arg1, sp24, D_80258D80, 0x14) == 0) && (motionPlay(arg1, sp24) != 0)) {
+    if ((objMotionStep(arg1, sp24, gObj113Motion04, 0x14) == 0) && (motionPlay(arg1, sp24) != 0)) {
         sp24->unk78 = 1;
         arg0->unk94 = 0xA0;
         gobjSetMidProc(arg0, obj113BlendMotion3);
@@ -437,7 +437,7 @@ s32 arg1;
     struct obj113BlendMotion2_Inner *p;
 
     p = arg0->unk5C;
-    if (objMotionStep(arg1, p, *(struct obj113WaitFlag140_Cfg *)((u8 *)&D_80258D80 + 0x24), 0x14) == 0) {
+    if (objMotionStep(arg1, p, *(struct obj113WaitFlag140_Cfg *)((u8 *)&gObj113Motion04 + 0x24), 0x14) == 0) {
         motionPlay(arg1, p);
         if (arg0->unk94--) {
         } else {
@@ -560,7 +560,7 @@ void obj113FightBegin(obj113FightBegin_Struct *arg0, s32 *arg1) {
     s32 value;
 
     temp_v0 = arg0->unk5C;
-    temp_v0->unk1C = *(obj113FightBegin_StructVec *)&D_80258DA4;
+    temp_v0->unk1C = *(obj113FightBegin_StructVec *)&gObj113Motion05;
     temp_v0->unk78 = 1;
     hudHpShow();
     arg0->unk2C |= 0x23E0;
@@ -602,7 +602,7 @@ void obj113BlendMotion4(obj113BlendMotion4_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C |= 0x80;
-    if (D_80242620() == 0 && D_80242714(arg0) == 0 && objMotionStep(arg1, sp2C, D_80258DA4, 0xA) == 0) {
+    if (D_80242620() == 0 && D_80242714(arg0) == 0 && objMotionStep(arg1, sp2C, gObj113Motion05, 0xA) == 0) {
         arg0->unk2C |= 0x80;
         motionPlay(arg1, *pp);
         if (objPlayerWithinXZ(arg0, 234.0f) == 0) {
@@ -734,7 +734,7 @@ void obj113BlendMotion5(struct obj113BlendMotion5_Struct *arg0, s32 arg1)
   struct obj113BlendMotion5_Leaf *b;
   s32 v;
   sp28 = arg0->unk5C;
-  if (((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0)) && (objMotionStep(arg1, sp28, D_80258DA4, 10) == 0))
+  if (((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0)) && (objMotionStep(arg1, sp28, gObj113Motion05, 10) == 0))
   {
     motionPlay(arg1, sp28);
     a = D_801BBCD0->unk2C;
@@ -1049,7 +1049,7 @@ void obj113BlendMotion9(struct obj113BlendMotion9_Struct *arg0, s32 arg1) {
     struct obj113BlendMotion9_Leaf *temp_v0;
 
     sp2C = arg0->unk5C;
-    if ((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0) && (objMotionStep(arg1, sp2C, D_80258DA4, 5) == 0)) {
+    if ((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0) && (objMotionStep(arg1, sp2C, gObj113Motion05, 5) == 0)) {
         motionPlay(arg1, sp2C);
         if (objTurnToPlayer(arg0, 0x40) == 0) {
             temp_v0 = arg0->unk24->unk2C;
@@ -1164,7 +1164,7 @@ s32 arg1;
 {
     struct obj113BlendMotion2_Inner *p = arg0->unk5C;
     struct obj113BlendMotion2_Inner **pp = &p;
-    if (objMotionStep(arg1, p, D_80258D80, 10) == 0) {
+    if (objMotionStep(arg1, p, gObj113Motion04, 10) == 0) {
         motionPlay(arg1, *pp);
         if (arg0->unk94-- == 0) {
             (*pp)->unk78 = 1;
@@ -1183,7 +1183,7 @@ s32 arg1;
     struct obj113WaitFlag140_Cfg sp28;
     if (obj113HitPlayerNear(arg0) == 0) {
         humanoidGetNodePos(&sp28, arg1, s0, 0xC);
-        if (objMotionStep(arg1, s0, (&D_80258DA4)[4], 0xA) == 0 && motionPlay(arg1, s0) != 0) {
+        if (objMotionStep(arg1, s0, (&gObj113Motion05)[4], 0xA) == 0 && motionPlay(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj113BlendMotion12);
@@ -1250,9 +1250,9 @@ void obj113BlendMotion13(struct obj113BlendMotion13_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (obj113HitPlayerNear() == 0 && objMotionStep(arg1, sp2C, D_80258DA4, 0xA) == 0) {
+    if (obj113HitPlayerNear() == 0 && objMotionStep(arg1, sp2C, gObj113Motion05, 0xA) == 0) {
         motionPlay(arg1, sp2C);
-        temp_v1 = D_8025C6F0->unk24->unk2C;
+        temp_v1 = gObj114Instance->unk24->unk2C;
         if (objTurnToPointOffset(arg0, temp_v1->unk4, temp_v1->unkC, 0x30, 0x1000) == 0) {
             arg0->unk94 = (s16) (randInt(0x40) + 0x80);
             sp2C->unk78 = 1;
@@ -1312,7 +1312,7 @@ struct obj113Motion3_StructObj {
 #define obj113Motion3_StructSub obj113Motion3_StructSub__obj113Motion3_d4bf2fb4
 #define ZPX(a, b) a##b
 #define ZP(a, b) ZPX(a, b)
-#define zD_216 D_80258DA4_unused
+#define zD_216 gObj113Motion05_unused
 #define zD_631 D_80258D8C
 struct obj113BlendMotion5_Leaf {
     u8 pad0[4];
@@ -1596,7 +1596,7 @@ void obj113BlendMotion14(struct obj113BlendMotion14_Struct *arg0, s32 arg1) {
     struct obj113Motion3_StructSub *self;
 
     sp28 = arg0->unk5C;
-    if (objMotionStep(arg1, sp28, D_80258DA4, 10) == 0) {
+    if (objMotionStep(arg1, sp28, gObj113Motion05, 10) == 0) {
         motionPlay(arg1, *pp);
         other = D_801BBCD0->unk2C;
         self = arg0->unk24->unk2C;
@@ -1866,7 +1866,7 @@ void obj118Init(s32 arg0, struct obj117Init_Struct1 **arg1) {
 extern void obj118WaitStage2();
 
 void obj118Main(void *arg0, s32 arg1) {
-    if ((u8)D_8025C6FB == 1) {
+    if ((u8)gObj114Stage == 1) {
         objSetDobjKindModel(arg0, 0, 0x3CB, 7);
         gobjSetMidProc(arg0, obj118WaitStage2);
     }
@@ -1878,7 +1878,7 @@ void obj118Main(void *arg0, s32 arg1) {
 extern void obj118WaitStage3();
 
 void obj118WaitStage2(void *arg0, s32 arg1) {
-    if ((u8)D_8025C6FB == 2) {
+    if ((u8)gObj114Stage == 2) {
         objSetDobjKindModel(arg0, 0, 0x3CB, 8);
         gobjSetMidProc(arg0, obj118WaitStage3);
     }
@@ -1890,7 +1890,7 @@ void obj118WaitStage2(void *arg0, s32 arg1) {
 extern void obj118WaitStage4();
 
 void obj118WaitStage3(void *arg0, s32 arg1) {
-    if ((u8)D_8025C6FB == 3) {
+    if ((u8)gObj114Stage == 3) {
         objSetDobjKindModel(arg0, 0, 0x3CB, 9);
         gobjSetMidProc(arg0, obj118WaitStage4);
     }
@@ -1908,7 +1908,7 @@ struct obj118WaitStage4_Struct {
 extern void obj118Fall();
 
 void obj118WaitStage4(struct obj118WaitStage4_Struct *arg0, s32 arg1) {
-    if ((u8) D_8025C6FB == 4) {
+    if ((u8) gObj114Stage == 4) {
         arg0->unk90 = 4;
         sndPlay2(0x239);
         gobjSetMidProc(arg0, obj118Fall);

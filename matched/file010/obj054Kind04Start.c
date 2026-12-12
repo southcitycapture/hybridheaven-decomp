@@ -32,7 +32,7 @@ typedef struct {
 } obj054Kind04Start_Arg0;
 
 extern void kindGetSegAddr(void *, s32 *, s32, s32);
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
 
 typedef struct {
@@ -52,7 +52,7 @@ void obj054Kind04Start(obj054Kind04Start_Arg0 *arg0, obj054Kind04Start_Outer **a
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (u8 *) (*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk1C = (0.001f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
     (*arg1)->unk30->unk20 = (0.01f);

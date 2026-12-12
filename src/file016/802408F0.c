@@ -172,8 +172,8 @@ typedef struct obj106Main_Step {
 
 extern obj106Main_Global gGameWork;
 extern u8 D_802497A8[];
-extern obj106Main_Step D_80249958[20];
-#define B_80249958 D_80249958
+extern obj106Main_Step gObj106EmitterBSeq[20];
+#define B_80249958 gObj106EmitterBSeq
 extern u8 D_8024EB60[];
 
 extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -185,7 +185,7 @@ extern s32 doorIsPassing(void);
 #undef a04S05DemoEmitterBCreate
 #define gGameWork gGameWork__obj106Main_383fa395
 #define D_802497A8 D_802497A8__obj106Main_383fa395
-#define D_80249958 D_80249958__obj106Main_383fa395
+#define gObj106EmitterBSeq gObj106EmitterBSeq__obj106Main_383fa395
 #define obj106Main_Actor obj106Main_Actor__obj106Main_383fa395
 #define obj106Main_Global obj106Main_Global__obj106Main_383fa395
 #define obj106Main_Pos obj106Main_Pos__obj106Main_383fa395
@@ -233,7 +233,7 @@ typedef struct obj106Main_Step {
     u8 unk1;
     u16 unk2;
 } obj106Main_Step;
-extern obj106Main_Step D_80249958[20];
+extern obj106Main_Step gObj106EmitterBSeq[20];
 void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
@@ -308,16 +308,16 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
-        if (D_80249958[idx].unk2 == 0) {
+        if (gObj106EmitterBSeq[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        a04S05DemoEmitterBCreate(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
-        arg0->unk92 = D_80249958[idx].unk2;
+        a04S05DemoEmitterBCreate(D_802497A8[gObj106EmitterBSeq[idx].unk0].x, D_802497A8[gObj106EmitterBSeq[idx].unk0].y, D_802497A8[gObj106EmitterBSeq[idx].unk0].z, D_802497A8[gObj106EmitterBSeq[idx].unk0].z != D_802497A8[0].z);
+        arg0->unk92 = gObj106EmitterBSeq[idx].unk2;
     }
 }
 #undef gGameWork
 #undef D_802497A8
-#undef D_80249958
+#undef gObj106EmitterBSeq
 #undef obj106Main_Actor
 #undef obj106Main_Global
 #undef obj106Main_Pos
@@ -490,7 +490,7 @@ extern u8 D_8024EB98[];
 #undef a04S05DemoEmitterBCreate
 #define gGameWork gGameWork__obj107Main_b8117166
 #define D_80249880 D_80249880__obj107Main_b8117166
-#define D_80249958 D_80249958__obj107Main_b8117166
+#define gObj106EmitterBSeq gObj106EmitterBSeq__obj107Main_b8117166
 #define D_8024996C D_8024996C__obj107Main_b8117166
 #define obj106Main_Actor obj106Main_Actor__obj107Main_b8117166
 #define obj106Main_Global obj106Main_Global__obj107Main_b8117166
@@ -542,7 +542,7 @@ typedef struct obj106Main_Step {
     u8 unk1;
     u16 unk2;
 } obj106Main_Step;
-extern obj106Main_Step D_80249958[20];
+extern obj106Main_Step gObj106EmitterBSeq[20];
 typedef struct obj106Main_StructSub {
     u8 pad0[0x4D];
     u8 unk4D;
@@ -614,7 +614,7 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
-        if (D_80249958[idx].unk2 == 0) {
+        if (gObj106EmitterBSeq[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
         a04S05DemoEmitterBCreate(D_80249880[D_8024996C[idx].unk0].x, D_80249880[D_8024996C[idx].unk0].y, D_80249880[D_8024996C[idx].unk0].z, D_80249880[D_8024996C[idx].unk0].z != D_80249880[0].z);
@@ -623,7 +623,7 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
 }
 #undef gGameWork
 #undef D_80249880
-#undef D_80249958
+#undef gObj106EmitterBSeq
 #undef D_8024996C
 #undef obj106Main_Actor
 #undef obj106Main_Global

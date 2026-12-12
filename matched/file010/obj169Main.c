@@ -21,7 +21,7 @@ extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern s32 kindGetAddr(s32, s32);
 extern struct obj169Main_V gSdataModelDobjDesc;
 extern u8 D_80217978[];
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 extern void obj169Glow();
 
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
@@ -41,9 +41,9 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         (*arg1)->unk30->unk10 = 0;
         (*arg1)->unk30->unk12 = arg0->unk38->unkC;
         (*arg1)->unk30->unk14 = 0;
-        (*arg1)->unk30->unk48 = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4];
-        (*arg1)->unk30->unk49 = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4 + 1];
-        (*arg1)->unk30->unk4A = D_802179D8[(arg0->unk38->unk10 & 0xFFFF) * 4 + 2];
+        (*arg1)->unk30->unk48 = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4];
+        (*arg1)->unk30->unk49 = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4 + 1];
+        (*arg1)->unk30->unk4A = gObjTintColors[(arg0->unk38->unk10 & 0xFFFF) * 4 + 2];
         (*arg1)->unk30->unk4B = 0xFF;
         (*arg1)->unk30->unk4C = (*arg1)->unk30->unk48;
         (*arg1)->unk30->unk4D = (*arg1)->unk30->unk49;

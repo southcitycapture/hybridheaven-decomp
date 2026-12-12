@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern void *modelCreate(void *, u16, u8, u8, s32);
-extern s32 D_801DB374;
-extern s32 D_801DB378;
+extern s32 gDemo02Actor2F148MotionSetReq;
+extern s32 gDemo02Actor2F148MotionBlendReq;
 extern s32 D_801DB37C;
 extern s32 D_801DB380;
 extern s32 D_801DB384;
@@ -13,8 +13,8 @@ extern void demo02Actor2F148WaitBuilt();
 
 void demo02Actor2F148Init(s32 arg0, s32 arg1) {
     D_801E14A0 = arg0;
-    D_801DB374 = 0;
-    D_801DB378 = 0;
+    gDemo02Actor2F148MotionSetReq = 0;
+    gDemo02Actor2F148MotionBlendReq = 0;
     D_801DB37C = 1;
     D_801DB384 = 0;
     D_801DB388 = 0;

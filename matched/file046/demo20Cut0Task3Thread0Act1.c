@@ -8,7 +8,7 @@ struct demo20Cut0Task3Thread3Act2_StructOuter {
     u8 *unk8;
     struct demo20Cut0Task3Thread3Act2_StructInner *unkC;
 };
-extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
+extern struct demo20Cut0Task3Thread3Act2_StructOuter *gDemoMeshDobjs;
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
@@ -40,15 +40,15 @@ typedef struct demo20Cut0Task3Thread0Act1_StructNode {
 } demo20Cut0Task3Thread0Act1_StructNode;
 typedef struct demo20Cut0Task3Thread0Act1_StructData { s32 a, b, c, d; } demo20Cut0Task3Thread0Act1_StructData;
 extern void demoSetTileOrigin(void *);
-extern u8 D_801DA088[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoTexDecalXluDl[];
+extern u8 gDemoGlowXluDl[];
 extern u8 func_801D9F00[];
 extern u8 D_801EA6D8[];
 extern u8 D_801EA6E8[];
 extern demo20Cut0Task3Thread0Act1_StructData D_801EA698[];
-#define ITEMS ((demo20Cut0Task3Thread0Act1_StructNode **)D_8038D8D0)
-extern s32 D_8038D8CC;
-#define HANDLE D_8038D8CC
+#define ITEMS ((demo20Cut0Task3Thread0Act1_StructNode **)gDemoMeshDobjs)
+extern s32 gDemoMeshObj;
+#define HANDLE gDemoMeshObj
 #define ITEM(i) (ITEMS[i])
 #define DPRINT(args)
 
@@ -92,7 +92,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[0]->unk30->unk8 = 0.0f;
     ITEMS[0]->unk30->unkC = 0.0f;
     ITEMS[0]->unk30->unk12 = 0;
-    ITEMS[0]->unk30->unk30 = (s32)D_801DA088 | 0x40000000;
+    ITEMS[0]->unk30->unk30 = (s32)gDemoTexDecalXluDl | 0x40000000;
     ITEMS[0]->unk30->unk24 = 0x100;
     ITEMS[0]->unk30->unk48 = 0xFF;
     ITEMS[0]->unk30->unk49 = 0xFF;
@@ -103,7 +103,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[1]->unk30->unk8 = 0.0f;
     ITEMS[1]->unk30->unkC = 0.0f;
     ITEMS[1]->unk30->unk12 = 0;
-    ITEMS[1]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
+    ITEMS[1]->unk30->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
     ITEMS[1]->unk30->unk24 = 0x300;
     ITEMS[1]->unk30->unk48 = 0;
     ITEMS[1]->unk30->unk49 = 0xFF;
@@ -118,7 +118,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[2]->unk30->unk8 = 190.0f;
     ITEMS[2]->unk30->unkC = 0.0f;
     ITEMS[2]->unk30->unk12 = 0;
-    ITEMS[2]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
+    ITEMS[2]->unk30->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
     ITEMS[2]->unk30->unk24 = 0x300;
     ITEMS[2]->unk30->unk48 = 0;
     ITEMS[2]->unk30->unk49 = 0xFF;
@@ -133,7 +133,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[3]->unk30->unk8 = 181.0f;
     ITEMS[3]->unk30->unkC = 0.0f;
     ITEMS[3]->unk30->unk12 = 0;
-    ITEMS[3]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
+    ITEMS[3]->unk30->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
     ITEMS[3]->unk30->unk24 = 0x300;
     ITEMS[3]->unk30->unk48 = 0;
     ITEMS[3]->unk30->unk49 = 0xFF;
@@ -149,7 +149,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
         ITEM(i)->unk30->unk8 = 0.0f;
         ITEM(i)->unk30->unkC = 0.0f;
         ITEM(i)->unk30->unk12 = 0;
-        ITEM(i)->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
+        ITEM(i)->unk30->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
         ITEM(i)->unk30->unk24 = 0x300;
         ITEM(i)->unk30->unk48 = 0;
         ITEM(i)->unk30->unk49 = 0xFF;
@@ -167,7 +167,7 @@ s32 demo20Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     ITEMS[6]->unk30->unk12 = 0;
     sp34 = D_801EA698[0];
     demoSetTileOrigin(&sp34);
-    ITEMS[6]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
+    ITEMS[6]->unk30->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
     ITEMS[6]->unk30->unk24 = 0x300;
     ITEMS[6]->unk30->unk48 = 0xFF;
     ITEMS[6]->unk30->unk49 = 0;

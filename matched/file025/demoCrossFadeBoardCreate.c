@@ -15,7 +15,7 @@ typedef struct demoCrossFadeBoardCreate_Struct5 {
 } demoCrossFadeBoardCreate_Struct5;
 
 extern u8 gMainSched[];
-extern demoCrossFadeBoardCreate_Struct D_800892B0;
+extern demoCrossFadeBoardCreate_Struct gMainWork;
 extern demoCrossFadeBoardCreate_Struct5 D_801DA518;
 extern s32 gDemoCrossFadeBoardActive;
 
@@ -29,10 +29,10 @@ s32 demoCrossFadeBoardCreate(void) {
     demoCrossFadeBoardCreate_Temp_v0 *temp_v0;
 
     if (*(s32 *) (gMainSched + 0x898) == 0) {
-        D_800892B0.unkA6 = 1;
-        D_800892B0.unkA4 = 2;
+        gMainWork.unkA6 = 1;
+        gMainWork.unkA4 = 2;
         sp1C = D_801DA518;
-        temp_v0 = gobjCreateChild(D_8038D8CC, &sp1C);
+        temp_v0 = gobjCreateChild(gDemoMeshObj, &sp1C);
         if (temp_v0 == NULL) {
             return 0;
         }

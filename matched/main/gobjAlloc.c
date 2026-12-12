@@ -19,9 +19,9 @@ s32 gobjAlloc(void *arg0, s32 arg1)
 {
     struct gobjAlloc_Struct *node;
 
-    if (((struct gobjAlloc_Globals *)&D_800892B0)->free != NULL) {
-        node = ((struct gobjAlloc_Globals *)&D_800892B0)->free;
-        ((struct gobjAlloc_Globals *)&D_800892B0)->free = node->next;
+    if (((struct gobjAlloc_Globals *)&gMainWork)->free != NULL) {
+        node = ((struct gobjAlloc_Globals *)&gMainWork)->free;
+        ((struct gobjAlloc_Globals *)&gMainWork)->free = node->next;
         D_80005A04(arg0, (node->unk8 = 0, node),node->unk14 = arg1);
         return (s32)node;
     }

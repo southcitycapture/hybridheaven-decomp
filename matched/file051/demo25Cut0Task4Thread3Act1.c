@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 
-#define FUNC_801E5E40_BASE (*(u8 **)D_801DAB14)
+#define FUNC_801E5E40_BASE (*(u8 **)gDemoTask4Obj)
 #define FUNC_801E5E40_OBJ (*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(FUNC_801E5E40_BASE + 8) + 8) + 8) + 8))
 #define FUNC_801E5E40_SUB (*(u8 **)(*(u8 **)(FUNC_801E5E40_OBJ + 0x24) + 0x2C))
 

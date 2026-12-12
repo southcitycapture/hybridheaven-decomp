@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void D_8038BA70(void);
-extern u8 D_8038DD90[];
+extern u8 gDemoMeshObjSlots[];
 extern u8 D_8038DDA8[];
 extern u8 D_8038DDC0[];
 extern u8 D_8038DDD8[];
@@ -12,7 +12,7 @@ extern u8 D_8038DE38[];
 extern u8 D_8038DE50[];
 
 s32 demo00Cut3Task3Thread0Act0(s32 arg0, s32 arg1) {
-    demoLoadKindFiles(0x263, D_8038DD90);
+    demoLoadKindFiles(0x263, gDemoMeshObjSlots);
     D_8038BA70();
     demoLoadKindFiles(0x264, D_8038DDA8);
     D_8038BA70();

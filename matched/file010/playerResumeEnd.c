@@ -11,7 +11,7 @@ typedef struct playerResumeEnd_Obj {
 
 extern s32 motionPlay(s32, void *);
 extern u16 motionBlendToAll(s32, s32, playerResumeEnd_Table, s32);
-extern playerResumeEnd_Table D_80216B90;
+extern playerResumeEnd_Table gPlayerIdleMotionReq;
 extern playerResumeEnd_Table D_80216BCC;
 extern void playerMoveMain(void *, s32);
 
@@ -29,7 +29,7 @@ void playerResumeEnd(playerResumeEnd_Struct *arg0, s32 arg1) {
         motionBlendToAll(arg1, temp_a1, D_80216BCC, 0x14);
     } else {
         if (motionPlay(arg1, temp_a1) != 0) {
-            motionBlendToAll(arg1, temp_a1, D_80216B90, 0xA);
+            motionBlendToAll(arg1, temp_a1, gPlayerIdleMotionReq, 0xA);
         }
     }
 }

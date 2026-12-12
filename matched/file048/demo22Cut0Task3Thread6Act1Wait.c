@@ -23,11 +23,11 @@ struct demo22Cut0Task3Thread6Act1Wait_Top {
 
 s32 demo22Cut0Task3Thread6Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x15BE67F) != 0) {
-        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk30->unk4 = 0.0f;
-        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk30->unk8 = 13.0f;
-        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk30->unkC = 46.7000008f;
+        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) gDemoMeshDobjs)->unk24->unk30->unk4 = 0.0f;
+        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) gDemoMeshDobjs)->unk24->unk30->unk8 = 13.0f;
+        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) gDemoMeshDobjs)->unk24->unk30->unkC = 46.7000008f;
         func_801E5BF8();
-        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) D_8038D8D0)->unk24->unk22 = 1;
+        ((struct demo22Cut0Task3Thread6Act1Wait_Top *) gDemoMeshDobjs)->unk24->unk22 = 1;
         demoFrameTimerStart(3, 6);
         return 2;
     }

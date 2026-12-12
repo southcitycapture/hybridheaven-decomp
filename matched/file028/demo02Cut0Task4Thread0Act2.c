@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern struct demo02Cut0Task4Thread1Act1_StructA *D_801DAB14;
+extern struct demo02Cut0Task4Thread1Act1_StructA *gDemoTask4Obj;
 s32 demoMotionSet(s32, s32, s32, s32, f32);
 
 typedef struct demo02Cut0Task4Thread0Act2_StructS {
@@ -30,12 +30,12 @@ typedef struct demo02Cut0Task4Thread0Act2_StructP {
 s32 demo02Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
     demo02Cut0Task4Thread0Act2_StructR *temp_v0;
 
-    temp_v0 = ((demo02Cut0Task4Thread0Act2_StructP *)D_801DAB14)->unk8->unk24;
+    temp_v0 = ((demo02Cut0Task4Thread0Act2_StructP *)gDemoTask4Obj)->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 0.0f;
-        ((demo02Cut0Task4Thread0Act2_StructP *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((demo02Cut0Task4Thread0Act2_StructP *)D_801DAB14)->unk8->unk24->unk2C->unkC = 90.0f;
-        ((demo02Cut0Task4Thread0Act2_StructP *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x1000;
+        ((demo02Cut0Task4Thread0Act2_StructP *)gDemoTask4Obj)->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((demo02Cut0Task4Thread0Act2_StructP *)gDemoTask4Obj)->unk8->unk24->unk2C->unkC = 90.0f;
+        ((demo02Cut0Task4Thread0Act2_StructP *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0x1000;
         demoMotionSet(0, 0x03480018, 0, 0, 3.0f);
         return 3;
     }

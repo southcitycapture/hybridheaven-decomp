@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
@@ -51,7 +51,7 @@ void obj054Kind03Start(obj054Kind03Start_Arg0 *arg0, obj054Kind03Start_Outer **a
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk1C = (0.005f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
     (*arg1)->unk30->unk20 = (0.022f);

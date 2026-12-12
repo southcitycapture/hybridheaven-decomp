@@ -25,12 +25,12 @@ extern void demo22Dobj11Kind46CFrameSetLast(void);
 
 s32 demo22Cut0Task3Thread8Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x01CCD0BE) != 0) {
-        ((demo22Cut0Task3Thread8Act5Wait_StructX *) D_8038D8D0)->unk2C->unk30->unk4 = 0.0f;
-        ((demo22Cut0Task3Thread8Act5Wait_StructX *) D_8038D8D0)->unk2C->unk30->unk8 = 21.6000004f;
-        ((demo22Cut0Task3Thread8Act5Wait_StructX *) D_8038D8D0)->unk2C->unk30->unkC = 2.70000005f;
+        ((demo22Cut0Task3Thread8Act5Wait_StructX *) gDemoMeshDobjs)->unk2C->unk30->unk4 = 0.0f;
+        ((demo22Cut0Task3Thread8Act5Wait_StructX *) gDemoMeshDobjs)->unk2C->unk30->unk8 = 21.6000004f;
+        ((demo22Cut0Task3Thread8Act5Wait_StructX *) gDemoMeshDobjs)->unk2C->unk30->unkC = 2.70000005f;
         demoFrameTimerStart(3, 8);
         demo22Dobj11Kind46CFrameSetLast();
-        ((demo22Cut0Task3Thread8Act5Wait_StructX *) D_8038D8D0)->unk2C->unk22 = 1;
+        ((demo22Cut0Task3Thread8Act5Wait_StructX *) gDemoMeshDobjs)->unk2C->unk22 = 1;
         return 6;
     }
     return 5;

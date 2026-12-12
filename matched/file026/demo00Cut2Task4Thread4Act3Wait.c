@@ -23,7 +23,7 @@ struct demo00Cut2Task4Thread4Act3Wait_Node {
     struct demo00Cut2Task4Thread4Act3Wait_Node2 *unk24;
 };
 
-#define FUNC_801EF144_FL (((struct demo00Cut2Task4Thread4Act3Wait_Node *)D_801DAB14)->unk8->unk8->unk8->unk8->unk8->unk24->unk2C)
+#define FUNC_801EF144_FL (((struct demo00Cut2Task4Thread4Act3Wait_Node *)gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk8->unk24->unk2C)
 
 s32 demo00Cut2Task4Thread4Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x044AA200) != 0) {

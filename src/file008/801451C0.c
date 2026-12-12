@@ -1838,7 +1838,7 @@ void plAssert(s32 arg0, s32 arg1, s32 arg2)
 }
 
 
-extern u8 D_8017B768[];
+extern u8 gRoomLightsDl[];
 extern u32 gLightDls[];
 
 struct gobjSetDobjLights_Inner {
@@ -1871,7 +1871,7 @@ s32 gobjSetDobjLights(struct gobjSetDobjLights_Owner *arg0, u8 arg1, u8 arg2, u8
                     var_v1->unk2C->unk34 = gLightDls[arg1] | 0x40000000;
                 }
                 if (var_v0 == arg3) {
-                    var_v1->unk2C->unk34 = (u32) D_8017B768 | 0x40000000;
+                    var_v1->unk2C->unk34 = (u32) gRoomLightsDl | 0x40000000;
                 }
                 var_v1 = var_v1->unk10;
                 var_v0++;
@@ -1924,9 +1924,9 @@ s32 gobjResetDobjLights(struct gobjResetDobjLights_Struct *arg0, u8 arg1, u8 arg
         n = arg0->unk24;
         if (n != NULL) {
             do {
-                if (i == arg1) n->unk2C->unk34 = (u32)D_8017B768 | 0x40000000;
+                if (i == arg1) n->unk2C->unk34 = (u32)gRoomLightsDl | 0x40000000;
                 if (i == arg2) {
-                    n->unk2C->unk34 = (u32)D_8017B768 | 0x40000000;
+                    n->unk2C->unk34 = (u32)gRoomLightsDl | 0x40000000;
                 }
                 n = n->unk10;
                 i++;
@@ -2167,7 +2167,7 @@ void lightObjInit(struct lightObjInit_Arg0 *arg0, struct lightObjInit_Arg1 *arg1
     sp20.unk4 = arg0->unk90 - 1;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
-    ((struct lightObjInit_Node *) arg1->unk4->unk30)->unk30 = D_8017B768;
+    ((struct lightObjInit_Node *) arg1->unk4->unk30)->unk30 = gRoomLightsDl;
     gobjSetMidProc(arg0, (void *) lightObjIdle);
 #undef dobjCreate
 }

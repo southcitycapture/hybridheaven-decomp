@@ -2,13 +2,13 @@
 extern s32 D_801E68E0;
 extern void D_8038C158(void);
 extern s32 D_8038C17C(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15);
-extern s32 D_8038D8CC;
-extern u8 D_801DAB14[];
+extern s32 gDemoMeshObj;
+extern u8 gDemoTask4Obj[];
 typedef struct demo11Cut0Task0Thread0Act11Camera_StructC { u8 pad0[4]; f32 f4; f32 f8; f32 fC; u8 pad10[2]; s16 h12; } demo11Cut0Task0Thread0Act11Camera_StructC;
 typedef struct demo11Cut0Task0Thread0Act11Camera_StructB { u8 pad[0x2C]; demo11Cut0Task0Thread0Act11Camera_StructC *p2C; } demo11Cut0Task0Thread0Act11Camera_StructB;
 typedef struct demo11Cut0Task0Thread0Act11Camera_StructA { u8 pad[0x24]; demo11Cut0Task0Thread0Act11Camera_StructB *p24; } demo11Cut0Task0Thread0Act11Camera_StructA;
 typedef struct demo11Cut0Task0Thread0Act11Camera_StructR { u8 pad[8]; demo11Cut0Task0Thread0Act11Camera_StructA *p8; } demo11Cut0Task0Thread0Act11Camera_StructR;
-#define ROOT (*(demo11Cut0Task0Thread0Act11Camera_StructR **)D_801DAB14)
+#define ROOT (*(demo11Cut0Task0Thread0Act11Camera_StructR **)gDemoTask4Obj)
 struct demo11Cut0Task4Thread0Act10_Struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -56,7 +56,7 @@ s32 demo11Cut0Task0Thread0Act15Camera(s32 arg0, s32 arg1)
             D_801E6E90.x = -42.6f - x;
             D_801E6E90.y = 96.7f - y;
             D_801E6E90.z = 52.7f - z;
-            D_80006214(D_8038D8CC);
+            D_80006214(gDemoMeshObj);
             data = ROOT->p8->p24->p2C;
             D_801E6EA0.x = data->f4;
             D_801E6EA0.y = data->f8 + 16.5f;

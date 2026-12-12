@@ -11,8 +11,8 @@ typedef struct battleShotWaitEnd_Struct {
 } battleShotWaitEnd_Struct;
 
 extern s32 D_801BBCCC;
-extern s32 D_8038CC10;
-extern void *D_8038CC14;
+extern s32 gBattleFxObj;
+extern void *gBattleShotHitFxObj;
 extern void humanoidSetHandModels();
 extern void gobjSetMidProc();
 extern void battleFighterEndAction();
@@ -33,10 +33,10 @@ void battleShotWaitEnd(s32 arg0, s32 arg1) {
         a3 = D_801BC3D8;
     }
     v0[0x392] = 0;
-    if (D_8038CC10 != NULL) {
+    if (gBattleFxObj != NULL) {
         return;
     }
-    p = (battleShotWaitEnd_Struct *)D_8038CC14;
+    p = (battleShotWaitEnd_Struct *)gBattleShotHitFxObj;
     if (p != NULL) {
         if (p->unk4C >= p->unk4E) {
             p->unk4C |= 0x8000;
@@ -56,7 +56,7 @@ void battleShotWaitEnd(s32 arg0, s32 arg1) {
         a3[0x30] &= 0xFE;
         a3[0x31] &= 0x7F;
     }
-    p = (battleShotWaitEnd_Struct *)D_8038CC14;
+    p = (battleShotWaitEnd_Struct *)gBattleShotHitFxObj;
     if (p != NULL) {
         p->unk4C |= 0x8000;
     }
@@ -980,7 +980,7 @@ extern s32 battleFighterRumbleStop(void *);
 extern void battleGrappleMoveStart(void *, s32);
 extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, battleGrabSettle_Vec);
-extern u8 D_80385650[];
+extern u8 gBattleGrappleIdleMotionReq[];
 
 extern s32 gobjCollectDobjs(void *);
 void battleGrabSettle(battleGrabSettle_Obj *arg0, s32 arg1) {
@@ -1038,7 +1038,7 @@ void battleGrabSettle(battleGrabSettle_Obj *arg0, s32 arg1) {
             a2->m38 = t0->m38;
             t0->f32 = 0;
             a2->f32 = t0->f32;
-            sp24 = *(battleGrabSettle_Vec *)D_80385650;
+            sp24 = *(battleGrabSettle_Vec *)gBattleGrappleIdleMotionReq;
             sp48->unk1C = sp24;
             v1 = &sp48->unk1C;
             sp44->unk1C = sp24;
@@ -2139,7 +2139,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
             b->B = 0;
             a->B = b->B;
             battleGrappleAlign((battleGrappleAlign_StructObj *) arg0, 0);
-            *v = *(battleGrappleIdle_Vec *) D_80385650;
+            *v = *(battleGrappleIdle_Vec *) gBattleGrappleIdleMotionReq;
             if (a->J == 1) {
                 if (a->I == 1) {
                     v->unk0 = 0x19000C9;
@@ -2156,7 +2156,7 @@ void battleGrappleIdle(battleGrappleIdle_Obj *arg0, s32 arg1) {
         }
         break;
     default:
-        sp38 = *(battleGrappleIdle_Vec *) D_80385650;
+        sp38 = *(battleGrappleIdle_Vec *) gBattleGrappleIdleMotionReq;
         if (a->J == 1) {
             if (a->I == 1) {
                 sp38.unk0 = 0x19000C9;
@@ -2473,7 +2473,7 @@ void battleGrappleStep(battleGrabTry_Obj *arg0, s32 arg1, s16 arg2) {
         gobjCollectDobjs(arg0);
         break;
     default:
-        sp58 = *(battleGrappleBreakRecover_Copy *) D_80385650;
+        sp58 = *(battleGrappleBreakRecover_Copy *) gBattleGrappleIdleMotionReq;
         if (ent->J == 1) {
             if (ent->I == 1) {
                 sp58.unk0 = 0x19000C9;

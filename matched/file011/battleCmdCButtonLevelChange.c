@@ -25,7 +25,7 @@ typedef struct battleCmdCButtonSetPageLabels_Struct {
     s32 *unk24[4];
 } battleCmdCButtonSetPageLabels_Struct;
 #define S ((battleCmdCButtonSetPageLabels_Struct *)&D_80240880)
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void msgClearLines(s32);
 s32 battleCmdFailMarkCreate(void);

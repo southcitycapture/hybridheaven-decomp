@@ -24,7 +24,7 @@ s32 demo08Cut0Task3Thread2Act2Wait(s32 arg0, s32 arg1) {
     }
     temp_ret = demoTimerGetMicros(3, 2);
     temp_fv1 = (f32) ((func_80034C24(temp_ret) / (1e+06)) / 0.5);
-    (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&D_8038D8D0)->unk8->unk30->unk4 = (f32) ((-10.5f * temp_fv1) + (-60.6f));
-    (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&D_8038D8D0)->unk8->unk30->unkC = (f32) (((f64) temp_fv1 * -10.5) + (290.5));
+    (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&gDemoMeshDobjs)->unk8->unk30->unk4 = (f32) ((-10.5f * temp_fv1) + (-60.6f));
+    (*(demo08Cut0Task3Thread2Act2Wait_Struct_A **)&gDemoMeshDobjs)->unk8->unk30->unkC = (f32) (((f64) temp_fv1 * -10.5) + (290.5));
     return 2;
 }

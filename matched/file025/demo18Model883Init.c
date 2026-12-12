@@ -61,7 +61,7 @@ typedef struct demo18Sprite733BInit_Outer {
 void demo18Model883Arc(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit_Outer **arg1);
 
 
-extern u8 D_801D9F00[];
+extern u8 gDemoGlowNoZDl[];
 extern u8 D_801DA9E0[];
 extern f32 D_801DD2F8;
 
@@ -74,7 +74,7 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   gobjCollectDobjs((s32) arg0);
   objSetDobjKindModel(arg0, 0, 0x373, 1);
   k = (0.009999999776482582f);
-  (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
+  (*arg1)->unk30->unk30 = ((s32) gDemoGlowNoZDl) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unkA0;
   (*arg1)->unk30->unkC = arg0->unk94;

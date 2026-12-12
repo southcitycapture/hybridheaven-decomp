@@ -17,11 +17,11 @@ void battleShotHitFxIceWait(battleShotHitFxIceWait_StructA *arg0, s32 arg1)
   battleShotHitFxIceWait_StructB *v = (battleShotHitFxIceWait_StructB *) ((DObj *) arg0->unkC->unk24)->ndata;
   s32 t;
   s32 c;
-  if (((battleShotHitFxIceWait_Struct *) D_8038CC14)->unk31 == 1)
+  if (((battleShotHitFxIceWait_Struct *) gBattleShotHitFxObj)->unk31 == 1)
   {
     sndPlay(0x106);
     arg0->unk3E = 0;
-    ((battleShotHitFxIceWait_Struct *) D_8038CC14)->unk31 = 2;
+    ((battleShotHitFxIceWait_Struct *) gBattleShotHitFxObj)->unk31 = 2;
     battleFighterRumblePlay(arg0, 5, 7);
     gobjSetMidProc(arg0, battleShotHitFxIce);
     return;

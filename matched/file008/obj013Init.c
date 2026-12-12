@@ -122,7 +122,7 @@ extern void objSetDobjKindModel(void *, s32, s16, s32);
 extern void gobjSetPausable(void *);
 extern s32 kindGetAddr(u16, u16);
 extern obj013Init_Struct_Arg gSdataModelDobjDesc;
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern u8 D_801826D8[];
 extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern void (*gDoorArrivalProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
@@ -171,7 +171,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
                 arg1[i]->unk30->unk30 = (s32)D_801826D8;
             } else {
                 arg1[i]->unk30->unk24 |= 0x400;
-                arg1[i]->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
+                arg1[i]->unk30->unk30 = (s32)gModelSetupDlLitFog | 0x40000000;
                 arg1[i]->unk30->unk4C = G->unkF32;
                 arg1[i]->unk30->unk4D = G->unkF33;
                 arg1[i]->unk30->unk4E = G->unkF34;

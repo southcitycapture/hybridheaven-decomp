@@ -2,7 +2,7 @@
 
 extern void objTexAnimStartRoot(s32, s32, s32, f32, s32);
 extern void obj074ChildBWaitFlag132();
-extern u8 D_80175C58[];
+extern u8 gParticleSetupDl[];
 extern f32 D_8025D02C;
 
 void obj074ChildBInit(s32 arg0, obj074Init_Node **arg1) {
@@ -15,7 +15,7 @@ void obj074ChildBInit(s32 arg0, obj074Init_Node **arg1) {
     objSetDobjKindModel((void *) arg0, 0, 0x4B2, 0);
     objTexAnimStartRoot(arg0, 0x4B2, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 = 0x60300;
-    (*arg1)->unk30->unk30 = (u32) ((u32) &D_80175C58 | 0x40000000);
+    (*arg1)->unk30->unk30 = (u32) ((u32) &gParticleSetupDl | 0x40000000);
     (*arg1)->unk30->unk18 = 0.0500000007f;
     (*arg1)->unk30->unk1C = 0.0500000007f;
     (*arg1)->unk30->unk20 = 0.0500000007f;

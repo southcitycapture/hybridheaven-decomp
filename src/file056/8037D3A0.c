@@ -581,7 +581,7 @@ typedef struct pauseTechListBuild_StructEnt {
     u8 unk0;
     u8 pad[5];
 } pauseTechListBuild_StructEnt;
-extern pauseTechListBuild_StructEnt D_80183CE0[];
+extern pauseTechListBuild_StructEnt gTechSkillTables[];
 extern u8 D_8038A960[];
 void pauseTextPadRight(u8 *arg0, u8 *arg1, s32 arg2);
 
@@ -618,7 +618,7 @@ void pauseTechDrawList(void *arg0) {
     for (i = 0, idx = ((pauseTechDrawList_Struct *)arg0)->unk96; i < 10; idx++, i++) {
         v = D_8038A960[idx];
         if ((s32)v < 0xFF && done == 0) {
-            pauseTextPadRight(sp60, gTechNames[v], (u8)(s1 = ((pauseTechDrawList_StructEntry *)D_80183CE0)[v].unk3));
+            pauseTextPadRight(sp60, gTechNames[v], (u8)(s1 = ((pauseTechDrawList_StructEntry *)gTechSkillTables)[v].unk3));
             B_8001B204(j++, 0x37, (y << 16) >> 16, D_803899FC, 0xFF, 0, sp60, s1);
         } else {
             done = 1;
@@ -630,7 +630,7 @@ void pauseTechDrawList(void *arg0) {
 }
 #undef pauseTextPadRight
 
-#define D_80183CE0 D_80183CE0__pauseTechListBuild
+#define gTechSkillTables gTechSkillTables__pauseTechListBuild
 #define pauseTechDrawList pauseTechDrawList__pauseTechListBuild
 #define pauseTechListBuild_StructEnt pauseTechListBuild_StructEnt__pauseTechListBuild
 void pauseTechDrawList(void *arg0);
@@ -647,7 +647,7 @@ typedef struct pauseTechListBuild_StructEnt {
     u8 pad[5];
 } pauseTechListBuild_StructEnt;
 
-extern pauseTechListBuild_StructEnt D_80183CE0[];
+extern pauseTechListBuild_StructEnt gTechSkillTables[];
 extern pauseTechListBuild_StructTable D_80388CD8;
 extern pauseTechListBuild_StructTable D_80388CDC;
 
@@ -661,7 +661,7 @@ u8 pauseTechListBuild(void *arg0) {
     count = 0;
     for (i = sp34.data[((pauseTechListBuild_StructObj *)arg0)->unk97];
          i < sp30.data[((pauseTechListBuild_StructObj *)arg0)->unk97]; i++) {
-        if (D_80183CE0[i].unk0 != 0) {
+        if (gTechSkillTables[i].unk0 != 0) {
             D_8038A960[count] = i;
             count++;
         }
@@ -672,7 +672,7 @@ u8 pauseTechListBuild(void *arg0) {
     pauseTechDrawList(arg0);
     return saved;
 }
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef pauseTechDrawList
 #undef pauseTechListBuild_StructEnt
 

@@ -76,9 +76,9 @@ typedef struct msgLinesInitCam_StructEnt {
 #define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
 typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 extern msgLinesInitCam_BlkE00 D_800FB3C0[];
-#define B700 D_800F51C0
+#define B700 gMsgLineTex
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
 extern s32 D_80116E80(u16);

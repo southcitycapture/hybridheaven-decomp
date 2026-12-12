@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *D_8038D8D0;
+extern void *gDemoMeshDobjs;
 typedef struct demo25Cut0Task3Thread0Act1_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -28,7 +28,7 @@ typedef struct demo25Cut0Task3Thread0Act1_Struct1 {
     u8 pad0[0x30];
     demo25Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo25Cut0Task3Thread0Act1_Struct1;
-#define O(i) (((demo25Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)[i]->unk30)
+#define O(i) (((demo25Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)[i]->unk30)
 
 
 typedef struct demo25Cut0Task3Thread0Act1_Vec {
@@ -37,11 +37,11 @@ typedef struct demo25Cut0Task3Thread0Act1_Vec {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
-extern s32 D_8038D8CC;
-extern u8 D_801D9768[];
-extern u8 D_801D96C8[];
-extern u8 D_801DA058[];
-extern u8 D_801DA0B8[];
+extern s32 gDemoMeshObj;
+extern u8 gDemoTexCutoutDl[];
+extern u8 gDemoTexPrimAlphaXluDl[];
+extern u8 gDemoTexDecalCutoutDl[];
+extern u8 gDemoGlowDecalXluDl[];
 extern demo25Cut0Task3Thread0Act1_Vec D_801E7200;
 extern demo25Cut0Task3Thread0Act1_Vec D_801E7210;
 extern demo25Cut0Task3Thread0Act1_Vec D_801E7220;
@@ -70,35 +70,35 @@ s32 demo25Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     sp48 = D_801E7250;
     sp38 = D_801E7260;
     sp28 = D_801E7270;
-    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(gDemoMeshObj, &sp88);
     goto l1;
 l1:
-    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(gDemoMeshObj, &sp88);
     goto l2;
 l2:
-    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(gDemoMeshObj, &sp88);
     goto l3;
 l3:
-    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(gDemoMeshObj, &sp88);
     goto l4;
 l4:
-    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(gDemoMeshObj, &sp88);
     goto l5;
 l5:
-    dobjCreate(D_8038D8CC, &sp88);
-    dobjCreate(D_8038D8CC, &sp58);
-    dobjCreate(D_8038D8CC, &sp48);
-    dobjCreate(D_8038D8CC, &sp48);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x470, 6);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x470, 7);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x470, 6);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x470, 7);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x470, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x470, 2);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x470, 3);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x470, 4);
-    objSetDobjKindModel(D_8038D8CC, 8, 0x470, 8);
+    dobjCreate(gDemoMeshObj, &sp88);
+    dobjCreate(gDemoMeshObj, &sp58);
+    dobjCreate(gDemoMeshObj, &sp48);
+    dobjCreate(gDemoMeshObj, &sp48);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x470, 6);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x470, 7);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x470, 6);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x470, 7);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x470, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x470, 2);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x470, 3);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x470, 4);
+    objSetDobjKindModel(gDemoMeshObj, 8, 0x470, 8);
     flags = 0x100;
     O(0)->unk4 = 0.0f;
     O(0)->unk8 = 0.0f;
@@ -139,7 +139,7 @@ l5:
     O(5)->unk8 = 0.0f;
     O(5)->unkC = 0.0f;
     O(5)->unk12 = 0;
-    O(5)->unk30 = (s32)D_801D9768 | 0x40000000;
+    O(5)->unk30 = (s32)gDemoTexCutoutDl | 0x40000000;
     O(5)->unk24 = flags;
     O(5)->unk48 = 0xFF;
     O(5)->unk49 = 0xFF;
@@ -152,7 +152,7 @@ l5:
     O(6)->unk8 = 0.0f;
     O(6)->unkC = 0.0f;
     O(6)->unk12 = 0;
-    O(6)->unk30 = (s32)D_801D96C8 | 0x40000000;
+    O(6)->unk30 = (s32)gDemoTexPrimAlphaXluDl | 0x40000000;
     O(6)->unk24 = flags;
     O(6)->unk48 = 0xFF;
     O(6)->unk49 = 0xFF;
@@ -162,7 +162,7 @@ l5:
     O(7)->unk8 = 0.0f;
     O(7)->unkC = 0.0f;
     O(7)->unk12 = 0;
-    O(7)->unk30 = (s32)D_801DA058 | 0x40000000;
+    O(7)->unk30 = (s32)gDemoTexDecalCutoutDl | 0x40000000;
     O(7)->unk24 = flags;
     O(7)->unk48 = 0xFF;
     O(7)->unk49 = 0xFF;
@@ -172,7 +172,7 @@ l5:
     O(8)->unk8 = 0.0f;
     O(8)->unkC = 0.0f;
     O(8)->unk12 = 0;
-    O(8)->unk30 = (s32)D_801DA0B8 | 0x40000000;
+    O(8)->unk30 = (s32)gDemoGlowDecalXluDl | 0x40000000;
     O(8)->unk24 = 0x300;
     O(8)->unk48 = 0;
     O(8)->unk49 = 0;

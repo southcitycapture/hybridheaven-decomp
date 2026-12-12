@@ -12,7 +12,7 @@ struct demo15Cut0Task3Thread2Act5Wait_Struct_Outer {
 
 s32 demo15Cut0Task3Thread2Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xD0896A) != 0) {
-        ((struct demo15Cut0Task3Thread2Act5Wait_Struct_Outer *)D_8038D8D0)->inner->flag = 1;
+        ((struct demo15Cut0Task3Thread2Act5Wait_Struct_Outer *)gDemoMeshDobjs)->inner->flag = 1;
         return 6;
     }
     return 5;

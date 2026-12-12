@@ -27,7 +27,7 @@ typedef struct obj154Init_StructGlob {
 } obj154Init_StructGlob;
 
 extern void *doorGetByIndex(s32);
-extern u8 D_8024FDC0[];
+extern u8 gObj154Script[];
 extern f32 D_80252568;
 
 extern void gobjSetMidProc(s32 arg0, void *arg1);
@@ -46,7 +46,7 @@ void obj154Init(s32 arg0, s32 arg1) {
         dz = -25.0f - v->unkC;
         if (!((dy * dy + dx * dx + dz * dz) > 900.0f)) {
             camRequestOperation1(0);
-            kugutuScriptInit(arg0, D_8024FDC0);
+            kugutuScriptInit(arg0, gObj154Script);
             ((obj154Init_StructGlob *)&gGameWork)->unk1100 = arg0;
             ((obj154Init_StructGlob *)&gGameWork)->unk10A0 = (s32) ((obj154Init_StructGlob *)&gGameWork)->unk40;
             r = doorGetByIndex(0);

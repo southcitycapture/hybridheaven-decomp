@@ -22,11 +22,11 @@ void obj103Timeline(struct obj103Timeline_Struct *arg0, s32 arg1) {
     if (temp != 0x10E) goto end;
     if (1) goto c10E;
 c3C:
-    motionModelPlay(D_80246C70, D_80244454);
-    motionModelAddRotY(D_80246C70, -0x9C7);
+    motionModelPlay(gObj103MotionModel, D_80244454);
+    motionModelAddRotY(gObj103MotionModel, -0x9C7);
     if (1) goto end;
 c87:
-    motionModelBlendThenPlay(D_80246C70, D_80244460, 0x14);
+    motionModelBlendThenPlay(gObj103MotionModel, D_80244460, 0x14);
     if (1) goto end;
 cF0:
     encounterBannerShow();

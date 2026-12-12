@@ -1,6 +1,6 @@
 #include "common.h"
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
 extern msgLinesInitCam_BlkE00 D_800FB3C0[];
 extern s64 D_801077C0[];
@@ -105,7 +105,7 @@ void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
         arg1[i]->unk2C->s8 = 0;
         arg1[i]->unk2C->bA = 0;
         arg1[i]->unk2C->bB = i & 1;
-        arg1[i]->unk2C->p0C = &D_800F51C0[i >> 1];
+        arg1[i]->unk2C->p0C = &gMsgLineTex[i >> 1];
         arg1[i]->unk2C->p10 = &D_800FB3C0[i >> 1];
         arg1[i]->unk2C->p14 = &E8[i].f;
         arg1[i]->unk2C->p18 = &E8[i].g;

@@ -69,7 +69,7 @@ typedef struct obj092Init_StructG {
 extern obj092Init_StructG gGameWork;
 typedef struct obj092Init_StructV { s32 w[4]; } obj092Init_StructV;
 extern obj092Init_StructV gSdataModelDobjDesc;
-extern u8 D_8017AF38[];
+extern u8 gModelSetupDlLitFog[];
 extern void a05S08DemoCamLine14E();
 extern void objCommonDestruct();
 extern s32 objStructStart();
@@ -102,7 +102,7 @@ void obj092Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         arg0->unk98 = 462.0f;
         objSetDobjKindModel(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;
-        (*arg1)->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)gModelSetupDlLitFog | 0x40000000;
         ((obj092Init_StructA *)(*arg1)->unk30)->unk4 = (f32)((f64)mathCosTbl13(arg0->unk9C) * 46.0 + (f64)arg0->unk90);
         ((obj092Init_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
         ((obj092Init_StructA *)(*arg1)->unk30)->unkC = (f32)((f64)arg0->unk98 - (f64)mathSinTbl13(arg0->unk9C) * 46.0);

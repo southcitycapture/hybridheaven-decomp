@@ -4,7 +4,7 @@ typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
 } fileQueueLoadList_Struct;
-extern fileQueueLoadList_Struct D_800892B0;
+extern fileQueueLoadList_Struct gMainWork;
 s32 fileLoadStep(s32, s32);
 extern s32 heapMalloc();
 
@@ -27,12 +27,12 @@ s32 fileLoadAllocStep(s32 arg0) {
 
     if (D_8008D558 == 0) {
         entry = (fileLoadAllocStep_StructEntry *) ((s32) &gFileRamRangeTable[arg0 * 2] - 8);
-        ((fileLoadAllocStep_StructState *) &D_800892B0)->data =
+        ((fileLoadAllocStep_StructState *) &gMainWork)->data =
             heapMalloc(entry->end - entry->start);
-        resRefRegister(arg0, ((fileLoadAllocStep_StructState *) &D_800892B0)->data);
+        resRefRegister(arg0, ((fileLoadAllocStep_StructState *) &gMainWork)->data);
     }
-    if (fileLoadStep(arg0, ((fileLoadAllocStep_StructState *) &D_800892B0)->data) == 0) {
+    if (fileLoadStep(arg0, ((fileLoadAllocStep_StructState *) &gMainWork)->data) == 0) {
         return 0;
     }
-    return ((fileLoadAllocStep_StructState *) &D_800892B0)->data;
+    return ((fileLoadAllocStep_StructState *) &gMainWork)->data;
 }

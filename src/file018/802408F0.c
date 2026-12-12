@@ -621,7 +621,7 @@ typedef struct obj071Model9Setup_Arg {
 } obj071Model9Setup_Arg;
 
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_80254470[];
+extern u8 gObj071Model9Gfx[];
 extern u8 D_80254520[];
 extern u8 D_80254580[];
 extern void *dobjCreateWrapper(s32, void *);
@@ -644,7 +644,7 @@ void obj071Model9Setup(obj071Model9Setup_Arg *arg0, obj071Model9Setup_Obj **arg1
         objSetDobjKindModel((s32)arg0, i, 9, 1);
         dobjSetPriority(arg1[i], 0x80000500);
         arg1[i]->unk30->unk24 |= 0x100;
-        arg1[i]->unk30->unk30 = (s32)D_80254470 | 0x40000000;
+        arg1[i]->unk30->unk30 = (s32)gObj071Model9Gfx | 0x40000000;
         arg1[i]->unk30->unk48 = 0;
         arg1[i]->unk30->unk49 = 0xFF;
         arg1[i]->unk30->unk4A = 0;
@@ -1184,10 +1184,10 @@ void obj069ScriptBegin(s32 arg0, s32 arg1) {
 #undef gobjSetMidProc
 
 #define gGameWork gGameWork__obj069ScriptRun
-#define D_8025C6F0 D_8025C6F0__obj069ScriptRun
-#define D_8025C71C D_8025C71C__obj069ScriptRun
-#define D_8025C720 D_8025C720__obj069ScriptRun
-#define D_8025C724 D_8025C724__obj069ScriptRun
+#define gObj114Instance gObj114Instance__obj069ScriptRun
+#define gObj114Node6X gObj114Node6X__obj069ScriptRun
+#define gObj114Node6Y gObj114Node6Y__obj069ScriptRun
+#define gObj114Node6Z gObj114Node6Z__obj069ScriptRun
 #define obj072StartScript_Struct obj072StartScript_Struct__obj069ScriptRun
 struct obj072StartScript_Struct {
     u8 pad0[0x40];
@@ -1207,30 +1207,30 @@ typedef struct obj069ScriptRun_Struct {
     s32 unk106C;
 } obj069ScriptRun_Struct;
 
-extern s32 D_8025C6F0;
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern s32 gObj114Instance;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 
 void obj069ScriptRun(s32 arg0) {
     if (kugutuScriptRun() != 0) {
         gobjSetMidProc(arg0, objCommonHumanDestruct);
     }
-    if (D_8025C6F0 == 0) {
+    if (gObj114Instance == 0) {
         return;
     } else {
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk1064 = (s32)(D_8025C71C * 1000.0f);
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk1068 = (s32)(D_8025C720 * 1000.0f);
-        ((obj069ScriptRun_Struct *)&gGameWork)->unk106C = (s32)(D_8025C724 * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1064 = (s32)(gObj114Node6X * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk1068 = (s32)(gObj114Node6Y * 1000.0f);
+        ((obj069ScriptRun_Struct *)&gGameWork)->unk106C = (s32)(gObj114Node6Z * 1000.0f);
         return;
     }
     return;
 }
 #undef gGameWork
-#undef D_8025C6F0
-#undef D_8025C71C
-#undef D_8025C720
-#undef D_8025C724
+#undef gObj114Instance
+#undef gObj114Node6X
+#undef gObj114Node6Y
+#undef gObj114Node6Z
 #undef obj072StartScript_Struct
 
 void func_80241D7C(void) {
@@ -1418,7 +1418,7 @@ void obj070ChildDChangeRoom(obj070ChildDChangeRoom_Struct0 *arg0, obj070ChildDCh
 #define obj072StartScript obj072StartScript__obj072Main
 void obj072StartScript(s32 arg0, s32 arg1);
 
-extern u8 D_8025C6FB;
+extern u8 gObj114Stage;
 
 typedef struct obj072Main_Struct1 {
     u8 pad0[0x2];
@@ -1435,7 +1435,7 @@ typedef struct obj072Main_Struct0 {
 } obj072Main_Struct0;
 
 void obj072Main(obj072Main_Struct0 *arg0, s32 arg1) {
-    if (D_8025C6FB == 0x64 && objStructStart((s32)arg0, objCommonHumanDestruct) != 0) {
+    if (gObj114Stage == 0x64 && objStructStart((s32)arg0, objCommonHumanDestruct) != 0) {
         arg0->unk18 = humanoidPre;
         arg0->unk20 = humanoidAft;
         modelCreate(arg0, arg0->unk38->unk2, 2, 4, obj072StartScript);

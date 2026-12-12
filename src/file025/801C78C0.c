@@ -125,12 +125,12 @@ void demo09ScreenTintSetVisible(s32 arg0) {
 
 extern s32 D_801DA644;
 extern s32 D_801DA648;
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 
 extern u8 D_801DA64C[];
 
 s32 demo15Model1095Create(void) {
-    if (gobjCreateChild(D_8038D8CC, D_801DA64C) == NULL) {
+    if (gobjCreateChild(gDemoMeshObj, D_801DA64C) == NULL) {
         return 0;
     }
     D_801DA644 = 1;
@@ -250,7 +250,7 @@ s32 demo15Sprite733Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
 
     extern void demoCamShakeStart();
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA660);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA660);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -338,7 +338,7 @@ extern u8 D_801DA684[];
 s32 demoScriptSpriteCreate(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, s32 arg9, s32 arg10) {
     demoScriptSpriteCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA684);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA684);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -447,7 +447,7 @@ extern u8 D_801DA69C[];
 s32 demo14Sprite733LoopCreate(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
     demo14Sprite733LoopCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA69C);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA69C);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -729,7 +729,7 @@ extern u8 D_801DA6F0[];
 s32 demo10Sprite1138Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, u16 arg5) {
     struct demo10Sprite1138Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild((s32) D_8038D8CC, D_801DA6F0);
+    temp_v0 = gobjCreateChild((s32) gDemoMeshObj, D_801DA6F0);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -765,7 +765,7 @@ typedef struct demo15Sprite733LoopCreate_Struct {
 s32 demo15Sprite733LoopCreate(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u16 arg6) {
     struct demo15Sprite733LoopCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA704);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA704);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -822,7 +822,7 @@ struct demo10FallSpriteCreate_Struct {
 s32 demo10FallSpriteCreate(f32 arg0, f32 arg1, f32 arg2) {
     struct demo10FallSpriteCreate_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA724);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA724);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -857,7 +857,7 @@ typedef struct demo18Sprite882Create_Struct {
 s32 demo18Sprite882Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u16 arg8) {
     demo18Sprite882Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, &D_801DA738);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, &D_801DA738);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -894,7 +894,7 @@ typedef struct demo27Sprite882Create_Struct {
 s32 demo27Sprite882Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u16 arg8) {
     demo27Sprite882Create_Struct *temp_v0;
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, &D_801DA74C);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, &D_801DA74C);
     if (temp_v0 == NULL) {
         return 0;
     }
@@ -986,7 +986,7 @@ typedef struct demo10FallSpriteInit_K {
 
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
-extern u8 D_801D8E60[];
+extern u8 gDemoSprite168Dl[];
 extern void demo10FallSpriteMain();
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
@@ -1017,7 +1017,7 @@ void demo10FallSpriteInit(demo10FallSpriteInit_Obj *arg0, demo10FallSpriteInit_S
     *(f32 *)(P + 0x18) = k[5];
     *(f32 *)(P + 0x1C) = k[5];
     *(f32 *)(P + 0x20) = k[5];
-    *(s32 *)(P + 0x30) = (s32)D_801D8E60 | 0x40000000;
+    *(s32 *)(P + 0x30) = (s32)gDemoSprite168Dl | 0x40000000;
     gobjSetMidProc((s32)arg0, demo10FallSpriteMain);
 }
 #undef k
@@ -1254,7 +1254,7 @@ typedef struct demoScriptSpriteInit_Struct1 {
 
 extern u8 D_801DA798[];
 extern u8 D_801DA7A8[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoGlowXluDl[];
 extern void demo15Model1095Main();
 #define demo15Model1095Init demo15Model1095Init__decl1283
 void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1);
@@ -1331,7 +1331,7 @@ void demo15Model1095Init(s32 arg0, demoScriptSpriteInit_Struct1 **arg1) {
     arg1[i]->unk30->unk18 = 1.0f; \
     arg1[i]->unk30->unk1C = 1.0f; \
     arg1[i]->unk30->unk20 = 1.0f; \
-    arg1[i]->unk30->unk30 = (u32)D_801D9FE8 | 0x40000000;
+    arg1[i]->unk30->unk30 = (u32)gDemoGlowXluDl | 0x40000000;
     INIT(0, 0x30, 0)
     INIT(1, 0x30, 0)
     INIT(2, 0x48, 8)
@@ -1487,7 +1487,7 @@ typedef struct demo15Sprite733Init_Arg {
 } demo15Sprite733Init_Arg;
 
 extern u8 D_801DA7B8[];
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 
 extern void demo15Sprite733Main();
 
@@ -1495,7 +1495,7 @@ void demo15Sprite733Init(demo15Sprite733Init_Arg *arg0, demo15Sprite733Init_Oute
     dobjCreate((s32)arg0, D_801DA7B8);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = (s32)D_801D9908;
+    (*arg1)->unk30->unk28 = (s32)gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
@@ -1556,7 +1556,7 @@ typedef struct demoScriptSpriteInit_Struct0 {
     u8 unkB2;
 } demoScriptSpriteInit_Struct0;
 
-extern u8 D_801D8FA0[];
+extern u8 gDemoSprite733Dl[];
 extern u8 D_801DA818[];
 #define demoScriptSpriteMain demoScriptSpriteMain__decl1587
 extern u8 demoScriptSpriteMain[];
@@ -1591,7 +1591,7 @@ void demoScriptSpriteInit(demoScriptSpriteInit_Struct0 *arg0, demoScriptSpriteIn
     (*arg1)->unk30->unk4D = 0xFF;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    (*arg1)->unk30->unk30 = (u32)D_801D8FA0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32)gDemoSprite733Dl | 0x40000000;
     gobjSetMidProc((s32)arg0, (void (*)(void))demoScriptSpriteMain);
 }
 #undef demoScriptSpriteMain
@@ -1744,7 +1744,7 @@ void demo14Sprite733LoopInit(struct demo14Sprite733LoopInit_Arg *arg0, struct de
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0;
     (*arg1)->unk30->unk4F = 0xFF;
-    (*arg1)->unk30->unk30 = (u8 *)((s32)D_801D8FA0 | 0x40000000);
+    (*arg1)->unk30->unk30 = (u8 *)((s32)gDemoSprite733Dl | 0x40000000);
     gobjSetMidProc((s32)arg0, (void (*)(void))demo14Sprite733LoopMain);
 }
 #undef demo14Sprite733LoopMain
@@ -1902,7 +1902,7 @@ void demo18Sprite733AInit(demo18Sprite733AInit_StructA *arg0, demo18Sprite733AIn
     dobjCreate((s32) arg0, D_801DA8F0);
     gobjCollectDobjs((s32) arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x2DD, 0);
@@ -2148,7 +2148,7 @@ void demo18Sprite733BInit(demo15Sprite733Create_Struct *arg0, demo18Sprite733BIn
     dobjCreate((s32)arg0, D_801DA950);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);
@@ -2376,7 +2376,7 @@ typedef struct demo26Sprite1137Init_G {
 } demo26Sprite1137Init_G;
 
 extern demo18Sprite733AInit_StructE *D_801BBCD8;
-extern u8 D_801D9B60[];
+extern u8 gDemoBillboard16Dl[];
 extern u8 D_801DA9B0[];
 extern void demo26Sprite1137Main();
 
@@ -2444,7 +2444,7 @@ void demo26Sprite1137Init(demo26Sprite1137Init_StructP *arg0, demo26Sprite1137In
   dobjCreate((s32) arg0, D_801DA9B0);
   gobjCollectDobjs((s32) arg0);
   arg1->unk0->unk30->unk30 = 0;
-  arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
+  arg1->unk0->unk30->unk28 = (s32) gDemoBillboard16Dl;
   *((s16 *) arg1->unk0->unk30) = 0;
   arg1->unk0->unk30->unk2C = 0;
   kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
@@ -2563,7 +2563,7 @@ void demo26Sprite1137Main(demo26Sprite1137Main_StructObj *arg0, demo26Sprite1137
 #undef demo18Sprite733AInit_StructE
 
 
-extern u8 D_801D9F00[];
+extern u8 gDemoGlowNoZDl[];
 extern u8 D_801DA9E0[];
 
 extern u8 demo18Model883Arc[];
@@ -2646,7 +2646,7 @@ void demo18Model883Init(demo15Sprite733Create_Struct *arg0, demo18Sprite733BInit
   gobjCollectDobjs((s32) arg0);
   objSetDobjKindModel(arg0, 0, 0x373, 1);
   k = (0.009999999776482582f);
-  (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
+  (*arg1)->unk30->unk30 = ((s32) gDemoGlowNoZDl) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unkA0;
   (*arg1)->unk30->unkC = arg0->unk94;
@@ -2842,7 +2842,7 @@ void demo18Sprite882Init(demo18Sprite882Init_StructP *arg0, demo18Sprite882Init_
     dobjCreate((s32)arg0, D_801DA9F0);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9B60;
+    (*arg1)->unk30->unk28 = gDemoBillboard16Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x372, 0);
@@ -3185,7 +3185,7 @@ void demo10Sprite1138Init(demo10Sprite1138Init_Arg *arg0, demo10Sprite1138Init_O
     dobjCreate((s32)arg0, D_801DAA10);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = (s32)D_801D9908;
+    (*arg1)->unk30->unk28 = (s32)gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x472, 0);
@@ -3347,7 +3347,7 @@ void demo15Sprite733LoopInit(struct demo15Sprite733LoopInit_Arg *arg0, struct de
     dobjCreate((s32)arg0, D_801DAA50);
     gobjCollectDobjs((s32)arg0);
     *(u32 *)((u8 *)(*arg1)->unk30 + 0x30) = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0);

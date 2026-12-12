@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 gSdataModelDobjDesc[];
 extern s8 D_801BBD54;
-extern u8 D_8038F800[];
-extern u8 D_80400000[];
+extern u8 gFrameBuffers[];
+extern u8 gFrameBuffersHiRes[];
 typedef struct wipeFadeInit_Gfx {
     u32 w0;
     u32 w1;
@@ -106,14 +106,14 @@ void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1)
                 arg1[i]->unk30->unk1C = 0.0117f;
                 arg1[i]->unk30->unk4 = 0.0f;
                 arg1[i]->unk30->unk8 = 0.2f;
-                { GFX(0xFD100000, (u32)(D_80400000 + 0x200000 + i * 0x1E00)); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x982A0); GFX(0xF2000000, 0x9FC008); }
+                { GFX(0xFD100000, (u32)(gFrameBuffersHiRes + 0x200000 + i * 0x1E00)); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x982A0); GFX(0xF2000000, 0x9FC008); }
                 GFX(0x01004008, (u32)D_80179708[i * 4]);
             } else {
                 arg1[i]->unk30->unk18 = 0.01f;
                 arg1[i]->unk30->unk1C = 0.01f;
                 arg1[i]->unk30->unk4 = 0.0f;
                 arg1[i]->unk30->unk8 = 0.0f;
-                { GFX(0xFD100000, (u32)(D_8038F800 + 0x4B000 + i * 0xF00)); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x98290); GFX(0xF2000000, 0x4FC014); }
+                { GFX(0xFD100000, (u32)(gFrameBuffers + 0x4B000 + i * 0xF00)); GFX(0xF5100000, 0x07098290); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F01A); GFX(0xE7000000, 0); GFX(0xF510A000, 0x98290); GFX(0xF2000000, 0x4FC014); }
                 GFX(0x01004008, (u32)&D_80178D48[i * 4]);
             }
             GFX(0x06000204, 0x20604);

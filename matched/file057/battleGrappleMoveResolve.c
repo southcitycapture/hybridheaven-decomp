@@ -58,7 +58,7 @@ extern void battleCommitCommandCost(void);
 extern void battleCountCommands(void);
 extern void battleGrappleBreak();
 extern u8 gTechTable[];
-extern battleGrappleMoveLand_Struct D_80385650;
+extern battleGrappleMoveLand_Struct gBattleGrappleIdleMotionReq;
 extern void battleGrappleControl();
 extern struct battleGrappleMoveLandByTech_Struct *D_803677B0(u8);
 #define G ((battleGrappleMoveResolve_StructG *)gGameWork)
@@ -117,13 +117,13 @@ void battleGrappleMoveResolve(battleGrappleMoveWaitStep_Struct *arg0, s32 arg1) 
             return;
         }
         t = &sa->v;
-        *t = D_80385650;
+        *t = gBattleGrappleIdleMotionReq;
         if (a->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
         humanoidSetBodyMotion(arg1, *t);
         a->b30_7 = 0;
         a->b38_0 = 1;
         gobjSetMidProc((s32)arg0, battleGrappleControl);
-        sb->v = D_80385650;
+        sb->v = gBattleGrappleIdleMotionReq;
         t = &sb->v;
         if (b->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
         gobjCollectDobjs(o);

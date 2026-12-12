@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 struct demo11Cut0Task4Thread0Act15_StructData {
     u8 pad[4];
     f32 x, y, z;
@@ -19,7 +19,7 @@ struct demo11Cut0Task4Thread0Act15_StructNode {
     u8 pad[8];
     struct demo11Cut0Task4Thread0Act15_StructMid *mid;
 };
-#define NODE (*(struct demo11Cut0Task4Thread0Act15_StructNode **)D_801DAB14)
+#define NODE (*(struct demo11Cut0Task4Thread0Act15_StructNode **)gDemoTask4Obj)
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32 arg0, s32 arg1, f32 arg2);
 extern void demoTimerStop(s32 arg0, s32 arg1);

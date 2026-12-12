@@ -11,12 +11,12 @@ extern void sndPlay2(s32);
 extern void gameSetFrameInterval(s32);
 extern u8 D_8038DC70[];
 extern u8 D_8038DC84[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffers[];
 extern u8 func_801BF1A0[];
 
 void bootStartLogo(s32 arg0, s32 arg1) {
     sndPlay2(1);
-    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    heapInit(func_801BF1A0, gFrameBuffers - func_801BF1A0);
     resClearTable();
     initobj(0xA, 0x14, 0x14, 0x14, 0x14);
     resAllocTop(0xC000);

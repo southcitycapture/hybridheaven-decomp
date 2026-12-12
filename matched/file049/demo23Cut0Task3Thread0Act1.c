@@ -11,7 +11,7 @@ typedef struct demo23Cut0Task3Thread1Act4_StructA {
     u8 pad[0xC];
     demo23Cut0Task3Thread1Act4_StructB *unkC;
 } demo23Cut0Task3Thread1Act4_StructA;
-extern demo23Cut0Task3Thread1Act4_StructA *D_8038D8D0;
+extern demo23Cut0Task3Thread1Act4_StructA *gDemoMeshDobjs;
 
 
 
@@ -48,16 +48,16 @@ extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern u8 D_8038D89C[];
-extern s32 D_8038D8CC;
-extern u8 D_801E70CC[];
-extern u8 D_801D9768[];
+extern s32 gDemoMeshObj;
+extern u8 gDemo23Cut0Task3DobjDesc[];
+extern u8 gDemoTexCutoutDl[];
 extern u8 D_801D97C0[];
 extern u8 D_801D9628[];
-extern u8 D_801D96C8[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoTexPrimAlphaXluDl[];
+extern u8 gDemoGlowXluDl[];
 extern const f32 D_801E76DC;
 
-#define E2968_OBJ(i) ((*(demo23Cut0Task3Thread0Act1_StructA **)&D_8038D8D0)->items[(i)])
+#define E2968_OBJ(i) ((*(demo23Cut0Task3Thread0Act1_StructA **)&gDemoMeshDobjs)->items[(i)])
 #define E2968_DATA(i) (E2968_OBJ(i)->data)
 #define E2968_SETUP(i, tex, sz) \
     do { E2968_DATA(i)->image = (s32)(tex) | 0x40000000; } while (0); \
@@ -79,35 +79,35 @@ s32 demo23Cut0Task3Thread0Act1(s32 arg0, s32 arg1)
 {
     s32 i;
 
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, D_801E70CC);
-    dobjCreate(D_8038D8CC, D_801E70CC);
-    dobjCreate(D_8038D8CC, D_801E70CC);
-    dobjCreate(D_8038D8CC, D_801E70CC);
-    dobjCreate(D_8038D8CC, D_8038D89C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, gDemo23Cut0Task3DobjDesc);
+    dobjCreate(gDemoMeshObj, gDemo23Cut0Task3DobjDesc);
+    dobjCreate(gDemoMeshObj, gDemo23Cut0Task3DobjDesc);
+    dobjCreate(gDemoMeshObj, gDemo23Cut0Task3DobjDesc);
+    dobjCreate(gDemoMeshObj, D_8038D89C);
     for (i = 0; i < 5; i++) {
-        dobjCreate(D_8038D8CC, D_801E70CC);
+        dobjCreate(gDemoMeshObj, gDemo23Cut0Task3DobjDesc);
     }
     i = 0;
     do {
-        dobjCreate(D_8038D8CC, D_8038D89C);
+        dobjCreate(gDemoMeshObj, D_8038D89C);
         i++;
     } while (i < 4);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x46A, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x46A, 1);
-    E2968_SETUP(1, D_801D9768, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x46A, 2);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x46A, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x46A, 1);
+    E2968_SETUP(1, gDemoTexCutoutDl, 0x100);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x46A, 2);
     E2968_SETUP(2, D_801D97C0, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x46A, 3);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x46A, 3);
     E2968_SETUP(3, D_801D97C0, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x46A, 4);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x46A, 4);
     E2968_SETUP(4, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x4D9, 0);
-    E2968_SETUP(5, D_801D96C8, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x46A, 9);
-    E2968_DATA(6)->image = (s32)D_801D9FE8 | 0x40000000;
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x4D9, 0);
+    E2968_SETUP(5, gDemoTexPrimAlphaXluDl, 0x100);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x46A, 9);
+    E2968_DATA(6)->image = (s32)gDemoGlowXluDl | 0x40000000;
     E2968_DATA(6)->size = 0x300;
     E2968_DATA(6)->color[0] = 0xFF;
     E2968_DATA(6)->color[1] = 0xFF;
@@ -117,26 +117,26 @@ s32 demo23Cut0Task3Thread0Act1(s32 arg0, s32 arg1)
     E2968_DATA(6)->color[5] = 0xFF;
     E2968_DATA(6)->color[6] = 0xFF;
     E2968_DATA(6)->color[7] = 0x7F;
-    objSetDobjKindModel(D_8038D8CC, 7, 0x46A, 0xE);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x46A, 0xE);
     E2968_SETUP(7, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 8, 0x46A, 0xF);
+    objSetDobjKindModel(gDemoMeshObj, 8, 0x46A, 0xF);
     E2968_SETUP(8, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 9, 0x46A, 0x10);
+    objSetDobjKindModel(gDemoMeshObj, 9, 0x46A, 0x10);
     E2968_SETUP(9, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 0xA, 0x46A, 0x11);
+    objSetDobjKindModel(gDemoMeshObj, 0xA, 0x46A, 0x11);
     E2968_SETUP(10, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 0xB, 0x46A, 0x12);
+    objSetDobjKindModel(gDemoMeshObj, 0xB, 0x46A, 0x12);
     E2968_SETUP(11, D_801D9628, 0x100);
-    objSetDobjKindModel(D_8038D8CC, 0xC, 0x46A, 0xA);
+    objSetDobjKindModel(gDemoMeshObj, 0xC, 0x46A, 0xA);
     E2968_SETUP(12, D_801D9628, 0x100);
     E2968_OBJ(12)->visible = 0;
-    objSetDobjKindModel(D_8038D8CC, 0xD, 0x46A, 0xB);
+    objSetDobjKindModel(gDemoMeshObj, 0xD, 0x46A, 0xB);
     E2968_SETUP(13, D_801D9628, 0x100);
     E2968_OBJ(13)->visible = 0;
-    objSetDobjKindModel(D_8038D8CC, 0xE, 0x46A, 0xC);
+    objSetDobjKindModel(gDemoMeshObj, 0xE, 0x46A, 0xC);
     E2968_SETUP(14, D_801D9628, 0x100);
     E2968_OBJ(14)->visible = 0;
-    objSetDobjKindModel(D_8038D8CC, 0xF, 0x46A, 0xD);
+    objSetDobjKindModel(gDemoMeshObj, 0xF, 0x46A, 0xD);
     E2968_DATA(15)->image = (s32)D_801D9628 | 0x40000000;
     E2968_DATA(15)->size = 0x100;
     E2968_DATA(15)->color[0] = 0xFF;

@@ -23,7 +23,7 @@ void obj113BlendMotion4(obj113BlendMotion4_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C |= 0x80;
-    if (D_80242620() == 0 && D_80242714(arg0) == 0 && objMotionStep(arg1, sp2C, D_80258DA4, 0xA) == 0) {
+    if (D_80242620() == 0 && D_80242714(arg0) == 0 && objMotionStep(arg1, sp2C, gObj113Motion05, 0xA) == 0) {
         arg0->unk2C |= 0x80;
         motionPlay(arg1, *pp);
         if (objPlayerWithinXZ(arg0, 234.0f) == 0) {

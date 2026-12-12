@@ -20,7 +20,7 @@ struct demo14Cut0Task4Thread0Act2_Struct_B {
     u8 pad[0x8];
     struct demo14Cut0Task4Thread0Act2_Struct_C *unk8;
 };
-extern struct demo14Cut0Task4Thread0Act2_Struct_B *D_801DAB14;
+extern struct demo14Cut0Task4Thread0Act2_Struct_B *gDemoTask4Obj;
 extern s32 D_801E8468;
 extern f32 D_801E846C;
 extern f64 func_80034C24();
@@ -53,13 +53,13 @@ c0:
 c1:
     if (demoTimeElapsed(0x0234110B) != 0) {
         demoTimerStop(4, 1);
-        D_801E846C = ((struct demo14Cut0Task4Thread1Act6Wait_StructA *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8;
+        D_801E846C = ((struct demo14Cut0Task4Thread1Act6Wait_StructA *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8;
         demoTimerStart(4, 1);
         return 7;
     }
 tail:
     t = demoTimerGetMicros(4, 1);
     r = func_80034C24(t);
-    ((struct demo14Cut0Task4Thread1Act6Wait_StructA *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = (147.0f - D_801E846C) * ((f32)(r / 1000000.0) / time) + D_801E846C;
+    ((struct demo14Cut0Task4Thread1Act6Wait_StructA *)gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = (147.0f - D_801E846C) * ((f32)(r / 1000000.0) / time) + D_801E846C;
     return 6;
 }

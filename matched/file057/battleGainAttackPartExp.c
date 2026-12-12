@@ -6,7 +6,7 @@ extern u8 D_801BC3D8[];
 
 u16 battleLevelCapByDifficulty();
 
-extern u8 D_80240730[];
+extern u8 gBattleGrowthLog[];
 extern u16 D_80388D56[];
 extern u16 D_80388E1C[];
 extern u16 D_80388EE2[];
@@ -49,7 +49,7 @@ struct battleGainAttackPartExp_StructStats {
     u8 total;
 };
 
-#define STATS ((struct battleGainAttackPartExp_StructStats *)D_80240730)
+#define STATS ((struct battleGainAttackPartExp_StructStats *)gBattleGrowthLog)
 #define BYTE(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
 u8 battleGainAttackPartExp(struct battleGainAttackPartExp_StructActor *arg0)

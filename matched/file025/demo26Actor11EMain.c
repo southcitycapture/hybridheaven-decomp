@@ -25,17 +25,17 @@ void demo26Actor11EMain(struct demo26Actor11EMain_A *arg0, void *arg1) {
         gobjSetMidProc(arg0, (void (*)())D_801D87AC);
         return;
     }
-    if (D_801DBB74 != 0) {
+    if (gDemo26Actor11EMotionSetReq != 0) {
         gobjCollectDobjs((s32)arg0);
-        humanoidSetBodyMotion(gProcDobjs, *(struct demo26Actor11EMain_V *)D_801DBB74);
+        humanoidSetBodyMotion(gProcDobjs, *(struct demo26Actor11EMain_V *)gDemo26Actor11EMotionSetReq);
         v = arg0->p;
         ((struct demo26Actor11EMain_B *)v)->f = 1;
-        D_801DBB74 = 0;
+        gDemo26Actor11EMotionSetReq = 0;
     }
-    v = (void *)D_801DBB78;
+    v = (void *)gDemo26Actor11EMotionBlendReq;
     if (v != 0) {
         if (motionBlendToAll(arg1, arg0->p, *(struct demo26Actor11EMain_F *)v, (u32)((struct demo26Actor11EMain_F *)v)->c) != 0) {
-            D_801DBB78 = 0;
+            gDemo26Actor11EMotionBlendReq = 0;
         }
     } else {
         if (motionPlay(arg1, arg0->p) != 0) {

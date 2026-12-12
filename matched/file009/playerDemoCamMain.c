@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s8 D_801E4010;
+extern s8 gPlayerDemoCamMode;
 void playerDemoCamSetMode(s32 arg0);
 
 
@@ -138,7 +138,7 @@ void playerDemoCamMain(void *arg0, s32 arg1) {
     if (battleIsActive() == 1) {
         playerDemoCamSetMode(0);
     }
-    switch (*(u8 *)&D_801E4010) {
+    switch (*(u8 *)&gPlayerDemoCamMode) {
     case 0:
         break;
     case 1:

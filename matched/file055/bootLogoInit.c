@@ -19,7 +19,7 @@ extern void osViSetSpecialFeatures(s32, void *);
 extern u8 gNdataModelDobjDesc[];
 void bootLogoMain(s32 arg0, s32 arg1);
 void *bootLogoBuildDisplayList(void *arg0, void *arg1);
-extern s32 D_8038DBB4;
+extern s32 gBootLogoFirstTimer;
 extern s32 D_8038DBC4;
 
 void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
@@ -31,14 +31,14 @@ void bootLogoInit(s32 arg0, bootLogoInit_StructA **arg1) {
     (*arg1)->f28 = 2;
     osViSetSpecialFeatures(6, arg1);
     sndPlay2(1);
-    D_8038DBB0 = 0;
-    D_8038DBB4 = 0;
-    D_8038DBB8 = 0;
+    gBootLogoDone = 0;
+    gBootLogoFirstTimer = 0;
+    gBootLogoFirstStep = 0;
     D_8038DBC0 = 0;
     D_8038DBC4 = 0;
-    D_8038DBC8 = 0x14;
-    D_8038DBCC = 0;
-    D_8038DBD4 = 0;
+    gBootLogoInputDelay = 0x14;
+    gBootLogoSecondStep = 0;
+    gBootLogoSecondAlpha = 0;
     bootLogoBuildDisplayList(0, D_8038DDC4);
     gobjSetMidProc((void *)arg0, bootLogoMain);
 }

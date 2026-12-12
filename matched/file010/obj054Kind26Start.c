@@ -6,7 +6,7 @@ struct obj054Kind15Start_Local {
     s32 unkC;
 };
 extern struct obj054Kind15Start_Local gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern u8 D_80217B60[];
 extern void *dobjCreate(s32, void *);
@@ -56,7 +56,7 @@ void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Ki
     }
     D_80006214(arg0);
     arg1[0]->unk30->unk24 |= 0x400;
-    arg1[0]->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1[0]->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1[0]->unk30->unk10 = arg0->unkA0;
     arg1[0]->unk30->unk12 = arg0->unkA2;
     arg1[0]->unk30->unk14 = arg0->unkA4;

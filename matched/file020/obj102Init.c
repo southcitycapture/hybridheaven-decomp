@@ -56,8 +56,8 @@ void obj102WaitPlayer(void *arg0, s32 arg1);
 extern s32 objStructStart(void *, void *);
 extern s32 evtFlagTest(s32);
 extern s32 kindGetAddr(s32, s32);
-extern u8 D_8017B608[];
-extern u8 D_8017B6C0[];
+extern u8 gRenderSilhouetteFogXluDl[];
+extern u8 gRenderSilhouetteDecalDl[];
 extern u8 objCommonDestruct[];
 
 void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
@@ -80,7 +80,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         gobjCollectDobjs((s32)arg0);
         objSetDobjKindModel(arg0, 0, 0x284, 1);
         arg1[0]->unk30->unk24 |= 0x100;
-        arg1[0]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+        arg1[0]->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
         arg1[0]->unk30->unk4 = 0.0f;
         arg1[0]->unk30->unk8 = 0.0f;
         arg1[0]->unk30->unkC = 0.0f;
@@ -90,7 +90,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[0]->unk30->unk4B = 0xFF;
         objSetDobjKindModel(arg0, 1, 0x284, 2);
         arg1[1]->unk30->unk24 |= 0x100;
-        arg1[1]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+        arg1[1]->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
         arg1[1]->unk30->unk4 = 0.0f;
         arg1[1]->unk30->unk8 = 0.0f;
         arg1[1]->unk30->unkC = 0.0f;
@@ -100,7 +100,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[1]->unk30->unk4B = 0xFF;
         objSetDobjKindModel(arg0, 2, 0x28F, 4);
         arg1[2]->unk30->unk24 |= 0x100;
-        arg1[2]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+        arg1[2]->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
         arg1[2]->unk30->unk4 = 0.0f;
         arg1[2]->unk30->unk8 = 0.0f;
         arg1[2]->unk30->unkC = 0.0f;
@@ -110,7 +110,7 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg1[2]->unk30->unk4B = 0xFF;
         objSetDobjKindModel(arg0, 3, 0x28F, 5);
         arg1[3]->unk30->unk24 |= 0x100;
-        arg1[3]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+        arg1[3]->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
         arg1[3]->unk30->unk4 = 0.0f;
         arg1[3]->unk30->unk8 = 0.0f;
         arg1[3]->unk30->unkC = 0.0f;

@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 gTechTable[];
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 typedef struct { u8 flag; u8 pad[3]; u8 *p; } battleListThrowTechs_E;
 extern battleListThrowTechs_E D_8038CEC4[];
 
@@ -34,7 +34,7 @@ void battleListReversalTechs(arg0)
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         for (out = D_8038CEC4, i = 0, n = count;i < n; i++, out++) {
             out->p = (u8 *)entries[i];
             if (arg0->value >= entries[i]->unk6) {

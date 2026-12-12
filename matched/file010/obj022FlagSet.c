@@ -1,6 +1,6 @@
 #include "context.h"
 extern u8 D_80216F24;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 
 void obj022FlagSet(s32 arg0) {

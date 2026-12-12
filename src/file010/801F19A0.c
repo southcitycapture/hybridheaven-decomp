@@ -2,7 +2,7 @@
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init
 #define gKindTable gKindTable__obj012Init
-#define D_8017B608 D_8017B608__obj012Init
+#define gRenderSilhouetteFogXluDl gRenderSilhouetteFogXluDl__obj012Init
 #define gGameWork gGameWork__obj012Init
 #define resSegToAddr resSegToAddr__obj012Init
 #define gobjSetMidProc gobjSetMidProc__obj012Init
@@ -153,13 +153,13 @@ typedef struct {
 #define d ((obj012Init_Data *)x)
 #define p2 ((obj012Init_Mid **)x)
 
-extern u8 D_8017B608[];
+extern u8 gRenderSilhouetteFogXluDl[];
 
 #undef ABS
 #undef BASE
 #undef gSdataModelDobjDesc
 #undef gKindTable
-#undef D_8017B608
+#undef gRenderSilhouetteFogXluDl
 #undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc
@@ -183,7 +183,7 @@ extern u8 D_8017B608[];
 #undef liftMoveAttached_Obj
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init_e009af44
 #define gKindTable gKindTable__obj012Init_e009af44
-#define D_8017B608 D_8017B608__obj012Init_e009af44
+#define gRenderSilhouetteFogXluDl gRenderSilhouetteFogXluDl__obj012Init_e009af44
 #define gGameWork gGameWork__obj012Init_e009af44
 #define resSegToAddr resSegToAddr__obj012Init_e009af44
 #define gobjSetMidProc gobjSetMidProc__obj012Init_e009af44
@@ -337,7 +337,7 @@ typedef struct {
 
 #define BASE ((u8 *)&gGameWork)
 
-extern u8 D_8017B608[];
+extern u8 gRenderSilhouetteFogXluDl[];
 
 void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
     void *x;
@@ -387,7 +387,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             objSetDobjFromPlacement(arg0, 1);
             (*(obj012Init_Mid **)x)->unk30->unk8 = arg1[0]->unk30->unk8;
             (*(obj012Init_Mid **)x)->unk30->unk24 |= 0x100;
-            (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
+            (*(obj012Init_Mid **)x)->unk30->unk30 = (s32)gRenderSilhouetteFogXluDl | 0x40000000;
             (*(obj012Init_Mid **)x)->unk30->unk4B = 0x40;
             (*(obj012Init_Mid **)x)->unk30->unk48 = 0xFF;
             (*(obj012Init_Mid **)x)->unk30->unk49 = 0xFF;
@@ -401,7 +401,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef BASE
 #undef gSdataModelDobjDesc
 #undef gKindTable
-#undef D_8017B608
+#undef gRenderSilhouetteFogXluDl
 #undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc
@@ -432,7 +432,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #define BASE ((u8 *)&gGameWork)
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj012Init
 #define gKindTable gKindTable__obj012Init
-#define D_8017B608 D_8017B608__obj012Init
+#define gRenderSilhouetteFogXluDl gRenderSilhouetteFogXluDl__obj012Init
 #define gGameWork gGameWork__obj012Init
 #define resSegToAddr resSegToAddr__obj012Init
 #define gobjSetMidProc gobjSetMidProc__obj012Init
@@ -460,7 +460,7 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef p2
 #undef gSdataModelDobjDesc
 #undef gKindTable
-#undef D_8017B608
+#undef gRenderSilhouetteFogXluDl
 #undef gGameWork
 #undef resSegToAddr
 #undef gobjSetMidProc

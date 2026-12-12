@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_802407E0[];
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 void sndPlay2(s32);
 typedef struct battleCmdHighlightDefense_Struct {

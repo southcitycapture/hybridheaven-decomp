@@ -939,7 +939,7 @@ void vsStageSelectInit(s32 arg0, vsStageSelectInit_Struct **arg1) {
 #define vsStageSelectSwap vsStageSelectSwap__vsStageSelectMain
 extern void vsStageSelectSwap(s32 arg0, s32 arg1);
 
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void sndPlay(s32);
@@ -957,8 +957,8 @@ void vsStageSelectMain(vsStageSelectMain_Arg0 *arg0, s32 arg1) {
     u16 temp_a3;
     s32 var_a2;
 
-    temp_a1 = *(u16 *)&D_800892B0[0x1D0] | *(u16 *)&D_800892B0[0x1F0];
-    temp_a3 = *(u16 *)&D_800892B0[0x1C8] | *(u16 *)&D_800892B0[0x1E8];
+    temp_a1 = *(u16 *)&gMainWork[0x1D0] | *(u16 *)&gMainWork[0x1F0];
+    temp_a3 = *(u16 *)&gMainWork[0x1C8] | *(u16 *)&gMainWork[0x1E8];
     var_a2 = 0;
     if (temp_a1 & 0x100) {
         if (D_801CFDC0 == 7) {
@@ -1475,7 +1475,7 @@ void vsPanelTurnIn(obj170Init_Ret *arg0, s32 arg1) {
     vsPanelSetAlphaFromTurn(var_s0 & 0xFF);
 }
 
-#define D_800692B0 D_800692B0__vsPanelMain
+#define gGfxFrameBufs gGfxFrameBufs__vsPanelMain
 #define D_801CD0D0 D_801CD0D0__vsPanelMain
 #define D_801CF30C D_801CF30C__vsPanelMain
 #define D_801CF314 D_801CF314__vsPanelMain
@@ -1494,7 +1494,7 @@ typedef struct vsSelectLeave_Struct {
 } vsSelectLeave_Struct;
 extern void vsSelectLeave(vsSelectLeave_Struct *arg0, s32 arg1);
 
-extern u8 D_800692B0[];
+extern u8 gGfxFrameBufs[];
 extern u8 D_801CD0D0;
 extern const u8 D_801CF30C[];
 extern const u8 D_801CF314[];
@@ -1524,7 +1524,7 @@ extern void msgPrintf();
 extern void gobjSetMidProc();
 
     index = arg0->unk90;
-    input = (vsPanelMain_StructInput *) (D_800692B0 + (index << 5) + 0x20000);
+    input = (vsPanelMain_StructInput *) (gGfxFrameBufs + (index << 5) + 0x20000);
     buttons = input->unk1D0;
     color = 0xFF;
     pressed = input->unk1C8;
@@ -1588,7 +1588,7 @@ extern void gobjSetMidProc();
         gobjSetMidProc(arg0, vsSelectLeave);
     }
 }
-#undef D_800692B0
+#undef gGfxFrameBufs
 #undef D_801CD0D0
 #undef D_801CF30C
 #undef D_801CF314

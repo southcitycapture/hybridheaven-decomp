@@ -12,7 +12,7 @@ typedef struct obj114BlendMotion20_StructMid {
     obj114BlendMotion20_StructNode *unk2C;
 } obj114BlendMotion20_StructMid;
 extern obj114BlendMotion20_StructMid *D_801BBCD0;
-extern u8 *D_8025C6F0;
+extern u8 *gObj114Instance;
 extern u32 D_8025C708;
 extern s32 objPlayerWithinXZ(void *, f32);
 extern s32 objTurnToPoint(void *, f32, f32, s16);
@@ -49,7 +49,7 @@ typedef struct obj119Follow_StructO {
 } obj119Follow_StructO;
 
 void obj119Follow(obj119Follow_StructA *arg0, obj119Follow_StructO **arg1) {
-    if (D_8025C6F0 != 0) {
+    if (gObj114Instance != 0) {
         if (objPlayerWithinXZ(arg0, 2e+01f) == 0) {
             obj114BlendMotion20_StructNode *n = D_801BBCD0->unk2C;
             objTurnToPoint(arg0, n->unk4, n->unkC, 0x100);

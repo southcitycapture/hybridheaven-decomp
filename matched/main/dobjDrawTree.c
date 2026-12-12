@@ -11,7 +11,7 @@ struct dobjDrawTree_StructNode {
 };
 extern void dobjDrawKind(void *);
 extern s32 D_8008D548;
-extern struct dobjDrawTree_StructNode *D_8008D5D8[];
+extern struct dobjDrawTree_StructNode *gTreeWalkStack[];
 
 void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
     s32 temp_v0;
@@ -27,13 +27,13 @@ void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
         }
         if (arg1->unk8 != NULL) {
             if (temp_s1 != NULL) {
-                D_8008D5D8[var_s2] = temp_s1;
+                gTreeWalkStack[var_s2] = temp_s1;
                 var_s2 += 1;
             }
             arg1 = arg1->unk8;
         } else {
             if (temp_s1 == NULL && (temp_v0 = var_s2 - 1, var_s2 != 0)) {
-                arg1 = D_8008D5D8[temp_v0];
+                arg1 = gTreeWalkStack[temp_v0];
                 var_s2 = temp_v0;
             } else {
                 arg1 = temp_s1;

@@ -60,16 +60,16 @@ loop:
     x->unk4E += 0x1E;
     if (i < 11) goto loop;
     if (arg0->unk9A == 0) {
-        D_8025C71C = arg1->objs[0]->unk30->unk4;
-        D_8025C720 = arg1->objs[0]->unk30->unk8;
-        D_8025C724 = arg1->objs[0]->unk30->unkC;
+        gObj114Node6X = arg1->objs[0]->unk30->unk4;
+        gObj114Node6Y = arg1->objs[0]->unk30->unk8;
+        gObj114Node6Z = arg1->objs[0]->unk30->unkC;
     }
     if (0.0f < arg0->unk44) {
         if (!(arg0->unk94++ & 1)) {
             i = arg0->unk92;
             objSetDobjKindModel(arg0, i, 3, 4);
             arg1->objs[i]->unk30->unk24 = 0x60300;
-            arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
+            arg1->objs[i]->unk30->unk30 = (u32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1->objs[i], 0x80000600);
             objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;

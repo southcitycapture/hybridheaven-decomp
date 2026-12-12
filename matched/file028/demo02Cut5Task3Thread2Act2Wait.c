@@ -3,7 +3,7 @@ typedef struct demo02Cut5Task3Thread6Act2Wait_Struct {
     u8 pad[0x18];
     u8 *unk18;
 } demo02Cut5Task3Thread6Act2Wait_Struct;
-extern struct demo02Cut5Task3Thread6Act2Wait_Struct *D_8038D8D0;
+extern struct demo02Cut5Task3Thread6Act2Wait_Struct *gDemoMeshDobjs;
 typedef struct demo02Cut5Task3Thread0Act1_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -28,7 +28,7 @@ typedef struct demo02Cut5Task3Thread0Act1_StructA {
     u8 pad0[0x30];
     demo02Cut5Task3Thread0Act1_StructB *unk30;
 } demo02Cut5Task3Thread0Act1_StructA;
-#define O(i) (((demo02Cut5Task3Thread0Act1_StructA **)D_8038D8D0)[i])->unk30
+#define O(i) (((demo02Cut5Task3Thread0Act1_StructA **)gDemoMeshDobjs)[i])->unk30
 extern s32 demoTimeElapsed(u64);
 
 

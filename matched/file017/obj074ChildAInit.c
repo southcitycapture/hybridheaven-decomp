@@ -50,7 +50,7 @@ typedef struct obj074ChildAInit_StructCtx {
     u8 pad3E[0x52];
     f32 unk90, unk94, unk98;
 } obj074ChildAInit_StructCtx;
-extern u8 D_80258FE0[];
+extern u8 gObj074ChildAGfx[];
 extern f32 D_8025D028;
 
 void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructNode **arg1) {
@@ -62,7 +62,7 @@ void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructN
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x4B3, 0);
     (*arg1)->unk30->unk24 |= 0x300;
-    (*arg1)->unk30->unk30 = (u32) D_80258FE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32) gObj074ChildAGfx | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

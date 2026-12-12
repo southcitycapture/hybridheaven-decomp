@@ -10,7 +10,7 @@ extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colLineTestCamAvoid(f32, f32, f32, f32, f32, f32);
 extern s32 colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
 extern void camGetViewAngles(s16 *, s16 *);
-extern s32 D_801636FC;
+extern s32 gCamDebugAvoidWalls;
 extern u8 D_80164E10;
 /* One s16 counter (total yaw turned), at 0x80164E20. The target reloads its address for every access and keeps
    two back-to-back stores of the same value, so each access goes through its own name for that address. */
@@ -178,7 +178,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     if ((G.unk7E & 0x200) && (G.unk80 & 2)) {
         D_80164E10 ^= 1;
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((D_80164E10));
     }
     camGetViewAngles(&spC6, &spC4);
@@ -233,7 +233,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         sp12C = colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp224, sp220, p4z);
         colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1D0, sp1CC, sp1C8);
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((sp140, sp14C, sp138, sp12C, dist0));
     }
     if ((sp138 != 0) && (((camAvoidWallsRotate_StructAnim *) s3)->unk1C == 0x01680053)) {
@@ -242,7 +242,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         vecCPx = G.unk35C;
         vecCPy = G.unk360;
         vecCPz = G.unk364;
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             DPRINT((vecCPx, vecCPy, vecCPz));
         }
         G.unk35C = G.unk360 = G.unk364 = 0.0;
@@ -250,10 +250,10 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         vecPCx = G.unk35C;
         vecPCy = G.unk360;
         vecPCz = G.unk364;
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             DPRINT((vecPCx, vecPCy, vecPCz));
         }
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             DPRINT(((mathAtan2Tbl13(G.unk364, G.unk35C) + 0x1000) & 0x1FFF));
         }
         spBE = ((s16) mathAtan2Tbl13(G.unk364, G.unk35C) + 0x1000) & 0x1FFF;
@@ -268,7 +268,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     } else {
         s3 = 0;
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((dx, dy, dz, SGN(s1), MAG(s1)));
     }
     k = (s16) (ABS(arg1) * 16.0f + 1.0f);
@@ -285,7 +285,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
             sp184 = (E0->unk8 + 15.0) - SIN(s1) * sp24C;
             z = E0->unkC - (sp24C * COS(s1)) * SIN(s4);
             if ((sp14C != 0) && (sp140 == 0) && (sp138 == 0)) {
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT((s1));
                 }
                 s0 = WRAP((s16) (s1 + 0x800));
@@ -297,7 +297,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
                 p2z = (4.5f * COS(s0)) * SIN(s4) + z;
                 s3 = colLineAnyHit(0x11, sp23C, sp238, p2z, sp1E8, sp1E4, sp1E0);
             } else if ((sp138 != 0) && (sp12C == 0) && (sp14C == 0)) {
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT((s1));
                 }
                 s0 = WRAP((s16) (s1 - 0x800));
@@ -318,7 +318,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     v = (cnt != 0);
     cnt = 0;
     if (v) {
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             DPRINT((cnt, SGN(pitch0), MAG(pitch0), SGN(s1), MAG(s1)));
         }
         pitch1 = WRAP(mathAtan2Tbl13(E8->unk40 - sp184, func_8002FC20(SQ(E8->unk3C - x) + SQ(E8->unk44 - z))));
@@ -329,7 +329,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         E8->unk30 = E8->unk3C - (spC8 * COS(pitch1)) * COS(s4);
         E8->unk34 = E8->unk40 - SIN(pitch1) * spC8;
         E8->unk38 = E8->unk44 - (spC8 * COS(pitch1)) * SIN(s4);
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             DPRINT((cnt, SGN(spC4), MAG(spC4), SGN(pitch1), MAG(pitch1)));
         }
     }
@@ -402,7 +402,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp1F4, sp1F0, sp1EC);
         s1_5 = colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1A0, sp19C, sp198);
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((sp120, sp158, s1_5, hDist0));
     }
     if (spBB != 0) {
@@ -433,7 +433,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         rateL2 = spD4;
         DPRINT((spE0, spF0, rateL2));
         camEaseCurve((spE8 + spE0) * 0.5 / spF0, &spD4);
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             rate12 = (spE8 + spE0) * 0.5 / spF0;
             DPRINT((rate12, spD4));
         }
@@ -445,7 +445,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         rateR2 = spD4;
         DPRINT((spDC, spEC, rateR2));
         camEaseCurve((spE4 + spDC) * 0.5 / spEC, &spD4);
-        if (D_801636FC != 0) {
+        if (gCamDebugAvoidWalls != 0) {
             rate12 = (spE4 + spDC) * 0.5 / spEC;
             DPRINT((rate12, spD4));
         }
@@ -466,7 +466,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         spBE = ABS(arg1) * (16.0f * spD4) + 1.0f;
     }
     rate = spD4;
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((spBE, rate));
     }
     D_80164E20 = 0;
@@ -476,20 +476,20 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         do {
             d = B_80164E20;
             d = (f32) d + (f32) spBE * sp16C;
-            if (D_801636FC != 0) {
+            if (gCamDebugAvoidWalls != 0) {
                 DPRINT((cnt, d));
             }
             /* the absolute value is taken before the store, the compare after it */
             if (ABS(d) > (func_80164E20 = d, 0x2000)) {
                 t = 8192.0f * sp16C;
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT((cnt));
                 }
                 oldDist = sp250;
                 dd = sp250 * 0.9;
                 d = (f32) d - t;
                 B_80164E1C[2] = d;
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     B_80164E18[4] = d;
                 }
                 if (dd > 20.0) {
@@ -503,11 +503,11 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
             z = E0->unkC - SIN(s4) * sp250;
             if ((spBB != 0) || (((sp120 | s1_5) != 0) && (sp158 != 0))) {
                 s3 = colLineAnyHit(0x11, x, sp184, z, E0->unk4, E0->unk8 + 15.0, E0->unkC);
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT(((sp16C > 0.0) ? 'R' : 'L'));
                 }
             } else if (((r1 | r2) != 0) && (sp120 == 0)) {
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT((s1));
                 }
                 a = (s16) (s4 - 0x800) & 0x1FFF;
@@ -518,7 +518,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
                 sp1B0 = SIN(a) * 3.0f + E0->unkC;
                 s3 = colLineAnyHit(1, sp20C, sp184, p3z, sp1B8, sp1B4, sp1B0);
             } else if (((r3 | r4) != 0) && (s1_5 == 0)) {
-                if (D_801636FC != 0) {
+                if (gCamDebugAvoidWalls != 0) {
                     DPRINT((s1));
                 }
                 b = (s16) (s4 + 0x800) & 0x1FFF;
@@ -531,12 +531,12 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
             }
             cnt++;
             G.unk2AC = 2;
-            if ((D_801636FC != 0) && (s3 != 0)) {
+            if ((gCamDebugAvoidWalls != 0) && (s3 != 0)) {
                 DPRINT((cnt, s3));
             }
         } while ((cnt < 51) && (s3 != 0));
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((cnt, yaw0, yaw1, s4, SGN((s16) (s4 - yaw0)), MAG((s16) (s4 - yaw0))));
     }
     s1 = mathAtan2Tbl13(E8->unk44 - z, E8->unk3C - x) & 0x1FFF;
@@ -548,7 +548,7 @@ void camAvoidWallsRotate(f32 arg0, f32 arg1) {
         E8->unk34 = sp184;
         E8->unk38 = E8->unk44 - SIN(s1) * spCC;
     }
-    if (D_801636FC != 0) {
+    if (gCamDebugAvoidWalls != 0) {
         DPRINT((cnt, spC6, s1, SGN((s16) (s1 - spC6)), MAG((s16) (s1 - spC6))));
     }
 }

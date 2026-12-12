@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 struct demo18Cut0Task4Thread1Act43_Struct { u8 pad0[4]; f32 f4; f32 f8; f32 fC; };
 struct demo18Cut0Task4Thread1Act43_Node { u8 pad0[8]; struct demo18Cut0Task4Thread1Act43_Node *n8; u8 padC[0x18]; struct demo18Cut0Task4Thread1Act43_Node *n24; u8 pad28[4]; struct demo18Cut0Task4Thread1Act43_Struct *n2C; };
-#define ROOT (*(struct demo18Cut0Task4Thread1Act43_Node **)D_801DAB14)
+#define ROOT (*(struct demo18Cut0Task4Thread1Act43_Node **)gDemoTask4Obj)
 #define S ROOT->n8->n8->n24->n2C
 extern s32 demoFrameTimerElapsed(s32, s32, s32);
 extern void demoFrameTimerStop(s32, s32);

@@ -14,7 +14,7 @@ struct obj114BlendMotion23_StructC {
     s32 unk8;
 };
 extern struct obj114BlendMotion23_StructC D_80258F0C;
-extern u8 *D_8025C6F0;
+extern u8 *gObj114Instance;
 
 typedef struct obj114BlendMotion_Sub {
     u8 pad0[0x18];
@@ -42,7 +42,7 @@ typedef struct obj114BlendMotion_Ctl {
     u8 pad7A[0x1A];
     s16 unk94;
 } obj114BlendMotion_Ctl;
-extern u8 D_80258E90[];
+extern u8 gObj119Desc[];
 extern u8 D_80258F88[];
 extern f32 D_8025C590;
 extern s32 D_801BBC30[];
@@ -56,14 +56,14 @@ void obj114BlendMotion(u8 *arg0, obj114BlendMotion_Obj **arg1) {
     f32 k;
 
     s0 = *(obj114BlendMotion_Ctl **)(arg0 + 0x5C);
-    D_8025C6F0 = arg0;
+    gObj114Instance = arg0;
     if (objMotionStep((s32)arg1, s0, *(obj114BlendMotion16_StructGlobal *)&D_80258F0C, 10) == 0) {
         motionPlay(arg1, s0);
         k = 0.0109999999f;
         (*arg1)->unk2C->unk18 = k;
         (*arg1)->unk2C->unk1C = k;
         (*arg1)->unk2C->unk20 = k;
-        gobjCreateChild(D_801BBC30[1], D_80258E90);
+        gobjCreateChild(D_801BBC30[1], gObj119Desc);
         i = 1;
         p = arg1 + 1;
         a3 = D_80258F88;

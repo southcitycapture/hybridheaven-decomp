@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern s32 D_8038D850;
-extern s32 D_8038D854;
+extern s32 gDemoGroundObj;
+extern s32 gDemoGroundDobjs;
 extern u8 D_8038D88C[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -25,10 +25,10 @@ typedef struct demo10Cut0Task2Thread0Act1_StructQ {
 s32 demo10Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     demo10Cut0Task2Thread0Act1_StructQ ***pp;
 
-    dobjCreate(D_8038D850, D_8038D88C);
-    gobjCollectDobjs(D_8038D850);
-    objSetDobjKindModel(D_8038D850, 0, 0xA1, 0);
-    pp = (demo10Cut0Task2Thread0Act1_StructQ ***)&D_8038D854;
+    dobjCreate(gDemoGroundObj, D_8038D88C);
+    gobjCollectDobjs(gDemoGroundObj);
+    objSetDobjKindModel(gDemoGroundObj, 0, 0xA1, 0);
+    pp = (demo10Cut0Task2Thread0Act1_StructQ ***)&gDemoGroundDobjs;
     (**pp)->unk30->unk4 = 0.0f;
     (**pp)->unk30->unk8 = (-53.2999992f);
     (**pp)->unk30->unkC = (-1191.30005f);

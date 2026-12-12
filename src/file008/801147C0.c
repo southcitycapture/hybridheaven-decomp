@@ -215,11 +215,11 @@ const u8 D_80188308[0x184] =
 #define D_80163814 D_80163814__cam_free2_main
 #define D_80163818 D_80163818__cam_free2_main
 #define D_8016381C D_8016381C__cam_free2_main
-#define D_80163820 D_80163820__cam_free2_main
+#define gCamFreeViewDobjDesc gCamFreeViewDobjDesc__cam_free2_main
 #define D_80163824 D_80163824__cam_free2_main
 #define D_80163828 D_80163828__cam_free2_main
 #define D_8016382C D_8016382C__cam_free2_main
-#define D_80163830 D_80163830__cam_free2_main
+#define gCamFreeModelDobjDesc gCamFreeModelDobjDesc__cam_free2_main
 #define D_80163834 D_80163834__cam_free2_main
 #define D_80163838 D_80163838__cam_free2_main
 #define D_8016383C D_8016383C__cam_free2_main
@@ -235,12 +235,12 @@ const u8 D_80188308[0x184] =
 #define D_80163864 D_80163864__cam_free2_main
 #define D_80163868 D_80163868__cam_free2_main
 #define D_8016386C D_8016386C__cam_free2_main
-#define D_80163870 D_80163870__cam_free2_main
-#define D_80163874 D_80163874__cam_free2_main
-#define D_80163878 D_80163878__cam_free2_main
-#define D_8016387C D_8016387C__cam_free2_main
-#define D_80163880 D_80163880__cam_free2_main
-#define D_80163884 D_80163884__cam_free2_main
+#define gCamDanjonSlowRise gCamDanjonSlowRise__cam_free2_main
+#define gCamDanjonEyeYPending gCamDanjonEyeYPending__cam_free2_main
+#define gCamDanjonAtYPending gCamDanjonAtYPending__cam_free2_main
+#define gCamDanjonWaitLand gCamDanjonWaitLand__cam_free2_main
+#define gCamDanjonAtYHold gCamDanjonAtYHold__cam_free2_main
+#define gCamDanjonPrevDist gCamDanjonPrevDist__cam_free2_main
 #define D_80163A10 D_80163A10__cam_free2_main
 #define D_80163A14 D_80163A14__cam_free2_main
 #define D_80163A90 D_80163A90__cam_free2_main
@@ -353,11 +353,11 @@ extern u8 D_80163810[];
 extern u8 D_80163814[];
 extern u8 D_80163818[];
 extern u8 D_8016381C[];
-extern u8 D_80163820[];
+extern u8 gCamFreeViewDobjDesc[];
 extern u8 D_80163824[];
 extern u8 D_80163828[];
 extern u8 D_8016382C[];
-extern u8 D_80163830[];
+extern u8 gCamFreeModelDobjDesc[];
 extern u8 D_80163834[];
 extern u8 D_80163838[];
 extern u8 D_8016383C[];
@@ -373,12 +373,12 @@ extern u8 D_80163860[];
 extern u8 D_80163864[];
 extern u8 D_80163868[];
 extern u8 D_8016386C[];
-extern u8 D_80163870[];
-extern u8 D_80163874[];
-extern u8 D_80163878[];
-extern u8 D_8016387C[];
-extern u8 D_80163880[];
-extern u8 D_80163884[];
+extern u8 gCamDanjonSlowRise[];
+extern u8 gCamDanjonEyeYPending[];
+extern u8 gCamDanjonAtYPending[];
+extern u8 gCamDanjonWaitLand[];
+extern u8 gCamDanjonAtYHold[];
+extern u8 gCamDanjonPrevDist[];
 
 extern const u8 D_8018828C[];
 extern const u8 D_801882AC[];
@@ -411,11 +411,11 @@ extern const u8 D_80188308[];
 #undef D_80163814
 #undef D_80163818
 #undef D_8016381C
-#undef D_80163820
+#undef gCamFreeViewDobjDesc
 #undef D_80163824
 #undef D_80163828
 #undef D_8016382C
-#undef D_80163830
+#undef gCamFreeModelDobjDesc
 #undef D_80163834
 #undef D_80163838
 #undef D_8016383C
@@ -431,12 +431,12 @@ extern const u8 D_80188308[];
 #undef D_80163864
 #undef D_80163868
 #undef D_8016386C
-#undef D_80163870
-#undef D_80163874
-#undef D_80163878
-#undef D_8016387C
-#undef D_80163880
-#undef D_80163884
+#undef gCamDanjonSlowRise
+#undef gCamDanjonEyeYPending
+#undef gCamDanjonAtYPending
+#undef gCamDanjonWaitLand
+#undef gCamDanjonAtYHold
+#undef gCamDanjonPrevDist
 #undef D_80163A10
 #undef D_80163A14
 #undef D_80163A90
@@ -481,11 +481,11 @@ extern const u8 D_80188308[];
 #define D_80163814 D_80163814__cam_free2_main_370f798a
 #define D_80163818 D_80163818__cam_free2_main_370f798a
 #define D_8016381C D_8016381C__cam_free2_main_370f798a
-#define D_80163820 D_80163820__cam_free2_main_370f798a
+#define gCamFreeViewDobjDesc gCamFreeViewDobjDesc__cam_free2_main_370f798a
 #define D_80163824 D_80163824__cam_free2_main_370f798a
 #define D_80163828 D_80163828__cam_free2_main_370f798a
 #define D_8016382C D_8016382C__cam_free2_main_370f798a
-#define D_80163830 D_80163830__cam_free2_main_370f798a
+#define gCamFreeModelDobjDesc gCamFreeModelDobjDesc__cam_free2_main_370f798a
 #define D_80163834 D_80163834__cam_free2_main_370f798a
 #define D_80163838 D_80163838__cam_free2_main_370f798a
 #define D_8016383C D_8016383C__cam_free2_main_370f798a
@@ -501,12 +501,12 @@ extern const u8 D_80188308[];
 #define D_80163864 D_80163864__cam_free2_main_370f798a
 #define D_80163868 D_80163868__cam_free2_main_370f798a
 #define D_8016386C D_8016386C__cam_free2_main_370f798a
-#define D_80163870 D_80163870__cam_free2_main_370f798a
-#define D_80163874 D_80163874__cam_free2_main_370f798a
-#define D_80163878 D_80163878__cam_free2_main_370f798a
-#define D_8016387C D_8016387C__cam_free2_main_370f798a
-#define D_80163880 D_80163880__cam_free2_main_370f798a
-#define D_80163884 D_80163884__cam_free2_main_370f798a
+#define gCamDanjonSlowRise gCamDanjonSlowRise__cam_free2_main_370f798a
+#define gCamDanjonEyeYPending gCamDanjonEyeYPending__cam_free2_main_370f798a
+#define gCamDanjonAtYPending gCamDanjonAtYPending__cam_free2_main_370f798a
+#define gCamDanjonWaitLand gCamDanjonWaitLand__cam_free2_main_370f798a
+#define gCamDanjonAtYHold gCamDanjonAtYHold__cam_free2_main_370f798a
+#define gCamDanjonPrevDist gCamDanjonPrevDist__cam_free2_main_370f798a
 #define D_80163A10 D_80163A10__cam_free2_main_370f798a
 #define D_80163A14 D_80163A14__cam_free2_main_370f798a
 #define D_80163A90 D_80163A90__cam_free2_main_370f798a
@@ -623,11 +623,11 @@ extern u8 D_80163810[];
 extern u8 D_80163814[];
 extern u8 D_80163818[];
 extern u8 D_8016381C[];
-extern u8 D_80163820[];
+extern u8 gCamFreeViewDobjDesc[];
 extern u8 D_80163824[];
 extern u8 D_80163828[];
 extern u8 D_8016382C[];
-extern u8 D_80163830[];
+extern u8 gCamFreeModelDobjDesc[];
 extern u8 D_80163834[];
 extern u8 D_80163838[];
 extern u8 D_8016383C[];
@@ -643,12 +643,12 @@ extern u8 D_80163860[];
 extern u8 D_80163864[];
 extern u8 D_80163868[];
 extern u8 D_8016386C[];
-extern u8 D_80163870[];
-extern u8 D_80163874[];
-extern u8 D_80163878[];
-extern u8 D_8016387C[];
-extern u8 D_80163880[];
-extern u8 D_80163884[];
+extern u8 gCamDanjonSlowRise[];
+extern u8 gCamDanjonEyeYPending[];
+extern u8 gCamDanjonAtYPending[];
+extern u8 gCamDanjonWaitLand[];
+extern u8 gCamDanjonAtYHold[];
+extern u8 gCamDanjonPrevDist[];
 
 extern const u8 D_8018828C[];
 extern const u8 D_801882AC[];
@@ -721,12 +721,12 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         }
     }
     if ((X.unk80 & 0x200) || (X.unk88 & 0x200)) {
-        if ((*(u8 *)&D_80163820[664]) <= 0) {
+        if ((*(u8 *)&gCamFreeViewDobjDesc[664]) <= 0) {
             (*(u8 *)&D_80163824[660]) = 2;
         } else {
             (*(u8 *)&D_80163828[656]) = (*(u8 *)&D_8016382C[652]) - 1;
         }
-        if (((*(u8 *)&D_80163830[652]) == 0) || ((*(u8 *)&D_80163830[652]) == 1)) {
+        if (((*(u8 *)&gCamFreeModelDobjDesc[652]) == 0) || ((*(u8 *)&gCamFreeModelDobjDesc[652]) == 1)) {
             (*(u8 *)&D_80163834[652]) = (*(u8 *)&D_80163838[640]);
         }
     }
@@ -751,7 +751,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         (*(s32 *)&D_80163868[604]) = (*(s32 *)&D_8016386C[600]) - 1;
     }
     if (X.unk7E & 0x10) {
-        (*(s32 *)&D_80163870[596]) = (*(s32 *)&D_80163874[592]) + 1;
+        (*(s32 *)&gCamDanjonSlowRise[596]) = (*(s32 *)&gCamDanjonEyeYPending[592]) + 1;
     }
     dbgPrintf(2, 0x14, 0x1E, D_801882D4, (s32)X.unkE8->unk2C->unk30);
     dbgPrintf(3, 0x66, 0x1E, D_801882DC, (s32)X.unkE8->unk2C->unk34);
@@ -767,7 +767,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         var_fv0 = 1.0f;
     }
     if (X.unk80 & 0x8000) {
-        switch ((u8)((*(u8 *)&D_80163878[576]) + ((*(u8 *)&D_8016387C[576]) * 3))) {
+        switch ((u8)((*(u8 *)&gCamDanjonAtYPending[576]) + ((*(u8 *)&gCamDanjonWaitLand[576]) * 3))) {
         case 0:
             p = X.unkE8->unk2C;
             p->unk30 = p->unk30 + var_fv0;
@@ -805,7 +805,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         }
     }
     if (X.unk80 & 0x4000) {
-        switch ((u8)((*(u8 *)&D_80163880[568]) + ((*(u8 *)&D_80163884[568]) * 3))) {
+        switch ((u8)((*(u8 *)&gCamDanjonAtYHold[568]) + ((*(u8 *)&gCamDanjonPrevDist[568]) * 3))) {
         case 0:
             p = X.unkE8->unk2C;
             p->unk30 = p->unk30 - var_fv0;
@@ -865,11 +865,11 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef D_80163814
 #undef D_80163818
 #undef D_8016381C
-#undef D_80163820
+#undef gCamFreeViewDobjDesc
 #undef D_80163824
 #undef D_80163828
 #undef D_8016382C
-#undef D_80163830
+#undef gCamFreeModelDobjDesc
 #undef D_80163834
 #undef D_80163838
 #undef D_8016383C
@@ -885,12 +885,12 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef D_80163864
 #undef D_80163868
 #undef D_8016386C
-#undef D_80163870
-#undef D_80163874
-#undef D_80163878
-#undef D_8016387C
-#undef D_80163880
-#undef D_80163884
+#undef gCamDanjonSlowRise
+#undef gCamDanjonEyeYPending
+#undef gCamDanjonAtYPending
+#undef gCamDanjonWaitLand
+#undef gCamDanjonAtYHold
+#undef gCamDanjonPrevDist
 #undef D_80163A10
 #undef D_80163A14
 #undef D_80163A90
@@ -938,11 +938,11 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #define D_80163814 D_80163814__cam_free2_main
 #define D_80163818 D_80163818__cam_free2_main
 #define D_8016381C D_8016381C__cam_free2_main
-#define D_80163820 D_80163820__cam_free2_main
+#define gCamFreeViewDobjDesc gCamFreeViewDobjDesc__cam_free2_main
 #define D_80163824 D_80163824__cam_free2_main
 #define D_80163828 D_80163828__cam_free2_main
 #define D_8016382C D_8016382C__cam_free2_main
-#define D_80163830 D_80163830__cam_free2_main
+#define gCamFreeModelDobjDesc gCamFreeModelDobjDesc__cam_free2_main
 #define D_80163834 D_80163834__cam_free2_main
 #define D_80163838 D_80163838__cam_free2_main
 #define D_8016383C D_8016383C__cam_free2_main
@@ -958,12 +958,12 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #define D_80163864 D_80163864__cam_free2_main
 #define D_80163868 D_80163868__cam_free2_main
 #define D_8016386C D_8016386C__cam_free2_main
-#define D_80163870 D_80163870__cam_free2_main
-#define D_80163874 D_80163874__cam_free2_main
-#define D_80163878 D_80163878__cam_free2_main
-#define D_8016387C D_8016387C__cam_free2_main
-#define D_80163880 D_80163880__cam_free2_main
-#define D_80163884 D_80163884__cam_free2_main
+#define gCamDanjonSlowRise gCamDanjonSlowRise__cam_free2_main
+#define gCamDanjonEyeYPending gCamDanjonEyeYPending__cam_free2_main
+#define gCamDanjonAtYPending gCamDanjonAtYPending__cam_free2_main
+#define gCamDanjonWaitLand gCamDanjonWaitLand__cam_free2_main
+#define gCamDanjonAtYHold gCamDanjonAtYHold__cam_free2_main
+#define gCamDanjonPrevDist gCamDanjonPrevDist__cam_free2_main
 #define D_80163A10 D_80163A10__cam_free2_main
 #define D_80163A14 D_80163A14__cam_free2_main
 #define D_80163A90 D_80163A90__cam_free2_main
@@ -1009,11 +1009,11 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef D_80163814
 #undef D_80163818
 #undef D_8016381C
-#undef D_80163820
+#undef gCamFreeViewDobjDesc
 #undef D_80163824
 #undef D_80163828
 #undef D_8016382C
-#undef D_80163830
+#undef gCamFreeModelDobjDesc
 #undef D_80163834
 #undef D_80163838
 #undef D_8016383C
@@ -1029,12 +1029,12 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef D_80163864
 #undef D_80163868
 #undef D_8016386C
-#undef D_80163870
-#undef D_80163874
-#undef D_80163878
-#undef D_8016387C
-#undef D_80163880
-#undef D_80163884
+#undef gCamDanjonSlowRise
+#undef gCamDanjonEyeYPending
+#undef gCamDanjonAtYPending
+#undef gCamDanjonWaitLand
+#undef gCamDanjonAtYHold
+#undef gCamDanjonPrevDist
 #undef D_80163A10
 #undef D_80163A14
 #undef D_80163A90

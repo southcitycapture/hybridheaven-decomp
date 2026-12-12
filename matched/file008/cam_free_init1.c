@@ -22,14 +22,14 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void gobjSetMidProc(s32, void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
-extern u8 D_80163820[];
-extern u8 D_80163830[];
+extern u8 gCamFreeViewDobjDesc[];
+extern u8 gCamFreeModelDobjDesc[];
 extern s16 D_801637C8;
 void cam_free_init1(u8 *arg0, cam_free_init1_StructB *arg1)
 {
   f32 t;
-  dobjCreate((s32) arg0, D_80163820);
-  dobjCreate((s32) arg0, D_80163830);
+  dobjCreate((s32) arg0, gCamFreeViewDobjDesc);
+  dobjCreate((s32) arg0, gCamFreeModelDobjDesc);
   gobjCollectDobjs((s32) arg0);
   ((cam_free_init1_StructL *) gGameWork)->s54 = (s32) arg0;
   if ((!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f3C) && (!((cam_free_init1_StructH *) ((cam_free_init1_StructI *) ((cam_free_init1_StructL *) gGameWork)->sE8)->p2C)->f3C))

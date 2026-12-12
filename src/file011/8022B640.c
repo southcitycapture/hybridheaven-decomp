@@ -302,7 +302,7 @@ s32 battleHitCheckItem(void) {
 }
 #undef battleApplyHit
 
-extern u8 D_802176F0[];
+extern u8 gHudHpPopupDesc[];
 extern struct battleCheckPartBreaks_Ret *gobjCreateChild();
 struct battleWallHitDamage_S {
     u8 pad0[0x40];
@@ -353,7 +353,7 @@ s32 battleWallHitDamage(void *arg0) {
         s->unk2FA = 0;
         v = (u32)((f64)(((f32)s->unk9A * 3.0f) / 10.0f) + 0.5);
         s->unk40 = v;
-        r = (struct battleWallHitDamage_StructR *)gobjCreateChild(arg0, D_802176F0);
+        r = (struct battleWallHitDamage_StructR *)gobjCreateChild(arg0, gHudHpPopupDesc);
         r->unk94 = v;
         if ((u32)s == (u32)gGameWork + 0x44C) {
             r->unk96 = 0;
@@ -803,14 +803,14 @@ void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *self) {
 #undef D_8023F980
 #undef battleFighterSetFactor308_Struct
 
-#define D_80183CE0 D_80183CE0__battleFighterCopyTechSkills
+#define gTechSkillTables gTechSkillTables__battleFighterCopyTechSkills
 #define battleCountTechUse_Struct battleCountTechUse_Struct__battleFighterCopyTechSkills
 typedef struct battleCountTechUse_Struct {
     u8 pad[4];
     u8 count;
     u8 pad2;
 } battleCountTechUse_Struct;
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 
 
 typedef struct battleFighterCopyTechSkills_StructEntry {
@@ -844,9 +844,9 @@ typedef struct battleFighterCopyTechSkills_StructParent {
     u8 pad0[0x44C];
 } battleFighterCopyTechSkills_StructParent;
 
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef battleCountTechUse_Struct
-#define D_80183CE0 D_80183CE0__battleFighterCopyTechSkills_50721995
+#define gTechSkillTables gTechSkillTables__battleFighterCopyTechSkills_50721995
 #define battleFighterCopyTechSkills_StructEntry battleFighterCopyTechSkills_StructEntry__battleFighterCopyTechSkills_50721995
 #define battleFighterCopyTechSkills_StructObj battleFighterCopyTechSkills_StructObj__battleFighterCopyTechSkills_50721995
 #define battleFighterCopyTechSkills_StructTable battleFighterCopyTechSkills_StructTable__battleFighterCopyTechSkills_50721995
@@ -860,7 +860,7 @@ typedef struct battleCountTechUse_Struct {
     u8 count;
     u8 pad2;
 } battleCountTechUse_Struct;
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 
 
 typedef struct battleFighterCopyTechSkills_StructEntry {
@@ -903,9 +903,9 @@ void battleFighterCopyTechSkills(battleFighterCopyTechSkills_StructObj *obj) {
     obj->unk385 = obj->unk388 = obj->unk38B = 0;
     for (i = 0; i < 0x56; i++) {
         if ((void *)base == target) {
-            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)D_80183CE0)->first[i];
+            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)gTechSkillTables)->first[i];
         } else {
-            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)D_80183CE0)->second[i];
+            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)gTechSkillTables)->second[i];
         }
         obj->entries[i].unk4 = 0;
         if (obj->entries[i].unk0 != 0) {
@@ -924,14 +924,14 @@ void battleFighterCopyTechSkills(battleFighterCopyTechSkills_StructObj *obj) {
     }
 }
 #undef DPRINT
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef battleFighterCopyTechSkills_StructEntry
 #undef battleFighterCopyTechSkills_StructObj
 #undef battleFighterCopyTechSkills_StructTable
 #undef battleCountTechUse_Struct
-#define D_80183CE0 D_80183CE0__battleFighterCopyTechSkills
+#define gTechSkillTables gTechSkillTables__battleFighterCopyTechSkills
 #define battleCountTechUse_Struct battleCountTechUse_Struct__battleFighterCopyTechSkills
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef battleCountTechUse_Struct
 
 
@@ -2303,7 +2303,7 @@ struct battleCheckPartBreaks_Ret {
 };
 extern s16 battlePartBreakDuration();
 
-extern u8 D_803896DC[];
+extern u8 gBattleStatusPopupDesc[];
 
 void battleCheckPartBreaks(s32 arg0, struct battleCheckPartBreaks_Struct *arg1) {
     if ((arg1->unk2B8[0] < 0) && (arg1->unk2AC[0] == 0)) {
@@ -2330,12 +2330,12 @@ void battleCheckPartBreaks(s32 arg0, struct battleCheckPartBreaks_Struct *arg1) 
     if ((arg1->unk2B8[4] < 0) && (arg1->unk2AC[4] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[4] = battlePartBreakDuration(arg1, 4);
-        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, gBattleStatusPopupDesc)->unk90 = 1;
     }
     if ((arg1->unk2B8[5] < 0) && (arg1->unk2AC[5] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[5] = battlePartBreakDuration(arg1, 5);
-        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, gBattleStatusPopupDesc)->unk90 = 1;
     }
 }
 #undef battlePartBreakDuration
@@ -3758,7 +3758,7 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
     battleSetHitReaction(damage);
     HALF(self,0x40) = damage;
     UHALF(self,0x9A) = damage;
-    effect = (u8 *)gobjCreateChild(owner,D_802176F0);
+    effect = (u8 *)gobjCreateChild(owner,gHudHpPopupDesc);
     UHALF(effect,0x94) = damage;
     if (gGameWork == self - 0x44C) BYTE(effect,0x96) = 0;
     else BYTE(effect,0x96) = 1;
@@ -4292,7 +4292,7 @@ typedef struct {
 } battleSaveResults_Flags;
 
 extern void battleSyncItemCounts(u8 *, s32, void *);
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 extern u8 D_8017DC50[];
 extern u8 D_8017DC5C[];
 extern u8 D_8017DC68[];
@@ -4302,7 +4302,7 @@ extern battleSaveResults_Flags gBattleModeRecord;
 
 #define DC40 ((battleSaveResults_Struct *)&gPlayerParams)
 #define SRC ((battleSaveResults_Entry *)(gGameWork + 0x4F4))
-#define DST ((battleSaveResults_Entry *)D_80183CE0)
+#define DST ((battleSaveResults_Entry *)gTechSkillTables)
 #define COPY(x) (*(battleSaveResults_Copy *)(x))
 
 #undef COPY
@@ -4311,7 +4311,7 @@ extern battleSaveResults_Flags gBattleModeRecord;
 #undef SRC
 #define gPlayerParams gPlayerParams__battleSaveResults
 #define gBattleModeRecord gBattleModeRecord__battleSaveResults
-#define D_80183CE0 D_80183CE0__battleSaveResults
+#define gTechSkillTables gTechSkillTables__battleSaveResults
 #define battleUpdatePowerStocks_Struct battleUpdatePowerStocks_Struct__battleSaveResults
 #define battleSaveResults_Copy battleSaveResults_Copy__battleSaveResults
 #define battleSaveResults_Entry battleSaveResults_Entry__battleSaveResults
@@ -4320,7 +4320,7 @@ extern battleSaveResults_Flags gBattleModeRecord;
 #define battleCountTechUse_Struct battleCountTechUse_Struct__battleSaveResults
 #define COPY(x) (*(battleSaveResults_Copy *)(x))
 #define DC40 ((battleSaveResults_Struct *)&gPlayerParams)
-#define DST ((battleSaveResults_Entry *)D_80183CE0)
+#define DST ((battleSaveResults_Entry *)gTechSkillTables)
 #define SRC ((battleSaveResults_Entry *)(gGameWork + 0x4F4))
 struct battleUpdatePowerStocks_Struct {
     u8 pad0[0xE];
@@ -4374,12 +4374,12 @@ typedef struct {
     u8 unk6;
     u8 unk7;
 } battleSaveResults_Flags;
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 extern battleSaveResults_Flags gBattleModeRecord;
 
 #define DC40 ((battleSaveResults_Struct *)&gPlayerParams)
 #define SRC ((battleSaveResults_Entry *)(gGameWork + 0x4F4))
-#define DST ((battleSaveResults_Entry *)D_80183CE0)
+#define DST ((battleSaveResults_Entry *)gTechSkillTables)
 #define COPY(x) (*(battleSaveResults_Copy *)(x))
 
 void battleSaveResults(void) {
@@ -4443,7 +4443,7 @@ void battleSaveResults(void) {
 #undef SRC
 #undef gPlayerParams
 #undef gBattleModeRecord
-#undef D_80183CE0
+#undef gTechSkillTables
 #undef battleUpdatePowerStocks_Struct
 #undef battleSaveResults_Copy
 #undef battleSaveResults_Entry
@@ -4452,16 +4452,16 @@ void battleSaveResults(void) {
 #undef battleCountTechUse_Struct
 #define COPY(x) (*(battleSaveResults_Copy *)(x))
 #define DC40 ((battleSaveResults_Struct *)&gPlayerParams)
-#define DST ((battleSaveResults_Entry *)D_80183CE0)
+#define DST ((battleSaveResults_Entry *)gTechSkillTables)
 #define SRC ((battleSaveResults_Entry *)(gGameWork + 0x4F4))
 
 struct battleAwardStatBonus_Struct { u8 pad0[2]; u8 unk2; u8 unk3; };
-extern struct battleAwardStatBonus_Struct D_8017DDA4;
+extern struct battleAwardStatBonus_Struct gPlayerBattleStats;
 
 void battleApplyStatBonus(void) {
     u16 *p = (u16 *)(gGameWork + 0x49A);
-    p[0] = (u32)((f64)p[0] * ((f64)(((u8 *)&gPlayerParams)[0x88] + D_8017DDA4.unk2) * 0.02 + 1.0));
-    p[1] = (u32)((f64)p[1] * ((f64)(((u8 *)&gPlayerParams)[0x89] + D_8017DDA4.unk3) * 0.05 + 1.0));
+    p[0] = (u32)((f64)p[0] * ((f64)(((u8 *)&gPlayerParams)[0x88] + gPlayerBattleStats.unk2) * 0.02 + 1.0));
+    p[1] = (u32)((f64)p[1] * ((f64)(((u8 *)&gPlayerParams)[0x89] + gPlayerBattleStats.unk3) * 0.05 + 1.0));
 }
 
 
@@ -4470,11 +4470,11 @@ extern u8 D_8017DCC9;
 
 void battleAwardStatBonus(void) {
     if ((gGameWork[0x748] - gGameWork[0xAE4]) >= 0xA) {
-        if ((D_8017DCC8 + D_8017DDA4.unk2) < 5) {
-            D_8017DDA4.unk2 = D_8017DDA4.unk2 + 1;
+        if ((D_8017DCC8 + gPlayerBattleStats.unk2) < 5) {
+            gPlayerBattleStats.unk2 = gPlayerBattleStats.unk2 + 1;
         }
-    } else if (((gGameWork[0xAE4] - gGameWork[0x748]) >= 0xA) && ((D_8017DCC9 + D_8017DDA4.unk3) < 2)) {
-        D_8017DDA4.unk3 = D_8017DDA4.unk3 + 1;
+    } else if (((gGameWork[0xAE4] - gGameWork[0x748]) >= 0xA) && ((D_8017DCC9 + gPlayerBattleStats.unk3) < 2)) {
+        gPlayerBattleStats.unk3 = gPlayerBattleStats.unk3 + 1;
     }
 }
 
@@ -4911,7 +4911,7 @@ void battleFindDominantTechGroup(battleFindDominantTechGroup_E *self) {
 }
 #undef G_80232FEC
 
-#define D_80183CE0 D_80183CE0__battleCountTechUse
+#define gTechSkillTables gTechSkillTables__battleCountTechUse
 
 typedef struct battleCountTechUse_Struct {
     u8 pad[4];
@@ -4920,7 +4920,7 @@ typedef struct battleCountTechUse_Struct {
 } battleCountTechUse_Struct;
 
 extern s32 battleSavedTechSkillAddHalf(s32);
-extern battleCountTechUse_Struct D_80183CE0[];
+extern battleCountTechUse_Struct gTechSkillTables[];
 
 void battleCountTechUse(u8 arg0) {
     battleCountTechUse_Struct *temp_v0;
@@ -4928,14 +4928,14 @@ void battleCountTechUse(u8 arg0) {
     s32 temp_v1;
 
     temp_a0 = arg0;
-    temp_v0 = &D_80183CE0[temp_a0];
+    temp_v0 = &gTechSkillTables[temp_a0];
     temp_v1 = temp_v0->count;
     if (temp_v1 < 0xFF) {
         temp_v0->count = temp_v1 + 1;
         battleSavedTechSkillAddHalf(temp_a0);
     }
 }
-#undef D_80183CE0
+#undef gTechSkillTables
 
 
 extern void sndPlay(s32);

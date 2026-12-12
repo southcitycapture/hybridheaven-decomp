@@ -6,8 +6,8 @@ typedef struct baseInitFromSelect_Struct {
     s16 unk96;
     s16 unk98;
 } baseInitFromSelect_Struct;
-extern struct baseInitFromSelect_Struct D_800892B0;
-extern s32 D_8008D5D4;
+extern struct baseInitFromSelect_Struct gMainWork;
+extern s32 gGobjCurrent;
 typedef struct baseWaitFadeIn_Struct {
     u8 pad[0x164];
     u8 unk164;
@@ -18,12 +18,12 @@ typedef struct baseWaitFadeIn_Struct {
     u8 unk17E;
 } baseWaitFadeIn_Struct;
 extern struct baseWaitFadeIn_Struct gGameWork;
-typedef struct T_D_800892B0 { /* size >= 0x4304; compacted: the 2 of 83 fields this function uses (full type: include/types/main.h) */
+typedef struct T_gMainWork { /* size >= 0x4304; compacted: the 2 of 83 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xA4];
     /* 0x0A4 */ s16 unkA4; /* 15 uses */
     /* 0x0A6 */ s16 unkA6; /* 7 uses */
     /* 0x0A8 */ u8 padA8[0x425C];
-} T_D_800892B0;
+} T_gMainWork;
 typedef struct T_gGameWork { /* size >= 0x1154; compacted: the 7 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x17F];
     /* 0x17F */ u8 unk17F; /* 7 uses */
@@ -50,7 +50,7 @@ extern u8 gBaseInitStageDesc[];
 extern u8 gBootLogoDesc[];
 
 #define P ((T_gGameWork *)&gGameWork)
-#define Q ((T_D_800892B0 *)&D_800892B0)
+#define Q ((T_gMainWork *)&gMainWork)
 
 void baseStageChange(s32 arg0)
 {
@@ -63,8 +63,8 @@ void baseStageChange(s32 arg0)
         i++;
     } while (i != 4);
     if (P->unk17F == 1) {
-        gobjDestroy(D_8008D5D4);
-        D_8008D5D4 = gobjCreate(gBaseInitStageDesc);
+        gobjDestroy(gGobjCurrent);
+        gGobjCurrent = gobjCreate(gBaseInitStageDesc);
         gobjSetMidProc(arg0, baseInitStage);
         return;
     }
@@ -90,8 +90,8 @@ void baseStageChange(s32 arg0)
         gobjSetMidProc(arg0, baseInitFromSelect);
         break;
     case 4:
-        gobjDestroy(D_8008D5D4);
-        D_8008D5D4 = gobjCreate(gBaseInitStageDesc);
+        gobjDestroy(gGobjCurrent);
+        gGobjCurrent = gobjCreate(gBaseInitStageDesc);
         gobjSetMidProc(arg0, baseInitStage);
         break;
     }

@@ -20,16 +20,16 @@ typedef struct demo22Cut0Task3Thread7Act2_StructA {
 extern s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 extern void demoFrameTimerStop(s32 a0, s32 a1);
 extern u32 demoFrameTimerGet(s32 a0, s32 a1);
-extern u8 D_801D96C8[];
+extern u8 gDemoTexPrimAlphaXluDl[];
 
 s32 demo22Cut0Task3Thread7Act2(s32 arg0, s32 arg1) {
     f32 t;
     if (demoFrameTimerElapsed(3, 7, 0x3C) != 0) {
         demoFrameTimerStop(3, 7);
-        ((demo22Cut0Task3Thread7Act2_StructA *) D_8038D8D0)->unk28->unk30->unk30 = (s32) D_801D96C8 | 0x40000000;
+        ((demo22Cut0Task3Thread7Act2_StructA *) gDemoMeshDobjs)->unk28->unk30->unk30 = (s32) gDemoTexPrimAlphaXluDl | 0x40000000;
         return 3;
     }
     t = (f32) demoFrameTimerGet(3, 7) / 60.0f;
-    ((demo22Cut0Task3Thread7Act2_StructA *) D_8038D8D0)->unk28->unk30->unk4B = (s8) (u32) (255.0f * t);
+    ((demo22Cut0Task3Thread7Act2_StructA *) gDemoMeshDobjs)->unk28->unk30->unk4B = (s8) (u32) (255.0f * t);
     return 2;
 }

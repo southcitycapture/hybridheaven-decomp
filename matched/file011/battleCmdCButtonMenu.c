@@ -24,7 +24,7 @@ extern void gobjSetMidProc(void *, void *);
 extern s32 D_80240888;
 extern u8 D_802408A1;
 extern u8 D_8038CE18[];
-extern u8 D_8038CEC0[];
+extern u8 gBattleTechList[];
 
 void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
     struct battleCmdCButtonRead_Sub *sp24;
@@ -44,7 +44,7 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
             if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {
                     dobjListDestroy(D_80240888);
-                    battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+                    battleCmdCButtonTechListSetup(arg0, gBattleTechList);
                     gobjSetMidProc(arg0, battleCmdCButtonTechList);
                     return;
                 }

@@ -49,7 +49,7 @@ typedef struct demo07Sprite1084Init_Struct {
     u16 unkAC;
 } demo07Sprite1084Init_Struct;
 
-extern u8 D_801D8FA0[];
+extern u8 gDemoSprite733Dl[];
 extern u8 demo07Sprite1084Main[];
 
 void demo07Sprite1084Init(demo07Sprite1084Init_Struct *arg0, demo07Sprite1084Init_StructA **arg1) {
@@ -87,6 +87,6 @@ end:
     (*arg1)->unk30->unk18 = (f32)(u32)arg0->unkA3 * 0.0625f;
     (*arg1)->unk30->unk1C = (f32)(u32)arg0->unkA7 * 0.0625f;
     (*arg1)->unk30->unk20 = 1.0f;
-    (*arg1)->unk30->unk30 = (s32)D_801D8FA0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gDemoSprite733Dl | 0x40000000;
     gobjSetMidProc(arg0, demo07Sprite1084Main);
 }

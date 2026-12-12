@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo04Cut0Task3Thread3Act13_StructC *D_8038D8D0;
+extern struct demo04Cut0Task3Thread3Act13_StructC *gDemoMeshDobjs;
 
 struct demo04Cut0Task3Thread0Act11_Struct3 {
     u8 pad0[0x12];
@@ -21,7 +21,7 @@ s32 demo04Cut0Task3Thread0Act11(s32 arg0, s32 arg1) {
     if (++(*temp_v0) >= 0x78U) {
         return 0xC;
     }
-    temp_v1 = ((struct demo04Cut0Task3Thread0Act11_Struct2 *)*(struct demo04Cut0Task3Thread0Act11_Struct2 **)D_8038D8D0)->unk30;
+    temp_v1 = ((struct demo04Cut0Task3Thread0Act11_Struct2 *)*(struct demo04Cut0Task3Thread0Act11_Struct2 **)gDemoMeshDobjs)->unk30;
     temp_v1->unk12 = (s16) (temp_v1->unk12 + 0x88);
     return 0xB;
 }

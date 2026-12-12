@@ -19,7 +19,7 @@ s32 demo18Cut0Task3Thread9Act1Wait(s32 arg0, s32 arg1) {
         D_801ECD58 = 0;
         D_801ECD5C = 0;
         D_801ECD60 = 0;
-        ((demo18Cut0Task3Thread9Act1Wait_Struct0 *) D_8038D8D0)->unk24->unk22 = 1;
+        ((demo18Cut0Task3Thread9Act1Wait_Struct0 *) gDemoMeshDobjs)->unk24->unk22 = 1;
         demoFrameTimerStart(3, 9);
         demoSoundPlay(0x25B);
         demoSoundPlay(0x88);

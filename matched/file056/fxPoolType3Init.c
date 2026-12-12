@@ -44,7 +44,7 @@ struct fxPoolType3Init_StructCopy {
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
-extern u8 D_8017B5A8[];
+extern u8 gRenderSilhouetteXluDl[];
 struct fxPoolType6Init_Struct16 { s32 a, b, c, d; };
 void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3Init_StructOuter **arg1) {
     struct fxPoolType6Init_Struct16 sp20;
@@ -55,7 +55,7 @@ void fxPoolType3Init(struct fxPoolType3Init_StructArg0 *arg0, struct fxPoolType3
     gobjCollectDobjs(arg0);
     objSetDobjKindModel(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x100;
-    (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32) gRenderSilhouetteXluDl | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

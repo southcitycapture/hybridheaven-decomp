@@ -4,9 +4,9 @@ extern s32 D_801ECEE8;
 extern s32 D_801ECEF0;
 extern f32 D_801ECEF4;
 extern f32 D_801ECEF8;
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 struct demo18Cut0Task4Thread0Act27_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
-#define SS ((struct demo18Cut0Task4Thread0Act27_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)D_801DAB14 + 8) + 0x24) + 0x2C)))
+#define SS ((struct demo18Cut0Task4Thread0Act27_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)gDemoTask4Obj + 8) + 0x24) + 0x2C)))
 extern void demoFrameTimerStart(s32, s32);                       /* extern */
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern s32 demoMotionBlend(s32, s32, s32, s32, f32);

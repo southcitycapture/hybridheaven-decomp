@@ -39,7 +39,7 @@ extern u16 gExpansionPak;
 extern u16 D_801BBBF4;
 extern u16 D_801CFD0E;
 extern u16 mainIsHiRes();
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern u8 D_80089474[];
 extern u8 D_801BBC0D;
 extern u8 D_801BBF0A[];
@@ -1202,7 +1202,7 @@ void titleSkipWaitFade(titleSkipWaitFade_Struct *arg0, s32 arg1) {
     }
 }
 
-#define D_800892B0 D_800892B0__titleMenuMain
+#define gMainWork gMainWork__titleMenuMain
 #define D_801BBD54 D_801BBD54__titleMenuMain
 #define D_801CECEC D_801CECEC__titleMenuMain
 #define D_801CECFC D_801CECFC__titleMenuMain
@@ -1229,7 +1229,7 @@ extern void titleResolutionMenuInit(s32, s32);
 extern void titleStartLoopDemo(void);
 
 extern u8 D_801BBD54;
-extern u16 D_800892B0[];
+extern u16 gMainWork[];
 extern const u8 D_801CED0C[];
 extern const u8 D_801CECFC[];
 extern const u8 D_801CECEC[];
@@ -1247,7 +1247,7 @@ s32 arg1;
     s32 var_s0;
 
     if (D_801BBD54 == 0) {
-        if (((D_800892B0[0xE3] & 0xF) == 0xF) && ((D_800892B0[0xF3] & 0xF) == 0xF) && ((D_800892B0[0x103] & 0xF) == 0xF)) {
+        if (((gMainWork[0xE3] & 0xF) == 0xF) && ((gMainWork[0xF3] & 0xF) == 0xF) && ((gMainWork[0x103] & 0xF) == 0xF)) {
             msgPrintf(0xA, 0x14, 0x14, D_801CECEC);
         }
         if (titleStickPressed() & 0x800) {
@@ -1311,7 +1311,7 @@ s32 arg1;
         }
     }
 }
-#undef D_800892B0
+#undef gMainWork
 #undef D_801BBD54
 #undef D_801CECEC
 #undef D_801CECFC
@@ -2286,7 +2286,7 @@ void titleNewGameMenuMain(s32 arg0, s32 arg1) {
         if (arg1 != 2) goto end;
         goto choice2;
 choice0:
-        gobjCreateChild(arg0, D_80044090);
+        gobjCreateChild(arg0, gMsgDesc);
         gobjSetMidProc(arg0, titleNewGamePakPrompt);
         goto end;
 choice1:
@@ -2380,7 +2380,7 @@ void titleContinueInit(s32 arg0, s32 arg1) {
     gobjDestroy(D_801CC8B8);
     gTitleLogoObj = 0;
     D_801CC8B8 = 0;
-    D_801CC8BC = gobjCreateChild(arg0, &D_80044090);
+    D_801CC8BC = gobjCreateChild(arg0, &gMsgDesc);
     paramInitAll();
     gobjSetMidProc(arg0, titleContinueLoadInit);
 }
@@ -2844,7 +2844,7 @@ void titleCreatureLoadInit(s32 arg0, s32 arg1) {
     gobjDestroy(D_801CC8B8);
     gTitleLogoObj = 0;
     D_801CC8B8 = 0;
-    D_801CC8BC = gobjCreateChild(arg0, &D_80044090);
+    D_801CC8BC = gobjCreateChild(arg0, &gMsgDesc);
     gobjSetMidProc(arg0, &titleCreatureLoadOpen);
 }
 #undef gobjDestroy
@@ -2924,7 +2924,7 @@ void titleDataEditInit(s32 arg0, s32 arg1) {
     gobjDestroy(D_801CC8B8);
     gTitleLogoObj = 0;
     D_801CC8B8 = 0;
-    D_801CC8BC = gobjCreateChild(arg0, D_80044090);
+    D_801CC8BC = gobjCreateChild(arg0, gMsgDesc);
     gobjSetMidProc(arg0, titleDataEditOpen);
 }
 #undef gobjDestroy
@@ -3462,7 +3462,7 @@ const u8 D_801CF0F4[0x14] =
 const u8 D_801CF108[0x8] =
     "%pLOW\000\000";
 
-#define D_80037750 D_80037750__titleResolutionMenuMain
+#define gResolutionChangeReq gResolutionChangeReq__titleResolutionMenuMain
 #define D_801CF088 D_801CF088__titleResolutionMenuMain
 #define D_801CF08C D_801CF08C__titleResolutionMenuMain
 #define D_801CF09C D_801CF09C__titleResolutionMenuMain
@@ -3485,7 +3485,7 @@ struct titleMenuRedraw_Struct {
 extern void titleMenuRedraw(struct titleMenuRedraw_Struct *arg0, s32 arg1);
 extern void gfxSetHiResVariant(s32);
 extern s32 gfxIsHiRes(void);
-extern s16 D_80037750;
+extern s16 gResolutionChangeReq;
 extern const u8 D_801CF088[];
 extern const u8 D_801CF08C[];
 extern const u8 D_801CF09C[];
@@ -3553,14 +3553,14 @@ void titleResolutionMenuMain(s32 arg0, s32 arg1) {
             } else {
                 gfxSetHiResVariant(0);
             }
-            D_80037750 = D_801CFD0E + 1;
+            gResolutionChangeReq = D_801CFD0E + 1;
             gobjSetMidProc(arg0, titleResolutionIdle);
             break;
         }
       }
     }
 }
-#undef D_80037750
+#undef gResolutionChangeReq
 #undef D_801CF088
 #undef D_801CF08C
 #undef D_801CF09C
@@ -3639,7 +3639,7 @@ extern s32 titleFadeOutStart();
 extern void obj167Main();
 
 void obj167Init(s32 arg0, s32 arg1) {
-    D_801CC8BC = gobjCreateChild(arg0, &D_80044090);
+    D_801CC8BC = gobjCreateChild(arg0, &gMsgDesc);
     titleFadeOutStart(0x64);
     gobjSetMidProc(arg0, &obj167Main);
 }

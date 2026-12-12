@@ -952,7 +952,7 @@ Vec3f battleApproachClampToWall(s32 arg1, f32 arg2, f32 arg3) {
 #undef battleGroundTechApproachSide_Struct
 #undef battleDownAttackTakeHit_Anim
 
-#define D_8023C280 D_8023C280__battleWalkDirMotion
+#define gBattleWalkDirMotionIdx gBattleWalkDirMotionIdx__battleWalkDirMotion
 #define mathAtan2Tbl13 mathAtan2Tbl13__battleWalkDirMotion
 #define battleGroundTechApproachSide_Obj2 battleGroundTechApproachSide_Obj2__battleWalkDirMotion
 #define battleGroundTechApproachSide_Obj3 battleGroundTechApproachSide_Obj3__battleWalkDirMotion
@@ -965,7 +965,7 @@ struct battleGroundTechApproachSide_Obj2 {
     struct battleGroundTechApproachSide_Obj3 *unk2C;
 };
 extern u16 mathAtan2Tbl13(f32, f32);
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 
 typedef struct battleWalkDirMotion_StructState {
     u8 pad[0x30];
@@ -999,9 +999,9 @@ s32 battleWalkDirMotion(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4)
         result = (u8)(result + 8) & 0xFF;
         ((battleWalkDirMotion_StructByte *)state)->flags[2] = (((battleWalkDirMotion_StructByte *)state)->flags[2] & 0xFF1F) | 0x40;
     }
-    return D_8023C280[result];
+    return gBattleWalkDirMotionIdx[result];
 }
-#undef D_8023C280
+#undef gBattleWalkDirMotionIdx
 #undef mathAtan2Tbl13
 #undef battleGroundTechApproachSide_Obj2
 #undef battleGroundTechApproachSide_Obj3
@@ -1908,7 +1908,7 @@ void battleMultiHitAdvance(battleMultiHitAdvance_Struct *arg0, s32 arg1) {
 }
 
 #define D_80011590 D_80011590__battleGroundTechPlay
-#define D_8017BC58 D_8017BC58__battleGroundTechPlay
+#define gHumanoidMirrorNodes gHumanoidMirrorNodes__battleGroundTechPlay
 #define gGameWork gGameWork__battleGroundTechPlay
 #define D_802254F8 D_802254F8__battleGroundTechPlay
 #define motionSetReverse motionSetReverse__battleGroundTechPlay
@@ -2048,7 +2048,7 @@ extern void battleStrikeHitEffect();
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void battleLandingThud(void *, s32, s32);
 extern void motionSetReverse(s32, void *);
-extern u8 D_8017BC58[];
+extern u8 gHumanoidMirrorNodes[];
 extern u16 D_80011590(u16);
 #define motionScaleFrames D_80011590
 extern void battleGroundTechRecover(void *, void *);
@@ -2091,7 +2091,7 @@ void battleGroundTechPlay(battleGroundTechPlay_Arg *arg0, s32 arg1) {
                 s0->unk2FA = 1;
                 a3 = ((u32)t0->unk2 >> 11) & 0xFF;
                 if (s0->b9 == 3) {
-                    a3 = D_8017BC58[a3];
+                    a3 = gHumanoidMirrorNodes[a3];
                 }
                 humanoidGetNodePos((Vec3f *)&sp34, arg1, (battleCounterAttackPlay_Tgt *)sp50, a3);
                 battleStrikeHitEffect(arg0, sp34);
@@ -2151,7 +2151,7 @@ void battleGroundTechPlay(battleGroundTechPlay_Arg *arg0, s32 arg1) {
 }
 #undef motionScaleFrames
 #undef D_80011590
-#undef D_8017BC58
+#undef gHumanoidMirrorNodes
 #undef gGameWork
 #undef D_802254F8
 #undef motionSetReverse

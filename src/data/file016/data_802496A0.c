@@ -114,8 +114,8 @@ u32 D_80249880[0x36] = {
     0x41C80000, 0xC3760000,
 };
 
-/* D_8024995A = D_80249958 + 0x2 (unaligned: IDO aligns C objects to 4) */
-u16 D_80249958[0xA] = {
+/* D_8024995A = gObj106EmitterBSeq + 0x2 (unaligned: IDO aligns C objects to 4) */
+u16 gObj106EmitterBSeq[0xA] = {
     0x0600, 0x002D, 0x0B00, 0x001E, 0x0500, 0x001E, 0x0C00, 0x002D,
     0x0000, 0x0000,
 };

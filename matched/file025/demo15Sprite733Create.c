@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 extern void *gobjCreateChild(s32, void *);
 extern void demoCamShakeStart(s32, s32, s32 *);
 
@@ -24,7 +24,7 @@ s32 demo15Sprite733Create(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
 
     extern void demoCamShakeStart();
 
-    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA660);
+    temp_v0 = gobjCreateChild(gDemoMeshObj, D_801DA660);
     if (temp_v0 == NULL) {
         return 0;
     }

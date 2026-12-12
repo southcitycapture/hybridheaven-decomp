@@ -8,7 +8,7 @@ typedef struct battleCountTechUse_Struct {
     u8 count;
     u8 pad2;
 } battleCountTechUse_Struct;
-extern struct battleCountTechUse_Struct D_80183CE0[];
+extern struct battleCountTechUse_Struct gTechSkillTables[];
 extern u8 gGameWork[];
 
 
@@ -52,9 +52,9 @@ void battleFighterCopyTechSkills(battleFighterCopyTechSkills_StructObj *obj) {
     obj->unk385 = obj->unk388 = obj->unk38B = 0;
     for (i = 0; i < 0x56; i++) {
         if ((void *)base == target) {
-            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)D_80183CE0)->first[i];
+            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)gTechSkillTables)->first[i];
         } else {
-            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)D_80183CE0)->second[i];
+            obj->entries[i] = ((battleFighterCopyTechSkills_StructTable *)gTechSkillTables)->second[i];
         }
         obj->entries[i].unk4 = 0;
         if (obj->entries[i].unk0 != 0) {

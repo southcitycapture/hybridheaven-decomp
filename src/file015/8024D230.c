@@ -447,7 +447,7 @@ extern u8 D_80254220[];
 extern u8 D_80254238[];
 extern u8 D_802542F0[];
 extern u8 D_8025438C[];
-extern u8 D_80254470[];
+extern u8 gObj067ChildAMsgBrilliant[];
 extern u8 D_802544D4[];
 extern const u8 D_80259928[];
 
@@ -464,7 +464,7 @@ void obj067ChildAMessage1(obj067ChildAMessage1_Struct *arg0, s32 arg1) {
             return;
         case 2:
             motionModelPlay(D_8025A2E4, D_80254220);
-            msgStartIfIdle(D_80254470);
+            msgStartIfIdle(gObj067ChildAMsgBrilliant);
             return;
         case 3:
             motionModelPlay(D_8025A2E4, D_80254238);

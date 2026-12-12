@@ -5,7 +5,7 @@ extern f32 mathCosTbl13(s16);
 extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 colLineTestCamera(f32, f32, f32, f32, f32, f32);
-extern s32 D_801636F8;
+extern s32 gCamDebugEyePush;
 extern f64 D_8018ABE8;
 extern f64 D_8018ABF0;
 extern f64 D_8018ABF8;
@@ -16,7 +16,7 @@ extern camFitEyeAt_Struct gGameWork;
 #define E480_A1 ((s16)(arg0-0x800)&0x1FFF)
 #define E480_A2 ((s16)(arg0+0x800)&0x1FFF)
 #define E480_DPRINT(a) ((void)(a))
-#define E480_RL if (D_801636F8 != 0) { E480_DPRINT((0)); }
+#define E480_RL if (gCamDebugEyePush != 0) { E480_DPRINT((0)); }
 #define E480_SQ(x) ((x) * (x))
 #define E480_LEN(x,y,z) func_8002FC20(E480_SQ(x) + E480_SQ(y) + E480_SQ(z))
 #define E480_DIST(x,y,z,a,b,c) func_8002FC20(E480_SQ((x)-(a))+E480_SQ((y)-(b))+E480_SQ((z)-(c)))
@@ -58,12 +58,12 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
     f32 q, x2, y2, z2, r2, x3, y3, z3, r3;
     s32 v;
 
-    v = D_801636F8;
+    v = gCamDebugEyePush;
     if (v != 0) { E480_DEBUG_ANGLES(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7,) }
     if (colLineTestCamera(*arg5,*arg6,*arg7,*arg2,*arg3,*arg4) != 0) {
         *arg2 = gGameWork.unk380; *arg3 = gGameWork.unk384; *arg4 = gGameWork.unk388;
     }
-    if (D_801636F8 != 0) { E480_DEBUG_ANGLES(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7,) }
+    if (gCamDebugEyePush != 0) { E480_DEBUG_ANGLES(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7,) }
     sp8C = mathCosTbl13(0x800);
     sp150 = *arg2 + 5.0 * sp8C * mathCosTbl13(arg0);
     sp14C = *arg3 + 5.0 * mathSinTbl13(0x800);
@@ -76,7 +76,7 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
         spF0 = gGameWork.unk380 - sp150;
         spEC = gGameWork.unk384 - sp14C;
         spE8 = gGameWork.unk388 - sp148;
-        if (D_801636F8 != 0) { E480_LEN(spF0,spEC,spE8); }
+        if (gCamDebugEyePush != 0) { E480_LEN(spF0,spEC,spE8); }
         sp8C = mathCosTbl13(0x800);
         sp114 = *arg5 + 5.0 * sp8C * mathCosTbl13(arg0);
         sp110 = *arg6 + 5.0 * mathSinTbl13(0x800);
@@ -86,7 +86,7 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
             spF0 = gGameWork.unk380 - sp150;
             spEC = gGameWork.unk384 - sp14C;
             spE8 = gGameWork.unk388 - sp148;
-            if (D_801636F8 != 0) { E480_LEN(spF0,spEC,spE8); }
+            if (gCamDebugEyePush != 0) { E480_LEN(spF0,spEC,spE8); }
         }
     }
     sp8C = mathCosTbl13(-0x800);
@@ -101,7 +101,7 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
         sp160 = 1;
         spE0 = gGameWork.unk384-sp140;
         spDC = gGameWork.unk388-sp13C;
-        if (D_801636F8 != 0) { E480_LEN(spE4,spE0,spDC); }
+        if (gCamDebugEyePush != 0) { E480_LEN(spE4,spE0,spDC); }
     }
     if (sp160 != 0) {
         *arg2 += spE4; *arg3 += spE0; *arg4 += spDC;
@@ -115,8 +115,8 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
     sp134 = *arg3 + 0.1 * mathSinTbl13(0);
     sp8C = mathCosTbl13(0);
     sp130 = *arg4 + 0.1 * sp8C * mathSinTbl13(angle0);
-    if (D_801636F8 != 0 && angle0 != 0 && arg0 != 0) { E480_DPRINT((angle0)); }
-    if (D_801636F8 != 0 && angle0 != 0 && arg2 != NULL) { E480_DPRINT((angle0)); }
+    if (gCamDebugEyePush != 0 && angle0 != 0 && arg0 != 0) { E480_DPRINT((angle0)); }
+    if (gCamDebugEyePush != 0 && angle0 != 0 && arg2 != NULL) { E480_DPRINT((angle0)); }
     spD8 = spD4 = spD0 = 0.0f;
     sp15C = 0;
     if (colLineTestCamera(*arg2,*arg3,*arg4,sp138,sp134,sp130) != 0) {
@@ -124,9 +124,9 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
         spD8 = gGameWork.unk380-sp138;
         spD4 = gGameWork.unk384-sp134;
         spD0 = gGameWork.unk388-sp130;
-        if (D_801636F8 != 0) { E480_LEN(spD8,spD4,spD0); }
-        if (D_801636F8 != 0) { E480_DIST(*arg2,*arg3,*arg4,gGameWork.unk380,gGameWork.unk384,gGameWork.unk388); }
-        if (D_801636F8 != 0) { E480_DIST(*arg5,*arg6,*arg7,gGameWork.unk380,gGameWork.unk384,gGameWork.unk388); }
+        if (gCamDebugEyePush != 0) { E480_LEN(spD8,spD4,spD0); }
+        if (gCamDebugEyePush != 0) { E480_DIST(*arg2,*arg3,*arg4,gGameWork.unk380,gGameWork.unk384,gGameWork.unk388); }
+        if (gCamDebugEyePush != 0) { E480_DIST(*arg5,*arg6,*arg7,gGameWork.unk380,gGameWork.unk384,gGameWork.unk388); }
     }
     sp12C = *arg2 + 5.0 * mathCosTbl13(E480_A1);
     sp128 = *arg3;
@@ -137,7 +137,7 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
         spCC = gGameWork.unk380-sp12C;
         spC8 = gGameWork.unk384-sp128;
         spC4 = gGameWork.unk388-sp124;
-        if (D_801636F8 != 0) { E480_LEN(spCC,spC8,spC4); }
+        if (gCamDebugEyePush != 0) { E480_LEN(spCC,spC8,spC4); }
         sp108 = *arg5 + 5.0 * mathCosTbl13(E480_A1);
         sp104 = *arg6;
         sp100 = *arg7 + 5.0 * mathSinTbl13(E480_A1);
@@ -158,9 +158,9 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
             spA8 = *arg2+spCC;
             spA4 = *arg3+spC8;
             spA0 = *arg4+spC4;
-            if (D_801636F8 != 0) { E480_LEN(spCC,spC8,spC4); }
-            if (D_801636F8 != 0) { E480_DEBUG_VECTOR(spCC,spC8,spC4) }
-            if (D_801636F8 != 0) { E480_DEBUG_ANGLES(spA8,spA4,spA0,*arg5,*arg6,*arg7,) }
+            if (gCamDebugEyePush != 0) { E480_LEN(spCC,spC8,spC4); }
+            if (gCamDebugEyePush != 0) { E480_DEBUG_VECTOR(spCC,spC8,spC4) }
+            if (gCamDebugEyePush != 0) { E480_DEBUG_ANGLES(spA8,spA4,spA0,*arg5,*arg6,*arg7,) }
             spB0 = E480_LEN(spCC,spC8,spC4);
             spAC = E480_LEN(sp12C-sp108,sp128-sp104,sp124-sp100);
             E480_RL
@@ -172,25 +172,25 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
                 spA8 = *arg2+spCC;
                 spA4 = *arg3+spC8;
                 spA0 = *arg4+spC4;
-                if (D_801636F8 != 0) {
+                if (gCamDebugEyePush != 0) {
                     r = (f64)spAC-3.0;
                     x=((sp108-sp12C)*r)/spAC; y=((sp104-sp128)*r)/spAC; z=((sp100-sp124)*r)/spAC;
                     E480_LEN(x,y,z);
                 }
-                if (D_801636F8 != 0) {
+                if (gCamDebugEyePush != 0) {
                     r2 = (f64)spAC-3.0;
                     z2=((sp100-sp124)*r2)/spAC; x2=((sp108-sp12C)*r2)/spAC; y2=((sp104-sp128)*r2)/spAC;
                     E480_DEBUG_VECTOR(x2,y2,z2)
                 }
-                if (D_801636F8 != 0) { E480_DEBUG_ANGLES(spA8,spA4,spA0,*arg5,*arg6,*arg7,E480_RL) }
-                if (D_801636F8 != 0) {
+                if (gCamDebugEyePush != 0) { E480_DEBUG_ANGLES(spA8,spA4,spA0,*arg5,*arg6,*arg7,E480_RL) }
+                if (gCamDebugEyePush != 0) {
                     r3 = (f64)spAC-3.0;
                     x3=((sp108-sp12C)*r3)/spAC; y3=((sp104-sp128)*r3)/spAC; z3=((sp100-sp124)*r3)/spAC;
                     E480_LEN(x3,y3,z3);
                 }
             }
         }
-        if (colLineTestCamera(*arg5,*arg6,*arg7,sp108,sp104,sp100) != 0 && D_801636F8 != 0) {
+        if (colLineTestCamera(*arg5,*arg6,*arg7,sp108,sp104,sp100) != 0 && gCamDebugEyePush != 0) {
             E480_DIST(gGameWork.unk380,gGameWork.unk384,gGameWork.unk388,*arg5,*arg6,*arg7);
             E480_DIST(sp108,sp104,sp100,*arg5,*arg6,*arg7);
             E480_DIST(gGameWork.unk380,gGameWork.unk384,gGameWork.unk388,*arg5,*arg6,*arg7);
@@ -206,7 +206,7 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
         spC0 = gGameWork.unk380-sp120;
         spBC = gGameWork.unk384-sp11C;
         spB8 = gGameWork.unk388-sp118;
-        if (D_801636F8 != 0) { E480_LEN(spC0,spBC,spB8); }
+        if (gCamDebugEyePush != 0) { E480_LEN(spC0,spBC,spB8); }
         spFC = *arg5 + 5.0 * mathCosTbl13(E480_A2);
         spF8 = *arg6;
         spF4 = *arg7 + 5.0 * mathSinTbl13(E480_A2);
@@ -224,26 +224,26 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
             spC0 = gGameWork.unk380-sp120;
             spBC = gGameWork.unk384-sp11C;
             spB8 = gGameWork.unk388-sp118;
-            if (D_801636F8 != 0) { E480_LEN(spC0,spBC,spB8); }
+            if (gCamDebugEyePush != 0) { E480_LEN(spC0,spBC,spB8); }
                         sp98 = E480_LEN(spC0,spBC,spB8);
             sp94 = E480_LEN(sp120-spFC,sp11C-spF8,sp118-spF4);
             E480_RL
             if ((f64)(sp94-sp98)<3.0) {
                 r = (f64)sp94-3.0;
                 spC0=((spFC-sp120)*r)/sp94; spBC=((spF8-sp11C)*r)/sp94; spB8=((spF4-sp118)*r)/sp94;
-                if (D_801636F8 != 0) {
+                if (gCamDebugEyePush != 0) {
                     r=(f64)sp94-3.0;
                     x=((spFC-sp120)*r)/sp94; y=((spF8-sp11C)*r)/sp94; z=((spF4-sp118)*r)/sp94;
                     E480_LEN(x,y,z);
                 }
-                if (D_801636F8 != 0) {
+                if (gCamDebugEyePush != 0) {
                     r=(f64)sp94-3.0;
                     x=((spFC-sp120)*r)/sp94; y=((spF8-sp11C)*r)/sp94; z=((spF4-sp118)*r)/sp94;
                     E480_LEN(x,y,z);
                 }
             }
         }
-        if (colLineTestCamera(*arg5,*arg6,*arg7,spFC,spF8,spF4) != 0 && D_801636F8 != 0) {
+        if (colLineTestCamera(*arg5,*arg6,*arg7,spFC,spF8,spF4) != 0 && gCamDebugEyePush != 0) {
             E480_DIST(gGameWork.unk380,gGameWork.unk384,gGameWork.unk388,*arg5,*arg6,*arg7);
             E480_DIST(spFC,spF8,spF4,*arg5,*arg6,*arg7);
             E480_DIST(gGameWork.unk380,gGameWork.unk384,gGameWork.unk388,*arg5,*arg6,*arg7);
@@ -258,8 +258,8 @@ void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
     } else if (sp15C != 0) {
         *arg2 += spD8; *arg3 += spD4; *arg4 += spD0;
     }
-    if (D_801636F8 != 0) {
+    if (gCamDebugEyePush != 0) {
         E480_DIST(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7);
     }
-    if (D_801636F8 != 0) { E480_DEBUG_ANGLES(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7,) }
+    if (gCamDebugEyePush != 0) { E480_DEBUG_ANGLES(*arg2,*arg3,*arg4,*arg5,*arg6,*arg7,) }
 }

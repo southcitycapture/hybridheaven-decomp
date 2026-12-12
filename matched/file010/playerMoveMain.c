@@ -6,7 +6,7 @@ typedef struct playerResumeEnd_Table {
 } playerResumeEnd_Table;
 extern playerResumeEnd_Table D_80216B9C;
 extern u16 D_80216BF0;
-extern s16 D_80216BF8;
+extern s16 gPlayerRecoverTimer;
 extern f32 D_8021AFB0;
 extern void gobjSetMidProc(void *, s32);
 extern s32 motionPlay(s32, void *);
@@ -279,7 +279,7 @@ extern s32 playerCheckNearItem();
 extern s32 camera_changeEX(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
-extern u8 D_801E4010;
+extern u8 gPlayerDemoCamMode;
 extern s16 D_80216BF4;
 extern void playerDamageDeathStart();
 extern void playerDemoCamLine21C();
@@ -425,13 +425,13 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
     GG->unkEF0 = GG->unkEF0 & 0xEFFF;
     anim = &spC4->anim;
     if (GG->unkEF0 & 0x2000) {
-        D_80216BF8--;
-        if (D_80216BF8 <= 0) {
-            D_80216BF8 = 0;
+        gPlayerRecoverTimer--;
+        if (gPlayerRecoverTimer <= 0) {
+            gPlayerRecoverTimer = 0;
             GG->unkEF0 = GG->unkEF0 & 0xDFFF;
         }
     } else {
-        D_80216BF8 = 0;
+        gPlayerRecoverTimer = 0;
     }
     posx = PP5->unk4;
     posy = PP5->unk8;
@@ -543,7 +543,7 @@ void playerMoveMain(playerMoveMain_Arg0 *arg0, s32 arg1) {
     case 0x1680011:
         GG->unkEF0 = GG->unkEF0 | 0x400;
         if (spB8->unk4 & 4) {
-            if (D_801E4010 == 10) {
+            if (gPlayerDemoCamMode == 10) {
                 func_801BF1A0(9);
             } else {
                 func_801BF1A0(10);

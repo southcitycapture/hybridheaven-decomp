@@ -23,14 +23,14 @@ typedef struct obj114CamLine47F_StructA {
     obj114CamLine47F_StructB *unk2C;
 } obj114CamLine47F_StructA;
 extern obj114CamLine47F_StructA *D_801BBCD8;
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
@@ -98,24 +98,24 @@ void obj114CamLine5C9(obj114CamLine5C9_Struct *arg0, s32 arg1) {
     arg0->unk2C |= 0x80;
     v = D_801BBCD8->unk2C;
     a = v->f[0];
-    if (a < D_8025C71C) {
-        dx = -(a - D_8025C71C);
+    if (a < gObj114Node6X) {
+        dx = -(a - gObj114Node6X);
     } else {
-        dx = a - D_8025C71C;
+        dx = a - gObj114Node6X;
     }
     b = v->f[2];
-    if (b < D_8025C724) {
-        dz = -(b - D_8025C724);
+    if (b < gObj114Node6Z) {
+        dz = -(b - gObj114Node6Z);
     } else {
-        dz = b - D_8025C724;
+        dz = b - gObj114Node6Z;
     }
     if ((dz + dx) > 50.0f && D_8025C7E8 == 0) {
-        camera_changeEX(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
+        camera_changeEX(D_8025C4C0, 0x5C9, arg0, 0, 1, 4.0f, a, v->f[1], b, 4294967296.0f, gObj114Node6X, gObj114Node6Y, gObj114Node6Z, 0.0f, 35.0f, -1, -1);
     }
     motionPlay(arg1, sp7C);
     if (D_80258FD8 != 4) {
         if ((arg0->unk90 % 12) == 0) {
-            e = (obj114BlendMotion21_StructE *)D_8025C728;
+            e = (obj114BlendMotion21_StructE *)gObj114ChildSlots;
             for (i = 0; i != 8; i++, e++) {
                 if (e->unk0 == 0) {
                     break;

@@ -12,7 +12,7 @@ struct battleGroundTechApproachSide_Obj2 {
 };
 
 extern u16 mathAtan2Tbl13(f32, f32);
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 
 typedef struct battleWalkDirMotion_StructState {
     u8 pad[0x30];
@@ -46,5 +46,5 @@ s32 battleWalkDirMotion(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4)
         result = (u8)(result + 8) & 0xFF;
         ((battleWalkDirMotion_StructByte *)state)->flags[2] = (((battleWalkDirMotion_StructByte *)state)->flags[2] & 0xFF1F) | 0x40;
     }
-    return D_8023C280[result];
+    return gBattleWalkDirMotionIdx[result];
 }

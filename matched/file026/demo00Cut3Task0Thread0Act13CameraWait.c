@@ -20,7 +20,7 @@ struct demo00Cut2Task4Thread0Act3Wait_Struct0 {
     u8 pad0[8];
     struct demo00Cut2Task4Thread0Act3Wait_Struct1 *unk8;
 };
-extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *D_801DAB14;
+extern struct demo00Cut2Task4Thread0Act3Wait_Struct0 *gDemoTask4Obj;
 extern s32 D_801FB7F8;
 void D_8038BD88(f32, f32, f32);
 extern void D_8038C158(void);
@@ -96,7 +96,7 @@ struct demo00Cut3Task0Thread0Act13CameraWait_StructNode {
     u8 pad28[4];
     struct demo00Cut3Task0Thread0Act13CameraWait_StructLeaf *leaf;
 };
-#define ROOT26 (*(struct demo00Cut3Task0Thread0Act13CameraWait_StructNode **)&D_801DAB14)
+#define ROOT26 (*(struct demo00Cut3Task0Thread0Act13CameraWait_StructNode **)&gDemoTask4Obj)
 
 s32 demo00Cut3Task0Thread0Act13CameraWait(s32 arg0, s32 arg1) {
     switch (D_801FB7F8) {

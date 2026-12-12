@@ -6,7 +6,7 @@ struct demo00Cut3Task4Thread0Act18Wait_S1 { u8 pad[0x24]; struct demo00Cut3Task4
 struct demo00Cut3Task4Thread0Act18Wait_S0 { u8 pad[8]; struct demo00Cut3Task4Thread0Act18Wait_S1 *u8_; };
 extern Vec3f *D_801CFD90();
 extern f32 D_801FD3C8;
-#define P (*(struct demo00Cut3Task4Thread0Act18Wait_S0 **)&D_801DAB14)
+#define P (*(struct demo00Cut3Task4Thread0Act18Wait_S0 **)&gDemoTask4Obj)
 #define Q P->u8_->u24->u2C
 
 s32 demo00Cut3Task4Thread0Act18Wait(s32 arg0, s32 arg1) {

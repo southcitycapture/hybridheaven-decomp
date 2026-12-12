@@ -11,8 +11,8 @@ typedef struct demo22Dobj11Kind46CFrameNext_Struct1 {
 } demo22Dobj11Kind46CFrameNext_Struct1;
 
 void demo22Dobj11Kind46CFrameNext(void) {
-    kindGetSegAddr(D_8038D8CC,
-        ((demo22Dobj11Kind46CFrameNext_Struct1 *)D_8038D8D0)->unk2C->unk30 + 0x40,
+    kindGetSegAddr(gDemoMeshObj,
+        ((demo22Dobj11Kind46CFrameNext_Struct1 *)gDemoMeshDobjs)->unk2C->unk30 + 0x40,
         0x46C, D_801EA440[D_801E9F18]);
     D_801E9F18++;
     D_801E9F18 %= 8;

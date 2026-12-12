@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_801DA138;
+extern s32 gDemoWhiteFadeDl;
 
 #define OBJ (*(demo25Actor11DAssembleStart_StructObject **)(gProcDobjs + i * 4))
 
@@ -20,7 +20,7 @@ void demo25Actor11DSetWhiteAlpha(u8 arg0) {
         if (*(s32 *)(entries + i * 4) < 0) {
         } else {
             OBJ->state->flags |= 0x100;
-            OBJ->state->address = (s32)&D_801DA138 | 0x40000000;
+            OBJ->state->address = (s32)&gDemoWhiteFadeDl | 0x40000000;
             OBJ->state->r = 0xFF;
             OBJ->state->g = 0xFF;
             OBJ->state->b = 0xFF;

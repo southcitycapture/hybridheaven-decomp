@@ -15,7 +15,7 @@ struct demo15Cut0Task3Thread1Act7_Struct0 {
     struct demo15Cut0Task3Thread1Act7_Struct4 *unk4;
 };
 
-extern struct demo15Cut0Task3Thread1Act7_Struct0 *D_8038D8D0;
+extern struct demo15Cut0Task3Thread1Act7_Struct0 *gDemoMeshDobjs;
 extern f64 D_801E8860;
 extern f32 D_801E8868;
 
@@ -32,6 +32,6 @@ s32 demo15Cut0Task3Thread1Act7(s32 arg0, s32 arg1) {
         return 8;
     }
     temp_ret = demoTimerGetMicros(3, 1);
-    D_8038D8D0->unk4->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 5.0f) * 178.0f + 707.0f);
+    gDemoMeshDobjs->unk4->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 5.0f) * 178.0f + 707.0f);
     return 7;
 }

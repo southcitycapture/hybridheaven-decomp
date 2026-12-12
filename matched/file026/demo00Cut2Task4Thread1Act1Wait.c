@@ -32,12 +32,12 @@ struct demo00Cut2Task4Thread1Act1Wait_A {
 s32 demo00Cut2Task4Thread1Act1Wait(s32 arg0, s32 arg1) {
     struct demo00Cut2Task4Thread1Act1Wait_A **pp;
 
-    pp = (struct demo00Cut2Task4Thread1Act1Wait_A **)&D_801DAB14;
+    pp = (struct demo00Cut2Task4Thread1Act1Wait_A **)&gDemoTask4Obj;
     if ((*pp)->unk8->unk8->unk24 != NULL) {
         if (demoTimeElapsed(0x01298BE0) != 0) {
             return 2;
         }
-        pp = (struct demo00Cut2Task4Thread1Act1Wait_A **)&D_801DAB14;
+        pp = (struct demo00Cut2Task4Thread1Act1Wait_A **)&gDemoTask4Obj;
         (*pp)->unk8->unk8->unk24->unk2C->unk4 = 71.0f;
         (*pp)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         (*pp)->unk8->unk8->unk24->unk2C->unkC = -12.0f;

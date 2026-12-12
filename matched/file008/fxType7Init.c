@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_8017B3E0;
+extern s32 gRenderFxXluNoZDl;
 extern void gobjSetMidProc(void *, void *);
 extern s8 randInt(s32);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
@@ -57,7 +57,7 @@ void fxType7Init(fxType7Init_Struct *arg0, fxType7Init_Root **arg1) {
         arg0->unk2C |= 0x20;
         objTexAnimStartRoot(arg0, 1, 4, 1.0f, 2);
         ((fxType7Init_StructB *)arg0->unk24->unk30)->unk24 = 0x60100;
-        (*arg1)->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32)&gRenderFxXluNoZDl | 0x40000000;
         arg0->unk24->unk24 = 0x80000500;
         arg0->unk40 = ((f32)randInt(200) - 100.0) / 4000.0;
         if (arg0->unk9C != 0.0f) {

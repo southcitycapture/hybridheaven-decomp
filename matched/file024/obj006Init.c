@@ -50,8 +50,8 @@ typedef struct obj006Init_Struct_B {
 } obj006Init_Struct_B;
 extern void *dobjCreateChild(s32, void *, void *);
 extern s32 D_80005E44(void *, void *);
-extern u8 D_8017AE98[];
-extern u8 D_8017B558[];
+extern u8 gModelSetupDlTexEdge[];
+extern u8 gRenderPrimTexXluNoCullDl[];
 extern void D_8012C784(void *, s32, s32);
 void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     f32 k;
@@ -72,7 +72,7 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg0->unk24->unk2C->unkC = -34.0f;
     arg0->unk24->unk2C->unk10 += 0x155;
     arg1->unk0->unk2C->unk24 |= 0x100;
-    arg1->unk0->unk2C->unk30 = D_8017B558;
+    arg1->unk0->unk2C->unk30 = gRenderPrimTexXluNoCullDl;
     arg1->unk0->unk2C->unk48 = 0;
     arg1->unk0->unk2C->unk49 = c;
     arg1->unk0->unk2C->unk4A = c;
@@ -87,6 +87,6 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg1->unk4->unk2C->unk18 = k;
     arg1->unk4->unk2C->unk1C = k;
     arg1->unk4->unk2C->unk20 = k;
-    arg1->unk4->unk2C->unk30 = D_8017AE98;
+    arg1->unk4->unk2C->unk30 = gModelSetupDlTexEdge;
     gobjSetMidProc((s32)arg0, obj006Main);
 }

@@ -9,7 +9,7 @@ typedef struct battleItemFxRestorer_StructA {
 extern u8 gProcDobjs[];
 extern u8 gGameWork[];
 extern u8 D_801E4070[];
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 gobjCollectDobjs(void *);
 extern s32 func_801DB6B8(s32, s32, u8);
@@ -58,11 +58,11 @@ void battleItemRingEraserFail(void *arg0, s32 arg1) {
             modelPlayVoiceResetExtra(var_s0, gProcDobjs, 0);
         } else if (((battleItemRingEraserFail_Obj *)temp_v1)->unk7C == (s32)D_80385590) {
             if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(3)) {
-                ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
+                ((battleItemRingEraserFail_Hw *)gBattleFxObj)->unk4C++;
             }
         } else {
             if (((battleItemRingEraserFail_Obj *)temp_v1)->unk20 == motionScaleFrames(0x27)) {
-                ((battleItemRingEraserFail_Hw *)D_8038CC10)->unk4C++;
+                ((battleItemRingEraserFail_Hw *)gBattleFxObj)->unk4C++;
             }
         }
     }

@@ -12,7 +12,7 @@ struct demo02Cut0Task4Thread3Act4_Target {
 };
 
 #define demo02Cut0Task4Thread3Act4_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
-#define demo02Cut0Task4Thread3Act4_BASE() demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(D_801DAB14))))
+#define demo02Cut0Task4Thread3Act4_BASE() demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(demo02Cut0Task4Thread3Act4_NEXT(gDemoTask4Obj))))
 #define demo02Cut0Task4Thread3Act4_OBJ() (*(u8 **)((u8 *)demo02Cut0Task4Thread3Act4_BASE() + 0x24))
 #define demo02Cut0Task4Thread3Act4_E() ((struct demo02Cut0Task4Thread3Act4_Target *)(*(u8 **)((u8 *)demo02Cut0Task4Thread3Act4_OBJ() + 0x2C)))
 

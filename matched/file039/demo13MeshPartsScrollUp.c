@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_8038D8D0;
+extern u8 *gDemoMeshDobjs;
 
 
 typedef struct demo13MeshPartsScrollUp_StructValue {
@@ -23,9 +23,9 @@ void demo13MeshPartsScrollUp(void) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        if ((s32)((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 >= 0x492) {
-            ((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 = (-1170.0f);
+        if ((s32)((demo13MeshPartsScrollUp_StructRoot *)gDemoMeshDobjs)->unk20[i]->unk30->unk8 >= 0x492) {
+            ((demo13MeshPartsScrollUp_StructRoot *)gDemoMeshDobjs)->unk20[i]->unk30->unk8 = (-1170.0f);
         }
-        ((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 += 1.0f;
+        ((demo13MeshPartsScrollUp_StructRoot *)gDemoMeshDobjs)->unk20[i]->unk30->unk8 += 1.0f;
     }
 }

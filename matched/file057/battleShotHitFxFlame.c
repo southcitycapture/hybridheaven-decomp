@@ -9,11 +9,11 @@ extern f32 D_8038A068;
 
 void battleShotHitFxFlame(struct battleShotHitFxFlame_S0 *arg0, s32 arg1) {
     struct battleShotHitFxFlame_S3 *p = arg0->fC->f24->f2C;
-    if (((u8 *)D_8038CC14)[0x31] == 1) {
+    if (((u8 *)gBattleShotHitFxObj)[0x31] == 1) {
         sndPlay(0x105);
         arg0->f3E = 1;
         battleFighterRumblePlay(arg0, 0x32, 2);
-        ((u8 *)D_8038CC14)[0x31] = 2;
+        ((u8 *)gBattleShotHitFxObj)[0x31] = 2;
     }
     if (arg0->f3E == 0) {
         func_801CE4D4(arg0, 0x21, p->f4, p->f8, p->fC, 0xFF, 0xFF, 0x40, 0xC0, 0, 0xFF, 0x20, 0, 0xFF, 0, 0x20, 0x32, (0.10000000149011612f), 2);

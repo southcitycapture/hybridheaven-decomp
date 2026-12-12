@@ -17,7 +17,7 @@ typedef struct obj114BlendMotion20_StructMid {
     obj114BlendMotion20_StructNode *unk2C;
 } obj114BlendMotion20_StructMid;
 extern struct obj114BlendMotion20_StructMid *D_801BBCD0;
-extern u8 D_80258FE0[];
+extern u8 gObj114ChildGfx[];
 typedef struct obj114ChildAMoveToPoint_StructInner {
     u8 pad0[0x4];
     f32 unk4;
@@ -56,7 +56,7 @@ typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern s16 D_8025C7E2;
 #define N (arg0->unk24->unk2C)
 extern void gobjDestroy(void *);
@@ -197,7 +197,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
         objSetDobjKindModel(arg0, k, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, (f32)(k * 0.010), 2, k);
         arg1->o[k]->p->w24 = 0x60300;
-        arg1->o[k]->p->w30 = (s32)D_80258FE0 | 0x40000000;
+        arg1->o[k]->p->w30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1->o[k], 0x800005FF);
         arg1->o[k]->p->f18 = 0.1f;
         arg1->o[k]->p->f1C = 0.1f;
@@ -253,7 +253,7 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
             objSetDobjKindModel(arg0, 5, 0x3D0, 0xB);
             D_8012D8C8(arg0, 0x3D0, 10, 0.5f, 1, 5);
             arg1->o[5]->p->w24 = 0x80300;
-            arg1->o[5]->p->w30 = (s32)D_80258FE0 | 0x40000000;
+            arg1->o[5]->p->w30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1->o[5], 0x80000600);
             arg1->o[5]->p->f18 = 0.2f;
             arg1->o[5]->p->f1C = 0.0f;
@@ -272,6 +272,6 @@ void obj114ChildAExplode(obj114ChildAExplode_StructA *arg0, obj114ChildAExplode_
     }
     if (arg1->o[5]->p->b4B == 0) {
         gobjDestroy(arg0);
-        ((u8 *)D_8025C728)[arg0->s90 * 0x14] = 0;
+        ((u8 *)gObj114ChildSlots)[arg0->s90 * 0x14] = 0;
     }
 }

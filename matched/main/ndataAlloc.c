@@ -10,7 +10,7 @@ struct ndataAlloc_Struct {
 };
 
 s32 ndataAlloc(void) {
-    struct ndataAlloc_Struct *g = (struct ndataAlloc_Struct *)&D_800892B0;
+    struct ndataAlloc_Struct *g = (struct ndataAlloc_Struct *)&gMainWork;
     u8 *p = g->unkC0;
     s32 a = g->unkB8;
     s32 i = 0;

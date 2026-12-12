@@ -1084,7 +1084,7 @@ void battleGrappleGoBehind(battleGrappleGoBehind_StructObj *arg0, s32 arg1)
 #undef battleGrappleGoBehindEnd
 #undef battleStrikeMotion1DTurn_Struct
 
-#define D_80385650 D_80385650__battleGrappleGoBehindEnd
+#define gBattleGrappleIdleMotionReq gBattleGrappleIdleMotionReq__battleGrappleGoBehindEnd
 #define gobjSetMidProc gobjSetMidProc__battleGrappleGoBehindEnd
 #define humanoidSetBodyMotion humanoidSetBodyMotion__battleGrappleGoBehindEnd
 #define battleFighterStartKnockOut battleFighterStartKnockOut__battleGrappleGoBehindEnd
@@ -1153,7 +1153,7 @@ typedef struct battleGrappleGoBehindEnd_Mid {
     battleGrappleGoBehindEnd_S12 *unk2C;
 } battleGrappleGoBehindEnd_Mid;
 
-extern u8 D_80385650[];
+extern u8 gBattleGrappleIdleMotionReq[];
 extern u8 battleGrappleControl[];
 
 void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
@@ -1178,7 +1178,7 @@ void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
             v->unk328 = 0;
             v->f32 = 0;
             v->f38c = 1;
-            *(battleGrabTry_Words *)&sp1C->unk1C = *(battleGrabTry_Words *)D_80385650;
+            *(battleGrabTry_Words *)&sp1C->unk1C = *(battleGrabTry_Words *)gBattleGrappleIdleMotionReq;
             t0 = &sp1C->unk1C;
             if (v->f38d == 1) {
                 t0->unk0 = 0x19000C9;
@@ -1197,7 +1197,7 @@ void battleGrappleGoBehindEnd(battleGrabTry_Obj *arg0, s32 *arg1) {
         }
     }
 }
-#undef D_80385650
+#undef gBattleGrappleIdleMotionReq
 #undef gobjSetMidProc
 #undef humanoidSetBodyMotion
 #undef battleFighterStartKnockOut

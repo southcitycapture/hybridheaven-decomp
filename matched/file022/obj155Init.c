@@ -17,7 +17,7 @@ typedef struct obj155Init_Struct {
 extern s32 camRequestOperation1(s32);
 extern s32 kugutuScriptInit(void *, s32);
 extern void obj155Main();
-extern u8 D_80250054[];
+extern u8 gObj155Script[];
 
 typedef struct obj155Init_Temp_v0 {
     u8 pad0[0x4];
@@ -39,7 +39,7 @@ void obj155Init(s32 arg0, s32 arg1) {
         temp_fa0 = (281.0f) - temp_v0->unkC;
         if (!(((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0)) > 900.0f)) {
             camRequestOperation1(0);
-            kugutuScriptInit(arg0, D_80250054);
+            kugutuScriptInit(arg0, gObj155Script);
             ((obj155Init_Struct *) &gGameWork)->unk1100 = arg0;
             ((obj155Init_Struct *) &gGameWork)->unk10A0 = ((obj155Init_Struct *) &gGameWork)->unk40;
             gobjSetMidProc((void *) arg0, (void *) obj155Main);

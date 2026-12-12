@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
-extern struct demo09Cut0Task4Thread1Act1_Struct1 *D_801DAB14;
+extern struct demo09Cut0Task4Thread1Act1_Struct1 *gDemoTask4Obj;
 typedef struct demo09Cut0Task4Thread1Act1_Struct5 {
     u8 pad0[0x4];
     f32 unk4;
@@ -43,7 +43,7 @@ s32 demo09Cut0Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
         D_8038BD88((3.799999952316284f), (12.100000381469727f), 0);
         demoCamSetFov((4.400000095367432f));
         demoCamMoveStart();
-        v = (u8 **)&D_801DAB14;
+        v = (u8 **)&gDemoTask4Obj;
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*v + 8) + 0x24) + 0x2C) + 4) = (-0.8999999761581421f);
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*v + 8) + 0x24) + 0x2C) + 8) = (-4.099999904632568f);
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*v + 8) + 0x24) + 0x2C) + 12) = (-9.100000381469727f);

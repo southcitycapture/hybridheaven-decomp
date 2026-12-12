@@ -29,7 +29,7 @@ extern s32 objStructStart(void *, void *);
 extern void objCommonDestruct(void *, s32);
 extern void objSetDobjKindModel(void *, s32, s32, s32);
 extern obj053Init_StructMsg gSdataModelDobjDesc;
-extern u8 D_8017AD28[], D_80252924[], D_80252938[], D_802529E0[];
+extern u8 gModelSetupDlOpa[], D_80252924[], D_80252938[], D_802529E0[];
 extern f32 D_80258A5C, D_80258A60, D_80258A64, D_80258A68;
 extern f64 D_80258A70;
 
@@ -77,17 +77,17 @@ void obj053Init(obj053Init_StructState *arg0, obj053Init_StructObj **arg1) {
             dobjCreate(arg0, &msg);
             gobjCollectDobjs(arg0);
             objSetDobjKindModel(arg0, 0, 0x2D2, 0);
-            arg1[0]->p->data = D_8017AD28;
+            arg1[0]->p->data = gModelSetupDlOpa;
             SCALE(0)
             POS(0)
             arg1[0]->p->ry = 0;
             objSetDobjKindModel(arg0, 1, 0x2D4, 5);
-            arg1[1]->p->data = D_8017AD28;
+            arg1[1]->p->data = gModelSetupDlOpa;
             SCALE(1)
             POS(1)
             arg1[1]->p->ry = 0x1000;
             objSetDobjKindModel(arg0, 2, 0x2D4, 6);
-            arg1[2]->p->data = D_8017AD28;
+            arg1[2]->p->data = gModelSetupDlOpa;
             SCALE(2)
             POS(2)
             arg1[2]->p->ry = 0x1000;
@@ -129,14 +129,14 @@ void obj053Init(obj053Init_StructState *arg0, obj053Init_StructObj **arg1) {
             arg1[5]->p->c2 = 0xFF;
             arg1[5]->p->c3 = 0x80;
             objSetDobjKindModel(arg0, 6, 0x2D4, 0);
-            arg1[6]->p->data = D_8017AD28;
+            arg1[6]->p->data = gModelSetupDlOpa;
             SCALE(6)
             arg1[6]->p->x = arg0->x + 2.0f;
             arg1[6]->p->y = arg0->y;
             arg1[6]->p->z = arg0->z;
             arg1[6]->p->ry = 0;
             objSetDobjKindModel(arg0, 7, 0x2D4, 1);
-            arg1[7]->p->data = D_8017AD28;
+            arg1[7]->p->data = gModelSetupDlOpa;
             SCALE(7)
             arg1[7]->p->x = arg0->x - 2.0f;
             arg1[7]->p->y = arg0->y;

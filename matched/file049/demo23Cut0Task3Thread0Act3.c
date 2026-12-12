@@ -18,7 +18,7 @@ typedef struct demo23Cut0Task3Thread0Act3_StructA {
 s32 demo23Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
     demo23Cut0Task3Thread0Act3_StructC *temp_v1;
 
-    temp_v1 = ((demo23Cut0Task3Thread0Act3_StructA *) D_8038D8D0)->unk18->unk30;
+    temp_v1 = ((demo23Cut0Task3Thread0Act3_StructA *) gDemoMeshDobjs)->unk18->unk30;
     temp_v1->unk12 = (s16) (temp_v1->unk12 + 0x22);
     return 4;
 }

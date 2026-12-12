@@ -50,7 +50,7 @@ extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 battleShotHitFxCreate(s32, u8);
 extern void battleShotHitTarget();
-extern s32 D_8038CC10;
+extern s32 gBattleFxObj;
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))
@@ -105,7 +105,7 @@ void battleBreathSpread(battleBreathSpread_Struct *arg0, s32 arg1) {
     }
     if ((s32) arg0->unk4C >= (s32) arg0->unk4E) {
 extern void gobjDestroy();
-        D_8038CC10 = 0;
+        gBattleFxObj = 0;
         gobjDestroy(arg0);
     }
 }

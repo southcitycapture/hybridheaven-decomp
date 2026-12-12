@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct dobjEmitMtx_StructCmd { u32 w0, w1; } dobjEmitMtx_StructCmd;
-extern dobjEmitMtx_StructCmd *D_8008D5BC;
-#define GP D_8008D5BC
+extern dobjEmitMtx_StructCmd *gDisplayListHead;
+#define GP gDisplayListHead
 struct dobjBuildLocalMtx_Sub {
     u8 pad0[4];
     s32 unk4;

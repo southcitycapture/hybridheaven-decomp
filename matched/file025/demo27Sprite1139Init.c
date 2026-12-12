@@ -67,7 +67,7 @@ extern s32 mathAtan2Tbl13(f32, f32);
 extern f32 func_8002FC20(f32);
 extern f32 demoRandFloat(void);
 extern demo27Sprite1139Init_Struct5 *D_801BBCD8;
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern u8 D_801DA550[];
 extern void demo27Sprite1139Main();
 
@@ -79,7 +79,7 @@ void demo27Sprite1139Init(demo27Sprite1139Init_Struct *arg0, demo27Sprite1139Ini
     dobjCreate(arg0, D_801DA550);
     gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x473, 0);

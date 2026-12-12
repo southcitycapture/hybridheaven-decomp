@@ -23,10 +23,10 @@ typedef struct obj091Init_StructV {
     s32 a, b, c, d;
 } obj091Init_StructV;
 extern obj091Init_StructV gSdataModelDobjDesc;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
-extern u8 D_80258AA8[];
-extern u8 D_80258B48[];
+extern u8 gObj091Node1Gfx[];
+extern u8 gObj091Node2Gfx[];
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -113,7 +113,7 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     objSetDobjKindModel(arg0, 1, 0x2FF, 6);
     dobjSetSegFromKind((s32)arg0, 0x2F8, 0xA, 1, 0);
     arg1->n[1]->unk30->unk24 |= 0x4000;
-    arg1->n[1]->unk30->unk30 = (u32)D_80258AA8 | 0x40000000;
+    arg1->n[1]->unk30->unk30 = (u32)gObj091Node1Gfx | 0x40000000;
     arg1->n[1]->unk30->unk4C = 0;
     arg1->n[1]->unk30->unk4D = 0;
     arg1->n[1]->unk30->unk4E = 0xFF;
@@ -121,7 +121,7 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     objSetDobjKindModel(arg0, 2, 0x306, 0);
     dobjSetSegFromKind((s32)arg0, 0x306, 4, 2, 0);
     arg1->n[2]->unk30->unk24 |= 0x4100;
-#define sp30 ((u32)D_80258B48 | 0x40000000)
+#define sp30 ((u32)gObj091Node2Gfx | 0x40000000)
     arg1->n[2]->unk30->unk30 = sp30;
     arg1->n[2]->unk30->unk4 = -360.0f;
     arg1->n[2]->unk30->unk8 = -200.0f;
@@ -155,7 +155,7 @@ void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
     dobjSetSegFromKind((s32)arg0, 0x2F8, 1, 4, 0);
     arg1->n[4]->unk30->unk24 |= 0x400;
 #undef sp30
-#define sp30 ((u32)D_8017AF90 | 0x40000000)
+#define sp30 ((u32)gRenderFogOpaDl | 0x40000000)
     arg1->n[4]->unk30->unk30 = sp30;
     arg1->n[4]->unk30->unk4C = gGameWork[0xF32];
     arg1->n[4]->unk30->unk4D = gGameWork[0xF33];

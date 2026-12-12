@@ -20,7 +20,7 @@ struct battleCmdCButtonPartUsable_Struct {
 };
 s32 battleCmdCButtonPartUsable(struct battleCmdCButtonPartUsable_Struct *arg0, u8 arg1);
 s32 battleCmdCButtonTechKnown(s32 arg0, u8 arg1);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 typedef struct { s8 v[4]; } battleCmdCButtonPrintLabels_S4;
 extern const u8 D_802406D0[];

@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 D_801DB088;
+extern s32 gDemoActor141MotionBlendReq;
 
 s32 demoActor141IsBlending(void) {
-    return D_801DB088 != 0;
+    return gDemoActor141MotionBlendReq != 0;
 }

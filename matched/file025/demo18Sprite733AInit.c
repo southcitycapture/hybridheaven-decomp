@@ -8,7 +8,7 @@ typedef struct demo18Sprite733AInit_StructE {
     demo18Sprite733AInit_StructD *unk2C;
 } demo18Sprite733AInit_StructE;
 extern struct demo18Sprite733AInit_StructE *D_801BBCD8;
-extern u8 D_801D9908[];
+extern u8 gDemoBillboard32Dl[];
 extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -75,7 +75,7 @@ void demo18Sprite733AInit(demo18Sprite733AInit_StructA *arg0, demo18Sprite733AIn
     dobjCreate((s32) arg0, D_801DA8F0);
     gobjCollectDobjs((s32) arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9908;
+    (*arg1)->unk30->unk28 = gDemoBillboard32Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x2DD, 0);

@@ -23,8 +23,8 @@ struct dobjDrawAll_StructState {
     struct dobjDrawAll_StructNode *unk17C;
 };
 
-extern struct dobjDrawAll_StructState D_800892B0;
-extern struct dobjDrawAll_StructHeader *D_8008D5BC;
+extern struct dobjDrawAll_StructState gMainWork;
+extern struct dobjDrawAll_StructHeader *gDisplayListHead;
 
 void dobjDrawTree(s32, void *);
 s32 dobjIsShown(void *);
@@ -40,22 +40,22 @@ void dobjDrawAll(void) {
     {
         struct dobjDrawAll_StructHeader *temp_v1;
 
-        temp_v1 = D_8008D5BC++;
+        temp_v1 = gDisplayListHead++;
         temp_v1->unk0 = 0xDB060000;
         temp_v1->unk4 = 0;
     }
-    if (D_800892B0.unk9E == 0) {
-        gfxClearZBuffer(&D_8008D5BC);
+    if (gMainWork.unk9E == 0) {
+        gfxClearZBuffer(&gDisplayListHead);
     }
     gfxSetColorImage();
-    if (D_800892B0.unkA0 == 0) {
+    if (gMainWork.unkA0 == 0) {
         gfxFillScreen();
     }
     var_s1 = 0x8000;
     var_s2 = 0;
-    if (D_800892B0.unkA4 == 0) {
+    if (gMainWork.unkA4 == 0) {
         do {
-            var_s0 = D_800892B0.unk17C;
+            var_s0 = gMainWork.unk17C;
             if ((var_s0 != NULL) && (var_s0->unk24 >= 0xFFFFFFFEU)) {
 loop_7:
                 if (((s32) var_s0->unk2A < 6) && (var_s0->unk28 & var_s1) && (dobjIsShown(var_s0) != 0)) {

@@ -15,7 +15,7 @@ void obj113BlendMotion14(struct obj113BlendMotion14_Struct *arg0, s32 arg1) {
     struct obj113Motion3_StructSub *self;
 
     sp28 = arg0->unk5C;
-    if (objMotionStep(arg1, sp28, D_80258DA4, 10) == 0) {
+    if (objMotionStep(arg1, sp28, gObj113Motion05, 10) == 0) {
         motionPlay(arg1, *pp);
         other = D_801BBCD0->unk2C;
         self = arg0->unk24->unk2C;

@@ -97,7 +97,7 @@ struct battleFighterControlWalk_StructMode {
     u8 pad34[0x2F9 - 0x34];
     u8 oldmode;
 };
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 
 void battleFighterControlWalk(void *arg0, s32 arg1, s16 arg2, f32 arg3)
 {
@@ -187,7 +187,7 @@ extern void motionSetReverse();
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, gBattleWalkDirMotionIdx[direction]);
                 humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
                 motionPlay(arg1, (s32)data);
                 if (flags->unk4 & 0x4000) {
@@ -214,7 +214,7 @@ extern void motionSetReverse();
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, gBattleWalkDirMotionIdx[direction]);
                 humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
                 if (arg3 < 10.0) {
                     mode->bits.action = 1;

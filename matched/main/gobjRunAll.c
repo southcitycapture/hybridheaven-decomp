@@ -8,8 +8,8 @@ struct gobjInsert_Struct {
     u8 pad10[4];
     u32 unk14;
 };
-extern struct gobjInsert_Struct *D_8008D5D4;
-extern struct sdataAlloc_Struct D_800892B0;
+extern struct gobjInsert_Struct *gGobjCurrent;
+extern struct sdataAlloc_Struct gMainWork;
 struct sdataAlloc_Struct {
     u8 pad0[0xB6];
     u16 unkB6;
@@ -29,7 +29,7 @@ s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0);
 
 extern s32 gobjIsPaused();
 extern s32 gobjIsPausable(void *);
-extern u32 D_8008D5D8[];
+extern u32 gTreeWalkStack[];
 
 typedef struct gobjRunAll_Struct {
     struct gobjRunAll_Struct *unk0;
@@ -41,7 +41,7 @@ typedef struct gobjRunAll_Struct {
     u32 unk20;
 } gobjRunAll_Struct;
 
-#define G8 ((u8 *)&D_800892B0)
+#define G8 ((u8 *)&gMainWork)
 
 void gobjRunAll(void) {
     gobjRunAll_Struct *s0;
@@ -53,26 +53,26 @@ void gobjRunAll(void) {
     s0 = *(gobjRunAll_Struct **)(G8 + 0xC8);
     i = 0;
     G8[0x1BC] = 0;
-    D_8008D5D4 = (void *)s0;
+    gGobjCurrent = (void *)s0;
     if (s0 != NULL && !(G8[0x1BC] & 0xFF)) {
         do {
             D_8008D5D0 = (s32)s0->unk0;
             gobjCollectDobjs((void *)s0);
-            s3 = (gobjRunAll_Struct *)D_8008D5D4;
-            if (gobjIsPaused() == 0 || gobjIsPausable(D_8008D5D4) == 0) {
-                s0 = (gobjRunAll_Struct *)D_8008D5D4;
+            s3 = (gobjRunAll_Struct *)gGobjCurrent;
+            if (gobjIsPaused() == 0 || gobjIsPausable(gGobjCurrent) == 0) {
+                s0 = (gobjRunAll_Struct *)gGobjCurrent;
                 f = s0->unk18;
                 if (f != 0 && !(f & 0x800000)) {
                     ((void (*)(void *, void *))f)(s0, &gProcDobjs);
-                    s0 = (gobjRunAll_Struct *)D_8008D5D4;
+                    s0 = (gobjRunAll_Struct *)gGobjCurrent;
                 }
                 v1 = s0;
                 if (s3 == v1) {
                     f = s0->unk1C;
                     if (f != 0 && !(f & 0x800000)) {
                         ((void (*)(void *, void *))f)(s0, &gProcDobjs);
-                        v1 = (gobjRunAll_Struct *)D_8008D5D4;
-                        s0 = (gobjRunAll_Struct *)D_8008D5D4;
+                        v1 = (gobjRunAll_Struct *)gGobjCurrent;
+                        s0 = (gobjRunAll_Struct *)gGobjCurrent;
                     }
                 }
                 if (s3 == v1) {
@@ -80,22 +80,22 @@ void gobjRunAll(void) {
                     if (f != 0 && !(f & 0x800000)) {
                         ((void (*)(void *, void *))f)(s0, &gProcDobjs);
                     }
-                    s0 = (gobjRunAll_Struct *)D_8008D5D4;
+                    s0 = (gobjRunAll_Struct *)gGobjCurrent;
                 }
             }
-            s0 = (gobjRunAll_Struct *)D_8008D5D4;
+            s0 = (gobjRunAll_Struct *)gGobjCurrent;
             if (s0 != NULL && s0->unk8 != NULL) {
                 if (D_8008D5D0 != 0) {
-                    D_8008D5D8[i] = D_8008D5D0;
+                    gTreeWalkStack[i] = D_8008D5D0;
                     i++;
                 }
-                D_8008D5D4 = (void *)s0->unk8;
+                gGobjCurrent = (void *)s0->unk8;
             } else if (D_8008D5D0 == 0 && i != 0) {
-                D_8008D5D4 = (void *)D_8008D5D8[--i];
+                gGobjCurrent = (void *)gTreeWalkStack[--i];
             } else {
-                D_8008D5D4 = (void *)D_8008D5D0;
+                gGobjCurrent = (void *)D_8008D5D0;
             }
-            s0 = (gobjRunAll_Struct *)D_8008D5D4;
+            s0 = (gobjRunAll_Struct *)gGobjCurrent;
         } while (s0 != NULL && G8[0x1BC] == 0);
     }
 }

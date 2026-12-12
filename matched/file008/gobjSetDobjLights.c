@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_8017B768[];
+extern u8 gRoomLightsDl[];
 extern u32 gLightDls[];
 
 struct gobjSetDobjLights_Inner {
@@ -33,7 +33,7 @@ s32 gobjSetDobjLights(struct gobjSetDobjLights_Owner *arg0, u8 arg1, u8 arg2, u8
                     var_v1->unk2C->unk34 = gLightDls[arg1] | 0x40000000;
                 }
                 if (var_v0 == arg3) {
-                    var_v1->unk2C->unk34 = (u32) D_8017B768 | 0x40000000;
+                    var_v1->unk2C->unk34 = (u32) gRoomLightsDl | 0x40000000;
                 }
                 var_v1 = var_v1->unk10;
                 var_v0++;

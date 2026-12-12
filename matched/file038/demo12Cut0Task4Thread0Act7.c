@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct demo12Cut0Task4Thread1Act1_A *D_801DAB14;
+extern struct demo12Cut0Task4Thread1Act1_A *gDemoTask4Obj;
 extern s32 D_801E6B48;
 extern s32 demoMotionSet(s32, s32, s32, s32, f32);
 extern void demoSoundPlay(s32);
@@ -27,7 +27,7 @@ struct demo12Cut0Task4Thread0Act7_X {
 s32 demo12Cut0Task4Thread0Act7(s32 arg0, s32 arg1) {
     if (D_801E6B48 == 0) {
         if (demoActor29MotionDone() != 0) {
-            ((struct demo12Cut0Task4Thread0Act7_X *)D_801DAB14)->unk8->unk24->unk2C->unk12 = 0xC12;
+            ((struct demo12Cut0Task4Thread0Act7_X *)gDemoTask4Obj)->unk8->unk24->unk2C->unk12 = 0xC12;
             demoMotionSet(0, 0x0348005E, 0, 0x100, 6.0f);
             return 8;
         }

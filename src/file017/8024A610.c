@@ -24,17 +24,17 @@ extern s32 motionModelGetPartCount(s32);
 extern s32 motionModelIsValid(s32);
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 gProcDobjs[];
-extern u8 D_80175C58[];
-extern u8 D_8017AF38[];
-extern u8 D_8017AF90[];
-extern u8 D_8017BAD8[];
+extern u8 gParticleSetupDl[];
+extern u8 gModelSetupDlLitFog[];
+extern u8 gRenderFogOpaDl[];
+extern u8 gHumanoidFadeDl[];
 extern u8 gGameWork[];
 extern u8 D_801BBDA0[];
 extern u8 D_80258DCC[];
 extern u8 D_80258DD8[];
 extern u8 D_80258DE8[];
 extern u8 D_80258E88[];
-extern u8 D_80258F30[];
+extern u8 gObj074InitGfx[];
 extern u8 D_80258F80[];
 extern const u8 D_8025CDD8[];
 extern const u8 D_8025CF00[];
@@ -178,7 +178,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk0->unk30->unk4F = gGameWork[0xF35];
     objSetDobjKindModel(arg0, 1, 0x302, 0xE);
     arg1->unk4->unk30->unk24 = arg1->unk4->unk30->unk24 | 0x400;
-    arg1->unk4->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk4->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk4->unk30->unk4C = gGameWork[0xF32];
     arg1->unk4->unk30->unk4D = gGameWork[0xF33];
     arg1->unk4->unk30->unk4E = gGameWork[0xF34];
@@ -186,7 +186,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk4->unk22 = 0;
     objSetDobjKindModel(arg0, 2, 0x302, 0x2A);
     arg1->unk8->unk30->unk24 = arg1->unk8->unk30->unk24 | 0x400;
-    arg1->unk8->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
+    arg1->unk8->unk30->unk30 = (s32) gModelSetupDlLitFog | 0x40000000;
     arg1->unk8->unk30->unk4C = gGameWork[0xF32];
     arg1->unk8->unk30->unk4D = gGameWork[0xF33];
     arg1->unk8->unk30->unk4E = gGameWork[0xF34];
@@ -194,7 +194,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk8->unk22 = 0;
     objSetDobjKindModel(arg0, 3, 0x302, 0x16);
     arg1->unkC->unk30->unk24 = arg1->unkC->unk30->unk24 | 0x400;
-    arg1->unkC->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
+    arg1->unkC->unk30->unk30 = (s32) gRenderFogOpaDl | 0x40000000;
     arg1->unkC->unk30->unk4C = gGameWork[0xF32];
     arg1->unkC->unk30->unk4D = gGameWork[0xF33];
     arg1->unkC->unk30->unk4E = gGameWork[0xF34];
@@ -217,7 +217,7 @@ void obj074Init(obj074Init_Ctx *arg0, obj074Init_Args *arg1) {
     arg1->unk10->unk22 = 0;
     objSetDobjKindModel(arg0, 5, 0x302, 0x2D);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x100;
-    arg1->unk14->unk30->unk30 = (s32) D_80258F30 | 0x40000000;
+    arg1->unk14->unk30->unk30 = (s32) gObj074InitGfx | 0x40000000;
     arg1->unk14->unk30->unk48 = 0;
     arg1->unk14->unk30->unk49 = 0;
     arg1->unk14->unk30->unk4A = 0;
@@ -497,7 +497,7 @@ void obj074Sound(obj074Sound_Struct *arg0, s32 arg1) {
         i = 0;
         if (motionModelGetPartCount(D_8025DDE0) > 0) {
             do {
-                D_80151700(D_8025DDE0, (u8)i, D_8017BAD8);
+                D_80151700(D_8025DDE0, (u8)i, gHumanoidFadeDl);
                 motionModelSetPartAlpha(D_8025DDE0, (u8)i, 0);
                 i++;
             } while (i < motionModelGetPartCount(D_8025DDE0));
@@ -713,7 +713,7 @@ void obj074SetFlag132(struct obj074SetFlag132_Struct *arg0, struct obj074SetFlag
         arg0->unk3C = 0;
         arg1->unk18->unk22 = 1;
         for (var_s0 = 0; var_s0 < motionModelGetPartCount(D_8025DDE0); var_s0++) {
-            motionModelSetPartDisplayList(D_8025DDE0, var_s0 & 0xFF, D_8017BAD8);
+            motionModelSetPartDisplayList(D_8025DDE0, var_s0 & 0xFF, gHumanoidFadeDl);
         }
         gobjSetMidProc((s32)arg0, obj074Effects3);
     }
@@ -1522,7 +1522,7 @@ void obj074Idle(s32 arg0, s32 arg1) {
 }
 
 #define gSdataModelDobjDesc gSdataModelDobjDesc__obj074ChildADelay
-#define D_80258FE0 D_80258FE0__obj074ChildADelay
+#define gObj074ChildAGfx gObj074ChildAGfx__obj074ChildADelay
 #define obj074Init_V obj074Init_V__obj074ChildADelay
 #define obj074ChildAWaitFlag132 obj074ChildAWaitFlag132__obj074ChildADelay
 #define obj074ChildAWaitFlag132_Arg obj074ChildAWaitFlag132_Arg__obj074ChildADelay
@@ -1573,7 +1573,7 @@ typedef struct obj074ChildAInit_StructCtx {
     u8 pad3E[0x52];
     f32 unk90, unk94, unk98;
 } obj074ChildAInit_StructCtx;
-extern u8 D_80258FE0[];
+extern u8 gObj074ChildAGfx[];
 
 void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructNode **arg1) {
     obj074Init_V sp20 = gSdataModelDobjDesc;
@@ -1584,7 +1584,7 @@ void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructN
     objSetDobjKindModel(arg0, 0, 3, 2);
     kindGetSegAddr(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x4B3, 0);
     (*arg1)->unk30->unk24 |= 0x300;
-    (*arg1)->unk30->unk30 = (u32) D_80258FE0 | 0x40000000;
+    (*arg1)->unk30->unk30 = (u32) gObj074ChildAGfx | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -1606,7 +1606,7 @@ void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructN
     gobjSetMidProc((s32)arg0, obj074ChildAWaitFlag132);
 }
 #undef gSdataModelDobjDesc
-#undef D_80258FE0
+#undef gObj074ChildAGfx
 #undef obj074Init_V
 #undef obj074ChildAWaitFlag132
 #undef obj074ChildAWaitFlag132_Arg
@@ -1698,7 +1698,7 @@ void obj074ChildBInit(s32 arg0, obj074Init_Node **arg1) {
     objSetDobjKindModel((void *) arg0, 0, 0x4B2, 0);
     objTexAnimStartRoot(arg0, 0x4B2, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 = 0x60300;
-    (*arg1)->unk30->unk30 = (u32) ((u32) &D_80175C58 | 0x40000000);
+    (*arg1)->unk30->unk30 = (u32) ((u32) &gParticleSetupDl | 0x40000000);
     (*arg1)->unk30->unk18 = 0.0500000007f;
     (*arg1)->unk30->unk1C = 0.0500000007f;
     (*arg1)->unk30->unk20 = 0.0500000007f;
@@ -1919,12 +1919,12 @@ struct obj074CreateChild2_Obj {
     f32 unk98;
 };
 
-extern struct obj074CreateChild_Struct D_80258DA4;
+extern struct obj074CreateChild_Struct gObj074ChildADesc;
 
 void obj074CreateChild2(f32 arg0, f32 arg1, f32 arg2) {
     struct obj074CreateChild2_Obj *temp_v0;
 
-    temp_v0 = (struct obj074CreateChild2_Obj *) objCreate(D_801BBC2C, D_80258DA4, 3);
+    temp_v0 = (struct obj074CreateChild2_Obj *) objCreate(D_801BBC2C, gObj074ChildADesc, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk94 = arg1;

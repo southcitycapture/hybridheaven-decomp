@@ -15,7 +15,7 @@ typedef struct demo00Cut3Task3Thread3Act4Wait_Struct1 {
     u8 pad0[0xC];
     demo00Cut3Task3Thread3Act4Wait_Struct2 *unkC;
 } demo00Cut3Task3Thread3Act4Wait_Struct1;
-extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *D_8038D8D0;
+extern struct demo00Cut3Task3Thread3Act4Wait_Struct1 *gDemoMeshDobjs;
 extern f64 func_80034C24();
 u64 demoTimeGetMicros();
 s32 demoTimeElapsed(u64 time);
@@ -56,10 +56,10 @@ s32 demo00Cut3Task3Thread4Act3Wait(s32 arg0, s32 arg1) {
     r = demoTimeGetMicros();
     fv = (f64)(f32)((func_80034C24(r) / 1000000.0) - 82.6333331823349) / 5.0;
     v = (u32)(f32)LERP(153.0, 20.0, fv);
-    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)D_8038D8D0)->unk10->unk30->b48 = v;
-    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)D_8038D8D0)->unk10->unk30->b49 = v;
-    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)D_8038D8D0)->unk10->unk30->b4A = v;
-    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)D_8038D8D0)->unk10->unk30->b4B = (u32)(f32)LERP(255.0, 255.0, fv);
+    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)gDemoMeshDobjs)->unk10->unk30->b48 = v;
+    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)gDemoMeshDobjs)->unk10->unk30->b49 = v;
+    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)gDemoMeshDobjs)->unk10->unk30->b4A = v;
+    ((struct demo00Cut3Task3Thread4Act3Wait_S1 *)gDemoMeshDobjs)->unk10->unk30->b4B = (u32)(f32)LERP(255.0, 255.0, fv);
     }
     return 3;
 }

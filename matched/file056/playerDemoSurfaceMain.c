@@ -4,7 +4,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } playerDemoMoveToTarget_StructArg;
-extern playerDemoMoveToTarget_StructArg D_80216B90;
+extern playerDemoMoveToTarget_StructArg gPlayerIdleMotionReq;
 extern s16 D_80388A70;
 extern f32 D_8038A940;
 extern f32 D_8038A948;
@@ -131,7 +131,7 @@ void playerDemoSurfaceMain(playerDemoSurfaceMain_StructObj *arg0, s32 arg1)
                 arg0->vz = arg0->vy = arg0->vx = 0.0f;
                 break;
             } else if (G->mode == 12) {
-                motionBlendToAll(arg1, anim, D_80216B90, 10);
+                motionBlendToAll(arg1, anim, gPlayerIdleMotionReq, 10);
                 if (playerEaseToPoint(D_8038A940, D_8038A944, D_8038A948, 3.0f, D_8038A94C) == 0) {
                     return;
                 }

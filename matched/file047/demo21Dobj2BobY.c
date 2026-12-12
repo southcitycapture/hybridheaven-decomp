@@ -17,7 +17,7 @@ s32 demo21Dobj2BobY() {
     }
     q = (f32)v / 60.0f;
     t = (u32)(-190.0f * q + 190.0f) & 0xFF;
-    ((struct demo21Dobj2BobY_S1 *)D_8038D8D0)->unk8->unk30->unk8 = (f32)t;
+    ((struct demo21Dobj2BobY_S1 *)gDemoMeshDobjs)->unk8->unk30->unk8 = (f32)t;
     D_801E3D14++;
     n = D_801E3D14;
     if (n >= 0x3C) {

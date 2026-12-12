@@ -1,6 +1,6 @@
 #include "common.h"
-extern u8 D_80044220[];
-extern u8 D_80044434[];
+extern u8 gWinDesc[];
+extern u8 gMsgLinesCamDesc[];
 extern u8 D_800447F0[];
 extern u8 gCamChangeDesc[];
 typedef struct baseWaitFadeIn_Struct {
@@ -62,17 +62,17 @@ extern u8 gRoomMarkerDesc[];
 extern u8 gRoomMarkerPosDescs[];
 extern u8 gCamEventDesc[];
 extern u8 gRumbleMgrDesc[];
-extern u8 D_80044090[];
+extern u8 gMsgDesc[];
 extern u8 D_802170F8[];
 extern u8 D_80217138[];
 extern u8 D_801E0B38[];
-extern u8 D_8023C250[];
+extern u8 gBattleMgrDesc[];
 extern u8 D_8017BDE0[];
 extern u8 D_8017BDB8[];
 extern u16 D_8017DD8C;
 extern u16 D_8017DD8E;
 #define CREATE(x) gobjCreateChild(arg0,x)
-#define COMMON() CREATE(D_80044434); CREATE(D_800447F0); CREATE(D_80044220)
+#define COMMON() CREATE(gMsgLinesCamDesc); CREATE(D_800447F0); CREATE(gWinDesc)
 #define FINISH() roomSpawnPlacements(S.x4,S.x2); roomRequestGroupSpawn(S.x6); gobjSetMidProc(arg0,baseSetPlayerTask)
 
 void baseCreateStageTasks(s32 arg0, s32 arg1) {
@@ -116,7 +116,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             S.xDC = S.x40;
             S.x50 = CREATE(gRoomMarkerDesc);
             S.x4C = CREATE(gRoomMarkerPosDescs);
-            COMMON(); CREATE(D_80044090); CREATE(gRumbleMgrDesc); FINISH();
+            COMMON(); CREATE(gMsgDesc); CREATE(gRumbleMgrDesc); FINISH();
             return;
         case 5: case 11:
             modelsReset();
@@ -126,7 +126,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             S.x2AD = 1;
             if (S.x2C == 5) S.x2AE = 3;
             else S.x2AE = 8;
-            CREATE(D_8023C250); CREATE(D_802170F8);
+            CREATE(gBattleMgrDesc); CREATE(D_802170F8);
             S.x40 = CREATE(D_801E0B38 + 0x48);
             S.xDC = S.x40;
             S.x50 = CREATE(gRoomMarkerDesc);
@@ -139,7 +139,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             S.x44 = CREATE(gRoomLightDesc);
             S.x2AD = 1;
             S.x2AE = 8;
-            CREATE(D_8023C250); CREATE(D_802170F8);
+            CREATE(gBattleMgrDesc); CREATE(D_802170F8);
             S.x40 = CREATE(D_8017BDE0);
             v = D_8017DD8C;
             if (v) HALF(S.x40) = v;
@@ -159,7 +159,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             CREATE(D_802170F8);
             S.x2AD = 1;
             S.x2AE = 3;
-            CREATE(D_8023C250);
+            CREATE(gBattleMgrDesc);
             S.x4C = CREATE(gRoomMarkerPosDescs);
             S.xDC = S.x40 = S.x50 = CREATE(gRoomMarkerDesc);
             COMMON(); FINISH();
@@ -170,7 +170,7 @@ void baseCreateStageTasks(s32 arg0, s32 arg1) {
             S.x54 = CREATE(gCamChangeDesc);
             S.x44 = CREATE(gRoomLightDesc);
             S.xDC = S.x40 = S.x50 = S.x4C = CREATE(gRoomMarkerDesc);
-            COMMON(); CREATE(D_80044090); CREATE(gRumbleMgrDesc); FINISH();
+            COMMON(); CREATE(gMsgDesc); CREATE(gRumbleMgrDesc); FINISH();
         }
     }
 }

@@ -5,8 +5,8 @@
 extern s32 modelCreate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void demoActor2DWaitModel();
 extern s32 D_801DAD10;
-extern s32 D_801DAD28;
-extern s32 D_801DAD2C;
+extern s32 gDemoActor2DMotionSetReq;
+extern s32 gDemoActor2DMotionBlendReq;
 extern s32 D_801DAD34;
 extern s32 D_801DAD38;
 extern s32 D_801DAD3C;
@@ -14,8 +14,8 @@ extern s32 D_801E11F0;
 
 void demoActor2DInit(s32 arg0, s32 arg1) {
     D_801E11F0 = arg0;
-    D_801DAD28 = 0;
-    D_801DAD2C = 0;
+    gDemoActor2DMotionSetReq = 0;
+    gDemoActor2DMotionBlendReq = 0;
     D_801DAD34 = 1;
     D_801DAD10 = 0;
     D_801DAD38 = 0;
@@ -48,7 +48,7 @@ void demoActor2DWaitModel(struct demoActor2DWaitModel_Struct *arg0, s32 arg1) {
 #define demoActor2DWaitModel_Struct demoActor2DWaitModel_Struct__demoActor2DAddChild
 #define demoActor2DMain demoActor2DMain__demoActor2DAddChild
 extern u8 D_80171CF0[];
-extern u8 D_801D9FE8[];
+extern u8 gDemoGlowXluDl[];
 extern u8 *D_801DAD50;
 extern s32 D_801DAD54;
 extern s32 D_801DAD58;
@@ -121,7 +121,7 @@ void demoActor2DAddChild(struct demoActor2DWaitModel_Struct *arg0, struct demoAc
             O->unk2C->unk28 = *S->unk4;
             O->unk2C->unk0 = *S->unk0;
             O->unk2C->unk2C = S->unk0[1];
-            O->unk2C->unk30 = (s32)D_801D9FE8 | 0x40000000;
+            O->unk2C->unk30 = (s32)gDemoGlowXluDl | 0x40000000;
             O->unk2C->unk24 = 0x40300;
             O->unk2C->unk48 = 0;
             O->unk2C->unk49 = 0xFF;
@@ -202,20 +202,20 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
     gobjSetMidProc(arg0, demoActor2DMain);
     return;
   }
-  if (D_801DAD28 != 0)
+  if (gDemoActor2DMotionSetReq != 0)
   {
     gobjCollectDobjs(arg0);
-    humanoidSetBodyMotion(gProcDobjs, *((struct demoActor30Main_Struct *) D_801DAD28));
+    humanoidSetBodyMotion(gProcDobjs, *((struct demoActor30Main_Struct *) gDemoActor2DMotionSetReq));
     q = ((struct demoActor30Main_P *) arg0)->q;
     q->f = 1;
-    D_801DAD28 = 0;
+    gDemoActor2DMotionSetReq = 0;
   }
-  p = (struct demoActor30Main_Struct *) D_801DAD2C;
+  p = (struct demoActor30Main_Struct *) gDemoActor2DMotionBlendReq;
   if (p != 0)
   {
     if (motionBlendToAll(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
     {
-      D_801DAD2C = 0;
+      gDemoActor2DMotionBlendReq = 0;
     }
   }
   else
@@ -256,7 +256,7 @@ void demoActor2DMain(u8 *arg0, u8 *arg1)
       *((u32 *) ((*((u8 **) (D_801DAD50 + 0x2C))) + 0x30)) = ((u32) D_801DA028) | 0x40000000;
       return;
     }
-    *((u32 *) ((*((u8 **) (D_801DAD50 + 0x2C))) + 0x30)) = ((u32) D_801D9FE8) | 0x40000000;
+    *((u32 *) ((*((u8 **) (D_801DAD50 + 0x2C))) + 0x30)) = ((u32) gDemoGlowXluDl) | 0x40000000;
   }
 }
 #undef demoActor2DTalkAnimStep
@@ -295,16 +295,16 @@ void demoActor2DSetChildVisible(s32 arg0) {
 
 
 s32 demoActor2DIsBlending(void) {
-    return D_801DAD2C != 0;
+    return gDemoActor2DMotionBlendReq != 0;
 }
 
 
 
 s32 demoActor2DMotionDone(void) {
-    if (D_801DAD2C != 0) {
+    if (gDemoActor2DMotionBlendReq != 0) {
         return 0;
     }
-    if (D_801DAD28 != 0) {
+    if (gDemoActor2DMotionSetReq != 0) {
         return 0;
     }
     return D_801DAD34;

@@ -2132,10 +2132,10 @@ struct humanoidSetNode19Motion_Obj {
     u8 pad1[0x24];
     struct humanoidSetNode19Motion_Inner *unk5C;
 };
-extern struct modelGetExtraMotion_Struct D_8017DC2C;
+extern struct modelGetExtraMotion_Struct gExtraNodeResetMotion;
 
 #define D_8017D478 D_8017D478__humanoidSetNode19Motion
-#define D_8017DC2C D_8017DC2C__humanoidSetNode19Motion
+#define gExtraNodeResetMotion gExtraNodeResetMotion__humanoidSetNode19Motion
 #define skeletonSetupFind skeletonSetupFind__humanoidSetNode19Motion
 #define modelGetExtraMotion_Entry modelGetExtraMotion_Entry__humanoidSetNode19Motion
 #define modelGetExtraMotion_Struct modelGetExtraMotion_Struct__humanoidSetNode19Motion
@@ -2176,7 +2176,7 @@ struct humanoidSetNode19Motion_Local {
     s32 unkC;
     s32 unk10;
 };
-extern struct modelGetExtraMotion_Struct D_8017DC2C;
+extern struct modelGetExtraMotion_Struct gExtraNodeResetMotion;
 
 void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
     struct humanoidSetNode19Motion_Local loc;
@@ -2188,7 +2188,7 @@ void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
         temp_a0 = ((struct humanoidSetNode19Motion_Obj *)arg0)->unk36;
         if ((temp_a0 & 0xFFF) != 0x57) {
             if (arg2 != 0) {
-                loc.s = D_8017DC2C;
+                loc.s = gExtraNodeResetMotion;
             } else {
                 loc.s = *D_8017D478[skeletonSetupFind(temp_a0)].unk0;
             }
@@ -2197,7 +2197,7 @@ void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
     }
 }
 #undef D_8017D478
-#undef D_8017DC2C
+#undef gExtraNodeResetMotion
 #undef skeletonSetupFind
 #undef modelGetExtraMotion_Entry
 #undef modelGetExtraMotion_Struct

@@ -11,7 +11,7 @@ extern s32 motionModelSetPartAlpha(void *, u8, u8);
 extern s32 motionModelGetPartCount(s32);
 extern s32 D_80151700(void *, u8, s32);
 extern s32 motionModelIsValid(s32);
-extern u8 D_8017BAD8[];
+extern u8 gHumanoidFadeDl[];
 extern f32 D_8025D510;
 extern f64 D_8025D518;
 extern f64 D_8025D520;
@@ -43,7 +43,7 @@ void obj076Sound(obj076Sound_Struct *arg0, s32 arg1) {
         if (motionModelGetPartCount(D_8025DE00) > 0) {
             do {
                 j = i;
-                D_80151700(D_8025DE00, j, D_8017BAD8);
+                D_80151700(D_8025DE00, j, gHumanoidFadeDl);
                 motionModelSetPartAlpha(D_8025DE00, j, 0);
                 i++;
             } while (i < motionModelGetPartCount(D_8025DE00));

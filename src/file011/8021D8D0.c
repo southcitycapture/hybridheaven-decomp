@@ -1574,7 +1574,7 @@ fallback:
 
 #define D_801BC03C D_801BC03C__battleFighterControlWalk
 #define D_801BC3D8 D_801BC3D8__battleFighterControlWalk
-#define D_8023C280 D_8023C280__battleFighterControlWalk
+#define gBattleWalkDirMotionIdx gBattleWalkDirMotionIdx__battleFighterControlWalk
 #define motionBlendToAll motionBlendToAll__battleFighterControlWalk
 #define battleFighterTurnToOpponent_Struct battleFighterTurnToOpponent_Struct__battleFighterControlWalk
 #define battleFighterControl_Actor battleFighterControl_Actor__battleFighterControlWalk
@@ -1674,7 +1674,7 @@ struct battleFighterControlWalk_StructMode {
     u8 pad34[0x2F9 - 0x34];
     u8 oldmode;
 };
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 
 void battleFighterControlWalk(void *arg0, s32 arg1, s16 arg2, f32 arg3)
 {
@@ -1764,7 +1764,7 @@ extern void motionSetReverse();
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, gBattleWalkDirMotionIdx[direction]);
                 humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
                 motionPlay(arg1, (s32)data);
                 if (flags->unk4 & 0x4000) {
@@ -1791,7 +1791,7 @@ extern void motionSetReverse();
                 if (mode->bits.mode == 0) {
                     mode->bits.mode = mode->oldmode + 2;
                 }
-                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, D_8023C280[direction]);
+                *(struct battleFighterTurnToOpponent_Struct *)pos = battleFighterMotionRequestIdx((s32)arg0, gBattleWalkDirMotionIdx[direction]);
                 humanoidSetBodyMotion(arg1, *(struct battleFighterTurnToOpponent_Struct *)pos);
                 if (arg3 < 10.0) {
                     mode->bits.action = 1;
@@ -1815,7 +1815,7 @@ extern void motionSetReverse();
 }
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_8023C280
+#undef gBattleWalkDirMotionIdx
 #undef motionBlendToAll
 #undef battleFighterTurnToOpponent_Struct
 #undef battleFighterControl_Actor
@@ -3988,7 +3988,7 @@ void battleFighterDefenceTurnWait(struct battleFighterDefenceTurnWait_Obj *arg0,
 #define gGameWork gGameWork__battleFighterStartEvade
 #define D_801BC03C D_801BC03C__battleFighterStartEvade
 #define D_801BC3D8 D_801BC3D8__battleFighterStartEvade
-#define D_8023C280 D_8023C280__battleFighterStartEvade
+#define gBattleWalkDirMotionIdx gBattleWalkDirMotionIdx__battleFighterStartEvade
 #define motionBlendToAll motionBlendToAll__battleFighterStartEvade
 #define battleFighterTurnToOpponent_Struct battleFighterTurnToOpponent_Struct__battleFighterStartEvade
 #define battleFighterQuickStep_Struct battleFighterQuickStep_Struct__battleFighterStartEvade
@@ -4030,7 +4030,7 @@ struct battleFighterStartEvade_Actor {
     u8 pad38[0x5C - 0x38];
     s32 unk5C;
 };
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 void battleFighterEvade(s32 arg0, s32 arg1);
 extern void D_800058DC(void *, s32);
 extern void *B_802256E4(s32, s32, s32);
@@ -4040,7 +4040,7 @@ extern void *B_802256E4(s32, s32, s32);
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_8023C280
+#undef gBattleWalkDirMotionIdx
 #undef motionBlendToAll
 #undef battleFighterTurnToOpponent_Struct
 #undef battleFighterQuickStep_Struct
@@ -4051,7 +4051,7 @@ extern void *B_802256E4(s32, s32, s32);
 #define gGameWork gGameWork__battleFighterStartEvade_69266ed5
 #define D_801BC03C D_801BC03C__battleFighterStartEvade_69266ed5
 #define D_801BC3D8 D_801BC3D8__battleFighterStartEvade_69266ed5
-#define D_8023C280 D_8023C280__battleFighterStartEvade_69266ed5
+#define gBattleWalkDirMotionIdx gBattleWalkDirMotionIdx__battleFighterStartEvade_69266ed5
 #define motionBlendToAll motionBlendToAll__battleFighterStartEvade_69266ed5
 #define battleFighterTurnToOpponent_Struct battleFighterTurnToOpponent_Struct__battleFighterStartEvade_69266ed5
 #define battleFighterQuickStep_Struct battleFighterQuickStep_Struct__battleFighterStartEvade_69266ed5
@@ -4094,7 +4094,7 @@ struct battleFighterStartEvade_Actor {
     u8 pad38[0x5C - 0x38];
     s32 unk5C;
 };
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 void battleFighterEvade(s32 arg0, s32 arg1);
 extern void D_800058DC();
 extern void B_802256E4(struct battleFighterTurnToOpponent_Struct *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -4136,7 +4136,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
                 ((u16 *)&vec)[3] |= 0x10;
             }
         } else {
-            B_802256E4(&vec, arg0, D_8023C280[dir], dir);
+            B_802256E4(&vec, arg0, gBattleWalkDirMotionIdx[dir], dir);
         }
         hit = motionBlendToAll(arg1, data, vec, 1);
         if (hit) {
@@ -4150,7 +4150,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_8023C280
+#undef gBattleWalkDirMotionIdx
 #undef motionBlendToAll
 #undef battleFighterTurnToOpponent_Struct
 #undef battleFighterQuickStep_Struct
@@ -4162,7 +4162,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
 #define gGameWork gGameWork__battleFighterStartEvade
 #define D_801BC03C D_801BC03C__battleFighterStartEvade
 #define D_801BC3D8 D_801BC3D8__battleFighterStartEvade
-#define D_8023C280 D_8023C280__battleFighterStartEvade
+#define gBattleWalkDirMotionIdx gBattleWalkDirMotionIdx__battleFighterStartEvade
 #define motionBlendToAll motionBlendToAll__battleFighterStartEvade
 #define battleFighterTurnToOpponent_Struct battleFighterTurnToOpponent_Struct__battleFighterStartEvade
 #define battleFighterQuickStep_Struct battleFighterQuickStep_Struct__battleFighterStartEvade
@@ -4173,7 +4173,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
 #undef gGameWork
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_8023C280
+#undef gBattleWalkDirMotionIdx
 #undef motionBlendToAll
 #undef battleFighterTurnToOpponent_Struct
 #undef battleFighterQuickStep_Struct

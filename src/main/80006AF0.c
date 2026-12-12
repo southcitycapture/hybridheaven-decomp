@@ -8,7 +8,7 @@ const u8 D_8004C460[0x44] =
 
 #define D_8005D050 D_8005D050__hitCheckAll
 #define D_80062D20 D_80062D20__hitCheckAll
-#define D_800892B0 D_800892B0__hitCheckAll
+#define gMainWork gMainWork__hitCheckAll
 #define D_801BC03C D_801BC03C__hitCheckAll
 #define D_801BC31A D_801BC31A__hitCheckAll
 #define D_801BC3D8 D_801BC3D8__hitCheckAll
@@ -151,7 +151,7 @@ struct hitCheckAll_StructRoot {
     struct hitCheckAll_StructNode *first;
 };
 
-extern struct hitCheckAll_StructRoot D_800892B0[];
+extern struct hitCheckAll_StructRoot gMainWork[];
 extern u8 D_801BC31A;
 extern u8 D_801BC6B6;
 extern St D_801BC03C[];
@@ -179,7 +179,7 @@ void hitCheckAll(void) {
         }
         mask = 0x8000;
         for (i = 0; i < 16; i++, mask >>= 1) {
-            node = D_800892B0->first;
+            node = gMainWork->first;
             while (node != NULL && node->state >= 0xFFFFFFFEU) {
                 if (node->type < 6 && (node->mask & mask) && dobjIsShown(node) != 0) {
                     hitCollectNodes(mask, (struct hitCollectNodes_Struct *)node);
@@ -269,7 +269,7 @@ process_group:
 }
 #undef D_8005D050
 #undef D_80062D20
-#undef D_800892B0
+#undef gMainWork
 #undef D_801BC03C
 #undef D_801BC31A
 #undef D_801BC3D8
@@ -314,10 +314,10 @@ struct hitCollectNodes_StructE {
 };
 extern struct hitCollectNodes_StructE D_8005D050[][60];
 extern u8 D_80062D20[];
-extern struct hitCollectNodes_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *gTreeWalkStack[];
 
 #define D_8005D050 D_8005D050__hitCollectNodes
-#define D_8008D5D8 D_8008D5D8__hitCollectNodes
+#define gTreeWalkStack gTreeWalkStack__hitCollectNodes
 #define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes
 #define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes
 #define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes
@@ -340,15 +340,15 @@ struct hitCollectNodes_StructE {
     u8 pad[0x80];
 };
 extern struct hitCollectNodes_StructE D_8005D050[][60];
-extern struct hitCollectNodes_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *gTreeWalkStack[];
 
 #undef D_8005D050
-#undef D_8008D5D8
+#undef gTreeWalkStack
 #undef hitCollectNodes_Struct
 #undef hitCollectNodes_StructB
 #undef hitCollectNodes_StructE
 #define D_8005D050 D_8005D050__hitCollectNodes_af3f4e52
-#define D_8008D5D8 D_8008D5D8__hitCollectNodes_af3f4e52
+#define gTreeWalkStack gTreeWalkStack__hitCollectNodes_af3f4e52
 #define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes_af3f4e52
 #define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes_af3f4e52
 #define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes_af3f4e52
@@ -372,7 +372,7 @@ struct hitCollectNodes_StructE {
 extern struct hitCollectNodes_StructE D_8005D050[][60];
 
 
-extern struct hitCollectNodes_Struct *D_8008D5D8[];
+extern struct hitCollectNodes_Struct *gTreeWalkStack[];
 
 void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
     struct hitCollectNodes_Struct *s1;
@@ -400,12 +400,12 @@ void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
             }
             if (arg1->unk8 != NULL) {
                 if (s1 != NULL) {
-                    D_8008D5D8[s2] = s1;
+                    gTreeWalkStack[s2] = s1;
                     s2++;
                 }
                 arg1 = arg1->unk8;
             } else if (s1 == NULL && (t = s2 - 1, s2 != 0)) {
-                arg1 = D_8008D5D8[t];
+                arg1 = gTreeWalkStack[t];
                 s2 = t;
             } else {
                 arg1 = s1;
@@ -414,17 +414,17 @@ void hitCollectNodes(u16 arg0, struct hitCollectNodes_Struct *arg1) {
     }
 }
 #undef D_8005D050
-#undef D_8008D5D8
+#undef gTreeWalkStack
 #undef hitCollectNodes_Struct
 #undef hitCollectNodes_StructB
 #undef hitCollectNodes_StructE
 #define D_8005D050 D_8005D050__hitCollectNodes
-#define D_8008D5D8 D_8008D5D8__hitCollectNodes
+#define gTreeWalkStack gTreeWalkStack__hitCollectNodes
 #define hitCollectNodes_Struct hitCollectNodes_Struct__hitCollectNodes
 #define hitCollectNodes_StructB hitCollectNodes_StructB__hitCollectNodes
 #define hitCollectNodes_StructE hitCollectNodes_StructE__hitCollectNodes
 #undef D_8005D050
-#undef D_8008D5D8
+#undef gTreeWalkStack
 #undef hitCollectNodes_Struct
 #undef hitCollectNodes_StructB
 #undef hitCollectNodes_StructE

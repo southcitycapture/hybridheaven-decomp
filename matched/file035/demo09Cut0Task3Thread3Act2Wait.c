@@ -10,11 +10,11 @@ struct demo09Cut0Task3Thread3Act2Wait_Struct1 {
     struct demo09Cut0Task3Thread3Act2Wait_Struct2 *unkC;
 };
 
-extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
+extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *gDemoMeshDobjs;
 
 s32 demo09Cut0Task3Thread3Act2Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x0279BF94) != 0) {
-        D_8038D8D0->unkC->unk22 = 0;
+        gDemoMeshDobjs->unkC->unk22 = 0;
         return 3;
     }
     return 2;

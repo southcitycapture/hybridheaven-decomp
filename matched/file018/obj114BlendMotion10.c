@@ -46,7 +46,7 @@ typedef struct obj114BlendMotion10_StructGlobal {
 } obj114BlendMotion10_StructGlobal;
 
 extern obj114BlendMotion16_StructGlobal D_80258F54;
-extern u8 D_8025C6FB;
+extern u8 gObj114Stage;
 extern s8 D_8025C6F9;
 extern u8 D_8025C6F4[];
 extern s32 camRequestOperation1(s32);
@@ -67,11 +67,11 @@ void obj114BlendMotion10(arg0, arg1)
         }
         motionPlay(arg1, inner);
         if (arg0->unk30 & 8) {
-            D_8025C6FB += 1;
+            gObj114Stage += 1;
             camShakeStart(2.0f, 0, 30, 0.7f, 5.0f);
             sndPlay2(0x235);
             D_8025C6F9 = 1;
-            if (D_8025C6FB == 4) {
+            if (gObj114Stage == 4) {
                 inner->unk78 = 1;
                 camRequestOperation1(0);
                 gobjSetMidProc(arg0, (void *)obj114CamLine4C0);

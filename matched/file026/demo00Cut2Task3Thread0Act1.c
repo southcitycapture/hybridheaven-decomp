@@ -18,19 +18,19 @@ s32 demo00Cut2Task3Thread0Act1(s32 arg0, s32 arg1) {
     f32 x;
 
     for (i = 0; i != 5; i++) {
-        dobjCreate(D_8038D8CC, D_8038D88C);
+        dobjCreate(gDemoMeshObj, D_8038D88C);
     }
-    gobjCollectDobjs(D_8038D8CC);
+    gobjCollectDobjs(gDemoMeshObj);
     for (i = 0; i != 5; i++) {
-        objSetDobjKindModel(D_8038D8CC, i, 0xA6, 0);
+        objSetDobjKindModel(gDemoMeshObj, i, 0xA6, 0);
     }
     x = 374.0f;
     for (arg1 = 0; arg1 < 5; arg1++) {
-        ((struct demo00Cut2Task3Thread0Act1_S1 **)D_8038D8D0)[arg1]->unk30->unk4 = x;
+        ((struct demo00Cut2Task3Thread0Act1_S1 **)gDemoMeshDobjs)[arg1]->unk30->unk4 = x;
         x -= 187.0f;
-        ((struct demo00Cut2Task3Thread0Act1_S1 **)D_8038D8D0)[arg1]->unk30->unk8 = 5.0f;
-        ((struct demo00Cut2Task3Thread0Act1_S1 **)D_8038D8D0)[arg1]->unk30->unkC = -51.0f;
-        ((struct demo00Cut2Task3Thread0Act1_S1 **)D_8038D8D0)[arg1]->unk30->unk12 = 0x1000;
+        ((struct demo00Cut2Task3Thread0Act1_S1 **)gDemoMeshDobjs)[arg1]->unk30->unk8 = 5.0f;
+        ((struct demo00Cut2Task3Thread0Act1_S1 **)gDemoMeshDobjs)[arg1]->unk30->unkC = -51.0f;
+        ((struct demo00Cut2Task3Thread0Act1_S1 **)gDemoMeshDobjs)[arg1]->unk30->unk12 = 0x1000;
     }
     return 2;
 }

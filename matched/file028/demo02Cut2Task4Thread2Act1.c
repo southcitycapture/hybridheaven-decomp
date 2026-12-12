@@ -23,7 +23,7 @@ struct demo02Cut2Task4Thread2Act1_StructC {
     struct demo02Cut2Task4Thread2Act1_StructD *unk24;
 };
 
-#define FUNC_801F3640_OBJ (((struct demo02Cut2Task4Thread2Act1_StructC *)D_801DAB14)->unk8->unk8->unk8->unk24)
+#define FUNC_801F3640_OBJ (((struct demo02Cut2Task4Thread2Act1_StructC *)gDemoTask4Obj)->unk8->unk8->unk8->unk24)
 
 s32 demo02Cut2Task4Thread2Act1(s32 arg0, s32 arg1) {
     struct demo02Cut2Task4Thread2Act1_StructD *temp_v0;

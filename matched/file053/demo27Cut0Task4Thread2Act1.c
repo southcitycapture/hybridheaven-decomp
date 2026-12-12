@@ -24,7 +24,7 @@ struct demo27Cut0Task4Thread1Act1_Struct0 {
     u8 pad0[8];
     struct demo27Cut0Task4Thread1Act1_Struct1 *unk8;
 };
-extern struct demo27Cut0Task4Thread1Act1_Struct0 *D_801DAB14;
+extern struct demo27Cut0Task4Thread1Act1_Struct0 *gDemoTask4Obj;
 struct demo27Cut0Task4Thread2Act1_StructB {
     u8 pad0[4];
     f32 f4;
@@ -41,7 +41,7 @@ struct demo27Cut0Task4Thread2Act1_StructA {
     u8 pad28[4];
     struct demo27Cut0Task4Thread2Act1_StructB *c2C;
 };
-#define ROOT (*(struct demo27Cut0Task4Thread2Act1_StructA **)&D_801DAB14)
+#define ROOT (*(struct demo27Cut0Task4Thread2Act1_StructA **)&gDemoTask4Obj)
 #define CH (ROOT->c8->c8->c8->c24)
 extern s32 D_801E9434;
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);

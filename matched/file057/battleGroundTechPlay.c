@@ -124,7 +124,7 @@ extern void battleStrikeHitEffect();
 extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void battleLandingThud(void *, s32, s32);
 extern void motionSetReverse(s32, void *);
-extern u8 D_8017BC58[];
+extern u8 gHumanoidMirrorNodes[];
 extern void battleGroundTechRecover(void *, void *);
 
 void battleGroundTechPlay(battleGroundTechPlay_Arg *arg0, s32 arg1) {
@@ -165,7 +165,7 @@ void battleGroundTechPlay(battleGroundTechPlay_Arg *arg0, s32 arg1) {
                 s0->unk2FA = 1;
                 a3 = ((u32)t0->unk2 >> 11) & 0xFF;
                 if (s0->b9 == 3) {
-                    a3 = D_8017BC58[a3];
+                    a3 = gHumanoidMirrorNodes[a3];
                 }
                 humanoidGetNodePos((Vec3f *)&sp34, arg1, (battleCounterAttackPlay_Tgt *)sp50, a3);
                 battleStrikeHitEffect(arg0, sp34);

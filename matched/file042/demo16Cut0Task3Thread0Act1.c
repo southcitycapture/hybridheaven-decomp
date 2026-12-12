@@ -11,7 +11,7 @@ typedef struct demo16Cut0Task3Thread0Act3_Struct2 {
 typedef struct demo16Cut0Task3Thread0Act3_Struct1 {
     demo16Cut0Task3Thread0Act3_Struct2 *unk0;
 } demo16Cut0Task3Thread0Act3_Struct1;
-extern demo16Cut0Task3Thread0Act3_Struct1 *D_8038D8D0;
+extern demo16Cut0Task3Thread0Act3_Struct1 *gDemoMeshDobjs;
 
 typedef struct demo16Cut0Task3Thread0Act1_Struct1 {
     u8 pad0[4];
@@ -45,25 +45,25 @@ extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
 extern u8 D_8038D89C[];
-extern s32 D_8038D8CC;
-extern u8 D_801D9040[];
+extern s32 gDemoMeshObj;
+extern u8 gDemoLitAddPrimDl[];
 extern u8 D_801E4E2C[];
 
 s32 demo16Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        dobjCreate(D_8038D8CC, D_8038D89C);
+        dobjCreate(gDemoMeshObj, D_8038D89C);
     }
     for (i = 0; i != 2; i++) {
-        dobjCreate(D_8038D8CC, D_801E4E2C);
+        dobjCreate(gDemoMeshObj, D_801E4E2C);
     }
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x263, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x267, 0);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x264, 0);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x449, 0);
-#define S(n) ((demo16Cut0Task3Thread0Act1_Struct3 *)D_8038D8D0)->a[n]->unk30
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x263, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x267, 0);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x264, 0);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x449, 0);
+#define S(n) ((demo16Cut0Task3Thread0Act1_Struct3 *)gDemoMeshDobjs)->a[n]->unk30
     S(0)->unk4 = 0.0f;
     S(0)->unk8 = -32.0f;
     S(0)->unkC = -200.0f;
@@ -78,7 +78,7 @@ s32 demo16Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
     S(1)->unk18 = 1.0f;
     S(1)->unk1C = 1.0f;
     S(1)->unk20 = 1.0f;
-    S(1)->unk30 = (s32)D_801D9040 | 0x40000000;
+    S(1)->unk30 = (s32)gDemoLitAddPrimDl | 0x40000000;
     S(1)->unk24 = 0x100;
     S(1)->unk48 = 0;
     S(1)->unk49 = 0;

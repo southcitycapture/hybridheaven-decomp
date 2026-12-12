@@ -1,5 +1,5 @@
 #include "context.h"
-#define NDX (*(u8 **)(*(u8 **)(*(u8 **)((u8 *)*(u8 **)&D_801DAB14 + 8) + 0x24) + 0x2C))
+#define NDX (*(u8 **)(*(u8 **)(*(u8 **)((u8 *)*(u8 **)&gDemoTask4Obj + 8) + 0x24) + 0x2C))
 #define NFX(o) (*(f32 *)(NDX + (o)))
 
 s32 demo00Cut3Task4Thread0Act20Wait(s32 arg0, s32 arg1) {

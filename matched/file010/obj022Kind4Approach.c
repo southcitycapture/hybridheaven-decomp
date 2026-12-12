@@ -1,5 +1,5 @@
 #include "common.h"
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 #include "common.h"
 
 struct obj022EncounterStart_StructB {

@@ -1,12 +1,12 @@
 #include "common.h"
 
-extern u8 D_801DAB14[];
+extern u8 gDemoTask4Obj[];
 typedef struct demo18Cut0Task4Thread1Act47_StructF { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } demo18Cut0Task4Thread1Act47_StructF;
 typedef struct demo18Cut0Task4Thread1Act47_StructA { u8 pad[0x2C]; demo18Cut0Task4Thread1Act47_StructF *unk2C; } demo18Cut0Task4Thread1Act47_StructA;
 typedef struct demo18Cut0Task4Thread1Act47_StructB { u8 pad[0x24]; demo18Cut0Task4Thread1Act47_StructA *unk24; } demo18Cut0Task4Thread1Act47_StructB;
 typedef struct demo18Cut0Task4Thread1Act47_StructC { u8 pad[8]; demo18Cut0Task4Thread1Act47_StructB *unk8; } demo18Cut0Task4Thread1Act47_StructC;
 typedef struct demo18Cut0Task4Thread1Act47_StructR { u8 pad[8]; demo18Cut0Task4Thread1Act47_StructC *unk8; } demo18Cut0Task4Thread1Act47_StructR;
-#define ROOT (*(demo18Cut0Task4Thread1Act47_StructR **)D_801DAB14)
+#define ROOT (*(demo18Cut0Task4Thread1Act47_StructR **)gDemoTask4Obj)
 #define CH ROOT->unk8->unk8->unk24->unk2C
 extern f32 D_801ECFF8;
 extern s32 demoFrameTimerElapsed(s32, s32, s32);

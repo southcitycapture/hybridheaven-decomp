@@ -16,7 +16,7 @@ s32 demo01Cut0Task3Thread7Act11(s32 arg0, s32 arg1) {
 
     if (demo01FallIsActive() != 0) {
         demo01FallGetOffset(&sp1C);
-        ((struct demo01Cut0Task3Thread7Act11_StructMid *)((struct demo01Cut0Task3Thread7Act11_StructOuter *)D_8038D8D0)->unk1C->unk30)->unk8 = sp1C + D_801F3D0C;
+        ((struct demo01Cut0Task3Thread7Act11_StructMid *)((struct demo01Cut0Task3Thread7Act11_StructOuter *)gDemoMeshDobjs)->unk1C->unk30)->unk8 = sp1C + D_801F3D0C;
         return 0xB;
     }
     return 0xC;

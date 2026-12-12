@@ -37,7 +37,7 @@ u32 D_8023E5B0 = 0xE0F70EF7;
 /* hh-data-storage end */
 #define D_8023E530 D_8023E530__unit
 
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 
 extern s32 D_8023E544;
 
@@ -774,7 +774,7 @@ const u8 D_80240678[0x4] = "";
 const u8 D_8024067C[0x8] =
     "COMBO\000\000";
 
-#define D_8023E3B8 D_8023E3B8__battleCmdCButtonSetLabels
+#define gBattleCmdObj gBattleCmdObj__battleCmdCButtonSetLabels
 #define D_8023E54C D_8023E54C__battleCmdCButtonSetLabels
 #define D_80240678 D_80240678__battleCmdCButtonSetLabels
 #define D_8024067C D_8024067C__battleCmdCButtonSetLabels
@@ -819,7 +819,7 @@ extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 extern s32 battleCmdOtherFlag19Set();
 extern s32 battleCmdHasTwoPowerStocks();
 extern s32 battleCmdAvailability();
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 extern u32 D_8023E54C[];
 extern u8 D_80240678[];
 extern const u8 D_8024067C[];
@@ -849,18 +849,18 @@ void battleCmdCButtonSetLabels(u8 arg0) {
         S[i] = (u8 *)src[j];
     }
     if (arg0 == 0) {
-        if (battleCmdHasTwoPowerStocks(D_8023E3B8) == 0) {
+        if (battleCmdHasTwoPowerStocks(gBattleCmdObj) == 0) {
             S[2] = D_80240678;
         } else {
             S[2] = D_8024067C;
         }
-        if (battleCmdOtherFlag19Set(D_8023E3B8) != 0) {
+        if (battleCmdOtherFlag19Set(gBattleCmdObj) != 0) {
             S[0] = D_80240684;
             S[1] = D_80240688;
             S[2] = D_80240690;
         }
         if (gameFlag1ASet() != 0) {
-            j = battleCmdAvailability(D_8023E3B8);
+            j = battleCmdAvailability(gBattleCmdObj);
             if (!(j & 1)) {
                 S[2] = D_8024069C;
                 S[1] = D_8024069C;
@@ -878,7 +878,7 @@ void battleCmdCButtonSetLabels(u8 arg0) {
     }
 }
 #undef S
-#undef D_8023E3B8
+#undef gBattleCmdObj
 #undef D_8023E54C
 #undef D_80240678
 #undef D_8024067C
@@ -1274,7 +1274,7 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
 
 #define battleCmdCButtonTechListSetup battleCmdCButtonTechListSetup__battleCmdCButtonInit
 #define battleCmdCButtonMenu battleCmdCButtonMenu__battleCmdCButtonInit
-extern u8 D_8038CEC0[];
+extern u8 gBattleTechList[];
 extern u8 gGameWork[];
 extern s8 battleFighterFacingOpponent(s32);
 extern s32 battleCmdSelfFlag38Bit31(void *);
@@ -1302,7 +1302,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
         *(s32 *)B = 0;
     }
     if (battleCmdSelfFlag38Bit31(arg0) != 0) {
-        battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+        battleCmdCButtonTechListSetup(arg0, gBattleTechList);
         gobjSetMidProc(arg0, (void *)battleCmdCButtonTechList);
         return;
     }
@@ -1357,7 +1357,7 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
             if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {
                     dobjListDestroy(D_80240888);
-                    battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+                    battleCmdCButtonTechListSetup(arg0, gBattleTechList);
                     gobjSetMidProc(arg0, battleCmdCButtonTechList);
                     return;
                 }

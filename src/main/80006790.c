@@ -24,8 +24,8 @@ struct dobjDrawAll_StructState {
     struct dobjDrawAll_StructNode *unk17C;
 };
 
-extern struct dobjDrawAll_StructState D_800892B0;
-extern struct dobjDrawAll_StructHeader *D_8008D5BC;
+extern struct dobjDrawAll_StructState gMainWork;
+extern struct dobjDrawAll_StructHeader *gDisplayListHead;
 
 #define dobjDrawTree dobjDrawTree__decl
 void dobjDrawTree(s32, void *);
@@ -42,22 +42,22 @@ void dobjDrawAll(void) {
     {
         struct dobjDrawAll_StructHeader *temp_v1;
 
-        temp_v1 = D_8008D5BC++;
+        temp_v1 = gDisplayListHead++;
         temp_v1->unk0 = 0xDB060000;
         temp_v1->unk4 = 0;
     }
-    if (D_800892B0.unk9E == 0) {
-        gfxClearZBuffer(&D_8008D5BC);
+    if (gMainWork.unk9E == 0) {
+        gfxClearZBuffer(&gDisplayListHead);
     }
     gfxSetColorImage();
-    if (D_800892B0.unkA0 == 0) {
+    if (gMainWork.unkA0 == 0) {
         gfxFillScreen();
     }
     var_s1 = 0x8000;
     var_s2 = 0;
-    if (D_800892B0.unkA4 == 0) {
+    if (gMainWork.unkA4 == 0) {
         do {
-            var_s0 = D_800892B0.unk17C;
+            var_s0 = gMainWork.unk17C;
             if ((var_s0 != NULL) && (var_s0->unk24 >= 0xFFFFFFFEU)) {
 loop_7:
                 if (((s32) var_s0->unk2A < 6) && (var_s0->unk28 & var_s1) && (dobjIsShown(var_s0) != 0)) {
@@ -77,7 +77,7 @@ loop_7:
 
 #undef dobjDrawTree
 #define D_8008D548 D_8008D548__dobjDrawTree
-#define D_8008D5D8 D_8008D5D8__dobjDrawTree
+#define gTreeWalkStack gTreeWalkStack__dobjDrawTree
 #define dobjDrawKind dobjDrawKind__dobjDrawTree
 #define dobjIsShown dobjIsShown__dobjDrawTree
 s32 dobjIsShown(void *);
@@ -92,7 +92,7 @@ struct dobjDrawTree_StructNode {
 };
 extern void dobjDrawKind(void *);
 extern s32 D_8008D548;
-extern struct dobjDrawTree_StructNode *D_8008D5D8[];
+extern struct dobjDrawTree_StructNode *gTreeWalkStack[];
 
 void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
     s32 temp_v0;
@@ -108,13 +108,13 @@ void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
         }
         if (arg1->unk8 != NULL) {
             if (temp_s1 != NULL) {
-                D_8008D5D8[var_s2] = temp_s1;
+                gTreeWalkStack[var_s2] = temp_s1;
                 var_s2 += 1;
             }
             arg1 = arg1->unk8;
         } else {
             if (temp_s1 == NULL && (temp_v0 = var_s2 - 1, var_s2 != 0)) {
-                arg1 = D_8008D5D8[temp_v0];
+                arg1 = gTreeWalkStack[temp_v0];
                 var_s2 = temp_v0;
             } else {
                 arg1 = temp_s1;
@@ -123,7 +123,7 @@ void dobjDrawTree(u16 arg0, struct dobjDrawTree_StructNode *arg1) {
     }
 }
 #undef D_8008D548
-#undef D_8008D5D8
+#undef gTreeWalkStack
 #undef dobjDrawKind
 #undef dobjIsShown
 #define dobjDrawTree dobjDrawTree__decl

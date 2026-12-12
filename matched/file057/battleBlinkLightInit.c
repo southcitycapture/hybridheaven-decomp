@@ -22,8 +22,8 @@ typedef struct battleBlinkLightInit_StructArg {
 extern battleBlinkLightInit_StructCopy D_801BCD58;
 extern battleBlinkLightInit_StructCopy D_8038CBC0;
 extern battleBlinkLightInit_StructCopy D_8038CBE8;
-extern u8 D_803854D0[];
-extern u8 D_80385508[];
+extern u8 gBattleFighter0LightDl[];
+extern u8 gBattleFighter1LightDl[];
 extern void battleBlinkLightMain();
 
 void battleBlinkLightInit(battleBlinkLightInit_StructArg *arg0, s32 arg1) {
@@ -36,9 +36,9 @@ void battleBlinkLightInit(battleBlinkLightInit_StructArg *arg0, s32 arg1) {
         dst = &D_8038CBE8;
     }
     if (D_801BBCCC == (s32)arg0->unkC) {
-        value = D_803854D0;
+        value = gBattleFighter0LightDl;
     } else {
-        value = D_80385508;
+        value = gBattleFighter1LightDl;
     }
     *dst = D_801BCD58;
     arg0->unkC->unk24->unk2C->unk34 = value;

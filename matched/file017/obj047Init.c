@@ -61,9 +61,9 @@ extern void kindGetSegAddr(void *, s32 *, s32, s32);
 extern void obj047Main();
 extern obj047Init_Copy gSdataModelDobjDesc;
 extern u8 D_80258C34[];
-extern u8 D_80258C48[];
+extern u8 gObj047InitGfx[];
 extern u8 D_80258CE8[];
-extern u8 D_8017AD28[];
+extern u8 gModelSetupDlOpa[];
 
 void obj047Init(obj047Init_Ctx *arg0, obj047Init_Args *arg1) {
     s32 sp30[4];
@@ -91,9 +91,9 @@ void obj047Init(obj047Init_Ctx *arg0, obj047Init_Args *arg1) {
     dobjCreate(arg0, sp30);
     dobjCreate(arg0, sp30);
     gobjCollectDobjs(arg0);
-    arg1->unk0->unk30->unk30 = (s32) D_80258C48 | 0x40000000;
+    arg1->unk0->unk30->unk30 = (s32) gObj047InitGfx | 0x40000000;
     arg1->unk0->unk30->unk24 = (s32) (arg1->unk0->unk30->unk24 | 0x4000);
-    sp20[1] = (s32) D_80258C48 | 0x40000000;
+    sp20[1] = (s32) gObj047InitGfx | 0x40000000;
     objSetDobjOwnKindModel(arg0, 0, 2);
     kindGetSegAddr(arg0, &arg1->unk0->unk30->unk40, 0x2F8, 0xC);
     arg1->unk0->unk30->unk4C = 0;
@@ -170,7 +170,7 @@ void obj047Init(obj047Init_Ctx *arg0, obj047Init_Args *arg1) {
     arg1->unk18->unk30->unk4E = 0xFF;
     arg1->unk18->unk30->unk4F = 0xFF;
     objSetDobjOwnKindModel(arg0, 7, 0xD);
-    arg1->unk1C->unk30->unk30 = (s32) D_8017AD28 | 0x40000000;
+    arg1->unk1C->unk30->unk30 = (s32) gModelSetupDlOpa | 0x40000000;
     arg1->unk20->unk30->unk24 = (s32) (arg1->unk20->unk30->unk24 | 0x4000);
     arg1->unk20->unk30->unk30 = sp20[1];
     objSetDobjOwnKindModel(arg0, 8, 0xF);

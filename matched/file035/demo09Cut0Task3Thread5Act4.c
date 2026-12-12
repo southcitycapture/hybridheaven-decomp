@@ -7,7 +7,7 @@ struct demo09Cut0Task3Thread3Act2Wait_Struct1 {
     u8 pad[0xC];
     struct demo09Cut0Task3Thread3Act2Wait_Struct2 *unkC;
 };
-extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *D_8038D8D0;
+extern struct demo09Cut0Task3Thread3Act2Wait_Struct1 *gDemoMeshDobjs;
 extern f64 func_80034C24();
 extern s32 demoTimerElapsed(s32, s32, f32);
 extern void demoTimerStop(s32, s32);
@@ -37,7 +37,7 @@ extern f32 D_801E8CDC;
 extern f32 D_801E8CE0;
 extern f32 D_801E8CE4;
 extern f32 D_801E8CE8;
-#define G4F4C (*(demo09Cut0Task3Thread5Act4_StructC **)&D_8038D8D0)
+#define G4F4C (*(demo09Cut0Task3Thread5Act4_StructC **)&gDemoMeshDobjs)
 
 s32 demo09Cut0Task3Thread5Act4(s32 arg0, s32 arg1) {
     s32 sp1C;

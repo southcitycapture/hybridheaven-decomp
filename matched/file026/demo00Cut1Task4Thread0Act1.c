@@ -19,16 +19,16 @@ struct demo00Cut1Task4Thread0Act1_Root {
 
 extern void demoActor2DSetChild(s32 a);
 extern void demoActor2DSetChildVisible(s32 a);
-extern u8 D_801DAD14[];
-extern u8 D_801DADE8[];
+extern u8 gDemoActor2DDesc[];
+extern u8 gDemoActor30Desc[];
 extern u8 D_801DB130[];
 
 s32 demo00Cut1Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(((struct demo00Cut1Task4Thread0Act1_Root *)&func_801DAAF0)->unk24, D_801DB130);
     demoActor2DSetChild(0);
     demoActor2DSetChildVisible(0);
-    gobjCreateChild(((struct demo00Cut1Task4Thread0Act1_Root *)&func_801DAAF0)->unk24->unk8, D_801DAD14);
-    gobjCreateChild(((struct demo00Cut1Task4Thread0Act1_Root *)&func_801DAAF0)->unk24->unk8->unk8, D_801DADE8);
+    gobjCreateChild(((struct demo00Cut1Task4Thread0Act1_Root *)&func_801DAAF0)->unk24->unk8, gDemoActor2DDesc);
+    gobjCreateChild(((struct demo00Cut1Task4Thread0Act1_Root *)&func_801DAAF0)->unk24->unk8->unk8, gDemoActor30Desc);
     demoActor57ASetPartSwap(0);
     demoActor57ASetChild(0);
     demoActor57ASetChildVisible(0);

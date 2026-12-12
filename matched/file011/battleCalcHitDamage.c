@@ -3,7 +3,7 @@
 extern u8 gGameWork[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u8 D_802176F0[];
+extern u8 gHudHpPopupDesc[];
 struct battleCheckPartBreaks_Ret {
     u8 pad0[0x90];
     u8 unk90;
@@ -173,7 +173,7 @@ s32 battleCalcHitDamage(s32 owner, u16 attack, u16 guard, u8 *self)
     battleSetHitReaction(damage);
     HALF(self,0x40) = damage;
     UHALF(self,0x9A) = damage;
-    effect = (u8 *)gobjCreateChild(owner,D_802176F0);
+    effect = (u8 *)gobjCreateChild(owner,gHudHpPopupDesc);
     UHALF(effect,0x94) = damage;
     if (gGameWork == self - 0x44C) BYTE(effect,0x96) = 0;
     else BYTE(effect,0x96) = 1;

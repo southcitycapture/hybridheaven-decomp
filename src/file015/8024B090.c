@@ -38,7 +38,7 @@ struct obj066Init_Struct4;
 extern struct obj066Init_Struct4 gSdataModelDobjDesc;
 struct obj066ChildACamReturn_Struct;
 extern struct obj066ChildACamReturn_Struct gGameWork;
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 
 void obj100Init(obj100Init_A0 *arg0, obj100Init_SA **arg1) {
     obj100Init_S4 sp28;
@@ -52,7 +52,7 @@ void obj100Init(obj100Init_A0 *arg0, obj100Init_SA **arg1) {
         gobjCollectDobjs(arg0);
         objSetDobjKindModel(arg0, 0, 0x29A, 0);
         arg1[0]->unk30->unk24 |= 0x400;
-        arg1[0]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+        arg1[0]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
         arg1[0]->unk30->unk4 = 100.0f;
         arg1[0]->unk30->unk8 = -410.0f;
         arg1[0]->unk30->unkC = 717.5f;
@@ -63,7 +63,7 @@ void obj100Init(obj100Init_A0 *arg0, obj100Init_SA **arg1) {
         arg1[0]->unk30->unk4F = ((u8 *)&gGameWork)[0xF35];
         objSetDobjKindModel(arg0, 1, 0x28D, 2);
         arg1[1]->unk30->unk24 |= 0x400;
-        arg1[1]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+        arg1[1]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
         arg1[1]->unk30->unk4 = 100.0f;
         arg1[1]->unk30->unk8 = -130.0f;
         arg1[1]->unk30->unkC = 744.0f;

@@ -21,10 +21,10 @@ s32 resultTotalBattles(void) {
 
 
 extern u16 D_8017DCDC;
-extern u16 D_8017DDA4;
+extern u16 gPlayerBattleStats;
 
 s32 resultSumDCDCAndDDA4(void) {
-    return (D_8017DCDC + D_8017DDA4) & 0xFFFF;
+    return (D_8017DCDC + gPlayerBattleStats) & 0xFFFF;
 }
 
 
@@ -43,7 +43,7 @@ typedef struct resultFavoriteFinisher_Struct {
     u8 pad5;
 } resultFavoriteFinisher_Struct;
 
-extern resultFavoriteFinisher_Struct D_80183CE0[];
+extern resultFavoriteFinisher_Struct gTechSkillTables[];
 extern s32 gTechNames[];
 
 s32 resultFavoriteFinisher(void) {
@@ -54,7 +54,7 @@ s32 resultFavoriteFinisher(void) {
 
     best = 0;
     for (i = 0; i < 0x55; i++) {
-        value = D_80183CE0[i].value;
+        value = gTechSkillTables[i].value;
         if (value >= best) {
             selected = i;
             best = value;

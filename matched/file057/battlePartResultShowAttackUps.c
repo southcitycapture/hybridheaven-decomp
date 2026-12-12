@@ -18,7 +18,7 @@ typedef struct battlePartResultShowAttackUps_StructGlobal {
 extern void *gobjCreateChild(void *, void *);
 extern void gobjSetMidProc(void *, void *);
 extern s8 battlePartResultNextPart(void *, void *);
-extern battlePartResultShowAttackUps_StructGlobal D_80240730;
+extern battlePartResultShowAttackUps_StructGlobal gBattleGrowthLog;
 extern u8 D_80389B28;
 extern void battlePartResultShowDefenseUps();
 extern void battlePartResultWait();
@@ -30,14 +30,14 @@ void battlePartResultShowAttackUps(battlePartResultShowAttackUps_Struct *arg0, v
   if (arg0->unkB0 < 0)
   {
     sp24 = gobjCreateChild(arg0, &D_80389B28);
-    sp24->unkA9 = battlePartResultNextPart(arg0, (((u8 *) (&D_80240730)) + arg0->unk9C) + 0x14);
+    sp24->unkA9 = battlePartResultNextPart(arg0, (((u8 *) (&gBattleGrowthLog)) + arg0->unk9C) + 0x14);
     sp24->unkB0 = 0;
     arg0->unkA9 = arg0->unkA9 + 1;
-    if (arg0->unkA9 >= D_80240730.unk21)
+    if (arg0->unkA9 >= gBattleGrowthLog.unk21)
     {
       arg0->unkA9 = 0;
       arg0->unk9C = 0;
-      if (D_80240730.unk22 != 0)
+      if (gBattleGrowthLog.unk22 != 0)
       {
         gobjSetMidProc(arg0, battlePartResultShowDefenseUps);
       }

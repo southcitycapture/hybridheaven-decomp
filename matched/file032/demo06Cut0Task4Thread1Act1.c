@@ -24,7 +24,7 @@ struct demo06Cut0Task4Thread1Act1_StructB {
     u8 pad0[8];
     struct demo06Cut0Task4Thread1Act1_StructA *unk8;
 };
-#define Q (*(struct demo06Cut0Task4Thread1Act1_StructB **)&D_801DAB14)
+#define Q (*(struct demo06Cut0Task4Thread1Act1_StructB **)&gDemoTask4Obj)
 
 s32 demo06Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
     struct demo06Cut0Task4Thread1Act1_Struct24 *temp_v0;

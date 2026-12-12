@@ -19,9 +19,9 @@ typedef struct demo22Cut0Task3Thread2Act11Wait_Top {
 
 s32 demo22Cut0Task3Thread2Act11Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x02191BFC) != 0) {
-        ((demo22Cut0Task3Thread2Act11Wait_Top *) D_8038D8D0)->unkC->unk30->unk48 = 0xFF;
-        ((demo22Cut0Task3Thread2Act11Wait_Top *) D_8038D8D0)->unkC->unk30->unk49 = 0xFF;
-        ((demo22Cut0Task3Thread2Act11Wait_Top *) D_8038D8D0)->unkC->unk30->unk4A = 0xFF;
+        ((demo22Cut0Task3Thread2Act11Wait_Top *) gDemoMeshDobjs)->unkC->unk30->unk48 = 0xFF;
+        ((demo22Cut0Task3Thread2Act11Wait_Top *) gDemoMeshDobjs)->unkC->unk30->unk49 = 0xFF;
+        ((demo22Cut0Task3Thread2Act11Wait_Top *) gDemoMeshDobjs)->unkC->unk30->unk4A = 0xFF;
         return 0xC;
     }
     return 0xB;

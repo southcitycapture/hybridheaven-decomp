@@ -101,7 +101,7 @@ extern u8 gGameWork[];
 extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
 extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
-extern u8 D_8017BC58[];
+extern u8 gHumanoidMirrorNodes[];
 extern f32 D_801BCEA4;
 extern humanoidBuildSkeleton_StructObject *gProcDobjs[];
 extern s32 battleIsActive(void);
@@ -183,7 +183,7 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     for (i = 0; i < count; i++) {
         if (i != 0) {
             node->parent = (u8)i - 1;
-            node->parent2 = D_8017BC58[i] - 1;
+            node->parent2 = gHumanoidMirrorNodes[i] - 1;
             motionReadJointKey(node->value, node->parent, &out);
             node->rx = out.x;
             node->ry = out.y;

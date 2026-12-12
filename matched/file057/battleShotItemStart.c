@@ -50,8 +50,8 @@ void battleShotItemStart(battleShotItemStart_StructArg *arg0, void *arg1) {
     flags->high30 = 1;
     flags->low30 = 1;
     flags->high31 = 1;
-    D_8038CC10 = NULL;
-    D_8038CC14 = 0;
+    gBattleFxObj = NULL;
+    gBattleShotHitFxObj = 0;
     {
         extern void motionResetBlend();
         motionResetBlend(arg1, inner);

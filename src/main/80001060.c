@@ -6,10 +6,10 @@ u32 D_80037734 = 0;
 s32 D_80037738 = 0;
 u32 D_8003773C = 0;
 u32 D_80037740 = 0;
-u8 D_80037744[4] = { 0 };
+u8 gDebugPrintOn[4] = { 0 };
 u16 gPreNmiState = 0;
 s16 D_8003774C = 0;
-u16 D_80037750 = 0;
+u16 gResolutionChangeReq = 0;
 u16 gExpansionPak = 0;
 u16 gHiRes = 0;
 u64 D_80037760 = 0;
@@ -127,11 +127,11 @@ extern u8 D_8005C2A0[];
 extern u8 gMainSched[];
 extern s32 D_8005CD78;
 extern u8 D_800CE9C0[];
-extern u8 D_800F41C0[];
-extern u8 D_800F51C0[];
+extern u8 gFontGlyphTex[];
+extern u8 gMsgLineTex[];
 extern u8 D_80107830[];
 extern u8 D_80162DD0[];
-extern u8 D_8038F800[];
+extern u8 gFrameBuffers[];
 extern u8 func_801BF1A0[];
 
 void mainBootThread(s32 arg0) {
@@ -168,11 +168,11 @@ void mainBootThread(s32 arg0) {
     joyInitControllers();
     resClearTable();
     fileLoad(2, D_800CE9C0);
-    fileLoad(4, D_800F41C0);
-    fileLoad(5, D_8038F800);
-    fileLoad(7, D_800F51C0);
+    fileLoad(4, gFontGlyphTex);
+    fileLoad(5, gFrameBuffers);
+    fileLoad(7, gMsgLineTex);
     fileLoad(8, D_80107830);
-    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    heapInit(func_801BF1A0, gFrameBuffers - func_801BF1A0);
     initobj(0xA, 0x64, 0xA, 0xA, 0xA);
     gobjCreate(D_80162DD0);
     gameSetFrameInterval(2);
@@ -205,7 +205,7 @@ void mainBootThread(s32 arg0) {
 
 extern s32 D_80037730;
 extern u16 gHiRes;
-extern u8 D_800892B0[];
+extern u8 gMainWork[];
 void mainSelectFrameBuffers(void);
 extern u32 mainSchedGetPending(u8 *);
 extern void dmaSubmitFrame(void), joyReadControllers(void), fileLoadQueuedLists(void), gobjRunAll(void), dobjDrawAll(void), hitCheckAll(void);
@@ -220,7 +220,7 @@ extern s32 roomRequestChange(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
 extern s32 D_80037738;
-extern u16 D_80037750;
+extern u16 gResolutionChangeReq;
 u64 D_80037760, D_80037768;
 extern u64 D_80037760;
 extern u64 D_80037768;
@@ -250,7 +250,7 @@ typedef struct mainGameFrame_StructGlobals {
     u8 pad2[0x42D0-0x4296];
     s32 flag42D0;
 } mainGameFrame_StructGlobals;
-#define GLOBALS ((mainGameFrame_StructGlobals *)D_800892B0)
+#define GLOBALS ((mainGameFrame_StructGlobals *)gMainWork)
 #define CLOCK ((mainGameFrame_StructClock *)gGameWork)
 
 void mainGameFrame(void) {
@@ -258,7 +258,7 @@ void mainGameFrame(void) {
     u64 t;
     u16 *clk = &D_801BBBFC;
     GLOBALS->flag42D0 = 0;
-    if (D_80037730 != 0 || D_80037750 == 1) {
+    if (D_80037730 != 0 || gResolutionChangeReq == 1) {
         switch ((u32)D_80037730) {
         case 0:
             fadeReset();
@@ -289,11 +289,11 @@ void mainGameFrame(void) {
             GLOBALS->flagA4 = 1;
             roomRequestChange(0x17,0x73,1,6,0);
             D_80037730 = 0;
-            D_80037750 = 0;
+            gResolutionChangeReq = 0;
             break;
         }
     }
-    if (D_80037738 != 0 || D_80037750 == 2) {
+    if (D_80037738 != 0 || gResolutionChangeReq == 2) {
         switch ((u32)D_80037738) {
         case 0:
             fadeReset();
@@ -324,7 +324,7 @@ void mainGameFrame(void) {
             GLOBALS->flagA4 = 1;
             roomRequestChange(0x17,0x73,1,6,0);
             D_80037738 = 0;
-            D_80037750 = 0;
+            gResolutionChangeReq = 0;
             break;
         }
     }
@@ -399,20 +399,20 @@ typedef struct mainSelectFrameBuffers_Struct2 {
     mainSelectFrameBuffers_Struct sub;
     u8 pad2[0x10048 - 0x10044];
 } mainSelectFrameBuffers_Struct2;
-extern mainSelectFrameBuffers_Struct2 D_800692B0[];
-extern u8 D_800892B0[];
-extern mainSelectFrameBuffers_Struct2 *D_8008D5BC;
+extern mainSelectFrameBuffers_Struct2 gGfxFrameBufs[];
+extern u8 gMainWork[];
+extern mainSelectFrameBuffers_Struct2 *gDisplayListHead;
 extern mainSelectFrameBuffers_Struct *D_8008D5C0;
 extern s32 *D_8008D5C4;
 extern s32 D_8008D5C8;
 extern s32 D_8008D5CC;
 
 void mainSelectFrameBuffers(void) {
-    D_8008D5BC = &D_800692B0[*(s16 *)(D_800892B0 + 0x9C)];
-    D_8008D5C0 = &D_800692B0[*(s16 *)(D_800892B0 + 0x9C)].sub;
-    D_8008D5C8 = D_800692B0[*(s16 *)(D_800892B0 + 0x9C)].sub.unk40;
+    gDisplayListHead = &gGfxFrameBufs[*(s16 *)(gMainWork + 0x9C)];
+    D_8008D5C0 = &gGfxFrameBufs[*(s16 *)(gMainWork + 0x9C)].sub;
+    D_8008D5C8 = gGfxFrameBufs[*(s16 *)(gMainWork + 0x9C)].sub.unk40;
     D_8008D5C4 = &D_8008D5C0->unk40;
-    D_8008D5CC = D_8008D5C8 + (*(u16 *)(D_800892B0 + 0x90) << 6);
+    D_8008D5CC = D_8008D5C8 + (*(u16 *)(gMainWork + 0x90) << 6);
 }
 
 

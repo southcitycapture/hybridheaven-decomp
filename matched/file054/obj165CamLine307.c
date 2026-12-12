@@ -12,7 +12,7 @@ extern s32 motionModelIsBusy(s32);
 
 extern u8 D_8024749C[];
 extern u8 D_802474D8[];
-extern u8 D_80246A84[];
+extern u8 gObj165MsgShelterCrumbling[];
 extern void obj165CamLine322(u8 *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const f32 D_8024811C;
@@ -36,7 +36,7 @@ void obj165CamLine307(u8 *arg0, s32 arg1) {
     k = D_8024811C;
     if ((D_8011AAF4(D_8024749C, 0x307, arg0, 0, 2, 4294967296.0f, k, 2.5f, k, D_80248120, D_80248124, D_80248128, D_8024812C, 0.0f, 35.0f, -1, -1) == 0) && (msgIsDone() != 0) && (arg0[0x90] != 0)) {
         camera_changeEX(D_802474D8, 0x30C, arg0, 0, 1, 0.0f, D_80248130, D_80248134, D_80248138, 0.0f, D_8024813C, D_80248140, D_80248144, 0.0f, 35.0f, -1, -1);
-        msgStart(D_80246A84);
+        msgStart(gObj165MsgShelterCrumbling);
         motionModelBlendThenPlay(D_80248804, D_802468DC, 5);
         arg0[0x90] = 0;
         gobjSetMidProc(arg0, obj165CamLine322);

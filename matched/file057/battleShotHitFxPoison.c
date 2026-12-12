@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_8038CC14;
+extern s32 gBattleShotHitFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 void sndPlay(s32 arg0);
 extern void func_801CE4D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, f32 arg17, s32 arg18);
@@ -43,10 +43,10 @@ void battleShotHitFxPoison(battleShotHitFxPoison_Arg *arg0, s32 arg1) {
     battleShotHitFxPoison_S2 *temp;
 
     temp = arg0->unkC->unk24->unk2C;
-    if (((battleShotHitFxPoison_Glob *)D_8038CC14)->unk31 == 1) {
+    if (((battleShotHitFxPoison_Glob *)gBattleShotHitFxObj)->unk31 == 1) {
         sndPlay(0x107);
         arg0->unk3E = 1;
-        ((battleShotHitFxPoison_Glob *)D_8038CC14)->unk31 = 2;
+        ((battleShotHitFxPoison_Glob *)gBattleShotHitFxObj)->unk31 = 2;
         battleFighterRumblePlay(arg0, 0x32, 0);
     }
     if (arg0->unk3E == 0) {

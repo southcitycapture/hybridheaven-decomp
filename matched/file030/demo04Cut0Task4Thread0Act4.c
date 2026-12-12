@@ -20,7 +20,7 @@ typedef struct demo04Cut0Task4Thread0Act2_StructP1 {
     u8 pad0[0x8];
     demo04Cut0Task4Thread0Act2_StructP2 *unk8;
 } demo04Cut0Task4Thread0Act2_StructP1;
-extern demo04Cut0Task4Thread0Act2_StructP1 *D_801DAB14;
+extern demo04Cut0Task4Thread0Act2_StructP1 *gDemoTask4Obj;
 extern void demoMotionSeqReset(s32);
 extern s32 demoActor29IsBlending();
 typedef struct demo04Cut0Task4Thread0Act4_StructB {
@@ -46,7 +46,7 @@ s32 demo04Cut0Task4Thread0Act4(s32 arg0, s32 arg1) {
     demo04Cut0Task4Thread0Act4_StructE *temp_v0;
 
     if (demoActor29IsBlending() == 0) {
-        temp_v0 = ((demo04Cut0Task4Thread0Act4_StructD *)((demo04Cut0Task4Thread0Act4_StructC *)((demo04Cut0Task4Thread0Act4_StructB *)D_801DAB14)->unk8)->unk24)->unk2C;
+        temp_v0 = ((demo04Cut0Task4Thread0Act4_StructD *)((demo04Cut0Task4Thread0Act4_StructC *)((demo04Cut0Task4Thread0Act4_StructB *)gDemoTask4Obj)->unk8)->unk24)->unk2C;
         demoSoundPlayAt(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67A, 1.20000005f, 1.0f);
         demoMotionSeqReset(0);
         return 5;

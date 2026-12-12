@@ -289,7 +289,7 @@ extern playerInitStartPose_StructV D_801E0BF4;
 extern playerInitStartPose_StructV D_801E0C00;
 extern playerInitStartPose_StructV D_801E0C0C;
 extern playerInitStartPose_StructV D_801E0C18;
-extern s16 D_80216BFC;
+extern s16 gPlayerCamOrbitTimer;
 
 typedef struct playerInitStartPose_StructD {
     u8 pad0[4];
@@ -346,7 +346,7 @@ b10:
         EF0 = 0x100;
     } else if (EF2 & 0x200) {
         sp1C->v = D_801E0C0C;
-        D_80216BFC = 0;
+        gPlayerCamOrbitTimer = 0;
         EF2 = 0;
         EF0 |= 0x100;
     } else {

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_80258FE0[];
+extern u8 gObj114ChildGfx[];
 extern void dobjSetPriority(void *, s32);
 extern s32 randInt(s32);
 s32 obj114ChildCCamIfPlayerLow(s32 arg0);
@@ -94,7 +94,7 @@ void obj114ChildCRun(obj114ChildCRun_Arg0 *arg0, obj114ChildCRun_Obj **arg1) {
         D_8012C89C(arg0, i, 3, 4);
         D_8012D8C8(arg0, 0x3D0, 7, i * 1e-2, 2, i);
         arg1[i]->p->f24 = 0x60300;
-        arg1[i]->p->f30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[i]->p->f30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->p->f18 = 0.4f;
         arg1[i]->p->f1C = 0.4f;
@@ -132,7 +132,7 @@ void obj114ChildCRun(obj114ChildCRun_Arg0 *arg0, obj114ChildCRun_Obj **arg1) {
         D_8012C89C(arg0, 5, 0x3D0, 0xB);
         D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
         arg1[5]->p->f24 = 0x80300;
-        arg1[5]->p->f30 = (s32)D_80258FE0 | 0x40000000;
+        arg1[5]->p->f30 = (s32)gObj114ChildGfx | 0x40000000;
         dobjSetPriority(arg1[5], 0x80000600);
         arg1[5]->p->f18 = 0.2f;
         arg1[5]->p->f1C = 0.0f;

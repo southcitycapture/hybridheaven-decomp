@@ -19,7 +19,7 @@ struct demo00Cut1Task4Thread2Act1Wait_StructNode {
     u8 pad28[4];
     struct demo00Cut1Task4Thread2Act1Wait_StructLeaf *unk2C;
 };
-#define ROOT51 (*(struct demo00Cut1Task4Thread2Act1Wait_StructNode **)&D_801DAB14)
+#define ROOT51 (*(struct demo00Cut1Task4Thread2Act1Wait_StructNode **)&gDemoTask4Obj)
 #define NODE51 (ROOT51->unk8->unk8->unk8->unk24)
 
 extern const f32 D_801FBFE0__load_demo00Cut1Task4Thread2Act1Wait;

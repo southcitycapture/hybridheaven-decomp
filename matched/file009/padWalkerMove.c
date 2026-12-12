@@ -35,12 +35,12 @@ struct padWalkerMove_StructH {
 extern s16 mathAtan2Tbl13(f32, f32);
 extern f32 mathSinTbl13(s16);
 extern f32 mathCosTbl13(s16);
-extern struct debugObjMoveByPad_G D_800892B0;
+extern struct debugObjMoveByPad_G gMainWork;
 extern s32 colLineTest(f32, f32, f32, f32, f32, f32);
 extern s32 colPointTestMoving(f32, f32, f32);
 
 #define G ((struct padWalkerMove_StructG *)gGameWork)
-#define H ((struct padWalkerMove_StructH *)&D_800892B0)
+#define H ((struct padWalkerMove_StructH *)&gMainWork)
 
 void padWalkerMove(s32 arg0, s32 arg1) {
     f32 sp3C;

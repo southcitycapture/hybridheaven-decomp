@@ -4,9 +4,9 @@ extern void gobjSetMidProc(void *, void *);
 extern s32 motionPlay();
 extern s32 evtFlagTest(s32);
 extern void *humanoidGetNodePos(void *, void *, void *, u16);
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 extern void obj114BlendMotion2();
 
 typedef struct obj114WaitFlag13F_Arg0 {
@@ -20,9 +20,9 @@ void obj114WaitFlag13F(void *arg0, s32 arg1) {
 
     temp_a2 = ((obj114WaitFlag13F_Arg0 *)arg0)->unk5C;
     humanoidGetNodePos(sp18, arg1, temp_a2, 6);
-    D_8025C71C = sp18[0];
-    D_8025C720 = sp18[1];
-    D_8025C724 = sp18[2];
+    gObj114Node6X = sp18[0];
+    gObj114Node6Y = sp18[1];
+    gObj114Node6Z = sp18[2];
     motionPlay(arg1, temp_a2);
     if (evtFlagTest(0x13F) != 0) {
         gobjSetMidProc(arg0, obj114BlendMotion2);

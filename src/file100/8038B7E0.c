@@ -4,8 +4,8 @@
 #define demoGroundObjWaitStart demoGroundObjWaitStart__demoGroundObjInit
 #define demoGroundReset demoGroundReset__demoGroundObjInit
 
-extern s32 D_8038D850;
-extern s32 D_8038D854;
+extern s32 gDemoGroundObj;
+extern s32 gDemoGroundDobjs;
 extern s32 D_8038DD60;
 
 extern s32 demoTaskInit(s32);
@@ -15,8 +15,8 @@ void demoGroundReset(void);
 
 void demoGroundObjInit(s32 arg0, s32 arg1) {
     D_8038DD60 = 0;
-    D_8038D850 = 0;
-    D_8038D854 = 0;
+    gDemoGroundObj = 0;
+    gDemoGroundDobjs = 0;
     demoTaskInit(2);
     demoGroundReset();
     gobjSetMidProc(arg0, demoGroundObjWaitStart);
@@ -43,8 +43,8 @@ extern u8 D_8038D810[];
 extern u8 D_8038DD80[];
 
 void demoGroundObjRun(s32 arg0, s32 arg1) {
-    D_8038D850 = arg0;
-    D_8038D854 = arg1;
+    gDemoGroundObj = arg0;
+    gDemoGroundDobjs = arg1;
     demoTaskDispatch(D_8038D810, 2, D_8038DD80);
 }
 
@@ -85,7 +85,7 @@ void demoGroundState5(s32 arg0, s32 arg1) {
 extern void demoGroundObjWaitStart(s32 arg0, s32 arg1);
 
 void demoGroundState6Restart(s32 arg0, s32 arg1) {
-    s32 temp = D_8038D850;
+    s32 temp = gDemoGroundObj;
 
     gobjSetMidProc(temp, (void *) demoGroundObjWaitStart);
 }
@@ -107,13 +107,13 @@ extern void demoMeshObjWaitStart(s32 arg0, s32 arg1);
 extern s32 D_8038D86C;
 extern s32 D_8038D870;
 extern s32 D_8038D874;
-extern s32 D_8038D8CC;
-extern s32 D_8038D8D0;
+extern s32 gDemoMeshObj;
+extern s32 gDemoMeshDobjs;
 
 void demoMeshObjInit(s32 arg0, s32 arg1) {
     D_8038D86C = 0;
-    D_8038D8CC = 0;
-    D_8038D8D0 = 0;
+    gDemoMeshObj = 0;
+    gDemoMeshDobjs = 0;
     D_8038D870 = D_8038D874 = 0;
     demoTaskInit(3);
     demoMeshReset();
@@ -139,8 +139,8 @@ extern u8 D_8038D860[];
 extern u8 D_8038E060[];
 
 void demoMeshObjRun(s32 arg0, s32 arg1) {
-    D_8038D8CC = arg0;
-    D_8038D8D0 = arg1;
+    gDemoMeshObj = arg0;
+    gDemoMeshDobjs = arg1;
     demoTaskDispatch(D_8038D860, 3, D_8038E060);
 }
 
@@ -166,8 +166,8 @@ s32 demoMeshCountTex(void) {
 
 extern s32 demoFreeKindFile(void *);
 void demoMeshReset(void);
-extern u8 D_8038DD90[];
-extern u8 D_8038DF70[];
+extern u8 gDemoMeshObjSlots[];
+extern u8 gDemoMeshTexSlots[];
 
 s32 demoMeshFree(void) {
     s32 i;
@@ -176,7 +176,7 @@ s32 demoMeshFree(void) {
     if (D_8038D870 != 0) {
         i = 0;
         if (D_8038D870 > 0) {
-            p = D_8038DD90;
+            p = gDemoMeshObjSlots;
             do {
                 demoFreeKindFiles(p);
                 i += 1;
@@ -188,7 +188,7 @@ s32 demoMeshFree(void) {
     if (D_8038D874 != 0) {
         i = 0;
         if (D_8038D874 > 0) {
-            p = D_8038DF70;
+            p = gDemoMeshTexSlots;
             do {
                 demoFreeKindFile(p);
                 i += 1;
@@ -208,8 +208,8 @@ extern void demoKindFileSlotsInit(s32, void *);
 void demoMeshReset(void) {
     D_8038D870 = 0;
     D_8038D874 = 0;
-    demoKindFilesSlotsInit(0x14, D_8038DD90);
-    demoKindFileSlotsInit(0x14, D_8038DF70);
+    demoKindFilesSlotsInit(0x14, gDemoMeshObjSlots);
+    demoKindFileSlotsInit(0x14, gDemoMeshTexSlots);
 }
 
 
@@ -225,7 +225,7 @@ extern void demoMeshObjWaitStart(s32 arg0, s32 arg1);
 void demoMeshObjWaitStart(s32 arg0, s32 arg1);
 
 void demoMeshState6Restart(s32 arg0, s32 arg1) {
-    s32 temp = D_8038D8CC;
+    s32 temp = gDemoMeshObj;
 
     gobjSetMidProc(temp, (void *) demoMeshObjWaitStart);
 }
@@ -242,8 +242,8 @@ void demoMeshState7(s32 arg0, s32 arg1) {
 #define demoCamSetFov demoCamSetFov__demoCamInit
 #define demoCamChange demoCamChange__demoCamInit
 extern struct demoCamAddEye_Glob gGameWork;
-extern s32 D_8038DB50;
-extern s32 D_8038DB54;
+extern s32 gDemoCamChangeArg0;
+extern s32 gDemoCamChangeArg1;
 void demoCamSetFov(f32 arg0);
 s32 demoCamChange(s32 arg0, s32 arg1);
 
@@ -271,7 +271,7 @@ void demoCamInit(void) {
     D_8038D8EC = 0;
     D_8038DB48 = 0;
     D_8038DB4C = 0;
-    demoCamChange(D_8038DB50, D_8038DB54);
+    demoCamChange(gDemoCamChangeArg0, gDemoCamChangeArg1);
     demoTaskInit(0);
     D_8038D8F0 = 0;
     for (i = 0; i < 2; i++) {
@@ -310,14 +310,14 @@ void demoCamInit(void) {
 
 extern s32 demoCamRunHook(void);
 void demoCamShakeUpdate(void);
-extern u8 D_8038D8E0[];
+extern u8 gDemoCamStates[];
 extern u8 D_8038E0F0[];
 
 void demoCamRun(void) {
     if (demoIsRunning() != 0) {
-        D_8038DB50 = 0;
-        D_8038DB54 = 0;
-        demoTaskDispatch(D_8038D8E0, 0, D_8038E0F0);
+        gDemoCamChangeArg0 = 0;
+        gDemoCamChangeArg1 = 0;
+        demoTaskDispatch(gDemoCamStates, 0, D_8038E0F0);
         demoCamShakeUpdate();
         demoCamRunHook();
     }
@@ -824,7 +824,7 @@ void demoCamShakeUpdate(void) {
 
 
 extern s32 demoCamShakeValid(s32, s32);
-extern s32 *D_8038DB34[];
+extern s32 *gDemoCamShakeTables[];
 
 struct demoCamShakeStep_StructEntry {
     s32 a;
@@ -846,11 +846,11 @@ struct demoCamShakeUpdate_StructC *demoCamShakeStep(void)
     b = entry[-1].b;
     if (demoCamShakeValid(a, b))
     {
-      base = D_8038DB34[a];
+      base = gDemoCamShakeTables[a];
       offset = b * 0x10;
       if ((*((s32 *) (((u8 *) base) + offset))) == 0)
       {
-        base = D_8038DB34[a];
+        base = gDemoCamShakeTables[a];
         return (struct demoCamShakeUpdate_StructC *) (((u8 *) base) + offset);
       }
       D_8038D8F0--;
@@ -870,14 +870,14 @@ s32 demoCamShakeValid(s32 arg0, s32 arg1) {
     s32 count;
 
     count = 0;
-    while (D_8038DB34[count] != NULL) {
+    while (gDemoCamShakeTables[count] != NULL) {
         count++;
     }
     if (arg0 >= count) {
         return 0;
     }
     count = 0;
-    while (D_8038DB34[arg0][count * 4] != 1) {
+    while (gDemoCamShakeTables[arg0][count * 4] != 1) {
         count++;
     }
     count++;

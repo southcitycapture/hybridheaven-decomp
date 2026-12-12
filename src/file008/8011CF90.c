@@ -1,7 +1,7 @@
 #include "common.h"
 
 #define D_8002FC20 D_8002FC20__camManagerPushEye
-#define D_801636F8 D_801636F8__camManagerPushEye
+#define gCamDebugEyePush gCamDebugEyePush__camManagerPushEye
 #define D_80164E00 D_80164E00__camManagerPushEye
 #define D_801BBBD0 D_801BBBD0__camManagerPushEye
 #define D_801BBBD2 D_801BBBD2__camManagerPushEye
@@ -19,7 +19,7 @@ extern f32 func_8002FC20(f32);
 extern f32 D_8002FC20(f32, f32);
 extern s32 colLineTestCamera(f32, f32, f32, s32, f32, f32);
 extern void camGetViewAngles(s16 *, s16 *);
-extern s32 D_801636F8;
+extern s32 gCamDebugEyePush;
 extern f32 D_80164E00;
 extern s16 D_801BBBD0;
 extern s16 D_801BBBD2;
@@ -108,10 +108,10 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     temp_fv1 = mathCosTbl13(spEE);
     spD4 = (mathSinTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk38;
     if (colLineTestCamera(spA0, sp9C, sp98, (pad34 = *(s32 *)&spDC), spD8 , spD4 ) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
-            pad34 = D_801636F8;
+            pad34 = gCamDebugEyePush;
         }
         if (gGameWork.unk36C < 0.0f) {
             temp_fv1 = -gGameWork.unk36C;
@@ -132,7 +132,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
             temp_v0 = pad34;
         }
     } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spDC), spD8, spD4 ) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
@@ -197,10 +197,10 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     temp_fv1 = mathCosTbl13(spEC);
     spC8 = (mathSinTbl13(spFC) * (D_80164E00 * temp_fv1)) + gGameWork.unkE8->unk2C->unk38;
     if (colLineTestCamera(sp94, sp90, sp8C, (pad34 = *(s32 *)&spD0), spCC , spC8 ) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
-            pad34 = D_801636F8;
+            pad34 = gCamDebugEyePush;
         }
         if (gGameWork.unk36C < 0.0f) {
             temp_fv1 = -gGameWork.unk36C;
@@ -221,7 +221,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
             temp_v0 = pad34;
         }
     } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spD0), spCC, spC8 ) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
@@ -257,10 +257,10 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     spA8 = temp_v1->unk34;
     spA4 = (mathSinTbl13(spE6) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
     if (colLineTestCamera(sp70, arg1, sp68, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
-            pad34 = D_801636F8;
+            pad34 = gCamDebugEyePush;
         }
         if (pad34 != 0) {
             temp_fv0  = spAC - sp70;
@@ -283,10 +283,10 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
         sp5C += gGameWork.unk36C;
         sp58 += gGameWork.unk370;
     } else if (colLineTestCamera(arg0, arg1, arg2, (pad34 = *(s32 *)&spAC), spA8, spA4) != 0) {
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
-            pad34 = D_801636F8;
+            pad34 = gCamDebugEyePush;
         }
         if (pad34 != 0) {
             temp_fv0  = spAC - arg0;
@@ -324,7 +324,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     spC0 = temp_v1->unk34;
     spBC = (mathSinTbl13(spEA) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
     if (colLineTestCamera(sp88, arg1, sp80, *(s32 *)&spC4, spC0, spBC) != 0) {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
         temp_v1  = gGameWork.unkE8->unk2C;
@@ -337,7 +337,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
         sp5C += gGameWork.unk36C;
         sp58 += gGameWork.unk370;
     } else if (colLineTestCamera(arg0, arg1, arg2, *(s32 *)&spC4, spC0, spBC) != 0) {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
         temp_v1  = gGameWork.unkE8->unk2C;
@@ -365,7 +365,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     spB4 = temp_v1->unk34;
     spB0 = (mathSinTbl13(spE8) * D_80164E00) + gGameWork.unkE8->unk2C->unk38;
     if (colLineTestCamera(sp7C, arg1, sp74, *(s32 *)&spB8, spB4, spB0) != 0) {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
         temp_v1  = gGameWork.unkE8->unk2C;
@@ -378,7 +378,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
         sp5C += gGameWork.unk36C;
         sp58 += gGameWork.unk370;
     } else if (colLineTestCamera(arg0, arg1, arg2, *(s32 *)&spB8, spB4, spB0) != 0) {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             mathAtan2Tbl13(gGameWork.unk370, gGameWork.unk368);
         }
         temp_v1  = gGameWork.unkE8->unk2C;
@@ -392,17 +392,17 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
         sp58 += gGameWork.unk370;
     }
     if ((sp60 == 0.0f) && (sp5C == 0.0f) && (sp58 == 0.0f)) {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             sp38 = 0;
         }
     } else {
-        if (D_801636F8 != 0) {
+        if (gCamDebugEyePush != 0) {
             mathAtan2Tbl13(sp58, sp60);
         }
         temp_v1  = gGameWork.unkE8->unk2C;
         temp_v0  = mathAtan2Tbl13(temp_v1 ->unk38 - arg2, temp_v1 ->unk30 - arg0);
         D_801BBBD2 = temp_v0 ;
-        pad34 = D_801636F8;
+        pad34 = gCamDebugEyePush;
         if (pad34 != 0) {
             mask = (s16)(temp_v0 - D_801BBBD0) & 0x1000;
             sp38 = mask ? (pad30 = ((s16)(temp_v0 - D_801BBBD0) & 0x1FFF)) - 0x2000 : (pad30 = ((s16)(temp_v0 - D_801BBBD0) & 0x1FFF));
@@ -417,7 +417,7 @@ void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     }
 }
 #undef D_8002FC20
-#undef D_801636F8
+#undef gCamDebugEyePush
 #undef D_80164E00
 #undef D_801BBBD0
 #undef D_801BBBD2

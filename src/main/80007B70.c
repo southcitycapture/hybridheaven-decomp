@@ -13,15 +13,15 @@ struct mainInitWork_Struct {
 
 extern void heapMemClear(void *a0, s32 a1);
 extern void gobjPauseInit(void);
-extern u8 D_800692B0[];
-extern struct mainInitWork_Struct D_800892B0;
+extern u8 gGfxFrameBufs[];
+extern struct mainInitWork_Struct gMainWork;
 
 void mainInitWork(void) {
-    heapMemClear(D_800692B0, 0x24308);
-    D_800892B0.unk98 = 1;
-    D_800892B0.unk9A = 2;
-    D_800892B0.unkDC = -1;
-    D_800892B0.unk1A0 = -1;
+    heapMemClear(gGfxFrameBufs, 0x24308);
+    gMainWork.unk98 = 1;
+    gMainWork.unk9A = 2;
+    gMainWork.unkDC = -1;
+    gMainWork.unk1A0 = -1;
     gobjPauseInit();
 }
 

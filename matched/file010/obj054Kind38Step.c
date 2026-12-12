@@ -29,7 +29,7 @@ typedef struct {
     obj054Kind38Step_Inner *unk30;
 } obj054Kind38Step_Outer;
 
-extern u8 D_802179D8[];
+extern u8 gObjTintColors[];
 s32 obj054Kind38Step(obj054Kind38Step_Struct *arg0, obj054Kind38Step_Outer **arg1) {
     s32 v;
     s32 ret;
@@ -61,9 +61,9 @@ c7:
     }
 block:
     ang = (s16)(t * 150) & 0x1FFF;
-    arg1[1]->unk30->unk48 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4];
-    arg1[1]->unk30->unk49 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 1];
-    arg1[1]->unk30->unk4A = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 2];
+    arg1[1]->unk30->unk48 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4];
+    arg1[1]->unk30->unk49 = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4 + 1];
+    arg1[1]->unk30->unk4A = (mathSinTbl13(ang) * (0.3) + (0.7)) * (u32)gObjTintColors[arg0->unkA8 * 4 + 2];
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
         ret = obj054CheckShotHit((obj054Kind24Step_Struct *)arg0);
         if (ret != 0) {

@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_8038CC14;
+extern s32 gBattleShotHitFxObj;
 void gobjSetMidProc(void *arg0, void *arg1);
 void sndPlay(s32 arg0);
 struct battleShotHitFxEnd_Struct {
@@ -25,11 +25,11 @@ void battleShotHitFxIonWait(struct battleShotHitFxIonWait_Struct0 *arg0, s32 arg
 {
   randInt(2);
   randInt(0x14);
-  if (((struct battleShotHitFxIonWait_Struct1 *) D_8038CC14)->unk31 == 1)
+  if (((struct battleShotHitFxIonWait_Struct1 *) gBattleShotHitFxObj)->unk31 == 1)
   {
     sndPlay(0x109);
     arg0->unk3E = 0;
-    ((struct battleShotHitFxIonWait_Struct1 *) D_8038CC14)->unk31 = 2;
+    ((struct battleShotHitFxIonWait_Struct1 *) gBattleShotHitFxObj)->unk31 = 2;
     gobjSetMidProc(arg0, battleShotHitFxIon);
   }
   else

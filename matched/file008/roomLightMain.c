@@ -42,9 +42,9 @@ typedef struct roomLightMain_StructVector {
 } roomLightMain_StructVector;
 
 extern s16 D_8008934C;
-extern void *D_801BCD48;
-extern void *D_801BCD4C;
-extern void *D_801BCD50;
+extern void *gHiliteLookAt;
+extern void *gHilite;
+extern void *gHiliteMtx;
 extern roomLightMain_StructLight D_801BCD58;
 extern void guLookAtHilite(void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
@@ -90,17 +90,17 @@ void roomLightMain(s32 arg0, s32 arg1) {
         D_801BCD58.unk1E = S.unkF2B;
         D_801BCD58.unk21 = S.unkF2D;
         D_801BCD58.unk22 = S.unkF2E;
-        D_801BCD48 = gGameWork + (D_8008934C << 5) + 0xF50;
-        D_801BCD4C = gGameWork + (D_8008934C << 4) + 0xF90;
-        D_801BCD50 = gGameWork + (D_8008934C << 6) + 0xFB0;
+        gHiliteLookAt = gGameWork + (D_8008934C << 5) + 0xF50;
+        gHilite = gGameWork + (D_8008934C << 4) + 0xF90;
+        gHiliteMtx = gGameWork + (D_8008934C << 6) + 0xFB0;
         if (S.unk168 == 1) {
-            guLookAtHilite(D_801BCD50, D_801BCD48, D_801BCD4C, 0.0f, 25.0f, -55.0f, 0.0f, 15.0f, 0.0f, 0.0f, 1.0f, 0.0f, 13.0f, 25.0f, 30.0f, 80.0f, 10.0f, 50.0f, 32, 32);
+            guLookAtHilite(gHiliteMtx, gHiliteLookAt, gHilite, 0.0f, 25.0f, -55.0f, 0.0f, 15.0f, 0.0f, 0.0f, 1.0f, 0.0f, 13.0f, 25.0f, 30.0f, 80.0f, 10.0f, 50.0f, 32, 32);
             return;
         }
         if (S.unk168 == 2) {
-            guLookAtHilite(D_801BCD50, D_801BCD48, D_801BCD4C, 160.0f, 120.0f, 100.0f, 225.0f, 80.0f, 0.0f, 0.0f, 1.0f, 0.0f, S.unkF2F, S.unkF30, S.unkF31, 30.0f, 20.0f, -40.0f, 32, 32);
+            guLookAtHilite(gHiliteMtx, gHiliteLookAt, gHilite, 160.0f, 120.0f, 100.0f, 225.0f, 80.0f, 0.0f, 0.0f, 1.0f, 0.0f, S.unkF2F, S.unkF30, S.unkF31, 30.0f, 20.0f, -40.0f, 32, 32);
             return;
         }
-        guLookAtHilite(D_801BCD50, D_801BCD48, D_801BCD4C, OBJ->pos->x, OBJ->pos->y, OBJ->pos->z, OBJ->pos->a, OBJ->pos->b, OBJ->pos->c, 0.0f, 1.0f, 0.0f, S.unkF26, S.unkF27, S.unkF28, S.unkF2C, S.unkF2D, S.unkF2E, 32, 32);
+        guLookAtHilite(gHiliteMtx, gHiliteLookAt, gHilite, OBJ->pos->x, OBJ->pos->y, OBJ->pos->z, OBJ->pos->a, OBJ->pos->b, OBJ->pos->c, 0.0f, 1.0f, 0.0f, S.unkF26, S.unkF27, S.unkF28, S.unkF2C, S.unkF2D, S.unkF2E, 32, 32);
     }
 }

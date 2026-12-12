@@ -37,7 +37,7 @@ struct battleFighterStartEvade_Actor {
     u8 pad38[0x5C - 0x38];
     s32 unk5C;
 };
-extern u8 D_8023C280[];
+extern u8 gBattleWalkDirMotionIdx[];
 void battleFighterEvade(s32 arg0, s32 arg1);
 extern void D_800058DC();
 extern void B_802256E4(struct battleFighterTurnToOpponent_Struct *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -79,7 +79,7 @@ void battleFighterStartEvade(s32 arg0, s32 arg1) {
                 ((u16 *)&vec)[3] |= 0x10;
             }
         } else {
-            B_802256E4(&vec, arg0, D_8023C280[dir], dir);
+            B_802256E4(&vec, arg0, gBattleWalkDirMotionIdx[dir], dir);
         }
         hit = motionBlendToAll(arg1, data, vec, 1);
         if (hit) {

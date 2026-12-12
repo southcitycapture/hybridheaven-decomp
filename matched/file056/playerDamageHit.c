@@ -57,7 +57,7 @@ typedef struct playerDamageHit_StructB {
     u8 unk97;
 } playerDamageHit_StructB;
 extern playerDamageHit_StructB *gobjCreateChild(void *, void *);
-extern u32 D_802176F0;
+extern u32 gHudHpPopupDesc;
 extern playerDamageGetUpEnd_Struct D_803889C0;
 extern playerDamageGetUpEnd_Struct D_803889CC;
 extern playerDamageGetUpEnd_Struct D_803889D8;
@@ -96,7 +96,7 @@ void playerDamageHit(playerDamageHit_StructA *arg0, s32 arg1) {
     }
     p->h4 = 0;
     p->h6 = 0;
-    v0 = gobjCreateChild(arg0, &D_802176F0);
+    v0 = gobjCreateChild(arg0, &gHudHpPopupDesc);
     if (v0 != NULL) {
         v0->h94 = D_80388A68;
         v0->unk96 = 0;

@@ -19,7 +19,7 @@ case1:
         demoTimerStop(3, 1);
         return 4;
     }
-    ((DObj **)D_8038D8D0)[1]->sdata->rotY = (s16)(s32)((((f32)(func_80034C24(demoTimerGetMicros(3, 1)) / 1000000.0) / 3.0f) * 180.0f * 2048.0f) / 90.0f);
+    ((DObj **)gDemoMeshDobjs)[1]->sdata->rotY = (s16)(s32)((((f32)(func_80034C24(demoTimerGetMicros(3, 1)) / 1000000.0) / 3.0f) * 180.0f * 2048.0f) / 90.0f);
 end:
     return 3;
 }

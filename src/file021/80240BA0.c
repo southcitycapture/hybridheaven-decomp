@@ -580,7 +580,7 @@ typedef struct obj128Model31InitParts_StructCnt {
     u16 unkC;
 } obj128Model31InitParts_Cnt;
 
-extern u8 D_8024F0E0[];
+extern u8 gObj128Model31Gfx[];
 
 #undef obj128Model31WaitStart
 #define obj128Model31InitParts_Cnt obj128Model31InitParts_Cnt__obj128Model31InitParts_aa0ade0c
@@ -636,7 +636,7 @@ void obj128Model31InitParts(obj128Model31InitParts_Arg0 *arg0, s32 arg1)
   cnt = arg0->unk5C;
   for (i = 1, item = arr + 1; i < cnt->unkC; i++, item++) {
     (*item)->unk2C->unk24 |= 0x100;
-    (*item)->unk2C->unk30 = ((u32) D_8024F0E0) | 0x40000000;
+    (*item)->unk2C->unk30 = ((u32) gObj128Model31Gfx) | 0x40000000;
     (*item)->unk2C->unk48 = 0x3C;
     (*item)->unk2C->unk49 = 0xFF;
     (*item)->unk2C->unk4A = 0x3C;

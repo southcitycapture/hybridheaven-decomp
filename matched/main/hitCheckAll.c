@@ -119,7 +119,7 @@ struct hitCheckAll_StructRoot {
     struct hitCheckAll_StructNode *first;
 };
 
-extern struct hitCheckAll_StructRoot D_800892B0[];
+extern struct hitCheckAll_StructRoot gMainWork[];
 extern u8 D_801BC31A;
 extern u8 D_801BC6B6;
 extern St D_801BC03C[];
@@ -147,7 +147,7 @@ void hitCheckAll(void) {
         }
         mask = 0x8000;
         for (i = 0; i < 16; i++, mask >>= 1) {
-            node = D_800892B0->first;
+            node = gMainWork->first;
             while (node != NULL && node->state >= 0xFFFFFFFEU) {
                 if (node->type < 6 && (node->mask & mask) && dobjIsShown(node) != 0) {
                     hitCollectNodes(mask, (struct hitCollectNodes_Struct *)node);

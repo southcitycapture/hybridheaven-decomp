@@ -6,7 +6,7 @@ typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
 } fileQueueLoadList_Struct;
-extern fileQueueLoadList_Struct D_800892B0;
+extern fileQueueLoadList_Struct gMainWork;
 extern s8 gFileLoaderBusy;
 extern void dmaReadRom(s32, s32, s32);
 extern void osWritebackDCache(u8 *, s32);
@@ -37,7 +37,7 @@ typedef struct fileLoadStep_StructState {
 
 /* stripped debug print: the flag test stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
-#define ST ((fileLoadStep_StructState *)&D_800892B0)
+#define ST ((fileLoadStep_StructState *)&gMainWork)
 /* context.h types these as s32 / s8; the code uses them as a pointer and an unsigned byte flag */
 #define RAM ((u8 *)arg1)
 #define BUSY (*(u8 *)&gFileLoaderBusy)

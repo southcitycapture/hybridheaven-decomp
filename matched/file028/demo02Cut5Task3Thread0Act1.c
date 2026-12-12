@@ -1,12 +1,12 @@
 #include "common.h"
-extern u8 D_801D9110[];
+extern u8 gDemoPrimXluDl[];
 extern u8 D_8038D89C[];
-extern s32 D_8038D8CC;
+extern s32 gDemoMeshObj;
 typedef struct demo02Cut5Task3Thread6Act2Wait_Struct {
     u8 pad[0x18];
     u8 *unk18;
 } demo02Cut5Task3Thread6Act2Wait_Struct;
-extern struct demo02Cut5Task3Thread6Act2Wait_Struct *D_8038D8D0;
+extern struct demo02Cut5Task3Thread6Act2Wait_Struct *gDemoMeshDobjs;
 typedef struct demo02Cut0Task3Thread0Act1_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -28,7 +28,7 @@ typedef struct demo02Cut0Task3Thread0Act1_Struct1 {
     u8 pad0[0x30];
     demo02Cut0Task3Thread0Act1_Struct2 *unk30;
 } demo02Cut0Task3Thread0Act1_Struct1;
-#define O ((demo02Cut0Task3Thread0Act1_Struct1 **)D_8038D8D0)
+#define O ((demo02Cut0Task3Thread0Act1_Struct1 **)gDemoMeshDobjs)
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void objSetDobjKindModel(s32, s32, s32, s32);
@@ -60,27 +60,27 @@ typedef struct demo02Cut5Task3Thread0Act1_StructA {
     demo02Cut5Task3Thread0Act1_StructB *unk30;
 } demo02Cut5Task3Thread0Act1_StructA;
 #undef O
-#define O(i) (((demo02Cut5Task3Thread0Act1_StructA **)D_8038D8D0)[i])->unk30
+#define O(i) (((demo02Cut5Task3Thread0Act1_StructA **)gDemoMeshDobjs)[i])->unk30
 
 s32 demo02Cut5Task3Thread0Act1(s32 arg0, s32 arg1) {
     f32 k;
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, D_8038D89C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
-    gobjCollectDobjs(D_8038D8CC);
-    objSetDobjKindModel(D_8038D8CC, 0, 0x2D9, 0);
-    objSetDobjKindModel(D_8038D8CC, 1, 0x2D9, 1);
-    objSetDobjKindModel(D_8038D8CC, 2, 0x2D9, 2);
-    objSetDobjKindModel(D_8038D8CC, 3, 0x2D9, 3);
-    objSetDobjKindModel(D_8038D8CC, 4, 0x2D7, 0);
-    objSetDobjKindModel(D_8038D8CC, 5, 0x2D9, 5);
-    objSetDobjKindModel(D_8038D8CC, 6, 0x2D9, 6);
-    objSetDobjKindModel(D_8038D8CC, 7, 0x2D9, 7);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, D_8038D89C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    dobjCreate(gDemoMeshObj, func_8038D830 + 0x5C);
+    gobjCollectDobjs(gDemoMeshObj);
+    objSetDobjKindModel(gDemoMeshObj, 0, 0x2D9, 0);
+    objSetDobjKindModel(gDemoMeshObj, 1, 0x2D9, 1);
+    objSetDobjKindModel(gDemoMeshObj, 2, 0x2D9, 2);
+    objSetDobjKindModel(gDemoMeshObj, 3, 0x2D9, 3);
+    objSetDobjKindModel(gDemoMeshObj, 4, 0x2D7, 0);
+    objSetDobjKindModel(gDemoMeshObj, 5, 0x2D9, 5);
+    objSetDobjKindModel(gDemoMeshObj, 6, 0x2D9, 6);
+    objSetDobjKindModel(gDemoMeshObj, 7, 0x2D9, 7);
     k = (0.05f);
     
     goto L;
@@ -90,7 +90,7 @@ L:
     O(2)->unk4 = -22.0f; O(2)->unk8 = 0.0f; O(2)->unkC = -28.0f; O(2)->unk12 = 0;
     O(3)->unk4 = -22.0f; O(3)->unk8 = 0.0f; O(3)->unkC = -28.0f; O(3)->unk12 = 0;
     O(4)->unk4 = 5120.0f; O(4)->unk8 = 0.0f; O(4)->unkC = -28.0f; O(4)->unk12 = 0x200;
-    O(4)->unk30 = (s32)D_801D9110 | 0x40000000;
+    O(4)->unk30 = (s32)gDemoPrimXluDl | 0x40000000;
     O(4)->unk24 = 0x100;
     O(4)->unk48 = 0x66; O(4)->unk49 = 0xE5; O(4)->unk4A = 0xE5; O(4)->unk4B = 0x7F;
     O(5)->unk4 = 0.0f; O(5)->unk8 = 0.0f; O(5)->unkC = 0.0f; O(5)->unk12 = 0;

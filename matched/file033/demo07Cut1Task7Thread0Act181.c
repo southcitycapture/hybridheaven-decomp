@@ -10,12 +10,12 @@ typedef struct demo07Cut1Task7Thread0Act181_Struct {
     s32 unk14;
 } demo07Cut1Task7Thread0Act181_Struct;
 
-extern demo07Cut1Task7Thread0Act181_Struct D_801F3BA4;
+extern demo07Cut1Task7Thread0Act181_Struct gDemo07Cut1Task7Thread0Act181Sync;
 
 s32 demo07Cut1Task7Thread0Act181(s32 arg0, s32 arg1) {
     demo07Cut1Task7Thread0Act181_Struct sp18;
 
-    sp18 = D_801F3BA4;
+    sp18 = gDemo07Cut1Task7Thread0Act181Sync;
     demoSyncSet(2, &sp18);
     return 0xB6;
 }

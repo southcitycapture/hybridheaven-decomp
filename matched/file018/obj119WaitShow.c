@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 *D_8025C6F0;
+extern u8 *gObj114Instance;
 extern u32 D_8025C708;
 extern void gobjSetMidProc(void *, void *);
 
@@ -20,7 +20,7 @@ extern void obj119Follow();
 
 void obj119WaitShow(void *arg0, obj119WaitShow_StructOuter **arg1) {
     if (D_8025C708 != 0) {
-        if (D_8025C6F0 != 0) {
+        if (gObj114Instance != 0) {
             (*arg1)->unk22 = 1;
             (*arg1)->unk30->unk4 = 0.0f;
             (*arg1)->unk30->unk8 = 200.0f;

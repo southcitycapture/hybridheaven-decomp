@@ -98,7 +98,7 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
     objSetDobjKindModel(arg0, 2, 0xCF, 5);
     t = (0.01f);
     arg1->o[2]->unk30->unk24 |= 0x100;
-    arg1->o[2]->unk30->unk30 = (s32)D_8017B5A8 | 0x40000000;
+    arg1->o[2]->unk30->unk30 = (s32)gRenderSilhouetteXluDl | 0x40000000;
     arg1->o[2]->unk30->unk18 = t;
     arg1->o[2]->unk30->unk1C = t;
     arg1->o[2]->unk30->unk20 = (0.015f);
@@ -112,7 +112,7 @@ void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00S
     if (arg0->unkAC & 0x20) {
         objSetDobjKindModel(arg0, 3, 0xE2, 0);
         arg1->o[3]->unk30->unk24 |= 0x400;
-        arg1->o[3]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+        arg1->o[3]->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
         arg1->o[3]->unk30->unk20 = (0.01f);
         t = arg1->o[3]->unk30->unk20;
         arg1->o[3]->unk30->unk1C = t;

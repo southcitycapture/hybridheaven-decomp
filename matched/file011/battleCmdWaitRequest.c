@@ -2,9 +2,9 @@
 extern u8 gGameWork[];
 extern u8 D_801BBC06[];
 extern u8 D_801BCC20;
-extern s32 D_8023E3B8;
+extern s32 gBattleCmdObj;
 extern u8 D_8038CD70[];
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void joySetRepeat(s32, s32, s32, u8);
 extern void gobjSetMidProc();
 void sndPlay2(s32);
@@ -150,7 +150,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
             joySetRepeat(0x0F000000, 8, 2, D_801BCC20);
             camera_create(0x10);
             battleBuildTechList(sp2C);
-            D_8023E3B8 = (s32)arg0;
+            gBattleCmdObj = (s32)arg0;
             *(s32 *)(gGameWork + 0x720) = 0;
             *(s32 *)(gGameWork + 0xABC) = 0;
             sndPlay2(0x275);
@@ -184,7 +184,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
                 sp2C->u.c.b31 &= ~7;
                 gobjSetMidProc(arg0, battleCmdClose);
             }
-            D_8023E3B8 = (s32)arg0;
+            gBattleCmdObj = (s32)arg0;
             return;
         }
     }

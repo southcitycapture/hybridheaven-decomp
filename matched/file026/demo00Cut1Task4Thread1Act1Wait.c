@@ -23,11 +23,11 @@ struct demo00Cut1Task4Thread1Act1Wait_Node {
 
 extern const f32 D_801FBFDC__load_demo00Cut1Task4Thread1Act1Wait;
 s32 demo00Cut1Task4Thread1Act1Wait(s32 arg0, s32 arg1) {
-    if (((struct demo00Cut1Task4Thread1Act1Wait_Node *) D_801DAB14)->unk8->unk24 != 0) {
-        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = 0.0f;
-        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = 79.94f;
-        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0;
+    if (((struct demo00Cut1Task4Thread1Act1Wait_Node *) gDemoTask4Obj)->unk8->unk24 != 0) {
+        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk4 = 0.0f;
+        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unkC = 79.94f;
+        ((struct demo00Cut1Task4Thread1Act1Wait_Node *) gDemoTask4Obj)->unk8->unk8->unk24->unk2C->unk12 = 0;
         if (demoTimeElapsed(0x01399170) != 0) {
             demoActor2DTalkAnim(1);
             demoMotionSet(1, 0x01B80016, 0, 0, 1.0f);

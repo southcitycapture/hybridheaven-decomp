@@ -24,7 +24,7 @@ extern f32 D_801E7704;
 extern f32 D_801E7708;
 extern f32 D_801E770C;
 
-#define ROOT (*(demo23Cut0Task4Thread0Act14_Struct **)&D_801DAB14)
+#define ROOT (*(demo23Cut0Task4Thread0Act14_Struct **)&gDemoTask4Obj)
 
 s32 demo23Cut0Task4Thread0Act14(s32 arg0, s32 arg1) {
     f32 t;

@@ -21,7 +21,7 @@ typedef struct demo02Cut0Task4Thread6Act1_StructA {
     demo02Cut0Task4Thread6Act1_StructB *unk24;
 } demo02Cut0Task4Thread6Act1_StructA;
 
-#define demo02Cut0Task4Thread6Act1_SUB (((demo02Cut0Task4Thread6Act1_StructA *)D_801DAB14)->unk8->unk8->unk8->unk8->unk8->unk8->unk8->unk24)
+#define demo02Cut0Task4Thread6Act1_SUB (((demo02Cut0Task4Thread6Act1_StructA *)gDemoTask4Obj)->unk8->unk8->unk8->unk8->unk8->unk8->unk8->unk24)
 
 s32 demo02Cut0Task4Thread6Act1(s32 arg0, s32 arg1) {
     demo02Cut0Task4Thread6Act1_StructB *temp_v0;

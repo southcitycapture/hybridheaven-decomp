@@ -13,12 +13,12 @@ typedef struct dobjCamScreenDraw_StructState {
     dobjCamScreenDraw_StructArg *arg;
     s16 x0, y0, x1, y1;
 } dobjCamScreenDraw_StructState;
-extern dobjCamScreenDraw_StructState D_800892B0;
+extern dobjCamScreenDraw_StructState gMainWork;
 typedef struct dobjCamScreenDraw_StructGfx {
     u32 w0;
     u32 w1;
 } dobjCamScreenDraw_StructGfx;
-extern dobjCamScreenDraw_StructGfx *D_8008D5BC;
+extern dobjCamScreenDraw_StructGfx *gDisplayListHead;
 extern s32 gmtxAlloc(void);
 extern void mathMtxRotXYZTrans(s32, f32, f32, f32, s32, s32, s32);
 extern void guPerspective(s32, void *, f32, f32, f32, f32, f32);
@@ -50,24 +50,24 @@ void dobjCamPerspAnglesDraw(dobjCamPerspAnglesDraw_StructObj *arg0) {
     sp34 = gmtxAlloc();
     sp30 = gmtxAlloc();
     arg0->matrix = sp34;
-    D_800892B0.arg = (dobjCamScreenDraw_StructArg *)arg0;
-    GFX2(D_8008D5BC++, 0xE7000000, 0);
-    GFX2(D_8008D5BC++, 0xDC080008, arg0->p->unk8);
-    GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
-    GFX2(D_8008D5BC++, 0xD7000000, 0);
+    gMainWork.arg = (dobjCamScreenDraw_StructArg *)arg0;
+    GFX2(gDisplayListHead++, 0xE7000000, 0);
+    GFX2(gDisplayListHead++, 0xDC080008, arg0->p->unk8);
+    GFX2(gDisplayListHead++, 0xD9C0F9FA, 0);
+    GFX2(gDisplayListHead++, 0xD7000000, 0);
     guPerspective(sp34, &arg0->p->persp, arg0->p->x1, arg0->p->x2, arg0->p->x3, arg0->p->x4, arg0->p->x5);
-    GFX2(D_8008D5BC++, 0xDB0E0000, arg0->p->persp);
-    GFX2(D_8008D5BC++, 0xDA380007, sp34 + 0x80000000);
+    GFX2(gDisplayListHead++, 0xDB0E0000, arg0->p->persp);
+    GFX2(gDisplayListHead++, 0xDA380007, sp34 + 0x80000000);
     mathMtxRotXYZTrans(sp30, -arg0->p->x, -arg0->p->y, -arg0->p->z, -arg0->p->rx, -arg0->p->ry, -arg0->p->rz);
-    GFX2(D_8008D5BC++, 0xDA380005, sp30 + 0x80000000);
+    GFX2(gDisplayListHead++, 0xDA380005, sp30 + 0x80000000);
     {
-        dobjCamScreenDraw_StructGfx *_g = D_8008D5BC++;
+        dobjCamScreenDraw_StructGfx *_g = gDisplayListHead++;
         _g->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((int)((float)(arg0->p->a) * 4.0F), 12, 12) | _SHIFTL((int)((float)(arg0->p->b) * 4.0F), 0, 12);
         _g->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((int)((float)(arg0->p->c) * 4.0F), 12, 12) | _SHIFTL((int)((float)(arg0->p->d) * 4.0F), 0, 12);
     }
-    D_800892B0.x0 = arg0->p->a;
-    D_800892B0.y0 = arg0->p->b;
-    D_800892B0.x1 = arg0->p->c;
-    D_800892B0.y1 = arg0->p->d;
-    GFX2(D_8008D5BC++, 0xDE000000, D_800433E0);
+    gMainWork.x0 = arg0->p->a;
+    gMainWork.y0 = arg0->p->b;
+    gMainWork.x1 = arg0->p->c;
+    gMainWork.y1 = arg0->p->d;
+    GFX2(gDisplayListHead++, 0xDE000000, D_800433E0);
 }

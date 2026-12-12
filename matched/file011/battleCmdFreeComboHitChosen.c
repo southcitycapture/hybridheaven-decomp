@@ -3,7 +3,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_8023E3A4;
 extern u8 D_8023E3AC;
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void gobjSetMidProc();
 extern s32 battleComboStart();
 extern void battleCmdChosenNop(void *);

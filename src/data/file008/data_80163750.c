@@ -4,9 +4,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_80164EF0[];
 extern void cam_fix_init1();
 extern void cam_free_init1();
+extern u8 gModelDobjArgs[];
 extern u32 D_80163764[];
 extern u32 D_801637E8[];
 
@@ -70,10 +70,10 @@ u32 D_801637E8[0xE] = {
     0x3F800000, 0x00000000,
 };
 
-u32 D_80163820[0x4] = {
+u32 gCamFreeViewDobjDesc[0x4] = {
     0x00000000, 0xFFFFFFFE, 0x10000001, (u32)D_801637E8,
 };
 
-u32 D_80163830[0x4] = {
-    0x00000000, 0x80000900, 0x1000000C, (u32)D_80164EF0,
+u32 gCamFreeModelDobjDesc[0x4] = {
+    0x00000000, 0x80000900, 0x1000000C, (u32)gModelDobjArgs,
 };

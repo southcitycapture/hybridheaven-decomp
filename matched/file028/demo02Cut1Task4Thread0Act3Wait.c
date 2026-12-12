@@ -8,7 +8,7 @@ s32 demo02Cut1Task4Thread0Act3Wait(s32 arg0, s32 arg1)
   demo02Cut0Task4Thread1Act1_StructB **p;
   if (demoTimeElapsed(0x53EC60) != 0)
   {
-    p = (demo02Cut0Task4Thread1Act1_StructB **)&D_801DAB14;
+    p = (demo02Cut0Task4Thread1Act1_StructB **)&gDemoTask4Obj;
     (*p)->unk8->unk24->unk2C->unk4 = 0.0f;
     (*p)->unk8->unk24->unk2C->unk8 = 21.0f;
     (*p)->unk8->unk24->unk2C->unkC = 17.0f;

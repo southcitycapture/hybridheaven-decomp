@@ -5,7 +5,7 @@ typedef struct savePointStepOff_Glob {
     s32 unk4;
     s32 unk8;
 } savePointStepOff_Glob;
-extern struct savePointStepOff_Glob D_80216B90;
+extern struct savePointStepOff_Glob gPlayerIdleMotionReq;
 extern void gobjSetMidProc(void *, void *);
 extern u16 motionBlendToAll(s32, s32, savePointStepOff_Glob, s32);
 extern s32 itemObjGetPos(u16, void *);
@@ -38,7 +38,7 @@ void savePointCamSet(struct savePointCamSet_Struct *arg0, s32 arg1) {
     struct savePointCamSet_Pos pos;
 
     obj = arg0->unk5C;
-    motionBlendToAll(arg1, obj, D_80216B90, 5);
+    motionBlendToAll(arg1, obj, gPlayerIdleMotionReq, 5);
     if (obj->unk1C == 0x01680041) {
         itemObjBoxClose(D_801BBBF8, obj);
         itemObjGetPos(D_801BBBF8, (f32 *)&sp6C);

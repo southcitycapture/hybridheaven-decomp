@@ -31,7 +31,7 @@ typedef struct {
     u8 pad0[0x30];
     obj054Kind28Start_StructI *unk30;
 } obj054Kind28Start_StructO;
-extern u8 D_80217CE0[];
+extern u8 gObj054TexFxDl[];
 void obj054Kind28Start(obj054Kind28Start_Struct0 *arg0, obj054Kind28Start_StructO **arg1) {
     struct obj054Kind15Start_Local sp;
 
@@ -42,7 +42,7 @@ void obj054Kind28Start(obj054Kind28Start_Struct0 *arg0, obj054Kind28Start_Struct
     objSetDobjKindModel(arg0, 0, 3, 0);
     dobjSetSegFromKind(arg0, 0x4B7, 0, 0, 0);
     ((s32 *)(*arg1)->unk30)[9] |= 0x60300;
-    ((s32 *)(*arg1)->unk30)[12] = (s32)D_80217CE0 | 0x40000000;
+    ((s32 *)(*arg1)->unk30)[12] = (s32)gObj054TexFxDl | 0x40000000;
     ((f32 *)(*arg1)->unk30)[6] = 0.07f;
     ((f32 *)(*arg1)->unk30)[7] = 0.07f;
     ((f32 *)(*arg1)->unk30)[8] = 0.07f;

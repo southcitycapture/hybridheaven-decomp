@@ -2534,23 +2534,23 @@ u32 D_8038DB44[0x18] = {
     (u32)D_8038A930, 0x00800010, 0x09000000, (u32)D_8038B130,
 };
 
-u32 D_8038DBA4[0x3] = {
+u32 gBootLogoImage3Tex[0x3] = {
     0x00200020, 0x09000000, (u32)D_8038B930,
 };
 
-u8 D_8038DBB0[0x4] = {
+u8 gBootLogoDone[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_8038DBB4[0x1] = {
+u32 gBootLogoFirstTimer[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBB8[0x1] = {
+u32 gBootLogoFirstStep[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBBC[0x1] = {
+u32 gBootLogoFirstVisible[0x1] = {
     0x00000000,
 };
 
@@ -2562,19 +2562,19 @@ u32 D_8038DBC4[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBC8[0x1] = {
+u32 gBootLogoInputDelay[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBCC[0x1] = {
+u32 gBootLogoSecondStep[0x1] = {
     0x00000000,
 };
 
-u32 D_8038DBD0[0x1] = {
+u32 gBootLogoSecondVisible[0x1] = {
     0x00000000,
 };
 
-u8 D_8038DBD4[0x4] = {
+u8 gBootLogoSecondAlpha[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
@@ -2582,7 +2582,7 @@ u32 D_8038DBD8[0x2] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_8038DBE0[0x32] = {
+u32 gBootLogoImageDl[0x32] = {
     0xE7000000, 0x00000000, 0xD9D0F9FA, 0x00000000,
     0xE3000800, 0x00000000, 0xE3001A01, 0x00000030,
     0xE3001801, 0x000000C0, 0xE3001700, 0x00000000,

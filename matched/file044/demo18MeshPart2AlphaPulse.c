@@ -1,7 +1,7 @@
 #include "context.h"
 extern s32 D_801ECB90;
 extern s32 D_801ECB94;
-extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern struct demo18Cut0Task3Thread7Act5_Obj *gDemoMeshDobjs;
 struct demo18Cut0Task3Thread7Act5_Leaf {
     u8 pad0[0x4];
     f32 unk4;
@@ -50,7 +50,7 @@ s32 demo18MeshPart2AlphaPulse(void) {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct demo18MeshPart2AlphaPulse_StructRoot *)D_8038D8D0)->unk8->unk30->unk4B = (u32)scale;
+    ((struct demo18MeshPart2AlphaPulse_StructRoot *)gDemoMeshDobjs)->unk8->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801ECB94;
     if (temp_v1 >= 30) {
         if (D_801ECB90 != 0) {

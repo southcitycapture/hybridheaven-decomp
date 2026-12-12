@@ -36,7 +36,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } playerDemoMoveToTarget_StructArg;
-extern playerDemoMoveToTarget_StructArg D_80216B90;
+extern playerDemoMoveToTarget_StructArg gPlayerIdleMotionReq;
 extern s16 D_80388A70;
 extern void gobjSetMidProc(s32, void (*)(void));
 extern u16 motionPlay(u32 **, void *);
@@ -241,7 +241,7 @@ void playerDemoMoveToTarget(void *arg0, s32 arg1, playerDemoMoveToTarget_Arg2 *a
         }
         break;
     case 8:
-        motionBlendToAll(arg1, arg2, D_80216B90, 5);
+        motionBlendToAll(arg1, arg2, gPlayerIdleMotionReq, 5);
         ((s16 *)arg2)[0x18 / 2] = 0;
         GLB->flags &= 0xFFBF;
         ACT->vx = 0.0f;

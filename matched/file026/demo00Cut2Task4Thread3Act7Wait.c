@@ -30,7 +30,7 @@ s32 demo00Cut2Task4Thread3Act7Wait(s32 arg0, s32 arg1)
   if (demoTimeElapsed(0x05175ADA) != 0)
   {
     u8 **pp;
-    pp = (u8 **)&D_801DAB14;
+    pp = (u8 **)&gDemoTask4Obj;
     ((struct demo00Cut2Task4Thread3Act7Wait_S4 *) ((struct demo00Cut2Task4Thread3Act7Wait_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unk4 = -197.0f;
     ((struct demo00Cut2Task4Thread3Act7Wait_S4 *) ((struct demo00Cut2Task4Thread3Act7Wait_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unk8 = 0.0f;
     ((struct demo00Cut2Task4Thread3Act7Wait_S4 *) ((struct demo00Cut2Task4Thread3Act7Wait_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unkC = (-5.5999999f);

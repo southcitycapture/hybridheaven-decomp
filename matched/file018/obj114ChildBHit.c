@@ -1,12 +1,12 @@
 #include "common.h"
-extern u8 D_8017B6C0[];
-extern u8 D_80258FE0[];
+extern u8 gRenderSilhouetteDecalDl[];
+extern u8 gObj114ChildGfx[];
 extern u8 D_80259098[];
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 objSetDobjKindModel(void *, s32, s32, s32);
@@ -68,7 +68,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[1]->unk30 + 0x40, 0x3D0, 5);
     arg1[1]->unk30->unk3A = 0;
     arg1[1]->unk30->unk24 = 0x300;
-    arg1[1]->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
+    arg1[1]->unk30->unk30 = (s32)gRenderSilhouetteDecalDl | 0x40000000;
     resourceA = (s32)D_80259098 | 0x40000000;
     arg1[1]->unk30->unk30 = resourceA;
     dobjSetPriority(arg1[1], 0x80000A00);
@@ -87,7 +87,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     kindGetSegAddr(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[0]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -111,7 +111,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     objSetDobjKindModel(arg0, 2, 0x3D0, 1);
     kindGetSegAddr(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[2]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk18 = 0.0f;
@@ -158,7 +158,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     objSetDobjKindModel(arg0, 4, 3, 2);
     objTexAnimStart(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
+    arg1[4]->unk30->unk30 = ((s32)gObj114ChildGfx | 0x40000000);
     dobjSetPriority(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
@@ -175,7 +175,7 @@ void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj
     arg1[4]->unk30->unk8 = arg1[1]->unk30->unk8 + 13.0f;
     arg1[4]->unk30->unkC = arg1[1]->unk30->unkC;
     arg0->unk92 = 0x40;
-    D_8025C728[arg0->unk90].unk0 = 2;
+    gObj114ChildSlots[arg0->unk90].unk0 = 2;
     arg0->unk96 = 6;
     obj114ChildHitSound((obj114ChildHitSound_Struct *)arg0);
     gobjSetMidProc(arg0, obj114ChildBExplode);

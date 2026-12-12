@@ -1,7 +1,7 @@
 #include "common.h"
 
 f32 mathCosTbl13(s16);
-extern void (*D_80216D10[])(void *, s32);
+extern void (*gObj022KindSetupProcs[])(void *, s32);
 extern void lightSetAmbient(s32, s32, s32, s32);
 extern void lightSetColor(s32, s32, s32, s32);
 extern void lightSetDir(s32, s32, s32, s32);

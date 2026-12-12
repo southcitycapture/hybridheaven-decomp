@@ -17,19 +17,19 @@ typedef struct battleItemFxBooster_StructArg {
 void gobjSetMidProc(void *, void *);
 void sndPlay(s32);
 void func_801CE330(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
-extern battleItemFxBooster_Struct *D_8038CC10;
+extern battleItemFxBooster_Struct *gBattleFxObj;
 extern void battleItemFxBoosterEnd();
 
 void battleItemFxBooster(battleItemFxBooster_StructArg *arg0, s32 arg1) {
     s32 var_v0;
 
-    if (D_8038CC10->unk30 == 0x21) {
+    if (gBattleFxObj->unk30 == 0x21) {
         var_v0 = 0;
     } else {
         var_v0 = 0x60;
     }
     func_801CE330(arg0, 2, arg0->unk6C, arg0->unk70, arg0->unk74, 0xFF, var_v0, 0, 0xFF, 0xFF, var_v0, 0, 0, 0x1E, 0x5A, (0.01f), 9);
     sndPlay(0x10A);
-    D_8038CC10->unk4C = 1;
+    gBattleFxObj->unk4C = 1;
     gobjSetMidProc(arg0, battleItemFxBoosterEnd);
 }

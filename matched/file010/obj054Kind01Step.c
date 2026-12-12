@@ -77,7 +77,7 @@ typedef struct func_8020CRAWLER_StructO {
     func_8020CRAWLER_StructI *pos;
     func_8020CRAWLER_StructI *model;
 } func_8020CRAWLER_StructO;
-extern u8 D_8017B710[];
+extern u8 gRenderPrimTexDecalFogDl[];
 extern u8 B_801BBBF0[];
 extern func_8020CRAWLER_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
@@ -106,7 +106,7 @@ extern void dobjSetPriority(void *,s32);
     a->state = 0; a->vx = mZ; a->vz = mZ; \
     b[0]->visible = 0; objSetDobjKindModel(a,1,0xCF,4); \
     b[1]->model->flags |= 0x500; \
-    b[1]->model->data = (s32)D_8017B710 | 0x40000000; \
+    b[1]->model->data = (s32)gRenderPrimTexDecalFogDl | 0x40000000; \
     b[1]->model->ax = 0; b[1]->model->ay = 0; b[1]->model->az = 0; \
     b[1]->model->r = 0; b[1]->model->g = 0; b[1]->model->b = 0; b[1]->model->a = 180; \
     b[1]->model->r2 = gGameWork[0xF32]; b[1]->model->g2 = gGameWork[0xF33]; \

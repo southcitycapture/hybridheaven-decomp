@@ -16,7 +16,7 @@ s32 battleLevelFromStat52(struct battleLevelFromStat52_Struct *arg0) {
     total.value = 100;
     if (arg0->unk52 > 100) {
         while (i < battleLevelCapByDifficulty()) {
-            total.value += ((u16 *)(D_80388410 + 0x3DE))[i];
+            total.value += ((u16 *)(gBattleStatExpTables + 0x3DE))[i];
             i++;
             if (total.value >= arg0->unk52) {
                 break;

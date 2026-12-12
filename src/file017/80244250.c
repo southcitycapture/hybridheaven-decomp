@@ -63,7 +63,7 @@ typedef struct obj083Init_StructSp {
 extern obj083Init_StructSp gSdataModelDobjDesc;
 extern u8 D_80258758[];
 extern u8 D_802587F8[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
@@ -180,7 +180,7 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
         dobjSetSegFromKind(arg0, 0x2F8, 0, 6, 0);
     }
     arg1->o[6]->unk30->unk24 |= 0x400;
-    arg1->o[6]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+    arg1->o[6]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
     arg1->o[6]->unk30->unk4C = gGameWork[0xF32];
     arg1->o[6]->unk30->unk4D = gGameWork[0xF33];
     arg1->o[6]->unk30->unk4E = gGameWork[0xF34];
@@ -192,7 +192,7 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
         dobjSetSegFromKind(arg0, 0x2F8, 0, 7, 0);
     }
     arg1->o[7]->unk30->unk24 |= 0x400;
-    arg1->o[7]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+    arg1->o[7]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
     arg1->o[7]->unk30->unk4C = gGameWork[0xF32];
     arg1->o[7]->unk30->unk4D = gGameWork[0xF33];
     arg1->o[7]->unk30->unk4E = gGameWork[0xF34];
@@ -204,7 +204,7 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
         dobjSetSegFromKind(arg0, 0x2F8, 0, 8, 0);
     }
     arg1->o[8]->unk30->unk24 |= 0x400;
-    arg1->o[8]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+    arg1->o[8]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
     arg1->o[8]->unk30->unk4C = gGameWork[0xF32];
     arg1->o[8]->unk30->unk4D = gGameWork[0xF33];
     arg1->o[8]->unk30->unk4E = gGameWork[0xF34];
@@ -216,7 +216,7 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
         dobjSetSegFromKind(arg0, 0x2F8, 0, 9, 0);
     }
     arg1->o[9]->unk30->unk24 |= 0x400;
-    arg1->o[9]->unk30->unk30 = (u32)D_8017AF90 | 0x40000000;
+    arg1->o[9]->unk30->unk30 = (u32)gRenderFogOpaDl | 0x40000000;
     arg1->o[9]->unk30->unk4C = gGameWork[0xF32];
     arg1->o[9]->unk30->unk4D = gGameWork[0xF33];
     arg1->o[9]->unk30->unk4E = gGameWork[0xF34];

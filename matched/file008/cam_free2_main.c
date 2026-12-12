@@ -83,11 +83,11 @@ extern u8 D_80163810[];
 extern u8 D_80163814[];
 extern u8 D_80163818[];
 extern u8 D_8016381C[];
-extern u8 D_80163820[];
+extern u8 gCamFreeViewDobjDesc[];
 extern u8 D_80163824[];
 extern u8 D_80163828[];
 extern u8 D_8016382C[];
-extern u8 D_80163830[];
+extern u8 gCamFreeModelDobjDesc[];
 extern u8 D_80163834[];
 extern u8 D_80163838[];
 extern u8 D_8016383C[];
@@ -103,12 +103,12 @@ extern u8 D_80163860[];
 extern u8 D_80163864[];
 extern u8 D_80163868[];
 extern u8 D_8016386C[];
-extern u8 D_80163870[];
-extern u8 D_80163874[];
-extern u8 D_80163878[];
-extern u8 D_8016387C[];
-extern u8 D_80163880[];
-extern u8 D_80163884[];
+extern u8 gCamDanjonSlowRise[];
+extern u8 gCamDanjonEyeYPending[];
+extern u8 gCamDanjonAtYPending[];
+extern u8 gCamDanjonWaitLand[];
+extern u8 gCamDanjonAtYHold[];
+extern u8 gCamDanjonPrevDist[];
 
 extern const u8 D_8018828C[];
 extern const u8 D_801882AC[];
@@ -181,12 +181,12 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         }
     }
     if ((X.unk80 & 0x200) || (X.unk88 & 0x200)) {
-        if ((*(u8 *)&D_80163820[664]) <= 0) {
+        if ((*(u8 *)&gCamFreeViewDobjDesc[664]) <= 0) {
             (*(u8 *)&D_80163824[660]) = 2;
         } else {
             (*(u8 *)&D_80163828[656]) = (*(u8 *)&D_8016382C[652]) - 1;
         }
-        if (((*(u8 *)&D_80163830[652]) == 0) || ((*(u8 *)&D_80163830[652]) == 1)) {
+        if (((*(u8 *)&gCamFreeModelDobjDesc[652]) == 0) || ((*(u8 *)&gCamFreeModelDobjDesc[652]) == 1)) {
             (*(u8 *)&D_80163834[652]) = (*(u8 *)&D_80163838[640]);
         }
     }
@@ -211,7 +211,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         (*(s32 *)&D_80163868[604]) = (*(s32 *)&D_8016386C[600]) - 1;
     }
     if (X.unk7E & 0x10) {
-        (*(s32 *)&D_80163870[596]) = (*(s32 *)&D_80163874[592]) + 1;
+        (*(s32 *)&gCamDanjonSlowRise[596]) = (*(s32 *)&gCamDanjonEyeYPending[592]) + 1;
     }
     dbgPrintf(2, 0x14, 0x1E, D_801882D4, (s32)X.unkE8->unk2C->unk30);
     dbgPrintf(3, 0x66, 0x1E, D_801882DC, (s32)X.unkE8->unk2C->unk34);
@@ -227,7 +227,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         var_fv0 = 1.0f;
     }
     if (X.unk80 & 0x8000) {
-        switch ((u8)((*(u8 *)&D_80163878[576]) + ((*(u8 *)&D_8016387C[576]) * 3))) {
+        switch ((u8)((*(u8 *)&gCamDanjonAtYPending[576]) + ((*(u8 *)&gCamDanjonWaitLand[576]) * 3))) {
         case 0:
             p = X.unkE8->unk2C;
             p->unk30 = p->unk30 + var_fv0;
@@ -265,7 +265,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
         }
     }
     if (X.unk80 & 0x4000) {
-        switch ((u8)((*(u8 *)&D_80163880[568]) + ((*(u8 *)&D_80163884[568]) * 3))) {
+        switch ((u8)((*(u8 *)&gCamDanjonAtYHold[568]) + ((*(u8 *)&gCamDanjonPrevDist[568]) * 3))) {
         case 0:
             p = X.unkE8->unk2C;
             p->unk30 = p->unk30 - var_fv0;

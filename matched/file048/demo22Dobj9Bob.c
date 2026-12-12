@@ -26,14 +26,14 @@ void demo22Dobj9Bob(void) {
             r = (f32)v / 20.0f;
             goto l1;
         l1:
-            ((demo22Dobj9Bob_S1 *)D_8038D8D0)->unk24->unk30->unk8 = (-0.199999809f) * r + 13.0f;
+            ((demo22Dobj9Bob_S1 *)gDemoMeshDobjs)->unk24->unk30->unk8 = (-0.199999809f) * r + 13.0f;
             v = D_801E9EB0;
         }
     } else {
         r = (f32)v / 20.0f;
         goto l2;
     l2:
-        ((demo22Dobj9Bob_S1 *)D_8038D8D0)->unk24->unk30->unk8 = 0.199999809f * r + 12.8000002f;
+        ((demo22Dobj9Bob_S1 *)gDemoMeshDobjs)->unk24->unk30->unk8 = 0.199999809f * r + 12.8000002f;
         v = D_801E9EB0;
     }
     D_801E9EB0 = v + 1;

@@ -10,7 +10,7 @@ s32 arg1;
     struct obj113WaitFlag140_Cfg sp28;
     if (obj113HitPlayerNear(arg0) == 0) {
         humanoidGetNodePos(&sp28, arg1, s0, 0xC);
-        if (objMotionStep(arg1, s0, (&D_80258DA4)[4], 0xA) == 0 && motionPlay(arg1, s0) != 0) {
+        if (objMotionStep(arg1, s0, (&gObj113Motion05)[4], 0xA) == 0 && motionPlay(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
             gobjSetMidProc(arg0, obj113BlendMotion12);

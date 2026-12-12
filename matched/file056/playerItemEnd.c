@@ -23,7 +23,7 @@ void playerItemEnd(playerItemEnd_Arg *arg0, s32 arg1) {
 
     temp_a1 = arg0->unk5C;
     gGameWork.unkEF0 = (u16) (gGameWork.unkEF0 & 0xFFAF);
-    motionBlendToAll(arg1, (s32) temp_a1, D_80216B90, 5);
+    motionBlendToAll(arg1, (s32) temp_a1, gPlayerIdleMotionReq, 5);
     if (temp_a1->unk1C == 0x01680041) {
         gobjPauseOff();
         gobjSetPausable(D_801BBCCC);

@@ -27,7 +27,7 @@ typedef struct obj045TurnBack_Struct {
 } obj045TurnBack_Struct;
 
 extern s32 D_8012CE9C(s32, s32, obj045TurnBack_V, s32);
-extern obj045TurnBack_V D_80246C70;
+extern obj045TurnBack_V gObj045TurnBackMotion;
 
 void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
     obj045TurnBack_E *sp2C;
@@ -37,7 +37,7 @@ void obj045TurnBack(obj045TurnBack_Struct *arg0, s32 arg1) {
     obj045PlayerNear_StructB *temp_v0;
 
     sp2C = arg0->unk5C;
-    if (D_8012CE9C(arg1, (s32)sp2C, D_80246C70, 1) == 0) {
+    if (D_8012CE9C(arg1, (s32)sp2C, gObj045TurnBackMotion, 1) == 0) {
         temp_v1 = arg0->unk98;
         temp_v0 = arg0->unk24->unk2C;
         temp_fv0 = ((f32) temp_v1 - temp_v0->unk4) / 3.0f;

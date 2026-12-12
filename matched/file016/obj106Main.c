@@ -40,7 +40,7 @@ typedef struct obj106Main_Step {
     u8 unk1;
     u16 unk2;
 } obj106Main_Step;
-extern obj106Main_Step D_80249958[20];
+extern obj106Main_Step gObj106EmitterBSeq[20];
 extern s32 camera_changeEX(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 randInt(s32);
 extern s32 doorIsPassing(void);
@@ -121,10 +121,10 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
-        if (D_80249958[idx].unk2 == 0) {
+        if (gObj106EmitterBSeq[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        a04S05DemoEmitterBCreate(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
-        arg0->unk92 = D_80249958[idx].unk2;
+        a04S05DemoEmitterBCreate(D_802497A8[gObj106EmitterBSeq[idx].unk0].x, D_802497A8[gObj106EmitterBSeq[idx].unk0].y, D_802497A8[gObj106EmitterBSeq[idx].unk0].z, D_802497A8[gObj106EmitterBSeq[idx].unk0].z != D_802497A8[0].z);
+        arg0->unk92 = gObj106EmitterBSeq[idx].unk2;
     }
 }

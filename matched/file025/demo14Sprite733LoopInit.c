@@ -68,6 +68,6 @@ void demo14Sprite733LoopInit(struct demo14Sprite733LoopInit_Arg *arg0, struct de
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0;
     (*arg1)->unk30->unk4F = 0xFF;
-    (*arg1)->unk30->unk30 = (u8 *)((s32)D_801D8FA0 | 0x40000000);
+    (*arg1)->unk30->unk30 = (u8 *)((s32)gDemoSprite733Dl | 0x40000000);
     gobjSetMidProc((s32)arg0, (void (*)(void))demo14Sprite733LoopMain);
 }

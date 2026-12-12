@@ -8,8 +8,8 @@ struct demo22Cut0Task3Thread11Act8_Struct {
 };
 
 s32 demo22Cut0Task3Thread11Act8(s32 arg0, s32 arg1) {
-    ((struct demo22Cut0Task3Thread11Act8_Struct *)D_8038D8D0)->unk4C[0x22] = 0;
-    ((struct demo22Cut0Task3Thread11Act8_Struct *)D_8038D8D0)->unk50[0x22] = 0;
-    ((struct demo22Cut0Task3Thread11Act8_Struct *)D_8038D8D0)->unk54[0x22] = 1;
+    ((struct demo22Cut0Task3Thread11Act8_Struct *)gDemoMeshDobjs)->unk4C[0x22] = 0;
+    ((struct demo22Cut0Task3Thread11Act8_Struct *)gDemoMeshDobjs)->unk50[0x22] = 0;
+    ((struct demo22Cut0Task3Thread11Act8_Struct *)gDemoMeshDobjs)->unk54[0x22] = 1;
     return 8;
 }

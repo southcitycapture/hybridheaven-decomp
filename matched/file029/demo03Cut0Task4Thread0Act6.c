@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void *D_801DAB14;
+extern void *gDemoTask4Obj;
 extern f64 func_80034C24();
 void demoTimerStop(s32, s32);
 extern u64 demoTimerGetMicros(s32, s32);
@@ -22,9 +22,9 @@ s32 demo03Cut0Task4Thread0Act6(s32 arg0, s32 arg1) {
         return 7;
     }
     t = demoTimerGetMicros(4, 0);
-    ((struct demo03Cut0Task4Thread0Act6_Struct *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / 1000000.0) * time * 13.0f + (-55.5999985f);
+    ((struct demo03Cut0Task4Thread0Act6_Struct *)gDemoTask4Obj)->unk8->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / 1000000.0) * time * 13.0f + (-55.5999985f);
     if (demoActor29IsMotion(0x01680003, 0x14) != 0 || demoActor29IsMotion(0x01680003, 0x28) != 0) {
-        p = ((struct demo03Cut0Task4Thread0Act6_Struct *)D_801DAB14)->unk8->unk24->unk2C;
+        p = ((struct demo03Cut0Task4Thread0Act6_Struct *)gDemoTask4Obj)->unk8->unk24->unk2C;
         demoSoundPlayAt(p->unk4, p->unk8, p->unkC, 0x676, 1.20000005f, 1.0f);
     }
     return 6;

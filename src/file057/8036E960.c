@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_801BBCCC;
-extern s32 D_8038CC14;
+extern s32 gBattleShotHitFxObj;
 extern s32 battleFighterStartKnockOut();
 extern void battleFighterOpenDefenceCommand();
 extern s32 battleFighterRotateToOpponent(void *, s32);
@@ -1115,7 +1115,7 @@ void battleShotCommandInit(void *arg0, s32 arg1) {
         opponent = (battleShotCommandInit_StructFighter *) D_801BC3D8;
     }
     obj = ((battleShotCommandInit_StructActor *) arg0)->unk5C;
-    D_8038CC14 = 0;
+    gBattleShotHitFxObj = 0;
     self->b16 = 0;
     self->unk2E8 = 0;
     self->unk32C = 0;

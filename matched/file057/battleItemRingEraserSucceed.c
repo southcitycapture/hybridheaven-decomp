@@ -8,7 +8,7 @@ typedef struct battleItemFxRestorer_StructA {
     u8 pad1[0x4C - 0x31];
     s16 unk4C;
 } battleItemFxRestorer_StructA;
-extern battleItemFxRestorer_StructA *D_8038CC10;
+extern battleItemFxRestorer_StructA *gBattleFxObj;
 extern void gobjDestroy();
 void gobjSetMidProc(void *arg0, void *arg1);
 struct battleItemFxWaitEnd_Struct {
@@ -48,13 +48,13 @@ void battleItemRingEraserSucceed(void *arg0, s32 arg1) {
 
     other = (arg0 != (void *)GL_->unkDC) ? GL_->unkDC : GL_->unkEC;
     state = (arg0 != (void *)GL_->unkDC) ? D_801BC03C : D_801BC3D8;
-    if ((s32)((struct battleItemFxWaitEnd_Struct *)D_8038CC10)->unk4C >= 4) {
+    if ((s32)((struct battleItemFxWaitEnd_Struct *)gBattleFxObj)->unk4C >= 4) {
         v = other->unk64;
         if (v != 0) {
             gobjDestroy(v, other, state, arg0);
             other->unk64 = 0;
         }
-        ((struct battleItemFxWaitEnd_Struct *)D_8038CC10)->unk4C |= 0x8000;
+        ((struct battleItemFxWaitEnd_Struct *)gBattleFxObj)->unk4C |= 0x8000;
         g = GL_;
         g->unk1035 = 0;
         gobjSetMidProc(arg0, battleItemUseOnOpponentEnd);

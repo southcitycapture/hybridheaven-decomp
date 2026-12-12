@@ -26,14 +26,14 @@ struct demo00Cut3Task3Thread4Act1Wait_StructA {
 
 s32 demo00Cut3Task3Thread4Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x047149D5) != 0) {
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk4 = 0.0f;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk8 = 0.0f;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unkC = 0.0f;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk12 = 0;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk48 = 0;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk49 = 0;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk4A = 0;
-        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)D_8038D8D0)->unk10->unk30->unk4B = 0xFF;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk4 = 0.0f;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk8 = 0.0f;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unkC = 0.0f;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk12 = 0;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk48 = 0;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk49 = 0;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk4A = 0;
+        ((struct demo00Cut3Task3Thread4Act1Wait_StructA *)gDemoMeshDobjs)->unk10->unk30->unk4B = 0xFF;
         return 2;
     }
     return 1;

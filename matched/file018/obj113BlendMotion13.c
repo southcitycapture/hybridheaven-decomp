@@ -29,8 +29,8 @@ struct obj113BlendMotion13_Top {
 
 extern s32 objTurnToPointOffset(void *, s32, s32, s32, s32);
 extern void obj113Motion3();
-extern struct obj113WaitFlag140_Cfg D_80258DA4;
-extern struct obj113BlendMotion13_Top *D_8025C6F0;
+extern struct obj113WaitFlag140_Cfg gObj113Motion05;
+extern struct obj113BlendMotion13_Top *gObj114Instance;
 
 void obj113BlendMotion13(struct obj113BlendMotion13_Struct *arg0, s32 arg1) {
     struct obj113BlendMotion13_Inner *sp2C;
@@ -38,9 +38,9 @@ void obj113BlendMotion13(struct obj113BlendMotion13_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (obj113HitPlayerNear() == 0 && objMotionStep(arg1, sp2C, D_80258DA4, 0xA) == 0) {
+    if (obj113HitPlayerNear() == 0 && objMotionStep(arg1, sp2C, gObj113Motion05, 0xA) == 0) {
         motionPlay(arg1, sp2C);
-        temp_v1 = D_8025C6F0->unk24->unk2C;
+        temp_v1 = gObj114Instance->unk24->unk2C;
         if (objTurnToPointOffset(arg0, temp_v1->unk4, temp_v1->unkC, 0x30, 0x1000) == 0) {
             arg0->unk94 = (s16) (randInt(0x40) + 0x80);
             sp2C->unk78 = 1;

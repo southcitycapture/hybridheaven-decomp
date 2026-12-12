@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *D_801DAB14;
+extern void *gDemoTask4Obj;
 extern s32 D_801E625C;
 extern s32 demoMotionSet(s32, s32, u16, u16, f32);
 extern s32 demoMotionBlend(s32, s32, u16, u16, f32);
@@ -23,7 +23,7 @@ struct demo03Cut0Task4Thread0Act23_Node {
     u8 pad2[4];
     struct demo03Cut0Task4Thread0Act23_Vec *unk2C;
 };
-#define NP0 ((s32)D_801DAB14)
+#define NP0 ((s32)gDemoTask4Obj)
 #define NP1 (*(struct demo03Cut0Task4Thread0Act23_Node **)(NP0 + 8))
 #define NP2 (*(struct demo03Cut0Task4Thread0Act23_Node **)((s32)NP1 + 0x24))
 #define NCH (*(struct demo03Cut0Task4Thread0Act23_Vec **)((s32)NP2 + 0x2C))

@@ -1,7 +1,7 @@
 #include "context.h"
 
 
-extern struct gobjInsert_Struct *D_8008D5D4;
+extern struct gobjInsert_Struct *gGobjCurrent;
 
 void gobjInsert(void *a0, void *a1) {
     struct gobjInsert_Struct *arg1;
@@ -43,7 +43,7 @@ loop_6:
         if (temp_v0_4 != NULL) {
             temp_v0_4->unk4 = arg1;
         }
-        if (((struct gobjInsert_Struct *) a0) == D_8008D5D4) {
+        if (((struct gobjInsert_Struct *) a0) == gGobjCurrent) {
             *(struct gobjInsert_Struct **) &D_8008D5D0 = arg1;
         }
     }

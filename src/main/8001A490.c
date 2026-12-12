@@ -303,7 +303,7 @@ void winSet(u8 arg0, u8 *arg1, ...) {
 #define D_800444EC D_800444EC__msgLinesInit
 #define D_800444F4 D_800444F4__msgLinesInit
 #define D_8008EF70 D_8008EF70__msgLinesInit
-#define D_800F51C0 D_800F51C0__msgLinesInit
+#define gMsgLineTex gMsgLineTex__msgLinesInit
 #define D_800FB3C0 D_800FB3C0__msgLinesInit
 #define D_801077C0 D_801077C0__msgLinesInit
 #define mainIsHiRes mainIsHiRes__msgLinesInit
@@ -320,7 +320,7 @@ void winSet(u8 arg0, u8 *arg1, ...) {
 #define msgLinesUpdate_StructSub msgLinesUpdate_StructSub__msgLinesInit
 #define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
 extern msgLinesInitCam_BlkE00 D_800FB3C0[];
 extern s64 D_801077C0[];
@@ -423,7 +423,7 @@ void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
         arg1[i]->unk2C->s8 = 0;
         arg1[i]->unk2C->bA = 0;
         arg1[i]->unk2C->bB = i & 1;
-        arg1[i]->unk2C->p0C = &D_800F51C0[i >> 1];
+        arg1[i]->unk2C->p0C = &gMsgLineTex[i >> 1];
         arg1[i]->unk2C->p10 = &D_800FB3C0[i >> 1];
         arg1[i]->unk2C->p14 = &E8[i].f;
         arg1[i]->unk2C->p18 = &E8[i].g;
@@ -452,7 +452,7 @@ void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
 #undef D_800444EC
 #undef D_800444F4
 #undef D_8008EF70
-#undef D_800F51C0
+#undef gMsgLineTex
 #undef D_800FB3C0
 #undef D_801077C0
 #undef mainIsHiRes
@@ -473,7 +473,7 @@ void msgLinesInit(s32 arg0, msgLinesInitCam_StructObj **arg1)
 #define D_80044528 D_80044528__msgLinesInitCam
 #define D_8008EF70 D_8008EF70__msgLinesInitCam
 #define D_8008EF70__e D_8008EF70__e__msgLinesInitCam
-#define D_800F51C0 D_800F51C0__msgLinesInitCam
+#define gMsgLineTex gMsgLineTex__msgLinesInitCam
 #define D_800FB3C0 D_800FB3C0__msgLinesInitCam
 #define D_801077C0 D_801077C0__msgLinesInitCam
 #define D_80116E80 D_80116E80__msgLinesInitCam
@@ -573,9 +573,9 @@ typedef struct msgLinesInitCam_StructEnt {
 #define E8 ((msgLinesInitCam_StructEnt *)D_8008EF70)
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
 typedef struct msgLinesInitCam_BlkE00 { u8 d[0xE00]; } msgLinesInitCam_BlkE00;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 extern msgLinesInitCam_BlkE00 D_800FB3C0[];
-#define B700 D_800F51C0
+#define B700 gMsgLineTex
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
 extern s32 D_80116E80(u16);
@@ -631,7 +631,7 @@ void msgLinesInitCam(s32 arg0, msgLinesInitCam_StructObj **arg1) {
 #undef D_80044528
 #undef D_8008EF70
 #undef D_8008EF70__e
-#undef D_800F51C0
+#undef gMsgLineTex
 #undef D_800FB3C0
 #undef D_801077C0
 #undef D_80116E80
@@ -1142,10 +1142,10 @@ void fontLoadGlyph(u8 arg0, u16 arg1) {
 #undef fontLoadGlyph_StructB
 
 #undef msgBlitGlyph
-#define D_800F51C0 D_800F51C0__msgBlitGlyph
+#define gMsgLineTex gMsgLineTex__msgBlitGlyph
 #define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 extern s64 D_801077C0[];
 
 
@@ -1153,15 +1153,15 @@ typedef struct msgBlitGlyph_Struct { u8 d[6]; } msgBlitGlyph_Struct;
 extern msgBlitGlyph_Struct D_80044638;
 extern msgBlitGlyph_Struct D_80044640;
 
-#undef D_800F51C0
+#undef gMsgLineTex
 #undef msgLinesInitCam_Blk700
 #define D_80044638 D_80044638__msgBlitGlyph_2a5e689d
 #define D_80044640 D_80044640__msgBlitGlyph_2a5e689d
-#define D_800F51C0 D_800F51C0__msgBlitGlyph_2a5e689d
+#define gMsgLineTex gMsgLineTex__msgBlitGlyph_2a5e689d
 #define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph_2a5e689d
 #define msgBlitGlyph_Struct msgBlitGlyph_Struct__msgBlitGlyph_2a5e689d
 typedef struct msgLinesInitCam_Blk700 { u8 d[0x700]; } msgLinesInitCam_Blk700;
-extern msgLinesInitCam_Blk700 D_800F51C0[];
+extern msgLinesInitCam_Blk700 gMsgLineTex[];
 
 
 typedef struct msgBlitGlyph_Struct { u8 d[6]; } msgBlitGlyph_Struct;
@@ -1187,7 +1187,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         if (!(arg3 & 1)) {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0x33;
                     dst[idx + j]|= src[k] & 0xCC;
@@ -1197,7 +1197,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         } else {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0x33;
                     dst[idx + j]|= (src[k] & 0x33) << 2;
@@ -1209,7 +1209,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         if (!(arg3 & 1)) {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0xCC;
                     dst[idx + j]|= (src[k] & 0xCC) >> 2;
@@ -1219,7 +1219,7 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         } else {
             for (i = 0; i < 13; i++) {
                 for (j = 0; j < n; j++) {
-                    dst = (u8 *)D_800F51C0 + (arg1 / 2 + (arg0 >> 1) * 0x700);
+                    dst = (u8 *)gMsgLineTex + (arg1 / 2 + (arg0 >> 1) * 0x700);
                     idx = i * 0x80;
                     dst[idx + j]&= 0xCC;
                     dst[idx + j]|= src[k] & 0x33;
@@ -1231,12 +1231,12 @@ void msgBlitGlyph(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
 }
 #undef D_80044638
 #undef D_80044640
-#undef D_800F51C0
+#undef gMsgLineTex
 #undef msgLinesInitCam_Blk700
 #undef msgBlitGlyph_Struct
-#define D_800F51C0 D_800F51C0__msgBlitGlyph
+#define gMsgLineTex gMsgLineTex__msgBlitGlyph
 #define msgLinesInitCam_Blk700 msgLinesInitCam_Blk700__msgBlitGlyph
-#undef D_800F51C0
+#undef gMsgLineTex
 #undef msgLinesInitCam_Blk700
 #define msgBlitGlyph msgBlitGlyph__merge_frozen
 
@@ -1895,7 +1895,7 @@ void dbgTextInit(s32 arg0, dbgTextInit_Struct **arg1) {
 #undef dbgTextInit_StructSub
 #undef dbgTextUpdate
 
-#define D_80037744 D_80037744__dbgTextUpdate
+#define gDebugPrintOn gDebugPrintOn__dbgTextUpdate
 
 typedef struct dbgTextUpdate_StructRecord {
     u8 flag;
@@ -1912,13 +1912,13 @@ typedef struct dbgTextUpdate_StructObject {
     s16 *coords;
 } dbgTextUpdate_StructObject;
 
-extern u8 D_80037744;
+extern u8 gDebugPrintOn;
 
 void dbgTextUpdate(s32 arg0, dbgTextUpdate_StructObject **arg1) {
     s32 i;
 
     for (i = 0; i < 40; i++) {
-        if (D_80037744 != 0) {
+        if (gDebugPrintOn != 0) {
             arg1[i]->flag = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].flag;
         } else {
             arg1[i]->flag = 0;
@@ -1927,7 +1927,7 @@ void dbgTextUpdate(s32 arg0, dbgTextUpdate_StructObject **arg1) {
         arg1[i]->coords[1] = ((dbgTextUpdate_StructRecord *)D_80090E50)[i].y;
     }
 }
-#undef D_80037744
+#undef gDebugPrintOn
 
 #undef va_arg
 #define D_8004481C D_8004481C__dbgPrintf

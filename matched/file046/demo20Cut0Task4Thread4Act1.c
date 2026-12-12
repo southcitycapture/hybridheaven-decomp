@@ -28,12 +28,12 @@ struct demo20Cut0Task4Thread4Act1_Node {
 s32 demo20Cut0Task4Thread4Act1(s32 arg0, s32 arg1) {
     struct demo20Cut0Task4Thread4Act1_Holder *holder;
 
-    holder = (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder;
+    holder = (*(struct demo20Cut0Task4Thread4Act1_Node **)&gDemoTask4Obj)->next->next->next->next->next->holder;
     if (holder != NULL) {
         holder->vals->f4 = (-33.20000076293945f);
-        (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->f8 = 10.0f;
-        (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->fC = (208.60000610351562f);
-        (*(struct demo20Cut0Task4Thread4Act1_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->h12 = 0xF77;
+        (*(struct demo20Cut0Task4Thread4Act1_Node **)&gDemoTask4Obj)->next->next->next->next->next->holder->vals->f8 = 10.0f;
+        (*(struct demo20Cut0Task4Thread4Act1_Node **)&gDemoTask4Obj)->next->next->next->next->next->holder->vals->fC = (208.60000610351562f);
+        (*(struct demo20Cut0Task4Thread4Act1_Node **)&gDemoTask4Obj)->next->next->next->next->next->holder->vals->h12 = 0xF77;
         demoMotionSet(4, 0x03200038, 0, 0x100, 6.0f);
         return 2;
     }

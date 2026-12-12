@@ -2,7 +2,7 @@
 
 extern f32 D_802089E0;
 
-#define FUNC_801ED01C_GOBJ ((*(GObj **)&D_801DAB14)->child->child->child)
+#define FUNC_801ED01C_GOBJ ((*(GObj **)&gDemoTask4Obj)->child->child->child)
 
 s32 demo02Cut1Task4Thread2Act1(s32 arg0, s32 arg1) {
     s32 temp_v0;

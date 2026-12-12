@@ -2,7 +2,7 @@
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 extern u8 gSdataModelDobjDesc[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
@@ -61,7 +61,7 @@ void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChi
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
-    (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
+    (*arg1)->unk30->unk30 = (s32)gRenderFogOpaDl | 0x40000000;
     (*arg1)->unk30->unk4C = gGameWork.unkF32;
     (*arg1)->unk30->unk4D = gGameWork.unkF33;
     (*arg1)->unk30->unk4E = gGameWork.unkF34;

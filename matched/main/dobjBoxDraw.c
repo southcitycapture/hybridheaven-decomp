@@ -23,10 +23,10 @@ struct dobjBoxInit_Dst {
 
 
 typedef struct dobjBoxDraw_StructCmd { u32 unk0, unk4; } dobjBoxDraw_StructCmd;
-extern dobjBoxDraw_StructCmd *D_8008D5BC;
+extern dobjBoxDraw_StructCmd *gDisplayListHead;
 extern s32 mainIsHiRes(struct dobjBoxInit_Dst *arg0);
 
-#define BEGIN { dobjBoxDraw_StructCmd *p = D_8008D5BC++;
+#define BEGIN { dobjBoxDraw_StructCmd *p = gDisplayListHead++;
 #define END }
 #define SYNC() BEGIN p->unk4 = 0; p->unk0 = 0xE7000000; END
 #define COLOR(a,b,c,d) BEGIN p->unk0 = 0xFA000000;  p->unk4 = ((arg0->unk2C->a & 0xFF) << 24) | ((arg0->unk2C->b & 0xFF) << 16) | ((arg0->unk2C->c & 0xFF) << 8) | (arg0->unk2C->d & 0xFF); END

@@ -43,7 +43,7 @@ typedef struct demo18Sprite882Init_StructP {
     f32 unkA8;
 } demo18Sprite882Init_StructP;
 
-extern u8 D_801D9B60[];
+extern u8 gDemoBillboard16Dl[];
 extern u8 D_801DA9F0[];
 extern f32 D_801DD2FC;
 extern u8 demo18Sprite882Main[];
@@ -54,7 +54,7 @@ void demo18Sprite882Init(demo18Sprite882Init_StructP *arg0, demo18Sprite882Init_
     dobjCreate((s32)arg0, D_801DA9F0);
     gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
-    (*arg1)->unk30->unk28 = D_801D9B60;
+    (*arg1)->unk30->unk28 = gDemoBillboard16Dl;
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     kindGetSegAddr(arg0, (*arg1)->unk30->unk40, 0x372, 0);

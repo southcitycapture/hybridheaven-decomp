@@ -2,7 +2,7 @@
 
 struct motionModelSetPartDisplayList_Struct1;
 extern s32 gobjCollectDobjs(void *);
-extern void *D_8008D5D4;
+extern void *gGobjCurrent;
 extern struct motionModelSetPartDisplayList_Struct1 *gProcDobjs[];
 
 typedef struct motionModelSetPartAlpha_Struct3 {
@@ -32,7 +32,7 @@ s32 motionModelSetPartAlpha(motionModelSetPartAlpha_Struct0 *arg0, u8 arg1, u8 a
     if ((motionModelIsValid((void *)arg0) != 0) && ((s32) arg1 < (s32) sp1C->unkC)) {
         gobjCollectDobjs(arg0);
         ((motionModelSetPartAlpha_Struct1 **)gProcDobjs)[arg1]->unk2C->unk4B = arg2;
-        gobjCollectDobjs(D_8008D5D4);
+        gobjCollectDobjs(gGobjCurrent);
         return 1;
     }
     return 0;

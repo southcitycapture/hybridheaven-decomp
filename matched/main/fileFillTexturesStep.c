@@ -8,7 +8,7 @@ typedef struct fileQueueLoadList_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
 } fileQueueLoadList_Struct;
-extern fileQueueLoadList_Struct D_800892B0;
+extern fileQueueLoadList_Struct gMainWork;
 u8 resDecodeSubFile(s32 arg0, u8 *arg1);
 extern u8 *fileLoadOrSubFile(s32, u8 *);
 
@@ -31,9 +31,9 @@ typedef struct fileFillTexturesStep_StructState {
 } fileFillTexturesStep_StructState;
 
 extern fileFillTexturesStep_StructEntry *gFileTextureLists[];
-extern u8 D_80037744[];
+extern u8 gDebugPrintOn[];
 
-#define ST ((fileFillTexturesStep_StructState *)&D_800892B0)
+#define ST ((fileFillTexturesStep_StructState *)&gMainWork)
 /* stripped debug print: the flag test stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
 
@@ -51,7 +51,7 @@ s32 fileFillTexturesStep(u16 arg0, s32 arg1) {
     if (active == 0) {
         ST->current = gFileTextureLists[arg0];
     }
-    if (D_80037744[0] != 0) {
+    if (gDebugPrintOn[0] != 0) {
         DPRINT((arg0, arg1));
     }
     while (arg0 >= gFileSegmentRanges[index]) {
@@ -68,11 +68,11 @@ s32 fileFillTexturesStep(u16 arg0, s32 arg1) {
     command = entry->command;
     base = entry->address + offset;
     while (command != 0) {
-        if (D_80037744[0] != 0) {
+        if (gDebugPrintOn[0] != 0) {
             DPRINT((command, entry->address + offset));
         }
         if (ST->limit < entry->address + offset - base + ST->used) {
-            if (D_80037744[0] != 0) {
+            if (gDebugPrintOn[0] != 0) {
                 DPRINT((ST->limit, ST->used));
             }
             ST->used = 0;

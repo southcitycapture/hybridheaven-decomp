@@ -3,7 +3,7 @@
 /* unprototyped, compatible with context.h prototype; needed in-file before the later definition */
 extern void fxType6Main();
 
-extern u8 D_8017B558[];
+extern u8 gRenderPrimTexXluNoCullDl[];
 
 typedef struct fxType6Init_StructO {
     u8 pad0[0x18];
@@ -52,7 +52,7 @@ void fxType6Init(fxType6Init_Arg0 *arg0, fxType6Init_StructP **arg1) {
         objSetDobjKindModel(arg0, 0, 3, 3);
         obj = (*arg1)->unk30;
         obj->unk24 |= 0x100;
-        (*arg1)->unk30->unk30 = (s32) D_8017B558 | 0x40000000;
+        (*arg1)->unk30->unk30 = (s32) gRenderPrimTexXluNoCullDl | 0x40000000;
         arg0->unk24->unk30->unk4B = 0x80;
         arg0->unk24->unk30->unk48 = 0xFF;
         arg0->unk24->unk30->unk49 = 0x50;

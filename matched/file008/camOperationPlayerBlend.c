@@ -17,8 +17,8 @@ typedef struct camOperationPlayerBlend_Struct2 {
 } camOperationPlayerBlend_Struct2;
 
 extern s32 motionBlendToAll(s32, s32, camOperationPlayerBlend_Struct2, s32);
-extern s16 D_80216BF8;
-extern camOperationPlayerBlend_Struct2 D_80216B90;
+extern s16 gPlayerRecoverTimer;
+extern camOperationPlayerBlend_Struct2 gPlayerIdleMotionReq;
 
 s32 camOperationPlayerBlend(arg0, arg1)
 camOperationPlayerBlend_Struct0 *arg0;
@@ -30,15 +30,15 @@ s32 arg1;
     sp24 = arg0->unk5C;
     flags = ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0;
     if (flags & 0x2000) {
-        D_80216BF8 -= 1;
-        if (D_80216BF8 <= 0) {
-            D_80216BF8 = 0;
+        gPlayerRecoverTimer -= 1;
+        if (gPlayerRecoverTimer <= 0) {
+            gPlayerRecoverTimer = 0;
             ((camOperationPlayerBlend_Struct1 *) &gGameWork)->unkEF0 = flags & 0xDFFF;
         }
     } else {
-        D_80216BF8 = 0;
+        gPlayerRecoverTimer = 0;
     }
-    if (motionBlendToAll(arg1, sp24, D_80216B90, 5) != 0) {
+    if (motionBlendToAll(arg1, sp24, gPlayerIdleMotionReq, 5) != 0) {
         return 0;
     }
     return 1;

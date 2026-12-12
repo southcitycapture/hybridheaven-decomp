@@ -137,7 +137,7 @@ void battleListKickTechs(battleListKickTechs_Arg0 *arg0) {
 }
 
 #define D_80388400 D_80388400__battleListThrowTechs
-#define D_8038CEC0 D_8038CEC0__battleListThrowTechs
+#define gBattleTechList gBattleTechList__battleListThrowTechs
 #define D_8038CEC4 D_8038CEC4__battleListThrowTechs
 
 
@@ -155,7 +155,7 @@ typedef struct {
 } battleListThrowTechs_A;
 
 extern battleListThrowTechs_S8 D_80388400;
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 extern battleListThrowTechs_E D_8038CEC4[];
 
 #define OUT ((battleListThrowTechs_E *)p)
@@ -184,7 +184,7 @@ void battleListThrowTechs(battleListThrowTechs_A *arg0) {
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         p = (u8 *)D_8038CEC4;
         for (i = 0, n = count; i < n; i++) {
             OUT->p = entries[i];
@@ -199,13 +199,13 @@ void battleListThrowTechs(battleListThrowTechs_A *arg0) {
 }
 #undef OUT
 #undef D_80388400
-#undef D_8038CEC0
+#undef gBattleTechList
 #undef D_8038CEC4
 
-#define D_8038CEC0 D_8038CEC0__battleListReversalTechs
+#define gBattleTechList gBattleTechList__battleListReversalTechs
 #define D_8038CEC4 D_8038CEC4__battleListReversalTechs
 #define battleListThrowTechs_E battleListThrowTechs_E__battleListReversalTechs
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 typedef struct { u8 flag; u8 pad[3]; u8 *p; } battleListThrowTechs_E;
 extern battleListThrowTechs_E D_8038CEC4[];
 
@@ -239,7 +239,7 @@ void battleListReversalTechs(arg0)
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         for (out = D_8038CEC4, i = 0, n = count;i < n; i++, out++) {
             out->p = (u8 *)entries[i];
             if (arg0->value >= entries[i]->unk6) {
@@ -250,7 +250,7 @@ void battleListReversalTechs(arg0)
         }
     }
 }
-#undef D_8038CEC0
+#undef gBattleTechList
 #undef D_8038CEC4
 #undef battleListThrowTechs_E
 
@@ -304,7 +304,7 @@ void battleListDownAttackTechs(arg0)
 
 #define D_801BC03C D_801BC03C__battleListHoldTechs
 #define D_801BC3D8 D_801BC3D8__battleListHoldTechs
-#define D_8038CEC0 D_8038CEC0__battleListHoldTechs
+#define gBattleTechList gBattleTechList__battleListHoldTechs
 #define D_8038CEC4 D_8038CEC4__battleListHoldTechs
 #define battleOpponentYawNearLine battleOpponentYawNearLine__battleListHoldTechs
 #define battleOpponentYawNearLine_Struct battleOpponentYawNearLine_Struct__battleListHoldTechs
@@ -337,7 +337,7 @@ typedef struct battleListDownAttackTechs_StructOutput {
     battleListDownAttackTechs_StructEntry *entry;
 } battleListDownAttackTechs_StructOutput;
 
-extern u8 D_8038CEC0;
+extern u8 gBattleTechList;
 extern battleListDownAttackTechs_StructOutput D_8038CEC4[];
 
 typedef struct battleListHoldTechs_StructArg {
@@ -404,7 +404,7 @@ void battleListHoldTechs(void *a0) {
         }
     }
     if (count != 0) {
-        D_8038CEC0 = count;
+        gBattleTechList = count;
         for (i = 0, n = count, out = D_8038CEC4; i < n; i++) {
             out->entry = entries.items[i];
             if (arg0->value >= entries.items[i]->value && *(f32 *)(gGameWork + 0xB94) < 20.0f && *(u16 *)(ra + 0x36) != 0xF4 && *(u16 *)(ra + 0x36) != 0xF5 && *(u16 *)(ra + 0x36) != 0xF6) {
@@ -418,7 +418,7 @@ void battleListHoldTechs(void *a0) {
 }
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_8038CEC0
+#undef gBattleTechList
 #undef D_8038CEC4
 #undef battleOpponentYawNearLine
 #undef battleOpponentYawNearLine_Struct

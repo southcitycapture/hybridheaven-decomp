@@ -20,7 +20,7 @@ void obj063Actor30Message4(obj063Actor30Message4_Struct *arg0, s32 arg1, s32 arg
 
 #undef obj063Actor30Message3
 
-extern struct obj058Actor57Place_StructTriple D_8025240C;
+extern struct obj058Actor57Place_StructTriple gObj063Actor30Motion;
 extern u8 D_80252618[];
 
 void obj063Actor30Message3(obj063Actor30MoveEnd_Struct *state, s32 actor)
@@ -29,7 +29,7 @@ void obj063Actor30Message3(obj063Actor30MoveEnd_Struct *state, s32 actor)
     if (state->unk90++ >= 30) {
         (*(obj058Timeline_Mid **)actor)->unk2C->unk12 += 0x3A;
         if (D_80010550(actor, temp)) {
-            humanoidSetNodesMotion(actor, D_8025240C, 0xFFFFFF);
+            humanoidSetNodesMotion(actor, gObj063Actor30Motion, 0xFFFFFF);
             msgStart(D_80252618);
             gobjSetMidProc(state, obj063Actor30Message4);
         }

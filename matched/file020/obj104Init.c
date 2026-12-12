@@ -29,7 +29,7 @@ struct obj104Init_Buf {
 };
 extern s32 evtFlagTest(s32);
 extern u8 objCommonDestruct[];
-extern u8 D_8017AF90[];
+extern u8 gRenderFogOpaDl[];
 extern u8 gGameWork[];
 
 void obj104Init(s32 arg0, struct obj104Init_Outer **arg1) {
@@ -42,7 +42,7 @@ void obj104Init(s32 arg0, struct obj104Init_Outer **arg1) {
         gobjCollectDobjs(arg0);
         objSetDobjKindModel((void *)arg0, 0, 0x292, 2);
         (*arg1)->unk30->u24 |= 0x400;
-        (*arg1)->unk30->u30 = (s32)D_8017AF90 | 0x40000000;
+        (*arg1)->unk30->u30 = (s32)gRenderFogOpaDl | 0x40000000;
         (*arg1)->unk30->u4 = 0.0f;
         (*arg1)->unk30->u8 = 0.0f;
         (*arg1)->unk30->uC = 0.0f;

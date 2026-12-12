@@ -43,11 +43,11 @@ typedef struct demoModelFadeStart_StructObj {
     demoModelFadeStart_StructModel *unk2C;
 } demoModelFadeStart_StructObj;
 
-extern u8 D_801D9160[];
-extern u8 D_801D91B8[];
+extern u8 gDemoFadeFogNode15Dl[];
+extern u8 gDemoFadeXluNode15Dl[];
 extern u8 D_801D9210[];
-extern u8 D_801D9268[];
-extern u8 D_801D92C0[];
+extern u8 gDemoFadeFogNodeDl[];
+extern u8 gDemoFadeXluNodeDl[];
 extern u8 D_801D9310[];
 
 void demoModelFadeStart(demoModelFadeUpdate_StructArg *arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6,
@@ -84,20 +84,20 @@ void demoModelFadeStart(demoModelFadeUpdate_StructArg *arg0, s32 arg1, f32 arg2,
                 if (arg7 != 0) {
                     (*slot)->unk2C->unk30 = (s32)D_801D9210 | 0x40000000;
                 } else {
-                    (*slot)->unk2C->unk30 = (s32)D_801D91B8 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNode15Dl | 0x40000000;
                 }
             } else {
-                (*slot)->unk2C->unk30 = (s32)D_801D9160 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNode15Dl | 0x40000000;
             }
         } else {
             if (arg6 != 0) {
                 if (arg7 != 0) {
                     (*slot)->unk2C->unk30 = (s32)D_801D9310 | 0x40000000;
                 } else {
-                    (*slot)->unk2C->unk30 = (s32)D_801D92C0 | 0x40000000;
+                    (*slot)->unk2C->unk30 = (s32)gDemoFadeXluNodeDl | 0x40000000;
                 }
             } else {
-                (*slot)->unk2C->unk30 = (s32)D_801D9268 | 0x40000000;
+                (*slot)->unk2C->unk30 = (s32)gDemoFadeFogNodeDl | 0x40000000;
             }
         }
         (*slot)->unk2C->unk4B = temp_s4;

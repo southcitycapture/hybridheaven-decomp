@@ -2,7 +2,7 @@
 extern u8 D_801BBAF0[];
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define DPRINT(args) ((void)(args))
-extern s32 D_801636F4;
+extern s32 gCamDebugModes;
 extern f32 D_80163980;
 extern f32 D_80163984;
 extern f32 D_80163988;
@@ -146,22 +146,22 @@ s32 arg1;
         G.unkE8->unk2C->unk3C = (D_801BBAF4 + D_801BBB00) * 0.5;
         G.unkE8->unk2C->unk40 = (D_801BBAF8 + D_801BBB04) * 0.5 + 8.0;
         G.unkE8->unk2C->unk44 = (D_801BBAFC + D_801BBB08) * 0.5;
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             DPRINT((sp44, sp54));
         }
         D_80163980 = G.unkE8->unk2C->unk3C;
         D_80163984 = G.unkE8->unk2C->unk40;
         D_80163988 = G.unkE8->unk2C->unk44;
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             camBattleStepSwitchStub();
         }
-        if (D_801636F4 != 0) {
+        if (gCamDebugModes != 0) {
             camBattleActionSwitchStub();
         }
         if (G.unk1031 == 0 || G.unk1031 == 1 || G.unk1031 == 2 || G.unk1031 == 3) {
             sp56 = (s16)(sp54 - 0x200) & 0x1FFF;
             v1 = (s16)(sp56 - ANGLE);
-            if (D_801636F4 != 0) {
+            if (gCamDebugModes != 0) {
                 DPRINT((sp56, ANGLE, v1));
             }
             v0 = WRAP(v1);
@@ -173,7 +173,7 @@ s32 arg1;
                 } else {
                     sp56 = ANGLE - 0x30;
                 }
-                if (D_801636F4 != 0) {
+                if (gCamDebugModes != 0) {
                     DPRINT((sp56));
                 }
             } else {

@@ -1,13 +1,13 @@
 #include "common.h"
-extern u8 D_80258FE0[];
-extern f32 D_8025C71C;
-extern f32 D_8025C720;
-extern f32 D_8025C724;
+extern u8 gObj114ChildGfx[];
+extern f32 gObj114Node6X;
+extern f32 gObj114Node6Y;
+extern f32 gObj114Node6Z;
 typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
 } obj114ChildAHit_StructTbl;
-extern struct obj114ChildAHit_StructTbl D_8025C728[];
+extern struct obj114ChildAHit_StructTbl gObj114ChildSlots[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 objSetDobjKindModel(void *, s32, s32, s32);
@@ -98,9 +98,9 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
 
     obj114ChildFlySound();
     if (arg0->unk9A == 0) {
-        D_8025C71C = arg1[0]->unk30->unk4;
-        D_8025C720 = arg1[0]->unk30->unk8;
-        D_8025C724 = arg1[0]->unk30->unkC;
+        gObj114Node6X = arg1[0]->unk30->unk4;
+        gObj114Node6Y = arg1[0]->unk30->unk8;
+        gObj114Node6Z = arg1[0]->unk30->unkC;
     }
     for (s = 6; s < 0xB; s++) {
         arg1[s]->unk30->unk4C -= 0x1E;
@@ -112,7 +112,7 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
             s = arg0->unk92;
             objSetDobjKindModel(arg0, s, 3, 4);
             arg1[s]->unk30->unk24 = 0x60300;
-            arg1[s]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
+            arg1[s]->unk30->unk30 = (s32)gObj114ChildGfx | 0x40000000;
             dobjSetPriority(arg1[s],0x80000600);
             objTexAnimStart(arg0, 0x3D0, 7, 0.45f, 2, s);
             arg1[s]->unk30->unk18 = 0.5f;
@@ -134,7 +134,7 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildA
             }
         }
     } else {
-        D_8025C728[arg0->unk90].unk0 = 2;
+        gObj114ChildSlots[arg0->unk90].unk0 = 2;
         gobjSetMidProc(arg0, obj114ChildBHit);
     }
 }
