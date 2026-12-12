@@ -116,7 +116,7 @@ extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 D_801E4E14;
 
 
-void func_801E20CC(void)
+void demo16LightSweep(void)
 {
   demoLightSetDir(0, *(((s8 *) (&D_801E4E14)) + 3), 0, 0);
   ;
@@ -145,14 +145,14 @@ s32 demo16Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
 }
 #undef demoLightSetDir
 
-#define func_801E20CC func_801E20CC__demo16Cut0Task1Thread0Act2
-extern void func_801E20CC(void);
+#define demo16LightSweep demo16LightSweep__demo16Cut0Task1Thread0Act2
+extern void demo16LightSweep(void);
 
 s32 demo16Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E20CC();
+    demo16LightSweep();
     return 0x2;
 }
-#undef func_801E20CC
+#undef demo16LightSweep
 
 
 extern void D_8038BA70(void);

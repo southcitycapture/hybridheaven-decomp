@@ -1,17 +1,17 @@
 #include "common.h"
 
-#define func_80240918 func_80240918__func_802408F0
+#define a04NullObjIdle a04NullObjIdle__func_802408F0
 
 extern void gobjSetMidProc(void *, void *);
-extern void func_80240918(s32 arg0, s32 arg1);
+extern void a04NullObjIdle(s32 arg0, s32 arg1);
 
 void func_802408F0(s32 arg0, s32 arg1) {
-    gobjSetMidProc(arg0, func_80240918);
+    gobjSetMidProc(arg0, a04NullObjIdle);
 }
-#undef func_80240918
+#undef a04NullObjIdle
 
 
-void func_80240918(s32 arg0, s32 arg1) {
+void a04NullObjIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -97,11 +97,11 @@ void obj106Init(void *arg0, struct obj106Init_Obj **arg1) {
 const u8 D_8024EBE0[0x8] =
     "\310\257\274\315\n\000\000";
 
-#define func_80241F1C func_80241F1C__obj106Main
-#define func_80241FD0 func_80241FD0__obj106Main
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj106Main
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj106Main
 extern s32 randInt(s32);
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 typedef struct obj106Main_Self {
@@ -181,8 +181,8 @@ extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8,
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);
 
-#undef func_80241F1C
-#undef func_80241FD0
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
 #define D_801BBBF0 D_801BBBF0__obj106Main_383fa395
 #define D_802497A8 D_802497A8__obj106Main_383fa395
 #define D_80249958 D_80249958__obj106Main_383fa395
@@ -190,8 +190,8 @@ extern s32 func_80150584(void);
 #define obj106Main_Global obj106Main_Global__obj106Main_383fa395
 #define obj106Main_Pos obj106Main_Pos__obj106Main_383fa395
 #define obj106Main_Step obj106Main_Step__obj106Main_383fa395
-#define func_80241F1C func_80241F1C__obj106Main_383fa395
-#define func_80241FD0 func_80241FD0__obj106Main_383fa395
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj106Main_383fa395
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj106Main_383fa395
 typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
@@ -234,8 +234,8 @@ typedef struct obj106Main_Step {
     u16 unk2;
 } obj106Main_Step;
 extern obj106Main_Step D_80249958[20];
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 typedef struct obj106Main_StructSelf {
@@ -304,14 +304,14 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     if (arg0->unk90-- == 0) {
         arg0->unk90 = randInt(0x19) + 5;
         sp80 = randInt(2) % 2;
-        func_80241F1C(randInt(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
+        a04S05DemoEmitterACreate(randInt(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
         if (D_80249958[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        func_80241FD0(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
+        a04S05DemoEmitterBCreate(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
         arg0->unk92 = D_80249958[idx].unk2;
     }
 }
@@ -322,12 +322,12 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
 #undef obj106Main_Global
 #undef obj106Main_Pos
 #undef obj106Main_Step
-#undef func_80241F1C
-#undef func_80241FD0
-#define func_80241F1C func_80241F1C__obj106Main
-#define func_80241FD0 func_80241FD0__obj106Main
-#undef func_80241F1C
-#undef func_80241FD0
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj106Main
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj106Main
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
 
 #define obj107Main obj107Main__obj107Init
 
@@ -364,8 +364,8 @@ void obj107Init(struct obj106Init_Self *arg0, struct obj106Init_Obj **arg1) {
 #define obj106Main_Global obj106Main_Global__obj107Main
 #define obj106Main_Pos obj106Main_Pos__obj107Main
 #define obj106Main_Step obj106Main_Step__obj107Main
-#define func_80241F1C func_80241F1C__obj107Main
-#define func_80241FD0 func_80241FD0__obj107Main
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj107Main
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj107Main
 typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
@@ -407,8 +407,8 @@ typedef struct obj106Main_Step {
     u16 unk2;
 } obj106Main_Step;
 
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 typedef struct obj107Main_Self {
@@ -486,8 +486,8 @@ extern u8 D_8024EB98[];
 #undef obj106Main_Global
 #undef obj106Main_Pos
 #undef obj106Main_Step
-#undef func_80241F1C
-#undef func_80241FD0
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
 #define D_801BBBF0 D_801BBBF0__obj107Main_b8117166
 #define D_80249880 D_80249880__obj107Main_b8117166
 #define D_80249958 D_80249958__obj107Main_b8117166
@@ -499,8 +499,8 @@ extern u8 D_8024EB98[];
 #define obj106Main_StructObj obj106Main_StructObj__obj107Main_b8117166
 #define obj106Main_StructSelf obj106Main_StructSelf__obj107Main_b8117166
 #define obj106Main_StructSub obj106Main_StructSub__obj107Main_b8117166
-#define func_80241F1C func_80241F1C__obj107Main_b8117166
-#define func_80241FD0 func_80241FD0__obj107Main_b8117166
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj107Main_b8117166
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj107Main_b8117166
 typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
@@ -561,8 +561,8 @@ typedef struct obj106Main_StructSelf {
     u8 pad2[0x8];
     u8 unk9D;
 } obj106Main_StructSelf;
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 extern Vec3f D_80249880[];
@@ -610,14 +610,14 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     if (arg0->unk90-- == 0) {
         arg0->unk90 = randInt(0x19) + 5;
         sp80 = randInt(2) % 2;
-        func_80241F1C(randInt(0xFA) - 0x55, -30.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
+        a04S05DemoEmitterACreate(randInt(0xFA) - 0x55, -30.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
         if (D_80249958[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        func_80241FD0(D_80249880[D_8024996C[idx].unk0].x, D_80249880[D_8024996C[idx].unk0].y, D_80249880[D_8024996C[idx].unk0].z, D_80249880[D_8024996C[idx].unk0].z != D_80249880[0].z);
+        a04S05DemoEmitterBCreate(D_80249880[D_8024996C[idx].unk0].x, D_80249880[D_8024996C[idx].unk0].y, D_80249880[D_8024996C[idx].unk0].z, D_80249880[D_8024996C[idx].unk0].z != D_80249880[0].z);
         arg0->unk92 = D_8024996C[idx].unk2;
     }
 }
@@ -632,40 +632,40 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
 #undef obj106Main_StructObj
 #undef obj106Main_StructSelf
 #undef obj106Main_StructSub
-#undef func_80241F1C
-#undef func_80241FD0
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
 #define obj106Main_Actor obj106Main_Actor__obj107Main
 #define obj106Main_Global obj106Main_Global__obj107Main
 #define obj106Main_Pos obj106Main_Pos__obj107Main
 #define obj106Main_Step obj106Main_Step__obj107Main
-#define func_80241F1C func_80241F1C__obj107Main
-#define func_80241FD0 func_80241FD0__obj107Main
+#define a04S05DemoEmitterACreate a04S05DemoEmitterACreate__obj107Main
+#define a04S05DemoEmitterBCreate a04S05DemoEmitterBCreate__obj107Main
 #undef obj106Main_Actor
 #undef obj106Main_Global
 #undef obj106Main_Pos
 #undef obj106Main_Step
-#undef func_80241F1C
-#undef func_80241FD0
+#undef a04S05DemoEmitterACreate
+#undef a04S05DemoEmitterBCreate
 
-#define func_8024174C func_8024174C__func_80241714
+#define a04S05DemoEmitterARun a04S05DemoEmitterARun__a04S05DemoEmitterAInit
 
-extern void func_8024174C();
+extern void a04S05DemoEmitterARun();
 
-typedef struct func_80241714_Arg0 {
+typedef struct a04S05DemoEmitterAInit_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_80241714_Arg0;
-void func_80241714(func_80241714_Arg0 *arg0, s16 arg1)
+} a04S05DemoEmitterAInit_Arg0;
+void a04S05DemoEmitterAInit(a04S05DemoEmitterAInit_Arg0 *arg0, s16 arg1)
 {
   func_8001F74C(arg0);
   arg0->unk3C = 0;
   
-  gobjSetMidProc(arg0, (void *) func_8024174C);
+  gobjSetMidProc(arg0, (void *) a04S05DemoEmitterARun);
 }
-#undef func_8024174C
+#undef a04S05DemoEmitterARun
 
 
-struct func_8024174C_Struct {
+struct a04S05DemoEmitterARun_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x2];
@@ -680,8 +680,8 @@ struct func_8024174C_Struct {
 extern void gobjDestroy(void *);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 
-#define func_8024174C_Struct func_8024174C_Struct__func_8024174C
-struct func_8024174C_Struct {
+#define a04S05DemoEmitterARun_Struct a04S05DemoEmitterARun_Struct__a04S05DemoEmitterARun
+struct a04S05DemoEmitterARun_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x2];
@@ -693,7 +693,7 @@ struct func_8024174C_Struct {
     f32 unk94;
     f32 unk98;
 };
-void func_8024174C(struct func_8024174C_Struct *arg0, s32 arg1) {
+void a04S05DemoEmitterARun(struct a04S05DemoEmitterARun_Struct *arg0, s32 arg1) {
     s32 sp74;
     s32 remainder;
     s32 sp6C;
@@ -717,28 +717,28 @@ void func_8024174C(struct func_8024174C_Struct *arg0, s32 arg1) {
         gobjDestroy(arg0);
     }
 }
-#undef func_8024174C_Struct
+#undef a04S05DemoEmitterARun_Struct
 
-#define func_80241A00 func_80241A00__func_802419C8
+#define a04S05DemoEmitterBRun a04S05DemoEmitterBRun__a04S05DemoEmitterBInit
 
-extern void func_80241A00();
+extern void a04S05DemoEmitterBRun();
 
-typedef struct func_802419C8_Arg0 {
+typedef struct a04S05DemoEmitterBInit_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_802419C8_Arg0;
-void func_802419C8(func_802419C8_Arg0 *arg0, s16 arg1)
+} a04S05DemoEmitterBInit_Arg0;
+void a04S05DemoEmitterBInit(a04S05DemoEmitterBInit_Arg0 *arg0, s16 arg1)
 {
   func_8001F74C(arg0);
   arg0->unk3C = 0;
   
-  gobjSetMidProc(arg0, (void *) func_80241A00);
+  gobjSetMidProc(arg0, (void *) a04S05DemoEmitterBRun);
 }
-#undef func_80241A00
+#undef a04S05DemoEmitterBRun
 
-#define obj106Main_Actor obj106Main_Actor__func_80241A00
-#define obj106Main_Global obj106Main_Global__func_80241A00
-#define obj106Main_Pos obj106Main_Pos__func_80241A00
+#define obj106Main_Actor obj106Main_Actor__a04S05DemoEmitterBRun
+#define obj106Main_Global obj106Main_Global__a04S05DemoEmitterBRun
+#define obj106Main_Pos obj106Main_Pos__a04S05DemoEmitterBRun
 typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
@@ -776,7 +776,7 @@ typedef struct obj106Main_Global {
 } obj106Main_Global;
 
 
-typedef struct func_80241A00_Struct {
+typedef struct a04S05DemoEmitterBRun_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x52];
@@ -784,17 +784,17 @@ typedef struct func_80241A00_Struct {
     f32 unk94;
     f32 unk98;
     u8 unk9C;
-} func_80241A00_Struct;
+} a04S05DemoEmitterBRun_Struct;
 
-typedef struct func_80241A00_G {
+typedef struct a04S05DemoEmitterBRun_G {
     u8 pad0[0x1D];
     u8 unk1D;
-} func_80241A00_G;
+} a04S05DemoEmitterBRun_G;
 extern void sndPlay(s32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern u16 D_80249988[];
 
-void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
+void a04S05DemoEmitterBRun(a04S05DemoEmitterBRun_Struct *arg0, s32 arg1) {
     s32 i;
     s32 t;
     s32 b;
@@ -824,7 +824,7 @@ void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
     }
     if (t >= 0x24 && t < 0x3D) {
         if (arg0->unk90 - 9.0 <= D_801BBBF0.unkE0->unk2C->unk4 && D_801BBBF0.unkE0->unk2C->unk4 <= arg0->unk90 + 9.0) {
-            b = D_80249988[((func_80241A00_G *)&D_801BBBF0)->unk1D];
+            b = D_80249988[((a04S05DemoEmitterBRun_G *)&D_801BBBF0)->unk1D];
             playerDamageRequestAngle(arg0->unk9C == 0 ? 0 : 0x1000, 0.3f, 0.8f, b);
         }
     }
@@ -836,19 +836,19 @@ void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
 #undef obj106Main_Global
 #undef obj106Main_Pos
 
-typedef struct func_80241FD0_Struct {
+typedef struct a04S05DemoEmitterBCreate_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80241FD0_Struct;
-void *func_8012C4D0(s32, func_80241FD0_Struct, s32); /* extern */
+} a04S05DemoEmitterBCreate_Struct;
+void *func_8012C4D0(s32, a04S05DemoEmitterBCreate_Struct, s32); /* extern */
 extern s32 D_801BBC2C;
 
-extern func_80241FD0_Struct D_802496DC;
+extern a04S05DemoEmitterBCreate_Struct D_802496DC;
 
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     void *temp_v0;
 
     temp_v0 = func_8012C4D0(D_801BBC2C, D_802496DC, 3);
@@ -866,9 +866,9 @@ void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
 
 
 
-extern func_80241FD0_Struct D_802496F0;
+extern a04S05DemoEmitterBCreate_Struct D_802496F0;
 
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
     void *temp_v0;
 
     temp_v0 = func_8012C4D0(D_801BBC2C, D_802496F0, 3);

@@ -681,6 +681,77 @@ Tooling notes: a scoped row does not reach `tools/hh/overlay_graph.json`'s `"tab
 address name (`symfix.py`'s func_801CCAB0); both were updated by hand. After `make setup`, `data_to_c.py SEG`
 re-sorts a data file's externs under the new names.
 
+## 6l. Branch `names-b2`: the leftovers of file019-023, file025, file027-098
+
+156 functions named (44 + 112 applied rows; 6 more rows recorded as deferred), proposed per slice from the call summaries and reviewed before applying.
+
+- **The battle CPU overlays (file058-098)** each export one more routine: the one `battleCallCpuOverlay` (file011) calls
+  for the fighter kind when the defence window opens. It sets the defence choice +0xA5 that cpuPadInit /
+  battleCmdDefenseChosen turn into the command: `cpu<X>ChooseDefense`, with the overlay's existing prefix. 16 of the 41
+  only call battleCpuPickEvadeDir (or ...ByArms); the others weigh +0x6, a +0x333 counter, battleRand or the angle.
+  file011 keeps its address-name externs (`func_8038D9D8` is file069's and file071's), as for the other per-overlay
+  entries. Also `cpuMasterChooseAttack`, `cpuMiGoaAttackWait`, `cpuMiGoaThinkCommit`.
+- **Scene overlays**: act-table entries by position (`demo<NN>Cut..Act<N>Goto<M>` / `Wait` / `Hold`); per-scene effect
+  helpers named once with `code:` evidence and copied as structural rows with the scene number: `demo<NN>LightSweep`,
+  `demo<NN>MeshPart<k>PulseReset/Step`, `demo<NN>MeshPartsScrollDown/Up`, `demo<NN>Dobj<k><Effect>` (k indexes
+  D_8038D8D0, the scene object's dobjs from gobjCollectDobjs), `demo<NN>AmbientRedPulse`, `demo<NN>Task4ModelJitter*`.
+- **Area overlays file021/022**: kugutu script callbacks (op 0x12340038 "call function") as `obj<N>Script<What>` /
+  `obj<N>Model9Start`; helpers shared by several objects of one area take the area prefix (`a09...`, `a10...`).
+
+**Left as address names.** Empty stubs (body `{}`), nothing to name: file022 func_80240904; file025 func_801CC528,
+func_801D4388, func_801D4454-func_801D449C (11, every 8 bytes); file044 func_801E4488; file045 func_801E2E4C,
+func_801E45D4, func_801E4ED8, func_801E4F88; file048 func_801E5BF8 (called, does nothing); file056 func_80378330,
+func_8037D5BC, func_80380E80; file057 func_80358B48, func_803796C8. Named but deferred, not applied: file019/020/021/
+022/054 func_802408F0 and file022 func_802428B8, file025 func_801BF1A0 (obj036Init), file028 func_80200AA0 /
+func_80201130 (referenced by name from file008/file010/file011 outside the slot); file056/file057 func_8037797C and
+func_8037D320 (each segment has its own function under that address name; rename.py refuses overlapping unscoped
+rows); file057 func_8035A3D8 / func_8035A938 (hand-written size entries in symbol_addrs.txt).
+## 6m. Branch `names-a2`: the rest of main, file008-011 (2026-12-12)
+
+22 rows for every remaining function of these segments without a row: 17 applied (1 semantic: `obj022Kind2PlayMotion`;
+16 structural: flag tests and stores whose bits nothing explains yet, e.g. `battleCmdSelfFlag19Set`, `gameFlag1ASet`,
+`paramGetP1Word9C`) and 5 deferred (`msgChoiceMatches`, `cosf`, `debugSelectHook`, `battleCmdOpenHook`,
+`battleOpponentEnemyByte56`: called from file012/013/024/026/027/048/057/099/100; `cosf` also needs
+`libultra_syms.ld`'s definition dropped). Every other `func_` left in main and file008-011 has a deferred row.
+
+**Left as `func_`** (22 truly empty functions, no caller, no table entry, no reference in asm or data):
+file008 func_80113140, func_80119134, func_8011B510, func_8011B518, func_801373D0, func_8014975C; file010
+func_801F3B30, func_801F3F60, func_801F5698, func_801F56A0, func_801F8660, func_801F8A3C, func_801FC0DC,
+func_801FC47C, func_801FE09C, func_801FE9FC; file011 func_8022695C, func_80226964, func_80234664,
+func_80234ECC, func_802378D4, func_8023B140. Nothing says what they were (compiled-out debug code).
+## 6n. Weekend round 1 (branch `names-c2`): the leftovers of file014-018, file024, file100
+
+144 new applied rows (file014 5, file015 10, file016 29, file017 19, file018 27, file024 25, file100 28), 13 new
+deferred rows, 22 earlier script-made names corrected.
+
+- **file016**: the functions nobody in the overlay names are file010's `obj054` kinds 8..14
+  (`obj054Kind08Start` .. `obj054Kind14Step`: the addresses in the start and step tables D_80217150 / D_802171F0),
+  the player-script procs file009's `playerScriptDispatch` installs for the elevator scene
+  (`obj096PlayerScript*`), and `obj099GetFloorMove`, which file010's `playerRideFloorObject` calls. Their rows
+  carry the user segment (`file016+file010`, `file016+file009`).
+- **file018**: obj114's three child objects are shots: `Init` (takes one of four sound slots), `Appear`,
+  `MoveToPoint`, `Hit`, `Explode`, with `obj114ChildLaunchSound` / `HitSound` / `FlySound` / `ExplodeSound`
+  picking the id by slot and by D_8025C7E8.
+- **file100**: the rest of the talk task are three small sequencers that write the message-script variable
+  `gMsgChoice` (`demoTalkChoiceRange*`, `demoTalkChoiceHold*`, `demoTalkChoicePages*`); the functions that only
+  return 1 are named for their caller (`demo*InitHook`, `demo*RunHook`) or their place (`demo*StubTrue`).
+- **file024**: the VS-select effects (`vsLight*`, `vsModelRing*`, `vsModelBeam*`), `creditsScroll`, the title
+  tile grid (`titleTiles*`).
+- **Script-made names checked by script** (rows from round 7 whose function is a descriptor's mid proc but not
+  named Init/Main, or is called rather than installed but named like a state): 22 renamed, among them
+  `obj114ChildAEnd` -> `obj114ChildAInit`, `obj114CamLine14D` -> `obj114FightUpdate`, `obj096CamLine3E9` ->
+  `obj096CamScriptStep`, `obj077Delay` -> `obj077PartsAnimate`, the `*Actor30Load` -> `*Actor30Init` set.
+  `rename.py` cannot change an applied name: the row, every use (including `name__suffix` aliases) and the
+  snippet file are changed together by hand, then `--apply` is a no-op and `--check` passes.
+- **Still `func_`, with a deferred row** (name waiting in the table): the slot-start `func_802408F0` of
+  file014-018, file024's `func_801BF1A0`, the functions whose address file008's placement table or file011 also
+  names by coincidence (file015 `func_80248108`, `func_80248E18`, `func_80249854`, `func_8024B758`,
+  `func_8024EACC`; file017 `func_80250F04`; file018 `func_802475F0`; file100 `func_8038D7D4`, `func_8038D7E4`),
+  and the rows that wait on soft-hit snippets.
+- **Still `func_`, no row: empty stubs** (body `{}`, no caller): file015 `func_80246F3C`, `func_8024DD1C`;
+  file016 `func_80242278`, `func_80246A20`, `func_80246F20`; file018 `func_80241D7C`, `func_802444D4`,
+  `func_802454BC`, `func_80247C4C`, `func_80247FA0`, `func_80248930`, `func_80248D08`; file024 `func_801C5DA4`.
+
 ## 7. Estimate for the whole game
 
 Counts: 15,938 functions (7,522 unique shapes, 2.4 MB of code), about 12,900 distinct `func_` names and 17,500 distinct

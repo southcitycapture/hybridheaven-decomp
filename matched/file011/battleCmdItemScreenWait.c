@@ -23,7 +23,7 @@ typedef struct battleCmdItemScreenWait_Struct2 {
 extern void gobjSetMidProc();
 extern s32 battleCmdItemReloadFiles(s32 arg0);
 extern void battleSetOutsideItemScreen(s32);
-extern s32 func_80236C9C(void);
+extern s32 gameFlag1ASet(void);
 extern void battleSetItemCommand();
 extern u8 D_8038CD70[];
 extern void battleCmdItemMenu();
@@ -45,7 +45,7 @@ void battleCmdItemScreenWait(battleCmdItemScreenWait_Struct *arg0, s32 arg1) {
     if (arg0->unk8 == 0 && battleCmdItemReloadFiles(arg0) != 0) {
         battleSetOutsideItemScreen(1);
         arg0->unkA2 = 0;
-        if (func_80236C9C() != 0) {
+        if (gameFlag1ASet() != 0) {
             gobjSetMidProc(arg0, battleCmdCButtonMenu);
             return;
         }

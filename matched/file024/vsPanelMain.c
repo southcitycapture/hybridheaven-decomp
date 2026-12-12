@@ -49,7 +49,7 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
             } else if ((buttons & 0x200) && (D_801CFDA6[index] == 4)) {
                 D_801CFDA6[index]--;
             } else if (confirm && (D_801CFDA6[index] == 3) && (vsSelectTakenByOther(index) == 0)) {
-                func_801C5D64(arg0, 1);
+                vsPanelSetImage(arg0, 1);
                 D_801CFDB8[arg0->unk90] = 1;
                 D_801CD0D0 = arg0->unk90;
             } else {
@@ -75,9 +75,9 @@ void vsPanelMain(vsPanelMain_Struct *arg0, s32 arg1) {
     } else {
         func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
     }
-    func_801C5F04(arg0);
+    vsPanelColorEntries(arg0);
     if (changed) {
-        func_801C5DAC((u8 *)arg0);
+        vsPanelColorModeRows((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
             func_80020744(0x104);
             gobjSetMidProc(arg0, vsPanelConfirmed);

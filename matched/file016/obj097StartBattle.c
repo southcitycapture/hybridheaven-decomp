@@ -27,12 +27,12 @@ extern s32 func_80126968(void);
 extern void func_80020744(s32 arg0);
 extern s32 func_801268CC(u16);
 extern void func_801C4A5C(void *, s32);
-extern void func_80248D60(u8 *arg0, s32 arg1);
+extern void obj097PlayerScriptStart(u8 *arg0, s32 arg1);
 
 void obj097StartBattle(s32 arg0, s32 arg1) {
     ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk1034 = 0;
     if (func_801270C0(arg0) != 0) {
-        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkF8 = (s32) func_80248D60;
+        ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unkF8 = (s32) obj097PlayerScriptStart;
         ((struct obj097StartBattle_Obj *) &D_801BBBF0)->unk3A4 = 0;
         func_80126968();
         func_80020744(0xA);

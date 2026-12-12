@@ -1983,15 +1983,15 @@ void obj022Kind1Setup(struct obj022Kind1Setup_StructArg *arg0, s32 arg1) {
 #undef obj022Kind1Sub2Wait_Struct
 
 
-typedef struct func_801F5210_Struct {
+typedef struct obj022SetFlags60B00_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x24];
     s32 unk54;
-} func_801F5210_Struct;
+} obj022SetFlags60B00_Struct;
 
-void func_801F5210(void *arg0) {
-    func_801F5210_Struct *obj = arg0;
+void obj022SetFlags60B00(void *arg0) {
+    obj022SetFlags60B00_Struct *obj = arg0;
 
     obj->unk2C |= 0x60;
     obj->unk2C |= 0xB00;
@@ -2060,7 +2060,7 @@ void obj022ApplyGravity(obj022ApplyGravity_Struct *arg0) {
 
 extern s32 D_8008DA88;
 
-void func_801F536C(void) {
+void obj022Kind2PlayMotion(void) {
     D_80216ED0.unk6 = 0;
     func_8013A1B4((s32) &D_8008DA88, D_80216ED0, 0x1FFFFF);
 }
@@ -4716,10 +4716,10 @@ void obj022LightEnd(obj022LightEnd_Struct *arg0, obj022LightEnd_Struct *arg1) {
 #undef D_8021AFE4
 
 #define func_801C3B3C func_801C3B3C__obj022Kind0WaitBelow
-#define func_801F5210 func_801F5210__obj022Kind0WaitBelow
+#define obj022SetFlags60B00 obj022SetFlags60B00__obj022Kind0WaitBelow
 
 extern s32 func_801C3B3C(void);
-extern void func_801F5210(void *);
+extern void obj022SetFlags60B00(void *);
 extern void obj022Kind0BelowCam();
 
 struct obj022Kind0WaitBelow_Struct {
@@ -4731,13 +4731,13 @@ void obj022Kind0WaitBelow(void *arg0, s32 arg1) {
     if (func_801C3B3C() == 0) {
         if (obj022CheckOutsideBelow(arg0, (f32) (u32) ((struct obj022Kind0WaitBelow_Struct *) arg0)->unkAE) != 0) {
             obj022EncounterStart(arg0);
-            func_801F5210(arg0);
+            obj022SetFlags60B00(arg0);
             gobjSetMidProc(arg0, (s32) obj022Kind0BelowCam);
         }
     }
 }
 #undef func_801C3B3C
-#undef func_801F5210
+#undef obj022SetFlags60B00
 
 #define D_801BBCD0 D_801BBCD0__obj022Kind0BelowCam
 #define D_802189D0 D_802189D0__obj022Kind0BelowCam
@@ -5972,7 +5972,7 @@ void obj022Kind1PlayMotion(u8 *arg0, s32 arg1) {
 
     sp4C = *(u8 **)(arg0 + 0x5C);
     func_8013A334(sp40, arg1, sp4C, 6);
-    func_801F5210(arg0);
+    obj022SetFlags60B00(arg0);
     obj022CamEaseTo(arg0, 0.01f, 0.1f, *(s32 *)&D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 23.0f, D_801BBCD0->unk2C->unkC, (0.07f), sp40[0], sp40[1], sp40[2], (0.2f), 35.0f);
     if (*(u16 *)(arg0 + 0x70) == 0x22) {
         func_80020744(0x13C);
@@ -6385,7 +6385,7 @@ void obj022Kind1Sub2LeapStart(struct obj022Kind1Sub2LeapStart_Obj *arg0, s32 arg
     t = arg0->unk5C;
     D_8013A334(v, arg1, t, 6);
     if (D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x8E0, arg0, 0, 2, 3.0f, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->x, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->y + 22.0f, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->z, 3.0f, v[0], v[1], v[2], 3.0f, 50.0f, -1, -1) == 0) {
-        func_801F5210(arg0);
+        obj022SetFlags60B00(arg0);
         arg0->unk3E = 2;
         arg0->unk44 = 2.0f;
         arg0->unk48 = func_8001EB64(arg0->unk24->unk2C->unk12) * -1.0f;
@@ -6862,7 +6862,7 @@ void obj022Kind2WaitBelow(struct obj022Kind2WaitBelow_Struct *arg0, s32 arg1) {
             obj022EncounterStart((void *)arg0);
             func_8013A334(sp20, arg1, sp2C, 1);
             if (obj022IsHigh((void *)arg0) != 0) {
-                func_801F536C();
+                obj022Kind2PlayMotion();
             }
             gobjSetMidProc(arg0, (s32)obj022Kind2DropCam);
             return;
@@ -6879,7 +6879,7 @@ void obj022Kind2WaitBelow(struct obj022Kind2WaitBelow_Struct *arg0, s32 arg1) {
 #define obj022CheckContact_Node obj022CheckContact_Node__obj022Kind2DropCam
 #define obj022CheckOutsideBelow_Inner obj022CheckOutsideBelow_Inner__obj022Kind2DropCam
 #define obj022CheckOutsideBelow_Mid obj022CheckOutsideBelow_Mid__obj022Kind2DropCam
-#define func_801F536C func_801F536C__obj022Kind2DropCam
+#define obj022Kind2PlayMotion obj022Kind2PlayMotion__obj022Kind2DropCam
 #define obj022IsHigh obj022IsHigh__obj022Kind2DropCam
 #define obj022IsHigh_Struct obj022IsHigh_Struct__obj022Kind2DropCam
 #define obj022Kind2Fall obj022Kind2Fall__obj022Kind2DropCam
@@ -6901,7 +6901,7 @@ typedef struct obj022CheckOutsideBelow_Mid {
     u8 pad0[0x2C];
     obj022CheckOutsideBelow_Inner *unk2C;
 } obj022CheckOutsideBelow_Mid;
-void func_801F536C(void);
+void obj022Kind2PlayMotion(void);
 typedef struct obj022IsHigh_Struct {
     u8 pad0[0x92];
     s16 unk92;
@@ -6928,7 +6928,7 @@ extern u8 D_80218B74[];
 #undef obj022CheckContact_Node
 #undef obj022CheckOutsideBelow_Inner
 #undef obj022CheckOutsideBelow_Mid
-#undef func_801F536C
+#undef obj022Kind2PlayMotion
 #undef obj022IsHigh
 #undef obj022IsHigh_Struct
 #undef obj022Kind2Fall
@@ -6939,7 +6939,7 @@ extern u8 D_80218B74[];
 #define obj022CheckContact_Node obj022CheckContact_Node__obj022Kind2DropCam_56f82602
 #define obj022CheckOutsideBelow_Inner obj022CheckOutsideBelow_Inner__obj022Kind2DropCam_56f82602
 #define obj022CheckOutsideBelow_Mid obj022CheckOutsideBelow_Mid__obj022Kind2DropCam_56f82602
-#define func_801F536C func_801F536C__obj022Kind2DropCam_56f82602
+#define obj022Kind2PlayMotion obj022Kind2PlayMotion__obj022Kind2DropCam_56f82602
 #define obj022IsHigh obj022IsHigh__obj022Kind2DropCam_56f82602
 #define obj022IsHigh_Struct obj022IsHigh_Struct__obj022Kind2DropCam_56f82602
 #define obj022Kind2DropCam_Arg obj022Kind2DropCam_Arg__obj022Kind2DropCam_56f82602
@@ -6962,7 +6962,7 @@ typedef struct obj022CheckOutsideBelow_Mid {
     u8 pad0[0x2C];
     obj022CheckOutsideBelow_Inner *unk2C;
 } obj022CheckOutsideBelow_Mid;
-void func_801F536C(void);
+void obj022Kind2PlayMotion(void);
 typedef struct obj022IsHigh_Struct {
     u8 pad0[0x92];
     s16 unk92;
@@ -6991,7 +6991,7 @@ void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
     func_8013A334(v, arg1, (void *)a2, 1);
     if (func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x952, arg0, 0, 2, 3.0f, ((f32 *)(t = D_801BBCD0->unk2C))[1], t->unk8 + 20.0f, ((f32 *)t)[3], 4294967296.0f, v[0], arg0->u24->unk2C->unk8 + 5.0f, v[2], 3.0f, 35.0f, -1, -1) == 0) {
         if (obj022IsHigh((void *)arg0) == 0) {
-            func_801F536C();
+            obj022Kind2PlayMotion();
         }
         arg0->u44 = 0.0f;
         gobjSetMidProc(arg0, (s32)obj022Kind2Fall);
@@ -7003,7 +7003,7 @@ void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
 #undef obj022CheckContact_Node
 #undef obj022CheckOutsideBelow_Inner
 #undef obj022CheckOutsideBelow_Mid
-#undef func_801F536C
+#undef obj022Kind2PlayMotion
 #undef obj022IsHigh
 #undef obj022IsHigh_Struct
 #undef obj022Kind2DropCam_Arg
@@ -7015,7 +7015,7 @@ void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
 #define obj022CheckContact_Node obj022CheckContact_Node__obj022Kind2DropCam
 #define obj022CheckOutsideBelow_Inner obj022CheckOutsideBelow_Inner__obj022Kind2DropCam
 #define obj022CheckOutsideBelow_Mid obj022CheckOutsideBelow_Mid__obj022Kind2DropCam
-#define func_801F536C func_801F536C__obj022Kind2DropCam
+#define obj022Kind2PlayMotion obj022Kind2PlayMotion__obj022Kind2DropCam
 #define obj022IsHigh obj022IsHigh__obj022Kind2DropCam
 #define obj022IsHigh_Struct obj022IsHigh_Struct__obj022Kind2DropCam
 #define obj022Kind2Fall obj022Kind2Fall__obj022Kind2DropCam
@@ -7027,7 +7027,7 @@ void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
 #undef obj022CheckContact_Node
 #undef obj022CheckOutsideBelow_Inner
 #undef obj022CheckOutsideBelow_Mid
-#undef func_801F536C
+#undef obj022Kind2PlayMotion
 #undef obj022IsHigh
 #undef obj022IsHigh_Struct
 #undef obj022Kind2Fall
@@ -7063,7 +7063,7 @@ void obj022Kind2Fall(struct obj022Kind2Fall_Obj *arg0, s32 arg1) {
     obj022ApplyGravity((void *)arg0);
     func_8012A94C(arg0, 0x100);
     if (arg0->unk24->unk2C->unk8 < arg0->unk94) {
-        func_801F5210(arg0);
+        obj022SetFlags60B00(arg0);
         func_80020744(0x13C);
         arg0->unk24->unk2C->unk8 = arg0->unk94;
         func_8013A28C(arg1, D_80216EDC);

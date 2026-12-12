@@ -27,7 +27,7 @@ typedef struct func_801C659C_Ret {
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 extern void gobjOverrideDobjDls(void *, s32);
-s32 func_801C5AB0(void);
+s32 vsFlagD0CCIsSet(void);
 s32 vsSelectTakenByOther(u8 arg0);
 s32 vsSelectBothConfirmed(void);
 
@@ -79,7 +79,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
             func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
         }
     }
-    if (D_801CFDA6[arg0->unk90] == 1 && func_801C5AB0() == 0) {
+    if (D_801CFDA6[arg0->unk90] == 1 && vsFlagD0CCIsSet() == 0) {
         if (L.sp46 & 0x200) {
             p = D_801CFDA8 + arg0->unk90;
             if (*p == 0) {

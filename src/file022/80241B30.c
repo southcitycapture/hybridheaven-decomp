@@ -72,7 +72,7 @@ extern void obj156Idle();
 extern void obj158Main();
 extern void obj158Fall();
 extern void obj157Main(u8 *arg0, void **arg1);
-extern void func_802426D8();
+extern void obj157ScaleByCButtons();
 extern void func_802428B8();
 extern void obj159FlashDown(void *arg0, void *arg1);
 typedef struct obj131StartScript_Struct {
@@ -97,7 +97,7 @@ extern u16 D_80089474[];
 
 
 
-void func_80241B30(void) {
+void obj154ScriptFadeOut(void) {
     *(s16 *)((u8 *)&D_801BBBF0 + 2) = 2;
     func_80020744(7);
     func_8001E978(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
@@ -209,7 +209,7 @@ void obj154ScriptRun(void) {
 
 
 
-void func_80241DCC(void) {
+void obj155ScriptFadeOut(void) {
     func_80020744(7);
     func_8001E978(D_801BCCF0, 0, 0, 0, 0xF, 0, 1, 0);
 }
@@ -635,24 +635,24 @@ void obj157Main(u8 *arg0, void **arg1) {
     temp_v1 = *(u16 *)(arg0 + 0x92);
     *(u16 *)(arg0 + 0x92) = temp_v1 - 1;
     if (temp_v1 == 0) {
-        gobjSetMidProc(arg0, func_802426D8);
+        gobjSetMidProc(arg0, obj157ScaleByCButtons);
     }
 }
 
 
-typedef struct func_802426D8_StructB {
+typedef struct obj157ScaleByCButtons_StructB {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_802426D8_StructB;
-typedef struct func_802426D8_StructA {
+} obj157ScaleByCButtons_StructB;
+typedef struct obj157ScaleByCButtons_StructA {
     u8 pad0[0x30];
-    func_802426D8_StructB *unk30;
-} func_802426D8_StructA;
+    obj157ScaleByCButtons_StructB *unk30;
+} obj157ScaleByCButtons_StructA;
 
 
-void func_802426D8(s32 arg0, func_802426D8_StructA **arg1) {
+void obj157ScaleByCButtons(s32 arg0, obj157ScaleByCButtons_StructA **arg1) {
     if (D_80089474[1] & 2) {
         (*arg1)->unk30->unk18 = (f32)((f64)(*arg1)->unk30->unk18 + 1.0);
         (*arg1)->unk30->unk1C = (f32)((f64)(*arg1)->unk30->unk1C + 1.0);
@@ -763,18 +763,18 @@ void func_802428B8(obj159FlashUp_Struct *arg0, s32 arg1)
 #undef obj159FlashUp
 #define D_801BBBF0 D_801BBBF0__obj159FlashUp
 #define gobjSetMidProc gobjSetMidProc__obj159FlashUp
-#define func_8024090C_Struct func_8024090C_Struct__obj159FlashUp
+#define a10ScriptFadeInClear_Struct a10ScriptFadeInClear_Struct__obj159FlashUp
 #define obj159Init_StructGlobal obj159Init_StructGlobal__obj159FlashUp
 #define obj159FlashUp_Struct obj159FlashUp_Struct__obj159FlashUp
-typedef struct func_8024090C_Struct {
+typedef struct a10ScriptFadeInClear_Struct {
     u8 pad0[0x15D];
     u8 unk15D;
     u8 pad1[6];
     u8 unk164;
     u8 pad2[0x1104 - 0x165];
     s32 unk1104;
-} func_8024090C_Struct;
-extern func_8024090C_Struct D_801BBBF0;
+} a10ScriptFadeInClear_Struct;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 typedef struct obj159Init_StructGlobal {
     u8 pad0[4];
@@ -817,7 +817,7 @@ void obj159FlashUp(obj159FlashUp_Struct *arg0, void *arg1)
 }
 #undef D_801BBBF0
 #undef gobjSetMidProc
-#undef func_8024090C_Struct
+#undef a10ScriptFadeInClear_Struct
 #undef obj159Init_StructGlobal
 #undef obj159FlashUp_Struct
 #define obj159FlashUp obj159FlashUp__merge_frozen

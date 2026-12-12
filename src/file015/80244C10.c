@@ -47,7 +47,7 @@ extern void obj053Delay(void *arg0, s32 arg1);
 #define obj053PlayerAct4 obj053PlayerAct4__decl
 extern void obj053PlayerAct4(void *, s32);
 extern void obj053Cue();
-extern void func_80246598(void *, s32);
+extern void obj053PartsAnimate(void *, s32);
 extern void obj053Actor30Place(void *arg0, void **arg1);
 extern void obj053Actor30SetMotion();
 extern void obj053Actor30SetMotion2(void *arg0, s32 arg1);
@@ -634,7 +634,7 @@ void obj053PlayerAct4(obj053PlayerAct4_StructObj *arg0, s32 arg1) {
 #define obj053PlayerAct4 obj053PlayerAct4__decl
 
 #define obj053Cue obj053Cue__obj053PlayerAct5
-#define func_80246598 func_80246598__obj053PlayerAct5
+#define obj053PartsAnimate obj053PartsAnimate__obj053PlayerAct5
 #define obj053BlendMotion obj053BlendMotion__obj053PlayerAct5
 
 struct obj053PlayerAct5_Struct {
@@ -645,7 +645,7 @@ struct obj053PlayerAct5_Struct {
     u8 pad[0x10];
 };
 
-extern void func_80246598(void *, s32);
+extern void obj053PartsAnimate(void *, s32);
 extern void obj053BlendMotion();
 extern void obj053Cue();
 
@@ -662,10 +662,10 @@ void obj053PlayerAct5(void *arg0, s32 arg1) {
         ((s16 *)arg0)[0x3C / 2] = 0;
         gobjSetMidProc(arg0, obj053Cue);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }
 #undef obj053Cue
-#undef func_80246598
+#undef obj053PartsAnimate
 #undef obj053BlendMotion
 
 
@@ -678,7 +678,7 @@ void obj053Cue(obj053PlayerAct2_StructObj *arg0, s32 arg1) {
         arg0->counter = 0;
         gobjSetMidProc(arg0, obj053CamLine309);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }
 
 
@@ -711,7 +711,7 @@ const u8 D_80258900[0x40] =
 #define obj053CamLine218_StructB obj053CamLine218_StructB__obj053CamLine309
 #define obj053PlayerAct5B obj053PlayerAct5B__obj053CamLine309
 #define obj053PlayerAct5B_Struct obj053PlayerAct5B_Struct__obj053CamLine309
-#define func_80246598 func_80246598__obj053CamLine309
+#define obj053PartsAnimate obj053PartsAnimate__obj053CamLine309
 #define HZC2(a, b) a##b
 #define HZC(a, b) HZC2(a, b)
 typedef struct { u8 pad0[0x40]; f32 f40; u8 pad44[4]; f32 f48; } obj053CamLine218_StructB;
@@ -719,7 +719,7 @@ typedef struct { u8 pad[0xDC]; obj053CamLine218_StructB *p; u8 pad2[0x1E8-0xE0];
 extern obj053CamLine218_Struct D_801BBBF0;
 typedef struct { u8 pad[0x3C]; u16 h3C; u8 pad3E[2]; f32 f40; } obj053PlayerAct5B_Struct;
 void obj053PlayerAct5B(obj053PlayerAct5B_Struct *arg0, s32 arg1);
-extern void func_80246598(void *, s32);
+extern void obj053PartsAnimate(void *, s32);
 
 extern s32 D_801C2F0C(s32, void *);
 extern const u8 D_80258900[];
@@ -755,7 +755,7 @@ void obj053CamLine309(obj053CamLine309_Struct *arg0, s32 arg1) {
         sndPlay(0x1B5);
         gobjSetMidProc(arg0, obj053PlayerAct5B);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }
 #undef HZC2
 #undef HZC
@@ -771,7 +771,7 @@ void obj053CamLine309(obj053CamLine309_Struct *arg0, s32 arg1) {
 #undef obj053CamLine218_StructB
 #undef obj053PlayerAct5B
 #undef obj053PlayerAct5B_Struct
-#undef func_80246598
+#undef obj053PartsAnimate
 #define obj053CamLine309 obj053CamLine309__decl
 
 
@@ -1131,14 +1131,14 @@ void obj053PlayerAct1(s32 arg0, s32 arg1) {
 #undef obj053PlayerAct1_StructB
 
 
-struct func_80246598_Arg0 {
+struct obj053PartsAnimate_Arg0 {
     u8 pad[0x98];
     f32 unk98;
     u8 pad2[4];
     f32 unkA0;
 };
 
-struct func_80246598_Sub2 {
+struct obj053PartsAnimate_Sub2 {
     u8 pad0[8];
     f32 unk8;
     u8 pad1[6];
@@ -1147,26 +1147,26 @@ struct func_80246598_Sub2 {
     f32 unk1C;
 };
 
-struct func_80246598_Sub1 {
+struct obj053PartsAnimate_Sub1 {
     u8 pad[0x30];
-    struct func_80246598_Sub2 *unk30;
+    struct obj053PartsAnimate_Sub2 *unk30;
 };
 
-struct func_80246598_Arg1 {
+struct obj053PartsAnimate_Arg1 {
     u8 pad[0x14];
-    struct func_80246598_Sub1 *unk14;
+    struct obj053PartsAnimate_Sub1 *unk14;
 };
 
-void func_80246598(void *arg0, s32 arg1)
+void obj053PartsAnimate(void *arg0, s32 arg1)
 {
-  struct func_80246598_Arg0 *a0 = (struct func_80246598_Arg0 *) arg0;
-  struct func_80246598_Sub2 *temp_v0;
-  struct func_80246598_Arg0 *new_var;
-  ((struct func_80246598_Arg1 *) arg1)->unk14->unk30->unk8 = (f32) ((((f64) a0->unkA0) * 25.5) + (((f64) a0->unk98) + 9.5));
-  temp_v0 = ((struct func_80246598_Arg1 *) arg1)->unk14->unk30;
+  struct obj053PartsAnimate_Arg0 *a0 = (struct obj053PartsAnimate_Arg0 *) arg0;
+  struct obj053PartsAnimate_Sub2 *temp_v0;
+  struct obj053PartsAnimate_Arg0 *new_var;
+  ((struct obj053PartsAnimate_Arg1 *) arg1)->unk14->unk30->unk8 = (f32) ((((f64) a0->unkA0) * 25.5) + (((f64) a0->unk98) + 9.5));
+  temp_v0 = ((struct obj053PartsAnimate_Arg1 *) arg1)->unk14->unk30;
   temp_v0->unk12 = (s16) (((short) (temp_v0->unk12 + 0x16)) & 0x1FFF);
   new_var = a0;
-  ((struct func_80246598_Arg1 *) arg1)->unk14->unk30->unk1C = (f32) (((f64) a0->unkA0) * 0.05);
+  ((struct obj053PartsAnimate_Arg1 *) arg1)->unk14->unk30->unk1C = (f32) (((f64) a0->unkA0) * 0.05);
   new_var->unkA0 = (f32) (((f64) a0->unkA0) + 0.006);
   if (((f64) new_var->unkA0) > 1.0)
   {
@@ -1178,7 +1178,7 @@ void func_80246598(void *arg0, s32 arg1)
 void obj053Actor30Place(void *arg0, void **arg1);
 
 
-void obj053Actor30Load(s32 arg0, s32 arg1) {
+void obj053Actor30Init(s32 arg0, s32 arg1) {
     func_8013B570(arg0, 0x30, 0, 4, obj053Actor30Place);
 }
 #undef obj053Actor30Place
@@ -1716,7 +1716,7 @@ void obj053Actor30Cue2(struct obj053Actor30Cue2_Struct *arg0, s32 arg1) {
 void obj053Actor2DPlace(void *arg0, struct obj053Actor30Place_Obj **arg1);
 
 
-void obj053Actor2DLoad(s32 arg0, s32 arg1) {
+void obj053Actor2DInit(s32 arg0, s32 arg1) {
     func_8013B570(arg0, 0x2D, 0, 4, obj053Actor2DPlace);
 }
 #undef obj053Actor2DPlace

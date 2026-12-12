@@ -743,10 +743,10 @@ void cpuCloneMaleAttackThink(struct cpuCloneMaleAttackThink_Struct *arg0, s32 ar
 #undef cpuCloneMaleAttackThink_Struct
 #define g (&D_801BBBF0)
 
-typedef struct func_8038DC20_Struct0 { u8 pad[0xA5]; u8 unkA5; } func_8038DC20_Struct0;
-typedef struct func_8038DC20_Struct1 { u8 pad0[6]; s16 unk6; u8 pad1[0x32B]; u8 unk333; } func_8038DC20_Struct1;
+typedef struct cpuCloneMaleChooseDefense_Struct0 { u8 pad[0xA5]; u8 unkA5; } cpuCloneMaleChooseDefense_Struct0;
+typedef struct cpuCloneMaleChooseDefense_Struct1 { u8 pad0[6]; s16 unk6; u8 pad1[0x32B]; u8 unk333; } cpuCloneMaleChooseDefense_Struct1;
 extern void func_8022A834();
-void func_8038DC20(func_8038DC20_Struct0 *arg0, func_8038DC20_Struct1 *arg1) {
+void cpuCloneMaleChooseDefense(cpuCloneMaleChooseDefense_Struct0 *arg0, cpuCloneMaleChooseDefense_Struct1 *arg1) {
     u32 t = arg1->unk333;
     if (t == 0) goto a;
     if (t == 1) goto a;

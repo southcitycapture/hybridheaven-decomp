@@ -222,7 +222,7 @@ extern void battleFighterInitEnemy(void *);
 extern s16 battleFighterSineInit(void *);
 extern void battleApplyStatBonus();
 extern void battleFindDominantTechGroup(void *);
-extern s32 func_80236C9C();
+extern s32 gameFlag1ASet();
 extern void func_80244410(void *);
 
 #define G ((battleMgrSetupGauge_StructG *)D_801BBBF0)
@@ -241,7 +241,7 @@ void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1) {
     }
     v = arg0->unk90;
     if (v == 1) {
-        if ((func_80236C9C() != 0) || (G->unk2C == 0xA) || (G->unk2C == 0xB)) {
+        if ((gameFlag1ASet() != 0) || (G->unk2C == 0xA) || (G->unk2C == 0xB)) {
             if (func_80126A0C((s32)arg0, 0x110, 0) != 0) {
                 arg0->unk90 = 3;
             }
@@ -622,7 +622,7 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleMgrStepSelect);
         return;
     }
-    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&D_801BBBF0[0x2C] != 0xA && *(u16 *)&D_801BBBF0[0x2C] != 0xB && *(u16 *)&D_801BBBF0[0x2C] != 0xF && func_80236C9C() == 0) {
+    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&D_801BBBF0[0x2C] != 0xA && *(u16 *)&D_801BBBF0[0x2C] != 0xB && *(u16 *)&D_801BBBF0[0x2C] != 0xF && gameFlag1ASet() == 0) {
         temp_v0 = (battleMgrStepMain_Struct *)gobjCreateChild(arg0, D_80389AE8);
         temp_v0->unkA4 = (s32)arg0;
         temp_v0->unk94 = 0;
@@ -835,7 +835,7 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
     }
     if ((*(u16 *)(D_80089474+4) & 0x1000) && func_80236788() &&
         H->mode != 10 && H->mode != 11 &&
-        H->mode != 15 && !func_80236C9C()) {
+        H->mode != 15 && !gameFlag1ASet()) {
         obj = (void *)gobjCreateChild(arg0, D_80389AE8);
         obj->unkA4 = arg0;
         obj->unk94 = 1;

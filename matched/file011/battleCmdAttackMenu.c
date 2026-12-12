@@ -27,7 +27,7 @@ extern void func_80020744(s32);
 extern void battleCmdBuildComboMenu(struct battleCmdComboSlotSelect_Struct *, s32);
 extern void battleCmdUpdatePageArrows(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 extern s32 battleCmdMoveCursor();
-extern s32 func_8023639C();
+extern s32 battleCmdOtherFlag19Set();
 extern void battleCmdBuildTopRow();
 extern s8 D_8023E3A4;
 extern void battleCmdTechList();
@@ -48,9 +48,9 @@ void battleCmdAttackMenu(battleCmdAttackMenu_Struct *arg0, s32 arg1) {
                 arg0->unkA2 = -1;
                 arg0->unkA1 = 1;
                 D_8023E3A4 = 0;
-                if (func_80236374(V) != 0) {
+                if (battleCmdSelfFlag38Bit31(V) != 0) {
                     battleCmdBuildOtherTechList(V, arg1);
-                } else if (func_8023639C(V) != 0) {
+                } else if (battleCmdOtherFlag19Set(V) != 0) {
                     if ((t = arg0->unkA5) == 0) goto a0;
                     if (t != 1) goto join;
                     goto a1;

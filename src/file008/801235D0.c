@@ -395,7 +395,7 @@ extern s32 func_8012FF4C();
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage
 #define fileStreamBegin fileStreamBegin__baseInitStage
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage
-#define func_80129F70 func_80129F70__baseInitStage
+#define fxResetStateBytes fxResetStateBytes__baseInitStage
 #define func_8012FF4C func_8012FF4C__baseInitStage
 #define itemObjInit itemObjInit__baseInitStage
 #define demoJoyInit demoJoyInit__baseInitStage
@@ -454,7 +454,7 @@ extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
-extern void func_80129F70();
+extern void fxResetStateBytes();
 extern u8 func_8012FF4C(void);
 extern void itemObjInit();
 extern void demoJoyInit();
@@ -550,7 +550,7 @@ typedef struct baseInitStage_StructM {
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -586,7 +586,7 @@ typedef struct baseInitStage_StructM {
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage_b5f1fb44
 #define fileStreamBegin fileStreamBegin__baseInitStage_b5f1fb44
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_b5f1fb44
-#define func_80129F70 func_80129F70__baseInitStage_b5f1fb44
+#define fxResetStateBytes fxResetStateBytes__baseInitStage_b5f1fb44
 #define func_8012FF4C func_8012FF4C__baseInitStage_b5f1fb44
 #define itemObjInit itemObjInit__baseInitStage_b5f1fb44
 #define demoJoyInit demoJoyInit__baseInitStage_b5f1fb44
@@ -645,7 +645,7 @@ extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
-extern void func_80129F70();
+extern void fxResetStateBytes();
 extern u8 func_8012FF4C(void);
 extern void itemObjInit();
 extern void demoJoyInit();
@@ -739,7 +739,7 @@ typedef struct baseInitStage_StructM {
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -775,7 +775,7 @@ typedef struct baseInitStage_StructM {
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage_6120cf0f
 #define fileStreamBegin fileStreamBegin__baseInitStage_6120cf0f
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_6120cf0f
-#define func_80129F70 func_80129F70__baseInitStage_6120cf0f
+#define fxResetStateBytes fxResetStateBytes__baseInitStage_6120cf0f
 #define func_8012FF4C func_8012FF4C__baseInitStage_6120cf0f
 #define itemObjInit itemObjInit__baseInitStage_6120cf0f
 #define demoJoyInit demoJoyInit__baseInitStage_6120cf0f
@@ -834,7 +834,7 @@ extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
-extern void func_80129F70();
+extern void fxResetStateBytes();
 extern u8 func_8012FF4C(void);
 extern void itemObjInit();
 extern void demoJoyInit();
@@ -928,7 +928,7 @@ typedef struct baseInitStage_StructM {
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -964,7 +964,7 @@ typedef struct baseInitStage_StructM {
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage_3aafdcc8
 #define fileStreamBegin fileStreamBegin__baseInitStage_3aafdcc8
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_3aafdcc8
-#define func_80129F70 func_80129F70__baseInitStage_3aafdcc8
+#define fxResetStateBytes fxResetStateBytes__baseInitStage_3aafdcc8
 #define func_8012FF4C func_8012FF4C__baseInitStage_3aafdcc8
 #define itemObjInit itemObjInit__baseInitStage_3aafdcc8
 #define demoJoyInit demoJoyInit__baseInitStage_3aafdcc8
@@ -1023,7 +1023,7 @@ extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
-extern void func_80129F70();
+extern void fxResetStateBytes();
 extern s32 func_8012FF4C(void *);
 extern void itemObjInit();
 extern void demoJoyInit();
@@ -1288,7 +1288,7 @@ loop5:
     if ((s32 *)&D_801BBBF0 + i < (s32 *)&D_801BBBF0 + 30) goto loop5;
     F(s32, 0x1AC) = 0;
     itemObjInit();
-    func_80129F70();
+    fxResetStateBytes();
     D_801BBDFC = 0;
     D_801BBE00 = 0;
     D_801BBE04 = 0;
@@ -1351,7 +1351,7 @@ done:
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -1391,7 +1391,7 @@ done:
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage_6120cf0f
 #define fileStreamBegin fileStreamBegin__baseInitStage_6120cf0f
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_6120cf0f
-#define func_80129F70 func_80129F70__baseInitStage_6120cf0f
+#define fxResetStateBytes fxResetStateBytes__baseInitStage_6120cf0f
 #define func_8012FF4C func_8012FF4C__baseInitStage_6120cf0f
 #define itemObjInit itemObjInit__baseInitStage_6120cf0f
 #define demoJoyInit demoJoyInit__baseInitStage_6120cf0f
@@ -1430,7 +1430,7 @@ done:
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -1470,7 +1470,7 @@ done:
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage_b5f1fb44
 #define fileStreamBegin fileStreamBegin__baseInitStage_b5f1fb44
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage_b5f1fb44
-#define func_80129F70 func_80129F70__baseInitStage_b5f1fb44
+#define fxResetStateBytes fxResetStateBytes__baseInitStage_b5f1fb44
 #define func_8012FF4C func_8012FF4C__baseInitStage_b5f1fb44
 #define itemObjInit itemObjInit__baseInitStage_b5f1fb44
 #define demoJoyInit demoJoyInit__baseInitStage_b5f1fb44
@@ -1509,7 +1509,7 @@ done:
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit
@@ -1545,7 +1545,7 @@ done:
 #define roomPreloadStageFiles roomPreloadStageFiles__baseInitStage
 #define fileStreamBegin fileStreamBegin__baseInitStage
 #define roomResetFrameFlags roomResetFrameFlags__baseInitStage
-#define func_80129F70 func_80129F70__baseInitStage
+#define fxResetStateBytes fxResetStateBytes__baseInitStage
 #define func_8012FF4C func_8012FF4C__baseInitStage
 #define itemObjInit itemObjInit__baseInitStage
 #define demoJoyInit demoJoyInit__baseInitStage
@@ -1586,7 +1586,7 @@ done:
 #undef roomPreloadStageFiles
 #undef fileStreamBegin
 #undef roomResetFrameFlags
-#undef func_80129F70
+#undef fxResetStateBytes
 #undef func_8012FF4C
 #undef itemObjInit
 #undef demoJoyInit

@@ -2,14 +2,14 @@
 
 
 extern s32 demoTaskInit(s32);
-extern s32 func_8038C9FC(s32 arg0, s32 arg1);
+extern s32 demoFadeInitHook(s32 arg0, s32 arg1);
 extern s32 D_8038DB6C;
 extern s32 D_8038DB70;
 extern s32 D_8038DB74;
 
 void demoFadeInit(void) {
     D_8038DB6C = 0;
-    func_8038C9FC(D_8038DB70, D_8038DB74);
+    demoFadeInitHook(D_8038DB70, D_8038DB74);
     demoTaskInit(6);
     D_8038DB6C = 1;
 }
@@ -17,7 +17,7 @@ void demoFadeInit(void) {
 
 extern s32 demoIsRunning(void);
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
-extern s32 func_8038CA0C(void);
+extern s32 demoFadeRunHook(void);
 extern u8 D_8038DB60[];
 extern u8 D_8038E100[];
 
@@ -26,7 +26,7 @@ void demoFadeRun(void) {
         D_8038DB70 = 0;
         D_8038DB74 = 0;
         demoTaskDispatch(D_8038DB60, 6, D_8038E100);
-        func_8038CA0C();
+        demoFadeRunHook();
     }
 }
 
@@ -37,7 +37,7 @@ s32 demoFadeReady(void) {
 }
 
 
-s32 func_8038C974(void) {
+s32 demoFadeStubTrue(void) {
     return 0x1;
 }
 
@@ -53,18 +53,18 @@ void demoFadeStart(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 a
 
 extern u8 D_801BBD54;
 
-s32 func_8038C9D8(void) {
+s32 demoFadeFlagIsSet(void) {
 
     return (D_801BBD54 != 0) ? 1 : 0;
 }
 
 
-s32 func_8038C9FC(s32 arg0, s32 arg1) {
+s32 demoFadeInitHook(s32 arg0, s32 arg1) {
     return 1;
 }
 
 
-s32 func_8038CA0C(void) {
+s32 demoFadeRunHook(void) {
     return 0x1;
 }
 

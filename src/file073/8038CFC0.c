@@ -804,7 +804,7 @@ void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuW
 
 extern void func_8022A834(void *, void *);
 
-void func_8038DC0C(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuWhaleManChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

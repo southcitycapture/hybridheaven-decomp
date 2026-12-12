@@ -12,16 +12,16 @@ const u8 D_80252580[0x5C] =
 void *gobjCreateChild(s32 arg0, u8 *arg1);
 extern u8 D_802503B4[];
 
-typedef struct func_802429C0_Temp_v0 {
+typedef struct obj151GlowSpawn_Temp_v0 {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
     f32 unk98;
     u8 pad9C[0x4];
     s8 unkA0;
-} func_802429C0_Temp_v0;
-s32 func_802429C0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s8 arg4) {
-    func_802429C0_Temp_v0 *temp_v0;
+} obj151GlowSpawn_Temp_v0;
+s32 obj151GlowSpawn(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s8 arg4) {
+    obj151GlowSpawn_Temp_v0 *temp_v0;
 
     temp_v0 = gobjCreateChild(arg0, D_802503B4);
     if (temp_v0 != NULL) {
@@ -37,7 +37,7 @@ s32 func_802429C0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s8 arg4) {
 
 extern f64 D_80252620;
 
-f32 func_80242A20(f32 arg0) {
+f32 a10FallSpeedStep(f32 arg0) {
     f32 var_fv1;
 
     var_fv1 = (f32) ((f64) arg0 + (-0.3));
@@ -50,7 +50,7 @@ f32 func_80242A20(f32 arg0) {
 
 extern f32 func_8001EAD0(s16 arg0);
 
-f32 func_80242A68(f32 arg0, u16 arg1, f32 arg2, u16 arg3) {
+f32 a10SinOffset(f32 arg0, u16 arg1, f32 arg2, u16 arg3) {
     f32 temp;
 
     temp = func_8001EAD0((s16)(arg1 * arg3));
@@ -59,7 +59,7 @@ f32 func_80242A68(f32 arg0, u16 arg1, f32 arg2, u16 arg3) {
 }
 
 
-s32 func_80242AB8(u16 arg0) {
+s32 a10FlashPattern(u16 arg0) {
     u16 t;
     s32 r;
     arg0 = arg0 % 60;
@@ -74,7 +74,7 @@ s32 func_80242AB8(u16 arg0) {
 }
 
 
-s32 func_80242B3C(u16 arg0) {
+s32 a10RumblePattern(u16 arg0) {
     s32 result;
 
     arg0 %= 60;
@@ -179,16 +179,16 @@ extern s32 randInt();
 extern f64 D_80252698;
 extern f64 D_802526A0;
 
-void func_802432FC(s32 arg0, u16 arg1) {
+void obj151SpawnGlows(s32 arg0, u16 arg1) {
     u32 var_v0;
 
     if ((arg1 >= 0xDC) && (arg1 < 0xE9)) {
         if (randInt(0x1F4) >= 0xC9) {
-            func_802429C0(arg0, 181.0f, -760.0f, (f32) (0x30 - (((arg1 - 0xDC) & 0xFFFF) * 8)), -1);
+            obj151GlowSpawn(arg0, 181.0f, -760.0f, (f32) (0x30 - (((arg1 - 0xDC) & 0xFFFF) * 8)), -1);
         }
         if (randInt(0x1F4) >= 0xC9) {
             var_v0 = (arg1 - 0xDC) & 0xFFFF;
-            func_802429C0(arg0, (f32) (((f64) var_v0 * (4.08)) + (132.0)), -760.0f, (f32) (((s32) var_v0 * 7) - 0x84), -1);
+            obj151GlowSpawn(arg0, (f32) (((f64) var_v0 * (4.08)) + (132.0)), -760.0f, (f32) (((s32) var_v0 * 7) - 0x84), -1);
         }
     }
 }
@@ -468,16 +468,16 @@ const u8 D_802525DC[0x44] =
 #define func_801C3B10 func_801C3B10__obj151Main
 #define func_801C3B2C func_801C3B2C__obj151Main
 #define func_801FBB30 func_801FBB30__obj151Main
-#define func_80242A20 func_80242A20__obj151Main
-#define func_80242A68 func_80242A68__obj151Main
-#define func_80242AB8 func_80242AB8__obj151Main
-#define func_80242B3C func_80242B3C__obj151Main
-#define func_802432FC func_802432FC__obj151Main
-f32 func_80242A20(f32 arg0);
-f32 func_80242A68(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
-s32 func_80242AB8(u16 arg0);
-s32 func_80242B3C(u16 arg0);
-void func_802432FC(s32 arg0, u16 arg1);
+#define a10FallSpeedStep a10FallSpeedStep__obj151Main
+#define a10SinOffset a10SinOffset__obj151Main
+#define a10FlashPattern a10FlashPattern__obj151Main
+#define a10RumblePattern a10RumblePattern__obj151Main
+#define obj151SpawnGlows obj151SpawnGlows__obj151Main
+f32 a10FallSpeedStep(f32 arg0);
+f32 a10SinOffset(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
+s32 a10FlashPattern(u16 arg0);
+s32 a10RumblePattern(u16 arg0);
+void obj151SpawnGlows(s32 arg0, u16 arg1);
 
 
 typedef struct {
@@ -542,11 +542,11 @@ extern void D_80242C38(u16);
 #undef func_801C3B10
 #undef func_801C3B2C
 #undef func_801FBB30
-#undef func_80242A20
-#undef func_80242A68
-#undef func_80242AB8
-#undef func_80242B3C
-#undef func_802432FC
+#undef a10FallSpeedStep
+#undef a10SinOffset
+#undef a10FlashPattern
+#undef a10RumblePattern
+#undef obj151SpawnGlows
 #define D_801BBBF0 D_801BBBF0__obj151Main_f0a646f2
 #define D_801BCAE0 D_801BCAE0__obj151Main_f0a646f2
 #define D_80242C38 D_80242C38__obj151Main_f0a646f2
@@ -565,11 +565,11 @@ extern void D_80242C38(u16);
 #define func_801C3B10 func_801C3B10__obj151Main_f0a646f2
 #define func_801C3B2C func_801C3B2C__obj151Main_f0a646f2
 #define func_801FBB30 func_801FBB30__obj151Main_f0a646f2
-#define func_80242A20 func_80242A20__obj151Main_f0a646f2
-#define func_80242A68 func_80242A68__obj151Main_f0a646f2
-#define func_80242AB8 func_80242AB8__obj151Main_f0a646f2
-#define func_80242B3C func_80242B3C__obj151Main_f0a646f2
-#define func_802432FC func_802432FC__obj151Main_f0a646f2
+#define a10FallSpeedStep a10FallSpeedStep__obj151Main_f0a646f2
+#define a10SinOffset a10SinOffset__obj151Main_f0a646f2
+#define a10FlashPattern a10FlashPattern__obj151Main_f0a646f2
+#define a10RumblePattern a10RumblePattern__obj151Main_f0a646f2
+#define obj151SpawnGlows obj151SpawnGlows__obj151Main_f0a646f2
 #define obj151Main_Inner obj151Main_Inner__obj151Main_f0a646f2
 #define obj151Main_Mid obj151Main_Mid__obj151Main_f0a646f2
 #define obj151Main_Obj obj151Main_Obj__obj151Main_f0a646f2
@@ -600,16 +600,16 @@ extern f32 D_802528B0[];
 extern u8 D_802528C0;
 extern u8 D_802528C1;
 extern u8 D_802528C2;
-void func_802432FC(s32 arg0, u16 arg1);
+void obj151SpawnGlows(s32 arg0, u16 arg1);
 typedef struct {
     u8 pad[0x30];
     f32 *unk30;
 } obj151Main_Inner;
 
-f32 func_80242A20(f32 arg0);
-f32 func_80242A68(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
-s32 func_80242AB8(u16 arg0);
-s32 func_80242B3C(u16 arg0);
+f32 a10FallSpeedStep(f32 arg0);
+f32 a10SinOffset(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
+s32 a10FlashPattern(u16 arg0);
+s32 a10RumblePattern(u16 arg0);
 
 extern s16 D_801BCAE0;
 extern void sndPlay();
@@ -650,12 +650,12 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
             }
             for (i = 0; i < 4; i++) {
                 if (D_802528A0[i] >= 0xA1) {
-                    D_802528B0[i] = func_80242A20(D_802528B0[i]);
+                    D_802528B0[i] = a10FallSpeedStep(D_802528B0[i]);
                     arg1[i]->unk30[2] += D_802528B0[i];
                     D_802528A0[i]++;
                 } else if (D_802528A0[i] >= 0x15) {
                     v = D_802528A0[i] - 0x14;
-                    arg1[i]->unk30[2] = func_80242A68(arg1[i]->unk30[2], v, 1.0f, 0x800);
+                    arg1[i]->unk30[2] = a10SinOffset(arg1[i]->unk30[2], v, 1.0f, 0x800);
                     D_802528A0[i]++;
                 } else {
                     if (D_802528A0[i] <= 0) {
@@ -665,7 +665,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 }
             }
             if ((D_802528A0[4] >= 0x96 && D_802528A0[4] < 0x12C) || D_802528A0[4] >= 0x12C) {
-                if (func_80242AB8(D_802528A0[4]) != 0) {
+                if (a10FlashPattern(D_802528A0[4]) != 0) {
                     D_801BBBF0.unkF20 += (0xFF - D_801BBBF0.unkF20) * 0.25;
                     D_801BBBF0.unkF21 += (0x64 - D_801BBBF0.unkF21) * 0.25;
                     D_801BBBF0.unkF22 += (0x64 - D_801BBBF0.unkF22) * 0.25;
@@ -676,7 +676,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 }
             }
             D_80242C38(D_802528A0[4]);
-            func_802432FC(arg0, D_802528A0[4]);
+            obj151SpawnGlows(arg0, D_802528A0[4]);
             if (D_802528A0[4] == 0x5A) {
                 func_801518D4(0, 0, 0x3C);
             }
@@ -687,7 +687,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 func_801518D4(0, 1, 0x3C);
             }
             if (D_802528A0[4] >= 0x12C) {
-                if (func_80242B3C(D_802528A0[4]) != 0) {
+                if (a10RumblePattern(D_802528A0[4]) != 0) {
                     func_801518D4(0, 7, 0xA);
                 } else {
                     func_801518D4(0, 0, 0xA);
@@ -703,14 +703,14 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 speed = 0x800;
             }
             if (D_802528A0[4] >= 0x12D) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 3.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 3.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 3.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 3.0f, speed);
             } else if (D_802528A0[4] >= 0x97) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 2.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 2.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 2.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 2.0f, speed);
             } else if (D_802528A0[4] >= 0x5B) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 1.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 1.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 1.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 1.0f, speed);
             } else {
                 sp70 = -652.0f;
                 fv1 = (-739.0f);
@@ -741,11 +741,11 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
 #undef func_801C3B10
 #undef func_801C3B2C
 #undef func_801FBB30
-#undef func_80242A20
-#undef func_80242A68
-#undef func_80242AB8
-#undef func_80242B3C
-#undef func_802432FC
+#undef a10FallSpeedStep
+#undef a10SinOffset
+#undef a10FlashPattern
+#undef a10RumblePattern
+#undef obj151SpawnGlows
 #undef obj151Main_Inner
 #undef obj151Main_Mid
 #undef obj151Main_Obj
@@ -768,11 +768,11 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
 #define func_801C3B10 func_801C3B10__obj151Main
 #define func_801C3B2C func_801C3B2C__obj151Main
 #define func_801FBB30 func_801FBB30__obj151Main
-#define func_80242A20 func_80242A20__obj151Main
-#define func_80242A68 func_80242A68__obj151Main
-#define func_80242AB8 func_80242AB8__obj151Main
-#define func_80242B3C func_80242B3C__obj151Main
-#define func_802432FC func_802432FC__obj151Main
+#define a10FallSpeedStep a10FallSpeedStep__obj151Main
+#define a10SinOffset a10SinOffset__obj151Main
+#define a10FlashPattern a10FlashPattern__obj151Main
+#define a10RumblePattern a10RumblePattern__obj151Main
+#define obj151SpawnGlows obj151SpawnGlows__obj151Main
 #undef D_801BBBF0
 #undef D_801BCAE0
 #undef D_80242C38
@@ -791,43 +791,43 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
 #undef func_801C3B10
 #undef func_801C3B2C
 #undef func_801FBB30
-#undef func_80242A20
-#undef func_80242A68
-#undef func_80242AB8
-#undef func_80242B3C
-#undef func_802432FC
+#undef a10FallSpeedStep
+#undef a10SinOffset
+#undef a10FlashPattern
+#undef a10RumblePattern
+#undef obj151SpawnGlows
 
-#define D_80164F40 D_80164F40__func_80244218
-#define D_802503C8 D_802503C8__func_80244218
-#define gobjSetMidProc gobjSetMidProc__func_80244218
-#define dobjCreate dobjCreate__func_80244218
-#define gobjCollectDobjs gobjCollectDobjs__func_80244218
-#define func_8012C89C func_8012C89C__func_80244218
-#define func_8012D8C8 func_8012D8C8__func_80244218
-#define func_80244444 func_80244444__func_80244218
-#define func_80244444_Inner func_80244444_Inner__func_80244218
-#define func_80244444_Outer func_80244444_Outer__func_80244218
-#define func_80244444_Struct func_80244444_Struct__func_80244218
-struct func_80244444_Inner {
+#define D_80164F40 D_80164F40__obj151GlowInit
+#define D_802503C8 D_802503C8__obj151GlowInit
+#define gobjSetMidProc gobjSetMidProc__obj151GlowInit
+#define dobjCreate dobjCreate__obj151GlowInit
+#define gobjCollectDobjs gobjCollectDobjs__obj151GlowInit
+#define func_8012C89C func_8012C89C__obj151GlowInit
+#define func_8012D8C8 func_8012D8C8__obj151GlowInit
+#define obj151GlowFade obj151GlowFade__obj151GlowInit
+#define obj151GlowFade_Inner obj151GlowFade_Inner__obj151GlowInit
+#define obj151GlowFade_Outer obj151GlowFade_Outer__obj151GlowInit
+#define obj151GlowFade_Struct obj151GlowFade_Struct__obj151GlowInit
+struct obj151GlowFade_Inner {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_80244444_Outer {
+struct obj151GlowFade_Outer {
     u8 pad[0x30];
-    struct func_80244444_Inner *unk30;
+    struct obj151GlowFade_Inner *unk30;
 };
-struct func_80244444_Struct {
+struct obj151GlowFade_Struct {
     u8 pad[0xA0];
     s8 unkA0;
 };
-void func_80244444(struct func_80244444_Struct *arg0, struct func_80244444_Outer **arg1);
+void obj151GlowFade(struct obj151GlowFade_Struct *arg0, struct obj151GlowFade_Outer **arg1);
 
 
-typedef struct func_80244218_StructConfig {
+typedef struct obj151GlowInit_StructConfig {
     s32 unk0, unk4, unk8, unkC;
-} func_80244218_StructConfig;
+} obj151GlowInit_StructConfig;
 
-typedef struct func_80244218_StructObject {
+typedef struct obj151GlowInit_StructObject {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u8 pad10[8];
@@ -837,33 +837,33 @@ typedef struct func_80244218_StructObject {
     s32 unk30;
     u8 pad34[0x14];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
-} func_80244218_StructObject;
+} obj151GlowInit_StructObject;
 
-typedef struct func_80244218_StructOuter {
+typedef struct obj151GlowInit_StructOuter {
     u8 pad0[0x30];
-    func_80244218_StructObject *unk30;
-} func_80244218_StructOuter;
+    obj151GlowInit_StructObject *unk30;
+} obj151GlowInit_StructOuter;
 
-typedef struct func_80244218_StructActor {
+typedef struct obj151GlowInit_StructActor {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x52];
     f32 unk90, unk94, unk98;
-} func_80244218_StructActor;
+} obj151GlowInit_StructActor;
 
-extern func_80244218_StructConfig D_80164F40;
+extern obj151GlowInit_StructConfig D_80164F40;
 extern u8 D_802503C8[];
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-extern void func_8012C89C(func_80244218_StructActor *, s32, s32, s32);
-extern void func_8012D8C8(func_80244218_StructActor *, s32, u32, f32, u16, s32);
-extern void gobjSetMidProc(func_80244218_StructActor *, void (*)(struct func_80244444_Struct *, struct func_80244444_Outer **));
+extern void func_8012C89C(obj151GlowInit_StructActor *, s32, s32, s32);
+extern void func_8012D8C8(obj151GlowInit_StructActor *, s32, u32, f32, u16, s32);
+extern void gobjSetMidProc(obj151GlowInit_StructActor *, void (*)(struct obj151GlowFade_Struct *, struct obj151GlowFade_Outer **));
 
-void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
-    func_80244218_StructConfig config;
+void obj151GlowInit(obj151GlowInit_StructActor *arg0, void *arg1) {
+    obj151GlowInit_StructConfig config;
     s32 pad0, pad1, pad2, pad3;
-    func_80244218_StructOuter **items = arg1;
-    func_80244218_StructOuter **cur;
+    obj151GlowInit_StructOuter **items = arg1;
+    obj151GlowInit_StructOuter **cur;
     s32 i;
 
     config = D_80164F40;
@@ -894,7 +894,7 @@ void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
     items[0]->unk30->unk8 = arg0->unk94 + 17.0f;
     items[0]->unk30->unkC = arg0->unk98;
     arg0->unk3C = 0;
-    gobjSetMidProc(arg0, func_80244444);
+    gobjSetMidProc(arg0, obj151GlowFade);
 }
 #undef D_80164F40
 #undef D_802503C8
@@ -903,33 +903,33 @@ void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
 #undef gobjCollectDobjs
 #undef func_8012C89C
 #undef func_8012D8C8
-#undef func_80244444
-#undef func_80244444_Inner
-#undef func_80244444_Outer
-#undef func_80244444_Struct
+#undef obj151GlowFade
+#undef obj151GlowFade_Inner
+#undef obj151GlowFade_Outer
+#undef obj151GlowFade_Struct
 
 
 extern void gobjDestroy();
 
-struct func_80244444_Struct {
+struct obj151GlowFade_Struct {
     u8 pad[0xA0];
     s8 unkA0;
 };
 
-struct func_80244444_Inner {
+struct obj151GlowFade_Inner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_80244444_Outer {
+struct obj151GlowFade_Outer {
     u8 pad[0x30];
-    struct func_80244444_Inner *unk30;
+    struct obj151GlowFade_Inner *unk30;
 };
 
-void func_80244444(struct func_80244444_Struct *arg0, struct func_80244444_Outer **arg1) {
+void obj151GlowFade(struct obj151GlowFade_Struct *arg0, struct obj151GlowFade_Outer **arg1) {
     s32 var_v0;
     s8 temp_v1;
-    struct func_80244444_Inner *temp_a0;
+    struct obj151GlowFade_Inner *temp_a0;
 
     temp_v1 = arg0->unkA0;
     if (temp_v1 != 0) {
@@ -953,7 +953,7 @@ void func_80244444(struct func_80244444_Struct *arg0, struct func_80244444_Outer
 
 
 /* hh-layout-unit file022/802429C0 */
-/* hh-placed-function func_80242A20 */
+/* hh-placed-function a10FallSpeedStep */
 /* hh-placed-function func_80242C38 */
-/* hh-placed-function func_802432FC */
-/* hh-placed-function func_80244218 */
+/* hh-placed-function obj151SpawnGlows */
+/* hh-placed-function obj151GlowInit */

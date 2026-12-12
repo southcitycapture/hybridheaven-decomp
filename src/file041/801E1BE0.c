@@ -149,9 +149,9 @@ extern void demoRoomLightsClear(void);
 extern void demoActor2DTalkAnim(s32);
 extern s32 demoActor2DIsBlending(void);
 extern s32 demoActor2DMotionDone();
-extern s32 func_801E2BE0();
-#define func_801E3B04 func_801E3B04__decl
-extern void func_801E3B04(void);
+extern s32 demo15LightSweep();
+#define demo15MeshPartsScrollDown demo15MeshPartsScrollDown__decl
+extern void demo15MeshPartsScrollDown(void);
 extern s32 demoTalkUpdate(void);
 extern u64 demoTimerGetMicros(s32 arg0, s32 arg1);
 extern u8 D_801BBD54;
@@ -622,7 +622,7 @@ s32 demo15Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 
 
 
-s32 func_801E2BE0(void)
+s32 demo15LightSweep(void)
 {
 
     demoLightSetDir(0, *(((s8 *) (&D_801E7FE8)) + 3), 0, 0);
@@ -647,41 +647,41 @@ s32 demo15Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2BE0 func_801E2BE0__demo15Cut0Task1Thread0Act2
-extern s32 func_801E2BE0();
+#define demo15LightSweep demo15LightSweep__demo15Cut0Task1Thread0Act2
+extern s32 demo15LightSweep();
 
 s32 demo15Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2BE0();
+    demo15LightSweep();
     return 0x3;
 }
-#undef func_801E2BE0
+#undef demo15LightSweep
 
-#define func_801E2BE0 func_801E2BE0__demo15Cut0Task1Thread0Act3
-extern s32 func_801E2BE0();
+#define demo15LightSweep demo15LightSweep__demo15Cut0Task1Thread0Act3
+extern s32 demo15LightSweep();
 
 s32 demo15Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2BE0();
+    demo15LightSweep();
     return 0x4;
 }
-#undef func_801E2BE0
+#undef demo15LightSweep
 
-#define func_801E2BE0 func_801E2BE0__demo15Cut0Task1Thread0Act4
-extern s32 func_801E2BE0();
+#define demo15LightSweep demo15LightSweep__demo15Cut0Task1Thread0Act4
+extern s32 demo15LightSweep();
 
 s32 demo15Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E2BE0();
+    demo15LightSweep();
     return 0x5;
 }
-#undef func_801E2BE0
+#undef demo15LightSweep
 
-#define func_801E2BE0 func_801E2BE0__demo15Cut0Task1Thread0Act5
-extern s32 func_801E2BE0();
+#define demo15LightSweep demo15LightSweep__demo15Cut0Task1Thread0Act5
+extern s32 demo15LightSweep();
 
 s32 demo15Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E2BE0();
+    demo15LightSweep();
     return 0x5;
 }
-#undef func_801E2BE0
+#undef demo15LightSweep
 
 
 extern s32 demoLoadKindFiles(s32 a0, void *a1);
@@ -1097,11 +1097,11 @@ s32 demo15Cut0Task3Thread3Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#undef func_801E3B04
-#define D_8038D8D0 D_8038D8D0__func_801E3B04
-#define demo15Cut0Task3Thread1Act7_Struct0 demo15Cut0Task3Thread1Act7_Struct0__func_801E3B04
-#define demo15Cut0Task3Thread1Act7_Struct4 demo15Cut0Task3Thread1Act7_Struct4__func_801E3B04
-#define demo15Cut0Task3Thread1Act7_Struct8 demo15Cut0Task3Thread1Act7_Struct8__func_801E3B04
+#undef demo15MeshPartsScrollDown
+#define D_8038D8D0 D_8038D8D0__demo15MeshPartsScrollDown
+#define demo15Cut0Task3Thread1Act7_Struct0 demo15Cut0Task3Thread1Act7_Struct0__demo15MeshPartsScrollDown
+#define demo15Cut0Task3Thread1Act7_Struct4 demo15Cut0Task3Thread1Act7_Struct4__demo15MeshPartsScrollDown
+#define demo15Cut0Task3Thread1Act7_Struct8 demo15Cut0Task3Thread1Act7_Struct8__demo15MeshPartsScrollDown
 struct demo15Cut0Task3Thread1Act7_Struct8 {
     u8 pad[8];
     f32 unk8;
@@ -1116,65 +1116,65 @@ struct demo15Cut0Task3Thread1Act7_Struct0 {
 };
 extern struct demo15Cut0Task3Thread1Act7_Struct0 *D_8038D8D0;
 
-typedef struct func_801E3B04_Obj {
+typedef struct demo15MeshPartsScrollDown_Obj {
     u8 pad0[8];
     f32 unk8;
-} func_801E3B04_Obj;
+} demo15MeshPartsScrollDown_Obj;
 
-typedef struct func_801E3B04_Mid {
+typedef struct demo15MeshPartsScrollDown_Mid {
     u8 pad0[0x30];
-    func_801E3B04_Obj *unk30;
-} func_801E3B04_Mid;
+    demo15MeshPartsScrollDown_Obj *unk30;
+} demo15MeshPartsScrollDown_Mid;
 
-typedef struct func_801E3B04_Base {
+typedef struct demo15MeshPartsScrollDown_Base {
     u8 pad0[0xC];
-    func_801E3B04_Mid *unkC[12];
-} func_801E3B04_Base;
+    demo15MeshPartsScrollDown_Mid *unkC[12];
+} demo15MeshPartsScrollDown_Base;
 
-void func_801E3B04(void) {
+void demo15MeshPartsScrollDown(void) {
     s32 i;
 
     for (i = 0; i != 0xC; i += 2) {
-        if ((s32)(*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
+            (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
         }
-        (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
+        (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
+            (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
 
-        if ((s32)(*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
+            (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
         }
-        (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
+        (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
+            (*(demo15MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
     }
 }
 #undef D_8038D8D0
 #undef demo15Cut0Task3Thread1Act7_Struct0
 #undef demo15Cut0Task3Thread1Act7_Struct4
 #undef demo15Cut0Task3Thread1Act7_Struct8
-#define func_801E3B04 func_801E3B04__decl
+#define demo15MeshPartsScrollDown demo15MeshPartsScrollDown__decl
 
 
 s32 demo15Cut0Task3Thread3Act2(s32 arg0, s32 arg1) {
-    func_801E3B04();
+    demo15MeshPartsScrollDown();
     return 0x3;
 }
 
 
 s32 demo15Cut0Task3Thread3Act3(s32 arg0, s32 arg1) {
-    func_801E3B04();
+    demo15MeshPartsScrollDown();
     return 0x4;
 }
 
 
 s32 demo15Cut0Task3Thread3Act4(s32 arg0, s32 arg1) {
-    func_801E3B04();
+    demo15MeshPartsScrollDown();
     return 0x5;
 }
 
 
 s32 demo15Cut0Task3Thread3Act5(s32 arg0, s32 arg1) {
-    func_801E3B04();
+    demo15MeshPartsScrollDown();
     return 0x5;
 }
 

@@ -1,13 +1,13 @@
 #include "common.h"
-typedef struct func_8024090C_Struct {
+typedef struct a10ScriptFadeInClear_Struct {
     u8 pad0[0x15D];
     u8 unk15D;
     u8 pad1[6];
     u8 unk164;
     u8 pad2[0x1104 - 0x165];
     s32 unk1104;
-} func_8024090C_Struct;
-extern func_8024090C_Struct D_801BBBF0;
+} a10ScriptFadeInClear_Struct;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 typedef struct obj159Init_StructGlobal {
     u8 pad0[4];

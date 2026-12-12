@@ -34,7 +34,7 @@ void obj083ChangeRoom(obj083ChangeRoom_Struct *arg0, obj083ChangeRoom_Struct3 **
     k = 5;
     sp50 = arg0->unk3C;
     arg0->unk3C++;
-    func_80245040(arg0, arg1);
+    obj083PartsAnimate(arg0, arg1);
     if (sp50 == 0) {
         func_801C3B2C(2);
         func_801C3B10(1);

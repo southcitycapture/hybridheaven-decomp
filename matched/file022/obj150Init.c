@@ -1,5 +1,5 @@
 #include "context.h"
-extern func_8024090C_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 extern void gobjSetMidProc();
 extern s32 func_80133A24(s32);
 

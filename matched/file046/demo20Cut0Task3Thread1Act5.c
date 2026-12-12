@@ -1,7 +1,7 @@
 #include "context.h"
-extern s32 func_801E43D8();
+extern s32 demo20Dobj1AlphaAmbientPulse();
 
 s32 demo20Cut0Task3Thread1Act5(s32 arg0, s32 arg1) {
-    func_801E43D8();
+    demo20Dobj1AlphaAmbientPulse();
     return 0x6;
 }

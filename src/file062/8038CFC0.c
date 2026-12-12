@@ -745,12 +745,12 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
 
 /* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
 
-struct func_8038DA40_StructA {
+struct cpuFile062ChooseDefense_StructA {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_8038DA40_StructB {
+struct cpuFile062ChooseDefense_StructB {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x333 - 8];
@@ -758,7 +758,7 @@ struct func_8038DA40_StructB {
 };
 
 
-void func_8038DA40(struct func_8038DA40_StructA *arg0, struct func_8038DA40_StructB *arg1)
+void cpuFile062ChooseDefense(struct cpuFile062ChooseDefense_StructA *arg0, struct cpuFile062ChooseDefense_StructB *arg1)
 {
   s32 temp_v0;
   s32 k;

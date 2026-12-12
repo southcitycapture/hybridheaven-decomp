@@ -28,6 +28,6 @@ void cpuMasterAttackThinkInit(cpuMasterAttackThinkInit_Struct *arg0, void *arg1)
     }
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 3;
-    func_8038D630((struct func_8038D630_Struct0 *)arg0, var_a1, var_a2);
+    cpuMasterChooseAttack((struct cpuMasterChooseAttack_Struct0 *)arg0, var_a1, var_a2);
     gobjSetMidProc(arg0, cpuMasterAttackThink);
 }

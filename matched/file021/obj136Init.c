@@ -20,8 +20,8 @@ struct obj136Init_S {
     s16 unk88;
 };
 
-void obj136Init(struct obj136Init_S *arg0, struct func_8024358C_StructArg1 *arg1) {
-    struct func_8024358C_StructY *t_v0;
+void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructArg1 *arg1) {
+    struct obj139HoldThenRestore_StructY *t_v0;
     f32 t_f;
     if (func_80126CC0((s32)arg0, func_80126EAC) != 0) {
         func_8001F74C(arg0);

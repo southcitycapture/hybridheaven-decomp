@@ -452,14 +452,14 @@ s32 demo24Cut0Task3Thread1Act0(s32 arg0, s32 arg1) {
 
 extern s32 D_801E3D90[];
 
-typedef struct func_801E2D40_Struct1 {
+typedef struct demo24AnimSlotsClear_Struct1 {
     u8 pad[0x22];
     u8 flag;
-} func_801E2D40_Struct1;
-typedef struct func_801E2D40_Struct0 {
+} demo24AnimSlotsClear_Struct1;
+typedef struct demo24AnimSlotsClear_Struct0 {
     u8 pad[0x20];
-    func_801E2D40_Struct1 *items[14];
-} func_801E2D40_Struct0;
+    demo24AnimSlotsClear_Struct1 *items[14];
+} demo24AnimSlotsClear_Struct0;
 extern s32 D_801E3D94;
 extern s32 D_801E3D98[];
 extern s32 D_801E3DC8[];
@@ -467,21 +467,21 @@ extern s32 D_801E3DCC;
 extern s32 D_801E3DD0[];
 extern s32 D_801E3E00;
 
-void func_801E2D40(void) {
+void demo24AnimSlotsClear(void) {
     s32 i;
 
     for (i = 0; i < 14; i++) {
         D_801E3D90[i] = 0;
         D_801E3DC8[i] = 0;
-        ((func_801E2D40_Struct0 *)D_8038D8D0)->items[i]->flag = 0;
+        ((demo24AnimSlotsClear_Struct0 *)D_8038D8D0)->items[i]->flag = 0;
     }
 }
 
-#define D_8038D8D0 D_8038D8D0__func_801E2E14
+#define D_8038D8D0 D_8038D8D0__demo24AnimSlotSet
 
 extern u8 *D_8038D8D0;
 
-void func_801E2E14(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+void demo24AnimSlotSet(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 temp_v0;
 
     temp_v0 = arg0 * 4;
@@ -502,7 +502,7 @@ extern s32 D_801E3A8C;
 extern s32 D_801E3B00[];
 extern void func_8012CF8C(s32, s32, s32, s32);
 
-s32 func_801E2EAC(s32 arg0) {
+s32 demo24AnimSlotStep(s32 arg0) {
     if (D_801E3D90[arg0] != 0) {
         func_8012CF8C(D_8038D8CC, *(s32 *)(((s32 *)D_8038D8D0)[arg0 + 8] + 0x30) + 0x40, 0x46F, D_801E3B00[D_801E3DC8[arg0]]);
         D_801E3DC8[arg0] += 1;
@@ -510,7 +510,7 @@ s32 func_801E2EAC(s32 arg0) {
     }
 }
 
-#define func_801E2D40 func_801E2D40__demo24Cut0Task3Thread1Act1
+#define demo24AnimSlotsClear demo24AnimSlotsClear__demo24Cut0Task3Thread1Act1
 
 typedef struct {
     u8 pad0[0x10];
@@ -533,7 +533,7 @@ typedef struct {
     demo24Cut0Task3Thread1Act1_Struct1 *unk20[14];
 } demo24Cut0Task3Thread1Act1_Struct0;
 
-extern void func_801E2D40();
+extern void demo24AnimSlotsClear();
 
 s32 demo24Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
     s32 i;
@@ -554,10 +554,10 @@ s32 demo24Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
         ((demo24Cut0Task3Thread1Act1_Struct0 *)D_8038D8D0)->unk20[i]->unk30->unk1C = 0.5f;
         ((demo24Cut0Task3Thread1Act1_Struct0 *)D_8038D8D0)->unk20[i]->unk30->unk20 = 1.0f;
     }
-    func_801E2D40();
+    demo24AnimSlotsClear();
     return 2;
 }
-#undef func_801E2D40
+#undef demo24AnimSlotsClear
 
 extern void demoFrameTimerStart(s32 a0, s32 a1);
 
@@ -568,13 +568,13 @@ s32 demo24Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
 
 #define demoFrameTimerStop demoFrameTimerStop__demo24Cut0Task3Thread1Act3
 #define demoFrameTimerGet demoFrameTimerGet__demo24Cut0Task3Thread1Act3
-#define func_801E2E14 func_801E2E14__demo24Cut0Task3Thread1Act3
-#define func_801E2EAC func_801E2EAC__demo24Cut0Task3Thread1Act3
+#define demo24AnimSlotSet demo24AnimSlotSet__demo24Cut0Task3Thread1Act3
+#define demo24AnimSlotStep demo24AnimSlotStep__demo24Cut0Task3Thread1Act3
 #define demoSoundPlay demoSoundPlay__demo24Cut0Task3Thread1Act3
 extern u32 demoFrameTimerGet(s32, s32);
 extern void demoFrameTimerStop(s32, s32);
-extern void func_801E2E14(s32, s32, f32, f32, f32);
-extern s32 func_801E2EAC(s32);
+extern void demo24AnimSlotSet(s32, s32, f32, f32, f32);
+extern s32 demo24AnimSlotStep(s32);
 extern void demoSoundPlay(s32);
 
 s32 demo24Cut0Task3Thread1Act3(s32 arg0, s32 arg1) {
@@ -584,59 +584,59 @@ s32 demo24Cut0Task3Thread1Act3(s32 arg0, s32 arg1) {
     var_v0 = demoFrameTimerGet(3, 1);
     switch (var_v0) {
     case 0x1E:
-        func_801E2E14(0, 1, 230.0f, 20.0f, 5.0f);
+        demo24AnimSlotSet(0, 1, 230.0f, 20.0f, 5.0f);
         demoSoundPlay(0x503);
         break;
     case 0x3C:
-        func_801E2E14(1, 1, 170.0f, 20.0f, 10.0f);
+        demo24AnimSlotSet(1, 1, 170.0f, 20.0f, 10.0f);
         demoSoundPlay(0x504);
         break;
     case 0x46:
-        func_801E2E14(2, 1, 210.0f, 20.0f, -14.0f);
+        demo24AnimSlotSet(2, 1, 210.0f, 20.0f, -14.0f);
         demoSoundPlay(0x504);
         break;
     case 0x5A:
-        func_801E2E14(3, 1, 250.0f, 20.0f, -9.0f);
+        demo24AnimSlotSet(3, 1, 250.0f, 20.0f, -9.0f);
         demoSoundPlay(0x504);
         break;
     case 0x5F:
-        func_801E2E14(4, 1, 260.0f, 20.0f, -9.0f);
+        demo24AnimSlotSet(4, 1, 260.0f, 20.0f, -9.0f);
         demoSoundPlay(0x504);
         break;
     case 0x6E:
-        func_801E2E14(5, 1, 187.0f, 20.0f, -3.0f);
+        demo24AnimSlotSet(5, 1, 187.0f, 20.0f, -3.0f);
         demoSoundPlay(0x504);
         break;
     case 0x79:
-        func_801E2E14(6, 1, -130.0f, -59.0f, 33.0f);
+        demo24AnimSlotSet(6, 1, -130.0f, -59.0f, 33.0f);
         demoSoundPlay(0x504);
         break;
     case 0x82:
-        func_801E2E14(7, 1, -130.0f, -55.0f, -16.0f);
+        demo24AnimSlotSet(7, 1, -130.0f, -55.0f, -16.0f);
         demoSoundPlay(0x504);
         break;
     case 0x87:
-        func_801E2E14(8, 1, -130.0f, -14.0f, -22.0f);
+        demo24AnimSlotSet(8, 1, -130.0f, -14.0f, -22.0f);
         demoSoundPlay(0x504);
         break;
     case 0xAA:
-        func_801E2E14(9, 1, -130.0f, -35.0f, 4.0f);
+        demo24AnimSlotSet(9, 1, -130.0f, -35.0f, 4.0f);
         demoSoundPlay(0x504);
         break;
     case 0xBE:
-        func_801E2E14(0xA, 1, -130.0f, -101.0f, 32.0f);
+        demo24AnimSlotSet(0xA, 1, -130.0f, -101.0f, 32.0f);
         demoSoundPlay(0x504);
         break;
     case 0xC3:
-        func_801E2E14(0xB, 1, -130.0f, -36.0f, 25.0f);
+        demo24AnimSlotSet(0xB, 1, -130.0f, -36.0f, 25.0f);
         demoSoundPlay(0x504);
         break;
     case 0xD2:
-        func_801E2E14(0xC, 1, -130.0f, -72.0f, 47.0f);
+        demo24AnimSlotSet(0xC, 1, -130.0f, -72.0f, 47.0f);
         demoSoundPlay(0x504);
         break;
     case 0xE6:
-        func_801E2E14(0xD, 1, -130.0f, -70.0f, 11.0f);
+        demo24AnimSlotSet(0xD, 1, -130.0f, -70.0f, 11.0f);
         demoSoundPlay(0x504);
         break;
     case 0xEB:
@@ -645,30 +645,30 @@ s32 demo24Cut0Task3Thread1Act3(s32 arg0, s32 arg1) {
     }
     var_s0 = 0;
     do {
-        func_801E2EAC(var_s0);
+        demo24AnimSlotStep(var_s0);
         var_s0++;
     } while (var_s0 != 0xE);
     return 3;
 }
 #undef demoFrameTimerStop
 #undef demoFrameTimerGet
-#undef func_801E2E14
-#undef func_801E2EAC
+#undef demo24AnimSlotSet
+#undef demo24AnimSlotStep
 #undef demoSoundPlay
 
-#define func_801E2EAC func_801E2EAC__demo24Cut0Task3Thread1Act4
+#define demo24AnimSlotStep demo24AnimSlotStep__demo24Cut0Task3Thread1Act4
 
-extern s32 func_801E2EAC(s32);
+extern s32 demo24AnimSlotStep(s32);
 
 s32 demo24Cut0Task3Thread1Act4(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i != 0xE; i++) {
-        func_801E2EAC(i);
+        demo24AnimSlotStep(i);
     }
     return 4;
 }
-#undef func_801E2EAC
+#undef demo24AnimSlotStep
 
 s32 demoTimeElapsed(u64 time);
 

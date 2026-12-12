@@ -106,7 +106,7 @@ loop:
             arg1->objs[1]->unk30->unk12 = 0;
             arg1->objs[1]->unk30->unk14 = 0;
         }
-        obj114Sound((void *)arg0);
+        obj114ChildLaunchSound((void *)arg0);
         gobjSetMidProc(arg0, obj114ChildBMoveToPoint);
     }
 }

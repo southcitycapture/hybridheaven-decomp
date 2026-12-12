@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_801E1C28();
+extern void demo25CamEyeYSway();
 extern void demoCamSetFov(f32);
 extern void demoCamSetEye(f32, f32, f32);
 extern void D_8038BD88(f32, f32, f32);
@@ -12,7 +12,7 @@ extern f32 D_801E7854;
 extern f32 D_801E7858;
 
 s32 demo25Cut0Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
-    func_801E1C28();
+    demo25CamEyeYSway();
     if (demoTimeElapsed(0x70EA40) != 0) {
         demoCamSetFov((33.29999923706055f));
         demoCamSetEye(((-26.700000762939453f)), (11.600000381469727f), 14.4f);

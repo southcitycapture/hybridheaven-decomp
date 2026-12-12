@@ -566,7 +566,7 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
 extern void func_8022A824();
 extern void func_8022A834();
 
-void func_8038DC2C(s32 arg0, s16 *arg1) {
+void cpuApeFrogManChooseDefense(s32 arg0, s16 *arg1) {
     if (arg1[3] >= 0x64) {
         func_8022A824(arg0);
         return;

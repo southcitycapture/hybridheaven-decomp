@@ -842,19 +842,19 @@ void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1
 #undef func_8022B3E0
 
 
-struct func_8038D9D8_Arg0 {
+struct cpuBoneSkinManChooseDefense_Arg0 {
     u8 pad[0xA5];
     u8 unkA5;
 };
 
-struct func_8038D9D8_Arg1 {
+struct cpuBoneSkinManChooseDefense_Arg1 {
     u8 pad[6];
     s16 unk6;
 };
 
 void func_8022A834();
 
-void func_8038D9D8(struct func_8038D9D8_Arg0 *arg0, struct func_8038D9D8_Arg1 *arg1) {
+void cpuBoneSkinManChooseDefense(struct cpuBoneSkinManChooseDefense_Arg0 *arg0, struct cpuBoneSkinManChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 1;
         return;

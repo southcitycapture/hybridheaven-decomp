@@ -1,12 +1,12 @@
 #include "common.h"
 extern s32 D_8013A334(f32 *, s32, s32, s32);
-typedef struct obj114ChildCSound_StructGlobal {
+typedef struct obj114ChildCInit_StructGlobal {
     u8 pad0[0x104];
     u16 unk104;
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
-} obj114ChildCSound_StructGlobal;
-extern obj114ChildCSound_StructGlobal D_801BBBF0;
+} obj114ChildCInit_StructGlobal;
+extern obj114ChildCInit_StructGlobal D_801BBBF0;
 extern u8 D_801BBF7C[];
 typedef struct obj114BlendMotion16_StructGlobal {
     s32 unk0;
@@ -24,7 +24,7 @@ extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
-extern s32 obj114CamLine14D();
+extern s32 obj114FightUpdate();
 extern void obj114BlendMotion3();
 typedef struct obj114BlendMotion5_StructInner {
     u8 pad0[0x78];
@@ -78,7 +78,7 @@ void obj114CamLine370(obj114CamLine370_Struct *arg0, s32 arg1) {
     f32 sine;
 
     sp84 = arg0->inner;
-    if (obj114CamLine14D() == 0 && func_8012CE9C(arg1, sp84, D_80258F48, 10) == 0) {
+    if (obj114FightUpdate() == 0 && func_8012CE9C(arg1, sp84, D_80258F48, 10) == 0) {
         func_80010550(arg1, sp84);
         if (!(arg0->oldFlags & 0x88)) {
             sine = func_8001EAD0(N->angle);

@@ -1,0 +1,16 @@
+#include "common.h"
+
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 randInt(s32);
+extern f64 D_8025A258;
+extern f64 D_8025A260;
+extern f32 D_8025A268;
+
+void obj064SpawnSparkle(void) {
+    s32 sp54;
+    s32 sp50;
+
+    sp50 = randInt(0x64);
+    sp54 = randInt(0x64);
+    func_80129FB8((f32) (((f64) (sp50 - 0x32) / 10.0) + (-192.7)), -130.0f, (f32) (((f64) (sp54 - 0x32) / 10.0) + 450.4), 0.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0xDC, -7, 0.00499999989f, 0x15, 0);
+}

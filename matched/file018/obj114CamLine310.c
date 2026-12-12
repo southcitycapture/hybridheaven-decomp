@@ -1,13 +1,13 @@
 #include "common.h"
 extern f32 D_8002FC20(f32);
 extern s32 D_8013A334(f32 *, s32, s32, s32);
-typedef struct obj114ChildCSound_StructGlobal {
+typedef struct obj114ChildCInit_StructGlobal {
     u8 pad0[0x104];
     u16 unk104;
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
-} obj114ChildCSound_StructGlobal;
-extern obj114ChildCSound_StructGlobal D_801BBBF0;
+} obj114ChildCInit_StructGlobal;
+extern obj114ChildCInit_StructGlobal D_801BBBF0;
 extern u8 D_801BBF7C[];
 typedef struct obj114BlendMotion16_StructGlobal {
     s32 unk0;
@@ -23,19 +23,19 @@ extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
-extern s32 obj114CamLine14D();
-typedef struct obj114CamLine14D_Node {
+extern s32 obj114FightUpdate();
+typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} obj114CamLine14D_Node;
-typedef struct obj114CamLine14D_Mid {
+} obj114FightUpdate_Node;
+typedef struct obj114FightUpdate_Mid {
     u8 pad0[0x2C];
-    obj114CamLine14D_Node *unk2C;
-} obj114CamLine14D_Mid;
+    obj114FightUpdate_Node *unk2C;
+} obj114FightUpdate_Mid;
 
 
 typedef struct obj114CamLine310_StructInner {
@@ -44,7 +44,7 @@ typedef struct obj114CamLine310_StructInner {
 } obj114CamLine310_StructInner;
 typedef struct obj114CamLine310_Struct {
     u8 pad0[0x24];
-    obj114CamLine14D_Mid *unk24;
+    obj114FightUpdate_Mid *unk24;
     u8 pad28[0x8];
     s32 unk30;
     u8 pad34[0x28];
@@ -74,7 +74,7 @@ void obj114CamLine310(obj114CamLine310_Struct *arg0, s32 arg1) {
     f32 s;
 
     sp8C = arg0->unk5C;
-    if (obj114CamLine14D() == 0 && func_8012CE9C(arg1, sp8C, D_80258F48, 0xA) == 0) {
+    if (obj114FightUpdate() == 0 && func_8012CE9C(arg1, sp8C, D_80258F48, 0xA) == 0) {
         func_80010550(arg1, sp8C);
         if (!(arg0->unk9C & 0x88)) {
             sp74 = func_8001EAD0(N->unk12);

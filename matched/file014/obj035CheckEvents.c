@@ -37,8 +37,8 @@ extern s32 func_80150584();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void obj035Sound();
-extern void func_80245AFC();
-extern void func_80244F98();
+extern void obj035EventToSetFlag4D();
+extern void obj035EventToMotion12();
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
 s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
@@ -54,11 +54,11 @@ s32 obj035CheckEvents(struct obj035CheckEvents_StructO *arg0) {
     f32 ft4;
 
     if (func_80150584() != 0) {
-        gobjSetMidProc(arg0, func_80244F98);
+        gobjSetMidProc(arg0, obj035EventToMotion12);
         return 1;
     }
     if (((obj035CamLine496_Mid *)D_801BBCD0)->unk2C->unk8 < -136.0f && func_80133A24(0x4D) == 0 && D_801BBBF4 == 0xD) {
-        gobjSetMidProc(arg0, func_80245AFC);
+        gobjSetMidProc(arg0, obj035EventToSetFlag4D);
         return 1;
     }
     if (func_80133A24(0x68) != 0) {

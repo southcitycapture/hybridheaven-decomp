@@ -730,7 +730,7 @@ extern void battleApplyHit();
 #undef func_8022C0A0
 
 
-struct func_8022C314_Struct {
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -749,9 +749,9 @@ struct func_8022C314_Struct {
 };
 
 
-#define D_8023F980 D_8023F980__func_8022C314
-#define func_8022C314_Struct func_8022C314_Struct__func_8022C314
-struct func_8022C314_Struct {
+#define D_8023F980 D_8023F980__battleFighterSetFactor308
+#define battleFighterSetFactor308_Struct battleFighterSetFactor308_Struct__battleFighterSetFactor308
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -770,9 +770,9 @@ struct func_8022C314_Struct {
 };
 
 extern f64 D_8023F980;
-void func_8022C314(struct func_8022C314_Struct *self) {
-    struct func_8022C314_Struct *a;
-    struct func_8022C314_Struct *o;
+void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *self) {
+    struct battleFighterSetFactor308_Struct *a;
+    struct battleFighterSetFactor308_Struct *o;
     s16 n;
     u8 *p = (u8 *)self - 0x44C;
 
@@ -801,7 +801,7 @@ void func_8022C314(struct func_8022C314_Struct *self) {
     }
 }
 #undef D_8023F980
-#undef func_8022C314_Struct
+#undef battleFighterSetFactor308_Struct
 
 #define D_80183CE0 D_80183CE0__battleFighterCopyTechSkills
 #define func_80233288_Struct func_80233288_Struct__battleFighterCopyTechSkills
@@ -969,8 +969,8 @@ void func_8022C5AC(struct func_8022C5AC_Obj *arg0) {
 #define D_8017DCDE D_8017DCDE__battleFighterInitFromSave
 #define D_8017DD92 D_8017DD92__battleFighterInitFromSave
 #define D_8023E30C D_8023E30C__battleFighterInitFromSave
-#define func_8022C314 func_8022C314__battleFighterInitFromSave
-#define func_8022C314_Struct func_8022C314_Struct__battleFighterInitFromSave
+#define battleFighterSetFactor308 battleFighterSetFactor308__battleFighterInitFromSave
+#define battleFighterSetFactor308_Struct battleFighterSetFactor308_Struct__battleFighterInitFromSave
 #define battleFighterCopyTechSkills battleFighterCopyTechSkills__battleFighterInitFromSave
 #define battleFighterCopyTechSkills_StructEntry battleFighterCopyTechSkills_StructEntry__battleFighterInitFromSave
 #define battleFighterCopyTechSkills_StructObj battleFighterCopyTechSkills_StructObj__battleFighterInitFromSave
@@ -987,7 +987,7 @@ struct battleUpdatePowerStocks_Struct {
 };
 extern struct battleUpdatePowerStocks_Struct gPlayerParams;
 extern u8 D_8017DD92;
-struct func_8022C314_Struct {
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -1004,7 +1004,7 @@ struct func_8022C314_Struct {
     u8 pad4[0x308 - 0x96];
     f32 unk308;
 };
-void func_8022C314(struct func_8022C314_Struct *arg0);
+void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *arg0);
 typedef struct battleFighterCopyTechSkills_StructEntry {
     u8 unk0;
     u8 unk1;
@@ -1137,7 +1137,7 @@ extern void battleSyncItemCounts();
     self->attrs[2] = src->attrs[2];
     self->attrs[3] = src->attrs[3];
     self->unk399 = 100;
-    func_8022C314((struct func_8022C314_Struct *)self);
+    battleFighterSetFactor308((struct battleFighterSetFactor308_Struct *)self);
     battleFighterCopyTechSkills((battleFighterCopyTechSkills_StructObj *)self);
     if (D_8017DD92 == 0) battleSyncItemCounts((u8 *)self, 1);
 }
@@ -1145,8 +1145,8 @@ extern void battleSyncItemCounts();
 #undef D_8017DCDE
 #undef D_8017DD92
 #undef D_8023E30C
-#undef func_8022C314
-#undef func_8022C314_Struct
+#undef battleFighterSetFactor308
+#undef battleFighterSetFactor308_Struct
 #undef battleFighterCopyTechSkills
 #undef battleFighterCopyTechSkills_StructEntry
 #undef battleFighterCopyTechSkills_StructObj
@@ -1171,8 +1171,8 @@ void battleCopyPlayerFighterToOpponent(void) {
 #define D_801BBC0D D_801BBC0D__battleFighterInitEnemy
 #define D_8023C940 D_8023C940__battleFighterInitEnemy
 #define D_8023E314 D_8023E314__battleFighterInitEnemy
-#define func_8022C314 func_8022C314__battleFighterInitEnemy
-#define func_8022C314_Struct func_8022C314_Struct__battleFighterInitEnemy
+#define battleFighterSetFactor308 battleFighterSetFactor308__battleFighterInitEnemy
+#define battleFighterSetFactor308_Struct battleFighterSetFactor308_Struct__battleFighterInitEnemy
 #define func_8022C5AC func_8022C5AC__battleFighterInitEnemy
 #define func_8022C5AC_Obj func_8022C5AC_Obj__battleFighterInitEnemy
 #define func_8022C5AC_Struct func_8022C5AC_Struct__battleFighterInitEnemy
@@ -1185,7 +1185,7 @@ struct battleUpdatePowerStocks_Struct {
     u16 unk48;
 };
 extern struct battleUpdatePowerStocks_Struct gPlayerParams;
-struct func_8022C314_Struct {
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -1202,7 +1202,7 @@ struct func_8022C314_Struct {
     u8 pad4[0x308 - 0x96];
     f32 unk308;
 };
-void func_8022C314(struct func_8022C314_Struct *arg0);
+void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *arg0);
 struct func_8022C5AC_Struct {
     u8 b[12];
 };
@@ -1632,7 +1632,7 @@ void battleFighterInitEnemy(battleFighterInitEnemy_StructArg *self) {
     o->unk4A = o->unk8;
     o->unk310 = (s16)(o->unk334->unk52 / 0.0439453125) / 2;
     o->unk332 = o->unk334->unk54;
-    func_8022C314((struct func_8022C314_Struct *)o);
+    battleFighterSetFactor308((struct battleFighterSetFactor308_Struct *)o);
     o->unk384 = o->unk334->unk55;
     o->unkA2 = o->unk334->unk57;
     o->unkA3 = o->unk334->unk58;
@@ -1646,8 +1646,8 @@ void battleFighterInitEnemy(battleFighterInitEnemy_StructArg *self) {
 #undef D_801BBC0D
 #undef D_8023C940
 #undef D_8023E314
-#undef func_8022C314
-#undef func_8022C314_Struct
+#undef battleFighterSetFactor308
+#undef battleFighterSetFactor308_Struct
 #undef func_8022C5AC
 #undef func_8022C5AC_Obj
 #undef func_8022C5AC_Struct
@@ -3032,7 +3032,7 @@ void battleResolveItemDefense(struct battleResolveDefense_Struct *arg0, struct b
 }
 
 
-void func_80230484(u8 *arg0) {
+void battleFighterSetTech1(u8 *arg0) {
     arg0[0x2DB] = 1;
     arg0[0x2D9] = 1;
 }
@@ -5051,7 +5051,7 @@ static const f64 D_8023F948__rodata[] = { 0.2 };
 static const f64 D_8023F950__rodata[] = { 0.1 };
 /* hh-owned-pool battleCalcDefense 8023F958 8023F970 */
 /* hh-owned-pool battleCalcDelayRate 8023F970 8023F980 */
-/* hh-owned-pool func_8022C314 8023F980 8023F988 */
+/* hh-owned-pool battleFighterSetFactor308 8023F980 8023F988 */
 /* hh-owned-pool battleFighterInitEnemy 8023F988 8023FA28 */
 /* hh-owned-pool battleFighterSineInit 8023FA28 8023FA30 */
 /* hh-owned-pool battleFighterSineUpdate 8023FA30 8023FA38 */

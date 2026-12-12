@@ -42,5 +42,5 @@ void obj082Delay(struct obj082Delay_Self *arg0, struct obj082Delay_Obj *arg1) {
         arg1->unk1C->unk22 = 1;
         gobjSetMidProc(arg0, obj082PlayerAct5);
     }
-    func_80243CC0(arg0, temp_a2);
+    obj082PartsUpdate(arg0, temp_a2);
 }

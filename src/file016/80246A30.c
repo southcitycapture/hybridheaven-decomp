@@ -328,7 +328,7 @@ void obj099Main(struct obj099Main_SO *arg0, struct obj099Main_SA *arg1) {
 }
 
 
-struct func_80247294_StructD {
+struct obj099GetFloorMove_StructD {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
@@ -337,11 +337,11 @@ struct func_80247294_StructD {
     u8 padE[2];
     u32 unk10;
 };
-struct func_80247294_StructA {
+struct obj099GetFloorMove_StructA {
     u8 pad[0x38];
-    struct func_80247294_StructD *unk38;
+    struct obj099GetFloorMove_StructD *unk38;
 };
-struct func_80247294_StructB {
+struct obj099GetFloorMove_StructB {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -350,7 +350,7 @@ struct func_80247294_StructB {
     f32 unk10;
 };
 
-s32 func_80247294(struct func_80247294_StructA *arg0, struct func_80247294_StructB *arg1) {
+s32 obj099GetFloorMove(struct obj099GetFloorMove_StructA *arg0, struct obj099GetFloorMove_StructB *arg1) {
     arg1->unk0 = (f32)arg0->unk38->unk6 / 10.0;
     arg1->unk4 = (f32)arg0->unk38->unk8 / 10.0;
     arg1->unk8 = (f32)arg0->unk38->unkA / 10.0;

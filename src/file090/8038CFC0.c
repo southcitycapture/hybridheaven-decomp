@@ -440,12 +440,12 @@ void cpuGoldfishManAttackThink(cpuGoldfishManAttackThink_StructA *arg0, s32 arg1
 
 /* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
 
-struct func_8038D8E0_StructA {
+struct cpuGoldfishManChooseDefense_StructA {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_8038D8E0_StructB {
+struct cpuGoldfishManChooseDefense_StructB {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x333 - 8];
@@ -454,7 +454,7 @@ struct func_8038D8E0_StructB {
 
 extern void func_8022A834();
 
-void func_8038D8E0(struct func_8038D8E0_StructA *arg0, struct func_8038D8E0_StructB *arg1)
+void cpuGoldfishManChooseDefense(struct cpuGoldfishManChooseDefense_StructA *arg0, struct cpuGoldfishManChooseDefense_StructB *arg1)
 {
   s32 temp_v0;
   s32 k;

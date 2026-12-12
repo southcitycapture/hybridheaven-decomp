@@ -22,6 +22,6 @@ s32 demo13Cut0Task3Thread8Act6Wait(s32 arg0, s32 arg1) {
         }
         return 7;
     }
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 6;
 }

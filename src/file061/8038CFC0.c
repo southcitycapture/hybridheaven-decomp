@@ -578,12 +578,12 @@ void cpuBackHornManAttackThink(cpuBackHornManAttackThink_Struct *arg0, s32 arg1)
 #undef cpuBackHornManAttackThink_StructC
 
 
-struct func_8038D900_StructA {
+struct cpuBackHornManChooseDefense_StructA {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_8038D900_StructB {
+struct cpuBackHornManChooseDefense_StructB {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x333 - 8];
@@ -591,7 +591,7 @@ struct func_8038D900_StructB {
 };
 
 
-void func_8038D900(struct func_8038D900_StructA *arg0, struct func_8038D900_StructB *arg1)
+void cpuBackHornManChooseDefense(struct cpuBackHornManChooseDefense_StructA *arg0, struct cpuBackHornManChooseDefense_StructB *arg1)
 {
   u8 temp_v0;
   temp_v0 = arg1->unk333;

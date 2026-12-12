@@ -49,7 +49,7 @@ struct obj113Motion2_Arg1 *arg1;
     f32 t;
 
     sp54 = arg0->unk5C;
-    if (func_80242620() == 0 && D_80242714(arg0) == 0) {
+    if (obj113HitPlayerNear() == 0 && D_80242714(arg0) == 0) {
         func_8013A334(sp48, arg1, sp54, 0xC);
         if (arg0->unk94 != 0) {
             v = (*(struct obj113Motion2_Cam **)&D_801BBCD0__obj113Motion2)->unk2C;

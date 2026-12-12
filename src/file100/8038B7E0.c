@@ -305,10 +305,10 @@ void demoCamInit(void) {
 #undef demoCamSetFov
 #undef demoCamChange
 
-#define func_8038C5D4 func_8038C5D4__demoCamRun
+#define demoCamRunHook demoCamRunHook__demoCamRun
 #define demoCamShakeUpdate demoCamShakeUpdate__demoCamRun
 
-extern s32 func_8038C5D4(void);
+extern s32 demoCamRunHook(void);
 void demoCamShakeUpdate(void);
 extern u8 D_8038D8E0[];
 extern u8 D_8038E0F0[];
@@ -319,10 +319,10 @@ void demoCamRun(void) {
         D_8038DB54 = 0;
         demoTaskDispatch(D_8038D8E0, 0, D_8038E0F0);
         demoCamShakeUpdate();
-        func_8038C5D4();
+        demoCamRunHook();
     }
 }
-#undef func_8038C5D4
+#undef demoCamRunHook
 #undef demoCamShakeUpdate
 
 
@@ -332,7 +332,7 @@ s32 demoCamReady(void) {
 }
 
 
-s32 func_8038BD48(void) {
+s32 demoCamStubTrue(void) {
     return 0x1;
 }
 
@@ -715,7 +715,7 @@ void demoCamShakeStart(s32 arg0, s32 arg1) {
 
 
 
-void func_8038C53C(s32 arg0) {
+void demoCamSetFlagDB4C(s32 arg0) {
     D_8038DB4C = arg0;
 }
 
@@ -729,7 +729,7 @@ s32 demoCamChange(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_8038C5D4(void) {
+s32 demoCamRunHook(void) {
     return 0x1;
 }
 

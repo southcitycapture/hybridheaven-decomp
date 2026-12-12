@@ -18,7 +18,7 @@ extern s32 func_80126CC0(void *, void (*)());
 extern void func_8001F74C();
 extern s32 func_8013B570(void *, s32, s32, s32, void (*)());
 extern void obj114BlendMotion();
-extern void func_802488D0();
+extern void obj114Destroy();
 extern u8 D_801BBC0D;
 extern u32 D_8025C708;
 extern s32 D_8025C7E0;
@@ -27,7 +27,7 @@ extern s32 D_8025C7E4;
 void func_802450F8(func_802450F8_Struct *arg0, s32 arg1) {
     func_802450F8_StructInner *temp_v1;
 
-    if (func_80126CC0(arg0, func_802488D0) != 0) {
+    if (func_80126CC0(arg0, obj114Destroy) != 0) {
         D_8025C708 = 0;
         func_8001F74C(arg0);
         arg0->unk2C |= 0x80;

@@ -313,11 +313,11 @@ s32 demo19Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E8084;
 extern s32 D_801E8088;
 
-#define demoLightSetAmbient demoLightSetAmbient__func_801E2290
+#define demoLightSetAmbient demoLightSetAmbient__demo19AmbientPulse
 extern void demoLightSetAmbient(s32, s32, s32);
 
 
-s32 func_801E2290()
+s32 demo19AmbientPulse()
 {
   f32 t;
   s32 v;
@@ -374,41 +374,41 @@ s32 demo19Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2290 func_801E2290__demo19Cut0Task1Thread0Act2
-extern s32 func_801E2290();
+#define demo19AmbientPulse demo19AmbientPulse__demo19Cut0Task1Thread0Act2
+extern s32 demo19AmbientPulse();
 
 s32 demo19Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2290();
+    demo19AmbientPulse();
     return 0x3;
 }
-#undef func_801E2290
+#undef demo19AmbientPulse
 
-#define func_801E2290 func_801E2290__demo19Cut0Task1Thread0Act3
-extern s32 func_801E2290();
+#define demo19AmbientPulse demo19AmbientPulse__demo19Cut0Task1Thread0Act3
+extern s32 demo19AmbientPulse();
 
 s32 demo19Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2290();
+    demo19AmbientPulse();
     return 0x4;
 }
-#undef func_801E2290
+#undef demo19AmbientPulse
 
-#define func_801E2290 func_801E2290__demo19Cut0Task1Thread0Act4
-extern s32 func_801E2290();
+#define demo19AmbientPulse demo19AmbientPulse__demo19Cut0Task1Thread0Act4
+extern s32 demo19AmbientPulse();
 
 s32 demo19Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E2290();
+    demo19AmbientPulse();
     return 0x5;
 }
-#undef func_801E2290
+#undef demo19AmbientPulse
 
-#define func_801E2290 func_801E2290__demo19Cut0Task1Thread0Act5
-extern s32 func_801E2290();
+#define demo19AmbientPulse demo19AmbientPulse__demo19Cut0Task1Thread0Act5
+extern s32 demo19AmbientPulse();
 
 s32 demo19Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E2290();
+    demo19AmbientPulse();
     return 0x5;
 }
-#undef func_801E2290
+#undef demo19AmbientPulse
 
 
 typedef struct demo19Cut0Task1Thread1Act0_Struct {
@@ -751,20 +751,20 @@ s32 demo19Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E8150;
 extern s32 D_801E8154;
 
-struct func_801E2EFC_StructLeaf {
+struct demo19Dobj2AlphaPulse_StructLeaf {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_801E2EFC_StructMid {
+struct demo19Dobj2AlphaPulse_StructMid {
     u8 pad[0x30];
-    struct func_801E2EFC_StructLeaf *unk30;
+    struct demo19Dobj2AlphaPulse_StructLeaf *unk30;
 };
-struct func_801E2EFC_StructRoot {
+struct demo19Dobj2AlphaPulse_StructRoot {
     u8 pad[8];
-    struct func_801E2EFC_StructMid *unk8;
+    struct demo19Dobj2AlphaPulse_StructMid *unk8;
 };
 
-s32 func_801E2EFC() {
+s32 demo19Dobj2AlphaPulse() {
     s32 temp_v1;
     s32 var_v0;
     f32 scale;
@@ -776,7 +776,7 @@ s32 func_801E2EFC() {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct func_801E2EFC_StructRoot *)(void *)D_8038D8D0)->unk8->unk30->unk4B = (u32)scale;
+    ((struct demo19Dobj2AlphaPulse_StructRoot *)(void *)D_8038D8D0)->unk8->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801E8154;
     if (temp_v1 >= 30) {
         if (D_801E8150 != 0) {
@@ -796,41 +796,41 @@ s32 demo19Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2EFC func_801E2EFC__demo19Cut0Task3Thread2Act2
-extern s32 func_801E2EFC();
+#define demo19Dobj2AlphaPulse demo19Dobj2AlphaPulse__demo19Cut0Task3Thread2Act2
+extern s32 demo19Dobj2AlphaPulse();
 
 s32 demo19Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801E2EFC();
+    demo19Dobj2AlphaPulse();
     return 0x3;
 }
-#undef func_801E2EFC
+#undef demo19Dobj2AlphaPulse
 
-#define func_801E2EFC func_801E2EFC__demo19Cut0Task3Thread2Act3
-extern s32 func_801E2EFC();
+#define demo19Dobj2AlphaPulse demo19Dobj2AlphaPulse__demo19Cut0Task3Thread2Act3
+extern s32 demo19Dobj2AlphaPulse();
 
 s32 demo19Cut0Task3Thread2Act3(s32 arg0, s32 arg1) {
-    func_801E2EFC();
+    demo19Dobj2AlphaPulse();
     return 0x4;
 }
-#undef func_801E2EFC
+#undef demo19Dobj2AlphaPulse
 
-#define func_801E2EFC func_801E2EFC__demo19Cut0Task3Thread2Act4
-extern s32 func_801E2EFC();
+#define demo19Dobj2AlphaPulse demo19Dobj2AlphaPulse__demo19Cut0Task3Thread2Act4
+extern s32 demo19Dobj2AlphaPulse();
 
 s32 demo19Cut0Task3Thread2Act4(s32 arg0, s32 arg1) {
-    func_801E2EFC();
+    demo19Dobj2AlphaPulse();
     return 0x5;
 }
-#undef func_801E2EFC
+#undef demo19Dobj2AlphaPulse
 
-#define func_801E2EFC func_801E2EFC__demo19Cut0Task3Thread2Act5
-extern s32 func_801E2EFC();
+#define demo19Dobj2AlphaPulse demo19Dobj2AlphaPulse__demo19Cut0Task3Thread2Act5
+extern s32 demo19Dobj2AlphaPulse();
 
 s32 demo19Cut0Task3Thread2Act5(s32 arg0, s32 arg1) {
-    func_801E2EFC();
+    demo19Dobj2AlphaPulse();
     return 0x5;
 }
-#undef func_801E2EFC
+#undef demo19Dobj2AlphaPulse
 
 
 

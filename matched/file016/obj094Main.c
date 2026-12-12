@@ -1,5 +1,5 @@
 #include "context.h"
-struct func_802488E8_StructArg {
+struct obj096PlayerScriptStart_StructArg {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad1[0x40 - 0x30];
@@ -14,7 +14,7 @@ extern void gobjDestroy(void *arg0);
 extern s32 func_80126944(void);
 extern s32 D_8024F518;
 
-void obj094Main(struct func_802488E8_StructArg *arg0, s32 arg1) {
+void obj094Main(struct obj096PlayerScriptStart_StructArg *arg0, s32 arg1) {
     if (D_8024F518 == 8 && func_80126944() == 1) {
         arg0->unk2C &= ~0xC00;
     } else {

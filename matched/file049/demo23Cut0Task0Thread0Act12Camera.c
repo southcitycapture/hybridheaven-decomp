@@ -1,5 +1,5 @@
 #include "context.h"
-void func_801E2044(void);
+void demo23CamTrackTask4Model(void);
 extern s32 D_801E703C;
 struct demo23Cut0Task4Thread0Act15_Struct {
     u8 pad[0xC];
@@ -18,7 +18,7 @@ s32 demo23Cut0Task0Thread0Act12Camera(s32 arg0, s32 arg1)
 {
   int new_var;
   u8 **pp;
-  func_801E2044();
+  demo23CamTrackTask4Model();
   if (demoGetTask(4)->unkC >= 0x14)
   {
     demoCamSetFov(33.2999992f);

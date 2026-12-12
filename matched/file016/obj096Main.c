@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_802488E8_StructBBBF0 {
+struct obj096PlayerScriptStart_StructBBBF0 {
     u8 pad0[0x198];
     f32 unk198;
     u8 pad1[0x4];
@@ -9,20 +9,20 @@ struct func_802488E8_StructBBBF0 {
     u8 pad3[0xF0C - 0x39D];
     u16 unkF0C;
 };
-extern struct func_802488E8_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
 extern s32 D_8024F510;
 extern s32 D_8024F518;
-struct func_80248C04_StrData {
+struct obj096PlayerScriptWalk_StrData {
     u8 pad0[0x12];
     s16 unk12;
 };
-struct func_80248C04_StrNode {
+struct obj096PlayerScriptWalk_StrNode {
     u8 pad0[0x2C];
-    struct func_80248C04_StrData *unk2C;
+    struct obj096PlayerScriptWalk_StrData *unk2C;
 };
-struct func_80248C04_StrGlob {
+struct obj096PlayerScriptWalk_StrGlob {
     u8 pad0[0xE0];
-    struct func_80248C04_StrNode *unkE0;
+    struct obj096PlayerScriptWalk_StrNode *unkE0;
     u8 pad1[0x198 - 0xE4];
     s32 unk198;
     u8 pad2[4];
@@ -32,7 +32,7 @@ struct func_80248C04_StrGlob {
     u8 pad4[0xF0C - 0xEF2];
     u16 unkF0C;
 };
-#define G ((struct func_80248C04_StrGlob *) &D_801BBBF0)
+#define G ((struct obj096PlayerScriptWalk_StrGlob *) &D_801BBBF0)
 extern void gobjDestroy(void *arg0);
 extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
@@ -92,7 +92,7 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern s32 func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
-extern void obj096CamLine3E9(void);
+extern void obj096CamScriptStep(void);
 extern s16 D_8024F51C;
 
 void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
@@ -133,14 +133,14 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
         func_8011AAF4(FILEPATH, 0x1C1, arg0, 0, 1, 10.0f, -100.0f, 10.0f, -55.0f, 10.0f, -33.0f, -12.2f, -18.6f, 0.0f, 35.0f, -1, -1);
         return;
     case 2:
-        obj096CamLine3E9();
+        obj096CamScriptStep();
         if (anim->unk1C == 0x03480042) {
             sndPlay(0x1FA);
             D_8024F518 = 3;
         }
         break;
     case 3: {
-        obj096CamLine3E9();
+        obj096CamScriptStep();
         NODES[1]->unk30->unkC -= 0.5;
         if ((f64)NODES[1]->unk30->unkC <= 10.0) {
             sndPlay(0x1FC);
@@ -151,10 +151,10 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
     }
     case 4:
     case 5:
-        obj096CamLine3E9();
+        obj096CamScriptStep();
         return;
     case 6: {
-        obj096CamLine3E9();
+        obj096CamScriptStep();
         G.unkDC->unk2C &= ~0xE0;
         G.unkDC->unk54 = 0;
         if ((f64)NODES[0]->unk30->unk8 <= -239.0) {

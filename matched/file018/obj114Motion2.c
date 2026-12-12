@@ -2,7 +2,7 @@
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern void *func_8013A334(void *, void *, void *, u16);
-s32 obj114CamLine182(s32 arg0);
+s32 obj114CamIfPlayerLow(s32 arg0);
 typedef struct obj114CamLine4F5_StructN {
     u8 pad0[4];
     f32 unk4;
@@ -45,7 +45,7 @@ void obj114Motion2(obj114Motion2_Struct *arg0, s32 arg1) {
     s16 t;
 
     sp6C = arg0->unk5C;
-    if (obj114CamLine182((s32)arg0) == 0) {
+    if (obj114CamIfPlayerLow((s32)arg0) == 0) {
         func_80010550(arg1, sp6C);
         func_8013A334(sp60, arg1, sp6C, 6);
         D_8011AAF4(D_8025C2C8, 0x4D8, arg0, 0, 1, 4.0f, 80.0f, 219.0f, 345.0f, 4294967296.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);

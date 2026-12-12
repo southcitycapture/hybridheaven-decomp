@@ -346,7 +346,7 @@ s32 demo11Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 D_801E6934;
 
-void func_801E2CF8(void)
+void demo11LightSweep(void)
 {
   demoLightSetDir(0, *(((s8 *) (&D_801E6934)) + 3), 0, 0);
   ;
@@ -374,41 +374,41 @@ s32 demo11Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2CF8 func_801E2CF8__demo11Cut0Task1Thread0Act2
-extern void func_801E2CF8(void);
+#define demo11LightSweep demo11LightSweep__demo11Cut0Task1Thread0Act2
+extern void demo11LightSweep(void);
 
 s32 demo11Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2CF8();
+    demo11LightSweep();
     return 0x3;
 }
-#undef func_801E2CF8
+#undef demo11LightSweep
 
-#define func_801E2CF8 func_801E2CF8__demo11Cut0Task1Thread0Act3
-extern void func_801E2CF8(void);
+#define demo11LightSweep demo11LightSweep__demo11Cut0Task1Thread0Act3
+extern void demo11LightSweep(void);
 
 s32 demo11Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2CF8();
+    demo11LightSweep();
     return 0x4;
 }
-#undef func_801E2CF8
+#undef demo11LightSweep
 
-#define func_801E2CF8 func_801E2CF8__demo11Cut0Task1Thread0Act4
-extern void func_801E2CF8(void);
+#define demo11LightSweep demo11LightSweep__demo11Cut0Task1Thread0Act4
+extern void demo11LightSweep(void);
 
 s32 demo11Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E2CF8();
+    demo11LightSweep();
     return 0x5;
 }
-#undef func_801E2CF8
+#undef demo11LightSweep
 
-#define func_801E2CF8 func_801E2CF8__demo11Cut0Task1Thread0Act5
-extern void func_801E2CF8(void);
+#define demo11LightSweep demo11LightSweep__demo11Cut0Task1Thread0Act5
+extern void demo11LightSweep(void);
 
 s32 demo11Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E2CF8();
+    demo11LightSweep();
     return 0x5;
 }
-#undef func_801E2CF8
+#undef demo11LightSweep
 
 extern s32 demoLoadKindFiles(s32, void *);
 
@@ -934,13 +934,13 @@ s32 demo11Cut0Task3Thread6Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E69F8;
 extern s32 D_801E69FC;
 
-void func_801E3CA4(void) {
+void demo11MeshPart6PulseReset(void) {
     D_801E69F8 = 0;
     D_801E69FC = 0;
 }
 
 
-s32 func_801E3CB8() {
+s32 demo11MeshPart6PulseStep() {
     f32 t;
     u8 v;
 
@@ -965,23 +965,23 @@ done:
     }
 }
 
-#define func_801E3CA4 func_801E3CA4__demo11Cut0Task3Thread6Act1
-extern void func_801E3CA4(void);
+#define demo11MeshPart6PulseReset demo11MeshPart6PulseReset__demo11Cut0Task3Thread6Act1
+extern void demo11MeshPart6PulseReset(void);
 
 s32 demo11Cut0Task3Thread6Act1(s32 arg0, s32 arg1) {
-    func_801E3CA4();
+    demo11MeshPart6PulseReset();
     return 0x2;
 }
-#undef func_801E3CA4
+#undef demo11MeshPart6PulseReset
 
-#define func_801E3CB8 func_801E3CB8__demo11Cut0Task3Thread6Act2
-extern s32 func_801E3CB8();
+#define demo11MeshPart6PulseStep demo11MeshPart6PulseStep__demo11Cut0Task3Thread6Act2
+extern s32 demo11MeshPart6PulseStep();
 
 s32 demo11Cut0Task3Thread6Act2(s32 arg0, s32 arg1) {
-    func_801E3CB8();
+    demo11MeshPart6PulseStep();
     return 0x2;
 }
-#undef func_801E3CB8
+#undef demo11MeshPart6PulseStep
 
 
 s32 demo11Cut0Task3Thread6Act3Hold(s32 arg0, s32 arg1) {

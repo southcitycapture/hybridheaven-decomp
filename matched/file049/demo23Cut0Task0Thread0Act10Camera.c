@@ -48,7 +48,7 @@ s32 demo23Cut0Task0Thread0Act10Camera(s32 arg0, s32 arg1) {
         L4->f8 = 0.0f;
         L4->fC = 128.300003f;
         L4->s12 = 0x12DA;
-        func_801E2044();
+        demo23CamTrackTask4Model();
         return 0xB;
     }
     return 0xA;

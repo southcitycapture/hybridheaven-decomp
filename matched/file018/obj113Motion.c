@@ -39,7 +39,7 @@ void obj113Motion(struct obj113Motion_Struct *arg0, void *arg1) {
     f32 dy, dx, dz;
 
     sp54 = arg0->unk5C;
-    if (func_80242620() != 0) return;
+    if (obj113HitPlayerNear() != 0) return;
     if (D_80242714(arg0) != 0) return;
     if (!(arg0->unk9C & 8)) {
         if (arg0->unk30 & 0x10) {

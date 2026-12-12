@@ -42,5 +42,5 @@ void obj082PlayerAct5(u16 *arg0, struct obj082PlayerAct5_S3 *arg1) {
             gobjSetMidProc(arg0, obj082PlayerActs);
         }
     }
-    func_80243CC0(arg0, (s32)arg1);
+    obj082PartsUpdate(arg0, (s32)arg1);
 }

@@ -18,7 +18,7 @@ extern u16 D_801CD0C0[];
 extern u8 D_801CD0C4[];
 extern vsModelCreate_StructCopy D_801CD1A0;
 extern u16 D_801CFDAC[];
-extern void func_801C8328();
+extern void vsModelOnCreate();
 
 void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
 {
@@ -29,6 +29,6 @@ void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
     saved = D_801CFDAC[arg0->unk90] = battleModeGetCreature(arg0->unk90, D_801CFDA8[arg0->unk90]);
     ok = func_80126A0C(arg0, **gKindTable[saved], 0);
     if (ok) {
-        modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], func_801C8328, D_801CD0C0[arg0->unk90]);
+        modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], vsModelOnCreate, D_801CD0C0[arg0->unk90]);
     }
 }

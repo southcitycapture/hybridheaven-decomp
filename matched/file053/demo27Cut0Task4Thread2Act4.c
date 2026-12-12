@@ -6,7 +6,7 @@ s32 demo27Cut0Task4Thread2Act4(s32 arg0, s32 arg1) {
     demo26Actor11ESetWhiteAlpha((u32)(-128.0f * q + 255.0f) & 0xFF);
     if (demoFrameTimerElapsed(4, 2, 0x5A) != 0) {
         demoFrameTimerStop(4, 2);
-        func_801E66F4();
+        demo27Task4ModelJitterStart();
         demoFrameTimerStart(4, 2);
         return 5;
     }

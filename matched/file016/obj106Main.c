@@ -46,8 +46,8 @@ extern s32 randInt(s32);
 extern s32 func_80150584(void);
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 typedef struct obj106Main_StructSelf {
@@ -117,14 +117,14 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     if (arg0->unk90-- == 0) {
         arg0->unk90 = randInt(0x19) + 5;
         sp80 = randInt(2) % 2;
-        func_80241F1C(randInt(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
+        a04S05DemoEmitterACreate(randInt(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
         if (D_80249958[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        func_80241FD0(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
+        a04S05DemoEmitterBCreate(D_802497A8[D_80249958[idx].unk0].x, D_802497A8[D_80249958[idx].unk0].y, D_802497A8[D_80249958[idx].unk0].z, D_802497A8[D_80249958[idx].unk0].z != D_802497A8[0].z);
         arg0->unk92 = D_80249958[idx].unk2;
     }
 }

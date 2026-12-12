@@ -131,11 +131,11 @@ extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void demoActor2DTalkAnim(s32);
 extern void demoActor2DSetChild(s32);
 extern void demoActor2DSetChildVisible(s32);
-extern void func_801E2044(void);
+extern void demo23CamTrackTask4Model(void);
 extern void demoCamSetEye(f32, f32, f32);
 extern void demoCamSetFov(f32);
 extern void demoCamSetNear(f32);
-extern void func_8038C53C(s32);
+extern void demoCamSetFlagDB4C(s32);
 extern void demoTalkStart(f32 arg0, void *arg1);
 extern void demoSoundPlay(s32);
 extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
@@ -143,7 +143,7 @@ extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 
 
 s32 demo23Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
-    func_8038C53C(1);
+    demoCamSetFlagDB4C(1);
     demoCamSetNear(5.0);
     demoSoundPlay(0x74);
     demoCamSetFov(33.2999992f);
@@ -242,7 +242,7 @@ s32 demo23Cut0Task0Thread0Act9Camera(s32 arg0, s32 arg1) {
 
 
 
-void func_801E2044(void) {
+void demo23CamTrackTask4Model(void) {
     u8 *temp_v0;
     u8 *temp_v0_2;
 
@@ -299,23 +299,23 @@ s32 demo23Cut0Task0Thread0Act10Camera(s32 arg0, s32 arg1) {
         L4->f8 = 0.0f;
         L4->fC = 128.300003f;
         L4->s12 = 0x12DA;
-        func_801E2044();
+        demo23CamTrackTask4Model();
         return 0xB;
     }
     return 0xA;
 }
 
-#define func_801E2044 func_801E2044__demo23Cut0Task0Thread0Act11
-void func_801E2044(void);
+#define demo23CamTrackTask4Model demo23CamTrackTask4Model__demo23Cut0Task0Thread0Act11
+void demo23CamTrackTask4Model(void);
 
 s32 demo23Cut0Task0Thread0Act11(s32 arg0, s32 arg1) {
-    func_801E2044();
+    demo23CamTrackTask4Model();
     return 0xC;
 }
-#undef func_801E2044
+#undef demo23CamTrackTask4Model
 
-#define func_801E2044 func_801E2044__demo23Cut0Task0Thread0Act12Camera
-void func_801E2044(void);
+#define demo23CamTrackTask4Model demo23CamTrackTask4Model__demo23Cut0Task0Thread0Act12Camera
+void demo23CamTrackTask4Model(void);
 struct demo23Cut0Task4Thread0Act15_Struct {
     u8 pad[0xC];
     s32 unkC;
@@ -326,7 +326,7 @@ s32 demo23Cut0Task0Thread0Act12Camera(s32 arg0, s32 arg1)
 {
   int new_var;
   u8 **pp;
-  func_801E2044();
+  demo23CamTrackTask4Model();
   if (demoGetTask(4)->unkC >= 0x14)
   {
     demoCamSetFov(33.2999992f);
@@ -342,7 +342,7 @@ s32 demo23Cut0Task0Thread0Act12Camera(s32 arg0, s32 arg1)
   }
   return 0xC;
 }
-#undef func_801E2044
+#undef demo23CamTrackTask4Model
 
 
 
@@ -364,21 +364,21 @@ s32 demo23Cut0Task0Thread0Act13Camera(s32 arg0, s32 arg1) {
 
 s32 demo23Cut0Task0Thread0Act14(s32 arg0, s32 arg1) {
     if (D_801E703C >= 0x3D) {
-        func_801E2044();
+        demo23CamTrackTask4Model();
         return 0xF;
     }
     D_801E703C = D_801E703C + 1;
     return 0xE;
 }
 
-#define func_801E2044 func_801E2044__demo23Cut0Task0Thread0Act15
-void func_801E2044(void);
+#define demo23CamTrackTask4Model demo23CamTrackTask4Model__demo23Cut0Task0Thread0Act15
+void demo23CamTrackTask4Model(void);
 
 s32 demo23Cut0Task0Thread0Act15(s32 arg0, s32 arg1) {
-    func_801E2044();
+    demo23CamTrackTask4Model();
     return 0xF;
 }
-#undef func_801E2044
+#undef demo23CamTrackTask4Model
 
 
 

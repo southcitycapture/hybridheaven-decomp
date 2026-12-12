@@ -1,19 +1,19 @@
 #include "common.h"
-typedef struct func_801F10C8_Struct_Inner2 {
+typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
-} func_801F10C8_Struct_Inner2;
-typedef struct func_801F10C8_Struct_Inner {
+} playerTestFlag20Or880_Struct_Inner2;
+typedef struct playerTestFlag20Or880_Struct_Inner {
     u8 pad0[0x68];
-    func_801F10C8_Struct_Inner2 *unk68;
-} func_801F10C8_Struct_Inner;
-typedef struct func_801F10C8_Struct {
+    playerTestFlag20Or880_Struct_Inner2 *unk68;
+} playerTestFlag20Or880_Struct_Inner;
+typedef struct playerTestFlag20Or880_Struct {
     u8 pad0[0xDC];
-    func_801F10C8_Struct_Inner *unkDC;
+    playerTestFlag20Or880_Struct_Inner *unkDC;
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
-} func_801F10C8_Struct;
-extern func_801F10C8_Struct D_801BBBF0;
+} playerTestFlag20Or880_Struct;
+extern playerTestFlag20Or880_Struct D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 

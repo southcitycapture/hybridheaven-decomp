@@ -27,7 +27,7 @@ extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C(void *);
 extern s32 func_8013B570(void *, s32, s32, s32, void *);
 extern void obj113WaitFlag13E(void *, s32);
-extern void func_80243F08();
+extern void obj113Destroy();
 extern u8 D_801BBC0D;
 extern s32 D_8025C6E0;
 extern s32 D_8025C6E4;
@@ -48,7 +48,7 @@ s32 obj113Main(struct obj113Main_Struct *arg0, s32 arg1) {
     struct obj113Main_Inner *p;
     s32 i;
 
-    ret = func_80126CC0(arg0, func_80243F08);
+    ret = func_80126CC0(arg0, obj113Destroy);
     if (ret != 0) {
         func_8001F74C(arg0);
         if (D_801BBC0D == 0) {

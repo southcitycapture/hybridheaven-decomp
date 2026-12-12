@@ -1,7 +1,7 @@
 #include "context.h"
-extern s32 func_801E40BC(void);
+extern s32 demo20Dobj0AlphaPulse(void);
 
 s32 demo20Cut0Task3Thread0Act6(s32 arg0, s32 arg1) {
-    func_801E40BC();
+    demo20Dobj0AlphaPulse();
     return 0x7;
 }

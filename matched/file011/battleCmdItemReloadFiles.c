@@ -22,7 +22,7 @@ s32 battleCmdItemReloadFiles(s32 arg0) {
     if (D_801BBC1C == 0xA || D_801BBC1C == 0xB) {
         p = c.v;
         n = 4;
-    } else if (func_80236C9C() != 0) {
+    } else if (gameFlag1ASet() != 0) {
         p = b.v;
         n = 4;
     } else {

@@ -1,9 +1,9 @@
 #include "context.h"
-typedef struct func_802507D8_Struct {
+typedef struct obj064Actor30DestroyDelay_Struct {
     u8 pad[0x90];
     u16 unk90;
-} func_802507D8_Struct;
-void func_802507D8(func_802507D8_Struct *arg0, void *arg1);
+} obj064Actor30DestroyDelay_Struct;
+void obj064Actor30DestroyDelay(obj064Actor30DestroyDelay_Struct *arg0, void *arg1);
 struct obj064Actor30Effects_Struct {
     u8 pad[0x92];
     u16 unk92;
@@ -48,6 +48,6 @@ void obj064Actor30CamLine5B0(obj064Actor30CamLine5B0_Struct *arg0, obj064Actor30
         (*arg1)->unk22 = 0;
         func_80133980(0x7B);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_802507D8);
+        gobjSetMidProc(arg0, obj064Actor30DestroyDelay);
     }
 }

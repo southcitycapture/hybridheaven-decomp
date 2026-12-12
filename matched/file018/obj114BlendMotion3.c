@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct obj114ChildCSound_StructGlobal {
+typedef struct obj114ChildCInit_StructGlobal {
     u8 pad0[0x104];
     u16 unk104;
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
-} obj114ChildCSound_StructGlobal;
-extern obj114ChildCSound_StructGlobal D_801BBBF0;
+} obj114ChildCInit_StructGlobal;
+extern obj114ChildCInit_StructGlobal D_801BBBF0;
 struct obj114BlendMotion23_StructC {
     s32 unk0;
     s32 unk4;
@@ -24,7 +24,7 @@ extern s32 func_80010550();
 extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
-extern s32 obj114CamLine14D();
+extern s32 obj114FightUpdate();
 typedef struct obj114BlendMotion4_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -152,7 +152,7 @@ void obj114BlendMotion3(obj114BlendMotion5_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C |= 0x80;
-    if (obj114CamLine14D() != 0) {
+    if (obj114FightUpdate() != 0) {
         return;
     }
     if (D_8025C6FA != 0) {

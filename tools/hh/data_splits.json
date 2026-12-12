@@ -89,7 +89,7 @@
       "0x801F4620",
       "0x5E0"
     ],
-    "function": "func_801EF550",
+    "function": "demo01Cut3SpinLights",
     "after": {
       "demo01Cut1Task1Thread0Act4Hold": "tools/hh/data_storage/file027/801E1BE0.after_801EACEC.c",
       "demo01Cut1Task3Thread0Act4Hold": "tools/hh/data_storage/file027/801E1BE0.after_801EB464.c",

@@ -1,7 +1,7 @@
 #include "context.h"
 
 s32 demo06Cut0Task6Thread0Act16(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 0x10;
     }
     D_80089354 = 0;

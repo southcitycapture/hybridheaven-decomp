@@ -397,7 +397,7 @@ void obj060Idle(s32 arg0, s32 arg1) {
 
 extern void obj060Actor30Place();
 
-void obj060Actor30Load(s32 arg0, s32 arg1) {
+void obj060Actor30Init(s32 arg0, s32 arg1) {
     func_8013B570(arg0, 0x30, 0, 4, obj060Actor30Place);
 }
 #undef obj060Actor30Place

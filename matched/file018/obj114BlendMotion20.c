@@ -17,7 +17,7 @@ void obj114BlendMotion20(obj114BlendMotion20_Struct *arg0, s32 arg1) {
     obj114BlendMotion16_StructInner *sp28;
 
     sp28 = arg0->unk5C;
-    if ((obj114CamLine14D() == 0) && (func_8012CE9C(arg1, sp28, D_80258F3C, 0xA) == 0)) {
+    if ((obj114FightUpdate() == 0) && (func_8012CE9C(arg1, sp28, D_80258F3C, 0xA) == 0)) {
         func_80010550(arg1, sp28);
         temp_v1_2 = (arg0->unk24->unk2C->unk12 - func_8001EF38(D_801BBCD0->unk2C->unk4 - arg0->unk24->unk2C->unk4, D_801BBCD0->unk2C->unkC - arg0->unk24->unk2C->unkC)) & 0x1FFF & 0xFFFF;
         if ((temp_v1_2 < 0x200) || ((temp_v1_2 >= 0x1E01) && (temp_v1_2 < 0x1FFF))) {

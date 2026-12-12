@@ -577,7 +577,7 @@ void cpuArmoredBossAttackThink(cpuArmoredBossAttackThink_Struct *arg0, s32 arg1)
 
 extern void func_8022A834();
 
-void func_8038DDD4(u8 *arg0) {
+void cpuArmoredBossChooseDefense(u8 *arg0) {
     if (*(f32 *)&D_801BC3D8[0x3A8] < 15.0) {
         arg0[0xA5] = 0;
         return;

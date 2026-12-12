@@ -10,5 +10,5 @@ void obj053Cue(obj053PlayerAct2_StructObj *arg0, s32 arg1) {
         arg0->counter = 0;
         gobjSetMidProc(arg0, obj053CamLine309);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }

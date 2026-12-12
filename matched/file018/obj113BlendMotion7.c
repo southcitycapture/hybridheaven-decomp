@@ -29,7 +29,7 @@ void obj113BlendMotion7(struct obj113BlendMotion7_Struct *arg0, s32 arg1) {
     s32 flags;
     s32 done;
 
-    if (func_80242620() == 0 && D_80242714(arg0) == 0 && func_8012CE9C(arg1, sp2C, D_80258DB0, 10) == 0) {
+    if (obj113HitPlayerNear() == 0 && D_80242714(arg0) == 0 && func_8012CE9C(arg1, sp2C, D_80258DB0, 10) == 0) {
         func_80010550(arg1, *pp);
         done = arg0->unk94-- == 0;
         if (done) {

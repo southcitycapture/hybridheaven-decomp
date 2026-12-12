@@ -109,7 +109,7 @@ extern s32 demoActor2DMotionDone(void);
 extern s32 demoActor141MotionDone(void);
 extern s32 demo02Actor2FIsBlending();
 extern s32 demo02Actor2FIsMotionEnded();
-extern s32 func_8038C9D8();
+extern s32 demoFadeFlagIsSet();
 extern s32 demoTalkUpdate(void);
 extern s32 func_8038D850;
 extern u8 D_8017AE98[];
@@ -3110,7 +3110,7 @@ s32 demo06Cut0Task6Thread0Act0Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act1(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 1;
     }
     D_80089354 = 0;
@@ -3143,7 +3143,7 @@ s32 demo06Cut0Task6Thread0Act5Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act6(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 6;
     }
     D_80089354 = 0;
@@ -3154,7 +3154,7 @@ s32 demo06Cut0Task6Thread0Act6(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act7(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 0x7;
     }
     return 0x8;
@@ -3175,7 +3175,7 @@ s32 demo06Cut0Task6Thread0Act8Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act9(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 9;
     }
     if (demoFadeBoardIsBusy() != 0) {
@@ -3200,7 +3200,7 @@ s32 demo06Cut0Task6Thread0Act10Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act11(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 0xB;
     }
     if (demoFadeBoardIsBusy() != 0) {
@@ -3224,7 +3224,7 @@ s32 demo06Cut0Task6Thread0Act12Wait(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act13(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 13;
     }
     D_80089354 = 0;
@@ -3246,7 +3246,7 @@ s32 demo06Cut0Task6Thread0Act15(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act16(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 0x10;
     }
     D_80089354 = 0;
@@ -3258,7 +3258,7 @@ s32 demo06Cut0Task6Thread0Act16(s32 arg0, s32 arg1) {
 
 
 s32 demo06Cut0Task6Thread0Act17(s32 arg0, s32 arg1) {
-    if (func_8038C9D8() != 0) {
+    if (demoFadeFlagIsSet() != 0) {
         return 0x11;
     }
     return 0x12;

@@ -18,11 +18,11 @@ struct obj139Main_X {
     u8 pad0[0x30];
     struct obj139Main_Y *unk30;
 };
-extern u8 func_80242FE8[];
+extern u8 obj139WaitFlag1A1[];
 struct obj139WaitFlag1A2_Struct;
 extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 extern void func_80020744(s32);
-extern void func_802436A8();
+extern void obj139SegIdle();
 extern void func_8012636C(void *, s32);
 
 void obj139Main(void *arg0, struct obj139Main_X **arg1) {
@@ -52,8 +52,8 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
         ((u8 *)&D_801BBBF0)[0xF23] = 0x96;
         ((u8 *)&D_801BBBF0)[0xF24] = 1;
         ((u8 *)&D_801BBBF0)[0xF25] = 1;
-        gobjSetMidProc((s32)arg0, func_802436A8);
+        gobjSetMidProc((s32)arg0, obj139SegIdle);
     } else {
-        gobjSetMidProc((s32)arg0, func_80242FE8);
+        gobjSetMidProc((s32)arg0, obj139WaitFlag1A1);
     }
 }

@@ -14,7 +14,7 @@ struct battleCmdCButtonSetLayout_Struct {
     u8 unk6B;
 };
 
-s32 func_80236C9C();
+s32 gameFlag1ASet();
 extern u8 D_801BCC20;
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 extern s16 D_80240894;
@@ -25,7 +25,7 @@ void battleCmdCButtonSetLayout(void) {
         D_80240880.unk12 = 0x34;
         D_80240894 = D_80240880.unk10 + 0x64;
         D_80240880.unk16 = 0x47;
-        if (func_80236C9C() != 0) {
+        if (gameFlag1ASet() != 0) {
             D_80240880.unk14 = 0xC8;
             D_80240880.unk16 = 0xC3;
         }

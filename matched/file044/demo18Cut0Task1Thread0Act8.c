@@ -1,7 +1,7 @@
 #include "context.h"
-extern s32 func_801E2E34();
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act8(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x9;
 }

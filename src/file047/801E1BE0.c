@@ -47,12 +47,12 @@ s32 demo21Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#define D_801E3C2C D_801E3C2C__func_801E1D74
-#define D_801E3C30 D_801E3C30__func_801E1D74
-#define D_801E3C34 D_801E3C34__func_801E1D74
-#define D_801E3C38 D_801E3C38__func_801E1D74
-#define D_801E3C3C D_801E3C3C__func_801E1D74
-#define demoLightSetAmbient demoLightSetAmbient__func_801E1D74
+#define D_801E3C2C D_801E3C2C__demo21AmbientCycle
+#define D_801E3C30 D_801E3C30__demo21AmbientCycle
+#define D_801E3C34 D_801E3C34__demo21AmbientCycle
+#define D_801E3C38 D_801E3C38__demo21AmbientCycle
+#define D_801E3C3C D_801E3C3C__demo21AmbientCycle
+#define demoLightSetAmbient demoLightSetAmbient__demo21AmbientCycle
 extern s32 D_801E3C2C;
 extern s32 D_801E3C30;
 extern void demoLightSetAmbient(s32 arg0, s32 arg1, s32 arg2);
@@ -62,7 +62,7 @@ extern f32 D_801E3C34;
 extern f32 D_801E3C38;
 extern f32 D_801E3C3C;
 
-s32 func_801E1D74(void) {
+s32 demo21AmbientCycle(void) {
     f32 temp_fv0;
     f32 var_fv1;
     f32 var_fa0;
@@ -197,10 +197,10 @@ s32 demo21Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-extern s32 func_801E1D74();
+extern s32 demo21AmbientCycle();
 
 s32 demo21Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E1D74();
+    demo21AmbientCycle();
     return 0x2;
 }
 
@@ -469,19 +469,19 @@ s32 demo21Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
 
 extern s32 D_801E3CE4;
 extern s32 D_801E3CE8;
-struct func_801E2D58_StructLeaf {
+struct demo21Dobj0AlphaPulse_StructLeaf {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_801E2D58_StructMid {
+struct demo21Dobj0AlphaPulse_StructMid {
     u8 pad[0x30];
-    struct func_801E2D58_StructLeaf *unk30;
+    struct demo21Dobj0AlphaPulse_StructLeaf *unk30;
 };
-struct func_801E2D58_StructRoot {
-    struct func_801E2D58_StructMid *unk0;
+struct demo21Dobj0AlphaPulse_StructRoot {
+    struct demo21Dobj0AlphaPulse_StructMid *unk0;
 };
 
-s32 func_801E2D58() {
+s32 demo21Dobj0AlphaPulse() {
     s32 temp_v1;
     s32 var_v0;
     f32 scale;
@@ -493,7 +493,7 @@ s32 func_801E2D58() {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct func_801E2D58_StructRoot *)D_8038D8D0)->unk0->unk30->unk4B = (u32)scale;
+    ((struct demo21Dobj0AlphaPulse_StructRoot *)D_8038D8D0)->unk0->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801E3CE8;
     if (temp_v1 >= 30) {
         if (D_801E3CE4 != 0) {
@@ -513,14 +513,14 @@ s32 demo21Cut0Task3Thread0Act2(s32 arg0, s32 arg1) {
     return 3;
 }
 
-#define func_801E2D58 func_801E2D58__demo21Cut0Task3Thread0Act3
-extern s32 func_801E2D58();
+#define demo21Dobj0AlphaPulse demo21Dobj0AlphaPulse__demo21Cut0Task3Thread0Act3
+extern s32 demo21Dobj0AlphaPulse();
 
 s32 demo21Cut0Task3Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2D58();
+    demo21Dobj0AlphaPulse();
     return 0x3;
 }
-#undef func_801E2D58
+#undef demo21Dobj0AlphaPulse
 
 
 extern s32 demoCopyTask(s32, void *);
@@ -538,20 +538,20 @@ s32 demo21Cut0Task3Thread1Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E3CFC;
 extern s32 D_801E3D00;
 
-struct func_801E2F1C_StructLeaf {
+struct demo21Dobj1AlphaPulse_StructLeaf {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_801E2F1C_StructMid {
+struct demo21Dobj1AlphaPulse_StructMid {
     u8 pad[0x30];
-    struct func_801E2F1C_StructLeaf *unk30;
+    struct demo21Dobj1AlphaPulse_StructLeaf *unk30;
 };
-struct func_801E2F1C_StructRoot {
+struct demo21Dobj1AlphaPulse_StructRoot {
     u8 pad[4];
-    struct func_801E2F1C_StructMid *unk4;
+    struct demo21Dobj1AlphaPulse_StructMid *unk4;
 };
 
-s32 func_801E2F1C() {
+s32 demo21Dobj1AlphaPulse() {
     s32 temp_v1;
     s32 var_v0;
     f32 scale;
@@ -563,7 +563,7 @@ s32 func_801E2F1C() {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct func_801E2F1C_StructRoot *)D_8038D8D0)->unk4->unk30->unk4B = (u32)scale;
+    ((struct demo21Dobj1AlphaPulse_StructRoot *)D_8038D8D0)->unk4->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801E3D00;
     if (temp_v1 >= 30) {
         if (D_801E3CFC != 0) {
@@ -583,14 +583,14 @@ s32 demo21Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2F1C func_801E2F1C__demo21Cut0Task3Thread1Act2
-extern s32 func_801E2F1C();
+#define demo21Dobj1AlphaPulse demo21Dobj1AlphaPulse__demo21Cut0Task3Thread1Act2
+extern s32 demo21Dobj1AlphaPulse();
 
 s32 demo21Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
-    func_801E2F1C();
+    demo21Dobj1AlphaPulse();
     return 0x2;
 }
-#undef func_801E2F1C
+#undef demo21Dobj1AlphaPulse
 
 
 
@@ -607,11 +607,11 @@ s32 demo21Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E3D10;
 extern s32 D_801E3D14;
 
-struct func_801E30E0_S3 { u8 pad[8]; f32 unk8; };
-struct func_801E30E0_S2 { u8 pad[0x30]; struct func_801E30E0_S3 *unk30; };
-struct func_801E30E0_S1 { u8 pad[8]; struct func_801E30E0_S2 *unk8; };
+struct demo21Dobj2BobY_S3 { u8 pad[8]; f32 unk8; };
+struct demo21Dobj2BobY_S2 { u8 pad[0x30]; struct demo21Dobj2BobY_S3 *unk30; };
+struct demo21Dobj2BobY_S1 { u8 pad[8]; struct demo21Dobj2BobY_S2 *unk8; };
 
-s32 func_801E30E0() {
+s32 demo21Dobj2BobY() {
     s32 v;
     u32 t;
     s32 n;
@@ -624,7 +624,7 @@ s32 func_801E30E0() {
     }
     q = (f32)v / 60.0f;
     t = (u32)(-190.0f * q + 190.0f) & 0xFF;
-    ((struct func_801E30E0_S1 *)D_8038D8D0)->unk8->unk30->unk8 = (f32)t;
+    ((struct demo21Dobj2BobY_S1 *)D_8038D8D0)->unk8->unk30->unk8 = (f32)t;
     D_801E3D14++;
     n = D_801E3D14;
     if (n >= 0x3C) {
@@ -645,14 +645,14 @@ s32 demo21Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E30E0 func_801E30E0__demo21Cut0Task3Thread2Act2
-extern s32 func_801E30E0();
+#define demo21Dobj2BobY demo21Dobj2BobY__demo21Cut0Task3Thread2Act2
+extern s32 demo21Dobj2BobY();
 
 s32 demo21Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801E30E0();
+    demo21Dobj2BobY();
     return 0x2;
 }
-#undef func_801E30E0
+#undef demo21Dobj2BobY
 
 
 
@@ -669,23 +669,23 @@ s32 demo21Cut0Task3Thread3Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E3D24;
 extern s32 D_801E3D28;
 
-struct func_801E32D0_StructB {
+struct demo21Dobj3ScalePulse_StructB {
     u8 pad[0x18];
     f32 a;
     f32 b;
     f32 c;
 };
-struct func_801E32D0_StructA {
+struct demo21Dobj3ScalePulse_StructA {
     u8 pad[0x30];
-    struct func_801E32D0_StructB *unk30;
+    struct demo21Dobj3ScalePulse_StructB *unk30;
 };
 
-struct func_801E32D0_StructRoot {
+struct demo21Dobj3ScalePulse_StructRoot {
     u8 pad[0xC];
-    struct func_801E32D0_StructA *unkC;
+    struct demo21Dobj3ScalePulse_StructA *unkC;
 };
 
-s32 func_801E32D0(void) {
+s32 demo21Dobj3ScalePulse(void) {
     f32 t;
     f32 d;
     s32 v1;
@@ -698,9 +698,9 @@ s32 func_801E32D0(void) {
     }
     d = (f32) v / 60.0f;
     t = 4.0f * d + 1.0f;
-    ((struct func_801E32D0_StructRoot *)D_8038D8D0)->unkC->unk30->a = t;
-    ((struct func_801E32D0_StructRoot *)D_8038D8D0)->unkC->unk30->b = t;
-    ((struct func_801E32D0_StructRoot *)D_8038D8D0)->unkC->unk30->c = t;
+    ((struct demo21Dobj3ScalePulse_StructRoot *)D_8038D8D0)->unkC->unk30->a = t;
+    ((struct demo21Dobj3ScalePulse_StructRoot *)D_8038D8D0)->unkC->unk30->b = t;
+    ((struct demo21Dobj3ScalePulse_StructRoot *)D_8038D8D0)->unkC->unk30->c = t;
     D_801E3D28 += 1;
     v1 = D_801E3D28;
     if (v1 >= 0x3C) {
@@ -721,14 +721,14 @@ s32 demo21Cut0Task3Thread3Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E32D0 func_801E32D0__demo21Cut0Task3Thread3Act2
-extern s32 func_801E32D0();
+#define demo21Dobj3ScalePulse demo21Dobj3ScalePulse__demo21Cut0Task3Thread3Act2
+extern s32 demo21Dobj3ScalePulse();
 
 s32 demo21Cut0Task3Thread3Act2(s32 arg0, s32 arg1) {
-    func_801E32D0();
+    demo21Dobj3ScalePulse();
     return 0x2;
 }
-#undef func_801E32D0
+#undef demo21Dobj3ScalePulse
 
 
 

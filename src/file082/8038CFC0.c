@@ -636,7 +636,7 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
 
 extern void func_8022A834(void *, void *);
 
-void func_8038D950(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuBeastShockwaveChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

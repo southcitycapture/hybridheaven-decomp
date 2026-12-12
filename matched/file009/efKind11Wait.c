@@ -24,7 +24,7 @@ typedef struct efKind11Wait_Elem {
 extern void efWanderXZ(s32, s32, s32);
 extern void sndPlay(s32);
 extern u8 efKind11ShrinkOwner[];
-extern u8 func_801D277C[];
+extern u8 efKind11FadeOut[];
 
 void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1) {
     u16 i;
@@ -46,7 +46,7 @@ void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1) {
             gobjSetMidProc(arg0, (s32)efKind11ShrinkOwner);
         } else {
             sndPlay(0x10F);
-            gobjSetMidProc(arg0, (s32)func_801D277C);
+            gobjSetMidProc(arg0, (s32)efKind11FadeOut);
         }
     }
 }

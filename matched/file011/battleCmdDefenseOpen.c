@@ -50,7 +50,7 @@ void battleCmdDefenseOpen(struct battleCmdDefenseOpen_Struct0 *arg0, s32 *arg1) 
         a0 = D_801BBBF0.unkDC;
     }
     arg0->unkA8 = func_802242D0(a0);
-    if (arg0->unkA8 == 0 && (sp44->unk38 >> 31) == 0 && func_80236348((void *)arg0) == 0) {
+    if (arg0->unkA8 == 0 && (sp44->unk38 >> 31) == 0 && battleCmdSelfFlag19Set((void *)arg0) == 0) {
         gobjSetMidProc(arg0, battleCmdDefenseDir8Init);
         return;
     }

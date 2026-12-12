@@ -568,7 +568,7 @@ void cpuSickleManAttackThink(struct cpuSickleManAttackThink_StructA *arg0, s32 a
 
 extern void func_8022A834(void *, void *);
 
-void func_8038D93C(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuSickleManChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

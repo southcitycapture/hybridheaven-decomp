@@ -7,7 +7,7 @@ struct obj056Begin_Obj { u8 pad[0x90]; u8 unk90; u8 pad2[0xB0-0x91]; u16 unkB0; 
 extern void gobjSetMidProc();
 extern s32 gobjCollectDobjs(void *);
 extern s32 camera_create(u16);
-extern u16 func_8013C8E0(void);
+extern u16 paramGetP1Word9C(void);
 extern s32 demoGetMode();
 extern void obj056AddRect();
 extern struct obj056Begin_Struct gBattleModeRecord;
@@ -22,8 +22,8 @@ void obj056Begin(struct obj056Begin_Obj *arg0, s32 arg1) {
     if ((D_8017DDA4 < 0xFFFF) && (demoGetMode() != 2) && ((gBattleModeRecord.unk16 == 0) || ((gBattleModeRecord.unk16 != 0) && (gBattleModeRecord.unk17 != 0))) && (D_801BBC1C != 0xA)) {
         D_8017DDA4 += 1;
     }
-    func_8013C8E0();
-    func_8013C8E0();
+    paramGetP1Word9C();
+    paramGetP1Word9C();
     camera_create(0x80);
     arg0->unk90 = 0xFF;
     obj056AddRect(arg0, &sp57, 0, 0, 1, 1, 0, 0, 0, 0xFF, 0, 0, 0, 0, 0);

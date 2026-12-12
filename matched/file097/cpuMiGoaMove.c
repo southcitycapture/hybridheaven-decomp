@@ -1,21 +1,21 @@
 #include "common.h"
-struct func_8038D4D8_Obj {
+struct cpuMiGoaThinkCommit_Obj {
     u8 pad0[0xC];
-    struct func_8038D4D8_Obj *unkC;
+    struct cpuMiGoaThinkCommit_Obj *unkC;
     u8 pad1[0x8A];
     u16 unk9A;
     u8 pad2[0x5];
     u8 unkA1;
     u8 unkA2;
 };
-struct func_8038D4D8_Global {
+struct cpuMiGoaThinkCommit_Global {
     u8 pad0[0xDC];
-    struct func_8038D4D8_Obj *unkDC;
+    struct cpuMiGoaThinkCommit_Obj *unkDC;
     u8 pad1[0x1030 - 0xE0];
     u8 unk1030;
     u8 unk1031;
 };
-extern struct func_8038D4D8_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 

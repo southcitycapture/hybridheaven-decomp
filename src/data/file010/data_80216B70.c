@@ -14,10 +14,6 @@ extern void func_8012E6BC();
 extern void func_801E4AA0();
 extern void func_80200AA0();
 extern void func_80201130();
-extern void func_80245838();
-extern void func_8024587C();
-extern void func_802458AC();
-extern void func_802460E0();
 extern void hudHpInit();
 extern void hudHpNumbers();
 extern void hudHpPopupInit();
@@ -111,6 +107,10 @@ extern void obj054Kind06Start();
 extern void obj054Kind06Step();
 extern void obj054Kind07Start();
 extern void obj054Kind07Step();
+extern void obj054Kind11Step();
+extern void obj054Kind12Start();
+extern void obj054Kind12Step();
+extern void obj054Kind14Step();
 extern void obj054Kind15Start();
 extern void obj054Kind15Step();
 extern void obj054Kind16Start();
@@ -476,7 +476,7 @@ u32 D_80217150[0x28] = {
     (u32)obj054Kind00Start, (u32)obj054Kind01Start, 0x00000000, (u32)obj054Kind03Start,
     (u32)obj054Kind04Start, (u32)obj054Kind05Start, (u32)obj054Kind06Start, (u32)obj054Kind07Start,
     0x80243204, 0x80244CA8, 0x802452F4, 0x802456A8,
-    (u32)func_8024587C, 0x80245B20, 0x80245F8C, (u32)obj054Kind15Start,
+    (u32)obj054Kind12Start, 0x80245B20, 0x80245F8C, (u32)obj054Kind15Start,
     (u32)obj054Kind16Start, (u32)obj054Kind17Start, (u32)obj054Kind18Start, (u32)obj054Kind19Start,
     (u32)obj054Kind20Start, (u32)obj054Kind21Start, (u32)obj054Kind22Start, (u32)obj054Kind23Start,
     (u32)obj054Kind24Start, (u32)obj054Kind25Start, (u32)obj054Kind26Start, (u32)obj054Kind27Start,
@@ -488,8 +488,8 @@ u32 D_80217150[0x28] = {
 u32 D_802171F0[0x2D] = {
     (u32)obj054Kind00Step, (u32)obj054Kind01Step, (u32)obj054Kind02Step, (u32)obj054Kind03Step,
     (u32)obj054Kind04Step, (u32)obj054Kind05Step, (u32)obj054Kind06Step, (u32)obj054Kind07Step,
-    0x802432CC, 0x80244ED8, 0x802454C8, (u32)func_80245838,
-    (u32)func_802458AC, 0x80245CC0, (u32)func_802460E0, (u32)obj054Kind15Step,
+    0x802432CC, 0x80244ED8, 0x802454C8, (u32)obj054Kind11Step,
+    (u32)obj054Kind12Step, 0x80245CC0, (u32)obj054Kind14Step, (u32)obj054Kind15Step,
     (u32)obj054Kind16Step, (u32)obj054Kind17Step, (u32)obj054Kind18Step, (u32)obj054Kind19Step,
     (u32)obj054Kind20Step, (u32)obj054Kind21Step, (u32)obj054Kind22Step, (u32)obj054Kind23Step,
     (u32)obj054Kind24Step, (u32)obj054Kind24Step, (u32)obj054Kind24Step, (u32)obj054Kind27Step,

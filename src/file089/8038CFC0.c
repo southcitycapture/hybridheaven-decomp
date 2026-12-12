@@ -567,12 +567,12 @@ void cpuHorseManAttackThink(cpuHorseManAttackThink_StructO *arg0, s32 arg1) {
 
 /* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
 
-struct func_8038DC98_StructA {
+struct cpuHorseManChooseDefense_StructA {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_8038DC98_StructB {
+struct cpuHorseManChooseDefense_StructB {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x333 - 8];
@@ -581,7 +581,7 @@ struct func_8038DC98_StructB {
 
 extern void func_8022A834();
 
-void func_8038DC98(struct func_8038DC98_StructA *arg0, struct func_8038DC98_StructB *arg1)
+void cpuHorseManChooseDefense(struct cpuHorseManChooseDefense_StructA *arg0, struct cpuHorseManChooseDefense_StructB *arg1)
 {
   s32 temp_v0;
   s32 k;

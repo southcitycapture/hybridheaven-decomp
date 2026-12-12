@@ -1,7 +1,7 @@
 #include "context.h"
-extern void func_801E4558(void);
+extern void demo12MeshPartsScrollDown(void);
 
 s32 demo12Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
-    func_801E4558();
+    demo12MeshPartsScrollDown();
     return 0x3;
 }

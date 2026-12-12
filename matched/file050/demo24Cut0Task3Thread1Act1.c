@@ -21,7 +21,7 @@ typedef struct {
     demo24Cut0Task3Thread1Act1_Struct1 *unk20[14];
 } demo24Cut0Task3Thread1Act1_Struct0;
 
-extern void func_801E2D40();
+extern void demo24AnimSlotsClear();
 
 s32 demo24Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
     s32 i;
@@ -42,6 +42,6 @@ s32 demo24Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
         ((demo24Cut0Task3Thread1Act1_Struct0 *)D_8038D8D0)->unk20[i]->unk30->unk1C = 0.5f;
         ((demo24Cut0Task3Thread1Act1_Struct0 *)D_8038D8D0)->unk20[i]->unk30->unk20 = 1.0f;
     }
-    func_801E2D40();
+    demo24AnimSlotsClear();
     return 2;
 }

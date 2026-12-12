@@ -1515,7 +1515,7 @@ s32 demo02Cut0Task4Thread1Act29(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E4AA0(s32 arg0, s32 arg1) {
+s32 demo02Cut0Task4Thread1Act30Goto31(s32 arg0, s32 arg1) {
     return 31;
 }
 
@@ -10608,11 +10608,11 @@ s32 demo02Cut2Task6Thread0Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
-#define D_8038C97C D_8038C97C__func_801F3A18
+#define D_8038C97C D_8038C97C__demo02Cut2Task6Thread0Act3Wait
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 
 
-s32 func_801F3A18(s32 arg0, s32 arg1) {
+s32 demo02Cut2Task6Thread0Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x6DDD00) != 0) {
         if (D_801BBD54 != 0) {
             return 3;

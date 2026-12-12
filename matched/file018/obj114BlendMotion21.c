@@ -43,7 +43,7 @@ void obj114BlendMotion21(void *arg0, s32 arg1) {
 
     sp38 = ((obj114BlendMotion21_StructObj *)arg0)->unk5C;
     D_8025C708 = 1;
-    if (obj114CamLine14D(arg0) == 0 && func_8012CE9C(arg1, sp38, D_80258F3C, 10) == 0) {
+    if (obj114FightUpdate(arg0) == 0 && func_8012CE9C(arg1, sp38, D_80258F3C, 10) == 0) {
         func_80010550(arg1, sp38);
         n = ((obj114BlendMotion21_StructObj *)arg0)->unk24->unk2C;
         ang = (((obj114BlendMotion21_StructObj *)arg0)->unk24->unk2C->unk12 -func_8001EF38(D_8025C70C - n->unk4, D_8025C714 - n->unkC)) & 0x1FFF & 0xFFFF;

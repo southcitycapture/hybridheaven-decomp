@@ -29,7 +29,7 @@ void obj022Kind2Fall(struct obj022Kind2Fall_Obj *arg0, s32 arg1) {
     obj022ApplyGravity((void *)arg0);
     func_8012A94C(arg0, 0x100);
     if (arg0->unk24->unk2C->unk8 < arg0->unk94) {
-        func_801F5210(arg0);
+        obj022SetFlags60B00(arg0);
         func_80020744(0x13C);
         arg0->unk24->unk2C->unk8 = arg0->unk94;
         func_8013A28C(arg1, D_80216EDC);

@@ -29,6 +29,6 @@ s32 demo22Cut0Task3Thread6Act6(s32 arg0, s32 arg1) {
         D_801EA5F0[1] + (21.6000004f - D_801EA5F0[1]) * temp;
     ((demo22Cut0Task3Thread6Act6_StructA *)D_8038D8D0)->unk24->unk30->unkC =
         D_801EA5F0[2] + (2.70000005f - D_801EA5F0[2]) * temp;
-    func_801E5C00();
+    demo22Dobj9BrightenSpin();
     return 6;
 }

@@ -27,6 +27,6 @@ s32 demo22Cut0Task3Thread8Act6(s32 arg0, s32 arg1) {
     temp_v1 = (u32) (127.0f * q);
     ((struct demo22Cut0Task3Thread8Act6_Struct_C *) ((struct demo22Cut0Task3Thread8Act6_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4B = (s8) temp_v1;
     ((struct demo22Cut0Task3Thread8Act6_Struct_C *) ((struct demo22Cut0Task3Thread8Act6_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4F = (s8) temp_v1;
-    func_801E685C();
+    demo22Dobj11Kind46CFramePrev();
     return 6;
 }

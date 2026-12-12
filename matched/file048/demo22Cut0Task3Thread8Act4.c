@@ -17,7 +17,7 @@ struct demo22Cut0Task3Thread8Act4_Top {
 };
 
 s32 demo22Cut0Task3Thread8Act4(s32 arg0, s32 arg1) {
-    extern void func_801E67C8();
+    extern void demo22Dobj11Kind46CFrameNext();
     u32 temp_v1;
     f32 ratio;
 
@@ -29,6 +29,6 @@ s32 demo22Cut0Task3Thread8Act4(s32 arg0, s32 arg1) {
     temp_v1 = (u32) ((-127.0f * ratio) + 127.0f);
     ((struct demo22Cut0Task3Thread8Act4_Top *) D_8038D8D0)->unk2C->unk30->unk4B = (s8) temp_v1;
     ((struct demo22Cut0Task3Thread8Act4_Top *) D_8038D8D0)->unk2C->unk30->unk4F = (s8) temp_v1;
-    func_801E67C8(&D_8038D8D0);
+    demo22Dobj11Kind46CFrameNext(&D_8038D8D0);
     return 4;
 }

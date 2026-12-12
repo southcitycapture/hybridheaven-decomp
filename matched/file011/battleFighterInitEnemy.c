@@ -9,7 +9,7 @@ extern struct battleUpdatePowerStocks_Struct gPlayerParams;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-struct func_8022C314_Struct {
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -26,7 +26,7 @@ struct func_8022C314_Struct {
     u8 pad4[0x308 - 0x96];
     f32 unk308;
 };
-void func_8022C314(struct func_8022C314_Struct *arg0);
+void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *arg0);
 struct func_8022C5AC_Struct {
     u8 b[12];
 };
@@ -456,7 +456,7 @@ void battleFighterInitEnemy(battleFighterInitEnemy_StructArg *self) {
     o->unk4A = o->unk8;
     o->unk310 = (s16)(o->unk334->unk52 / 0.0439453125) / 2;
     o->unk332 = o->unk334->unk54;
-    func_8022C314((struct func_8022C314_Struct *)o);
+    battleFighterSetFactor308((struct battleFighterSetFactor308_Struct *)o);
     o->unk384 = o->unk334->unk55;
     o->unkA2 = o->unk334->unk57;
     o->unkA3 = o->unk334->unk58;

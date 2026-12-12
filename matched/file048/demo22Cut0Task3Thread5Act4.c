@@ -33,7 +33,7 @@ struct demo22Cut0Task3Thread5Act4_P {
 };
 
 extern void *demoGetTask();
-extern void func_801E560C();
+extern void demo22Dobj6Kind46DFrameNext();
 extern struct demo22Cut0Task3Thread5Act4_P *D_8038D8D0;
 extern f32 D_801EA53C;
 
@@ -47,6 +47,6 @@ s32 demo22Cut0Task3Thread5Act4(s32 arg0, s32 arg1) {
         D_8038D8D0->unk1C->unk30->unkC = 0.0f;
         return 5;
     }
-    func_801E560C();
+    demo22Dobj6Kind46DFrameNext();
     return 4;
 }

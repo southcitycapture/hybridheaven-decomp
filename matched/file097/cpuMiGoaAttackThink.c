@@ -3,13 +3,13 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void gobjSetMidProc(void *, s32);
 extern s32 func_8022DA7C();
-struct func_8038D420_StructObj {
+struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x8A];
     s16 unk9A;
 };
-void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1);
+void cpuMiGoaAttackWait(struct cpuMiGoaAttackWait_StructObj *arg0, s32 arg1);
 
 extern s32 randInt(s32);
 extern u8 gTechTable[];
@@ -66,5 +66,5 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     }
     ((u8 *) arg0)[0xA1] = var_v1[0x2D8];
     ((u8 *) arg0)[0xA2] = var_v1[0x2D9];
-    gobjSetMidProc((s32) arg0, func_8038D420);
+    gobjSetMidProc((s32) arg0, cpuMiGoaAttackWait);
 }

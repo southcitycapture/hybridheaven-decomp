@@ -9,7 +9,7 @@ extern void battleUpdateStaminaRecovery();
 extern void battleUpdatePowerCharge();
 extern void battleUpdatePoison();
 extern void battleUpdateStunTimer();
-extern s32 func_80236C9C();
+extern s32 gameFlag1ASet();
 extern u8 D_80089474[];
 extern u8 D_80389AE8[];
 extern u8 battleMgrStepSelect[];
@@ -67,7 +67,7 @@ void battleMgrStepMain(u8 *arg0, s32 arg1) {
         gobjSetMidProc(arg0, battleMgrStepSelect);
         return;
     }
-    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&D_801BBBF0[0x2C] != 0xA && *(u16 *)&D_801BBBF0[0x2C] != 0xB && *(u16 *)&D_801BBBF0[0x2C] != 0xF && func_80236C9C() == 0) {
+    if ((*(u16 *)&D_80089474[4] & 0x1000) && *(u16 *)&D_801BBBF0[0x2C] != 0xA && *(u16 *)&D_801BBBF0[0x2C] != 0xB && *(u16 *)&D_801BBBF0[0x2C] != 0xF && gameFlag1ASet() == 0) {
         temp_v0 = (battleMgrStepMain_Struct *)gobjCreateChild(arg0, D_80389AE8);
         temp_v0->unkA4 = (s32)arg0;
         temp_v0->unk94 = 0;

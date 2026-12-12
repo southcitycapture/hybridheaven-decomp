@@ -227,46 +227,46 @@ extern void obj167LoadMenu();
 extern void obj167Idle();
 extern void titleStartLoopDemo();
 
-#define D_80005E44 D_80005E44__func_801C0B30
-#define D_80164F40 D_80164F40__func_801C0B30
-#define D_801CC858 D_801CC858__func_801C0B30
-#define resSegToAddr resSegToAddr__func_801C0B30
-#define gobjSetMidProc gobjSetMidProc__func_801C0B30
-#define gobjCollectDobjs gobjCollectDobjs__func_801C0B30
-#define func_8001F430 func_8001F430__func_801C0B30
-#define camera_create camera_create__func_801C0B30
-#define func_801C0F64 func_801C0F64__func_801C0B30
-#define titleIntroPartsInit_V titleIntroPartsInit_V__func_801C0B30
+#define D_80005E44 D_80005E44__titleTilesInit
+#define D_80164F40 D_80164F40__titleTilesInit
+#define D_801CC858 D_801CC858__titleTilesInit
+#define resSegToAddr resSegToAddr__titleTilesInit
+#define gobjSetMidProc gobjSetMidProc__titleTilesInit
+#define gobjCollectDobjs gobjCollectDobjs__titleTilesInit
+#define func_8001F430 func_8001F430__titleTilesInit
+#define camera_create camera_create__titleTilesInit
+#define titleTilesIdle titleTilesIdle__titleTilesInit
+#define titleIntroPartsInit_V titleIntroPartsInit_V__titleTilesInit
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
 extern titleIntroPartsInit_V D_80164F40;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 
 
-typedef union func_801C0B30_StructGfx {
+typedef union titleTilesInit_StructGfx {
     struct { unsigned int w0, w1; } words;
     long long force_structure_alignment;
-} func_801C0B30_StructGfx;
-typedef struct func_801C0B30_StructInner {
-    s16 unk0; u8 pad2[0x26]; func_801C0B30_StructGfx *unk28;
-} func_801C0B30_StructInner;
-typedef struct func_801C0B30_StructOuter {
+} titleTilesInit_StructGfx;
+typedef struct titleTilesInit_StructInner {
+    s16 unk0; u8 pad2[0x26]; titleTilesInit_StructGfx *unk28;
+} titleTilesInit_StructInner;
+typedef struct titleTilesInit_StructOuter {
     u8 pad[0x24]; u32 unk24; s16 unk28; u8 pad2A[6];
-    func_801C0B30_StructInner *unk30;
-} func_801C0B30_StructOuter;
+    titleTilesInit_StructInner *unk30;
+} titleTilesInit_StructOuter;
 extern s32 camera_create(u16);
 extern void *func_8001F430(s32);
 extern u32 resSegToAddr(s32, s32);
 extern s32 D_801CC858[][5];
 extern s32 D_80005E44(s32, void *);
-void func_801C0F64(s32 arg0, s32 arg1);
+void titleTilesIdle(s32 arg0, s32 arg1);
 
-#define CMD(a,b) { func_801C0B30_StructGfx *g = p++; g->words.w0 = (a); g->words.w1 = (b); }
+#define CMD(a,b) { titleTilesInit_StructGfx *g = p++; g->words.w0 = (a); g->words.w1 = (b); }
 #define REV(a,b) CMD(a,b)
 #define LTB(img) { CMD(0xFD100000, img); CMD(0xF5100000, 0x0709C260); CMD(0xE6000000, 0); CMD(0xF3000000, 0x077FF080); CMD(0xE7000000, 0); CMD(0xF5102000, 0x9C260); CMD(0xF2000000, 0xFC07C); }
 #define TRECT(a,b) { CMD(a, b); CMD(0xE1000000, 0); CMD(0xF1000000, 0x04000400); }
-void func_801C0B30(s32 arg0, func_801C0B30_StructOuter **arg1) {
-    func_801C0B30_StructGfx *p;
+void titleTilesInit(s32 arg0, titleTilesInit_StructOuter **arg1) {
+    titleTilesInit_StructGfx *p;
 
     camera_create(0x80);
     if (D_80005E44(arg0, &D_80164F40) != 0) {
@@ -279,7 +279,7 @@ void func_801C0B30(s32 arg0, func_801C0B30_StructOuter **arg1) {
         (*arg1)->unk30->unk28 = p;
         (*arg1)->unk30->unk0 = 0;
         (*arg1)->unk24 = 0x80000600;
-        gobjSetMidProc(arg0, (void *)func_801C0F64);
+        gobjSetMidProc(arg0, (void *)titleTilesIdle);
         CMD(0xE7000000, 0);
         CMD(0xE3000A01, 0);
         REV(0xE3000C00, 0x80000);
@@ -320,11 +320,11 @@ void func_801C0B30(s32 arg0, func_801C0B30_StructOuter **arg1) {
 #undef gobjCollectDobjs
 #undef func_8001F430
 #undef camera_create
-#undef func_801C0F64
+#undef titleTilesIdle
 #undef titleIntroPartsInit_V
 
 
-void func_801C0F64(s32 arg0, s32 arg1) {
+void titleTilesIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -1708,40 +1708,40 @@ void titleLogoPlaced(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__func_801C2A44
-#define D_801CC8D8 D_801CC8D8__func_801C2A44
-#define gobjSetMidProc gobjSetMidProc__func_801C2A44
-#define gobjCollectDobjs gobjCollectDobjs__func_801C2A44
-#define func_801C2D78 func_801C2D78__func_801C2A44
-#define func_801C2D78_Struct_Arg0 func_801C2D78_Struct_Arg0__func_801C2A44
-#define func_801C2D78_Struct_Arg1 func_801C2D78_Struct_Arg1__func_801C2A44
-#define func_801C2D78_Struct_Inner func_801C2D78_Struct_Inner__func_801C2A44
-#define func_801C2D78_Struct_Mid func_801C2D78_Struct_Mid__func_801C2A44
-#define titleIntroPartsInit_V titleIntroPartsInit_V__func_801C2A44
+#define D_80164F40 D_80164F40__titleSceneInit
+#define D_801CC8D8 D_801CC8D8__titleSceneInit
+#define gobjSetMidProc gobjSetMidProc__titleSceneInit
+#define gobjCollectDobjs gobjCollectDobjs__titleSceneInit
+#define titleSceneScroll titleSceneScroll__titleSceneInit
+#define titleSceneScroll_Struct_Arg0 titleSceneScroll_Struct_Arg0__titleSceneInit
+#define titleSceneScroll_Struct_Arg1 titleSceneScroll_Struct_Arg1__titleSceneInit
+#define titleSceneScroll_Struct_Inner titleSceneScroll_Struct_Inner__titleSceneInit
+#define titleSceneScroll_Struct_Mid titleSceneScroll_Struct_Mid__titleSceneInit
+#define titleIntroPartsInit_V titleIntroPartsInit_V__titleSceneInit
 typedef struct titleIntroPartsInit_V { s32 a, b, c, d; } titleIntroPartsInit_V;
 extern titleIntroPartsInit_V D_80164F40;
 extern void gobjSetMidProc(s32, void *);
 extern s32 gobjCollectDobjs(void *);
-struct func_801C2D78_Struct_Arg0 {
+struct titleSceneScroll_Struct_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
 };
-struct func_801C2D78_Struct_Inner {
+struct titleSceneScroll_Struct_Inner {
     u8 pad[0x4D];
     u8 unk4D;
 };
-struct func_801C2D78_Struct_Mid {
+struct titleSceneScroll_Struct_Mid {
     u8 pad[0x30];
-    struct func_801C2D78_Struct_Inner *unk30;
+    struct titleSceneScroll_Struct_Inner *unk30;
 };
-struct func_801C2D78_Struct_Arg1 {
+struct titleSceneScroll_Struct_Arg1 {
     u8 pad[0x8];
-    struct func_801C2D78_Struct_Mid *unk8;
+    struct titleSceneScroll_Struct_Mid *unk8;
 };
-void func_801C2D78(struct func_801C2D78_Struct_Arg0 *arg0, struct func_801C2D78_Struct_Arg1 *arg1);
+void titleSceneScroll(struct titleSceneScroll_Struct_Arg0 *arg0, struct titleSceneScroll_Struct_Arg1 *arg1);
 
 
-typedef struct func_801C2A44_Props {
+typedef struct titleSceneInit_Props {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1764,23 +1764,23 @@ typedef struct func_801C2A44_Props {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_801C2A44_Props;
+} titleSceneInit_Props;
 
-typedef struct func_801C2A44_Obj {
+typedef struct titleSceneInit_Obj {
     u8 pad[0x30];
-    func_801C2A44_Props *unk30;
-} func_801C2A44_Obj;
+    titleSceneInit_Props *unk30;
+} titleSceneInit_Obj;
 
-typedef struct func_801C2A44_Arg1 {
-    func_801C2A44_Obj *unk0;
-    func_801C2A44_Obj *unk4;
-    func_801C2A44_Obj *unk8;
-} func_801C2A44_Arg1;
+typedef struct titleSceneInit_Arg1 {
+    titleSceneInit_Obj *unk0;
+    titleSceneInit_Obj *unk4;
+    titleSceneInit_Obj *unk8;
+} titleSceneInit_Arg1;
 
-typedef struct func_801C2A44_Arg0 {
+typedef struct titleSceneInit_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
-} func_801C2A44_Arg0;
+} titleSceneInit_Arg0;
 
 extern u8 D_801CC8D8[];
 #define D_801CF27C 0.009999999776f
@@ -1790,7 +1790,7 @@ extern u8 D_801CC8D8[];
 #define D_801CF28C 0.009999999776f
 
 extern void *dobjCreate(s32, void *);
-void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
+void titleSceneInit(titleSceneInit_Arg0 *arg0, titleSceneInit_Arg1 *arg1) {
     titleIntroPartsInit_V sp28;
 
     sp28 = D_80164F40;
@@ -1840,7 +1840,7 @@ void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     arg1->unk8->unk30->unk4E = 0xFF;
     arg1->unk8->unk30->unk4F = 0xFF;
     arg0->unk3C = 0;
-    gobjSetMidProc((s32)arg0, func_801C2D78);
+    gobjSetMidProc((s32)arg0, titleSceneScroll);
 }
 #undef D_801CF27C
 #undef D_801CF280
@@ -1851,73 +1851,73 @@ void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
 #undef D_801CC8D8
 #undef gobjSetMidProc
 #undef gobjCollectDobjs
-#undef func_801C2D78
-#undef func_801C2D78_Struct_Arg0
-#undef func_801C2D78_Struct_Arg1
-#undef func_801C2D78_Struct_Inner
-#undef func_801C2D78_Struct_Mid
+#undef titleSceneScroll
+#undef titleSceneScroll_Struct_Arg0
+#undef titleSceneScroll_Struct_Arg1
+#undef titleSceneScroll_Struct_Inner
+#undef titleSceneScroll_Struct_Mid
 #undef titleIntroPartsInit_V
 
 
-struct func_801C2D78_Struct_Inner {
+struct titleSceneScroll_Struct_Inner {
     u8 pad[0x4D];
     u8 unk4D;
 };
 
-struct func_801C2D78_Struct_Mid {
+struct titleSceneScroll_Struct_Mid {
     u8 pad[0x30];
-    struct func_801C2D78_Struct_Inner *unk30;
+    struct titleSceneScroll_Struct_Inner *unk30;
 };
 
-struct func_801C2D78_Struct_Arg1 {
+struct titleSceneScroll_Struct_Arg1 {
     u8 pad[0x8];
-    struct func_801C2D78_Struct_Mid *unk8;
+    struct titleSceneScroll_Struct_Mid *unk8;
 };
 
-struct func_801C2D78_Struct_Arg0 {
+struct titleSceneScroll_Struct_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-#define func_801C2D78_Struct_Arg0 func_801C2D78_Struct_Arg0__func_801C2D78
-#define func_801C2D78_Struct_Arg1 func_801C2D78_Struct_Arg1__func_801C2D78
-#define func_801C2D78_Struct_Inner func_801C2D78_Struct_Inner__func_801C2D78
-#define func_801C2D78_Struct_Mid func_801C2D78_Struct_Mid__func_801C2D78
+#define titleSceneScroll_Struct_Arg0 titleSceneScroll_Struct_Arg0__titleSceneScroll
+#define titleSceneScroll_Struct_Arg1 titleSceneScroll_Struct_Arg1__titleSceneScroll
+#define titleSceneScroll_Struct_Inner titleSceneScroll_Struct_Inner__titleSceneScroll
+#define titleSceneScroll_Struct_Mid titleSceneScroll_Struct_Mid__titleSceneScroll
 
-struct func_801C2D78_Struct_Inner {
+struct titleSceneScroll_Struct_Inner {
     u8 pad[0x4D];
     u8 unk4D;
 };
 
-struct func_801C2D78_Struct_Mid {
+struct titleSceneScroll_Struct_Mid {
     u8 pad[0x30];
-    struct func_801C2D78_Struct_Inner *unk30;
+    struct titleSceneScroll_Struct_Inner *unk30;
 };
 
-struct func_801C2D78_Struct_Arg1 {
+struct titleSceneScroll_Struct_Arg1 {
     u8 pad[0x8];
-    struct func_801C2D78_Struct_Mid *unk8;
+    struct titleSceneScroll_Struct_Mid *unk8;
 };
 
-struct func_801C2D78_Struct_Arg0 {
+struct titleSceneScroll_Struct_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-void func_801C2D78(struct func_801C2D78_Struct_Arg0 *arg0, struct func_801C2D78_Struct_Arg1 *arg1)
+void titleSceneScroll(struct titleSceneScroll_Struct_Arg0 *arg0, struct titleSceneScroll_Struct_Arg1 *arg1)
 {
   ;
   if (((++arg0->unk3C) % 3) == 0)
   {
-    struct func_801C2D78_Struct_Inner *temp_v0 = arg1->unk8->unk30;
+    struct titleSceneScroll_Struct_Inner *temp_v0 = arg1->unk8->unk30;
     temp_v0->unk4D = (u8) (temp_v0->unk4D + 1);
   }
  ;
 }
-#undef func_801C2D78_Struct_Arg0
-#undef func_801C2D78_Struct_Arg1
-#undef func_801C2D78_Struct_Inner
-#undef func_801C2D78_Struct_Mid
+#undef titleSceneScroll_Struct_Arg0
+#undef titleSceneScroll_Struct_Arg1
+#undef titleSceneScroll_Struct_Inner
+#undef titleSceneScroll_Struct_Mid
 
 #define titleIntroPartsPulse titleIntroPartsPulse__titleIntroPartsInit
 void titleIntroPartsPulse(s32 arg0, s32 *arg1);
@@ -3784,7 +3784,7 @@ void titleStartLoopDemo(void) {
 
 
 /* hh-owned-pool titleMenuMain 801CF264 801CF27C */
-/* hh-owned-pool func_801C2A44 801CF27C 801CF290 */
+/* hh-owned-pool titleSceneInit 801CF27C 801CF290 */
 /* hh-owned-pool titleIntroPartsInit 801CF290 801CF294 */
 /* hh-owned-pool titleBackdropInit 801CF294 801CF298 */
 

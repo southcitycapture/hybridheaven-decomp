@@ -308,20 +308,20 @@ void obj127Idle(s32 arg0, s32 arg1) {
 
 extern s32 D_801BCCF0;
 
-typedef struct func_80241100_Struct {
+typedef struct obj128Model9Start_Struct {
     u8 pad[0x92];
     u16 unk92;
-} func_80241100_Struct;
+} obj128Model9Start_Struct;
 
-void func_80241100(void) {
-    ((func_80241100_Struct *)D_801BCCF0)->unk92 = 1;
+void obj128Model9Start(void) {
+    ((obj128Model9Start_Struct *)D_801BCCF0)->unk92 = 1;
 }
 
 
 extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
 extern s32 D_801BCC78;
 
-void func_80241114(void) {
+void a09ScriptFadeIn(void) {
     func_8001E978(D_801BCC78, 0, 0, 0, 0xF, 0, 2, 0);
 }
 
@@ -1247,8 +1247,8 @@ void obj129Main(obj129Main_Struct *arg0, s32 arg1) {
 
 #define D_8024F26C D_8024F26C__obj129StartScript
 #define func_8020394C func_8020394C__obj129StartScript
-#define func_8024201C func_8024201C__obj129StartScript
-extern void func_8024201C(s32 arg0, s32 arg1);
+#define obj129ScriptWait1 obj129ScriptWait1__obj129StartScript
+extern void obj129ScriptWait1(s32 arg0, s32 arg1);
 
 extern u8 D_8024F26C[];
 extern s32 func_8020394C(void);
@@ -1259,44 +1259,44 @@ void obj129StartScript(s32 arg0, s32 arg1) {
     *(s32 *)((u8 *)&D_801BBBF0 + 0x1088) = arg0;
     *(s32 *)((u8 *)&D_801BBBF0 + 0x10A0) = *(s32 *)((u8 *)&D_801BBBF0 + 0x40);
     func_8020394C();
-    gobjSetMidProc((void *)arg0, (void *)func_8024201C);
+    gobjSetMidProc((void *)arg0, (void *)obj129ScriptWait1);
 }
 #undef D_8024F26C
 #undef func_8020394C
-#undef func_8024201C
+#undef obj129ScriptWait1
 
-#define func_80242044 func_80242044__func_8024201C
+#define obj129ScriptRun obj129ScriptRun__obj129ScriptWait1
 
-extern void func_80242044();
+extern void obj129ScriptRun();
 
-void func_8024201C(s32 arg0, s32 arg1) {
-    gobjSetMidProc(arg0, func_80242044);
+void obj129ScriptWait1(s32 arg0, s32 arg1) {
+    gobjSetMidProc(arg0, obj129ScriptRun);
 }
-#undef func_80242044
+#undef obj129ScriptRun
 
-#define obj129ChangeRoom obj129ChangeRoom__func_80242044
+#define obj129ChangeRoom obj129ChangeRoom__obj129ScriptRun
 void obj129ChangeRoom(s32 arg0, s32 arg1);
 
-struct func_80242044_Inner {
+struct obj129ScriptRun_Inner {
     u8 pad0[0x30];
     f32 f[6];
 };
-struct func_80242044_Obj {
+struct obj129ScriptRun_Obj {
     u8 pad0[0x2C];
-    struct func_80242044_Inner *unk2C;
+    struct obj129ScriptRun_Inner *unk2C;
 };
-struct func_80242044_G {
+struct obj129ScriptRun_G {
     u8 pad0[0x30];
     u16 unk30;
     u8 pad1[0xE8 - 0x32];
-    struct func_80242044_Obj *volatile unkE8;
+    struct obj129ScriptRun_Obj *volatile unkE8;
     u8 pad2[0x104C - 0xEC];
     s32 v[6];
 };
 extern u16 D_801BBC20;
-#define G (*(struct func_80242044_G *)&D_801BBBF0)
+#define G (*(struct obj129ScriptRun_G *)&D_801BBBF0)
 
-void func_80242044(s32 arg0, s32 arg1) {
+void obj129ScriptRun(s32 arg0, s32 arg1) {
     s32 v;
 
     G.v[0] = G.unkE8->unk2C->f[0] * 1000.0f;

@@ -858,9 +858,9 @@ void cpuMookManAttackThink(cpuMookManAttackThink_StructO *arg0, s32 arg1) {
 #undef cpuMookManChooseAttack_StructC
 
 
-typedef struct func_8038D9E4_Struct { u8 pad[0xA5]; u8 unkA5; } func_8038D9E4_Struct;
+typedef struct cpuMookManChooseDefense_Struct { u8 pad[0xA5]; u8 unkA5; } cpuMookManChooseDefense_Struct;
 
-void func_8038D9E4(func_8038D9E4_Struct *arg0, s32 arg1) {
+void cpuMookManChooseDefense(cpuMookManChooseDefense_Struct *arg0, s32 arg1) {
     arg0->unkA5 = 0;
 }
 

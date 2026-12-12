@@ -10,7 +10,7 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern s32 func_801C3B5C();
 typedef struct { u8 pad[0x3C]; u16 h3C; u8 pad3E[2]; f32 f40; } obj053PlayerAct5B_Struct;
 void obj053PlayerAct5B(obj053PlayerAct5B_Struct *arg0, s32 arg1);
-extern void func_80246598(void *, s32);
+extern void obj053PartsAnimate(void *, s32);
 
 extern s32 D_801C2F0C(s32, void *);
 extern const u8 D_80258900[];
@@ -46,5 +46,5 @@ void obj053CamLine309(obj053CamLine309_Struct *arg0, s32 arg1) {
         sndPlay(0x1B5);
         gobjSetMidProc(arg0, obj053PlayerAct5B);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }

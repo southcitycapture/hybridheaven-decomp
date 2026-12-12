@@ -32,7 +32,7 @@ void obj022Kind2WaitBelow(struct obj022Kind2WaitBelow_Struct *arg0, s32 arg1) {
             obj022EncounterStart((void *)arg0);
             func_8013A334(sp20, arg1, sp2C, 1);
             if (obj022IsHigh((void *)arg0) != 0) {
-                func_801F536C();
+                obj022Kind2PlayMotion();
             }
             gobjSetMidProc(arg0, (s32)obj022Kind2DropCam);
             return;

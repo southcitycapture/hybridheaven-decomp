@@ -6,7 +6,7 @@ extern void gobjSetMidProc();
 extern s32 randInt(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801C4058(void *, f32, f32, s32);
-extern void obj077Delay();
+extern void obj077PartsAnimate();
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 typedef struct obj077StartBattle_Struct {
@@ -28,7 +28,7 @@ void obj077StartBattle(obj077StartBattle_Struct *arg0, void *arg1) {
     s32 s;
 
     s = arg0->unk3C++;
-    obj077Delay((void *)arg0, arg1);
+    obj077PartsAnimate((void *)arg0, arg1);
     if (s < 0x3C && !(s % 2)) {
         sp44 = randInt(0x2000);
         sp40 = (f32)((f64)randInt(0x1E) / 10.0 + 2.0);

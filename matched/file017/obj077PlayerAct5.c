@@ -69,7 +69,7 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
 
     timer = arg0->timer;
     arg0->timer++;
-    obj077Delay();
+    obj077PartsAnimate();
     if (func_801C3044() == 0) {
         switch (arg0->kind) {
         case 1:

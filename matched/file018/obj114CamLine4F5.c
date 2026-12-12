@@ -1,5 +1,5 @@
 #include "context.h"
-s32 obj114CamLine182(s32 arg0);
+s32 obj114CamIfPlayerLow(s32 arg0);
 typedef struct obj114CamLine505_StructObj {
     u8 pad0[0x78];
     s16 unk78;
@@ -11,13 +11,13 @@ typedef struct obj114CamLine505_StructArg0 {
     s16 unk90;
 } obj114CamLine505_StructArg0;
 void obj114CamLine505(obj114CamLine505_StructArg0 *arg0, s32 arg1);
-typedef struct obj114ChildCSound_StructGlobal {
+typedef struct obj114ChildCInit_StructGlobal {
     u8 pad0[0x104];
     u16 unk104;
     u8 pad106[0xBA2 - 0x106];
     u8 unkBA2;
-} obj114ChildCSound_StructGlobal;
-extern obj114ChildCSound_StructGlobal D_801BBBF0;
+} obj114ChildCInit_StructGlobal;
+extern obj114ChildCInit_StructGlobal D_801BBBF0;
 
 typedef struct obj114CamLine4F5_StructN {
     u8 pad0[4];
@@ -59,7 +59,7 @@ void obj114CamLine4F5(obj114CamLine4F5_Struct *arg0, s32 arg1) {
     s16 v;
 
     sp6C = arg0->unk5C;
-    if (obj114CamLine182((s32)arg0) == 0) {
+    if (obj114CamIfPlayerLow((s32)arg0) == 0) {
         if (arg0->unk90 == 0x3F) {
             arg0->unk24->unk2C->unk4 = 0.0f;
             arg0->unk24->unk2C->unk8 = 200.0f;

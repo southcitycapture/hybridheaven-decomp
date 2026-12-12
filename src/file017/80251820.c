@@ -54,7 +54,7 @@ extern void obj077WaitBattle(s32 arg0);
 extern void obj077CamReturn();
 extern void obj077WaitFlag138B();
 extern void obj077LightFlicker();
-extern void obj077Delay();
+extern void obj077PartsAnimate();
 extern void fxPoolSpawn(f32, f32, f32, f32, f32, f32, s32);
 
 
@@ -875,7 +875,7 @@ void obj077CamLine355(obj077CamLine355_A0 *arg0, obj077CamLine355_A1 *arg1) {
     f32 t;
     f32 s;
     n = arg0->unk3C++;
-    obj077Delay(arg0, arg1);
+    obj077PartsAnimate(arg0, arg1);
     if (n >= 0x14) {
         if (n == 0x14) {
             a = func_80151478(D_8025DE10);
@@ -921,7 +921,7 @@ void obj077StartBattle(obj077StartBattle_Struct *arg0, void *arg1) {
     s32 s;
 
     s = arg0->unk3C++;
-    obj077Delay((void *)arg0, arg1);
+    obj077PartsAnimate((void *)arg0, arg1);
     if (s < 0x3C && !(s % 2)) {
         sp44 = randInt(0x2000);
         sp40 = (f32)((f64)randInt(0x1E) / 10.0 + 2.0);
@@ -968,7 +968,7 @@ void obj077Sound2(s32 arg0, s32 arg1) {
 extern void gobjSetMidProc(void *, void *);
 
 void obj077WaitBattle(s32 arg0) {
-    obj077Delay();
+    obj077PartsAnimate();
     if (func_80133A24(0x136) != 0) {
         if (func_80126944() != 1) {
             func_801C3B2C(2);
@@ -987,8 +987,8 @@ extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void obj077PlayerActs();
 
 void obj077CamReturn(func_80251E6C_Obj *arg0) {
-    extern void obj077Delay();
-    obj077Delay();
+    extern void obj077PartsAnimate();
+    obj077PartsAnimate();
     func_801C42DC(0xFF, 0xFF, 0xFF, D_801BBBF0[0xF23], D_801BBBF0[0xF24], D_801BBBF0[0xF25], (s8)D_801BBBF0[0xF26], (s8)D_801BBBF0[0xF27], (s8)D_801BBBF0[0xF28], D_801BBBF0[0xF29], D_801BBBF0[0xF2A], D_801BBBF0[0xF2B], (s8)D_801BBBF0[0xF2C], (s8)D_801BBBF0[0xF2D], (s8)D_801BBBF0[0xF2E], D_801BBBF0[0xF32], D_801BBBF0[0xF33], D_801BBBF0[0xF34], D_801BBBF0[0xF35], *(f32 *)&D_801BBBF0[0x29C], *(f32 *)&D_801BBBF0[0x2A0], 2, 0.0f);
     if (func_801C3DC8(arg0, 190.0f, 75.0f, 160.0f, -5.0f, 180.0f, 140.0f, 0.100000001f, 35.0f) == 0) {
         arg0->unk3C = 0;
@@ -1133,7 +1133,7 @@ void obj077PlayerActs(obj077PlayerActs_Struct *a0, obj077PlayerActs_StructArgs *
 
     arg0 = a0;
     sp34 = arg0->unk3C++;
-    obj077Delay(arg0, arg1);
+    obj077PartsAnimate(arg0, arg1);
     if (sp34 < 0x79) {
         arg1->unkC->unk30->unk4 = arg1->unkC->unk30->unk4 + (0.33666666666666667);
         arg1->unkC->unk30->unk8 = arg1->unkC->unk30->unk8 + (0.24166666666666667);
@@ -1353,7 +1353,7 @@ void obj077PlayerAct5(obj077PlayerAct5_StructObject *arg0, obj077PlayerActs_Stru
 
     timer = arg0->timer;
     arg0->timer++;
-    obj077Delay();
+    obj077PartsAnimate();
     if (func_801C3044() == 0) {
         switch (arg0->kind) {
         case 1:

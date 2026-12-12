@@ -46,7 +46,7 @@ u8 func_80236788(void) {
             if (G->unkA2 == 0) {
                 return 0xA;
             }
-            if (func_80236348((void *)G) != 0) {
+            if (battleCmdSelfFlag19Set((void *)G) != 0) {
                 if (G->unkA5 == 0) {
                     return 0xB;
                 }
@@ -84,10 +84,10 @@ u8 func_80236788(void) {
             }
         }
         if (G->unk1C == (void *)battleCmdAttackMenu) {
-            if (func_80236374((void *)G) != 0) {
+            if (battleCmdSelfFlag38Bit31((void *)G) != 0) {
                 return 4;
             }
-            if (func_8023639C(G) != 0) {
+            if (battleCmdOtherFlag19Set(G) != 0) {
                 if (G->unkA5 == 0) {
                     return 3;
                 }

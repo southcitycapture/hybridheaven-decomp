@@ -8,7 +8,7 @@ struct obj113WaitFlag140_Cfg {
     s32 unk8;
 };
 s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
-extern s32 func_80242620();
+extern s32 obj113HitPlayerNear();
 
 
 struct obj113BlendMotion8_Inner {
@@ -32,7 +32,7 @@ void obj113BlendMotion8(struct obj113BlendMotion8_Struct *arg0, s32 arg1) {
     struct obj113BlendMotion8_Inner *p = arg0->unk5C;
     struct obj113BlendMotion8_Inner **pp = &p;
 
-    if (func_80242620() == 0 && D_80242714(arg0) == 0) {
+    if (obj113HitPlayerNear() == 0 && D_80242714(arg0) == 0) {
         if ((arg0->unk30 & 8) || (arg0->unk30 & 0x80)) {
             (*pp)->unk78 = 1;
             arg0->unk94 = 0x40;

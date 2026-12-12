@@ -41,7 +41,7 @@ s32 demoSoundReady(void) {
 }
 
 
-s32 func_8038D284(void) {
+s32 demoSoundStubTrue(void) {
     return 0x1;
 }
 

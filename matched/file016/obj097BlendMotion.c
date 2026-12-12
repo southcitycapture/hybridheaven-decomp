@@ -5,12 +5,12 @@ extern u8 D_8024F51E[];
 extern u8 D_8024F51F;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550();
-typedef struct func_80248DE0_StructCBC {
+typedef struct obj097PlayerScriptWait_StructCBC {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-} func_80248DE0_StructCBC;
-extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
+} obj097PlayerScriptWait_StructCBC;
+extern u16 func_80011140(s32, s32, obj097PlayerScriptWait_StructCBC, s32);
 extern void func_800111E0();
 struct obj097SetMotion_Struct3 {
     s32 unk0;
@@ -19,7 +19,7 @@ struct obj097SetMotion_Struct3 {
 };
 extern void func_8013A28C(s32, struct obj097SetMotion_Struct3);
 typedef struct {
-    func_80248DE0_StructCBC *p;
+    obj097PlayerScriptWait_StructCBC *p;
     u8 b;
 } obj097BlendMotion_Ent;
 

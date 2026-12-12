@@ -21,7 +21,7 @@ typedef struct obj114BlendMotion16_StructGlobal {
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
-extern s32 obj114CamLine14D();
+extern s32 obj114FightUpdate();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct obj114CamLine47F_StructB {
     u8 pad0[0x30];
@@ -49,7 +49,7 @@ void obj114CamLine47F(obj114CamLine47F_StructO *arg0, s32 arg1) {
     obj114CamLine47F_StructT *sp5C;
 
     sp5C = arg0->unk5C;
-    if (obj114CamLine14D() == 0) {
+    if (obj114FightUpdate() == 0) {
         D_8025C708 = 0;
         func_8011AAF4(D_8025C22C, 0x47F, arg0, 0, 1, 4.0f, D_801BBCD8->unk2C->f[0], D_801BBCD8->unk2C->f[1], D_801BBCD8->unk2C->f[2], 4294967296.0f, D_801BBCD8->unk2C->f[3], D_801BBCD8->unk2C->f[4], D_801BBCD8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
         D_8025C704 = 0;

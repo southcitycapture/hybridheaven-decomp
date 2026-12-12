@@ -714,7 +714,7 @@ void cpuFile069AttackThink(cpuFile069AttackThink_StructA *arg0, void *arg1) {
 
 
 
-void func_8038D9D8(u8 *arg0, s16 *arg1) {
+void cpuFile069ChooseDefense(u8 *arg0, s16 *arg1) {
     if (arg1[3] >= 0x64 && 13.0 < (f64) *(f32 *) &D_801BC3D8[0x3A8]) {
         arg0[0xA5] = 2;
         return;

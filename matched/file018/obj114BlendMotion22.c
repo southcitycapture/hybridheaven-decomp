@@ -8,7 +8,7 @@ typedef struct obj114BlendMotion16_StructGlobal {
     s32 unk8;
 } obj114BlendMotion16_StructGlobal;
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
-extern s32 obj114CamLine14D();
+extern s32 obj114FightUpdate();
 extern void obj114BlendMotion3();
 
 
@@ -19,7 +19,7 @@ void obj114BlendMotion22(u8 *arg0, s32 arg1) {
 
     sp2C = *(u8 **)(arg0 + 0x5C);
     *(s32 *)(arg0 + 0x2C) |= 0x80;
-    if (obj114CamLine14D() == 0 && func_8012CE9C(arg1, sp2C, D_80258F24, 0xA) == 0 && func_80010550(arg1, sp2C) != 0) {
+    if (obj114FightUpdate() == 0 && func_8012CE9C(arg1, sp2C, D_80258F24, 0xA) == 0 && func_80010550(arg1, sp2C) != 0) {
         *(s16 *)(sp2C + 0x78) = 1;
         *(s32 *)(arg0 + 0x2C) &= ~0x80;
         v = *(u8 **)(*(u8 **)(arg0 + 0x24) + 0x2C);

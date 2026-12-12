@@ -12,6 +12,6 @@ s32 demo09Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
         D_801E8414 = 0;
         return 6;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 5;
 }

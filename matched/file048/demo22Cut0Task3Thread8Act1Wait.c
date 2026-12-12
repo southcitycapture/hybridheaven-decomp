@@ -20,7 +20,7 @@ typedef struct demo22Cut0Task3Thread8Act1Wait_StructX {
 } demo22Cut0Task3Thread8Act1Wait_StructX;
 
 extern f32 D_801EA55C;
-extern void func_801E67BC(void);
+extern void demo22Dobj11Kind46CFrameReset(void);
 
 s32 demo22Cut0Task3Thread8Act1Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x012E1FBF) != 0) {
@@ -28,7 +28,7 @@ s32 demo22Cut0Task3Thread8Act1Wait(s32 arg0, s32 arg1) {
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk30->unk8 = 13.0f;
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk30->unkC = 46.7000008f;
         demoFrameTimerStart(3, 8);
-        func_801E67BC();
+        demo22Dobj11Kind46CFrameReset();
         ((demo22Cut0Task3Thread8Act1Wait_StructX *) D_8038D8D0)->unk2C->unk22 = 1;
         return 2;
     }

@@ -24,7 +24,7 @@ typedef struct obj114CamLine505_StructArg0 {
     u8 pad60[0x30];
     s16 unk90;
 } obj114CamLine505_StructArg0;
-extern void func_802488D0();
+extern void obj114Destroy();
 
 extern u8 D_80258ECC[];
 extern const u8 D_8025C39C[];
@@ -44,7 +44,7 @@ void obj114CamLine521(obj114CamLine505_StructArg0 *arg0, s32 arg1) {
         arg0->unk90 = arg0->unk90 + 1;
         func_8011AAF4(D_8025C39C, 0x521, arg0, 0, 1, 10.0f, D_801BBCD8->unk2C->f[0], D_801BBCD8->unk2C->f[1], D_801BBCD8->unk2C->f[2], 4294967296.0f, D_801BBCD8->unk2C->f[3], D_801BBCD8->unk2C->f[4], D_801BBCD8->unk2C->f[5], 0.0f, 35.0f, 0, 0);
         D_8025C704 = 0;
-        gobjSetMidProc(arg0, func_802488D0);
+        gobjSetMidProc(arg0, obj114Destroy);
         D_8025C6F0 = NULL;
         D_8025C6FB = 0x64;
         D_801BBD84 = 2;

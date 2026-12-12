@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801E5CFC(void);
+extern void demo22Dobj9Bob(void);
 
 typedef struct demo22Cut0Task3Thread6Act4_StructS {
     f32 unk0;
@@ -28,7 +28,7 @@ s32 demo22Cut0Task3Thread6Act4(s32 arg0, s32 arg1) {
         f32 q = demoFrameTimerGet(3, 6) / (f32)0x40;
         ((demo22Cut0Task3Thread6Act4_StructP *)D_8038D8D0)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
     }
-    func_801E5C00();
-    func_801E5CFC();
+    demo22Dobj9BrightenSpin();
+    demo22Dobj9Bob();
     return 4;
 }

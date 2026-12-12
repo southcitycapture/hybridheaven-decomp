@@ -28,6 +28,6 @@ void obj170Main(void *arg0, s32 arg1) {
             i++;
         } while (i < 2);
         vsPanelsSetAlpha();
-        func_801C5C18();
+        vsTextSlotsClear();
     }
 }

@@ -8,7 +8,7 @@ struct battleUpdatePowerStocks_Struct {
 extern struct battleUpdatePowerStocks_Struct gPlayerParams;
 extern u8 D_8017DD92;
 extern u8 D_801BBBF0[];
-struct func_8022C314_Struct {
+struct battleFighterSetFactor308_Struct {
     u8 pad0[0x30];
     u32 pad30 : 9;
     u32 unk30 : 2;
@@ -25,7 +25,7 @@ struct func_8022C314_Struct {
     u8 pad4[0x308 - 0x96];
     f32 unk308;
 };
-void func_8022C314(struct func_8022C314_Struct *arg0);
+void battleFighterSetFactor308(struct battleFighterSetFactor308_Struct *arg0);
 typedef struct battleFighterCopyTechSkills_StructEntry {
     u8 unk0;
     u8 unk1;
@@ -158,7 +158,7 @@ extern void battleSyncItemCounts();
     self->attrs[2] = src->attrs[2];
     self->attrs[3] = src->attrs[3];
     self->unk399 = 100;
-    func_8022C314((struct func_8022C314_Struct *)self);
+    battleFighterSetFactor308((struct battleFighterSetFactor308_Struct *)self);
     battleFighterCopyTechSkills((battleFighterCopyTechSkills_StructObj *)self);
     if (D_8017DD92 == 0) battleSyncItemCounts((u8 *)self, 1);
 }

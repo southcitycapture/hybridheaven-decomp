@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_80245244_Obj {
+struct obj035WaitBattleSlotFree_Obj {
     u8 pad0[0x5C];
     struct obj035Motion3_Child *unk5C;
     u8 pad1[0x34];
@@ -16,7 +16,7 @@ struct obj035CamLine43B_Obj {
     s16 unkA0;
 };
 extern void gobjSetMidProc(void *, void *);
-void func_80245244(struct func_80245244_Obj *arg0, s32 arg1);
+void obj035WaitBattleSlotFree(struct obj035WaitBattleSlotFree_Obj *arg0, s32 arg1);
 
 extern u8 D_801BBFAC[];
 extern void *func_8013A334(void *, void *, void *, u16);
@@ -42,6 +42,6 @@ void obj035CamLine43B(struct obj035CamLine43B_StructObj *arg0, s32 arg1) {
     func_8013A334(sp5C, arg1, temp, 6);
     if (!(func_8011AAF4(&D_8024A6E4, 0x43B, arg0, 0, effect_flags, 8.0f, (f32) arg0->unk9C, (f32) arg0->unk9E, (f32) arg0->unkA0, 4294967296.0f, sp5C[0], sp5C[1], sp5C[2], 0.0f, 35.0f, -1, -1) & 0xFF)) {
         D_801BBFAC[0x78] = 1;
-        gobjSetMidProc(arg0, (void *) func_80245244);
+        gobjSetMidProc(arg0, (void *) obj035WaitBattleSlotFree);
     }
 }

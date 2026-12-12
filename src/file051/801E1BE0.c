@@ -104,9 +104,9 @@ extern s32 func_801DAAF0[];
 extern s32 func_801DAC30[];
 extern u8 D_801DAC70[];
 extern u8 D_801DAC74[];
-extern s32 func_801E3AC4();
-extern s32 func_801E3CA8();
-extern s32 func_801E3E8C();
+extern s32 demo25Dobj6AlphaPulse();
+extern s32 demo25Dobj7AlphaPulse();
+extern s32 demo25AmbientRedPulse();
 extern s32 demoTalkUpdate(void);
 extern s32 demoSoundPlay(s32 arg0);
 extern u8 D_801BBD54;
@@ -149,11 +149,11 @@ extern void demoLightSetColor(s32, s32, s32, s32);
 extern void demoLightSetDir(s32, s32, s32, s32);
 extern void demo02Actor2F148SetBob(s32);
 extern void demo02Actor2F148CollapseStart(f32, f32, f32);
-extern void func_801E1BE0();
-extern void func_801E1C28();
-extern void func_801E3AAC();
-extern void func_801E3C90();
-extern void func_801E3E74();
+extern void demo25CamEyeYSwayStart();
+extern void demo25CamEyeYSway();
+extern void demo25Dobj6AlphaPulseReset();
+extern void demo25Dobj7AlphaPulseReset();
+extern void demo25AmbientRedPulseReset();
 extern void demoCamSetEye(f32, f32, f32);
 extern void demoCamSetFov(f32);
 extern void demoCamSetNear(f32);
@@ -161,32 +161,32 @@ extern void demoTalkStart(f32 arg0, void *arg1);
 extern void demoSoundPlayAt(f32, f32, s32, s32, f32, f32);
 
 
-typedef struct func_801E1BE0_StructB {
+typedef struct demo25CamEyeYSwayStart_StructB {
     u8 pad0[0x34];
     f32 unk34;
-} func_801E1BE0_StructB;
-typedef struct func_801E1BE0_StructA {
+} demo25CamEyeYSwayStart_StructB;
+typedef struct demo25CamEyeYSwayStart_StructA {
     u8 pad0[0x2C];
-    func_801E1BE0_StructB *unk2C;
-} func_801E1BE0_StructA;
+    demo25CamEyeYSwayStart_StructB *unk2C;
+} demo25CamEyeYSwayStart_StructA;
 
-extern func_801E1BE0_StructA *D_801BBCD8;
+extern demo25CamEyeYSwayStart_StructA *D_801BBCD8;
 
-extern const f32 D_801E77F0__load_func_801E1BE0;
-extern const f32 D_801E77F4__load_func_801E1BE0;
-void func_801E1BE0(void) {
+extern const f32 D_801E77F0__load_demo25CamEyeYSwayStart;
+extern const f32 D_801E77F4__load_demo25CamEyeYSwayStart;
+void demo25CamEyeYSwayStart(void) {
     D_801E7144 = D_801BBCD8->unk2C->unk34;
     D_801E7148 = 0.0f;
-    D_801E714C = D_801E77F0__load_func_801E1BE0;
-    D_801E7150 = D_801E77F4__load_func_801E1BE0;
+    D_801E714C = D_801E77F0__load_demo25CamEyeYSwayStart;
+    D_801E7150 = D_801E77F4__load_demo25CamEyeYSwayStart;
 }
 
 
-extern const f32 D_801E77F8__load_func_801E1C28;
-extern const f32 D_801E77FC__load_func_801E1C28;
-extern const f32 D_801E7800__load_func_801E1C28;
-extern const f32 D_801E7804__load_func_801E1C28;
-void func_801E1C28(void) {
+extern const f32 D_801E77F8__load_demo25CamEyeYSway;
+extern const f32 D_801E77FC__load_demo25CamEyeYSway;
+extern const f32 D_801E7800__load_demo25CamEyeYSway;
+extern const f32 D_801E7804__load_demo25CamEyeYSway;
+void demo25CamEyeYSway(void) {
     f32 temp_fv0;
 
     temp_fv0 = D_801E7148;
@@ -194,21 +194,21 @@ void func_801E1C28(void) {
     D_801E714C -= D_801E7150;
     if ((temp_fv0 * D_801E7148) < 0.0f) {
         if (D_801E7148 < 0.0f) {
-            D_801E714C = (D_801E77F8__load_func_801E1C28);
-            D_801E7150 = (D_801E77FC__load_func_801E1C28);
+            D_801E714C = (D_801E77F8__load_demo25CamEyeYSway);
+            D_801E7150 = (D_801E77FC__load_demo25CamEyeYSway);
         } else {
-            D_801E714C = D_801E7800__load_func_801E1C28;
-            D_801E7150 = D_801E7804__load_func_801E1C28;
+            D_801E714C = D_801E7800__load_demo25CamEyeYSway;
+            D_801E7150 = D_801E7804__load_demo25CamEyeYSway;
         }
     }
     D_801BBCD8->unk2C->unk34 = D_801E7148 + D_801E7144;
 }
 
-#define func_801E1BE0 func_801E1BE0__demo25Cut0Task0Thread0Act0CameraWait
+#define demo25CamEyeYSwayStart demo25CamEyeYSwayStart__demo25Cut0Task0Thread0Act0CameraWait
 #define demoSoundPlay demoSoundPlay__demo25Cut0Task0Thread0Act0CameraWait
 extern s32 demoSoundPlay(s32);
 
-extern void func_801E1BE0();
+extern void demo25CamEyeYSwayStart();
 
 extern const f32 D_801E7808__load_demo25Cut0Task0Thread0Act0CameraWait;
 extern const f32 D_801E780C__load_demo25Cut0Task0Thread0Act0CameraWait;
@@ -218,29 +218,29 @@ s32 demo25Cut0Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
         demoSoundPlay(0x8C);
         demoCamSetEye(-111.5f, D_801E7808__load_demo25Cut0Task0Thread0Act0CameraWait, 335.0f);
         D_8038BD88((D_801E780C__load_demo25Cut0Task0Thread0Act0CameraWait), 13.0f, 335.0f);
-        func_801E1BE0();
+        demo25CamEyeYSwayStart();
         D_8038C158();
         return 1;
     }
     return 0;
 }
-#undef func_801E1BE0
+#undef demo25CamEyeYSwayStart
 #undef demoSoundPlay
 
 #define D_801BBCD8 D_801BBCD8__demo25Cut0Task0Thread0Act1Camera
-#define func_801E1BE0_StructA func_801E1BE0_StructA__demo25Cut0Task0Thread0Act1Camera
-#define func_801E1BE0_StructB func_801E1BE0_StructB__demo25Cut0Task0Thread0Act1Camera
-#define func_801E1C28 func_801E1C28__demo25Cut0Task0Thread0Act1Camera
-typedef struct func_801E1BE0_StructB {
+#define demo25CamEyeYSwayStart_StructA demo25CamEyeYSwayStart_StructA__demo25Cut0Task0Thread0Act1Camera
+#define demo25CamEyeYSwayStart_StructB demo25CamEyeYSwayStart_StructB__demo25Cut0Task0Thread0Act1Camera
+#define demo25CamEyeYSway demo25CamEyeYSway__demo25Cut0Task0Thread0Act1Camera
+typedef struct demo25CamEyeYSwayStart_StructB {
     u8 pad0[0x34];
     f32 unk34;
-} func_801E1BE0_StructB;
-typedef struct func_801E1BE0_StructA {
+} demo25CamEyeYSwayStart_StructB;
+typedef struct demo25CamEyeYSwayStart_StructA {
     u8 pad0[0x2C];
-    func_801E1BE0_StructB *unk2C;
-} func_801E1BE0_StructA;
-extern func_801E1BE0_StructA *D_801BBCD8;
-void func_801E1C28(void);
+    demo25CamEyeYSwayStart_StructB *unk2C;
+} demo25CamEyeYSwayStart_StructA;
+extern demo25CamEyeYSwayStart_StructA *D_801BBCD8;
+void demo25CamEyeYSway(void);
 
 
 typedef struct demo25Cut0Task0Thread0Act1Camera_StructB { u8 pad[0x30]; f32 f[6]; } demo25Cut0Task0Thread0Act1Camera_StructB;
@@ -256,27 +256,27 @@ s32 demo25Cut0Task0Thread0Act1Camera(s32 arg0, s32 arg1) {
         D_801E7960[2] = ((demo25Cut0Task0Thread0Act1Camera_StructA *)D_801BBCD8)->p->f[5];
         return 2;
     }
-    func_801E1C28();
+    demo25CamEyeYSway();
     return 1;
 }
 #undef D_801BBCD8
-#undef func_801E1BE0_StructA
-#undef func_801E1BE0_StructB
-#undef func_801E1C28
+#undef demo25CamEyeYSwayStart_StructA
+#undef demo25CamEyeYSwayStart_StructB
+#undef demo25CamEyeYSway
 
-#define func_801E1C28 func_801E1C28__demo25Cut0Task0Thread0Act2CameraWait
+#define demo25CamEyeYSway demo25CamEyeYSway__demo25Cut0Task0Thread0Act2CameraWait
 
-extern void func_801E1C28();
+extern void demo25CamEyeYSway();
 
 s32 demo25Cut0Task0Thread0Act2CameraWait(s32 arg0, s32 arg1) {
-    func_801E1C28();
+    demo25CamEyeYSway();
     if (demoTimeElapsed(0x1CFDDF) != 0) {
         D_8038C158();
         return 3;
     }
     return 2;
 }
-#undef func_801E1C28
+#undef demo25CamEyeYSway
 
 
 
@@ -296,23 +296,23 @@ s32 demo25Cut0Task0Thread0Act3Camera(s32 arg0, s32 arg1) {
         D_801E7960[2] = ((f32 *)D_801BBCD8->unk2C)[0x11];
         return 4;
     }
-    func_801E1C28();
+    demo25CamEyeYSway();
     return 3;
 }
 
-#define func_801E1C28 func_801E1C28__demo25Cut0Task0Thread0Act4CameraWait
+#define demo25CamEyeYSway demo25CamEyeYSway__demo25Cut0Task0Thread0Act4CameraWait
 
-extern void func_801E1C28();
+extern void demo25CamEyeYSway();
 
 s32 demo25Cut0Task0Thread0Act4CameraWait(s32 arg0, s32 arg1) {
-    func_801E1C28();
+    demo25CamEyeYSway();
     if (demoTimeElapsed(0x33E140) != 0) {
         D_8038C158();
         return 5;
     }
     return 4;
 }
-#undef func_801E1C28
+#undef demo25CamEyeYSway
 
 
 
@@ -324,13 +324,13 @@ s32 demo25Cut0Task0Thread0Act5Camera(s32 arg0, s32 arg1) {
     if (D_8038C17C(0.0f, 2.0f, D_801E7950[0], D_801E7950[1], D_801E7950[2], 0.0f, (14.899999618530273f), (141.1999969482422f), D_801E7960[0], D_801E7960[1], D_801E7960[2], 0.0f, 13.0f, 121.5f, k, k) != 0) {
         return 6;
     }
-    func_801E1C28();
+    demo25CamEyeYSway();
     return 5;
 }
 
-#define func_801E1C28 func_801E1C28__demo25Cut0Task0Thread0Act6CameraWait
+#define demo25CamEyeYSway demo25CamEyeYSway__demo25Cut0Task0Thread0Act6CameraWait
 
-extern void func_801E1C28();
+extern void demo25CamEyeYSway();
 
 extern const f32 D_801E7848__load_demo25Cut0Task0Thread0Act6CameraWait;
 extern const f32 D_801E784C__load_demo25Cut0Task0Thread0Act6CameraWait;
@@ -338,7 +338,7 @@ extern const f32 D_801E7850__load_demo25Cut0Task0Thread0Act6CameraWait;
 extern const f32 D_801E7854__load_demo25Cut0Task0Thread0Act6CameraWait;
 extern const f32 D_801E7858__load_demo25Cut0Task0Thread0Act6CameraWait;
 s32 demo25Cut0Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
-    func_801E1C28();
+    demo25CamEyeYSway();
     if (demoTimeElapsed(0x70EA40) != 0) {
         demoCamSetFov((33.29999923706055f));
         demoCamSetEye(((-26.700000762939453f)), (11.600000381469727f), 14.4f);
@@ -347,7 +347,7 @@ s32 demo25Cut0Task0Thread0Act6CameraWait(s32 arg0, s32 arg1) {
     }
     return 6;
 }
-#undef func_801E1C28
+#undef demo25CamEyeYSway
 
 
 extern const f32 D_801E785C__load_demo25Cut0Task0Thread0Act7CameraWait;
@@ -1348,27 +1348,27 @@ s32 demo25Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
 
 
 
-void func_801E3AAC(void) {
+void demo25Dobj6AlphaPulseReset(void) {
     D_801E72DC = 0;
     D_801E72E0 = 1;
 }
 
 
 
-struct func_801E3AC4_Struct1 {
+struct demo25Dobj6AlphaPulse_Struct1 {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_801E3AC4_Struct2 {
+struct demo25Dobj6AlphaPulse_Struct2 {
     u8 pad0[0x30];
-    struct func_801E3AC4_Struct1 *unk30;
+    struct demo25Dobj6AlphaPulse_Struct1 *unk30;
 };
-struct func_801E3AC4_Struct3 {
+struct demo25Dobj6AlphaPulse_Struct3 {
     u8 pad0[0x18];
-    struct func_801E3AC4_Struct2 *unk18;
+    struct demo25Dobj6AlphaPulse_Struct2 *unk18;
 };
 
-s32 func_801E3AC4() {
+s32 demo25Dobj6AlphaPulse() {
     f32 t;
     u8 v;
     t = (f32) D_801E72DC / 30.0f;
@@ -1377,7 +1377,7 @@ s32 func_801E3AC4() {
     } else {
         v = (u8)(-255.0f * t + 255.0f);
     }
-    ((struct func_801E3AC4_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
+    ((struct demo25Dobj6AlphaPulse_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
     D_801E72DC += 1;
     if (D_801E72DC >= 31) {
         if (D_801E72E0 != 0) {
@@ -1391,27 +1391,27 @@ s32 func_801E3AC4() {
 
 
 
-void func_801E3C90(void) {
+void demo25Dobj7AlphaPulseReset(void) {
     D_801E72E4 = 0;
     D_801E72E8 = 1;
 }
 
 
 
-struct func_801E3CA8_Struct1 {
+struct demo25Dobj7AlphaPulse_Struct1 {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_801E3CA8_Struct2 {
+struct demo25Dobj7AlphaPulse_Struct2 {
     u8 pad0[0x30];
-    struct func_801E3CA8_Struct1 *unk30;
+    struct demo25Dobj7AlphaPulse_Struct1 *unk30;
 };
-struct func_801E3CA8_Struct3 {
+struct demo25Dobj7AlphaPulse_Struct3 {
     u8 pad0[0x1C];
-    struct func_801E3CA8_Struct2 *unk18;
+    struct demo25Dobj7AlphaPulse_Struct2 *unk18;
 };
 
-s32 func_801E3CA8() {
+s32 demo25Dobj7AlphaPulse() {
     f32 t;
     u8 v;
     t = (f32) D_801E72E4 / 30.0f;
@@ -1420,7 +1420,7 @@ s32 func_801E3CA8() {
     } else {
         v = (u8)(-255.0f * t + 255.0f);
     }
-    ((struct func_801E3CA8_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
+    ((struct demo25Dobj7AlphaPulse_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
     D_801E72E4 += 1;
     if (D_801E72E4 >= 31) {
         if (D_801E72E8 != 0) {
@@ -1434,7 +1434,7 @@ s32 func_801E3CA8() {
 
 
 
-void func_801E3E74(void) {
+void demo25AmbientRedPulseReset(void) {
     D_801E72EC = 0;
     D_801E72F0 = 1;
 }
@@ -1448,7 +1448,7 @@ void func_801E3E74(void) {
   do { ib = (u8) (b); if (ib) { DPRINT((ib)); } D_801E72F4 = (r); D_801E72F8 = (g); D_801E72FC = (b); demoLightSetAmbient((ir), (ig), (ib)); } while (0)
 
 
-s32 func_801E3E8C(void)
+s32 demo25AmbientRedPulse(void)
 {
   f32 t;
   f32 r;
@@ -1497,98 +1497,98 @@ s32 func_801E3E8C(void)
 #undef DPRINT
 #undef SET_FADE_COLOUR
 
-#define func_801E3AAC func_801E3AAC__demo25Cut0Task3Thread2Act1
-#define func_801E3C90 func_801E3C90__demo25Cut0Task3Thread2Act1
-#define func_801E3E74 func_801E3E74__demo25Cut0Task3Thread2Act1
+#define demo25Dobj6AlphaPulseReset demo25Dobj6AlphaPulseReset__demo25Cut0Task3Thread2Act1
+#define demo25Dobj7AlphaPulseReset demo25Dobj7AlphaPulseReset__demo25Cut0Task3Thread2Act1
+#define demo25AmbientRedPulseReset demo25AmbientRedPulseReset__demo25Cut0Task3Thread2Act1
 
-extern void func_801E3AAC();
-extern void func_801E3C90();
-extern void func_801E3E74();
+extern void demo25Dobj6AlphaPulseReset();
+extern void demo25Dobj7AlphaPulseReset();
+extern void demo25AmbientRedPulseReset();
 
 s32 demo25Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     if (((demo25Cut0Task0Thread0Act12_Struct *)demoGetTask(1))->unkC < 2) {
         return 1;
     }
-    func_801E3AAC();
-    func_801E3C90();
-    func_801E3E74();
+    demo25Dobj6AlphaPulseReset();
+    demo25Dobj7AlphaPulseReset();
+    demo25AmbientRedPulseReset();
     return 2;
 }
-#undef func_801E3AAC
-#undef func_801E3C90
-#undef func_801E3E74
+#undef demo25Dobj6AlphaPulseReset
+#undef demo25Dobj7AlphaPulseReset
+#undef demo25AmbientRedPulseReset
 
-#define func_801E3AC4 func_801E3AC4__demo25Cut0Task3Thread2Act2
-#define func_801E3CA8 func_801E3CA8__demo25Cut0Task3Thread2Act2
-#define func_801E3E8C func_801E3E8C__demo25Cut0Task3Thread2Act2
+#define demo25Dobj6AlphaPulse demo25Dobj6AlphaPulse__demo25Cut0Task3Thread2Act2
+#define demo25Dobj7AlphaPulse demo25Dobj7AlphaPulse__demo25Cut0Task3Thread2Act2
+#define demo25AmbientRedPulse demo25AmbientRedPulse__demo25Cut0Task3Thread2Act2
 
-extern s32 func_801E3AC4();
-extern s32 func_801E3CA8();
-extern s32 func_801E3E8C();
+extern s32 demo25Dobj6AlphaPulse();
+extern s32 demo25Dobj7AlphaPulse();
+extern s32 demo25AmbientRedPulse();
 
 s32 demo25Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801E3AC4();
-    func_801E3CA8();
-    func_801E3E8C();
+    demo25Dobj6AlphaPulse();
+    demo25Dobj7AlphaPulse();
+    demo25AmbientRedPulse();
     return 3;
 }
-#undef func_801E3AC4
-#undef func_801E3CA8
-#undef func_801E3E8C
+#undef demo25Dobj6AlphaPulse
+#undef demo25Dobj7AlphaPulse
+#undef demo25AmbientRedPulse
 
-#define func_801E3AC4 func_801E3AC4__demo25Cut0Task3Thread2Act3
-#define func_801E3CA8 func_801E3CA8__demo25Cut0Task3Thread2Act3
-#define func_801E3E8C func_801E3E8C__demo25Cut0Task3Thread2Act3
+#define demo25Dobj6AlphaPulse demo25Dobj6AlphaPulse__demo25Cut0Task3Thread2Act3
+#define demo25Dobj7AlphaPulse demo25Dobj7AlphaPulse__demo25Cut0Task3Thread2Act3
+#define demo25AmbientRedPulse demo25AmbientRedPulse__demo25Cut0Task3Thread2Act3
 
-extern s32 func_801E3AC4();
-extern s32 func_801E3CA8();
-extern s32 func_801E3E8C();
+extern s32 demo25Dobj6AlphaPulse();
+extern s32 demo25Dobj7AlphaPulse();
+extern s32 demo25AmbientRedPulse();
 
 s32 demo25Cut0Task3Thread2Act3(s32 arg0, s32 arg1) {
-    func_801E3AC4();
-    func_801E3CA8();
-    func_801E3E8C();
+    demo25Dobj6AlphaPulse();
+    demo25Dobj7AlphaPulse();
+    demo25AmbientRedPulse();
     return 4;
 }
-#undef func_801E3AC4
-#undef func_801E3CA8
-#undef func_801E3E8C
+#undef demo25Dobj6AlphaPulse
+#undef demo25Dobj7AlphaPulse
+#undef demo25AmbientRedPulse
 
-#define func_801E3AC4 func_801E3AC4__demo25Cut0Task3Thread2Act4
-#define func_801E3CA8 func_801E3CA8__demo25Cut0Task3Thread2Act4
-#define func_801E3E8C func_801E3E8C__demo25Cut0Task3Thread2Act4
+#define demo25Dobj6AlphaPulse demo25Dobj6AlphaPulse__demo25Cut0Task3Thread2Act4
+#define demo25Dobj7AlphaPulse demo25Dobj7AlphaPulse__demo25Cut0Task3Thread2Act4
+#define demo25AmbientRedPulse demo25AmbientRedPulse__demo25Cut0Task3Thread2Act4
 
-extern s32 func_801E3AC4();
-extern s32 func_801E3CA8();
-extern s32 func_801E3E8C();
+extern s32 demo25Dobj6AlphaPulse();
+extern s32 demo25Dobj7AlphaPulse();
+extern s32 demo25AmbientRedPulse();
 
 s32 demo25Cut0Task3Thread2Act4(s32 arg0, s32 arg1) {
-    func_801E3AC4();
-    func_801E3CA8();
-    func_801E3E8C();
+    demo25Dobj6AlphaPulse();
+    demo25Dobj7AlphaPulse();
+    demo25AmbientRedPulse();
     return 5;
 }
-#undef func_801E3AC4
-#undef func_801E3CA8
-#undef func_801E3E8C
+#undef demo25Dobj6AlphaPulse
+#undef demo25Dobj7AlphaPulse
+#undef demo25AmbientRedPulse
 
-#define func_801E3AC4 func_801E3AC4__demo25Cut0Task3Thread2Act5
-#define func_801E3CA8 func_801E3CA8__demo25Cut0Task3Thread2Act5
-#define func_801E3E8C func_801E3E8C__demo25Cut0Task3Thread2Act5
+#define demo25Dobj6AlphaPulse demo25Dobj6AlphaPulse__demo25Cut0Task3Thread2Act5
+#define demo25Dobj7AlphaPulse demo25Dobj7AlphaPulse__demo25Cut0Task3Thread2Act5
+#define demo25AmbientRedPulse demo25AmbientRedPulse__demo25Cut0Task3Thread2Act5
 
-extern s32 func_801E3AC4();
-extern s32 func_801E3CA8();
-extern s32 func_801E3E8C();
+extern s32 demo25Dobj6AlphaPulse();
+extern s32 demo25Dobj7AlphaPulse();
+extern s32 demo25AmbientRedPulse();
 
 s32 demo25Cut0Task3Thread2Act5(s32 arg0, s32 arg1) {
-    func_801E3AC4();
-    func_801E3CA8();
-    func_801E3E8C();
+    demo25Dobj6AlphaPulse();
+    demo25Dobj7AlphaPulse();
+    demo25AmbientRedPulse();
     return 5;
 }
-#undef func_801E3AC4
-#undef func_801E3CA8
-#undef func_801E3E8C
+#undef demo25Dobj6AlphaPulse
+#undef demo25Dobj7AlphaPulse
+#undef demo25AmbientRedPulse
 
 
 

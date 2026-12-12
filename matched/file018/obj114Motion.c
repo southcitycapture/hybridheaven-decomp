@@ -10,7 +10,7 @@ typedef struct obj114Motion_StructA {
 } obj114Motion_StructA;
 typedef struct obj114Motion_StructB {
     u8 pad0[0x18];
-    obj114CamLine182_StructMid *unk18;
+    obj114CamIfPlayerLow_StructMid *unk18;
 } obj114Motion_StructB;
 extern u16 func_80010454(u32 **, void *, u32);
 extern s32 func_8012CF10(void *, void *, obj114BlendMotion16_StructGlobal, s32, s32);
@@ -31,7 +31,7 @@ void obj114Motion(obj114Motion_StructA *arg0, obj114Motion_StructB *arg1) {
     obj114BlendMotion20_StructNode *q;
 
     l.p = arg0->unk5C;
-    if (obj114CamLine14D(arg0) != 0) {
+    if (obj114FightUpdate(arg0) != 0) {
         return;
     }
     D_8013A334(l.v, (s32)arg1, (s32)l.p, 0xC);

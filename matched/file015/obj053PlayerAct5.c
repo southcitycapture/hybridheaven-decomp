@@ -10,7 +10,7 @@ struct obj053PlayerAct5_Struct {
 
 extern s32 func_801C3B5C();
 extern s32 func_801C2F0C(u16, void *);
-extern void func_80246598(void *, s32);
+extern void obj053PartsAnimate(void *, s32);
 extern void obj053BlendMotion();
 extern void obj053Cue();
 extern void *D_8025A2A4;
@@ -28,5 +28,5 @@ void obj053PlayerAct5(void *arg0, s32 arg1) {
         ((s16 *)arg0)[0x3C / 2] = 0;
         gobjSetMidProc(arg0, obj053Cue);
     }
-    func_80246598(arg0, arg1);
+    obj053PartsAnimate(arg0, arg1);
 }

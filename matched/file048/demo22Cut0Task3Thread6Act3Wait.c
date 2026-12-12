@@ -19,11 +19,11 @@ extern f32 D_801EA5F8;
 
 s32 demo22Cut0Task3Thread6Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x016B28BF) != 0) {
-        func_801E5CE4();
+        demo22Dobj9BobReset();
         demoFrameTimerStart(3, 6);
         D_801EA5F8 = ((demo22Cut0Task3Thread6Act3Wait_StructA *) D_8038D8D0)->unk24->unk30->unkC;
         return 4;
     }
-    func_801E5C00();
+    demo22Dobj9BrightenSpin();
     return 3;
 }

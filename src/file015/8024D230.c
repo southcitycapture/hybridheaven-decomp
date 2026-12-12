@@ -290,7 +290,7 @@ void obj067Idle(s32 arg0, s32 arg1) {
 extern s32 D_8025A2E4;
 void obj067ChildAModelPlay(void *arg0, s32 arg1);
 
-struct obj067ChildACreateModels_Sub {
+struct obj067ChildAInit_Sub {
     u8 pad[4];
     f32 unk4;
     f32 unk8;
@@ -309,27 +309,27 @@ struct obj067ChildACreateModels_Sub {
     u8 unk4B;
 };
 
-struct obj067ChildACreateModels_Top {
+struct obj067ChildAInit_Top {
     u8 pad[0x30];
-    struct obj067ChildACreateModels_Sub *unk30;
+    struct obj067ChildAInit_Sub *unk30;
 };
 
 extern void *dobjCreate(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8015105C(s32);
-struct obj067ChildACreateModels_Words {
+struct obj067ChildAInit_Words {
     s32 w0;
     s32 w1;
     s32 w2;
     s32 w3;
 };
 
-extern struct obj067ChildACreateModels_Words D_80164F40;
+extern struct obj067ChildAInit_Words D_80164F40;
 extern u8 D_80254260[];
 
-void obj067ChildACreateModels(s32 arg0, struct obj067ChildACreateModels_Top **arg1) {
-    struct obj067ChildACreateModels_Words sp20;
+void obj067ChildAInit(s32 arg0, struct obj067ChildAInit_Top **arg1) {
+    struct obj067ChildAInit_Words sp20;
 
     sp20 = D_80164F40;
     sp20.w1 = 0x80000C00;
@@ -499,22 +499,22 @@ void obj067ChildAMessage1(obj067ChildAMessage1_Struct *arg0, s32 arg1) {
 
 void func_8024DD1C(void) {}
 
-#define func_8024DDA0 func_8024DDA0__func_8024DD24
+#define obj067ChildACamLine26B obj067ChildACamLine26B__obj067ChildAFadeStart
 
-typedef struct func_8024DD24_Struct {
+typedef struct obj067ChildAFadeStart_Struct {
     u8 pad[0x90];
     u16 unk90;
-} func_8024DD24_Struct;
+} obj067ChildAFadeStart_Struct;
 
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s16 D_80089354;
-extern void func_8024DDA0();
+extern void obj067ChildACamLine26B();
 
-void func_8024DD24(func_8024DD24_Struct *arg0, s32 arg1)
+void obj067ChildAFadeStart(obj067ChildAFadeStart_Struct *arg0, s32 arg1)
 {
   s32 temp_v0;
   s32 cond;
-  func_8024DD24_Struct *new_var;
+  obj067ChildAFadeStart_Struct *new_var;
   new_var = arg0;
   temp_v0 = new_var->unk90;
   cond = (0, temp_v0 >= 0x17);
@@ -525,19 +525,19 @@ void func_8024DD24(func_8024DD24_Struct *arg0, s32 arg1)
     D_80089354 = 0;
     func_8001E978(arg0, temp_v0, temp_v0, temp_v0, 0x14, 0, 1, 0);
     arg0->unk90 = 0;
-    gobjSetMidProc(new_var, func_8024DDA0);
+    gobjSetMidProc(new_var, obj067ChildACamLine26B);
   }
 }
-#undef func_8024DDA0
+#undef obj067ChildACamLine26B
 
-/* Readonly diagnostics, formerly _ro_func_8024DDA0.s. */
+/* Readonly diagnostics, formerly _ro_obj067ChildACamLine26B.s. */
 const u8 D_802599A8[0x40] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
-#define D_801BBBF0 D_801BBBF0__func_8024DDA0
-#define obj067Message1_Sub obj067Message1_Sub__func_8024DDA0
-#define obj067Message1_Top obj067Message1_Top__func_8024DDA0
-#define func_8024DF34 func_8024DF34__func_8024DDA0
+#define D_801BBBF0 D_801BBBF0__obj067ChildACamLine26B
+#define obj067Message1_Sub obj067Message1_Sub__obj067ChildACamLine26B
+#define obj067Message1_Top obj067Message1_Top__obj067ChildACamLine26B
+#define obj067ChildAStartMessage obj067ChildAStartMessage__obj067ChildACamLine26B
 struct obj067Message1_Sub {
     u8 pad[0x40];
     f32 unk40;
@@ -549,21 +549,21 @@ struct obj067Message1_Top {
     struct obj067Message1_Sub *unkDC;
 };
 extern struct obj067Message1_Top D_801BBBF0;
-struct func_8024DF34_Struct {
+struct obj067ChildAStartMessage_Struct {
     u8 pad[0x90];
     u16 unk90;
 };
 
 
-typedef struct func_8024DDA0_Struct {
+typedef struct obj067ChildACamLine26B_Struct {
     u8 pad[0x90];
     u16 unk90;
-} func_8024DDA0_Struct;
-struct func_8024DF34_Struct;
-void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
+} obj067ChildACamLine26B_Struct;
+struct obj067ChildAStartMessage_Struct;
+void obj067ChildAStartMessage(struct obj067ChildAStartMessage_Struct *arg0, s32 arg1);
 extern const u8 D_802599A8[];
 
-void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
+void obj067ChildACamLine26B(obj067ChildACamLine26B_Struct *arg0, s32 arg1) {
     u8 *b;
     f32 *f;
 
@@ -589,25 +589,25 @@ void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         arg0->unk90 = 0;
-        gobjSetMidProc(arg0, func_8024DF34);
+        gobjSetMidProc(arg0, obj067ChildAStartMessage);
     }
 }
 #undef D_801BBBF0
 #undef obj067Message1_Sub
 #undef obj067Message1_Top
-#undef func_8024DF34
+#undef obj067ChildAStartMessage
 
-#define func_8024DF34_Struct func_8024DF34_Struct__func_8024DF34
-#define obj067ChildAMessage2 obj067ChildAMessage2__func_8024DF34
+#define obj067ChildAStartMessage_Struct obj067ChildAStartMessage_Struct__obj067ChildAStartMessage
+#define obj067ChildAMessage2 obj067ChildAMessage2__obj067ChildAStartMessage
 
-struct func_8024DF34_Struct {
+struct obj067ChildAStartMessage_Struct {
     u8 pad[0x90];
     u16 unk90;
 };
 
 extern void obj067ChildAMessage2();
 
-void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
+void obj067ChildAStartMessage(struct obj067ChildAStartMessage_Struct *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x1C) {
         func_800179B0(D_802545D4);
         func_8015115C(D_8025A2E4, D_8025422C);
@@ -615,7 +615,7 @@ void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
         gobjSetMidProc(arg0, obj067ChildAMessage2);
     }
 }
-#undef func_8024DF34_Struct
+#undef obj067ChildAStartMessage_Struct
 #undef obj067ChildAMessage2
 
 /* Readonly diagnostics, formerly _ro_obj067ChildAMessage2.s. */

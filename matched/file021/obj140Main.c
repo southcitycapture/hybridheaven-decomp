@@ -35,7 +35,7 @@ extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, u32);
 extern void func_80020744(s32);
 void obj140WaitStart(void *arg0, s32 arg1);
-void func_80242DD8(void *arg0, s32 arg1);
+void obj140SegIdle(void *arg0, s32 arg1);
 
 void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     u32 v;
@@ -62,7 +62,7 @@ void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     (*arg1)->unk30->unk18 = f;
     v = arg0->unk38->unk10;
     if ((v >> 24) != 0) {
-        gobjSetMidProc((s32)arg0, func_80242DD8);
+        gobjSetMidProc((s32)arg0, obj140SegIdle);
         return;
     }
     arg0->unk90 = ((v >> 16) & 0xFF) * 2;

@@ -26,8 +26,8 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
-struct func_8038D4D8_Global;
-extern struct func_8038D4D8_Global D_801BBBF0;
+struct cpuMiGoaThinkCommit_Global;
+extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
@@ -81,25 +81,25 @@ struct cpuMiGoaMove_B {
 
 
 #define D_801BBBF0 D_801BBBF0__cpuMiGoaMove
-#define func_8038D4D8_Global func_8038D4D8_Global__cpuMiGoaMove
-#define func_8038D4D8_Obj func_8038D4D8_Obj__cpuMiGoaMove
-struct func_8038D4D8_Obj {
+#define cpuMiGoaThinkCommit_Global cpuMiGoaThinkCommit_Global__cpuMiGoaMove
+#define cpuMiGoaThinkCommit_Obj cpuMiGoaThinkCommit_Obj__cpuMiGoaMove
+struct cpuMiGoaThinkCommit_Obj {
     u8 pad0[0xC];
-    struct func_8038D4D8_Obj *unkC;
+    struct cpuMiGoaThinkCommit_Obj *unkC;
     u8 pad1[0x8A];
     u16 unk9A;
     u8 pad2[0x5];
     u8 unkA1;
     u8 unkA2;
 };
-struct func_8038D4D8_Global {
+struct cpuMiGoaThinkCommit_Global {
     u8 pad0[0xDC];
-    struct func_8038D4D8_Obj *unkDC;
+    struct cpuMiGoaThinkCommit_Obj *unkDC;
     u8 pad1[0x1030 - 0xE0];
     u8 unk1030;
     u8 unk1031;
 };
-extern struct func_8038D4D8_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
 
 struct cpuMiGoaMove_StructObj {
     u8 pad0[0xC];
@@ -211,8 +211,8 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
     }
 }
 #undef D_801BBBF0
-#undef func_8038D4D8_Global
-#undef func_8038D4D8_Obj
+#undef cpuMiGoaThinkCommit_Global
+#undef cpuMiGoaThinkCommit_Obj
 
 
 extern void cpuMiGoaAttackThink();
@@ -226,16 +226,16 @@ void cpuMiGoaAttackThinkInit(s32 arg0, s32 arg1) {
 #define D_801BBCCC D_801BBCCC__cpuMiGoaAttackThink
 #define randInt randInt__cpuMiGoaAttackThink
 #define func_8022DA7C func_8022DA7C__cpuMiGoaAttackThink
-#define func_8038D420 func_8038D420__cpuMiGoaAttackThink
-#define func_8038D420_StructObj func_8038D420_StructObj__cpuMiGoaAttackThink
+#define cpuMiGoaAttackWait cpuMiGoaAttackWait__cpuMiGoaAttackThink
+#define cpuMiGoaAttackWait_StructObj cpuMiGoaAttackWait_StructObj__cpuMiGoaAttackThink
 extern s32 func_8022DA7C();
-struct func_8038D420_StructObj {
+struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x8A];
     s16 unk9A;
 };
-void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1);
+void cpuMiGoaAttackWait(struct cpuMiGoaAttackWait_StructObj *arg0, s32 arg1);
 extern s32 randInt(s32);
 extern u8 gTechTable[];
 extern s32 D_801BBCCC;
@@ -290,17 +290,17 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     }
     ((u8 *) arg0)[0xA1] = var_v1[0x2D8];
     ((u8 *) arg0)[0xA2] = var_v1[0x2D9];
-    gobjSetMidProc((s32) arg0, func_8038D420);
+    gobjSetMidProc((s32) arg0, cpuMiGoaAttackWait);
 }
 #undef gTechTable
 #undef D_801BBCCC
 #undef randInt
 #undef func_8022DA7C
-#undef func_8038D420
-#undef func_8038D420_StructObj
+#undef cpuMiGoaAttackWait
+#undef cpuMiGoaAttackWait_StructObj
 
 
-struct func_8038D420_StructObj {
+struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x8A];
@@ -309,11 +309,11 @@ struct func_8038D420_StructObj {
 
 extern s32 func_8022DA7C();
 extern u8 D_801BCC21;
-struct func_8038D4D8_Obj;
-#define func_8038D4D8 func_8038D4D8__decl299
-void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1);
+struct cpuMiGoaThinkCommit_Obj;
+#define cpuMiGoaThinkCommit cpuMiGoaThinkCommit__decl299
+void cpuMiGoaThinkCommit(struct cpuMiGoaThinkCommit_Obj *arg0, s32 arg1);
 
-void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1) {
+void cpuMiGoaAttackWait(struct cpuMiGoaAttackWait_StructObj *arg0, s32 arg1) {
     s32 result;
     s16 flags;
     s32 value;
@@ -321,7 +321,7 @@ void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1) {
     value = arg0->unkC;
     result = func_8022DA7C(value, arg0->unkC);
     if (D_801BCC21 == 6) {
-        gobjSetMidProc((s32)arg0, func_8038D4D8);
+        gobjSetMidProc((s32)arg0, cpuMiGoaThinkCommit);
         return;
     }
     if ((result != 0) && !(arg0->unk9A & 0x80)) {
@@ -336,12 +336,12 @@ void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1) {
         }
     }
 }
-#undef func_8038D4D8
+#undef cpuMiGoaThinkCommit
 
 
-struct func_8038D4D8_Obj {
+struct cpuMiGoaThinkCommit_Obj {
     u8 pad0[0xC];
-    struct func_8038D4D8_Obj *unkC;
+    struct cpuMiGoaThinkCommit_Obj *unkC;
     u8 pad1[0x8A];
     u16 unk9A;
     u8 pad2[0x5];
@@ -349,62 +349,62 @@ struct func_8038D4D8_Obj {
     u8 unkA2;
 };
 
-struct func_8038D4D8_Global {
+struct cpuMiGoaThinkCommit_Global {
     u8 pad0[0xDC];
-    struct func_8038D4D8_Obj *unkDC;
+    struct cpuMiGoaThinkCommit_Obj *unkDC;
     u8 pad1[0x1030 - 0xE0];
     u8 unk1030;
     u8 unk1031;
 };
 
 
-#define D_801BBBF0 D_801BBBF0__func_8038D4D8
-#define cpuMiGoaAttackThink cpuMiGoaAttackThink__func_8038D4D8
-#define func_8038D420 func_8038D420__func_8038D4D8
-#define func_8038D420_StructObj func_8038D420_StructObj__func_8038D4D8
-#define func_8038D4D8_Global func_8038D4D8_Global__func_8038D4D8
-#define func_8038D4D8_Obj func_8038D4D8_Obj__func_8038D4D8
-struct func_8038D4D8_Obj {
+#define D_801BBBF0 D_801BBBF0__cpuMiGoaThinkCommit
+#define cpuMiGoaAttackThink cpuMiGoaAttackThink__cpuMiGoaThinkCommit
+#define cpuMiGoaAttackWait cpuMiGoaAttackWait__cpuMiGoaThinkCommit
+#define cpuMiGoaAttackWait_StructObj cpuMiGoaAttackWait_StructObj__cpuMiGoaThinkCommit
+#define cpuMiGoaThinkCommit_Global cpuMiGoaThinkCommit_Global__cpuMiGoaThinkCommit
+#define cpuMiGoaThinkCommit_Obj cpuMiGoaThinkCommit_Obj__cpuMiGoaThinkCommit
+struct cpuMiGoaThinkCommit_Obj {
     u8 pad0[0xC];
-    struct func_8038D4D8_Obj *unkC;
+    struct cpuMiGoaThinkCommit_Obj *unkC;
     u8 pad1[0x8A];
     u16 unk9A;
     u8 pad2[0x5];
     u8 unkA1;
     u8 unkA2;
 };
-struct func_8038D4D8_Global {
+struct cpuMiGoaThinkCommit_Global {
     u8 pad0[0xDC];
-    struct func_8038D4D8_Obj *unkDC;
+    struct cpuMiGoaThinkCommit_Obj *unkDC;
     u8 pad1[0x1030 - 0xE0];
     u8 unk1030;
     u8 unk1031;
 };
-extern struct func_8038D4D8_Global D_801BBBF0;
+extern struct cpuMiGoaThinkCommit_Global D_801BBBF0;
 extern void cpuMiGoaAttackThink();
-struct func_8038D420_StructObj {
+struct cpuMiGoaAttackWait_StructObj {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x8A];
     s16 unk9A;
 };
-void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1);
+void cpuMiGoaAttackWait(struct cpuMiGoaAttackWait_StructObj *arg0, s32 arg1);
 
 
-struct func_8038D4D8_StructTarget {
+struct cpuMiGoaThinkCommit_StructTarget {
     u8 pad0[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
 
-void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1) {
-    struct func_8038D4D8_StructTarget *target;
+void cpuMiGoaThinkCommit(struct cpuMiGoaThinkCommit_Obj *arg0, s32 arg1) {
+    struct cpuMiGoaThinkCommit_StructTarget *target;
     s32 var_v0;
 
     if (D_801BBBF0.unkDC == arg0->unkC) {
-        target = (struct func_8038D4D8_StructTarget *) D_801BC03C;
+        target = (struct cpuMiGoaThinkCommit_StructTarget *) D_801BC03C;
     } else {
-        target = (struct func_8038D4D8_StructTarget *) D_801BC3D8;
+        target = (struct cpuMiGoaThinkCommit_StructTarget *) D_801BC3D8;
     }
     if (arg0 == D_801BBBF0.unkDC) {
         var_v0 = 0;
@@ -416,7 +416,7 @@ void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1) {
         if (var_v0 != D_801BBBF0.unk1030) {
             target->unk2D8 = arg0->unkA1;
             target->unk2D9 = arg0->unkA2;
-            gobjSetMidProc((s32) arg0, (void *) func_8038D420);
+            gobjSetMidProc((s32) arg0, (void *) cpuMiGoaAttackWait);
         } else {
             gobjSetMidProc((s32) arg0, (void *) cpuMiGoaAttackThink);
         }
@@ -424,32 +424,32 @@ void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1) {
 }
 #undef D_801BBBF0
 #undef cpuMiGoaAttackThink
-#undef func_8038D420
-#undef func_8038D420_StructObj
-#undef func_8038D4D8_Global
-#undef func_8038D4D8_Obj
+#undef cpuMiGoaAttackWait
+#undef cpuMiGoaAttackWait_StructObj
+#undef cpuMiGoaThinkCommit_Global
+#undef cpuMiGoaThinkCommit_Obj
 
 
-struct func_8038D584_StructAngle {
+struct cpuMiGoaChooseDefense_StructAngle {
     u8 pad[0x12];
     s16 angle;
 };
-struct func_8038D584_StructLink2 {
+struct cpuMiGoaChooseDefense_StructLink2 {
     u8 pad[0x2C];
-    struct func_8038D584_StructAngle *link;
+    struct cpuMiGoaChooseDefense_StructAngle *link;
 };
-struct func_8038D584_StructLink1 {
+struct cpuMiGoaChooseDefense_StructLink1 {
     u8 pad[0x24];
-    struct func_8038D584_StructLink2 *link;
+    struct cpuMiGoaChooseDefense_StructLink2 *link;
 };
-struct func_8038D584_StructGlobal {
+struct cpuMiGoaChooseDefense_StructGlobal {
     u8 pad[0x448];
-    struct func_8038D584_StructLink1 **link;
+    struct cpuMiGoaChooseDefense_StructLink1 **link;
     u8 pad2[0xB98 - 0x44C];
     s16 angle;
 };
 
-struct func_8038D584_StructObj {
+struct cpuMiGoaChooseDefense_StructObj {
     u8 pad[0xA5];
     u8 state;
     u8 pad2[0x2D9 - 0xA6];
@@ -458,17 +458,17 @@ struct func_8038D584_StructObj {
     u8 flag;
 };
 
-void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_StructObj *arg1) {
-    struct func_8038D584_StructObj *other;
+void cpuMiGoaChooseDefense(struct cpuMiGoaChooseDefense_StructObj *arg0, struct cpuMiGoaChooseDefense_StructObj *arg1) {
+    struct cpuMiGoaChooseDefense_StructObj *other;
     s32 angle;
     s32 nstate = 2;
 
-    if (arg1 == (struct func_8038D584_StructObj *)((u8 *)&D_801BBBF0 + 0x44C)) {
-        other = (struct func_8038D584_StructObj *)D_801BC3D8;
+    if (arg1 == (struct cpuMiGoaChooseDefense_StructObj *)((u8 *)&D_801BBBF0 + 0x44C)) {
+        other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC3D8;
     } else {
-        other = (struct func_8038D584_StructObj *)D_801BC03C;
+        other = (struct cpuMiGoaChooseDefense_StructObj *)D_801BC03C;
     }
-    angle = (s16)((*(((struct func_8038D584_StructGlobal *)&D_801BBBF0)->link))->link->link->angle - ((struct func_8038D584_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
+    angle = (s16)((*(((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->link))->link->link->angle - ((struct cpuMiGoaChooseDefense_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
     if (angle < 0x400 || angle >= 0x1801) {
         arg1->flag = 1;
         arg0->state = 3;

@@ -18,6 +18,6 @@ s32 demo22Cut0Task3Thread5Act6(s32 arg0, s32 arg1) {
     v = (u32)(-127.0f * t + 127.0f);
     Q->unk1C->unk30->unk4B = v;
     Q->unk20->unk30->unk4B = v;
-    func_801E5690();
+    demo22Dobj11Kind46DFrameNext();
     return 6;
 }

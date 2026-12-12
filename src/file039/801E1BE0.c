@@ -894,7 +894,7 @@ extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 D_801EA4BC;
 
 
-void func_801E3B78(void)
+void demo13LightSweep(void)
 {
   demoLightSetDir(0, *(((s8 *) (&D_801EA4BC)) + 3), 0, 0);
   ;
@@ -925,77 +925,77 @@ s32 demo13Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
 }
 #undef demoLightSetDir
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act2
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act2
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x3;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act3
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act3
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x4;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act4
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act4
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x5;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act5
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act5
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x6;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act6
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act6
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act6(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x7;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act7
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act7
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act7(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x8;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act8
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act8
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act8(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x9;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
-#define func_801E3B78 func_801E3B78__demo13Cut0Task1Thread0Act9
-extern void func_801E3B78(void);
+#define demo13LightSweep demo13LightSweep__demo13Cut0Task1Thread0Act9
+extern void demo13LightSweep(void);
 
 s32 demo13Cut0Task1Thread0Act9(s32 arg0, s32 arg1) {
-    func_801E3B78();
+    demo13LightSweep();
     return 0x9;
 }
-#undef func_801E3B78
+#undef demo13LightSweep
 
 
 extern void D_8038BA70(void);
@@ -1377,7 +1377,7 @@ s32 demo13Cut0Task3Thread3Act4Goto5(s32 arg0, s32 arg1) {
 extern s32 D_801EA570;
 extern s32 D_801EA574;
 
-void func_801E4A04(void) {
+void demo13MeshPart3PulseReset(void) {
     D_801EA570 = 0;
     D_801EA574 = 0;
 }
@@ -1385,7 +1385,7 @@ void func_801E4A04(void) {
 
 extern u8 *D_8038D8D0;
 
-s32 func_801E4A18() {
+s32 demo13MeshPart3PulseStep() {
     f32 t;
     u8 v;
 
@@ -1413,47 +1413,47 @@ done:
 
 s32 demo13Cut0Task3Thread3Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xD7261F) != 0) {
-        func_801E4A04();
+        demo13MeshPart3PulseReset();
         return 6;
     }
     return 5;
 }
 
-#define func_801E4A18 func_801E4A18__demo13Cut0Task3Thread3Act6
-extern s32 func_801E4A18();
+#define demo13MeshPart3PulseStep demo13MeshPart3PulseStep__demo13Cut0Task3Thread3Act6
+extern s32 demo13MeshPart3PulseStep();
 
 s32 demo13Cut0Task3Thread3Act6(s32 arg0, s32 arg1) {
-    func_801E4A18();
+    demo13MeshPart3PulseStep();
     return 0x7;
 }
-#undef func_801E4A18
+#undef demo13MeshPart3PulseStep
 
-#define func_801E4A18 func_801E4A18__demo13Cut0Task3Thread3Act7
-extern s32 func_801E4A18();
+#define demo13MeshPart3PulseStep demo13MeshPart3PulseStep__demo13Cut0Task3Thread3Act7
+extern s32 demo13MeshPart3PulseStep();
 
 s32 demo13Cut0Task3Thread3Act7(s32 arg0, s32 arg1) {
-    func_801E4A18();
+    demo13MeshPart3PulseStep();
     return 0x8;
 }
-#undef func_801E4A18
+#undef demo13MeshPart3PulseStep
 
-#define func_801E4A18 func_801E4A18__demo13Cut0Task3Thread3Act8
-extern s32 func_801E4A18();
+#define demo13MeshPart3PulseStep demo13MeshPart3PulseStep__demo13Cut0Task3Thread3Act8
+extern s32 demo13MeshPart3PulseStep();
 
 s32 demo13Cut0Task3Thread3Act8(s32 arg0, s32 arg1) {
-    func_801E4A18();
+    demo13MeshPart3PulseStep();
     return 0x9;
 }
-#undef func_801E4A18
+#undef demo13MeshPart3PulseStep
 
-#define func_801E4A18 func_801E4A18__demo13Cut0Task3Thread3Act9
-extern s32 func_801E4A18();
+#define demo13MeshPart3PulseStep demo13MeshPart3PulseStep__demo13Cut0Task3Thread3Act9
+extern s32 demo13MeshPart3PulseStep();
 
 s32 demo13Cut0Task3Thread3Act9(s32 arg0, s32 arg1) {
-    func_801E4A18();
+    demo13MeshPart3PulseStep();
     return 0x9;
 }
-#undef func_801E4A18
+#undef demo13MeshPart3PulseStep
 
 
 
@@ -1718,56 +1718,56 @@ s32 demo13Cut0Task3Thread8Act1(s32 arg0, s32 arg1) {
 
 
 
-typedef struct func_801E5204_StructValue {
+typedef struct demo13MeshPartsScrollUp_StructValue {
     u8 pad[8];
     f32 unk8;
-} func_801E5204_StructValue;
+} demo13MeshPartsScrollUp_StructValue;
 
-typedef struct func_801E5204_StructNode {
+typedef struct demo13MeshPartsScrollUp_StructNode {
     u8 pad[0x30];
-    func_801E5204_StructValue *unk30;
-} func_801E5204_StructNode;
+    demo13MeshPartsScrollUp_StructValue *unk30;
+} demo13MeshPartsScrollUp_StructNode;
 
-typedef struct func_801E5204_StructRoot {
+typedef struct demo13MeshPartsScrollUp_StructRoot {
     u8 pad[0x20];
-    func_801E5204_StructNode *unk20[12];
-} func_801E5204_StructRoot;
+    demo13MeshPartsScrollUp_StructNode *unk20[12];
+} demo13MeshPartsScrollUp_StructRoot;
 
-void func_801E5204(void) {
+void demo13MeshPartsScrollUp(void) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        if ((s32)((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 >= 0x492) {
-            ((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 = (-1170.0f);
+        if ((s32)((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 >= 0x492) {
+            ((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 = (-1170.0f);
         }
-        ((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 += 1.0f;
+        ((demo13MeshPartsScrollUp_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 += 1.0f;
     }
 }
 
-#define func_801E5204 func_801E5204__decl1707
-extern void func_801E5204(void);
+#define demo13MeshPartsScrollUp demo13MeshPartsScrollUp__decl1707
+extern void demo13MeshPartsScrollUp(void);
 
 s32 demo13Cut0Task3Thread8Act2(s32 arg0, s32 arg1) {
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 0x3;
 }
-#undef func_801E5204
+#undef demo13MeshPartsScrollUp
 
 
 s32 demo13Cut0Task3Thread8Act3(s32 arg0, s32 arg1) {
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 0x4;
 }
 
 
 s32 demo13Cut0Task3Thread8Act4(s32 arg0, s32 arg1) {
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 0x5;
 }
 
 
 s32 demo13Cut0Task3Thread8Act5(s32 arg0, s32 arg1) {
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 0x6;
 }
 
@@ -1792,7 +1792,7 @@ s32 demo13Cut0Task3Thread8Act6Wait(s32 arg0, s32 arg1) {
         }
         return 7;
     }
-    func_801E5204();
+    demo13MeshPartsScrollUp();
     return 6;
 }
 
@@ -4664,30 +4664,30 @@ s32 demo13Cut0Task7Thread0Act93Goto94(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_8038CD3C(void *);
+extern void demoTalkStartScriptChoice0(void *);
 extern u8 D_801EA254[];
 
 s32 demo13Cut0Task7Thread0Act94(s32 arg0, s32 arg1) {
-    func_8038CD3C(D_801EA254);
+    demoTalkStartScriptChoice0(D_801EA254);
     return 0x5F;
 }
 
 
-extern void func_8038CF3C(s32, s32);
+extern void demoTalkChoiceHoldStart(s32, s32);
 
 s32 demo13Cut0Task7Thread0Act95Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x2932E0) != 0) {
-        func_8038CF3C(1, 0x2D);
+        demoTalkChoiceHoldStart(1, 0x2D);
         return 0x60;
     }
     return 0x5F;
 }
 
 
-s32 func_8038CF94(void);
+s32 demoTalkChoiceHoldStep(void);
 
 s32 demo13Cut0Task7Thread0Act96(s32 arg0, s32 arg1) {
-    if (func_8038CF94() != 0) {
+    if (demoTalkChoiceHoldStep() != 0) {
         return 0x61;
     }
     return 0x60;

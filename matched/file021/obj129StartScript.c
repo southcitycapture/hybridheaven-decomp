@@ -13,7 +13,7 @@ extern struct obj126StartScript_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 extern void func_8001F74C();
 extern s32 func_80203830(void *, s32);
-void func_8024201C(s32 arg0, s32 arg1);
+void obj129ScriptWait1(s32 arg0, s32 arg1);
 extern u8 D_8024F26C[];
 extern s32 func_8020394C(void);
 
@@ -23,5 +23,5 @@ void obj129StartScript(s32 arg0, s32 arg1) {
     *(s32 *)((u8 *)&D_801BBBF0 + 0x1088) = arg0;
     *(s32 *)((u8 *)&D_801BBBF0 + 0x10A0) = *(s32 *)((u8 *)&D_801BBBF0 + 0x40);
     func_8020394C();
-    gobjSetMidProc((void *)arg0, (void *)func_8024201C);
+    gobjSetMidProc((void *)arg0, (void *)obj129ScriptWait1);
 }

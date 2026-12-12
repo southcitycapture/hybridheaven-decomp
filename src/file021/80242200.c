@@ -31,8 +31,8 @@ extern u8 D_8017AF38[];
 extern u8 D_80250F40[];
 extern u8 D_80250FA0[];
 extern u8 D_80251040[];
-#define func_80242FE8 func_80242FE8__decl
-extern u8 func_80242FE8[];
+#define obj139WaitFlag1A1 obj139WaitFlag1A1__decl
+extern u8 obj139WaitFlag1A1[];
 extern void gobjDestroy();
 extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
@@ -54,11 +54,11 @@ extern void obj140Descend();
 extern void obj140WaitBottom();
 extern void obj140Ascend();
 extern void obj140WaitTop(void *arg0, s32 arg1);
-extern void func_80242DD8(void *arg0, s32 arg1);
+extern void obj140SegIdle(void *arg0, s32 arg1);
 extern void obj139Main();
 extern void obj139WaitFlag1A2(s32 arg0, s32 arg1);
 extern void obj139ShiftColour();
-extern void func_802436A8();
+extern void obj139SegIdle();
 extern void obj138WaitFlag1A5();
 extern void obj138Rise();
 extern void obj138Settle();
@@ -74,7 +74,7 @@ extern void obj136Settle();
 extern void obj136AtRest();
 extern void obj144Main(s32 arg0, s32 arg1);
 extern void obj145Main();
-extern void func_802453E0();
+extern void obj145PulseDown();
 extern void obj146Main();
 extern void obj146Idle(s32 arg0, s32 arg1);
 extern void obj147Main();
@@ -302,7 +302,7 @@ void obj141Main(s32 arg0, struct obj141Main_Outer **arg1) {
 
 
 
-void func_80242810(void *arg0) {
+void a09DobjSegByFlag1A1(void *arg0) {
     if (func_80133A24(0x1A1) != 0) {
         func_8012D918(arg0, 0x500, 1, 0, 0);
     } else {
@@ -409,7 +409,7 @@ void obj140Init(s32 arg0, s32 arg1) {
 #undef obj140Main
 
 #define obj140WaitStart obj140WaitStart__obj140Main
-#define func_80242DD8 func_80242DD8__obj140Main
+#define obj140SegIdle obj140SegIdle__obj140Main
 
 struct obj140Main_Inner {
     u8 pad[0x10];
@@ -442,7 +442,7 @@ struct obj140Main_X {
 struct obj139WaitFlag1A2_Struct;
 extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 void obj140WaitStart(void *arg0, s32 arg1);
-void func_80242DD8(void *arg0, s32 arg1);
+void obj140SegIdle(void *arg0, s32 arg1);
 
 void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     u32 v;
@@ -469,14 +469,14 @@ void obj140Main(struct obj140Main_Arg0 *arg0, struct obj140Main_X **arg1) {
     (*arg1)->unk30->unk18 = f;
     v = arg0->unk38->unk10;
     if ((v >> 24) != 0) {
-        gobjSetMidProc((s32)arg0, func_80242DD8);
+        gobjSetMidProc((s32)arg0, obj140SegIdle);
         return;
     }
     arg0->unk90 = ((v >> 16) & 0xFF) * 2;
     gobjSetMidProc((s32)arg0, obj140WaitStart);
 }
 #undef obj140WaitStart
-#undef func_80242DD8
+#undef obj140SegIdle
 
 #define obj140Descend obj140Descend__obj140WaitStart
 
@@ -493,7 +493,7 @@ void obj140WaitStart(void *arg0, s32 arg1)
     struct obj140WaitStart_Struct *s;
 
     s = arg0;
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     temp_v0 = s->unk90;
     s->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
@@ -528,7 +528,7 @@ void obj140Descend(struct obj140Descend_Arg0 *arg0, s32 arg1) {
     struct obj140Descend_Inner *temp_v0;
     f32 k;
 
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     k = (-509.0f);
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk8 = temp_v0->unk8 - 1.0f;
@@ -556,7 +556,7 @@ void obj140WaitBottom(void *arg0, s32 arg1)
     struct obj140WaitBottom_Struct *s;
 
     s = arg0;
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     temp_v0 = s->unk90;
     s->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
@@ -590,7 +590,7 @@ struct obj140Ascend_Arg0 {
 void obj140Ascend(struct obj140Ascend_Arg0 *arg0, s32 arg1) {
     struct obj140Ascend_Inner *temp_v0;
 
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk8 = temp_v0->unk8 + 1.0f;
     temp_v0 = arg0->unk24->unk30;
@@ -617,7 +617,7 @@ void obj140WaitTop(void *arg0, s32 arg1)
     struct obj140WaitTop_Struct *s;
 
     s = arg0;
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     temp_v0 = s->unk90;
     s->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
@@ -628,8 +628,8 @@ void obj140WaitTop(void *arg0, s32 arg1)
 #undef obj140Descend
 
 
-void func_80242DD8(void *arg0, s32 arg1) {
-    func_80242810(arg0);
+void obj140SegIdle(void *arg0, s32 arg1) {
+    a09DobjSegByFlag1A1(arg0);
 }
 
 #define obj139Main obj139Main__obj139Init
@@ -644,7 +644,7 @@ void obj139Init(s32 arg0, s32 arg1) {
 }
 #undef obj139Main
 
-#define func_802436A8 func_802436A8__obj139Main
+#define obj139SegIdle obj139SegIdle__obj139Main
 
 struct obj139Main_Y {
     f32 pad0[6];
@@ -665,7 +665,7 @@ struct obj139Main_X {
     struct obj139Main_Y *unk30;
 };
 struct obj139WaitFlag1A2_Struct;
-extern void func_802436A8();
+extern void obj139SegIdle();
 
 void obj139Main(void *arg0, struct obj139Main_X **arg1) {
     struct obj139Main_Y *v;
@@ -694,20 +694,20 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
         ((u8 *)&D_801BBBF0)[0xF23] = 0x96;
         ((u8 *)&D_801BBBF0)[0xF24] = 1;
         ((u8 *)&D_801BBBF0)[0xF25] = 1;
-        gobjSetMidProc((s32)arg0, func_802436A8);
+        gobjSetMidProc((s32)arg0, obj139SegIdle);
     } else {
-        gobjSetMidProc((s32)arg0, func_80242FE8);
+        gobjSetMidProc((s32)arg0, obj139WaitFlag1A1);
     }
 }
-#undef func_802436A8
+#undef obj139SegIdle
 
-#undef func_80242FE8
-#define D_801BBBF0 D_801BBBF0__func_80242FE8
-#define D_802510A0 D_802510A0__func_80242FE8
-#define func_802432D4 func_802432D4__func_80242FE8
-#define obj139WaitFlag1A2_Inner obj139WaitFlag1A2_Inner__func_80242FE8
-#define obj139WaitFlag1A2_Inner2 obj139WaitFlag1A2_Inner2__func_80242FE8
-#define obj139WaitFlag1A2_Struct obj139WaitFlag1A2_Struct__func_80242FE8
+#undef obj139WaitFlag1A1
+#define D_801BBBF0 D_801BBBF0__obj139WaitFlag1A1
+#define D_802510A0 D_802510A0__obj139WaitFlag1A1
+#define obj139TintPartAndLight obj139TintPartAndLight__obj139WaitFlag1A1
+#define obj139WaitFlag1A2_Inner obj139WaitFlag1A2_Inner__obj139WaitFlag1A1
+#define obj139WaitFlag1A2_Inner2 obj139WaitFlag1A2_Inner2__obj139WaitFlag1A1
+#define obj139WaitFlag1A2_Struct obj139WaitFlag1A2_Struct__obj139WaitFlag1A1
 typedef struct obj139WaitFlag1A2_Inner2 {
     u8 pad0[0x22];
     u8 unk22;
@@ -727,7 +727,7 @@ typedef struct obj139WaitFlag1A2_Struct {
 extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 
 
-typedef struct func_80242FE8_StructI {
+typedef struct obj139WaitFlag1A1_StructI {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -750,24 +750,24 @@ typedef struct func_80242FE8_StructI {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80242FE8_StructI;
+} obj139WaitFlag1A1_StructI;
 
-typedef struct func_80242FE8_StructO {
+typedef struct obj139WaitFlag1A1_StructO {
     u8 pad0[0x30];
-    func_80242FE8_StructI *unk30;
-} func_80242FE8_StructO;
+    obj139WaitFlag1A1_StructI *unk30;
+} obj139WaitFlag1A1_StructO;
 
-typedef struct func_80242FE8_StructA {
-    func_80242FE8_StructO *unk0;
-    func_80242FE8_StructO *unk4;
-    func_80242FE8_StructO *unk8;
-} func_80242FE8_StructA;
+typedef struct obj139WaitFlag1A1_StructA {
+    obj139WaitFlag1A1_StructO *unk0;
+    obj139WaitFlag1A1_StructO *unk4;
+    obj139WaitFlag1A1_StructO *unk8;
+} obj139WaitFlag1A1_StructA;
 
 #define F42FE8_GB(n) (((u8 *)&D_801BBBF0)[n])
-extern void func_802432D4();
+extern void obj139TintPartAndLight();
 extern u8 D_802510A0[];
 
-void func_80242FE8(s32 arg0, func_80242FE8_StructA *arg1) {
+void obj139WaitFlag1A1(s32 arg0, obj139WaitFlag1A1_StructA *arg1) {
     if (func_80133A24(0x1A1) != 0) {
         (*(u8 **)(*(u8 **)&F42FE8_GB(0x1044) + 0x24))[0x22] = 0;
         func_8012C784((void *)arg0, 0, 0x17);
@@ -807,38 +807,38 @@ void func_80242FE8(s32 arg0, func_80242FE8_StructA *arg1) {
         func_8012C89C((void *)arg0, 2, 0x501, 0x19);
         arg1->unk8->unk30->unk20 = 0.00999999978f;
         arg1->unk8->unk30->unk18 = arg1->unk8->unk30->unk1C = arg1->unk8->unk30->unk20;
-        gobjSetMidProc(arg0, func_802432D4);
+        gobjSetMidProc(arg0, obj139TintPartAndLight);
     }
 }
 #undef F42FE8_GB
 #undef D_801BBBF0
 #undef D_802510A0
-#undef func_802432D4
+#undef obj139TintPartAndLight
 #undef obj139WaitFlag1A2_Inner
 #undef obj139WaitFlag1A2_Inner2
 #undef obj139WaitFlag1A2_Struct
-#define func_80242FE8 func_80242FE8__decl
+#define obj139WaitFlag1A1 obj139WaitFlag1A1__decl
 
-#define obj139WaitFlag1A2 obj139WaitFlag1A2__func_802432D4
+#define obj139WaitFlag1A2 obj139WaitFlag1A2__obj139TintPartAndLight
 
-struct func_802432D4_Struct_I {
+struct obj139TintPartAndLight_Struct_I {
     u8 pad[0x4C];
     u8 a;
     u8 b;
     u8 c;
 };
-struct func_802432D4_Struct_M {
+struct obj139TintPartAndLight_Struct_M {
     u8 pad[0x30];
-    struct func_802432D4_Struct_I *p;
+    struct obj139TintPartAndLight_Struct_I *p;
 };
-struct func_802432D4_Struct_A {
+struct obj139TintPartAndLight_Struct_A {
     u8 pad[4];
-    struct func_802432D4_Struct_M *m;
+    struct obj139TintPartAndLight_Struct_M *m;
 };
 
 void obj139WaitFlag1A2(s32 arg0, s32 arg1);
 
-void func_802432D4(s32 arg0, struct func_802432D4_Struct_A *arg1) {
+void obj139TintPartAndLight(s32 arg0, struct obj139TintPartAndLight_Struct_A *arg1) {
     arg1->m->p->a += 1;
     arg1->m->p->b -= 2;
     arg1->m->p->c -= 2;
@@ -907,11 +907,11 @@ void obj139WaitFlag1A2(s32 arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef obj139ShiftColour
 
-#define func_8024358C func_8024358C__obj139ShiftColour
+#define obj139HoldThenRestore obj139HoldThenRestore__obj139ShiftColour
 
-struct func_8024358C_StructArg0;
-struct func_8024358C_StructArg1;
-extern void func_8024358C(struct func_8024358C_StructArg0 *, struct func_8024358C_StructArg1 *);
+struct obj139HoldThenRestore_StructArg0;
+struct obj139HoldThenRestore_StructArg1;
+extern void obj139HoldThenRestore(struct obj139HoldThenRestore_StructArg0 *, struct obj139HoldThenRestore_StructArg1 *);
 
 struct obj139ShiftColour_StructArg0 {
     u8 pad[0x90];
@@ -933,24 +933,24 @@ void obj139ShiftColour(struct obj139ShiftColour_StructArg0 *arg0, s32 arg1) {
     }
     if ((D_801BBBF0.unkF23 == 0x96) && (D_801BBBF0.unkF24 == 2) && (D_801BBBF0.unkF25 == 2)) {
         arg0->unk90 = 0x96;
-        gobjSetMidProc((s32)arg0, func_8024358C);
+        gobjSetMidProc((s32)arg0, obj139HoldThenRestore);
     }
 }
-#undef func_8024358C
+#undef obj139HoldThenRestore
 
-#define func_802436A8 func_802436A8__func_8024358C
+#define obj139SegIdle obj139SegIdle__obj139HoldThenRestore
 
-struct func_8024358C_StructArg0 {
+struct obj139HoldThenRestore_StructArg0 {
     u8 pad0[0x90];
     u16 unk90;
 };
 
-struct func_8024358C_StructZ {
+struct obj139HoldThenRestore_StructZ {
     u8 pad0[0x22];
     u8 unk22;
 };
 
-struct func_8024358C_StructY {
+struct obj139HoldThenRestore_StructY {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -965,21 +965,21 @@ struct func_8024358C_StructY {
     u8 unk4F;
 };
 
-struct func_8024358C_StructX {
+struct obj139HoldThenRestore_StructX {
     u8 pad0[0x30];
-    struct func_8024358C_StructY *unk30;
+    struct obj139HoldThenRestore_StructY *unk30;
 };
 
-struct func_8024358C_StructArg1 {
-    struct func_8024358C_StructX *unk0;
-    struct func_8024358C_StructZ *unk4;
-    struct func_8024358C_StructZ *unk8;
+struct obj139HoldThenRestore_StructArg1 {
+    struct obj139HoldThenRestore_StructX *unk0;
+    struct obj139HoldThenRestore_StructZ *unk4;
+    struct obj139HoldThenRestore_StructZ *unk8;
 };
 
-extern void func_802436A8();
+extern void obj139SegIdle();
 
 
-void func_8024358C(struct func_8024358C_StructArg0 *arg0, struct func_8024358C_StructArg1 *arg1) {
+void obj139HoldThenRestore(struct obj139HoldThenRestore_StructArg0 *arg0, struct obj139HoldThenRestore_StructArg1 *arg1) {
     f32 temp_fv0;
     s32 temp_v0;
 
@@ -1000,14 +1000,14 @@ void func_8024358C(struct func_8024358C_StructArg0 *arg0, struct func_8024358C_S
         temp_fv0 = arg1->unk0->unk30->unk20;
         arg1->unk0->unk30->unk1C = temp_fv0;
         arg1->unk0->unk30->unk18 = temp_fv0;
-        gobjSetMidProc((s32) arg0, (void *) func_802436A8);
+        gobjSetMidProc((s32) arg0, (void *) obj139SegIdle);
     }
 }
-#undef func_802436A8
+#undef obj139SegIdle
 
 
-void func_802436A8(void *arg0, s32 arg1) {
-    func_80242810(arg0);
+void obj139SegIdle(void *arg0, s32 arg1) {
+    a09DobjSegByFlag1A1(arg0);
 }
 
 #define obj138WaitFlag1A5 obj138WaitFlag1A5__obj138Init
@@ -1581,8 +1581,8 @@ struct obj136Init_S {
     s16 unk88;
 };
 
-void obj136Init(struct obj136Init_S *arg0, struct func_8024358C_StructArg1 *arg1) {
-    struct func_8024358C_StructY *t_v0;
+void obj136Init(struct obj136Init_S *arg0, struct obj139HoldThenRestore_StructArg1 *arg1) {
+    struct obj139HoldThenRestore_StructY *t_v0;
     f32 t_f;
     if (func_80126CC0((s32)arg0, func_80126EAC) != 0) {
         func_8001F74C(arg0);
@@ -2129,20 +2129,20 @@ void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1) {
         B(0xF21) = 0x33;
         B(0xF22) = 2;
         A->unk90 = 0x1E;
-        gobjSetMidProc(arg0, func_802453E0);
+        gobjSetMidProc(arg0, obj145PulseDown);
     }
 }
 
 #undef A
-#define D_801BBBF0 D_801BBBF0__func_802453E0
-#define obj139WaitFlag1A2_Inner obj139WaitFlag1A2_Inner__func_802453E0
-#define obj139WaitFlag1A2_Inner2 obj139WaitFlag1A2_Inner2__func_802453E0
-#define obj139WaitFlag1A2_Struct obj139WaitFlag1A2_Struct__func_802453E0
-#define obj145Main obj145Main__func_802453E0
-#define obj145Main_Struct obj145Main_Struct__func_802453E0
-#define obj145Main_Struct0 obj145Main_Struct0__func_802453E0
-#define obj145Main_Struct2 obj145Main_Struct2__func_802453E0
-#define obj145Main_Struct3 obj145Main_Struct3__func_802453E0
+#define D_801BBBF0 D_801BBBF0__obj145PulseDown
+#define obj139WaitFlag1A2_Inner obj139WaitFlag1A2_Inner__obj145PulseDown
+#define obj139WaitFlag1A2_Inner2 obj139WaitFlag1A2_Inner2__obj145PulseDown
+#define obj139WaitFlag1A2_Struct obj139WaitFlag1A2_Struct__obj145PulseDown
+#define obj145Main obj145Main__obj145PulseDown
+#define obj145Main_Struct obj145Main_Struct__obj145PulseDown
+#define obj145Main_Struct0 obj145Main_Struct0__obj145PulseDown
+#define obj145Main_Struct2 obj145Main_Struct2__obj145PulseDown
+#define obj145Main_Struct3 obj145Main_Struct3__obj145PulseDown
 #define A ((struct obj145Main_Struct0 *)arg0)
 struct obj145Main_Struct {
     u8 pad0[0x6];
@@ -2186,15 +2186,15 @@ struct obj145Main_Struct2 {
 };
 void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1);
 
-struct func_802453E0_Global {
+struct obj145PulseDown_Global {
     u8 pad[0xF20];
     u8 red;
     u8 green;
     u8 blue;
 };
-#define COLOR ((struct func_802453E0_Global *)&D_801BBBF0)
+#define COLOR ((struct obj145PulseDown_Global *)&D_801BBBF0)
 
-void func_802453E0(s32 arg0, struct obj145Main_Struct2 **arg1) {
+void obj145PulseDown(s32 arg0, struct obj145Main_Struct2 **arg1) {
     struct obj145Main_Struct3 *y;
     s32 old_timer;
 

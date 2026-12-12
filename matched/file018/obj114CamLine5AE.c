@@ -57,7 +57,7 @@ void obj114CamLine5AE(obj114CamLine5AE_StructP *arg0, s32 arg1) {
     if (b + a > 50.0f) {
         func_8011AAF4(&D_8025C468, 0x5AE, arg0, 0, 1, 4.0f, v->unk30, v->unk34, v->unk38, 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
     }
-    if (obj114CamLine14D(arg0) == 0 && func_8012CE9C(arg1, sp5C, D_80258F30, 0xA) == 0) {
+    if (obj114FightUpdate(arg0) == 0 && func_8012CE9C(arg1, sp5C, D_80258F30, 0xA) == 0) {
         func_80010550(arg1, sp5C);
         t = arg0->unk90;
         arg0->unk90 = t - 1;

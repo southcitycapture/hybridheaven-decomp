@@ -22,7 +22,7 @@ struct obj140Ascend_Arg0 {
 void obj140Ascend(struct obj140Ascend_Arg0 *arg0, s32 arg1) {
     struct obj140Ascend_Inner *temp_v0;
 
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk8 = temp_v0->unk8 + 1.0f;
     temp_v0 = arg0->unk24->unk30;

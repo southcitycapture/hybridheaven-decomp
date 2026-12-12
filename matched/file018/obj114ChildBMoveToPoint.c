@@ -3,16 +3,16 @@ extern u8 D_80258FE0[];
 extern f32 D_8025C71C;
 extern f32 D_8025C720;
 extern f32 D_8025C724;
-typedef struct func_80249A58_StructTbl {
+typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
-} func_80249A58_StructTbl;
-extern struct func_80249A58_StructTbl D_8025C728[];
+} obj114ChildAHit_StructTbl;
+extern struct obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
-typedef struct func_8024951C_S30 {
+typedef struct obj114ChildAAppear_S30 {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -32,13 +32,13 @@ typedef struct func_8024951C_S30 {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_8024951C_S30;
-typedef struct func_8024951C_Obj {
+} obj114ChildAAppear_S30;
+typedef struct obj114ChildAAppear_Obj {
     u8 pad0[0x30];
-    func_8024951C_S30 *unk30;
-} func_8024951C_Obj;
+    obj114ChildAAppear_S30 *unk30;
+} obj114ChildAAppear_Obj;
 
-typedef struct func_8024B5B0_StructInner {
+typedef struct obj114ChildBHit_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -63,21 +63,21 @@ typedef struct func_8024B5B0_StructInner {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_8024B5B0_StructInner;
-typedef struct func_8024B5B0_StructObj {
+} obj114ChildBHit_StructInner;
+typedef struct obj114ChildBHit_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024B5B0_StructInner *unk30;
-} func_8024B5B0_StructObj;
-typedef struct func_8024B5B0_StructArg0 {
+    obj114ChildBHit_StructInner *unk30;
+} obj114ChildBHit_StructObj;
+typedef struct obj114ChildBHit_StructArg0 {
     u8 pad0[0x90];
     s16 unk90;
     s16 unk92;
     u8 pad94[0x2];
     s16 unk96;
-} func_8024B5B0_StructArg0;
-void func_8024B5B0(func_8024B5B0_StructArg0 *arg0, func_8024B5B0_StructObj **arg1);
+} obj114ChildBHit_StructArg0;
+void obj114ChildBHit(obj114ChildBHit_StructArg0 *arg0, obj114ChildBHit_StructObj **arg1);
 
 typedef struct obj114ChildBMoveToPoint_StructA {
     u8 pad0[0x90];
@@ -89,14 +89,14 @@ typedef struct obj114ChildBMoveToPoint_StructA {
 } obj114ChildBMoveToPoint_StructA;
 
 extern f32 D_8025C640;
-extern void func_80248FA0();
+extern void obj114ChildFlySound();
 extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
 
-void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, func_8024951C_Obj **arg1) {
+void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, obj114ChildAAppear_Obj **arg1) {
     s32 s;
     s32 result;
 
-    func_80248FA0();
+    obj114ChildFlySound();
     if (arg0->unk9A == 0) {
         D_8025C71C = arg1[0]->unk30->unk4;
         D_8025C720 = arg1[0]->unk30->unk8;
@@ -135,6 +135,6 @@ void obj114ChildBMoveToPoint(obj114ChildBMoveToPoint_StructA *arg0, func_8024951
         }
     } else {
         D_8025C728[arg0->unk90].unk0 = 2;
-        gobjSetMidProc(arg0, func_8024B5B0);
+        gobjSetMidProc(arg0, obj114ChildBHit);
     }
 }

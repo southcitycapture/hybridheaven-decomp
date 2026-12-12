@@ -39,8 +39,8 @@ extern u8 D_801CFDC0;
 extern u8 battleModeCountCreatures(u8);
 #define vsModelMain vsModelMain__decl
 extern u8 vsModelMain[];
-#define func_801C9328 func_801C9328__decl
-extern u8 func_801C9328[];
+#define vsLightMove vsLightMove__decl
+extern u8 vsLightMove[];
 extern void *D_801CFD78[];
 extern void *D_801CFDA0;
 extern void *gobjCreateChild(s32, void *);
@@ -62,18 +62,18 @@ extern void gobjOverrideDobjDls(void *, s32);
 extern void plVecAdd(void *arg0, void *arg1, void *arg2);
 extern void plVecSetLength(void *, f32);
 extern void plVecScale(void *arg0, f32 arg1);
-extern void func_801C5D64(void *arg0, s32 arg1);
-extern void func_801C5F04(void *arg0);
+extern void vsPanelSetImage(void *arg0, s32 arg1);
+extern void vsPanelColorEntries(void *arg0);
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
 extern void vsPanelSetAlphaFromTurn(s32);
 extern void obj170Main();
 extern void vsStageSelectMain();
 extern void vsPanelMain();
-extern void func_801C8328();
+extern void vsModelOnCreate();
 
 
 
-s32 func_801C5AB0(void) {
+s32 vsFlagD0CCIsSet(void) {
     if (D_801CD0CC != 0) {
         return 1;
     }
@@ -99,7 +99,7 @@ s32 vsSelectBothConfirmed(void) {
 }
 
 
-void func_801C5B70(u8 *arg0, u16 arg1, u16 arg2) {
+void vsDobjSetImageA(u8 *arg0, u16 arg1, u16 arg2) {
     u32 *temp_v0;
 
     temp_v0 = &D_80171CF0[arg1];
@@ -108,7 +108,7 @@ void func_801C5B70(u8 *arg0, u16 arg1, u16 arg2) {
 }
 
 
-void func_801C5BC4(u8 *arg0, u16 arg1, u16 arg2) {
+void vsDobjSetImageB(u8 *arg0, u16 arg1, u16 arg2) {
     u32 *temp_v0;
 
     temp_v0 = &D_80171CF0[arg1];
@@ -118,7 +118,7 @@ void func_801C5BC4(u8 *arg0, u16 arg1, u16 arg2) {
 
 
 
-void func_801C5C18(void)
+void vsTextSlotsClear(void)
 {
   s32 var_s0;
   u8 *var_s1;
@@ -143,7 +143,7 @@ void vsVecAddScaled(void *arg0, vsVecAddScaled_Struct *arg1, f32 arg2) {
 
 
 
-void func_801C5CC8(f32 *arg0, f32 *arg1, u8 *arg2) {
+void vsLightAimAt(f32 *arg0, f32 *arg1, u8 *arg2) {
     f32 sp24;
     f32 sp20;
     f32 sp1C;
@@ -157,9 +157,9 @@ void func_801C5CC8(f32 *arg0, f32 *arg1, u8 *arg2) {
     arg2[10] = (s32) sp24;
 }
 
-#define D_801CFDA4 D_801CFDA4__func_801C5D64
-#define func_8012D918 func_8012D918__func_801C5D64
-#define func_801C659C_Ret func_801C659C_Ret__func_801C5D64
+#define D_801CFDA4 D_801CFDA4__vsPanelSetImage
+#define func_8012D918 func_8012D918__vsPanelSetImage
+#define func_801C659C_Ret func_801C659C_Ret__vsPanelSetImage
 extern u8 D_801CFDA4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void func_8012D918(s32, s32, s32, u8, s32);
@@ -169,7 +169,7 @@ typedef struct func_801C659C_Ret {
 } func_801C659C_Ret;
 
 
-void func_801C5D64(arg0, arg1)
+void vsPanelSetImage(arg0, arg1)
 void *arg0;
 u8 arg1;
 {
@@ -182,17 +182,17 @@ u8 arg1;
 void func_801C5DA4(void) {
 }
 
-typedef struct func_801C5DAC_Struct {
+typedef struct vsPanelColorModeRows_Struct {
     u8 pad[0x10];
-    struct func_801C5DAC_Struct *unk10;
-} func_801C5DAC_Struct;
+    struct vsPanelColorModeRows_Struct *unk10;
+} vsPanelColorModeRows_Struct;
 
-void func_801C5DAC(u8 *arg0) {
+void vsPanelColorModeRows(u8 *arg0) {
     u8 i;
     u8 j;
-    func_801C5DAC_Struct *p;
+    vsPanelColorModeRows_Struct *p;
 
-    p = (func_801C5DAC_Struct *)D_801CFD90[arg0[0x90]];
+    p = (vsPanelColorModeRows_Struct *)D_801CFD90[arg0[0x90]];
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             if ((i == 0 && D_801CFDA6[arg0[0x90]] == 1) || (i == 1 && D_801CFDA6[arg0[0x90]] == 2)) {
@@ -208,22 +208,22 @@ void func_801C5DAC(u8 *arg0) {
 }
 
 
-typedef struct func_801C5F04_StructNode {
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
+} vsPanelColorEntries_StructNode;
 
-extern func_801C5F04_StructNode *D_801CFD88[];
-extern func_801C5F04_StructNode *D_801CFD98[];
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
+extern vsPanelColorEntries_StructNode *D_801CFD98[];
 extern u8 D_801CD03C[][3];
 extern u8 D_801CD050[][3];
 
-void func_801C5F04(void *arg0) {
+void vsPanelColorEntries(void *arg0) {
     u8 i;
     u8 id;
-    func_801C5F04_StructNode *node;
+    vsPanelColorEntries_StructNode *node;
 
     node = D_801CFD88[((u8 *)arg0)[0x90]];
     dobjSetRGBA(node, 0x20, 0xA0, 0, 0x70);
@@ -286,18 +286,18 @@ void func_801C5F04(void *arg0) {
 #define D_801CFD80 D_801CFD80__vsPanelSetAlphaFromTurn
 #define D_801CFD88 D_801CFD88__vsPanelSetAlphaFromTurn
 #define func_8001EB64 func_8001EB64__vsPanelSetAlphaFromTurn
-#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelSetAlphaFromTurn
+#define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelSetAlphaFromTurn
 #define func_801C659C_Obj func_801C659C_Obj__vsPanelSetAlphaFromTurn
 #define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelSetAlphaFromTurn
 #define ZQ(a, l) a##_##l
 #define ZP(a, l) ZQ(a, l)
-typedef struct func_801C5F04_StructNode {
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
-extern func_801C5F04_StructNode *D_801CFD88[];
+} vsPanelColorEntries_StructNode;
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
 typedef struct func_801C659C_Obj30 {
     u8 pad0[4];
     f32 unk4;
@@ -384,7 +384,7 @@ void vsPanelSetAlphaFromTurn(u8 arg0) {
 #undef D_801CFD80
 #undef D_801CFD88
 #undef func_8001EB64
-#undef func_801C5F04_StructNode
+#undef vsPanelColorEntries_StructNode
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__decl
@@ -738,7 +738,7 @@ void obj170Main(void *arg0, s32 arg1) {
             i++;
         } while (i < 2);
         vsPanelsSetAlpha();
-        func_801C5C18();
+        vsTextSlotsClear();
     }
 }
 #undef vsStageSelectInit
@@ -1049,8 +1049,8 @@ void vsStageSelectGo(vsStageSelectGo_Struct *arg0, s32 arg1) {
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit
 #define dobjCreateChild dobjCreateChild__vsPanelInit
 #define func_8012D918 func_8012D918__vsPanelInit
-#define func_801C5DAC func_801C5DAC__vsPanelInit
-#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit
+#define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit
+#define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
 #define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
 #define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
@@ -1086,15 +1086,15 @@ typedef struct func_801C659C_Obj {
     func_801C659C_Obj30 *unk30;
 } func_801C659C_Obj;
 extern struct func_801C659C_Obj *D_801CFD80[];
-typedef struct func_801C5F04_StructNode {
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
-extern func_801C5F04_StructNode *D_801CFD88[];
-extern func_801C5F04_StructNode *D_801CFD98[];
-void func_801C5DAC(u8 *arg0);
+} vsPanelColorEntries_StructNode;
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
+extern vsPanelColorEntries_StructNode *D_801CFD98[];
+void vsPanelColorModeRows(u8 *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
@@ -1146,8 +1146,8 @@ extern u8 D_801CFDA4[];
 #undef gobjSetMidProc
 #undef dobjCreateChild
 #undef func_8012D918
-#undef func_801C5DAC
-#undef func_801C5F04_StructNode
+#undef vsPanelColorModeRows
+#undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
@@ -1171,8 +1171,8 @@ extern u8 D_801CFDA4[];
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit_343c7755
 #define dobjCreateChild dobjCreateChild__vsPanelInit_343c7755
 #define func_8012D918 func_8012D918__vsPanelInit_343c7755
-#define func_801C5DAC func_801C5DAC__vsPanelInit_343c7755
-#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit_343c7755
+#define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit_343c7755
+#define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit_343c7755
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit_343c7755
 #define func_801C659C_Obj func_801C659C_Obj__vsPanelInit_343c7755
 #define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit_343c7755
@@ -1210,15 +1210,15 @@ typedef struct func_801C659C_Obj {
     func_801C659C_Obj30 *unk30;
 } func_801C659C_Obj;
 extern struct func_801C659C_Obj *D_801CFD80[];
-typedef struct func_801C5F04_StructNode {
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
-extern func_801C5F04_StructNode *D_801CFD88[];
-extern func_801C5F04_StructNode *D_801CFD98[];
-void func_801C5DAC(u8 *arg0);
+} vsPanelColorEntries_StructNode;
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
+extern vsPanelColorEntries_StructNode *D_801CFD98[];
+void vsPanelColorModeRows(u8 *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
@@ -1366,8 +1366,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     D_801CFDA4[arg0->unk90] = *ps;
     D_801CFD98[arg0->unk90] = (void *)arg1[*ps];
     D_801CFDA6[arg0->unk90] = 1;
-    func_801C5F04(arg0);
-    func_801C5DAC((u8 *)arg0);
+    vsPanelColorEntries(arg0);
+    vsPanelColorModeRows((u8 *)arg0);
     vsPanelSetAlphaFromTurn(arg0->unk90);
     gobjSetMidProc(arg0, vsPanelTurnIn);
 }
@@ -1388,8 +1388,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #undef gobjSetMidProc
 #undef dobjCreateChild
 #undef func_8012D918
-#undef func_801C5DAC
-#undef func_801C5F04_StructNode
+#undef vsPanelColorModeRows
+#undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
@@ -1415,8 +1415,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #define gobjSetMidProc gobjSetMidProc__vsPanelInit
 #define dobjCreateChild dobjCreateChild__vsPanelInit
 #define func_8012D918 func_8012D918__vsPanelInit
-#define func_801C5DAC func_801C5DAC__vsPanelInit
-#define func_801C5F04_StructNode func_801C5F04_StructNode__vsPanelInit
+#define vsPanelColorModeRows vsPanelColorModeRows__vsPanelInit
+#define vsPanelColorEntries_StructNode vsPanelColorEntries_StructNode__vsPanelInit
 #define vsPanelSetAlphaFromTurn vsPanelSetAlphaFromTurn__vsPanelInit
 #define func_801C659C_Obj func_801C659C_Obj__vsPanelInit
 #define func_801C659C_Obj30 func_801C659C_Obj30__vsPanelInit
@@ -1440,8 +1440,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
 #undef gobjSetMidProc
 #undef dobjCreateChild
 #undef func_8012D918
-#undef func_801C5DAC
-#undef func_801C5F04_StructNode
+#undef vsPanelColorModeRows
+#undef vsPanelColorEntries_StructNode
 #undef vsPanelSetAlphaFromTurn
 #undef func_801C659C_Obj
 #undef func_801C659C_Obj30
@@ -1543,7 +1543,7 @@ extern void gobjSetMidProc();
             } else if ((buttons & 0x200) && (D_801CFDA6[index] == 4)) {
                 D_801CFDA6[index]--;
             } else if (confirm && (D_801CFDA6[index] == 3) && (vsSelectTakenByOther(index) == 0)) {
-                func_801C5D64(arg0, 1);
+                vsPanelSetImage(arg0, 1);
                 D_801CFDB8[arg0->unk90] = 1;
                 D_801CD0D0 = arg0->unk90;
             } else {
@@ -1569,9 +1569,9 @@ extern void gobjSetMidProc();
     } else {
         func_8001B204((u8)((u32)index + 4), (s16)((s16)(s32)D_801CCF68[index][0] + 1000), 0xAB, D_801CF314, color, D_801CD0C8[index]);
     }
-    func_801C5F04(arg0);
+    vsPanelColorEntries(arg0);
     if (changed) {
-        func_801C5DAC((u8 *)arg0);
+        vsPanelColorModeRows((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
             func_80020744(0x104);
             gobjSetMidProc(arg0, vsPanelConfirmed);
@@ -1611,8 +1611,8 @@ void vsPanelConfirmed(vsPanelConfirmed_Struct *arg0, s32 arg1) {
     flags = *(u16 *)(D_80089474 + 4 + (arg0->unk90 << 5));
     if ((flags & 0x4000) && (vsSelectBothConfirmed() == 0)) {
         D_801CFDB8[arg0->unk90] = 0;
-        func_801C5D64(arg0, 0);
-        func_801C5F04(arg0);
+        vsPanelSetImage(arg0, 0);
+        vsPanelColorEntries(arg0);
         gobjSetMidProc(arg0, &vsPanelMain);
     }
 }
@@ -1635,7 +1635,7 @@ void vsSelectLeave(vsSelectLeave_Struct *arg0, s32 arg1) {
     }
 }
 
-#define func_801C8328 func_801C8328__vsModelCreate
+#define vsModelOnCreate vsModelOnCreate__vsModelCreate
 
 typedef struct vsModelCreate_Struct {
     u8 pad[0x90];
@@ -1646,13 +1646,13 @@ typedef struct vsModelCreate_StructCopy {
 } vsModelCreate_StructCopy;
 
 extern vsModelCreate_StructCopy D_801CD1A0;
-extern void func_801C8328();
+extern void vsModelOnCreate();
 
-#undef func_801C8328
+#undef vsModelOnCreate
 #define D_801CD1A0 D_801CD1A0__vsModelCreate_855df33f
 #define vsModelCreate_Struct vsModelCreate_Struct__vsModelCreate_855df33f
 #define vsModelCreate_StructCopy vsModelCreate_StructCopy__vsModelCreate_855df33f
-#define func_801C8328 func_801C8328__vsModelCreate_855df33f
+#define vsModelOnCreate vsModelOnCreate__vsModelCreate_855df33f
 
 
 typedef struct vsModelCreate_Struct {
@@ -1663,7 +1663,7 @@ typedef struct vsModelCreate_StructCopy {
     u16 data[57];
 } vsModelCreate_StructCopy;
 extern vsModelCreate_StructCopy D_801CD1A0;
-extern void func_801C8328();
+extern void vsModelOnCreate();
 
 void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
 {
@@ -1674,41 +1674,41 @@ void vsModelCreate(vsModelCreate_Struct *arg0, s32 arg1)
     saved = D_801CFDAC[arg0->unk90] = battleModeGetCreature(arg0->unk90, D_801CFDA8[arg0->unk90]);
     ok = func_80126A0C(arg0, **gKindTable[saved], 0);
     if (ok) {
-        modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], func_801C8328, D_801CD0C0[arg0->unk90]);
+        modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], vsModelOnCreate, D_801CD0C0[arg0->unk90]);
     }
 }
 #undef D_801CD1A0
 #undef vsModelCreate_Struct
 #undef vsModelCreate_StructCopy
-#undef func_801C8328
-#define func_801C8328 func_801C8328__vsModelCreate
-#undef func_801C8328
+#undef vsModelOnCreate
+#define vsModelOnCreate vsModelOnCreate__vsModelCreate
+#undef vsModelOnCreate
 
-#define vsSelectTakenByOther vsSelectTakenByOther__func_801C8328
+#define vsSelectTakenByOther vsSelectTakenByOther__vsModelOnCreate
 
-typedef struct func_801C8328_Inner {
+typedef struct vsModelOnCreate_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801C8328_Inner;
-typedef struct func_801C8328_Mid {
+} vsModelOnCreate_Inner;
+typedef struct vsModelOnCreate_Mid {
     u8 pad[0x2C];
-    func_801C8328_Inner *unk2C;
-} func_801C8328_Mid;
-typedef struct func_801C8328_Src {
+    vsModelOnCreate_Inner *unk2C;
+} vsModelOnCreate_Mid;
+typedef struct vsModelOnCreate_Src {
     u8 pad[0x50];
     f32 unk50;
-} func_801C8328_Src;
-typedef struct func_801C8328_Struct {
+} vsModelOnCreate_Src;
+typedef struct vsModelOnCreate_Struct {
     u8 pad0[0x24];
-    func_801C8328_Mid *unk24;
+    vsModelOnCreate_Mid *unk24;
     u8 pad28[0x14];
     s16 unk3C;
     u8 pad3E[0x1E];
-    func_801C8328_Src *unk5C;
+    vsModelOnCreate_Src *unk5C;
     u8 pad60[0x30];
     u8 unk90;
     u8 pad91[3];
@@ -1716,15 +1716,15 @@ typedef struct func_801C8328_Struct {
     s16 unk96;
     s16 unk98;
     s16 unk9A;
-} func_801C8328_Struct;
+} vsModelOnCreate_Struct;
 
 extern s32 vsSelectTakenByOther(u8);
 
-void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
-    func_801C8328_Src *sp2C;
+void vsModelOnCreate(vsModelOnCreate_Struct *arg0, s32 arg1) {
+    vsModelOnCreate_Src *sp2C;
     f32 t;
     f32 v;
-    func_801C8328_Struct *r;
+    vsModelOnCreate_Struct *r;
 
     sp2C = arg0->unk5C;
     r = gobjCreateChild((s32)arg0, D_801CD13C);
@@ -1778,7 +1778,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
 #define func_80127014 func_80127014__vsModelMain
 #define func_8012C4D0 func_8012C4D0__vsModelMain
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
-#define func_801C5AB0 func_801C5AB0__vsModelMain
+#define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
 #define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
@@ -1796,7 +1796,7 @@ typedef struct func_801C659C_Ret {
     u8 unk90;
 } func_801C659C_Ret;
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
-s32 func_801C5AB0(void);
+s32 vsFlagD0CCIsSet(void);
 s32 vsSelectTakenByOther(u8 arg0);
 s32 vsSelectBothConfirmed(void);
 
@@ -1840,7 +1840,7 @@ typedef struct vsModelMain_M { u8 pad[0x2C]; vsModelMain_I *unk2C; } vsModelMain
 #undef func_80127014
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
-#undef func_801C5AB0
+#undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
@@ -1855,7 +1855,7 @@ typedef struct vsModelMain_M { u8 pad[0x2C]; vsModelMain_I *unk2C; } vsModelMain
 #define func_80127014 func_80127014__vsModelMain_09cca872
 #define func_8012C4D0 func_8012C4D0__vsModelMain_09cca872
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain_09cca872
-#define func_801C5AB0 func_801C5AB0__vsModelMain_09cca872
+#define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain_09cca872
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain_09cca872
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain_09cca872
 #define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain_09cca872
@@ -1877,7 +1877,7 @@ typedef struct func_801C659C_Ret {
     u8 unk90;
 } func_801C659C_Ret;
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
-s32 func_801C5AB0(void);
+s32 vsFlagD0CCIsSet(void);
 s32 vsSelectTakenByOther(u8 arg0);
 s32 vsSelectBothConfirmed(void);
 
@@ -1929,7 +1929,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
             func_8001B204(arg0->unk90 + 2, (s16)D_801CCF68[arg0->unk90][0] + 0x3E8, 0x91, D_801CF348, 0x78, t);
         }
     }
-    if (D_801CFDA6[arg0->unk90] == 1 && func_801C5AB0() == 0) {
+    if (D_801CFDA6[arg0->unk90] == 1 && vsFlagD0CCIsSet() == 0) {
         if (L.sp46 & 0x200) {
             p = D_801CFDA8 + arg0->unk90;
             if (*p == 0) {
@@ -2009,7 +2009,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
 #undef func_80127014
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
-#undef func_801C5AB0
+#undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
@@ -2027,7 +2027,7 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
 #define func_80127014 func_80127014__vsModelMain
 #define func_8012C4D0 func_8012C4D0__vsModelMain
 #define battleModeGetCreatureName battleModeGetCreatureName__vsModelMain
-#define func_801C5AB0 func_801C5AB0__vsModelMain
+#define vsFlagD0CCIsSet vsFlagD0CCIsSet__vsModelMain
 #define vsSelectTakenByOther vsSelectTakenByOther__vsModelMain
 #define vsSelectBothConfirmed vsSelectBothConfirmed__vsModelMain
 #define func_801C659C_Arg20 func_801C659C_Arg20__vsModelMain
@@ -2042,48 +2042,48 @@ void vsModelMain(vsModelMain_Obj *arg0, vsModelMain_M **arg1) {
 #undef func_80127014
 #undef func_8012C4D0
 #undef battleModeGetCreatureName
-#undef func_801C5AB0
+#undef vsFlagD0CCIsSet
 #undef vsSelectTakenByOther
 #undef vsSelectBothConfirmed
 #undef func_801C659C_Arg20
 #undef func_801C659C_Ret
 #define vsModelMain vsModelMain__decl
 
-#undef func_801C9328
-#define D_8017B7F8 D_8017B7F8__func_801C896C
-#define D_801CD178 D_801CD178__func_801C896C
-#define func_801C8328_Inner func_801C8328_Inner__func_801C896C
-#define func_801C8328_Mid func_801C8328_Mid__func_801C896C
-#define func_801C8328_Src func_801C8328_Src__func_801C896C
-#define func_801C8328_Struct func_801C8328_Struct__func_801C896C
-#define func_801C8B20 func_801C8B20__func_801C896C
-#define func_801C8B20_Arg func_801C8B20_Arg__func_801C896C
-#define func_801C8B20_Inner func_801C8B20_Inner__func_801C896C
-#define func_801C8B20_Outer func_801C8B20_Outer__func_801C896C
-#define func_801C9328 func_801C9328__func_801C896C
-typedef struct func_801C8328_Src {
+#undef vsLightMove
+#define D_8017B7F8 D_8017B7F8__vsModelRingInit
+#define D_801CD178 D_801CD178__vsModelRingInit
+#define vsModelOnCreate_Inner vsModelOnCreate_Inner__vsModelRingInit
+#define vsModelOnCreate_Mid vsModelOnCreate_Mid__vsModelRingInit
+#define vsModelOnCreate_Src vsModelOnCreate_Src__vsModelRingInit
+#define vsModelOnCreate_Struct vsModelOnCreate_Struct__vsModelRingInit
+#define vsModelRingRise vsModelRingRise__vsModelRingInit
+#define vsModelRingRise_Arg vsModelRingRise_Arg__vsModelRingInit
+#define vsModelRingRise_Inner vsModelRingRise_Inner__vsModelRingInit
+#define vsModelRingRise_Outer vsModelRingRise_Outer__vsModelRingInit
+#define vsLightMove vsLightMove__vsModelRingInit
+typedef struct vsModelOnCreate_Src {
     u8 pad[0x50];
     f32 unk50;
-} func_801C8328_Src;
-typedef struct func_801C8328_Inner {
+} vsModelOnCreate_Src;
+typedef struct vsModelOnCreate_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_801C8328_Inner;
-typedef struct func_801C8328_Mid {
+} vsModelOnCreate_Inner;
+typedef struct vsModelOnCreate_Mid {
     u8 pad[0x2C];
-    func_801C8328_Inner *unk2C;
-} func_801C8328_Mid;
-typedef struct func_801C8328_Struct {
+    vsModelOnCreate_Inner *unk2C;
+} vsModelOnCreate_Mid;
+typedef struct vsModelOnCreate_Struct {
     u8 pad0[0x24];
-    func_801C8328_Mid *unk24;
+    vsModelOnCreate_Mid *unk24;
     u8 pad28[0x14];
     s16 unk3C;
     u8 pad3E[0x1E];
-    func_801C8328_Src *unk5C;
+    vsModelOnCreate_Src *unk5C;
     u8 pad60[0x30];
     u8 unk90;
     u8 pad91[3];
@@ -2091,32 +2091,32 @@ typedef struct func_801C8328_Struct {
     s16 unk96;
     s16 unk98;
     s16 unk9A;
-} func_801C8328_Struct;
-typedef struct func_801C8B20_Arg {
+} vsModelOnCreate_Struct;
+typedef struct vsModelRingRise_Arg {
     u8 pad[0x94];
     s16 unk94;
     s16 unk96;
     s16 unk98;
-} func_801C8B20_Arg;
-typedef struct func_801C8B20_Inner {
+} vsModelRingRise_Arg;
+typedef struct vsModelRingRise_Inner {
     u8 pad[8];
     f32 unk8;
     u8 pad2[0x3C];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-} func_801C8B20_Inner;
-typedef struct func_801C8B20_Outer {
+} vsModelRingRise_Inner;
+typedef struct vsModelRingRise_Outer {
     u8 pad[0x30];
-    func_801C8B20_Inner *unk30;
-} func_801C8B20_Outer;
-void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1);
+    vsModelRingRise_Inner *unk30;
+} vsModelRingRise_Outer;
+void vsModelRingRise(vsModelRingRise_Arg *arg0, vsModelRingRise_Outer **arg1);
 
 
-typedef struct func_801C896C_StructCopy {
+typedef struct vsModelRingInit_StructCopy {
     s32 unk0, unk4, unk8, unkC;
-} func_801C896C_StructCopy;
-typedef struct func_801C896C_StructInner {
+} vsModelRingInit_StructCopy;
+typedef struct vsModelRingInit_StructInner {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14;
@@ -2127,17 +2127,17 @@ typedef struct func_801C896C_StructInner {
     s32 unk30;
     u8 pad34[0x14];
     u8 unk48, unk49, unk4A, unk4B;
-} func_801C896C_StructInner;
-typedef struct func_801C896C_StructOuter {
+} vsModelRingInit_StructInner;
+typedef struct vsModelRingInit_StructOuter {
     u8 pad[0x30];
-    func_801C896C_StructInner *unk30;
-} func_801C896C_StructOuter;
-extern func_801C896C_StructCopy D_801CD178[];
+    vsModelRingInit_StructInner *unk30;
+} vsModelRingInit_StructOuter;
+extern vsModelRingInit_StructCopy D_801CD178[];
 extern u8 D_8017B7F8[];
 
-void func_801C896C(func_801C8328_Struct *arg0, func_801C896C_StructOuter **arg1) {
-    func_801C896C_StructCopy sp28;
-    func_801C8328_Src *source;
+void vsModelRingInit(vsModelOnCreate_Struct *arg0, vsModelRingInit_StructOuter **arg1) {
+    vsModelRingInit_StructCopy sp28;
+    vsModelOnCreate_Src *source;
     f32 sp20;
 
     sp28 = D_801CD178[arg0->unk90];
@@ -2164,45 +2164,45 @@ void func_801C896C(func_801C8328_Struct *arg0, func_801C896C_StructOuter **arg1)
     (*arg1)->unk30->unk20 = 0.10000000149011612f;
     {
 extern void gobjSetMidProc();
-        gobjSetMidProc(arg0, (void *)func_801C8B20);
+        gobjSetMidProc(arg0, (void *)vsModelRingRise);
     }
 }
 #undef D_8017B7F8
 #undef D_801CD178
-#undef func_801C8328_Inner
-#undef func_801C8328_Mid
-#undef func_801C8328_Src
-#undef func_801C8328_Struct
-#undef func_801C8B20
-#undef func_801C8B20_Arg
-#undef func_801C8B20_Inner
-#undef func_801C8B20_Outer
-#undef func_801C9328
-#define func_801C9328 func_801C9328__decl
+#undef vsModelOnCreate_Inner
+#undef vsModelOnCreate_Mid
+#undef vsModelOnCreate_Src
+#undef vsModelOnCreate_Struct
+#undef vsModelRingRise
+#undef vsModelRingRise_Arg
+#undef vsModelRingRise_Inner
+#undef vsModelRingRise_Outer
+#undef vsLightMove
+#define vsLightMove vsLightMove__decl
 
 
-typedef struct func_801C8B20_Inner {
+typedef struct vsModelRingRise_Inner {
     u8 pad[8];
     f32 unk8;
     u8 pad2[0x3C];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-} func_801C8B20_Inner;
-typedef struct func_801C8B20_Outer {
+} vsModelRingRise_Inner;
+typedef struct vsModelRingRise_Outer {
     u8 pad[0x30];
-    func_801C8B20_Inner *unk30;
-} func_801C8B20_Outer;
-typedef struct func_801C8B20_Arg {
+    vsModelRingRise_Inner *unk30;
+} vsModelRingRise_Outer;
+typedef struct vsModelRingRise_Arg {
     u8 pad[0x94];
     s16 unk94;
     s16 unk96;
     s16 unk98;
-} func_801C8B20_Arg;
+} vsModelRingRise_Arg;
 
-void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1) {
+void vsModelRingRise(vsModelRingRise_Arg *arg0, vsModelRingRise_Outer **arg1) {
     f32 sp24;
-    func_801C8B20_Inner *t;
+    vsModelRingRise_Inner *t;
 
     t = (*arg1)->unk30;
     t->unk8 = (f32) ((f64) t->unk8 + (0.2));
@@ -2218,35 +2218,35 @@ void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1) {
     }
 }
 
-#undef func_801C9328
-#define D_801CCE68 D_801CCE68__func_801C8E20
-#define D_801CCED0 D_801CCED0__func_801C8E20
-#define D_801CD178 D_801CD178__func_801C8E20
-#define func_801C909C func_801C909C__func_801C8E20
-#define func_801C909C_Holder func_801C909C_Holder__func_801C8E20
-#define func_801C909C_Inner func_801C909C_Inner__func_801C8E20
-#define func_801C909C_Obj func_801C909C_Obj__func_801C8E20
-#define func_801C9328 func_801C9328__func_801C8E20
-typedef struct func_801C909C_Inner {
+#undef vsLightMove
+#define D_801CCE68 D_801CCE68__vsModelBeamInit
+#define D_801CCED0 D_801CCED0__vsModelBeamInit
+#define D_801CD178 D_801CD178__vsModelBeamInit
+#define vsModelBeamRise vsModelBeamRise__vsModelBeamInit
+#define vsModelBeamRise_Holder vsModelBeamRise_Holder__vsModelBeamInit
+#define vsModelBeamRise_Inner vsModelBeamRise_Inner__vsModelBeamInit
+#define vsModelBeamRise_Obj vsModelBeamRise_Obj__vsModelBeamInit
+#define vsLightMove vsLightMove__vsModelBeamInit
+typedef struct vsModelBeamRise_Inner {
     u8 pad0[0x8];
     f32 unk8;
     u8 pad1[0x3C];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-} func_801C909C_Inner;
-typedef struct func_801C909C_Holder {
+} vsModelBeamRise_Inner;
+typedef struct vsModelBeamRise_Holder {
     u8 pad0[0x30];
-    func_801C909C_Inner *unk30;
-} func_801C909C_Holder;
-typedef struct func_801C909C_Obj {
-    func_801C909C_Holder *unk0;
-    func_801C909C_Holder *unk4;
-} func_801C909C_Obj;
-void func_801C909C(s32 arg0, func_801C909C_Obj *arg1);
+    vsModelBeamRise_Inner *unk30;
+} vsModelBeamRise_Holder;
+typedef struct vsModelBeamRise_Obj {
+    vsModelBeamRise_Holder *unk0;
+    vsModelBeamRise_Holder *unk4;
+} vsModelBeamRise_Obj;
+void vsModelBeamRise(s32 arg0, vsModelBeamRise_Obj *arg1);
 
 
-typedef struct func_801C8E20_StructC {
+typedef struct vsModelBeamInit_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 f4;
     /* 0x08 */ f32 f8;
@@ -2266,32 +2266,32 @@ typedef struct func_801C8E20_StructC {
     /* 0x49 */ u8 b49;
     /* 0x4A */ u8 b4A;
     /* 0x4B */ u8 b4B;
-} func_801C8E20_StructC;
+} vsModelBeamInit_StructC;
 
-typedef struct func_801C8E20_StructB {
+typedef struct vsModelBeamInit_StructB {
     /* 0x00 */ u8 pad0[0x30];
-    /* 0x30 */ func_801C8E20_StructC *c;
-} func_801C8E20_StructB;
+    /* 0x30 */ vsModelBeamInit_StructC *c;
+} vsModelBeamInit_StructB;
 
-typedef struct func_801C8E20_StructA {
-    /* 0x00 */ func_801C8E20_StructB *b[2];
-} func_801C8E20_StructA;
+typedef struct vsModelBeamInit_StructA {
+    /* 0x00 */ vsModelBeamInit_StructB *b[2];
+} vsModelBeamInit_StructA;
 
-typedef struct func_801C8E20_StructS {
+typedef struct vsModelBeamInit_StructS {
     s32 w[4];
-} func_801C8E20_StructS;
+} vsModelBeamInit_StructS;
 
-typedef struct func_801C8E20_StructO {
+typedef struct vsModelBeamInit_StructO {
     u8 pad[0x90];
     u8 idx;
-} func_801C8E20_StructO;
+} vsModelBeamInit_StructO;
 
-extern func_801C8E20_StructS D_801CD178[];
+extern vsModelBeamInit_StructS D_801CD178[];
 extern u8 D_801CCE68[];
 extern u8 D_801CCED0[];
 
-void func_801C8E20(func_801C8E20_StructO *arg0, func_801C8E20_StructA *arg1) {
-    func_801C8E20_StructS sp;
+void vsModelBeamInit(vsModelBeamInit_StructO *arg0, vsModelBeamInit_StructA *arg1) {
+    vsModelBeamInit_StructS sp;
 extern void gobjSetMidProc();
 
     sp = D_801CD178[arg0->idx];
@@ -2326,45 +2326,45 @@ extern void gobjSetMidProc();
     arg1->b[1]->c->f18 = arg1->b[0]->c->f18 + 0.1;
     arg1->b[1]->c->f1C = 0.699999988079071f;
     arg1->b[1]->c->f20 = arg1->b[0]->c->f20 + 0.1;
-    gobjSetMidProc(arg0, func_801C909C);
+    gobjSetMidProc(arg0, vsModelBeamRise);
 }
 #undef D_801CCE68
 #undef D_801CCED0
 #undef D_801CD178
-#undef func_801C909C
-#undef func_801C909C_Holder
-#undef func_801C909C_Inner
-#undef func_801C909C_Obj
-#undef func_801C9328
-#define func_801C9328 func_801C9328__decl
+#undef vsModelBeamRise
+#undef vsModelBeamRise_Holder
+#undef vsModelBeamRise_Inner
+#undef vsModelBeamRise_Obj
+#undef vsLightMove
+#define vsLightMove vsLightMove__decl
 
-#define gobjDestroy gobjDestroy__func_801C909C
+#define gobjDestroy gobjDestroy__vsModelBeamRise
 
 extern void gobjDestroy(s32);
 
-typedef struct func_801C909C_Inner {
+typedef struct vsModelBeamRise_Inner {
     u8 pad0[0x8];
     f32 unk8;
     u8 pad1[0x3C];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-} func_801C909C_Inner;
+} vsModelBeamRise_Inner;
 
-typedef struct func_801C909C_Holder {
+typedef struct vsModelBeamRise_Holder {
     u8 pad0[0x30];
-    func_801C909C_Inner *unk30;
-} func_801C909C_Holder;
+    vsModelBeamRise_Inner *unk30;
+} vsModelBeamRise_Holder;
 
-typedef struct func_801C909C_Obj {
-    func_801C909C_Holder *unk0;
-    func_801C909C_Holder *unk4;
-} func_801C909C_Obj;
+typedef struct vsModelBeamRise_Obj {
+    vsModelBeamRise_Holder *unk0;
+    vsModelBeamRise_Holder *unk4;
+} vsModelBeamRise_Obj;
 
-void func_801C909C(s32 arg0, func_801C909C_Obj *arg1)
+void vsModelBeamRise(s32 arg0, vsModelBeamRise_Obj *arg1)
 {
-  func_801C909C_Inner *temp_a0;
-  func_801C909C_Inner *temp_v1;
+  vsModelBeamRise_Inner *temp_a0;
+  vsModelBeamRise_Inner *temp_v1;
   s16 temp_v0;
   f32 k;
   f32 cmp;
@@ -2387,7 +2387,7 @@ void func_801C909C(s32 arg0, func_801C909C_Obj *arg1)
 #undef gobjDestroy
 
 
-typedef struct func_801C9154_Struct {
+typedef struct vsLightSpawnerMain_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 unk91;
@@ -2395,13 +2395,13 @@ typedef struct func_801C9154_Struct {
     s16 unk94;
     s16 unk96;
     s16 unk98;
-} func_801C9154_Struct;
+} vsLightSpawnerMain_Struct;
 
 
-void func_801C9154(s32 arg0, void *arg1) {
+void vsLightSpawnerMain(s32 arg0, void *arg1) {
     u8 var_s1;
     u8 *temp_s2;
-    func_801C9154_Struct *temp_v0;
+    vsLightSpawnerMain_Struct *temp_v0;
 
     for (var_s1 = 0; var_s1 < 4; var_s1++) {
         temp_s2 = &D_801CFD70 + var_s1;
@@ -2420,18 +2420,18 @@ void func_801C9154(s32 arg0, void *arg1) {
 }
 
 
-typedef struct func_801C9234_Struct {
+typedef struct vsLightInit_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_801C9234_Struct;
+} vsLightInit_Struct;
 
-extern func_801C9234_Struct D_801CFD10[];
-extern func_801C9234_Struct D_801CFD40[];
+extern vsLightInit_Struct D_801CFD10[];
+extern vsLightInit_Struct D_801CFD40[];
 
-void func_801C9234(void *arg0, s32 arg1) {
+void vsLightInit(void *arg0, s32 arg1) {
     u8 temp_v1;
-    func_801C9234_Struct *temp_a2;
+    vsLightInit_Struct *temp_a2;
 
     D_801CFD10[((u8 *)arg0)[0x90]].unk0 = 1000.0f;
     temp_v1 = ((u8 *)arg0)[0x90];
@@ -2441,35 +2441,35 @@ void func_801C9234(void *arg0, s32 arg1) {
     D_801CFD40[((u8 *)arg0)[0x90]].unk0 = -1.0f;
     D_801CFD40[((u8 *)arg0)[0x90]].unk4 = 0.0f;
     D_801CFD40[((u8 *)arg0)[0x90]].unk8 = 1.0f;
-    gobjSetMidProc(arg0, func_801C9328, temp_a2, D_801CFD10);
+    gobjSetMidProc(arg0, vsLightMove, temp_a2, D_801CFD10);
 }
 
-#undef func_801C9328
-#define D_801CD0A0 D_801CD0A0__func_801C9328
-#define D_801CF3D8 D_801CF3D8__func_801C9328
-#define plVecDist plVecDist__func_801C9328
-#define vsVecAddScaled_Struct vsVecAddScaled_Struct__func_801C9328
-#define func_801C9234_Struct func_801C9234_Struct__func_801C9328
-#define func_801C9678 func_801C9678__func_801C9328
-#define func_801C9678_Pair func_801C9678_Pair__func_801C9328
-#define func_801C9678_Struct func_801C9678_Struct__func_801C9328
-#define func_801C9328 D_801C9328
-typedef struct func_801C9678_Pair {
+#undef vsLightMove
+#define D_801CD0A0 D_801CD0A0__vsLightMove
+#define D_801CF3D8 D_801CF3D8__vsLightMove
+#define plVecDist plVecDist__vsLightMove
+#define vsVecAddScaled_Struct vsVecAddScaled_Struct__vsLightMove
+#define vsLightInit_Struct vsLightInit_Struct__vsLightMove
+#define vsLightFade vsLightFade__vsLightMove
+#define vsLightFade_Pair vsLightFade_Pair__vsLightMove
+#define vsLightFade_Struct vsLightFade_Struct__vsLightMove
+#define vsLightMove D_801C9328
+typedef struct vsLightFade_Pair {
     u8 *unk0;
     u8 *unk4;
-} func_801C9678_Pair;
-extern func_801C9678_Pair D_801CD0A0[];
+} vsLightFade_Pair;
+extern vsLightFade_Pair D_801CD0A0[];
 typedef struct vsVecAddScaled_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } vsVecAddScaled_Struct;
-typedef struct func_801C9234_Struct {
+typedef struct vsLightInit_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_801C9234_Struct;
-typedef struct func_801C9678_Struct {
+} vsLightInit_Struct;
+typedef struct vsLightFade_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[3];
@@ -2478,11 +2478,11 @@ typedef struct func_801C9678_Struct {
     s16 unk98;
     u8 pad9A[2];
     f32 unk9C;
-} func_801C9678_Struct;
-extern void func_801C9678(func_801C9678_Struct *arg0, s32 arg1);
-#undef func_801C9328
+} vsLightFade_Struct;
+extern void vsLightFade(vsLightFade_Struct *arg0, s32 arg1);
+#undef vsLightMove
 
-typedef struct func_801C9328_Struct {
+typedef struct vsLightMove_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 unk91;
@@ -2492,11 +2492,11 @@ typedef struct func_801C9328_Struct {
     s16 unk98;
     u8 pad9A[2];
     f32 unk9C;
-} func_801C9328_Struct;
-extern f32 plVecDist(f32 *, func_801C9234_Struct *);
+} vsLightMove_Struct;
+extern f32 plVecDist(f32 *, vsLightInit_Struct *);
 extern f64 D_801CF3D8;
 
-void func_801C9328(func_801C9328_Struct *arg0, s32 arg1) {
+void vsLightMove(vsLightMove_Struct *arg0, s32 arg1) {
     u8 *s0;
     u8 *s1;
     u8 buf[3];
@@ -2506,7 +2506,7 @@ extern void gobjSetMidProc();
     s0 = D_801CD0A0[arg0->unk90].unk0;
     s1 = D_801CD0A0[arg0->unk90].unk4;
     vsVecAddScaled(&D_801CFD10[arg0->unk90], (vsVecAddScaled_Struct *)&D_801CFD40[arg0->unk90], (f32)(u32)arg0->unk91);
-    func_801C5CC8(D_801CD094, &D_801CFD10[arg0->unk90].unk0, s0);
+    vsLightAimAt(D_801CD094, &D_801CFD10[arg0->unk90].unk0, s0);
     ((s8 *)s1)[8] = -((s8 *)s0)[8];
     ((s8 *)s1)[9] = ((s8 *)s0)[9];
     ((s8 *)s1)[10] = ((s8 *)s0)[10];
@@ -2518,21 +2518,21 @@ extern void gobjSetMidProc();
         s0[i] = s1[i] = buf[i];
     }
     if (arg0->unk9C < (0.1)) {
-        gobjSetMidProc(arg0, func_801C9678);
+        gobjSetMidProc(arg0, vsLightFade);
     }
 }
 #undef D_801CD0A0
 #undef D_801CF3D8
 #undef plVecDist
 #undef vsVecAddScaled_Struct
-#undef func_801C9234_Struct
-#undef func_801C9678
-#undef func_801C9678_Pair
-#undef func_801C9678_Struct
-#define func_801C9328 func_801C9328__decl
+#undef vsLightInit_Struct
+#undef vsLightFade
+#undef vsLightFade_Pair
+#undef vsLightFade_Struct
+#define vsLightMove vsLightMove__decl
 
 
-typedef struct func_801C9678_Struct {
+typedef struct vsLightFade_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[3];
@@ -2541,20 +2541,20 @@ typedef struct func_801C9678_Struct {
     s16 unk98;
     u8 pad9A[2];
     f32 unk9C;
-} func_801C9678_Struct;
+} vsLightFade_Struct;
 
-typedef struct func_801C9678_Pair {
+typedef struct vsLightFade_Pair {
     u8 *unk0;
     u8 *unk4;
-} func_801C9678_Pair;
+} vsLightFade_Pair;
 
-extern func_801C9678_Pair D_801CD0A0[];
+extern vsLightFade_Pair D_801CD0A0[];
 
-#define D_801CD0A0 D_801CD0A0__func_801C9678
-#define func_801C9678_Struct func_801C9678_Struct__func_801C9678
+#define D_801CD0A0 D_801CD0A0__vsLightFade
+#define vsLightFade_Struct vsLightFade_Struct__vsLightFade
 
 
-typedef struct func_801C9678_Struct {
+typedef struct vsLightFade_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[3];
@@ -2563,24 +2563,24 @@ typedef struct func_801C9678_Struct {
     s16 unk98;
     u8 pad9A[2];
     f32 unk9C;
-} func_801C9678_Struct;
+} vsLightFade_Struct;
 
-typedef struct func_801C9678_StructPair {
+typedef struct vsLightFade_StructPair {
     u8 *unk0;
     u8 *unk4;
-} func_801C9678_StructPair;
+} vsLightFade_StructPair;
 
-extern func_801C9678_StructPair D_801CD0A0[];
+extern vsLightFade_StructPair D_801CD0A0[];
 
 #undef D_801CD0A0
-#undef func_801C9678_Struct
-#define D_801CD0A0 D_801CD0A0__func_801C9678_1d9daa06
-#define func_801C9678_Struct func_801C9678_Struct__func_801C9678_1d9daa06
-#define func_801C9678_StructPair func_801C9678_StructPair__func_801C9678_1d9daa06
+#undef vsLightFade_Struct
+#define D_801CD0A0 D_801CD0A0__vsLightFade_1d9daa06
+#define vsLightFade_Struct vsLightFade_Struct__vsLightFade_1d9daa06
+#define vsLightFade_StructPair vsLightFade_StructPair__vsLightFade_1d9daa06
 
 
 
-typedef struct func_801C9678_Struct {
+typedef struct vsLightFade_Struct {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91[3];
@@ -2589,16 +2589,16 @@ typedef struct func_801C9678_Struct {
     s16 unk98;
     u8 pad9A[2];
     f32 unk9C;
-} func_801C9678_Struct;
+} vsLightFade_Struct;
 
-typedef struct func_801C9678_StructPair {
+typedef struct vsLightFade_StructPair {
     u8 *unk0;
     u8 *unk4;
-} func_801C9678_StructPair;
+} vsLightFade_StructPair;
 
-extern func_801C9678_StructPair D_801CD0A0[];
+extern vsLightFade_StructPair D_801CD0A0[];
 
-void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
+void vsLightFade(vsLightFade_Struct *arg0, s32 arg1)
 {
     u8 *a;
     u8 *b;
@@ -2624,12 +2624,12 @@ void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
     }
 }
 #undef D_801CD0A0
-#undef func_801C9678_Struct
-#undef func_801C9678_StructPair
-#define D_801CD0A0 D_801CD0A0__func_801C9678
-#define func_801C9678_Struct func_801C9678_Struct__func_801C9678
+#undef vsLightFade_Struct
+#undef vsLightFade_StructPair
+#define D_801CD0A0 D_801CD0A0__vsLightFade
+#define vsLightFade_Struct vsLightFade_Struct__vsLightFade
 #undef D_801CD0A0
-#undef func_801C9678_Struct
+#undef vsLightFade_Struct
 
 
 /* Readonly diagnostics, formerly D_801CF2A0.s. */
@@ -2672,9 +2672,9 @@ const u8 D_801CF348[0x54] =
 
 
 /* hh-owned-pool vsStageSelectInit 801CF39C 801CF3A0 */
-/* hh-owned-pool func_801C896C 801CF3B0 801CF3B8 */
-/* hh-owned-pool func_801C8B20 801CF3B8 801CF3C0 */
-/* hh-owned-pool func_801C8E20 801CF3C0 801CF3D4 */
-/* hh-owned-pool func_801C909C 801CF3D4 801CF3D8 */
-/* hh-owned-pool func_801C9328 801CF3D8 801CF3E0 */
-/* hh-owned-pool func_801C9678 801CF3E0 801CF3E8 */
+/* hh-owned-pool vsModelRingInit 801CF3B0 801CF3B8 */
+/* hh-owned-pool vsModelRingRise 801CF3B8 801CF3C0 */
+/* hh-owned-pool vsModelBeamInit 801CF3C0 801CF3D4 */
+/* hh-owned-pool vsModelBeamRise 801CF3D4 801CF3D8 */
+/* hh-owned-pool vsLightMove 801CF3D8 801CF3E0 */
+/* hh-owned-pool vsLightFade 801CF3E0 801CF3E8 */

@@ -8571,7 +8571,7 @@ s32 demo01Cut3Task1Thread0Act1(s32 arg0, s32 arg1) {
 }
 
 
-void func_801EF550(void) {
+void demo01Cut3SpinLights(void) {
     s32 n;
     f32 t = 3.14159274f;
     static f32 sPhase = 0.0f;
@@ -8600,13 +8600,13 @@ void func_801EF550(void) {
 
 
 s32 demo01Cut3Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801EF550();
+    demo01Cut3SpinLights();
     return 0x3;
 }
 
 
 s32 demo01Cut3Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801EF550();
+    demo01Cut3SpinLights();
     return 0x3;
 }
 

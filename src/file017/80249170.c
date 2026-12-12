@@ -307,11 +307,11 @@ void func_80249960(func_80249170_Ctx *arg0, func_80249960_Args *arg1) {
 }
 #undef func_80249170_Ctx
 
-#define obj047ChildACamLine25F obj047ChildACamLine25F__func_80249EC4
+#define obj047ChildACamLine25F obj047ChildACamLine25F__obj047ChildAWaitStart
 
 extern void obj047ChildACamLine25F();
 
-void func_80249EC4(void *arg0, s32 arg1) {
+void obj047ChildAWaitStart(void *arg0, s32 arg1) {
     if (D_801BBCCC != 0) {
         gobjSetMidProc(arg0, obj047ChildACamLine25F);
     }

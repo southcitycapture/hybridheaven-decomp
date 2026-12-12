@@ -84,7 +84,7 @@ struct battleCmdCButtonSetLayout_Struct {
     u8 unk6B;
 };
 
-s32 func_80236C9C();
+s32 gameFlag1ASet();
 extern u8 D_801BCC20;
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
 extern s16 D_80240894;
@@ -95,7 +95,7 @@ void battleCmdCButtonSetLayout(void) {
         D_80240880.unk12 = 0x34;
         D_80240894 = D_80240880.unk10 + 0x64;
         D_80240880.unk16 = 0x47;
-        if (func_80236C9C() != 0) {
+        if (gameFlag1ASet() != 0) {
             D_80240880.unk14 = 0xC8;
             D_80240880.unk16 = 0xC3;
         }
@@ -248,7 +248,7 @@ extern u8 D_802408B8[];
 
 
 
-s32 func_8023A4EC(u8 arg0) {
+s32 battleCmdTableB8Set(u8 arg0) {
     if (D_802408B8[arg0] != 0) {
         return 1;
     }
@@ -788,7 +788,7 @@ const u8 D_8024067C[0x8] =
 #define D_80240880 D_80240880__battleCmdCButtonSetLabels
 #define battleCmdAvailability battleCmdAvailability__battleCmdCButtonSetLabels
 #define battleCmdHasTwoPowerStocks battleCmdHasTwoPowerStocks__battleCmdCButtonSetLabels
-#define func_8023639C func_8023639C__battleCmdCButtonSetLabels
+#define battleCmdOtherFlag19Set battleCmdOtherFlag19Set__battleCmdCButtonSetLabels
 #define battleCmdCButtonSetLayout_Struct battleCmdCButtonSetLayout_Struct__battleCmdCButtonSetLabels
 #define battleCmdCButtonSetPageLabels_Struct battleCmdCButtonSetPageLabels_Struct__battleCmdCButtonSetLabels
 typedef struct battleCmdCButtonSetPageLabels_Struct {
@@ -816,7 +816,7 @@ struct battleCmdCButtonSetLayout_Struct {
     u8 unk6B;
 };
 extern struct battleCmdCButtonSetLayout_Struct D_80240880;
-extern s32 func_8023639C();
+extern s32 battleCmdOtherFlag19Set();
 extern s32 battleCmdHasTwoPowerStocks();
 extern s32 battleCmdAvailability();
 extern s32 D_8023E3B8;
@@ -854,12 +854,12 @@ void battleCmdCButtonSetLabels(u8 arg0) {
         } else {
             S[2] = D_8024067C;
         }
-        if (func_8023639C(D_8023E3B8) != 0) {
+        if (battleCmdOtherFlag19Set(D_8023E3B8) != 0) {
             S[0] = D_80240684;
             S[1] = D_80240688;
             S[2] = D_80240690;
         }
-        if (func_80236C9C() != 0) {
+        if (gameFlag1ASet() != 0) {
             j = battleCmdAvailability(D_8023E3B8);
             if (!(j & 1)) {
                 S[2] = D_8024069C;
@@ -892,7 +892,7 @@ void battleCmdCButtonSetLabels(u8 arg0) {
 #undef D_80240880
 #undef battleCmdAvailability
 #undef battleCmdHasTwoPowerStocks
-#undef func_8023639C
+#undef battleCmdOtherFlag19Set
 #undef battleCmdCButtonSetLayout_Struct
 #undef battleCmdCButtonSetPageLabels_Struct
 
@@ -1152,7 +1152,7 @@ s32 battleCmdCButtonPrevLevel(void) {
 }
 
 
-s32 func_8023B57C(u8 arg0) {
+s32 battleCmdCButtonLevelTest(u8 arg0) {
     if (*((u8 **)&D_802408A0)[arg0] == 0) {
         return 0;
     }
@@ -1277,7 +1277,7 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
 extern u8 D_8038CEC0[];
 extern u8 D_801BBBF0[];
 extern s8 func_802242D0(s32);
-extern s32 func_80236374(void *);
+extern s32 battleCmdSelfFlag38Bit31(void *);
 extern void battleCmdCButtonSetLabels(u8);
 extern void D_80145310(void *, u8, u8);
 extern void battleCmdCButtonPrintLabels(void *, s32);
@@ -1293,7 +1293,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
 
     battleCmdCButtonSetLayout();
     arg0[0xA8] = func_802242D0(D_801BBBF0[0x1030] == 0 ? *(s32 *)(D_801BBBF0 + 0xDC) : *(s32 *)(D_801BBBF0 + 0xEC));
-    if (func_80236C9C() == 0) {
+    if (gameFlag1ASet() == 0) {
         sp4E = gobjCollectDobjs((s32)arg0);
         dobjCreateSprite(arg0, &sp4F, 0x66, D_80240880.unk10, D_80240880.unk12, 0x20, 0x18, 0, 0, 0xFF, 0x20C, D_80240880.unk1A);
         D_80145310(arg1[sp4E], D_80240880.unk19, 0);
@@ -1301,7 +1301,7 @@ void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
     } else {
         *(s32 *)B = 0;
     }
-    if (func_80236374(arg0) != 0) {
+    if (battleCmdSelfFlag38Bit31(arg0) != 0) {
         battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
         gobjSetMidProc(arg0, (void *)battleCmdCButtonTechList);
         return;
@@ -1331,7 +1331,7 @@ extern void battleSetOutsideItemScreen(s32);
 extern void battleCmdItemReloadReset(void);
 extern s32 battleCmdDimmerCreate(void);
 extern void battleCmdCButtonTechListSetup(void *, void *);
-extern s32 func_8023639C();
+extern s32 battleCmdOtherFlag19Set();
 extern void battleCmdItemScreenOpen(void *, s32);
 extern void battleCmdCButtonLevelChange();
 extern void battleCmdCButtonCancelFade();
@@ -1351,10 +1351,10 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
     battleCmdCButtonPrintLabels(arg0, 0xFF);
     dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
-    if ((a != 0) && (func_8023B57C(a) != 0)) {
+    if ((a != 0) && (battleCmdCButtonLevelTest(a) != 0)) {
         func_80020744(0x104);
         if (D_802408A0 == 0) {
-            if (func_8023639C(arg0) != 0) {
+            if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {
                     dobjListDestroy(D_80240888);
                     battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
@@ -1780,7 +1780,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
         return;
     }
     if (sp1C->unk4 & 0x4000) {
-        if (func_80236374(arg0) != 0) {
+        if (battleCmdSelfFlag38Bit31(arg0) != 0) {
             gobjSetMidProc(arg0, battleCmdCButtonTechListCancelFade);
             return;
         }

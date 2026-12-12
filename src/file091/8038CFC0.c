@@ -661,18 +661,18 @@ void cpuHornManAttackThink(cpuHornManAttackThink_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_8038DA80_Arg0 {
+struct cpuHornManChooseDefense_Arg0 {
     u8 pad[0xA5];
     u8 unkA5;
 };
 
-struct func_8038DA80_Arg1 {
+struct cpuHornManChooseDefense_Arg1 {
     u8 pad[6];
     s16 unk6;
 };
 
 
-void func_8038DA80(struct func_8038DA80_Arg0 *arg0, struct func_8038DA80_Arg1 *arg1) {
+void cpuHornManChooseDefense(struct cpuHornManChooseDefense_Arg0 *arg0, struct cpuHornManChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 1;
         return;

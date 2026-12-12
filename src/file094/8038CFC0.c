@@ -689,11 +689,11 @@ void cpuBrosAttackThink(struct cpuBrosAttackThink_Struct *arg0, s32 arg1) {
 #undef CALL
 
 
-struct func_8038DFDC_Struct0 {
+struct cpuBrosChooseDefense_Struct0 {
     u8 pad[0xA5];
     u8 unkA5;
 };
-struct func_8038DFDC_Struct1 {
+struct cpuBrosChooseDefense_Struct1 {
     u8 pad[6];
     s16 unk6;
     u8 pad2[0x32B];
@@ -701,7 +701,7 @@ struct func_8038DFDC_Struct1 {
 };
 extern void func_8022A834(void *, void *);
 
-void func_8038DFDC(struct func_8038DFDC_Struct0 *arg0, struct func_8038DFDC_Struct1 *arg1) {
+void cpuBrosChooseDefense(struct cpuBrosChooseDefense_Struct0 *arg0, struct cpuBrosChooseDefense_Struct1 *arg1) {
     s32 result;
     s32 two;
 

@@ -29,23 +29,23 @@ extern s32 func_8001EF38(f32, f32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, obj114BlendMotion16_StructGlobal, s32);
-typedef struct obj114CamLine14D_Node {
+typedef struct obj114FightUpdate_Node {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
-} obj114CamLine14D_Node;
-typedef struct obj114CamLine14D_Mid {
+} obj114FightUpdate_Node;
+typedef struct obj114FightUpdate_Mid {
     u8 pad0[0x2C];
-    obj114CamLine14D_Node *unk2C;
-} obj114CamLine14D_Mid;
-typedef struct obj114CamLine14D_Struct {
+    obj114FightUpdate_Node *unk2C;
+} obj114FightUpdate_Mid;
+typedef struct obj114FightUpdate_Struct {
     u8 pad0[0x24];
-    obj114CamLine14D_Mid *unk24;
-} obj114CamLine14D_Struct;
-s32 obj114CamLine14D(obj114CamLine14D_Struct *arg0);
+    obj114FightUpdate_Mid *unk24;
+} obj114FightUpdate_Struct;
+s32 obj114FightUpdate(obj114FightUpdate_Struct *arg0);
 typedef struct obj114BlendMotion11_StructNode {
     u8 pad0[0x4];
     f32 unk4;
@@ -82,7 +82,7 @@ void obj114BlendMotion11(obj114BlendMotion11_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     D_8025C708 = 0;
-    if (obj114CamLine14D((obj114CamLine14D_Struct *)arg0) == 0) {
+    if (obj114FightUpdate((obj114FightUpdate_Struct *)arg0) == 0) {
         if (func_8012CE9C(arg1, sp2C, D_80258F3C, 10) == 0) {
             u32 v;
             func_80010550(arg1, sp2C);

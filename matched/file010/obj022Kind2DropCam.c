@@ -19,7 +19,7 @@ typedef struct obj022CheckOutsideBelow_Mid {
     u8 pad0[0x2C];
     obj022CheckOutsideBelow_Inner *unk2C;
 } obj022CheckOutsideBelow_Mid;
-void func_801F536C(void);
+void obj022Kind2PlayMotion(void);
 typedef struct obj022IsHigh_Struct {
     u8 pad0[0x92];
     s16 unk92;
@@ -49,7 +49,7 @@ void obj022Kind2DropCam(struct obj022Kind2DropCam_Arg *arg0, s32 arg1) {
     func_8013A334(v, arg1, (void *)a2, 1);
     if (func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x952, arg0, 0, 2, 3.0f, ((f32 *)(t = D_801BBCD0->unk2C))[1], t->unk8 + 20.0f, ((f32 *)t)[3], 4294967296.0f, v[0], arg0->u24->unk2C->unk8 + 5.0f, v[2], 3.0f, 35.0f, -1, -1) == 0) {
         if (obj022IsHigh((void *)arg0) == 0) {
-            func_801F536C();
+            obj022Kind2PlayMotion();
         }
         arg0->u44 = 0.0f;
         gobjSetMidProc(arg0, (s32)obj022Kind2Fall);

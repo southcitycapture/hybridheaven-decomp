@@ -26,11 +26,11 @@ extern obj114CamLine47F_StructA *D_801BBCD8;
 extern f32 D_8025C71C;
 extern f32 D_8025C720;
 extern f32 D_8025C724;
-typedef struct func_80249A58_StructTbl {
+typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
-} func_80249A58_StructTbl;
-extern struct func_80249A58_StructTbl D_8025C728[];
+} obj114ChildAHit_StructTbl;
+extern struct obj114ChildAHit_StructTbl D_8025C728[];
 extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)

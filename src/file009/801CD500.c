@@ -4761,8 +4761,8 @@ extern void efWanderXZ(s32, s32, s32);
 extern void sndPlay(s32);
 #define efKind11ShrinkOwner efKind11ShrinkOwner__decl2491
 extern u8 efKind11ShrinkOwner[];
-#define func_801D277C func_801D277C__decl2104
-extern u8 func_801D277C[];
+#define efKind11FadeOut efKind11FadeOut__decl2104
+extern u8 efKind11FadeOut[];
 
 void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1) {
     u16 i;
@@ -4784,12 +4784,12 @@ void efKind11Wait(efKind11Wait_Struct *arg0, efKind11Wait_Elem **arg1) {
             gobjSetMidProc(arg0, (s32)efKind11ShrinkOwner);
         } else {
             sndPlay(0x10F);
-            gobjSetMidProc(arg0, (s32)func_801D277C);
+            gobjSetMidProc(arg0, (s32)efKind11FadeOut);
         }
     }
 }
 #undef efKind11ShrinkOwner
-#undef func_801D277C
+#undef efKind11FadeOut
 #undef efWanderXZ
 
 
@@ -4886,9 +4886,9 @@ void efKind11ShrinkOwner(efKind11ShrinkOwner_Struct *arg0, efKind11ShrinkOwner_S
 #undef efDestroy_StructInner
 #undef efDestroy_StructOuter
 
-#define D_801CD5E0 D_801CD5E0__func_801D277C
-#define D_801CD728 D_801CD728__func_801D277C
-#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C
+#define D_801CD5E0 D_801CD5E0__efKind11FadeOut
+#define D_801CD728 D_801CD728__efKind11FadeOut
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11FadeOut
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -4897,42 +4897,42 @@ typedef struct efDestroyDobjs_Struct {
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(u8 *, u8 *, f32);
 
-typedef struct func_801D277C_StructConfig {
+typedef struct efKind11FadeOut_StructConfig {
     u8 pad[0x4C];
     u16 flags;
-} func_801D277C_StructConfig;
-typedef struct func_801D277C_Struct {
+} efKind11FadeOut_StructConfig;
+typedef struct efKind11FadeOut_Struct {
     u8 pad0[0xC];
-    func_801D277C_StructConfig *config;
+    efKind11FadeOut_StructConfig *config;
     u8 pad10[0x50];
     f32 value;
     u8 pad64[0x2E];
     u16 timer;
     u8 count;
-} func_801D277C_Struct;
-typedef struct func_801D277C_StructData {
+} efKind11FadeOut_Struct;
+typedef struct efKind11FadeOut_StructData {
     u8 pad[0x18];
     f32 x, y, z;
-} func_801D277C_StructData;
-typedef struct func_801D277C_StructEntry {
+} efKind11FadeOut_StructData;
+typedef struct efKind11FadeOut_StructEntry {
     u8 pad[0x22];
     u8 active;
     u8 pad23[0xD];
-    func_801D277C_StructData *data;
-} func_801D277C_StructEntry;
+    efKind11FadeOut_StructData *data;
+} efKind11FadeOut_StructEntry;
 
 #undef D_801CD5E0
 #undef D_801CD728
 #undef efDestroyDobjs_Struct
-#define D_801CD5E0 D_801CD5E0__func_801D277C_ca25956c
-#define D_801CD728 D_801CD728__func_801D277C_ca25956c
-#define efDestroyDobjs efDestroyDobjs__func_801D277C_ca25956c
-#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C_ca25956c
-#define efDestroy efDestroy__func_801D277C_ca25956c
-#define func_801D277C_Struct func_801D277C_Struct__func_801D277C_ca25956c
-#define func_801D277C_StructConfig func_801D277C_StructConfig__func_801D277C_ca25956c
-#define func_801D277C_StructData func_801D277C_StructData__func_801D277C_ca25956c
-#define func_801D277C_StructEntry func_801D277C_StructEntry__func_801D277C_ca25956c
+#define D_801CD5E0 D_801CD5E0__efKind11FadeOut_ca25956c
+#define D_801CD728 D_801CD728__efKind11FadeOut_ca25956c
+#define efDestroyDobjs efDestroyDobjs__efKind11FadeOut_ca25956c
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11FadeOut_ca25956c
+#define efDestroy efDestroy__efKind11FadeOut_ca25956c
+#define efKind11FadeOut_Struct efKind11FadeOut_Struct__efKind11FadeOut_ca25956c
+#define efKind11FadeOut_StructConfig efKind11FadeOut_StructConfig__efKind11FadeOut_ca25956c
+#define efKind11FadeOut_StructData efKind11FadeOut_StructData__efKind11FadeOut_ca25956c
+#define efKind11FadeOut_StructEntry efKind11FadeOut_StructEntry__efKind11FadeOut_ca25956c
 typedef struct efDestroyDobjs_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -4944,39 +4944,39 @@ extern void efDestroy();
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 
-typedef struct func_801D277C_StructConfig {
+typedef struct efKind11FadeOut_StructConfig {
     u8 pad[0x4C];
     u16 flags;
-} func_801D277C_StructConfig;
-typedef struct func_801D277C_Struct {
+} efKind11FadeOut_StructConfig;
+typedef struct efKind11FadeOut_Struct {
     u8 pad0[0xC];
-    func_801D277C_StructConfig *config;
+    efKind11FadeOut_StructConfig *config;
     u8 pad10[0x50];
     f32 value;
     u8 pad64[0x2E];
     u16 timer;
     u8 count;
-} func_801D277C_Struct;
-typedef struct func_801D277C_StructData {
+} efKind11FadeOut_Struct;
+typedef struct efKind11FadeOut_StructData {
     u8 pad[0x18];
     f32 x, y, z;
-} func_801D277C_StructData;
-typedef struct func_801D277C_StructEntry {
+} efKind11FadeOut_StructData;
+typedef struct efKind11FadeOut_StructEntry {
     u8 pad[0x22];
     u8 active;
     u8 pad23[0xD];
-    func_801D277C_StructData *data;
-} func_801D277C_StructEntry;
+    efKind11FadeOut_StructData *data;
+} efKind11FadeOut_StructEntry;
 
-void func_801D277C(func_801D277C_Struct *arg0, func_801D277C_StructEntry **arg1) {
+void efKind11FadeOut(efKind11FadeOut_Struct *arg0, efKind11FadeOut_StructEntry **arg1) {
     f32 fade;
     f32 value;
     f64 fadeD;
     f64 inverse;
     s32 i;
     u32 timer;
-    func_801D277C_StructEntry **entry;
-    func_801D277C_StructData *data;
+    efKind11FadeOut_StructEntry **entry;
+    efKind11FadeOut_StructData *data;
 
     fade = 1.0 - ((f64) (f32) (u32) arg0->timer / 20.0);
     i = 0;
@@ -5009,13 +5009,13 @@ void func_801D277C(func_801D277C_Struct *arg0, func_801D277C_StructEntry **arg1)
 #undef efDestroyDobjs
 #undef efDestroyDobjs_Struct
 #undef efDestroy
-#undef func_801D277C_Struct
-#undef func_801D277C_StructConfig
-#undef func_801D277C_StructData
-#undef func_801D277C_StructEntry
-#define D_801CD5E0 D_801CD5E0__func_801D277C
-#define D_801CD728 D_801CD728__func_801D277C
-#define efDestroyDobjs_Struct efDestroyDobjs_Struct__func_801D277C
+#undef efKind11FadeOut_Struct
+#undef efKind11FadeOut_StructConfig
+#undef efKind11FadeOut_StructData
+#undef efKind11FadeOut_StructEntry
+#define D_801CD5E0 D_801CD5E0__efKind11FadeOut
+#define D_801CD728 D_801CD728__efKind11FadeOut
+#define efDestroyDobjs_Struct efDestroyDobjs_Struct__efKind11FadeOut
 #undef D_801CD5E0
 #undef D_801CD728
 #undef efDestroyDobjs_Struct

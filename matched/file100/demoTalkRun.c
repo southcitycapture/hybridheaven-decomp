@@ -2,7 +2,7 @@
 
 extern s32 demoIsRunning(void);
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
-extern s32 func_8038D1B0(void);
+extern s32 demoTalkRunHook(void);
 extern u8 D_8038DB80[];
 extern s32 D_8038DB90;
 extern s32 D_8038DB94;
@@ -13,6 +13,6 @@ void demoTalkRun(void) {
         D_8038DB90 = 0;
         D_8038DB94 = 0;
         demoTaskDispatch(D_8038DB80, 7, D_8038E118);
-        func_8038D1B0();
+        demoTalkRunHook();
     }
 }

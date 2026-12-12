@@ -822,19 +822,19 @@ void cpuMuscleManAttackThink(cpuMuscleManAttackThink_A *arg0, s32 arg1) {
 #undef cpuMuscleManChooseAttack
 
 
-struct func_8038D9F0_Arg0 {
+struct cpuMuscleManChooseDefense_Arg0 {
     u8 pad[0xA5];
     u8 unkA5;
 };
 
-struct func_8038D9F0_Arg1 {
+struct cpuMuscleManChooseDefense_Arg1 {
     u8 pad[6];
     s16 unk6;
 };
 
 void func_8022A834();
 
-void func_8038D9F0(struct func_8038D9F0_Arg0 *arg0, struct func_8038D9F0_Arg1 *arg1) {
+void cpuMuscleManChooseDefense(struct cpuMuscleManChooseDefense_Arg0 *arg0, struct cpuMuscleManChooseDefense_Arg1 *arg1) {
     if (arg1->unk6 >= 0x64) {
         arg0->unkA5 = 1;
         return;

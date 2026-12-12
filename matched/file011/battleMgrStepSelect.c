@@ -7,7 +7,7 @@ extern u8 D_80389AE8[];
 extern s32 gobjCreateChild(void *, void *);
 void battleMgrStepMain(u8 *arg0, s32 arg1);
 void battleMgrPaused(s32 arg0, s32 arg1);
-extern s32 func_80236C9C();
+extern s32 gameFlag1ASet();
 
 
 typedef struct battleMgrStepSelect_StructActor {
@@ -110,7 +110,7 @@ void battleMgrStepSelect(battleMgrStepSelect_StructObj *arg0, s32 arg1) {
     }
     if ((*(u16 *)(D_80089474+4) & 0x1000) && func_80236788() &&
         H->mode != 10 && H->mode != 11 &&
-        H->mode != 15 && !func_80236C9C()) {
+        H->mode != 15 && !gameFlag1ASet()) {
         obj = (void *)gobjCreateChild(arg0, D_80389AE8);
         obj->unkA4 = arg0;
         obj->unk94 = 1;

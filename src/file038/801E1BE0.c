@@ -175,8 +175,8 @@ extern s32 demoActor2DIsBlending();
 extern s32 demoActor2DMotionDone(void);
 extern s32 demo02Actor11BIsBlending(void);
 extern s32 demo02Actor11BIsMotionEnded(void);
-#define func_801E4558 func_801E4558__decl
-extern void func_801E4558(void);
+#define demo12MeshPartsScrollDown demo12MeshPartsScrollDown__decl
+extern void demo12MeshPartsScrollDown(void);
 extern s32 demoTalkUpdate(void);
 extern u64 demoTimerGetMicros(s32, s32);
 extern u8 D_801BBD54;
@@ -212,7 +212,7 @@ extern s32 demoTask4ModelsAdd(void);
 extern s32 demoMotionBindSet(s32, s32);
 extern s32 demoMotionBindBlend(s32, s32);
 extern void demoActorsStart(void);
-extern void func_801E2FA0(void);
+extern void demo12LightSweep(void);
 extern void demoCamSetEye(f32, f32, f32);
 extern void demoCamSetFov(f32);
 extern void demoCamSetNear(f32);
@@ -605,7 +605,7 @@ s32 demo12Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 extern void demoLightSetDir(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
-void func_801E2FA0(void)
+void demo12LightSweep(void)
 {
   demoLightSetDir(0, *(((s8 *) (&D_801E6A50)) + 3), 0, 0);
   ;
@@ -635,25 +635,25 @@ s32 demo12Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
 
 
 s32 demo12Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2FA0();
+    demo12LightSweep();
     return 0x3;
 }
 
 
 s32 demo12Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2FA0();
+    demo12LightSweep();
     return 0x4;
 }
 
 
 s32 demo12Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E2FA0();
+    demo12LightSweep();
     return 0x5;
 }
 
 
 s32 demo12Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E2FA0();
+    demo12LightSweep();
     return 0x5;
 }
 
@@ -1268,11 +1268,11 @@ s32 demo12Cut0Task3Thread4Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#undef func_801E4558
+#undef demo12MeshPartsScrollDown
 
 
-#define D_801E7298 D_801E7298__func_801E4558
-#define D_8038D8D0 D_8038D8D0__func_801E4558
+#define D_801E7298 D_801E7298__demo12MeshPartsScrollDown
+#define D_8038D8D0 D_8038D8D0__demo12MeshPartsScrollDown
 struct func_801E3750_Struct8 {
     u8 pad[8];
     f32 unk8;
@@ -1290,63 +1290,63 @@ extern struct func_801E3750_Struct0 *D_8038D8D0;
 
 extern f32 D_801E7298;
 
-typedef struct func_801E4558_Obj {
+typedef struct demo12MeshPartsScrollDown_Obj {
     u8 pad0[8];
     f32 unk8;
-} func_801E4558_Obj;
+} demo12MeshPartsScrollDown_Obj;
 
-typedef struct func_801E4558_Mid {
+typedef struct demo12MeshPartsScrollDown_Mid {
     u8 pad0[0x30];
-    func_801E4558_Obj *unk30;
-} func_801E4558_Mid;
+    demo12MeshPartsScrollDown_Obj *unk30;
+} demo12MeshPartsScrollDown_Mid;
 
-typedef struct func_801E4558_Base {
+typedef struct demo12MeshPartsScrollDown_Base {
     u8 pad0[0x10];
-    func_801E4558_Mid *unkC[12];
-} func_801E4558_Base;
+    demo12MeshPartsScrollDown_Mid *unkC[12];
+} demo12MeshPartsScrollDown_Base;
 
-void func_801E4558(void) {
+void demo12MeshPartsScrollDown(void) {
     s32 i;
 
     for (i = 0; i != 0xC; i += 2) {
-        if ((s32)(*(func_801E4558_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
-            (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
         }
-        (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
-            (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
 
-        if ((s32)(*(func_801E4558_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
-            (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
+        if ((s32)(*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
+            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
         }
-        (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
-            (*(func_801E4558_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
+        (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
+            (*(demo12MeshPartsScrollDown_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;
     }
 }
 #undef D_801E7298
 #undef D_8038D8D0
-#define func_801E4558 func_801E4558__decl
+#define demo12MeshPartsScrollDown demo12MeshPartsScrollDown__decl
 
 
 s32 demo12Cut0Task3Thread4Act2(s32 arg0, s32 arg1) {
-    func_801E4558();
+    demo12MeshPartsScrollDown();
     return 0x3;
 }
 
 
 s32 demo12Cut0Task3Thread4Act3(s32 arg0, s32 arg1) {
-    func_801E4558();
+    demo12MeshPartsScrollDown();
     return 0x4;
 }
 
 
 s32 demo12Cut0Task3Thread4Act4(s32 arg0, s32 arg1) {
-    func_801E4558();
+    demo12MeshPartsScrollDown();
     return 0x5;
 }
 
 
 s32 demo12Cut0Task3Thread4Act5(s32 arg0, s32 arg1) {
-    func_801E4558();
+    demo12MeshPartsScrollDown();
     return 0x5;
 }
 
@@ -2715,7 +2715,7 @@ s32 demo12Cut0Task7Thread0Act23Hold(s32 arg0, s32 arg1) {
 /* hh-owned-pool demo12Cut0Task3Thread3Act10 801E7278 801E7284 */
 /* hh-owned-pool demo12Cut0Task3Thread3Act13 801E7288 801E7294 */
 /* hh-owned-pool demo12Cut0Task3Thread4Act1 801E7294 801E7298 */
-/* hh-owned-pool func_801E4558 801E7298 801E729C */
+/* hh-owned-pool demo12MeshPartsScrollDown 801E7298 801E729C */
 /* hh-owned-pool demo12Cut0Task4Thread0Act25 801E729C 801E72B0 */
 /* hh-owned-pool demo12Cut0Task4Thread1Act20Wait 801E72B0 801E72B8 */
 /* hh-owned-pool demo12Cut0Task4Thread2Act8Wait 801E72B8 801E72BC */

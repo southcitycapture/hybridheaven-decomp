@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80259520[];
 extern s32 func_801C2F0C(u16, void *);
-extern void obj077Delay();
+extern void obj077PartsAnimate();
 
 extern void gobjSetMidProc();
 extern void sndPlay(s32);
@@ -71,7 +71,7 @@ void obj077PlayerActs(obj077PlayerActs_Struct *a0, obj077PlayerActs_StructArgs *
 
     arg0 = a0;
     sp34 = arg0->unk3C++;
-    obj077Delay(arg0, arg1);
+    obj077PartsAnimate(arg0, arg1);
     if (sp34 < 0x79) {
         arg1->unkC->unk30->unk4 = arg1->unkC->unk30->unk4 + (0.33666666666666667);
         arg1->unkC->unk30->unk8 = arg1->unkC->unk30->unk8 + (0.24166666666666667);

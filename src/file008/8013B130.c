@@ -2208,7 +2208,7 @@ void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
 
 extern u16 D_8017DCDC;
 
-u16 func_8013C8E0(void) {
+u16 paramGetP1Word9C(void) {
     return D_8017DCDC;
 }
 

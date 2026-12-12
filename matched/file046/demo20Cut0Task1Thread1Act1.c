@@ -5,12 +5,12 @@ typedef struct demo20Cut0Task1Thread1Act1_Struct {
     s32 unkC;
 } demo20Cut0Task1Thread1Act1_Struct;
 
-extern s32 func_801E2980();
+extern s32 demo20LightFlash();
 
 s32 demo20Cut0Task1Thread1Act1(s32 arg0, s32 arg1) {
     if (((demo20Cut0Task1Thread1Act1_Struct *)demoGetTask(0))->unkC > 0) {
         return 2;
     }
-    func_801E2980();
+    demo20LightFlash();
     return 1;
 }

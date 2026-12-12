@@ -10,14 +10,6 @@ extern void demoSelectDrawLine();
 extern void demoSelectEntryGo();
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_801C0B30();
-extern void func_801C2A44();
-extern void func_801C5B70();
-extern void func_801C5BC4();
-extern void func_801C896C();
-extern void func_801C8E20();
-extern void func_801C9154();
-extern void func_801C9234();
 extern void obj005Main();
 extern void obj006Init();
 extern void obj007Init();
@@ -34,7 +26,15 @@ extern void titleDataEditPanelsInit();
 extern void titleFadeObjInit();
 extern void titleIntroPartsInit();
 extern void titleLogoInit();
+extern void titleSceneInit();
+extern void titleTilesInit();
+extern void vsDobjSetImageA();
+extern void vsDobjSetImageB();
+extern void vsLightInit();
+extern void vsLightSpawnerMain();
+extern void vsModelBeamInit();
 extern void vsModelCreate();
+extern void vsModelRingInit();
 extern void vsPanelInit();
 extern u32 D_801CCB08[];
 extern u32 D_801CCB10[];
@@ -53,7 +53,7 @@ u32 D_801CC7E0[0x1E] = {
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj005Main,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
     (u32)obj006Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_801C0B30, (u32)func_8012E654, 0x00000000,
+    (u32)func_8012E584, (u32)titleTilesInit, (u32)func_8012E654, 0x00000000,
     (u32)D_80000000, (u32)func_8012E584, (u32)obj010Init, (u32)func_8012E654,
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj007Init,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
@@ -152,7 +152,7 @@ u32 D_801CC9D0[0x5] = {
 };
 
 u32 D_801CC9E4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801C2A44,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)titleSceneInit,
     0x00000000,
 };
 
@@ -198,11 +198,11 @@ u32 D_801CCAE0[0x8] = {
 };
 
 u32 D_801CCB00[0x1] = {
-    (u32)func_801C5B70,
+    (u32)vsDobjSetImageA,
 };
 
 u32 D_801CCB04[0x1] = {
-    (u32)func_801C5BC4,
+    (u32)vsDobjSetImageB,
 };
 
 u32 D_801CCB08[0x2] = {
@@ -445,22 +445,22 @@ u32 D_801CD114[0x5] = {
 };
 
 u32 D_801CD128[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801C896C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)vsModelRingInit,
     0x00000000,
 };
 
 u32 D_801CD13C[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801C8E20,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)vsModelBeamInit,
     0x00000000,
 };
 
 u32 D_801CD150[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801C9154,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)vsLightSpawnerMain,
     0x00000000,
 };
 
 u32 D_801CD164[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801C9234,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)vsLightInit,
     0x00000000,
 };
 

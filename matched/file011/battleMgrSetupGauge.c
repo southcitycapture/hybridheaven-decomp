@@ -26,7 +26,7 @@ extern void battleFighterInitEnemy(void *);
 extern s16 battleFighterSineInit(void *);
 extern void battleApplyStatBonus();
 extern void battleFindDominantTechGroup(void *);
-extern s32 func_80236C9C();
+extern s32 gameFlag1ASet();
 extern void func_80244410(void *);
 
 #define G ((battleMgrSetupGauge_StructG *)D_801BBBF0)
@@ -44,7 +44,7 @@ void battleMgrSetupGauge(battleMgrSetupGauge_StructO *arg0, s32 arg1) {
     }
     v = arg0->unk90;
     if (v == 1) {
-        if ((func_80236C9C() != 0) || (G->unk2C == 0xA) || (G->unk2C == 0xB)) {
+        if ((gameFlag1ASet() != 0) || (G->unk2C == 0xA) || (G->unk2C == 0xB)) {
             if (func_80126A0C((s32)arg0, 0x110, 0) != 0) {
                 arg0->unk90 = 3;
             }

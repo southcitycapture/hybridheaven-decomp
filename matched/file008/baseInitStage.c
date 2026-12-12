@@ -56,7 +56,7 @@ extern void func_8001F6FC();
 extern void roomPreloadStageFiles(u16);
 extern s32 fileStreamBegin();
 extern void roomResetFrameFlags();
-extern void func_80129F70();
+extern void fxResetStateBytes();
 extern s32 func_8012FF4C(void *);
 extern void itemObjInit();
 extern void demoJoyInit();
@@ -321,7 +321,7 @@ loop5:
     if ((s32 *)&D_801BBBF0 + i < (s32 *)&D_801BBBF0 + 30) goto loop5;
     F(s32, 0x1AC) = 0;
     itemObjInit();
-    func_80129F70();
+    fxResetStateBytes();
     D_801BBDFC = 0;
     D_801BBE00 = 0;
     D_801BBE04 = 0;

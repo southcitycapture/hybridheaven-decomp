@@ -18,7 +18,7 @@ extern f32 D_8025C6FC;
 extern void obj082CamLine2AA(void *, void *);
 extern void sndPlay(s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_80243CC0(void *, s32);
+extern void obj082PartsUpdate(void *, s32);
 
 void obj082CamLine286(struct obj082CamLine286_StructE *arg0, s32 arg1) {
     if (func_8011AAF4(D_8025C394, 0x286, arg0, 0, 2, 23.5333328f, 55.0f, (-2814.0f), 84.0f, 4294967296.0f, -35.0f, (-3129.0f), -39.0f, 0.0f, 55.0f, -1, -1) == 0) {
@@ -29,5 +29,5 @@ void obj082CamLine286(struct obj082CamLine286_StructE *arg0, s32 arg1) {
         sndPlay(0x6C6);
         gobjSetMidProc(arg0, obj082CamLine2AA);
     }
-    func_80243CC0(arg0, arg1);
+    obj082PartsUpdate(arg0, arg1);
 }

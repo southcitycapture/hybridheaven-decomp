@@ -19,6 +19,6 @@ s32 demo25Cut0Task0Thread0Act3Camera(s32 arg0, s32 arg1) {
         D_801E7960[2] = ((f32 *)D_801BBCD8->unk2C)[0x11];
         return 4;
     }
-    func_801E1C28();
+    demo25CamEyeYSway();
     return 3;
 }

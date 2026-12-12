@@ -5,6 +5,6 @@ s32 demo22Cut0Task3Thread6Act7Wait(s32 arg0, s32 arg1) {
         demoFrameTimerStart(3, 6);
         return 8;
     }
-    func_801E5C00();
+    demo22Dobj9BrightenSpin();
     return 7;
 }

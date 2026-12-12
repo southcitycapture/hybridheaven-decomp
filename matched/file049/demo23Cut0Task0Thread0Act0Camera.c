@@ -4,7 +4,7 @@ extern void demoCamSetEye(f32, f32, f32);
 extern void demoCamSetFov(f32);
 extern void demoSoundPlay(s32);
 
-extern void func_8038C53C(s32);
+extern void demoCamSetFlagDB4C(s32);
 extern void demoCamSetNear(f32);
 extern f32 D_801E7630;
 extern f32 D_801E7634;
@@ -12,7 +12,7 @@ extern f32 D_801E7638;
 extern f32 D_801E763C;
 
 s32 demo23Cut0Task0Thread0Act0Camera(s32 arg0, s32 arg1) {
-    func_8038C53C(1);
+    demoCamSetFlagDB4C(1);
     demoCamSetNear(5.0);
     demoSoundPlay(0x74);
     demoCamSetFov(33.2999992f);

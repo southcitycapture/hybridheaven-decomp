@@ -1629,7 +1629,7 @@ s32 demo03Cut0Task4Thread2Act11(s32 arg0, s32 arg1) {
 
 
 
-s32 func_801E4AA0(s32 arg0, s32 arg1) {
+s32 demo03Cut0Task4Thread2Act12Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x4C4B40) != 0) {
         *(f32 *)((u8 *)((void **)((void **)((void **)((void **)((void **)D_801DAB14)[2])[2])[2])[9])[11] + 0x4) = 4.0f;
         *(f32 *)((u8 *)((void **)((void **)((void **)((void **)((void **)D_801DAB14)[2])[2])[2])[9])[11] + 0x8) = 0.0f;
@@ -1711,10 +1711,10 @@ s32 demo03Cut0Task6Thread0Act5Wait(s32 arg0, s32 arg1) {
     return 5;
 }
 
-#define D_8038C97C D_8038C97C__func_801E4CCC
+#define D_8038C97C D_8038C97C__demo03Cut0Task6Thread0Act6
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_801E4CCC(s32 arg0, s32 arg1) {
+s32 demo03Cut0Task6Thread0Act6(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {
         return 0x6;
     }

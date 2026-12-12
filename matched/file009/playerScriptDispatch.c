@@ -45,7 +45,7 @@ struct playerRequest1Stand_Obj {
 };
 void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1);
 extern void func_801E5010();
-extern void func_802488E8();
+extern void obj096PlayerScriptStart();
 extern void playerActDispatch();
 extern void playerEventDispatch();
 
@@ -56,7 +56,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
         switch (G->unk190) {
         case 0:
         case 5:
-            gobjSetMidProc(arg0, func_802488E8);
+            gobjSetMidProc(arg0, obj096PlayerScriptStart);
             break;
         case 1:
         case 4:

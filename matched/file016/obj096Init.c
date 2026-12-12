@@ -1,6 +1,6 @@
 /* starting point: obj094Init (file016), whose assembly is 96% the same as this function's */
 #include "context.h"
-extern struct func_802488E8_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj096Init_Obj {
@@ -60,7 +60,7 @@ extern void func_8012C89C(void *arg0, s32 arg1, u32 arg2, s32 arg3);
 extern s32 resSegToAddr(u16 arg0, s32 arg1);
 extern u8 D_80164F40[];
 extern void obj096Main();
-extern void func_80249250();
+extern void obj096ResetState();
 
 void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
     struct obj096Init_Ent *temp_v0;
@@ -96,7 +96,7 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
             arg1[var_s0]->unk30->unk4F = *((u8 *)&D_801BBBF0 + 0xF35);
         }
         D_8024F518 = 0;
-        func_80249250();
+        obj096ResetState();
         gobjSetMidProc(arg0, obj096Main);
     }
 }

@@ -46,7 +46,7 @@ s32 demoFrameTimerElapsed(s32 a0, s32 a1, s32 a2);
 void demoFrameTimerStop(s32 a0, s32 a1);
 s32 demoFrameTimerGet(s32 a0, s32 a1);
 extern void demo26Actor11ESetWhiteAlpha(s32 a0);
-void func_801E6738(void);
+void demo27Task4ModelJitterX(void);
 
 
 s32 demo27Cut0Task4Thread2Act5(s32 arg0, s32 arg1) {
@@ -62,6 +62,6 @@ s32 demo27Cut0Task4Thread2Act5(s32 arg0, s32 arg1) {
         CH->c2C->f4 = 5120.0f;
         return 6;
     }
-    func_801E6738();
+    demo27Task4ModelJitterX();
     return 5;
 }

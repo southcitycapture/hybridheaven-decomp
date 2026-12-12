@@ -12,11 +12,11 @@
 #define a05DemoWaitBattle a05DemoWaitBattle__func_802408F0
 #define a05DemoWaitBattle_Struct a05DemoWaitBattle_Struct__func_802408F0
 #define a05DemoIdle a05DemoIdle__func_802408F0
-#define func_802441AC_Struct func_802441AC_Struct__func_802408F0
+#define obj082LightsReset_Struct obj082LightsReset_Struct__func_802408F0
 extern s32 D_80006214(void *);
 extern u8 D_80164F40[];
 extern u8 D_8017AF90[];
-struct func_802441AC_Struct {
+struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -42,7 +42,7 @@ struct func_802441AC_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct func_802441AC_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
@@ -132,7 +132,7 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
 #undef a05DemoWaitBattle
 #undef a05DemoWaitBattle_Struct
 #undef a05DemoIdle
-#undef func_802441AC_Struct
+#undef obj082LightsReset_Struct
 
 #define a05DemoCamReturn a05DemoCamReturn__a05DemoWaitBattle
 
@@ -531,7 +531,7 @@ void a05DemoPlayerAct4(struct a05DemoPlayerAct4_StructC *arg0, void *arg1) {
 #define a05DemoIdle a05DemoIdle__a05DemoChangeRoom
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-struct func_802441AC_Struct {
+struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -557,7 +557,7 @@ struct func_802441AC_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct func_802441AC_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct D_801BBBF0;
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80133980(u16);
@@ -602,22 +602,22 @@ void a05DemoIdle(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define D_80006214 D_80006214__func_802411F8
-#define D_80164F40 D_80164F40__func_802411F8
-#define D_8017AF90 D_8017AF90__func_802411F8
-#define D_801BBBF0 D_801BBBF0__func_802411F8
-#define dobjCreate dobjCreate__func_802411F8
-#define func_8012C89C func_8012C89C__func_802411F8
-#define func_8012D918 func_8012D918__func_802411F8
-#define a05DemoCamLine17E a05DemoCamLine17E__func_802411F8
-#define a05DemoCamLine17E_Struct a05DemoCamLine17E_Struct__func_802411F8
-#define a05DemoIdle2 a05DemoIdle2__func_802411F8
-#define func_802441AC_Struct func_802441AC_Struct__func_802411F8
+#define D_80006214 D_80006214__a05DemoChild2Init
+#define D_80164F40 D_80164F40__a05DemoChild2Init
+#define D_8017AF90 D_8017AF90__a05DemoChild2Init
+#define D_801BBBF0 D_801BBBF0__a05DemoChild2Init
+#define dobjCreate dobjCreate__a05DemoChild2Init
+#define func_8012C89C func_8012C89C__a05DemoChild2Init
+#define func_8012D918 func_8012D918__a05DemoChild2Init
+#define a05DemoCamLine17E a05DemoCamLine17E__a05DemoChild2Init
+#define a05DemoCamLine17E_Struct a05DemoCamLine17E_Struct__a05DemoChild2Init
+#define a05DemoIdle2 a05DemoIdle2__a05DemoChild2Init
+#define obj082LightsReset_Struct obj082LightsReset_Struct__a05DemoChild2Init
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 extern u8 D_80164F40[];
 extern u8 D_8017AF90[];
-struct func_802441AC_Struct {
+struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -643,7 +643,7 @@ struct func_802441AC_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct func_802441AC_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct D_801BBBF0;
 extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
@@ -660,15 +660,15 @@ extern void a05DemoIdle2(s32, s32);
 
 extern s32 D_80006214(void *);
 
-struct func_802411F8_Struct { s32 a[4]; };
-struct func_802411F8_StructQ { u8 pad24[0x24]; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; u8 pad34[0x18]; u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; };
-struct func_802411F8_StructR { u8 pad[0x30]; struct func_802411F8_StructQ *unk30; };
-struct func_802411F8_StructP { u8 pad9E[0x9E]; u16 unk9E; u16 unkA0; u16 unkA2; };
+struct a05DemoChild2Init_Struct { s32 a[4]; };
+struct a05DemoChild2Init_StructQ { u8 pad24[0x24]; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; u8 pad34[0x18]; u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; };
+struct a05DemoChild2Init_StructR { u8 pad[0x30]; struct a05DemoChild2Init_StructQ *unk30; };
+struct a05DemoChild2Init_StructP { u8 pad9E[0x9E]; u16 unk9E; u16 unkA0; u16 unkA2; };
 
-void func_802411F8(struct func_802411F8_StructP *arg0, struct func_802411F8_StructR **arg1) {
-    struct func_802411F8_Struct sp28;
+void a05DemoChild2Init(struct a05DemoChild2Init_StructP *arg0, struct a05DemoChild2Init_StructR **arg1) {
+    struct a05DemoChild2Init_Struct sp28;
 
-    sp28 = *(struct func_802411F8_Struct *)D_80164F40;
+    sp28 = *(struct a05DemoChild2Init_Struct *)D_80164F40;
     sp28.a[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     D_80006214(arg0);
@@ -699,7 +699,7 @@ void func_802411F8(struct func_802411F8_StructP *arg0, struct func_802411F8_Stru
 #undef a05DemoCamLine17E
 #undef a05DemoCamLine17E_Struct
 #undef a05DemoIdle2
-#undef func_802441AC_Struct
+#undef obj082LightsReset_Struct
 
 struct a05DemoCamLine17E_Struct {
     u8 pad[0x90];

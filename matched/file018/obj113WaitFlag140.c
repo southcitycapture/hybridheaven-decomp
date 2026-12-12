@@ -5,7 +5,7 @@ s32 func_80133A24(s32);
 
 extern struct obj113WaitFlag140_Cfg D_80258D8C;
 extern s32 D_80258DF8[];
-extern void func_80242D98();
+extern void obj113FightBegin();
 s32 func_8012CE9C(s32, void *, struct obj113WaitFlag140_Cfg, s32);
 extern s32 func_80010550();
 
@@ -66,7 +66,7 @@ void obj113WaitFlag140(struct obj113WaitFlag140_Arg0 *arg0, s32 arg1) {
                     var_v0[-1]->unk2C->unk4B = 0xFF;
                 } while (var_a1 < (s32) temp_s0->unkC);
             }
-            gobjSetMidProc(arg0, func_80242D98);
+            gobjSetMidProc(arg0, obj113FightBegin);
         }
     }
 }

@@ -1551,7 +1551,7 @@ struct obj074ChildAWaitFlag132_Obj {
 void obj074ChildAWaitFlag132(struct obj074ChildAWaitFlag132_Arg *arg0, struct obj074ChildAWaitFlag132_Obj **arg1);
 
 
-typedef struct obj074ChildADelay_StructInner {
+typedef struct obj074ChildAInit_StructInner {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14;
@@ -1562,20 +1562,20 @@ typedef struct obj074ChildADelay_StructInner {
     u32 unk30;
     u8 pad34[0x14];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
-} obj074ChildADelay_StructInner;
-typedef struct obj074ChildADelay_StructNode {
+} obj074ChildAInit_StructInner;
+typedef struct obj074ChildAInit_StructNode {
     u8 pad[0x30];
-    obj074ChildADelay_StructInner *unk30;
-} obj074ChildADelay_StructNode;
-typedef struct obj074ChildADelay_StructCtx {
+    obj074ChildAInit_StructInner *unk30;
+} obj074ChildAInit_StructNode;
+typedef struct obj074ChildAInit_StructCtx {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x52];
     f32 unk90, unk94, unk98;
-} obj074ChildADelay_StructCtx;
+} obj074ChildAInit_StructCtx;
 extern u8 D_80258FE0[];
 
-void obj074ChildADelay(obj074ChildADelay_StructCtx *arg0, obj074ChildADelay_StructNode **arg1) {
+void obj074ChildAInit(obj074ChildAInit_StructCtx *arg0, obj074ChildAInit_StructNode **arg1) {
     func_8024A610_V sp20 = D_80164F40;
 
     sp20.b = 0x80000300;
@@ -1680,15 +1680,15 @@ end:
     return;
 }
 
-#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__func_8024C8F4
+#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__obj074ChildBInit
 
 extern void obj074ChildBWaitFlag132();
 
 #undef obj074ChildBWaitFlag132
-#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__func_8024C8F4_1b276c4b
+#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__obj074ChildBInit_1b276c4b
 extern void obj074ChildBWaitFlag132();
 
-void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
+void obj074ChildBInit(s32 arg0, func_8024A610_Node **arg1) {
     func_8024A610_V sp28;
 
     sp28 = D_80164F40;
@@ -1712,7 +1712,7 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
     gobjSetMidProc(arg0, obj074ChildBWaitFlag132);
 }
 #undef obj074ChildBWaitFlag132
-#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__func_8024C8F4
+#define obj074ChildBWaitFlag132 obj074ChildBWaitFlag132__obj074ChildBInit
 #undef obj074ChildBWaitFlag132
 
 
@@ -1941,8 +1941,8 @@ void obj074CreateChild2(f32 arg0, f32 arg1, f32 arg2) {
 /* hh-owned-pool obj074CamReturn 8025CFFC 8025D004 */
 /* hh-owned-pool obj074PlayerActs 8025D008 8025D020 */
 /* hh-owned-pool obj074PlayerAct1 8025D024 8025D028 */
-/* hh-owned-pool obj074ChildADelay 8025D028 8025D02C */
-/* hh-owned-pool func_8024C8F4 8025D02C 8025D030 */
+/* hh-owned-pool obj074ChildAInit 8025D028 8025D02C */
+/* hh-owned-pool obj074ChildBInit 8025D02C 8025D030 */
 /* hh-owned-pool obj074ChildBWaitFlag132 8025D030 8025D034 */
 /* hh-owned-pool obj074LightFlicker 8025D038 8025D058 */
 /* Readonly constants retained after the last ASM donor became C. */

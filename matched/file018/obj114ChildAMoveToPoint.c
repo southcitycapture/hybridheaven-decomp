@@ -13,23 +13,23 @@ typedef struct obj114BlendMotion20_StructMid {
 } obj114BlendMotion20_StructMid;
 extern obj114BlendMotion20_StructMid *D_801BBCD0;
 extern u8 D_80258FE0[];
-typedef struct func_80249A58_StructTbl {
+typedef struct obj114ChildAHit_StructTbl {
     u8 unk0;
     u8 pad1[0x13];
-} func_80249A58_StructTbl;
-extern func_80249A58_StructTbl D_8025C728[];
+} obj114ChildAHit_StructTbl;
+extern obj114ChildAHit_StructTbl D_8025C728[];
 extern void gobjSetMidProc(void *, void *);
 extern void dobjSetPriority(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
-typedef struct func_80249A58_StructArg0 {
+typedef struct obj114ChildAHit_StructArg0 {
     u8 pad0[0x90];
     s16 unk90;
     s16 unk92;
     u8 pad94[0x2];
     s16 unk96;
-} func_80249A58_StructArg0;
-typedef struct func_80249A58_StructInner {
+} obj114ChildAHit_StructArg0;
+typedef struct obj114ChildAHit_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -54,14 +54,14 @@ typedef struct func_80249A58_StructInner {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_80249A58_StructInner;
-typedef struct func_80249A58_StructObj {
+} obj114ChildAHit_StructInner;
+typedef struct obj114ChildAHit_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_80249A58_StructInner *unk30;
-} func_80249A58_StructObj;
-void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg1);
+    obj114ChildAHit_StructInner *unk30;
+} obj114ChildAHit_StructObj;
+void obj114ChildAHit(obj114ChildAHit_StructArg0 *arg0, obj114ChildAHit_StructObj **arg1);
 
 
 typedef struct obj114ChildAMoveToPoint_StructInner {
@@ -104,7 +104,7 @@ typedef struct obj114ChildAMoveToPoint_StructGlob {
     u8 pad0[0x24];
     obj114ChildAMoveToPoint_StructObj *unk24;
 } obj114ChildAMoveToPoint_StructGlob;
-extern void func_80248FA0();
+extern void obj114ChildFlySound();
 extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
 extern void playerDamageRequestAngle(s16, f32, f32, s16);
 extern obj114ChildAMoveToPoint_StructGlob *D_8025C6EC;
@@ -115,7 +115,7 @@ void obj114ChildAMoveToPoint(obj114ChildAMoveToPoint_StructArg0 *arg0, obj114Chi
     obj114ChildAMoveToPoint_StructObj **p;
     s32 i;
 
-    func_80248FA0();
+    obj114ChildFlySound();
     for (i = 6; i < 11; i++) {
         arg1[i]->unk30->unk4C -= 0x1E;
         arg1[i]->unk30->unk4E += 0x1E;
@@ -155,6 +155,6 @@ void obj114ChildAMoveToPoint(obj114ChildAMoveToPoint_StructArg0 *arg0, obj114Chi
         }
     } else {
         D_8025C728[arg0->unk90].unk0 = 2;
-        gobjSetMidProc(arg0, (void *)func_80249A58);
+        gobjSetMidProc(arg0, (void *)obj114ChildAHit);
     }
 }

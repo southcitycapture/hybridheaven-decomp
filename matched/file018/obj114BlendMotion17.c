@@ -24,7 +24,7 @@ void obj114BlendMotion17(obj114BlendMotion17_Struct *arg0, s32 arg1) {
     obj114BlendMotion17_StructNode *temp_v0;
 
     sp2C = arg0->unk5C;
-    if (obj114CamLine14D(arg0) == 0) {
+    if (obj114FightUpdate(arg0) == 0) {
         D_8025C708 = 0;
         if (func_8012CE9C(arg1, sp2C, D_80258F3C, 5) == 0) {
             func_80010550(arg1, sp2C);

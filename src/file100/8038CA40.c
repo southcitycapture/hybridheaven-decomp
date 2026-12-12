@@ -2,7 +2,7 @@
 
 
 extern s32 demoTaskInit(s32);
-extern s32 func_8038D1A0(s32 arg0, s32 arg1);
+extern s32 demoTalkInitHook(s32 arg0, s32 arg1);
 extern s32 D_8038DB8C;
 extern s32 D_8038DB90;
 extern s32 D_8038DB94;
@@ -10,7 +10,7 @@ extern s32 D_8038E110;
 
 void demoTalkInit(void) {
     D_8038E110 = 0;
-    func_8038D1A0(D_8038DB90, D_8038DB94);
+    demoTalkInitHook(D_8038DB90, D_8038DB94);
     demoTaskInit(7);
     D_8038E110 = 1;
     D_8038DB8C = 0;
@@ -19,7 +19,7 @@ void demoTalkInit(void) {
 
 extern s32 demoIsRunning(void);
 extern s32 demoTaskDispatch(void (**)(), s32, void *);
-extern s32 func_8038D1B0(void);
+extern s32 demoTalkRunHook(void);
 extern u8 D_8038DB80[];
 extern u8 D_8038E118[];
 
@@ -28,7 +28,7 @@ void demoTalkRun(void) {
         D_8038DB90 = 0;
         D_8038DB94 = 0;
         demoTaskDispatch(D_8038DB80, 7, D_8038E118);
-        func_8038D1B0();
+        demoTalkRunHook();
     }
 }
 
@@ -39,7 +39,7 @@ s32 demoTalkReady(void) {
 }
 
 
-s32 func_8038CAEC(void) {
+s32 demoTalkStubTrue(void) {
     return 0x1;
 }
 
@@ -143,7 +143,7 @@ void demoTalkStartScript(s32 arg0, struct func_800179B0_Struct *arg1) {
 
 extern s16 D_801BBF42;
 
-void func_8038CD3C(void) {
+void demoTalkStartScriptChoice0(void) {
     func_800179B0();
     D_801BBF42 = 0;
     D_8038DB8C = 1;
@@ -151,48 +151,48 @@ void func_8038CD3C(void) {
 
 
 
-s32 func_8038CD6C(s32 arg0) {
+s32 demoTalkSetChoice(s32 arg0) {
     D_801BBF42 = arg0;
 }
 
 extern s32 D_8038DBA4;
 extern s32 D_8038DBB8;
-s32 func_8038CE58(void);
-s32 func_8038CF10(void);
+s32 demoTalkChoiceRangeState0(void);
+s32 demoTalkChoiceRangeState2(void);
 
 extern void *D_8038DB98[];
 extern s32 D_8038DBA8;
 extern s32 D_8038DBAC;
 extern s32 D_8038DBB0;
-extern s32 func_8038CE74(void);
+extern s32 demoTalkChoiceRangeState1(void);
 
-void func_8038CD78(s32 *arg0) {
+void demoTalkChoiceRangeStart(s32 *arg0) {
     D_8038DBA8 = arg0[2] / (arg0[1] - arg0[0] + 1);
     D_8038DBAC = arg0[0];
     D_8038DBB0 = arg0[1];
-    D_8038DB98[0] = func_8038CE58;
-    D_8038DB98[1] = func_8038CE74;
-    D_8038DB98[2] = func_8038CF10;
+    D_8038DB98[0] = demoTalkChoiceRangeState0;
+    D_8038DB98[1] = demoTalkChoiceRangeState1;
+    D_8038DB98[2] = demoTalkChoiceRangeState2;
     D_8038DBA4 = 0;
     D_8038DBB8 = 0x22222;
 }
 
 
-void func_8038CE20(void) {
+void demoTalkChoiceRangeStep(void) {
     ((void (*)(void))D_8038DB98[D_8038DBA4])();
 }
 
 
 extern s32 D_8038DBB4;
 
-s32 func_8038CE58(void) {
+s32 demoTalkChoiceRangeState0(void) {
     D_8038DBB4 = 0;
     D_8038DBA4 = 1;
     return 0;
 }
 
 
-s32 func_8038CE74(void) {
+s32 demoTalkChoiceRangeState1(void) {
     if (D_8038DBA8 < D_8038DBB4) {
         D_8038DBAC++;
         if (D_8038DBB0 < D_8038DBAC) {
@@ -201,7 +201,7 @@ s32 func_8038CE74(void) {
         }
         D_8038DBA4 = 0;
     } else {
-        func_8038CD6C(D_8038DBAC);
+        demoTalkSetChoice(D_8038DBAC);
     }
     D_8038DBB4++;
     return 0;
@@ -209,46 +209,46 @@ s32 func_8038CE74(void) {
 
 
 
-s32 func_8038CF10(void) {
+s32 demoTalkChoiceRangeState2(void) {
     D_8038DBB8 = 0;
-    func_8038CD6C(0);
+    demoTalkSetChoice(0);
     return 1;
 }
 
 
-typedef struct func_8038CF3C_Struct {
+typedef struct demoTalkChoiceHoldStart_Struct {
     void (*unk0)();
     void (*unk4)();
     void (*unk8)();
-} func_8038CF3C_Struct;
+} demoTalkChoiceHoldStart_Struct;
 
-extern s32 func_8038CFCC(void);
-extern s32 func_8038CFE8(void);
-#define func_8038D020 func_8038D020__decl226
-extern s32 func_8038D020(void);
-extern func_8038CF3C_Struct D_8038DBBC;
+extern s32 demoTalkChoiceHoldState0(void);
+extern s32 demoTalkChoiceHoldState1(void);
+#define demoTalkChoiceHoldState2 demoTalkChoiceHoldState2__decl226
+extern s32 demoTalkChoiceHoldState2(void);
+extern demoTalkChoiceHoldStart_Struct D_8038DBBC;
 extern s32 D_8038DBC8;
 extern s32 D_8038DBD0;
 
-void func_8038CF3C(s32 arg0, s32 arg1) {
-    D_8038DBBC.unk0 = func_8038CFCC;
-    D_8038DBBC.unk4 = func_8038CFE8;
-    D_8038DBBC.unk8 = func_8038D020;
+void demoTalkChoiceHoldStart(s32 arg0, s32 arg1) {
+    D_8038DBBC.unk0 = demoTalkChoiceHoldState0;
+    D_8038DBBC.unk4 = demoTalkChoiceHoldState1;
+    D_8038DBBC.unk8 = demoTalkChoiceHoldState2;
     D_8038DBC8 = 0;
     D_8038DBD0 = arg1;
-    func_8038CD6C(arg0);
+    demoTalkSetChoice(arg0);
 }
-#undef func_8038D020
+#undef demoTalkChoiceHoldState2
 
 
-void func_8038CF94(void) {
+void demoTalkChoiceHoldStep(void) {
     ((void (*)(void))((void **)&D_8038DBBC)[D_8038DBC8])();
 }
 
 
 extern s32 D_8038DBCC;
 
-s32 func_8038CFCC(void) {
+s32 demoTalkChoiceHoldState0(void) {
     D_8038DBCC = 0;
     D_8038DBC8 = 1;
     return 0;
@@ -256,7 +256,7 @@ s32 func_8038CFCC(void) {
 
 
 
-s32 func_8038CFE8(void) {
+s32 demoTalkChoiceHoldState1(void) {
     if (D_8038DBD0 < D_8038DBCC) {
         D_8038DBC8 = 2;
     }
@@ -265,51 +265,51 @@ s32 func_8038CFE8(void) {
 }
 
 
-s32 func_8038D020(void) {
-    func_8038CD6C(0);
+s32 demoTalkChoiceHoldState2(void) {
+    demoTalkSetChoice(0);
     return 1;
 }
 
 extern s32 D_8038DBE0;
 extern s32 D_8038DBE4;
-s32 func_8038D0DC(void);
+s32 demoTalkChoicePagesState0(void);
 
 extern void *D_8038DBD4[];
 extern s32 D_8038DBE8;
 extern s32 D_8038DBEC;
-#define func_8038D10C func_8038D10C__decl279
-extern s32 func_8038D10C(void);
-extern s32 func_8038D174(void);
+#define demoTalkChoicePagesState1 demoTalkChoicePagesState1__decl279
+extern s32 demoTalkChoicePagesState1(void);
+extern s32 demoTalkChoicePagesState2(void);
 
-void func_8038D044(s32 *arg0) {
+void demoTalkChoicePagesStart(s32 *arg0) {
     D_8038DBE4 = arg0[0];
     D_8038DBE8 = arg0[1];
-    D_8038DBD4[0] = (void *)func_8038D0DC;
-    D_8038DBD4[1] = (void *)func_8038D10C;
-    D_8038DBD4[2] = (void *)func_8038D174;
+    D_8038DBD4[0] = (void *)demoTalkChoicePagesState0;
+    D_8038DBD4[1] = (void *)demoTalkChoicePagesState1;
+    D_8038DBD4[2] = (void *)demoTalkChoicePagesState2;
     D_8038DBE0 = 0;
     D_8038DBEC = 0x22355;
 }
-#undef func_8038D10C
+#undef demoTalkChoicePagesState1
 
 
-void func_8038D0A4(void) {
+void demoTalkChoicePagesStep(void) {
     ((void (*)(void))D_8038DBD4[D_8038DBE0])();
 }
 
 
 
-s32 func_8038D0DC(void) {
-    func_8038CD6C(D_8038DBE4);
+s32 demoTalkChoicePagesState0(void) {
+    demoTalkSetChoice(D_8038DBE4);
     D_8038DBE0 = 1;
     return 0;
 }
 
-#define func_8001791C func_8001791C__func_8038D10C
+#define func_8001791C func_8001791C__demoTalkChoicePagesState1
 
 s32 func_8001791C();                                /* extern */
 
-s32 func_8038D10C(void) {
+s32 demoTalkChoicePagesState1(void) {
     if (func_8001791C() != 0) {
         if (D_8038DBE8 < ++D_8038DBE4) {
             D_8038DBE0 = 2;
@@ -323,19 +323,19 @@ s32 func_8038D10C(void) {
 
 
 
-s32 func_8038D174(void) {
+s32 demoTalkChoicePagesState2(void) {
     D_8038DBEC = 0;
-    func_8038CD6C(0);
+    demoTalkSetChoice(0);
     return 1;
 }
 
 
-s32 func_8038D1A0(s32 arg0, s32 arg1) {
+s32 demoTalkInitHook(s32 arg0, s32 arg1) {
     return 1;
 }
 
 
-s32 func_8038D1B0(void) {
+s32 demoTalkRunHook(void) {
     return 0x1;
 }
 

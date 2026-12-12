@@ -608,10 +608,10 @@ void cpuItemManAttackThink(cpuItemManAttackThink_Obj *arg0, s32 arg1) {
     }
 }
 
-typedef struct func_8038DBA4_Struct0 { u8 pad[0xA5]; u8 unkA5; } func_8038DBA4_Struct0;
-typedef struct func_8038DBA4_Struct1 { u8 pad0[6]; s16 unk6; u8 pad1[0x32B]; u8 unk333; } func_8038DBA4_Struct1;
+typedef struct cpuItemManChooseDefense_Struct0 { u8 pad[0xA5]; u8 unkA5; } cpuItemManChooseDefense_Struct0;
+typedef struct cpuItemManChooseDefense_Struct1 { u8 pad0[6]; s16 unk6; u8 pad1[0x32B]; u8 unk333; } cpuItemManChooseDefense_Struct1;
 extern void func_8022A834();
-void func_8038DBA4(func_8038DBA4_Struct0 *arg0, func_8038DBA4_Struct1 *arg1) {
+void cpuItemManChooseDefense(cpuItemManChooseDefense_Struct0 *arg0, cpuItemManChooseDefense_Struct1 *arg1) {
     u32 t = arg1->unk333;
     if (t == 0) goto a;
     if (t == 1) goto a;

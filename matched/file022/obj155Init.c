@@ -1,5 +1,5 @@
 #include "context.h"
-extern func_8024090C_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 
 typedef struct obj155Init_Struct {

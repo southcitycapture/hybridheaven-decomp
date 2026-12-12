@@ -9,15 +9,15 @@ typedef struct battleCmdHighlightDefense_Struct {
     s8 unkA5;
 } battleCmdHighlightDefense_Struct;
 void battleCmdHighlightDefense(battleCmdHighlightDefense_Struct *arg0);
-struct func_80236348_StructNode {
+struct battleCmdSelfFlag19Set_StructNode {
     u8 pad0[0x30];
     u32 unk30;
 };
-struct func_80236348_StructArg {
+struct battleCmdSelfFlag19Set_StructArg {
     u8 pad0[0x98];
-    struct func_80236348_StructNode *unk98;
+    struct battleCmdSelfFlag19Set_StructNode *unk98;
 };
-s32 func_80236348(struct func_80236348_StructArg *arg0);
+s32 battleCmdSelfFlag19Set(struct battleCmdSelfFlag19Set_StructArg *arg0);
 extern void battleCmdDefenseDir8Init();
 extern void battleCmdDefenseDir2Init();
 
@@ -81,7 +81,7 @@ void battleCmdDefenseMenu(battleCmdDefenseMenu_Struct *arg0, s32 arg1) {
     if ((var_a3->unk4 & 0x8000) && (arg0->unkA2 != 0)) {
         func_80020744(0x104);
         arg0->unkAC = 0;
-        if ((arg0->unkA5 == 0) && (func_80236348((struct func_80236348_StructArg *)arg0) != 0)) {
+        if ((arg0->unkA5 == 0) && (battleCmdSelfFlag19Set((struct battleCmdSelfFlag19Set_StructArg *)arg0) != 0)) {
             gobjSetMidProc(arg0, battleCmdDefenseDir2Init);
             return;
         }

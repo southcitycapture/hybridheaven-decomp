@@ -23,7 +23,7 @@ void func_802475F0(func_802475F0_Struct *arg0, void *arg1) {
     f32 sp58[3];
 
     sp64 = arg0->unk5C;
-    if (obj114CamLine182((s32)arg0) == 0) {
+    if (obj114CamIfPlayerLow((s32)arg0) == 0) {
         func_8013A334(sp58, (s32)arg1, (s32)sp64, 6);
         func_8011AAF4(D_8025C290, 0x4C0, arg0, 0, 1, 4.0f, 80.0f, 213.0f, 345.0f, 4294967296.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
         D_8025C704 = 0;

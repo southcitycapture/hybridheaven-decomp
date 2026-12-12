@@ -22,6 +22,6 @@ s32 demo26Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
         ((demo26Cut0Task4Thread1Act5_Struct1 *)D_801DAB14[0])->p8->p8->p24->p2c->f4 = 5120.0f;
         return 6;
     }
-    func_801E4284();
+    demo26Task4ModelJitterX();
     return 5;
 }

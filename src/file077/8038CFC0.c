@@ -731,7 +731,7 @@ void cpuMachineMan1AttackThink(cpuMachineMan1AttackThink_StructA *arg0, s32 arg1
 
 extern void func_8022A834(void *, void *);
 
-void func_8038DA6C(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuMachineMan1ChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

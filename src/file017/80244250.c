@@ -315,10 +315,10 @@ void obj083WaitFlag114(obj083WaitFlag114_Struct *arg0, void *arg1)
 
 
 extern void a05Sound189Update3d(f32, f32, f32);
-extern void func_80245040();
+extern void obj083PartsAnimate();
 
 void obj083IdleUpdate(void) {
-    func_80245040();
+    obj083PartsAnimate();
     a05Sound189Update3d(0.0f, 0.0f, 0.0f);
 }
 
@@ -358,7 +358,7 @@ void obj083ChangeRoom(obj083ChangeRoom_Struct *arg0, obj083ChangeRoom_Struct3 **
     k = 5;
     sp50 = arg0->unk3C;
     arg0->unk3C++;
-    func_80245040(arg0, arg1);
+    obj083PartsAnimate(arg0, arg1);
     if (sp50 == 0) {
         func_801C3B2C(2);
         func_801C3B10(1);
@@ -395,36 +395,36 @@ void obj083ChangeRoom(obj083ChangeRoom_Struct *arg0, obj083ChangeRoom_Struct3 **
 #undef D_801BBBF0
 
 
-typedef struct func_80245040_Struct {
+typedef struct obj083PartsAnimate_Struct {
     u8 pad0[4];
     void *unk4;
     void *unk8;
     void *unkC;
     void *unk10;
     void *unk14;
-} func_80245040_Struct;
+} obj083PartsAnimate_Struct;
 
-typedef struct func_80245040_Obj {
+typedef struct obj083PartsAnimate_Obj {
     u8 pad0[0x30];
     u8 *unk30;
-} func_80245040_Obj;
+} obj083PartsAnimate_Obj;
 
-void func_80245040(s32 arg0, void *arg1) {
+void obj083PartsAnimate(s32 arg0, void *arg1) {
     u8 *temp_a0;
     u8 *temp_a2;
     u8 *temp_a3;
     u8 *temp_v0;
     u8 *temp_v1;
 
-    temp_v0 = ((func_80245040_Obj *) ((func_80245040_Struct *) arg1)->unk4)->unk30;
+    temp_v0 = ((obj083PartsAnimate_Obj *) ((obj083PartsAnimate_Struct *) arg1)->unk4)->unk30;
     temp_v0[0x4C] = (u8) (temp_v0[0x4C] + 1);
-    temp_v1 = ((func_80245040_Obj *) ((func_80245040_Struct *) arg1)->unk8)->unk30;
+    temp_v1 = ((obj083PartsAnimate_Obj *) ((obj083PartsAnimate_Struct *) arg1)->unk8)->unk30;
     temp_v1[0x4C] = (u8) (temp_v1[0x4C] + 2);
-    temp_a0 = ((func_80245040_Obj *) ((func_80245040_Struct *) arg1)->unkC)->unk30;
+    temp_a0 = ((obj083PartsAnimate_Obj *) ((obj083PartsAnimate_Struct *) arg1)->unkC)->unk30;
     temp_a0[0x4C] = (u8) (temp_a0[0x4C] - 2);
-    temp_a2 = ((func_80245040_Obj *) ((func_80245040_Struct *) arg1)->unk10)->unk30;
+    temp_a2 = ((obj083PartsAnimate_Obj *) ((obj083PartsAnimate_Struct *) arg1)->unk10)->unk30;
     temp_a2[0x4C] = (u8) (temp_a2[0x4C] + 2);
-    temp_a3 = ((func_80245040_Obj *) ((func_80245040_Struct *) arg1)->unk14)->unk30;
+    temp_a3 = ((obj083PartsAnimate_Obj *) ((obj083PartsAnimate_Struct *) arg1)->unk14)->unk30;
     temp_a3[0x4C] = (u8) (temp_a3[0x4C] - 2);
 }
 

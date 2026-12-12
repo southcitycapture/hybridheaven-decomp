@@ -38,7 +38,7 @@ void obj113BlendMotion13(struct obj113BlendMotion13_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (func_80242620() == 0 && func_8012CE9C(arg1, sp2C, D_80258DA4, 0xA) == 0) {
+    if (obj113HitPlayerNear() == 0 && func_8012CE9C(arg1, sp2C, D_80258DA4, 0xA) == 0) {
         func_80010550(arg1, sp2C);
         temp_v1 = D_8025C6F0->unk24->unk2C;
         if (func_8012A988(arg0, temp_v1->unk4, temp_v1->unkC, 0x30, 0x1000) == 0) {

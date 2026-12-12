@@ -11,8 +11,8 @@ typedef struct obj113BlendMotion6_Struct {
     u8 pad60[0x34];
     s16 unk94;
 } obj113BlendMotion6_Struct;
-extern s32 func_80242620();
-extern s32 obj113Sound(void *);
+extern s32 obj113HitPlayerNear();
+extern s32 obj113CheckInterrupt(void *);
 void obj113BlendMotion6(obj113BlendMotion6_Struct *arg0, s32 arg1);
 extern s32 func_8012A94C(void *, s32);
 
@@ -50,7 +50,7 @@ void obj113BlendMotion5(struct obj113BlendMotion5_Struct *arg0, s32 arg1)
   struct obj113BlendMotion5_Leaf *b;
   s32 v;
   sp28 = arg0->unk5C;
-  if (((func_80242620() == 0) && (obj113Sound(arg0) == 0)) && (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0))
+  if (((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0)) && (func_8012CE9C(arg1, sp28, D_80258DA4, 10) == 0))
   {
     func_80010550(arg1, sp28);
     a = D_801BBCD0->unk2C;

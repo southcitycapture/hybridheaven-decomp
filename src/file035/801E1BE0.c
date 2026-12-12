@@ -304,7 +304,7 @@ extern void demoActor57ASetChild(s32);
 extern void demoActor57ASetChildVisible(s32);
 extern void demoActor57ASetPartSwap(s32);
 extern void demoActor57AHideNode19();
-extern void func_801E375C(void);
+extern void demo09LightsStep(void);
 extern void demoMeshCountTex(void);
 extern void demoCamSetEye(f32, f32, f32);
 extern void demoCamSetFov(f32);
@@ -886,7 +886,7 @@ s32 demo09Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 
 
 
-void func_801E375C(void) {
+void demo09LightsStep(void) {
     if (D_801E8414 != 0) {
         demoLightSetCount(5);
         demoLightSetColor(0, 0xFF, 0xFF, 0);
@@ -947,7 +947,7 @@ s32 demo09Cut0Task1Thread0Act2Wait(s32 arg0, s32 arg1) {
         D_801E8418 = 1;
         return 3;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 2;
 }
 
@@ -961,7 +961,7 @@ s32 demo09Cut0Task1Thread0Act3Wait(s32 arg0, s32 arg1) {
         D_801E8414 = 0;
         return 4;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 3;
 }
 
@@ -971,7 +971,7 @@ s32 demo09Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
         D_801E8414 = 1;
         return 5;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 4;
 }
 
@@ -987,7 +987,7 @@ s32 demo09Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
         D_801E8414 = 0;
         return 6;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 5;
 }
 
@@ -997,7 +997,7 @@ s32 demo09Cut0Task1Thread0Act6(s32 arg0, s32 arg1) {
         D_801E8414 = 1;
         return 7;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 6;
 }
 
@@ -1007,7 +1007,7 @@ s32 demo09Cut0Task1Thread0Act7(s32 arg0, s32 arg1) {
         D_801E8414 = 0;
         return 8;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 7;
 }
 
@@ -1022,7 +1022,7 @@ s32 demo09Cut0Task1Thread0Act8(s32 arg0, s32 arg1) {
     if (demoGetTask(0)->unkC >= 0x1D) {
         return 9;
     }
-    func_801E375C();
+    demo09LightsStep();
     return 8;
 }
 
@@ -1030,7 +1030,7 @@ s32 demo09Cut0Task1Thread0Act8(s32 arg0, s32 arg1) {
 
 s32 demo09Cut0Task1Thread0Act9(s32 arg0, s32 arg1) {
     D_801E8414 = 1;
-    func_801E375C();
+    demo09LightsStep();
     return 9;
 }
 
@@ -1677,7 +1677,7 @@ s32 demo09Cut0Task3Thread3Act8Hold(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E4AA0(s32 arg0, s32 arg1) {
+s32 demo09Cut0Task3Thread3Act9Hold(s32 arg0, s32 arg1) {
     return 9;
 }
 

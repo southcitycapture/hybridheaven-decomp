@@ -83,6 +83,7 @@ extern void demo27Cut0Task4Thread0Act2();
 extern void demo27Cut0Task4Thread0Act20();
 extern void demo27Cut0Task4Thread0Act21Goto22();
 extern void demo27Cut0Task4Thread0Act22Goto23();
+extern void demo27Cut0Task4Thread0Act23Goto24();
 extern void demo27Cut0Task4Thread0Act24();
 extern void demo27Cut0Task4Thread0Act25();
 extern void demo27Cut0Task4Thread0Act26();
@@ -256,7 +257,6 @@ extern void demo27Cut0Task7Thread0Act7();
 extern void demo27Cut0Task7Thread0Act8();
 extern void demo27Cut0Task7Thread0Act9();
 extern u8 entrypoint[];
-extern void func_801E4AA0();
 extern u32 D_801E8030[];
 extern u32 D_801E806C[];
 extern u32 D_801E8074[];
@@ -828,7 +828,7 @@ u32 D_801E9290[0x2D] = {
     (u32)demo27Cut0Task4Thread0Act8, (u32)demo27Cut0Task4Thread0Act9Goto10, (u32)demo27Cut0Task4Thread0Act10, (u32)demo27Cut0Task4Thread0Act11,
     (u32)demo27Cut0Task4Thread0Act12, (u32)demo27Cut0Task4Thread0Act13, (u32)demo27Cut0Task4Thread0Act14, (u32)demo27Cut0Task4Thread0Act15,
     (u32)demo27Cut0Task4Thread0Act16, (u32)demo27Cut0Task4Thread0Act17, (u32)demo27Cut0Task4Thread0Act18, (u32)demo27Cut0Task4Thread0Act19,
-    (u32)demo27Cut0Task4Thread0Act20, (u32)demo27Cut0Task4Thread0Act21Goto22, (u32)demo27Cut0Task4Thread0Act22Goto23, (u32)func_801E4AA0,
+    (u32)demo27Cut0Task4Thread0Act20, (u32)demo27Cut0Task4Thread0Act21Goto22, (u32)demo27Cut0Task4Thread0Act22Goto23, (u32)demo27Cut0Task4Thread0Act23Goto24,
     (u32)demo27Cut0Task4Thread0Act24, (u32)demo27Cut0Task4Thread0Act25, (u32)demo27Cut0Task4Thread0Act26, (u32)demo27Cut0Task4Thread0Act27,
     (u32)demo27Cut0Task4Thread0Act28, (u32)demo27Cut0Task4Thread0Act29, (u32)demo27Cut0Task4Thread0Act30, (u32)demo27Cut0Task4Thread0Act31Goto32,
     (u32)demo27Cut0Task4Thread0Act32Goto33, (u32)demo27Cut0Task4Thread0Act33Goto34, (u32)demo27Cut0Task4Thread0Act34Goto35, (u32)demo27Cut0Task4Thread0Act35,

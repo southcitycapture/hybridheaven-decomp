@@ -62,7 +62,7 @@ void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
         return;
     }
     if (sp1C->unk4 & 0x4000) {
-        if (func_80236374(arg0) != 0) {
+        if (battleCmdSelfFlag38Bit31(arg0) != 0) {
             gobjSetMidProc(arg0, battleCmdCButtonTechListCancelFade);
             return;
         }

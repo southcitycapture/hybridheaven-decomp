@@ -37,7 +37,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         sp4F = 1;
     }
     sp5A = gobjCollectDobjs(arg0);
-    if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
+    if (battleCmdSelfFlag19Set((struct battleCmdSelfFlag19Set_StructArg *)arg0) != 0) {
         dobjCreateSprite((s32)arg0, &sp59, 0xE6, 0x90, 0x7E, 8, 8, 8, 0, 0xFF, 0x209, 6);
         dobjCreateSprite((s32)arg0, &sp59, 0x66, 0xA8, 0x7E, 8, 8, 0, 0, 0xFF, 0x209, 6);
         arg0->unkA4 = 2;
@@ -63,7 +63,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         }
     }
     sp5A = gobjCollectDobjs(arg0);
-    if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
+    if (battleCmdSelfFlag19Set((struct battleCmdSelfFlag19Set_StructArg *)arg0) != 0) {
         battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, -0x46, 0, 2, 4);
         battleCmdCreatePanelSprite((battleCmdTopMenuInit_Struct *)arg0, arg1, 1, 0x46, 0, 2, 4);
     } else {
@@ -83,7 +83,7 @@ void battleCmdDefenseMenuInit(battleCmdDefenseMenuInit_Struct *arg0, s32 *arg1) 
         b = 0xE;
         c = 0xC;
     }
-    if (func_80236348((struct func_80236348_StructArg *)arg0) != 0) {
+    if (battleCmdSelfFlag19Set((struct battleCmdSelfFlag19Set_StructArg *)arg0) != 0) {
         battleCmdCreateLabelSprite((s32)arg0, arg1, 0xF, -0x46, 0, 2);
         battleCmdCreateLabelSprite((s32)arg0, arg1, 0xE, 0x46, 0, 2);
     } else {

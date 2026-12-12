@@ -230,7 +230,7 @@ extern s32 demoActor29IsBlending();
 extern s32 demoActor29MotionDone(void);
 extern s32 demoActor2DIsBlending();
 extern s32 func_801DAAF0[];
-extern s32 func_801E3F3C();
+extern s32 demo14MeshPart6PulseStep();
 extern s32 demoCamMoveStart();
 extern u8 D_8017AE98[];
 extern u8 D_801BBD54;
@@ -295,8 +295,8 @@ extern s32 demoLightSetCount(s32);
 extern void demoLightSetAmbient(s32 arg0, s32 arg1, s32 arg2);
 extern void demoLightSetColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801E2DC4(void);
-extern void func_801E3F28(void);
+extern void demo14LightSweep(void);
+extern void demo14MeshPart6PulseReset(void);
 extern void demoMeshCountTex(void);
 extern void demoCamSetNear(f32);
 
@@ -567,7 +567,7 @@ s32 demo14Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 
 
 
-void func_801E2DC4(void)
+void demo14LightSweep(void)
 {
   demoLightSetDir(0, *(((s8 *) (&D_801E821C)) + 3), 0, 0);
   ;
@@ -592,14 +592,14 @@ s32 demo14Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2DC4 func_801E2DC4__demo14Cut0Task1Thread0Act2
-extern void func_801E2DC4(void);
+#define demo14LightSweep demo14LightSweep__demo14Cut0Task1Thread0Act2
+extern void demo14LightSweep(void);
 
 s32 demo14Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2DC4();
+    demo14LightSweep();
     return 0x2;
 }
-#undef func_801E2DC4
+#undef demo14LightSweep
 
 
 
@@ -1134,13 +1134,13 @@ s32 demo14Cut0Task3Thread6Act0(s32 arg0, s32 arg1) {
 
 
 
-void func_801E3F28(void) {
+void demo14MeshPart6PulseReset(void) {
     D_801E82DC = 0;
     D_801E82E0 = 0;
 }
 
 
-s32 func_801E3F3C() {
+s32 demo14MeshPart6PulseStep() {
     f32 t;
     u8 v;
 
@@ -1165,23 +1165,23 @@ done:
     }
 }
 
-#define func_801E3F28 func_801E3F28__demo14Cut0Task3Thread6Act1
-extern void func_801E3F28(void);
+#define demo14MeshPart6PulseReset demo14MeshPart6PulseReset__demo14Cut0Task3Thread6Act1
+extern void demo14MeshPart6PulseReset(void);
 
 s32 demo14Cut0Task3Thread6Act1(s32 arg0, s32 arg1) {
-    func_801E3F28();
+    demo14MeshPart6PulseReset();
     return 0x2;
 }
-#undef func_801E3F28
+#undef demo14MeshPart6PulseReset
 
-#define func_801E3F3C func_801E3F3C__demo14Cut0Task3Thread6Act2
-extern s32 func_801E3F3C();
+#define demo14MeshPart6PulseStep demo14MeshPart6PulseStep__demo14Cut0Task3Thread6Act2
+extern s32 demo14MeshPart6PulseStep();
 
 s32 demo14Cut0Task3Thread6Act2(s32 arg0, s32 arg1) {
-    func_801E3F3C();
+    demo14MeshPart6PulseStep();
     return 0x2;
 }
-#undef func_801E3F3C
+#undef demo14MeshPart6PulseStep
 
 
 s32 demo14Cut0Task3Thread6Act3Hold(s32 arg0, s32 arg1) {

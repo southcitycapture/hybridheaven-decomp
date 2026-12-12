@@ -44,7 +44,7 @@ struct obj145Main_Struct2 {
     u8 pad0[0x30];
     struct obj145Main_Struct3 *unk30;
 };
-extern void func_802453E0();
+extern void obj145PulseDown();
 void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1) {
     s32 a;
 
@@ -74,6 +74,6 @@ void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1) {
         B(0xF21) = 0x33;
         B(0xF22) = 2;
         A->unk90 = 0x1E;
-        gobjSetMidProc(arg0, func_802453E0);
+        gobjSetMidProc(arg0, obj145PulseDown);
     }
 }

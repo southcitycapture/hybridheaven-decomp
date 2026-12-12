@@ -73,15 +73,15 @@ struct obj035BlendMotion15_Obj {
 };
 void obj035WaitFlag4E(struct obj035BlendMotion15_Obj *arg0, s32 arg1);
 void obj035BlendMotion15(struct obj035BlendMotion15_Obj *arg0, s32 arg1);
-struct func_802468BC_Inner {
+struct obj035Destroy_Inner {
     u8 pad0[0x2C];
     s32 unk2C;
 };
-struct func_802468BC_Struct {
+struct obj035Destroy_Struct {
     u8 pad0[0x24];
-    struct func_802468BC_Inner *unk24;
+    struct obj035Destroy_Inner *unk24;
 };
-void func_802468BC(struct func_802468BC_Struct *volatile arg0, s32 *arg1);
+void obj035Destroy(struct obj035Destroy_Struct *volatile arg0, s32 *arg1);
 
 
 struct func_80242A90_Struct_Child {
@@ -141,7 +141,7 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
     f64 t;
     struct func_80242A90_Struct_Child *c;
 
-    if (func_80126CC0(arg0, (void *)func_802468BC) != 0) {
+    if (func_80126CC0(arg0, (void *)obj035Destroy) != 0) {
         if (D_801BBC0D == 0) {
             D_8024AB44 = 0x14; } else if (D_801BBC0D == 1) {
             D_8024AB44 = 0x28;

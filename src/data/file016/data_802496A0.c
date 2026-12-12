@@ -6,13 +6,13 @@ typedef unsigned char u8;
 extern u8 D_80000000[];
 extern u8 D_80096AB0[];
 extern u8 D_A0000000[];
+extern void a04S05DemoEmitterAInit();
+extern void a04S05DemoEmitterBInit();
 extern void func_8012E584();
 extern void func_8012E5B0();
 extern void func_8012E654();
 extern void func_8012E6BC();
 extern void func_802408F0();
-extern void func_80241714();
-extern void func_802419C8();
 extern void obj094Init();
 extern void obj095Init();
 extern void obj096Init();
@@ -58,12 +58,12 @@ u32 D_802496A0[0xF] = {
 };
 
 u32 D_802496DC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80241714,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)a04S05DemoEmitterAInit,
     (u32)func_8012E654,
 };
 
 u32 D_802496F0[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802419C8,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)a04S05DemoEmitterBInit,
     (u32)func_8012E654, 0x00000000,
 };
 

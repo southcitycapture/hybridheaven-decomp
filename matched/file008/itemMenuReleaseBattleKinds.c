@@ -2,7 +2,7 @@
 
 extern u16 D_801BBC1C;
 
-extern s32 func_80236C9C(void);
+extern s32 gameFlag1ASet(void);
 s32 itemMenuReleaseBattleKinds(void) {
     s32 var_s0;
     s32 var_v1;
@@ -16,7 +16,7 @@ s32 itemMenuReleaseBattleKinds(void) {
         var_s0 += func_80126E88(0x110);
         var_s0 &= 0xFF;
         var_v1 = 4;
-    } else if (func_80236C9C() != 0) {
+    } else if (gameFlag1ASet() != 0) {
         var_s0 += func_80126E88(0x10F);
         var_s0 &= 0xFF;
         var_s0 += func_80126E88(0x110);

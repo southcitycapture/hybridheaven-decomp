@@ -609,27 +609,27 @@ s32 demo26Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
 extern s32 D_801E57FC;
 extern s32 D_801E5800;
 
-void func_801E338C(void) {
+void demo26Dobj6AlphaPulseReset(void) {
     D_801E57FC = 0;
     D_801E5800 = 1;
 }
 
 
 
-struct func_801E33A4_Struct1 {
+struct demo26Dobj6AlphaPulse_Struct1 {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_801E33A4_Struct2 {
+struct demo26Dobj6AlphaPulse_Struct2 {
     u8 pad0[0x30];
-    struct func_801E33A4_Struct1 *unk30;
+    struct demo26Dobj6AlphaPulse_Struct1 *unk30;
 };
-struct func_801E33A4_Struct3 {
+struct demo26Dobj6AlphaPulse_Struct3 {
     u8 pad0[0x18];
-    struct func_801E33A4_Struct2 *unk18;
+    struct demo26Dobj6AlphaPulse_Struct2 *unk18;
 };
 
-s32 func_801E33A4() {
+s32 demo26Dobj6AlphaPulse() {
     f32 t;
     u8 v;
     t = (f32) D_801E57FC / 30.0f;
@@ -638,7 +638,7 @@ s32 func_801E33A4() {
     } else {
         v = (u8)(-255.0f * t + 255.0f);
     }
-    ((struct func_801E33A4_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
+    ((struct demo26Dobj6AlphaPulse_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
     D_801E57FC += 1;
     if (D_801E57FC >= 31) {
         if (D_801E5800 != 0) {
@@ -654,27 +654,27 @@ s32 func_801E33A4() {
 extern s32 D_801E5804;
 extern s32 D_801E5808;
 
-void func_801E3570(void) {
+void demo26Dobj7AlphaPulseReset(void) {
     D_801E5804 = 0;
     D_801E5808 = 1;
 }
 
 
 
-struct func_801E3588_Struct1 {
+struct demo26Dobj7AlphaPulse_Struct1 {
     u8 pad0[0x4B];
     u8 unk4B;
 };
-struct func_801E3588_Struct2 {
+struct demo26Dobj7AlphaPulse_Struct2 {
     u8 pad0[0x30];
-    struct func_801E3588_Struct1 *unk30;
+    struct demo26Dobj7AlphaPulse_Struct1 *unk30;
 };
-struct func_801E3588_Struct3 {
+struct demo26Dobj7AlphaPulse_Struct3 {
     u8 pad0[0x1C];
-    struct func_801E3588_Struct2 *unk18;
+    struct demo26Dobj7AlphaPulse_Struct2 *unk18;
 };
 
-s32 func_801E3588() {
+s32 demo26Dobj7AlphaPulse() {
     f32 t;
     u8 v;
     t = (f32) D_801E5804 / 30.0f;
@@ -683,7 +683,7 @@ s32 func_801E3588() {
     } else {
         v = (u8)(-255.0f * t + 255.0f);
     }
-    ((struct func_801E3588_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
+    ((struct demo26Dobj7AlphaPulse_Struct3 *)D_8038D8D0)->unk18->unk30->unk4B = v;
     D_801E5804 += 1;
     if (D_801E5804 >= 31) {
         if (D_801E5808 != 0) {
@@ -699,7 +699,7 @@ s32 func_801E3588() {
 extern s32 D_801E580C;
 extern s32 D_801E5810;
 
-void func_801E3754(void) {
+void demo26AmbientRedPulseReset(void) {
     D_801E580C = 0;
     D_801E5810 = 1;
 }
@@ -712,7 +712,7 @@ extern f32 D_801E581C;
 
 
 
-s32 func_801E376C(void)
+s32 demo26AmbientRedPulse(void)
 {
     f32 *red = &D_801E5814;
     f32 *green = &D_801E5818;
@@ -751,29 +751,29 @@ s32 demo26Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     if (p->unkC < 2) {
         return 1;
     }
-    func_801E338C();
-    func_801E3570();
-    func_801E3754();
+    demo26Dobj6AlphaPulseReset();
+    demo26Dobj7AlphaPulseReset();
+    demo26AmbientRedPulseReset();
     return 2;
 }
 
-#define func_801E33A4 func_801E33A4__demo26Cut0Task3Thread2Act2
-#define func_801E3588 func_801E3588__demo26Cut0Task3Thread2Act2
-#define func_801E376C func_801E376C__demo26Cut0Task3Thread2Act2
+#define demo26Dobj6AlphaPulse demo26Dobj6AlphaPulse__demo26Cut0Task3Thread2Act2
+#define demo26Dobj7AlphaPulse demo26Dobj7AlphaPulse__demo26Cut0Task3Thread2Act2
+#define demo26AmbientRedPulse demo26AmbientRedPulse__demo26Cut0Task3Thread2Act2
 
-extern s32 func_801E33A4();
-extern s32 func_801E3588();
-extern s32 func_801E376C();
+extern s32 demo26Dobj6AlphaPulse();
+extern s32 demo26Dobj7AlphaPulse();
+extern s32 demo26AmbientRedPulse();
 
 s32 demo26Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801E33A4();
-    func_801E3588();
-    func_801E376C();
+    demo26Dobj6AlphaPulse();
+    demo26Dobj7AlphaPulse();
+    demo26AmbientRedPulse();
     return 2;
 }
-#undef func_801E33A4
-#undef func_801E3588
-#undef func_801E376C
+#undef demo26Dobj6AlphaPulse
+#undef demo26Dobj7AlphaPulse
+#undef demo26AmbientRedPulse
 
 
 extern u8 D_801E0A48[];
@@ -997,7 +997,7 @@ extern f32 D_801E5A80[];
 
 
 extern void demoRandReset(void);
-void func_801E4210(void) {
+void demo26Task4ModelJitterStart(void) {
     u8 *v0;
 
     demoRandReset();
@@ -1010,21 +1010,21 @@ void func_801E4210(void) {
 
 f32 demoRandFloat();
 
-void func_801E4284(void) {
+void demo26Task4ModelJitterX(void) {
     f32 v;
 
     v = demoRandFloat() - 0.5f;
     *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8) + 0x8) + 0x24) + 0x2C) + 0x4) = D_801E5A80[0] + v;
 }
 
-#define func_801E4210 func_801E4210__demo26Cut0Task4Thread1Act3Wait
-void func_801E4210(void);
+#define demo26Task4ModelJitterStart demo26Task4ModelJitterStart__demo26Cut0Task4Thread1Act3Wait
+void demo26Task4ModelJitterStart(void);
 
 extern void demo25Actor11DSetWhiteAlpha(s32 arg0);
 
 s32 demo26Cut0Task4Thread1Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x9D2A60) != 0) {
-        func_801E4210();
+        demo26Task4ModelJitterStart();
         demo25Actor11DSetWhiteAlpha(0xFF);
         demoMotionSet(1, 0x01B80046, 0, 0x100, 6.0f);
         demoSoundPlay(0x211);
@@ -1032,21 +1032,21 @@ s32 demo26Cut0Task4Thread1Act3Wait(s32 arg0, s32 arg1) {
     }
     return 3;
 }
-#undef func_801E4210
+#undef demo26Task4ModelJitterStart
 
-#define func_801E4284 func_801E4284__demo26Cut0Task4Thread1Act4Wait
+#define demo26Task4ModelJitterX demo26Task4ModelJitterX__demo26Cut0Task4Thread1Act4Wait
 
-extern void func_801E4284(void);
+extern void demo26Task4ModelJitterX(void);
 
 s32 demo26Cut0Task4Thread1Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xAC6CA0) != 0) {
         demoFrameTimerStart(4, 1);
         return 5;
     }
-    func_801E4284();
+    demo26Task4ModelJitterX();
     return 4;
 }
-#undef func_801E4284
+#undef demo26Task4ModelJitterX
 
 
 typedef struct demo26Cut0Task4Thread1Act5_Struct5 { u8 pad0[4]; f32 f4; f32 f8; } demo26Cut0Task4Thread1Act5_Struct5;
@@ -1071,7 +1071,7 @@ s32 demo26Cut0Task4Thread1Act5(s32 arg0, s32 arg1) {
         ((demo26Cut0Task4Thread1Act5_Struct1 *)D_801DAB14[0])->p8->p8->p24->p2c->f4 = 5120.0f;
         return 6;
     }
-    func_801E4284();
+    demo26Task4ModelJitterX();
     return 5;
 }
 

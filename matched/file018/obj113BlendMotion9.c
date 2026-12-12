@@ -34,7 +34,7 @@ void obj113BlendMotion9(struct obj113BlendMotion9_Struct *arg0, s32 arg1) {
     struct obj113BlendMotion9_Leaf *temp_v0;
 
     sp2C = arg0->unk5C;
-    if ((func_80242620() == 0) && (obj113Sound(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258DA4, 5) == 0)) {
+    if ((obj113HitPlayerNear() == 0) && (obj113CheckInterrupt(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258DA4, 5) == 0)) {
         func_80010550(arg1, sp2C);
         if (func_8012A94C(arg0, 0x40) == 0) {
             temp_v0 = arg0->unk24->unk2C;

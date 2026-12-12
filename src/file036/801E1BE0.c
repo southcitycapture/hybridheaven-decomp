@@ -671,14 +671,14 @@ s32 demo10Cut0Task3Thread0Act1(s32 arg0, s32 arg1) {
 extern s32 D_801E4D0C;
 extern s32 D_801E4D10;
 
-void func_801E34C0(void) {
+void demo10Part0TexBlinkReset(void) {
     D_801E4D0C = 0;
     D_801E4D10 = 0;
 }
 
 
 
-void func_801E34D4(void) {
+void demo10Part0TexBlinkStep(void) {
     if (D_801E4D0C >= 0x15) {
         D_801E4D0C = 0;
         D_801E4D10 ^= 1;
@@ -698,7 +698,7 @@ extern s32 D_801E4D18;
 extern f32 D_801E5220[];
 extern f32 D_801E5230[];
 
-void func_801E3584(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+void demo10EmitterASetParams(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801E5220[0] = arg0;
     D_801E5220[1] = arg1;
     D_801E5220[2] = arg2;
@@ -712,7 +712,7 @@ void func_801E3584(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 
 extern s32 demo10Sprite1138Create(f32, f32, s32, f32, f32, s32);
 
-void func_801E35DC(void)
+void demo10EmitterAStep(void)
 {
   s32 temp_t0;
   if (D_801E4D18 != 0)
@@ -731,44 +731,44 @@ void func_801E35DC(void)
 
 
 
-void func_801E3660(s32 arg0) {
+void demo10EmitterASetOn(s32 arg0) {
     D_801E4D18 = arg0;
 }
 
-#define func_801E34C0 func_801E34C0__demo10Cut0Task3Thread0Act2
-#define func_801E3584 func_801E3584__demo10Cut0Task3Thread0Act2
-#define func_801E3660 func_801E3660__demo10Cut0Task3Thread0Act2
+#define demo10Part0TexBlinkReset demo10Part0TexBlinkReset__demo10Cut0Task3Thread0Act2
+#define demo10EmitterASetParams demo10EmitterASetParams__demo10Cut0Task3Thread0Act2
+#define demo10EmitterASetOn demo10EmitterASetOn__demo10Cut0Task3Thread0Act2
 
-extern void func_801E34C0();
-extern void func_801E3584(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-extern void func_801E3660(s32 arg0);
+extern void demo10Part0TexBlinkReset();
+extern void demo10EmitterASetParams(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+extern void demo10EmitterASetOn(s32 arg0);
 
 s32 demo10Cut0Task3Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E34C0();
-    func_801E3584(45.5f, 16.5f, -94.5f, 45.0f, 17.0f, -94.5f);
-    func_801E3660(0);
+    demo10Part0TexBlinkReset();
+    demo10EmitterASetParams(45.5f, 16.5f, -94.5f, 45.0f, 17.0f, -94.5f);
+    demo10EmitterASetOn(0);
     return 3;
 }
-#undef func_801E34C0
-#undef func_801E3584
-#undef func_801E3660
+#undef demo10Part0TexBlinkReset
+#undef demo10EmitterASetParams
+#undef demo10EmitterASetOn
 
-#define func_801E34D4 func_801E34D4__demo10Cut0Task3Thread0Act3Wait
-#define func_801E35DC func_801E35DC__demo10Cut0Task3Thread0Act3Wait
+#define demo10Part0TexBlinkStep demo10Part0TexBlinkStep__demo10Cut0Task3Thread0Act3Wait
+#define demo10EmitterAStep demo10EmitterAStep__demo10Cut0Task3Thread0Act3Wait
 
-extern void func_801E34D4();
-extern void func_801E35DC();
+extern void demo10Part0TexBlinkStep();
+extern void demo10EmitterAStep();
 
 s32 demo10Cut0Task3Thread0Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x2D9E0F7) != 0) {
-        func_801E3660(1);
+        demo10EmitterASetOn(1);
     }
-    func_801E34D4();
-    func_801E35DC();
+    demo10Part0TexBlinkStep();
+    demo10EmitterAStep();
     return 3;
 }
-#undef func_801E34D4
-#undef func_801E35DC
+#undef demo10Part0TexBlinkStep
+#undef demo10EmitterAStep
 
 
 s32 demo10Cut0Task3Thread0Act4Goto5(s32 arg0, s32 arg1) {
@@ -818,7 +818,7 @@ extern s32 D_801E4D48;
 extern f32 D_801E5240[];
 extern f32 D_801E5250[];
 
-void func_801E37C8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+void demo10EmitterBSetParams(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801E5240[0] = arg0;
     D_801E5240[1] = arg1;
     D_801E5240[2] = arg2;
@@ -831,7 +831,7 @@ void func_801E37C8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 
 
 
-void func_801E3820(void)
+void demo10EmitterBStep(void)
 {
   s32 temp_t0;
   if (D_801E4D48 != 0)
@@ -850,71 +850,71 @@ void func_801E3820(void)
 
 
 
-void func_801E38A4(s32 arg0) {
+void demo10EmitterBSetOn(s32 arg0) {
     D_801E4D48 = arg0;
 }
 
-#define func_801E37C8 func_801E37C8__demo10Cut0Task3Thread1Act1
-#define func_801E38A4 func_801E38A4__demo10Cut0Task3Thread1Act1
-extern void func_801E37C8(f32, f32, f32, f32, f32, f32);
-extern void func_801E38A4(s32);
+#define demo10EmitterBSetParams demo10EmitterBSetParams__demo10Cut0Task3Thread1Act1
+#define demo10EmitterBSetOn demo10EmitterBSetOn__demo10Cut0Task3Thread1Act1
+extern void demo10EmitterBSetParams(f32, f32, f32, f32, f32, f32);
+extern void demo10EmitterBSetOn(s32);
 
 s32 demo10Cut0Task3Thread1Act1(s32 arg0, s32 arg1) {
-    func_801E37C8(47.5f, 16.0f, 44.0f, 48.5f, 16.5f, 44.0f);
-    func_801E38A4(1);
+    demo10EmitterBSetParams(47.5f, 16.0f, 44.0f, 48.5f, 16.5f, 44.0f);
+    demo10EmitterBSetOn(1);
     return 2;
 }
-#undef func_801E37C8
-#undef func_801E38A4
+#undef demo10EmitterBSetParams
+#undef demo10EmitterBSetOn
 
-#define func_801E3820 func_801E3820__demo10Cut0Task3Thread1Act2
-extern void func_801E3820(void);
+#define demo10EmitterBStep demo10EmitterBStep__demo10Cut0Task3Thread1Act2
+extern void demo10EmitterBStep(void);
 
 s32 demo10Cut0Task3Thread1Act2(s32 arg0, s32 arg1) {
-    func_801E3820();
+    demo10EmitterBStep();
     return 0x3;
 }
-#undef func_801E3820
+#undef demo10EmitterBStep
 
 
 s32 demo10Cut0Task3Thread1Act3Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x03262C37) != 0) {
-        func_801E38A4(0);
+        demo10EmitterBSetOn(0);
         return 4;
     }
-    func_801E3820();
+    demo10EmitterBStep();
     return 3;
 }
 
-#define func_801E37C8 func_801E37C8__demo10Cut0Task3Thread1Act4Wait
-#define func_801E3820 func_801E3820__demo10Cut0Task3Thread1Act4Wait
-#define func_801E38A4 func_801E38A4__demo10Cut0Task3Thread1Act4Wait
+#define demo10EmitterBSetParams demo10EmitterBSetParams__demo10Cut0Task3Thread1Act4Wait
+#define demo10EmitterBStep demo10EmitterBStep__demo10Cut0Task3Thread1Act4Wait
+#define demo10EmitterBSetOn demo10EmitterBSetOn__demo10Cut0Task3Thread1Act4Wait
 
-extern void func_801E37C8(f32, f32, f32, f32, f32, f32);
-extern void func_801E3820(void);
-extern void func_801E38A4(s32);
+extern void demo10EmitterBSetParams(f32, f32, f32, f32, f32, f32);
+extern void demo10EmitterBStep(void);
+extern void demo10EmitterBSetOn(s32);
 
 s32 demo10Cut0Task3Thread1Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x03CE04F7) != 0) {
-        func_801E37C8(45.5f, 16.0f, 42.0f, 46.5f, 16.5f, 42.0f);
-        func_801E38A4(1);
+        demo10EmitterBSetParams(45.5f, 16.0f, 42.0f, 46.5f, 16.5f, 42.0f);
+        demo10EmitterBSetOn(1);
         return 5;
     }
-    func_801E3820();
+    demo10EmitterBStep();
     return 4;
 }
-#undef func_801E37C8
-#undef func_801E3820
-#undef func_801E38A4
+#undef demo10EmitterBSetParams
+#undef demo10EmitterBStep
+#undef demo10EmitterBSetOn
 
-#define func_801E3820 func_801E3820__demo10Cut0Task3Thread1Act5
-extern void func_801E3820(void);
+#define demo10EmitterBStep demo10EmitterBStep__demo10Cut0Task3Thread1Act5
+extern void demo10EmitterBStep(void);
 
 s32 demo10Cut0Task3Thread1Act5(s32 arg0, s32 arg1) {
-    func_801E3820();
+    demo10EmitterBStep();
     return 0x5;
 }
-#undef func_801E3820
+#undef demo10EmitterBStep
 
 
 extern s32 demoTask4ModelsAdd(void);

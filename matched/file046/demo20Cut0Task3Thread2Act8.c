@@ -1,7 +1,7 @@
 #include "context.h"
-extern s32 func_801E4870();
+extern s32 demo20Dobj2BobY();
 
 s32 demo20Cut0Task3Thread2Act8(s32 arg0, s32 arg1) {
-    func_801E4870();
+    demo20Dobj2BobY();
     return 0x9;
 }

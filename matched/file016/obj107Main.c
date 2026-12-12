@@ -64,8 +64,8 @@ typedef struct obj106Main_StructSelf {
     u8 pad2[0x8];
     u8 unk9D;
 } obj106Main_StructSelf;
-void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
+void *a04S05DemoEmitterACreate(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void *a04S05DemoEmitterBCreate(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
 extern Vec3f D_80249880[];
@@ -114,14 +114,14 @@ void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     if (arg0->unk90-- == 0) {
         arg0->unk90 = randInt(0x19) + 5;
         sp80 = randInt(2) % 2;
-        func_80241F1C(randInt(0xFA) - 0x55, -30.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
+        a04S05DemoEmitterACreate(randInt(0xFA) - 0x55, -30.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;
         if (D_80249958[idx].unk2 == 0) {
             idx = arg0->unk9D = 0;
         }
-        func_80241FD0(D_80249880[D_8024996C[idx].unk0].x, D_80249880[D_8024996C[idx].unk0].y, D_80249880[D_8024996C[idx].unk0].z, D_80249880[D_8024996C[idx].unk0].z != D_80249880[0].z);
+        a04S05DemoEmitterBCreate(D_80249880[D_8024996C[idx].unk0].x, D_80249880[D_8024996C[idx].unk0].y, D_80249880[D_8024996C[idx].unk0].z, D_80249880[D_8024996C[idx].unk0].z != D_80249880[0].z);
         arg0->unk92 = D_8024996C[idx].unk2;
     }
 }

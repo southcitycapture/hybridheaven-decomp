@@ -26,7 +26,7 @@ void obj022Kind1Sub2LeapStart(struct obj022Kind1Sub2LeapStart_Obj *arg0, s32 arg
     t = arg0->unk5C;
     D_8013A334(v, arg1, t, 6);
     if (D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x8E0, arg0, 0, 2, 3.0f, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->x, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->y + 22.0f, ((struct obj022Kind1Sub2LeapStart_Mid *)D_801BBCD0)->unk2C->z, 3.0f, v[0], v[1], v[2], 3.0f, 50.0f, -1, -1) == 0) {
-        func_801F5210(arg0);
+        obj022SetFlags60B00(arg0);
         arg0->unk3E = 2;
         arg0->unk44 = 2.0f;
         arg0->unk48 = func_8001EB64(arg0->unk24->unk2C->unk12) * -1.0f;

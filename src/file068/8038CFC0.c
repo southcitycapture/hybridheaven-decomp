@@ -492,12 +492,12 @@ void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0,
 
 /* starting point: cpuCloneFemaleChooseAttack (file061), whose assembly is 91% the same as this function's */
 
-struct func_8038DC28_StructA {
+struct cpuCloneFemaleChooseDefense_StructA {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_8038DC28_StructB {
+struct cpuCloneFemaleChooseDefense_StructB {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x333 - 8];
@@ -505,7 +505,7 @@ struct func_8038DC28_StructB {
 };
 
 
-void func_8038DC28(struct func_8038DC28_StructA *arg0, struct func_8038DC28_StructB *arg1)
+void cpuCloneFemaleChooseDefense(struct cpuCloneFemaleChooseDefense_StructA *arg0, struct cpuCloneFemaleChooseDefense_StructB *arg1)
 {
   s32 temp_v0;
   s32 k;

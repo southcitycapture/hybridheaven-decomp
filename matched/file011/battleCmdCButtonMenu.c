@@ -15,7 +15,7 @@ extern s32 battleCmdDimmerCreate(void);
 extern void battleCmdCButtonPrintLabels(void *, s32);
 extern void battleCmdCButtonTechListSetup(void *, void *);
 extern void msgClearLines(s32);
-extern s32 func_8023639C();
+extern s32 battleCmdOtherFlag19Set();
 extern void battleCmdItemScreenOpen(void *, s32);
 extern void battleCmdCButtonLevelChange();
 extern void battleCmdCButtonCancelFade();
@@ -38,10 +38,10 @@ void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
     battleCmdCButtonPrintLabels(arg0, 0xFF);
     dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
-    if ((a != 0) && (func_8023B57C(a) != 0)) {
+    if ((a != 0) && (battleCmdCButtonLevelTest(a) != 0)) {
         func_80020744(0x104);
         if (D_802408A0 == 0) {
-            if (func_8023639C(arg0) != 0) {
+            if (battleCmdOtherFlag19Set(arg0) != 0) {
                 if (sp23 == 3) {
                     dobjListDestroy(D_80240888);
                     battleCmdCButtonTechListSetup(arg0, D_8038CEC0);

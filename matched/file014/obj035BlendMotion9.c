@@ -33,22 +33,22 @@ struct obj035Motion3_Obj {
     s16 unk9E;
     s16 unkA0;
 };
-struct func_80244F98_Child {
+struct obj035EventToMotion12_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_80244F98_Obj {
+struct obj035EventToMotion12_Obj {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad1[0x2C];
-    struct func_80244F98_Child *unk5C;
+    struct obj035EventToMotion12_Child *unk5C;
 };
 
 extern struct obj035Think_Table D_802484D0;
 extern void obj035BlendMotion10();
 
-void obj035BlendMotion9(struct func_80244F98_Obj *arg0, s32 arg1) {
-    struct func_80244F98_Child *s0 = arg0->unk5C;
+void obj035BlendMotion9(struct obj035EventToMotion12_Obj *arg0, s32 arg1) {
+    struct obj035EventToMotion12_Child *s0 = arg0->unk5C;
     f32 sp28[3];
 
     arg0->unk2C |= 0x80;

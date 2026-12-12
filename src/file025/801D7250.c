@@ -135,13 +135,13 @@ u8 *demo25Actor11DGetMotionDelta(void) {
 
 
 
-void func_801D758C(s32 arg0) {
+void demo25Actor11DSetUnusedAE4(s32 arg0) {
     D_801DBAE4 = arg0;
 }
 
 
 
-void func_801D7598(s32 arg0) {
+void demo25Actor11DSetUnusedAE8(s32 arg0) {
     D_801DBAE8 = arg0;
 }
 

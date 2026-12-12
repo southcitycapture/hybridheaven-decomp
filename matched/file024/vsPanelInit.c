@@ -1,10 +1,10 @@
 #include "common.h"
-typedef struct func_801C5F04_StructNode {
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
+} vsPanelColorEntries_StructNode;
 typedef struct func_801C659C_Obj30 {
     u8 pad0[4];
     f32 unk4;
@@ -39,9 +39,9 @@ extern func_801C659C_Struct16 D_80164F40;
 extern u8 D_801CCE00[];
 extern f32 D_801CCF68[][3];
 extern struct func_801C659C_Obj *D_801CFD80[];
-extern func_801C5F04_StructNode *D_801CFD88[];
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern u8 *D_801CFD90[];
-extern func_801C5F04_StructNode *D_801CFD98[];
+extern vsPanelColorEntries_StructNode *D_801CFD98[];
 extern s8 D_801CFDA6[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void *dobjCreate(s32, void *);
@@ -49,8 +49,8 @@ extern s32 gobjCollectDobjs(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void dobjSetRGBA(void *, s32, s32, s32, s32);
 extern void dobjSetRGBA2(void *, s32, s32, s32, s32);
-void func_801C5DAC(u8 *arg0);
-void func_801C5F04(void *arg0);
+void vsPanelColorModeRows(u8 *arg0);
+void vsPanelColorEntries(void *arg0);
 void vsPanelSetAlphaFromTurn(u8 arg0);
 void vsPanelTurnIn(func_801C659C_Ret *arg0, s32 arg1);
 
@@ -194,8 +194,8 @@ void vsPanelInit(func_801C659C_Ret *arg0, vsPanelInit_StructObj **arg1) {
     D_801CFDA4[arg0->unk90] = *ps;
     D_801CFD98[arg0->unk90] = (void *)arg1[*ps];
     D_801CFDA6[arg0->unk90] = 1;
-    func_801C5F04(arg0);
-    func_801C5DAC((u8 *)arg0);
+    vsPanelColorEntries(arg0);
+    vsPanelColorModeRows((u8 *)arg0);
     vsPanelSetAlphaFromTurn(arg0->unk90);
     gobjSetMidProc(arg0, vsPanelTurnIn);
 }

@@ -160,7 +160,7 @@ extern s32 demoActor29IsBlending();
 extern s32 demoActor29MotionDone(void);
 extern s32 demoActor2DIsBlending();
 extern s32 demoActor2DMotionDone(void);
-extern s32 func_801E3584();
+extern s32 demo17LightSweepY();
 extern s32 demoTalkUpdate(void);
 extern u64 demoTimerGetMicros(s32, s32);
 extern u8 D_801BBD54;
@@ -937,7 +937,7 @@ s32 demo17Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E3584(void) {
+s32 demo17LightSweepY(void) {
     demoLightSetColor(0, 0xFF, 0xFF, 0xFF);
     demoLightSetDir(0, 0, ((s8 *)&D_801E9678)[3], 0);
     D_801E9678 = D_801E9678 + 4;
@@ -982,15 +982,15 @@ s32 demo17Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
 
 s32 demo17Cut0Task1Thread0Act4Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0x8ADAE0) != 0) {
-        func_801E3584();
+        demo17LightSweepY();
         return 5;
     }
     return 4;
 }
 
-#define func_801E3584 func_801E3584__demo17Cut0Task1Thread0Act5Wait
+#define demo17LightSweepY demo17LightSweepY__demo17Cut0Task1Thread0Act5Wait
 
-extern s32 func_801E3584();
+extern s32 demo17LightSweepY();
 
 s32 demo17Cut0Task1Thread0Act5Wait(s32 arg0, s32 arg1) {
     if (demoTimeElapsed(0xFED260) != 0) {
@@ -1000,10 +1000,10 @@ s32 demo17Cut0Task1Thread0Act5Wait(s32 arg0, s32 arg1) {
         demoSoundPlay(0x651);
         return 6;
     }
-    func_801E3584();
+    demo17LightSweepY();
     return 5;
 }
-#undef func_801E3584
+#undef demo17LightSweepY
 
 
 s32 demo17Cut0Task1Thread0Act6Goto7(s32 arg0, s32 arg1) {

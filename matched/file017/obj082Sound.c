@@ -7,7 +7,7 @@ struct obj082Sound_Struct {
 };
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
-extern void func_80243CC0(void *, s32);
+extern void obj082PartsUpdate(void *, s32);
 extern void obj082Delay();
 
 void obj082Sound(struct obj082Sound_Struct *arg0, s32 arg1)
@@ -16,5 +16,5 @@ void obj082Sound(struct obj082Sound_Struct *arg0, s32 arg1)
         sndPlay(0x197);
         gobjSetMidProc(arg0, obj082Delay);
     }
-    func_80243CC0(arg0, arg1);
+    obj082PartsUpdate(arg0, arg1);
 }

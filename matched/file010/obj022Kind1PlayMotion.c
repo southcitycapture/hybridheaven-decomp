@@ -10,7 +10,7 @@ void obj022Kind1PlayMotion(u8 *arg0, s32 arg1) {
 
     sp4C = *(u8 **)(arg0 + 0x5C);
     func_8013A334(sp40, arg1, sp4C, 6);
-    func_801F5210(arg0);
+    obj022SetFlags60B00(arg0);
     obj022CamEaseTo(arg0, 0.01f, 0.1f, *(s32 *)&D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 23.0f, D_801BBCD0->unk2C->unkC, (0.07f), sp40[0], sp40[1], sp40[2], (0.2f), 35.0f);
     if (*(u16 *)(arg0 + 0x70) == 0x22) {
         func_80020744(0x13C);

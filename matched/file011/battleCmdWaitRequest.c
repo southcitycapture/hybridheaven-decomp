@@ -10,7 +10,7 @@ extern void gobjSetMidProc();
 void func_80020744(s32);
 extern s32 camera_create(u16);
 s32 battleCmdTryOpen(void);
-s32 func_80236C9C(void);
+s32 gameFlag1ASet(void);
 typedef struct battleCmdTopMenuInit_Struct {
     u8 pad[0xA2];
     s8 unkA2;
@@ -159,7 +159,7 @@ void battleCmdWaitRequest(battleCmdWaitRequest_Struct *arg0, s32 arg1) {
                 gobjSetMidProc(arg0, battleCmdCButtonInit);
                 return;
             }
-            if (func_80236C9C() != 0) {
+            if (gameFlag1ASet() != 0) {
                 gobjSetMidProc(arg0, battleCmdCButtonInit);
                 return;
             }

@@ -16,15 +16,15 @@ extern u8 D_801DE630[];
 extern u8 D_8038C974[];
 extern void demo01Cut0Task3Thread2Act11();
 extern void demo01Cut0Task4Thread2Act54Hold();
+extern void demoCamStubTrue();
 extern void demoGroundFree();
 extern void demoMeshFree();
+extern void demoTalkStubTrue();
 extern void demoTask1Cleanup();
 extern void demoTask4Cleanup();
 extern void demoTask5Cleanup();
 extern void func_801BF1A0();
 extern void func_801E4F60();
-extern void func_8038BD48();
-extern void func_8038CAEC();
 
 u32 gDemoTimelines[0x1D] = {
     0x801FAEF8, 0x00000000, 0x00000000, 0x00000000,
@@ -86,8 +86,8 @@ u32 gDemoTasks[0x9] = {
 };
 
 u32 gDemoTaskEndProcs[0xE] = {
-    (u32)func_8038BD48, (u32)demoTask1Cleanup, (u32)demoGroundFree, (u32)demoMeshFree,
-    (u32)demoTask4Cleanup, (u32)demoTask5Cleanup, (u32)D_8038C974, (u32)func_8038CAEC,
+    (u32)demoCamStubTrue, (u32)demoTask1Cleanup, (u32)demoGroundFree, (u32)demoMeshFree,
+    (u32)demoTask4Cleanup, (u32)demoTask5Cleanup, (u32)D_8038C974, (u32)demoTalkStubTrue,
     0x8038D284, 0x00006969, (u32)D_80000000, 0x00000000,
     (u32)func_801BF1A0, 0x00000000,
 };

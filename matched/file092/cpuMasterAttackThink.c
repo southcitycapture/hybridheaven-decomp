@@ -36,7 +36,7 @@ void cpuMasterAttackThink(struct cpuMasterAttackThink_Struct *arg0, s32 arg1) {
     var_a1 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8;
     var_a2 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C;
     if (arg0->unkA8 == 2) {
-        func_8038D630(arg0, var_a1, var_a2);
+        cpuMasterChooseAttack(arg0, var_a1, var_a2);
         arg0->unkA8 = 0;
         return;
     }
@@ -50,11 +50,11 @@ void cpuMasterAttackThink(struct cpuMasterAttackThink_Struct *arg0, s32 arg1) {
         return;
     }
     if ((var_a1->unk2 < (var_a1->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20) && ((((*(u32 *)&var_a1->unk30) << 0x1B) >> 0x1E) == 0)) {
-        func_8038D630(arg0, var_a1, var_a2);
+        cpuMasterChooseAttack(arg0, var_a1, var_a2);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
         arg0->unk91 = 0;
-        func_8038D630(arg0, var_a1, var_a2);
+        cpuMasterChooseAttack(arg0, var_a1, var_a2);
     }
 }

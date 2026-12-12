@@ -18,7 +18,7 @@ void obj077CamLine355(obj077CamLine355_A0 *arg0, obj077CamLine355_A1 *arg1) {
     f32 t;
     f32 s;
     n = arg0->unk3C++;
-    obj077Delay(arg0, arg1);
+    obj077PartsAnimate(arg0, arg1);
     if (n >= 0x14) {
         if (n == 0x14) {
             a = func_80151478(D_8025DE10);

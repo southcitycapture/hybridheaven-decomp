@@ -32,8 +32,8 @@ void gobjSetMidProc(void *, void (*)());
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8012A94C(void *, s32);
-extern s32 func_80242620();
-struct obj113Sound_Inner {
+extern s32 obj113HitPlayerNear();
+struct obj113CheckInterrupt_Inner {
     u8 pad0[0x78];
     s16 unk78;
 };
@@ -58,14 +58,14 @@ struct obj113Motion3_StructObj {
     u8 pad28[8];
     u32 unk30;
     u8 pad34[0x28];
-    struct obj113Sound_Inner *unk5C;
+    struct obj113CheckInterrupt_Inner *unk5C;
     u8 pad60[0x34];
     s16 unk94;
 };
 
 void obj113Motion3(struct obj113Motion3_StructObj *arg0, s32 arg1) {
     s32 angle;
-    struct obj113Sound_Inner *sp20;
+    struct obj113CheckInterrupt_Inner *sp20;
     struct obj113Motion3_StructSub *pos0;
     struct obj113Motion3_StructSub *pos1;
 
@@ -73,7 +73,7 @@ void obj113Motion3(struct obj113Motion3_StructObj *arg0, s32 arg1) {
     if (arg0->unk30 & 0x88) {
         arg0->unk94 = 0;
     }
-    if (func_80242620(arg0) == 0) {
+    if (obj113HitPlayerNear(arg0) == 0) {
         func_80010550(arg1, sp20);
         angle = arg0->unk94;
         if (angle != 0) {

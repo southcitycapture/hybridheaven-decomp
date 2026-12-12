@@ -1,6 +1,6 @@
 #include "context.h"
 extern f32 D_801CFDD0;
-void func_801C9C44(s32 arg0, s32 arg1);
+void creditsScroll(s32 arg0, s32 arg1);
 
 extern s32 gobjCollectDobjs();
 extern void gobjSetLastDobjColors(void *, s32, s32);
@@ -44,5 +44,5 @@ void obj172Main(void *arg0, struct obj172Main_Struct **arg1)
   }
 
   D_801CFDD0 = 0.0f;
-  gobjSetMidProc(arg0, func_801C9C44);
+  gobjSetMidProc(arg0, creditsScroll);
 }

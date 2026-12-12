@@ -89,7 +89,7 @@ extern void obj158Main();
 extern void obj158Fall();
 extern void obj158Idle();
 extern void obj157Main(u8 *arg0, void **arg1);
-extern void func_802426D8();
+extern void obj157ScaleByCButtons();
 extern void func_802428B8();
 extern void obj159FlashDown(void *arg0, void *arg1);
 
@@ -115,18 +115,18 @@ void func_80240904(void) {
 }
 
 
-typedef struct func_8024090C_Struct {
+typedef struct a10ScriptFadeInClear_Struct {
     u8 pad0[0x15D];
     u8 unk15D;
     u8 pad1[6];
     u8 unk164;
     u8 pad2[0x1104 - 0x165];
     s32 unk1104;
-} func_8024090C_Struct;
+} a10ScriptFadeInClear_Struct;
 
-extern func_8024090C_Struct D_801BBBF0;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 
-void func_8024090C(void) {
+void a10ScriptFadeInClear(void) {
     D_80089354 = 2;
     D_801BBBF0.unk164 = 0;
     D_801BBBF0.unk15D = 0;
@@ -185,22 +185,22 @@ extern obj130Main_Ent *func_8012C4D0(s32, obj130Main_Vals, s32);
 #define func_8012C4D0 func_8012C4D0__obj130Main
 #define func_8013B570 func_8013B570__obj130Main
 #define func_80203830 func_80203830__obj130Main
-#define func_8024090C_Struct func_8024090C_Struct__obj130Main
+#define a10ScriptFadeInClear_Struct a10ScriptFadeInClear_Struct__obj130Main
 #define obj130Main_Ent obj130Main_Ent__obj130Main
 #define obj130Main_Glob obj130Main_Glob__obj130Main
 #define obj130Main_Obj obj130Main_Obj__obj130Main
 #define obj130Main_Sub obj130Main_Sub__obj130Main
 #define obj130Main_Vals obj130Main_Vals__obj130Main
 #define G (*(obj130Main_Glob *)&D_801BBBF0)
-typedef struct func_8024090C_Struct {
+typedef struct a10ScriptFadeInClear_Struct {
     u8 pad0[0x15D];
     u8 unk15D;
     u8 pad1[6];
     u8 unk164;
     u8 pad2[0x1104 - 0x165];
     s32 unk1104;
-} func_8024090C_Struct;
-extern func_8024090C_Struct D_801BBBF0;
+} a10ScriptFadeInClear_Struct;
+extern a10ScriptFadeInClear_Struct D_801BBBF0;
 extern s32 func_80203830(void *, s32);
 
 
@@ -276,7 +276,7 @@ void obj130Main(obj130Main_Obj *arg0, s32 arg1) {
 #undef func_8012C4D0
 #undef func_8013B570
 #undef func_80203830
-#undef func_8024090C_Struct
+#undef a10ScriptFadeInClear_Struct
 #undef obj130Main_Ent
 #undef obj130Main_Glob
 #undef obj130Main_Obj
@@ -1486,7 +1486,7 @@ void obj132ChangeRoom(s32 arg0, s32 arg1) {
 
 
 
-void func_802419EC(void) {
+void obj150ScriptFadeIn(void) {
     func_8001E978(D_801BCC90, 0, 0, 0, 0xF, 0, 2, 0);
 }
 

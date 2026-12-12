@@ -17,29 +17,29 @@ extern void func_8012E6BC();
 extern void func_802408F0();
 extern void func_8024A3C0();
 extern void func_8024D230();
-extern void func_80251688();
-extern void func_80251978();
-extern void func_80251BEC();
-extern void obj049Actor30Load();
+extern void obj049Actor30Init();
 extern void obj049Init();
-extern void obj053Actor2DLoad();
-extern void obj053Actor30Load();
+extern void obj053Actor2DInit();
+extern void obj053Actor30Init();
 extern void obj053Init();
 extern void obj058Actor30Load();
 extern void obj058Actor57Load();
 extern void obj058Init();
 extern void obj059Init();
-extern void obj060Actor30Load();
+extern void obj060Actor30Init();
 extern void obj063Actor30Load();
 extern void obj063Actor57Load();
 extern void obj063Init();
 extern void obj063ScrollPartSetup();
-extern void obj064Actor30Load();
+extern void obj064Actor30Init();
+extern void obj064ChildAInit();
+extern void obj064ChildBInit();
 extern void obj064Init();
-extern void obj066ChildACreateModels();
+extern void obj066ChildAInit();
 extern void obj066Init();
-extern void obj067ChildACreateModels();
+extern void obj067ChildAInit();
 extern void obj100Init();
+extern void obj101ChildInit();
 extern void obj101Init();
 extern void obj171Main();
 extern u32 D_80257FA4[];
@@ -318,12 +318,12 @@ u32 D_80252844[0x38] = {
 };
 
 u32 D_80252924[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj053Actor30Load,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj053Actor30Init,
     (u32)func_8012E654,
 };
 
 u32 D_80252938[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj053Actor2DLoad,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj053Actor2DInit,
     (u32)func_8012E654,
 };
 
@@ -492,7 +492,7 @@ u32 D_80252DEC[0x96] = {
 };
 
 u32 D_80253044[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj049Actor30Load,
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj049Actor30Init,
     (u32)func_8012E6BC, 0x04100001, 0x00000100, 0x3F800000,
 };
 
@@ -604,7 +604,7 @@ u32 D_80253410[0x19] = {
 };
 
 u32 D_80253474[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj060Actor30Load,
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj060Actor30Init,
     (u32)func_8012E6BC,
 };
 
@@ -729,7 +729,7 @@ u32 D_802538B8[0x27] = {
 };
 
 u32 D_80253954[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj066ChildACreateModels,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj066ChildAInit,
     (u32)func_8012E654,
 };
 
@@ -932,7 +932,7 @@ u32 D_802541C4[0xC] = {
 };
 
 u32 D_802541F4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj067ChildACreateModels,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj067ChildAInit,
     (u32)func_8012E654,
 };
 
@@ -1135,19 +1135,19 @@ u32 D_802549F0[0x19] = {
 };
 
 u32 D_80254A54[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj064Actor30Load,
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj064Actor30Init,
     (u32)func_8012E6BC,
 };
 
 u32 D_80254A68[0xF] = {
     0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj101Init,
     (u32)func_8012E6BC, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80251688, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_80251978, (u32)func_8012E654,
+    (u32)obj064ChildAInit, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
+    (u32)func_8012E584, (u32)obj064ChildBInit, (u32)func_8012E654,
 };
 
 u32 D_80254AA4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80251BEC,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj101ChildInit,
     (u32)func_8012E654,
 };
 

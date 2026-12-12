@@ -34,7 +34,7 @@ const u8 D_801E2620[0xB8] =
 #define playerActDispatch playerActDispatch__playerScriptDispatch
 #define playerEventDispatch playerEventDispatch__playerScriptDispatch
 #define func_801E5010 func_801E5010__playerScriptDispatch
-#define func_802488E8 func_802488E8__playerScriptDispatch
+#define obj096PlayerScriptStart obj096PlayerScriptStart__playerScriptDispatch
 #define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
 extern u8 D_801BBBF0[];
 typedef struct playerRequest1Run_StructDC {
@@ -82,7 +82,7 @@ struct playerRequest1Stand_Obj {
 };
 void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1);
 extern void func_801E5010();
-extern void func_802488E8();
+extern void obj096PlayerScriptStart();
 extern void playerActDispatch();
 extern void playerEventDispatch();
 
@@ -93,7 +93,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
         switch (G->unk190) {
         case 0:
         case 5:
-            gobjSetMidProc(arg0, func_802488E8);
+            gobjSetMidProc(arg0, obj096PlayerScriptStart);
             break;
         case 1:
         case 4:
@@ -124,7 +124,7 @@ void playerScriptDispatch(void *arg0, s32 arg1)
 #undef playerActDispatch
 #undef playerEventDispatch
 #undef func_801E5010
-#undef func_802488E8
+#undef obj096PlayerScriptStart
 
 #define D_801BBBF0 D_801BBBF0__playerRequestDispatch
 #define gobjSetMidProc gobjSetMidProc__playerRequestDispatch

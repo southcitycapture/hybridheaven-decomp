@@ -29,5 +29,5 @@ void obj082CamLine2D4(struct obj082CamLine2D4_StructD *arg0, struct obj082CamLin
     } else {
         func_801C419C(arg0, 0, 0, 0xB, 55.0f);
     }
-    func_80243CC0(arg0, (s32)arg1);
+    obj082PartsUpdate(arg0, (s32)arg1);
 }

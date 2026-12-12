@@ -75,9 +75,9 @@ void obj172Init(s32 arg0, s32 arg1) {
 }
 #undef obj172Main
 
-#define func_801C9C44 func_801C9C44__obj172Main
+#define creditsScroll creditsScroll__obj172Main
 extern f32 D_801CFDD0;
-void func_801C9C44(s32 arg0, s32 arg1);
+void creditsScroll(s32 arg0, s32 arg1);
 
 extern s32 gobjCollectDobjs();
 extern void gobjSetLastDobjColors(void *, s32, s32);
@@ -121,40 +121,40 @@ void obj172Main(void *arg0, struct obj172Main_Struct **arg1)
   }
 
   D_801CFDD0 = 0.0f;
-  gobjSetMidProc(arg0, func_801C9C44);
+  gobjSetMidProc(arg0, creditsScroll);
 }
-#undef func_801C9C44
+#undef creditsScroll
 
-#define gobjSetMidProc gobjSetMidProc__func_801C9C44
+#define gobjSetMidProc gobjSetMidProc__creditsScroll
 
-typedef struct func_801C9C44_Struct {
-    void (*fn)(struct func_801C9C44_Struct *, s32);
+typedef struct creditsScroll_Struct {
+    void (*fn)(struct creditsScroll_Struct *, s32);
     u8 pad[0x28];
-} func_801C9C44_Struct;
+} creditsScroll_Struct;
 
 extern void gobjSetMidProc(s32, void (*)(void));
 extern void obj172FadeInSprites();
-extern func_801C9C44_Struct D_801CD238;
-extern func_801C9C44_Struct *D_801CFDD4;
+extern creditsScroll_Struct D_801CD238;
+extern creditsScroll_Struct *D_801CFDD4;
 extern f32 D_801CF614;
 
 #undef gobjSetMidProc
-#define D_801CD238 D_801CD238__func_801C9C44_ca48c59f
-#define D_801CFDD4 D_801CFDD4__func_801C9C44_ca48c59f
-#define gobjSetMidProc gobjSetMidProc__func_801C9C44_ca48c59f
-#define func_801C9C44_Struct func_801C9C44_Struct__func_801C9C44_ca48c59f
-#define obj172FadeInSprites obj172FadeInSprites__func_801C9C44_ca48c59f
+#define D_801CD238 D_801CD238__creditsScroll_ca48c59f
+#define D_801CFDD4 D_801CFDD4__creditsScroll_ca48c59f
+#define gobjSetMidProc gobjSetMidProc__creditsScroll_ca48c59f
+#define creditsScroll_Struct creditsScroll_Struct__creditsScroll_ca48c59f
+#define obj172FadeInSprites obj172FadeInSprites__creditsScroll_ca48c59f
 
-typedef struct func_801C9C44_Struct {
-    void (*fn)(struct func_801C9C44_Struct *, s32);
+typedef struct creditsScroll_Struct {
+    void (*fn)(struct creditsScroll_Struct *, s32);
     u8 pad[0x28];
-} func_801C9C44_Struct;
+} creditsScroll_Struct;
 extern void gobjSetMidProc(s32, void (*)(void));
 extern void obj172FadeInSprites();
-extern func_801C9C44_Struct D_801CD238;
-extern func_801C9C44_Struct *D_801CFDD4;
+extern creditsScroll_Struct D_801CD238;
+extern creditsScroll_Struct *D_801CFDD4;
 
-void func_801C9C44(s32 arg0, s32 arg1)
+void creditsScroll(s32 arg0, s32 arg1)
 {
   s32 var_s0;
   s32 *var_s2;
@@ -173,9 +173,9 @@ void func_801C9C44(s32 arg0, s32 arg1)
 #undef D_801CD238
 #undef D_801CFDD4
 #undef gobjSetMidProc
-#undef func_801C9C44_Struct
+#undef creditsScroll_Struct
 #undef obj172FadeInSprites
-#define gobjSetMidProc gobjSetMidProc__func_801C9C44
+#define gobjSetMidProc gobjSetMidProc__creditsScroll
 #undef gobjSetMidProc
 
 #define D_801BBF0A D_801BBF0A__obj172FadeInSprites
@@ -599,7 +599,7 @@ void obj172SaveIdle(s32 arg0, s32 arg1) {
 
 
 
-/* hh-owned-pool func_801C9C44 801CF614 801CF618 */
+/* hh-owned-pool creditsScroll 801CF614 801CF618 */
 
 
 

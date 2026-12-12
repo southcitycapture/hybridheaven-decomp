@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct func_802488E8_StructBBBF0 D_801BBBF0;
+extern struct obj096PlayerScriptStart_StructBBBF0 D_801BBBF0;
 extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj094Init_Obj {

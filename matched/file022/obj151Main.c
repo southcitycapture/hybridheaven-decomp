@@ -25,16 +25,16 @@ extern f32 D_802528B0[];
 extern u8 D_802528C0;
 extern u8 D_802528C1;
 extern u8 D_802528C2;
-void func_802432FC(s32 arg0, u16 arg1);
+void obj151SpawnGlows(s32 arg0, u16 arg1);
 typedef struct {
     u8 pad[0x30];
     f32 *unk30;
 } obj151Main_Inner;
 
-f32 func_80242A20(f32 arg0);
-f32 func_80242A68(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
-s32 func_80242AB8(u16 arg0);
-s32 func_80242B3C(u16 arg0);
+f32 a10FallSpeedStep(f32 arg0);
+f32 a10SinOffset(f32 arg0, u16 arg1, f32 arg2, u16 arg3);
+s32 a10FlashPattern(u16 arg0);
+s32 a10RumblePattern(u16 arg0);
 
 extern s16 D_801BCAE0;
 extern void sndPlay();
@@ -80,12 +80,12 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
             }
             for (i = 0; i < 4; i++) {
                 if (D_802528A0[i] >= 0xA1) {
-                    D_802528B0[i] = func_80242A20(D_802528B0[i]);
+                    D_802528B0[i] = a10FallSpeedStep(D_802528B0[i]);
                     arg1[i]->unk30[2] += D_802528B0[i];
                     D_802528A0[i]++;
                 } else if (D_802528A0[i] >= 0x15) {
                     v = D_802528A0[i] - 0x14;
-                    arg1[i]->unk30[2] = func_80242A68(arg1[i]->unk30[2], v, 1.0f, 0x800);
+                    arg1[i]->unk30[2] = a10SinOffset(arg1[i]->unk30[2], v, 1.0f, 0x800);
                     D_802528A0[i]++;
                 } else {
                     if (D_802528A0[i] <= 0) {
@@ -95,7 +95,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 }
             }
             if ((D_802528A0[4] >= 0x96 && D_802528A0[4] < 0x12C) || D_802528A0[4] >= 0x12C) {
-                if (func_80242AB8(D_802528A0[4]) != 0) {
+                if (a10FlashPattern(D_802528A0[4]) != 0) {
                     D_801BBBF0.unkF20 += (0xFF - D_801BBBF0.unkF20) * 0.25;
                     D_801BBBF0.unkF21 += (0x64 - D_801BBBF0.unkF21) * 0.25;
                     D_801BBBF0.unkF22 += (0x64 - D_801BBBF0.unkF22) * 0.25;
@@ -106,7 +106,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 }
             }
             D_80242C38(D_802528A0[4]);
-            func_802432FC(arg0, D_802528A0[4]);
+            obj151SpawnGlows(arg0, D_802528A0[4]);
             if (D_802528A0[4] == 0x5A) {
                 func_801518D4(0, 0, 0x3C);
             }
@@ -117,7 +117,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 func_801518D4(0, 1, 0x3C);
             }
             if (D_802528A0[4] >= 0x12C) {
-                if (func_80242B3C(D_802528A0[4]) != 0) {
+                if (a10RumblePattern(D_802528A0[4]) != 0) {
                     func_801518D4(0, 7, 0xA);
                 } else {
                     func_801518D4(0, 0, 0xA);
@@ -133,14 +133,14 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
                 speed = 0x800;
             }
             if (D_802528A0[4] >= 0x12D) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 3.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 3.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 3.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 3.0f, speed);
             } else if (D_802528A0[4] >= 0x97) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 2.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 2.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 2.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 2.0f, speed);
             } else if (D_802528A0[4] >= 0x5B) {
-                sp70 = func_80242A68(-652.0f, D_802528A0[4], 1.0f, speed);
-                fv1 = func_80242A68((-739.0f), D_802528A0[4], 1.0f, speed);
+                sp70 = a10SinOffset(-652.0f, D_802528A0[4], 1.0f, speed);
+                fv1 = a10SinOffset((-739.0f), D_802528A0[4], 1.0f, speed);
             } else {
                 sp70 = -652.0f;
                 fv1 = (-739.0f);

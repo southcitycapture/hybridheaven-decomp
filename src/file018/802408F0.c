@@ -11,20 +11,20 @@ void func_802408F0(void) {
     ((func_802408F0_Struct *)D_801BCCF0)->unk92 = 1;
 }
 
-typedef struct func_80240918_Struct {
+typedef struct obj071ScriptCbClearD4Flag_Struct {
     u8 pad[0x92];
     u16 unk92;
-} func_80240918_Struct;
-extern func_80240918_Struct *D_801BCCF4;
+} obj071ScriptCbClearD4Flag_Struct;
+extern obj071ScriptCbClearD4Flag_Struct *D_801BCCF4;
 
-void func_80240904(void) {
+void obj071ScriptCbSetD4Flag(void) {
     D_801BCCF4->unk92 = 1;
 }
 
 
 
 
-void func_80240918(void) {
+void obj071ScriptCbClearD4Flag(void) {
     D_801BCCF4->unk92 = 0;
 }
 
@@ -32,7 +32,7 @@ void func_80240918(void) {
 extern void *func_801505AC(s32);
 extern void func_801C3B7C(void *);
 
-void func_80240928(void) {
+void obj071ScriptCbDoors6And7(void) {
     u8 *temp_v0;
 
     temp_v0 = func_801505AC(6);
@@ -1237,7 +1237,7 @@ void func_80241D7C(void) {
 }
 
 
-void func_80241D84(void) {
+void obj070ScriptCbA(void) {
     *(s16 *)((u8 *)*(s32 *)((u8 *)&D_801BBBF0 + 0x1100) + 0x90) = 1;
     *(s32 *)((u8 *)*(s32 *)((u8 *)&D_801BBBF0 + 0x10A0) + 0x54) = 0;
 }
@@ -1245,12 +1245,12 @@ void func_80241D84(void) {
 
 extern u8 *D_801BCC90;
 
-void func_80241DA4(void) {
+void obj070ScriptCbB(void) {
     *(s32 *)(D_801BCC90 + 0x54) = 1;
 }
 
 
-void func_80241DB8(void) {
+void obj070ScriptCbDoor10(void) {
     func_801C3B7C(func_801505AC(0xA));
 }
 
@@ -1327,29 +1327,29 @@ void obj070Idle(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define func_80242048 func_80242048__func_80241F48
+#define obj070ChildDWait obj070ChildDWait__obj070ChildDInit
 
-typedef struct func_80241F48_Struct2 {
+typedef struct obj070ChildDInit_Struct2 {
     s32 unk0;
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_80241F48_Struct2;
+} obj070ChildDInit_Struct2;
 
-typedef struct func_80241F48_Struct1 {
+typedef struct obj070ChildDInit_Struct1 {
     u8 pad0[0x30];
-    func_80241F48_Struct2 *unk30;
-} func_80241F48_Struct1;
+    obj070ChildDInit_Struct2 *unk30;
+} obj070ChildDInit_Struct1;
 
-typedef struct func_80241F48_Struct0 {
-    func_80241F48_Struct1 *unk0;
-    func_80241F48_Struct1 *unk4;
-} func_80241F48_Struct0;
+typedef struct obj070ChildDInit_Struct0 {
+    obj070ChildDInit_Struct1 *unk0;
+    obj070ChildDInit_Struct1 *unk4;
+} obj070ChildDInit_Struct0;
 
 
-extern void func_80242048();
+extern void obj070ChildDWait();
 
-void func_80241F48(s32 arg0, func_80241F48_Struct0 *arg1) {
+void obj070ChildDInit(s32 arg0, obj070ChildDInit_Struct0 *arg1) {
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
     gobjCollectDobjs(arg0);
@@ -1361,20 +1361,20 @@ void func_80241F48(s32 arg0, func_80241F48_Struct0 *arg1) {
     arg1->unk4->unk30->unk4 = 50.0f;
     arg1->unk4->unk30->unk8 = 397.0f;
     arg1->unk4->unk30->unkC = 20.0f;
-    gobjSetMidProc(arg0, func_80242048);
+    gobjSetMidProc(arg0, obj070ChildDWait);
 }
-#undef func_80242048
+#undef obj070ChildDWait
 
-#define obj070ChildDChangeRoom obj070ChildDChangeRoom__func_80242048
+#define obj070ChildDChangeRoom obj070ChildDChangeRoom__obj070ChildDWait
 extern void obj070ChildDChangeRoom();
 
-typedef struct func_80242048_Struct {
+typedef struct obj070ChildDWait_Struct {
     u8 pad[0x90];
     u16 unk90;
     u16 unk92;
-} func_80242048_Struct;
+} obj070ChildDWait_Struct;
 
-void func_80242048(func_80242048_Struct *arg0, s32 arg1) {
+void obj070ChildDWait(obj070ChildDWait_Struct *arg0, s32 arg1) {
     if (arg0->unk90 != 0) {
         arg0->unk92 = 8;
         gobjSetMidProc((s32)arg0, (void *)obj070ChildDChangeRoom);

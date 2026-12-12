@@ -4,7 +4,7 @@ extern f32 D_8025C6B8;
 extern f32 D_8025DDA0;
 extern f32 D_8025DDA4;
 extern f32 D_8025DDA8;
-extern void func_80241BC4();
+extern void obj082Init2();
 extern void obj082CamLine214();
 
 extern s32 func_80133A24(s32);
@@ -24,7 +24,7 @@ void obj082Init(void *arg0, s32 arg1) {
     obj082CreateChild(195.0f, 95.0f, -40.0f);
     obj082CreateChild(234.0f, 95.0f, 0.0f);
     if (func_80133A24(0x13D) == 0) {
-        gobjSetMidProc(arg0, func_80241BC4);
+        gobjSetMidProc(arg0, obj082Init2);
         return;
     }
     gobjSetMidProc(arg0, obj082CamLine214);

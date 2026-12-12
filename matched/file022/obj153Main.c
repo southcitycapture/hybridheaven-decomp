@@ -38,10 +38,10 @@ extern s32 func_801518D4(u8, u8, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801FBB30();
-extern f32 func_80242A20(f32);
-extern f32 func_80242A68(f32, u16, f32, u16);
-extern s32 func_80242AB8(u16);
-extern s32 func_80242B3C(u16);
+extern f32 a10FallSpeedStep(f32);
+extern f32 a10SinOffset(f32, u16, f32, u16);
+extern s32 a10FlashPattern(u16);
+extern s32 a10RumblePattern(u16);
 
 void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
     s32 v;
@@ -122,7 +122,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                         D_801BCB12 = D_80252916;
                     }
                 } else if (D_802528E6 > 0x1F4) {
-                    if (func_80242AB8(D_802528E6) != 0) {
+                    if (a10FlashPattern(D_802528E6) != 0) {
                         D_801BBBF0.color0 = (u32)D_801BBBF0.color0 + (0xFF - D_801BBBF0.color0) * 0.25;
                         D_801BBBF0.color1 = (u32)D_801BBBF0.color1 + (0x64 - D_801BBBF0.color1) * 0.25;
                         D_801BBBF0.color2 = (u32)D_801BBBF0.color2 + (0x64 - D_801BBBF0.color2) * 0.25;
@@ -135,18 +135,18 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 i = 0;
                 do {
                     if ((v = ((u16 *)D_802528D0)[i]) >= 0x51) {
-                        D_802528E8[i] = func_80242A20(D_802528E8[i]);
+                        D_802528E8[i] = a10FallSpeedStep(D_802528E8[i]);
                         arg1[i]->object->y += D_802528E8[i];
                         ((u16 *)D_802528D0)[i] += 1;
                     } else if (v >= 0x15) {
-                        arg1[i]->object->y = func_80242A68(arg1[i]->object->y, v - 0x14, 1.0f, 0x800);
+                        arg1[i]->object->y = a10SinOffset(arg1[i]->object->y, v - 0x14, 1.0f, 0x800);
                         ((u16 *)D_802528D0)[i] += 1;
                     } else if (v > 0) {
                         ((u16 *)D_802528D0)[i] = ((u16 *)D_802528D0)[i] + 1;
                     }
                     i++;
                 } while (i < 11);
-                func_802444B0(D_802528E6);
+                obj153SpawnParticles(D_802528E6);
                 if (D_802528E6 == 0x5A) {
                     func_801518D4(0, 0, 0x3C);
                 }
@@ -163,7 +163,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     func_801518D4(0, 1, 0x1E);
                 }
                 if (D_802528E6 >= 0x212 && D_802528E6 < 0x33E) {
-                    if (func_80242B3C(D_802528E6) != 0) {
+                    if (a10RumblePattern(D_802528E6) != 0) {
                         func_801518D4(0, 7, 0xA);
                     } else {
                         func_801518D4(0, 0, 0xA);
@@ -179,7 +179,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     func_801518D4(0, 2, 0x3C);
                 }
                 if (D_802528E6 >= 0x3C0) {
-                    if (func_80242B3C(D_802528E6) != 0) {
+                    if (a10RumblePattern(D_802528E6) != 0) {
                         func_801518D4(0, 7, 0xA);
                     } else {
                         func_801518D4(0, 0, 0xA);
@@ -195,15 +195,15 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     sp6A = 0x800;
                 }
                 if (D_802528E6 >= 0x33F) {
-                    sp7C = func_80242A68((-534.0f), D_802528E6, 3.0f, sp6A);
-                    fv1 = func_80242A68((-6.3e+02f), D_802528E6, 3.0f, sp6A);
+                    sp7C = a10SinOffset((-534.0f), D_802528E6, 3.0f, sp6A);
+                    fv1 = a10SinOffset((-6.3e+02f), D_802528E6, 3.0f, sp6A);
                     sp80 = -78.0f;
                     sp78 = (267.0f);
                     sp74 = -24.0f;
                     sp6C = 262.0f;
                 } else if (D_802528E6 >= 0x1F5) {
-                    sp7C = func_80242A68((-686.0f), D_802528E6, 3.0f, sp6A);
-                    fv1 = func_80242A68((-766.0f), D_802528E6, 3.0f, sp6A);
+                    sp7C = a10SinOffset((-686.0f), D_802528E6, 3.0f, sp6A);
+                    fv1 = a10SinOffset((-766.0f), D_802528E6, 3.0f, sp6A);
                     sp80 = (-437.0f);
                     sp78 = 320.0f;
                     sp74 = -160.0f;
@@ -214,14 +214,14 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     sp74 = -141.0f;
                     sp6C = -196.0f;
                     if (D_802528E6 >= 0x12D) {
-                        sp7C = func_80242A68(-736.0f, D_802528E6, 3.0f, sp6A);
-                        fv1 = func_80242A68((-758.0f), D_802528E6, 3.0f, sp6A);
+                        sp7C = a10SinOffset(-736.0f, D_802528E6, 3.0f, sp6A);
+                        fv1 = a10SinOffset((-758.0f), D_802528E6, 3.0f, sp6A);
                     } else if (D_802528E6 >= 0x97) {
-                        sp7C = func_80242A68(-736.0f, D_802528E6, 2.0f, sp6A);
-                        fv1 = func_80242A68((-758.0f), D_802528E6, 2.0f, sp6A);
+                        sp7C = a10SinOffset(-736.0f, D_802528E6, 2.0f, sp6A);
+                        fv1 = a10SinOffset((-758.0f), D_802528E6, 2.0f, sp6A);
                     } else if (D_802528E6 >= 0x5B) {
-                        sp7C = func_80242A68(-736.0f, D_802528E6, (D_802528E6 - 0x5A) / 60.0, sp6A);
-                        fv1 = func_80242A68((-758.0f), D_802528E6, (D_802528E6 - 0x5A) / 60.0, sp6A);
+                        sp7C = a10SinOffset(-736.0f, D_802528E6, (D_802528E6 - 0x5A) / 60.0, sp6A);
+                        fv1 = a10SinOffset((-758.0f), D_802528E6, (D_802528E6 - 0x5A) / 60.0, sp6A);
                     } else {
                         sp7C = -736.0f;
                         fv1 = (-758.0f);

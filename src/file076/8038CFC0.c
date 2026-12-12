@@ -645,7 +645,7 @@ void cpuFatManAttackThink(cpuFatManAttackThink_StructA *arg0, s32 arg1) {
 
 extern void func_8022A834(void *, void *);
 
-void func_8038D9FC(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuFatManChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

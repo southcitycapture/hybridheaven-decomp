@@ -12,8 +12,8 @@ s32 demo26Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     if (p->unkC < 2) {
         return 1;
     }
-    func_801E338C();
-    func_801E3570();
-    func_801E3754();
+    demo26Dobj6AlphaPulseReset();
+    demo26Dobj7AlphaPulseReset();
+    demo26AmbientRedPulseReset();
     return 2;
 }

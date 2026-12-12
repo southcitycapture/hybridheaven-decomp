@@ -23,7 +23,7 @@ s32 resultTotalBattles(void) {
 extern u16 D_8017DCDC;
 extern u16 D_8017DDA4;
 
-s32 func_801CA574(void) {
+s32 resultSumDCDCAndDDA4(void) {
     return (D_8017DCDC + D_8017DDA4) & 0xFFFF;
 }
 
@@ -66,14 +66,14 @@ s32 resultFavoriteFinisher(void) {
 
 extern u16 D_8017DCA6;
 
-u16 func_801CA618(void) {
+u16 resultGetDCA6(void) {
     return D_8017DCA6;
 }
 
 
 extern u16 D_8017DCC2;
 
-u16 func_801CA624(void) {
+u16 resultGetDCC2(void) {
     return D_8017DCC2;
 }
 

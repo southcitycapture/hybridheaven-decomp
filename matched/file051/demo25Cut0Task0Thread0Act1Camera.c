@@ -1,17 +1,17 @@
 #include "common.h"
-typedef struct func_801E1BE0_StructB {
+typedef struct demo25CamEyeYSwayStart_StructB {
     u8 pad0[0x34];
     f32 unk34;
-} func_801E1BE0_StructB;
-typedef struct func_801E1BE0_StructA {
+} demo25CamEyeYSwayStart_StructB;
+typedef struct demo25CamEyeYSwayStart_StructA {
     u8 pad0[0x2C];
-    func_801E1BE0_StructB *unk2C;
-} func_801E1BE0_StructA;
-extern func_801E1BE0_StructA *D_801BBCD8;
+    demo25CamEyeYSwayStart_StructB *unk2C;
+} demo25CamEyeYSwayStart_StructA;
+extern demo25CamEyeYSwayStart_StructA *D_801BBCD8;
 extern f32 D_801E7950[];
 extern f32 D_801E7960[];
 extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_801E1C28(void);
+void demo25CamEyeYSway(void);
 
 
 typedef struct demo25Cut0Task0Thread0Act1Camera_StructB { u8 pad[0x30]; f32 f[6]; } demo25Cut0Task0Thread0Act1Camera_StructB;
@@ -27,6 +27,6 @@ s32 demo25Cut0Task0Thread0Act1Camera(s32 arg0, s32 arg1) {
         D_801E7960[2] = ((demo25Cut0Task0Thread0Act1Camera_StructA *)D_801BBCD8)->p->f[5];
         return 2;
     }
-    func_801E1C28();
+    demo25CamEyeYSway();
     return 1;
 }

@@ -1,14 +1,14 @@
 #include "common.h"
 #define ZQ(a, l) a##_##l
 #define ZP(a, l) ZQ(a, l)
-#define zA_325 func_801C9328_ctx325
-typedef struct func_801C5F04_StructNode {
+#define zA_325 vsLightMove_ctx325
+typedef struct vsPanelColorEntries_StructNode {
     u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
+    struct vsPanelColorEntries_StructNode *next;
     u8 pad14[0xE];
     u8 active;
-} func_801C5F04_StructNode;
-extern func_801C5F04_StructNode *D_801CFD88[];
+} vsPanelColorEntries_StructNode;
+extern vsPanelColorEntries_StructNode *D_801CFD88[];
 extern u8 *D_801CFD90[];
 typedef struct func_801C659C_Obj30 {
     u8 pad0[4];

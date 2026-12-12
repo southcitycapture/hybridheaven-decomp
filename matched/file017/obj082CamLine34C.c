@@ -1,6 +1,6 @@
 #include "context.h"
 struct obj082Sound_Struct;
-extern void func_80243CC0(void *, s32);
+extern void obj082PartsUpdate(void *, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void obj082Sound(struct obj082Sound_Struct *, s32);
 struct obj082CamLine34C_SA { u8 pad[0x30]; struct obj082CamLine34C_SB *p30; };
@@ -26,5 +26,5 @@ void obj082CamLine34C(struct obj082CamLine34C_SC *arg0, struct obj082CamLine34C_
         v = arg1[0]->p30->f8;
     }
     ((struct obj082CamLine34C_SD *)D_801BBCD0)->p2C->f8 = v;
-    func_80243CC0(arg0, (s32)arg1);
+    obj082PartsUpdate(arg0, (s32)arg1);
 }

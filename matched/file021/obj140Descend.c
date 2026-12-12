@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void gobjSetMidProc(s32, void *);
-extern void func_80242810(void *arg0);
+extern void a09DobjSegByFlag1A1(void *arg0);
 struct obj140Descend_Inner {
     u8 pad0[0x8];
     f32 unk8;
@@ -21,7 +21,7 @@ void obj140Descend(struct obj140Descend_Arg0 *arg0, s32 arg1) {
     struct obj140Descend_Inner *temp_v0;
     f32 k;
 
-    func_80242810(arg0);
+    a09DobjSegByFlag1A1(arg0);
     k = (-509.0f);
     temp_v0 = arg0->unk24->unk30;
     temp_v0->unk8 = temp_v0->unk8 - 1.0f;

@@ -499,7 +499,7 @@ void cpuBeastInvisibleAttackThink(cpuBeastInvisibleAttackThink_StructA *arg0, s3
 
 extern void func_8022A834(void *, void *);
 
-void func_8038D8BC(s32 arg0, struct func_8022A834_Struct *arg1) {
+void cpuBeastInvisibleChooseDefense(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 

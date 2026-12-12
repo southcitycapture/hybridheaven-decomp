@@ -36,7 +36,7 @@ extern const u8 D_8025BECC[];
 extern struct obj113WaitFlag140_Cfg D_80258DE0;
 extern struct obj113WaitFlag140_Cfg D_80258DEC;
 extern void obj113BlendMotion14();
-extern void func_80244418();
+extern void obj113Dissolve();
 
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8012CE9C();
@@ -82,7 +82,7 @@ void obj113CamLine35D(struct obj113CamLine35D_Obj *arg0, s32 arg1)
             ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
             ((struct obj113CamLine35D_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
         }
-        gobjSetMidProc(arg0, func_80244418);
+        gobjSetMidProc(arg0, obj113Dissolve);
         goto end;
     }
     if (func_8012CE9C(arg1, s0, D_80258DE0, 10) != 0) goto end;

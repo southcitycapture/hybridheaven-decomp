@@ -2,7 +2,7 @@
 extern s32 D_80006214(void *);
 extern u8 D_80164F40[];
 extern u8 D_8017AF90[];
-struct func_802441AC_Struct {
+struct obj082LightsReset_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -28,7 +28,7 @@ struct func_802441AC_Struct {
     u8 unkF34;
     u8 unkF35;
 };
-extern struct func_802441AC_Struct D_801BBBF0;
+extern struct obj082LightsReset_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);

@@ -5024,24 +5024,24 @@ lelse:
 #define playerMoveJog_Inner playerMoveJog_Inner__playerMoveTurnAround
 #define playerMoveJog_Outer playerMoveJog_Outer__playerMoveTurnAround
 #define playerMoveJog_Sub playerMoveJog_Sub__playerMoveTurnAround
-#define func_801F10C8_Struct func_801F10C8_Struct__playerMoveTurnAround
-#define func_801F10C8_Struct_Inner func_801F10C8_Struct_Inner__playerMoveTurnAround
-#define func_801F10C8_Struct_Inner2 func_801F10C8_Struct_Inner2__playerMoveTurnAround
-typedef struct func_801F10C8_Struct_Inner2 {
+#define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerMoveTurnAround
+#define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerMoveTurnAround
+#define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerMoveTurnAround
+typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
-} func_801F10C8_Struct_Inner2;
-typedef struct func_801F10C8_Struct_Inner {
+} playerTestFlag20Or880_Struct_Inner2;
+typedef struct playerTestFlag20Or880_Struct_Inner {
     u8 pad0[0x68];
-    func_801F10C8_Struct_Inner2 *unk68;
-} func_801F10C8_Struct_Inner;
-typedef struct func_801F10C8_Struct {
+    playerTestFlag20Or880_Struct_Inner2 *unk68;
+} playerTestFlag20Or880_Struct_Inner;
+typedef struct playerTestFlag20Or880_Struct {
     u8 pad0[0xDC];
-    func_801F10C8_Struct_Inner *unkDC;
+    playerTestFlag20Or880_Struct_Inner *unkDC;
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
-} func_801F10C8_Struct;
-extern func_801F10C8_Struct D_801BBBF0;
+} playerTestFlag20Or880_Struct;
+extern playerTestFlag20Or880_Struct D_801BBBF0;
 extern s32 func_80010550(s32, void *);
 typedef struct playerMoveJog_Arg0 {
     u8 pad0[0x2C];
@@ -5122,9 +5122,9 @@ void playerMoveTurnAround(playerMoveJog_Arg0 *arg0, s32 arg1, playerMoveTurnArou
 #undef playerMoveJog_Inner
 #undef playerMoveJog_Outer
 #undef playerMoveJog_Sub
-#undef func_801F10C8_Struct
-#undef func_801F10C8_Struct_Inner
-#undef func_801F10C8_Struct_Inner2
+#undef playerTestFlag20Or880_Struct
+#undef playerTestFlag20Or880_Struct_Inner
+#undef playerTestFlag20Or880_Struct_Inner2
 
 
 typedef struct playerMoveIdleKeepPos_StructPos {
@@ -8202,28 +8202,28 @@ void playerMoveAim(playerMoveAim_StructObj *arg0, s32 arg1) {
 #undef playerDamageStart
 
 
-typedef struct func_801F10C8_Struct_Inner2 {
+typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
-} func_801F10C8_Struct_Inner2;
+} playerTestFlag20Or880_Struct_Inner2;
 
-typedef struct func_801F10C8_Struct_Inner {
+typedef struct playerTestFlag20Or880_Struct_Inner {
     u8 pad0[0x68];
-    func_801F10C8_Struct_Inner2 *unk68;
-} func_801F10C8_Struct_Inner;
+    playerTestFlag20Or880_Struct_Inner2 *unk68;
+} playerTestFlag20Or880_Struct_Inner;
 
-typedef struct func_801F10C8_Struct {
+typedef struct playerTestFlag20Or880_Struct {
     u8 pad0[0xDC];
-    func_801F10C8_Struct_Inner *unkDC;
+    playerTestFlag20Or880_Struct_Inner *unkDC;
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
-} func_801F10C8_Struct;
+} playerTestFlag20Or880_Struct;
 
-extern func_801F10C8_Struct D_801BBBF0;
+extern playerTestFlag20Or880_Struct D_801BBBF0;
 
-s32 func_801F10C8(void) {
+s32 playerTestFlag20Or880(void) {
     s32 var_a0;
-    func_801F10C8_Struct_Inner2 *p;
+    playerTestFlag20Or880_Struct_Inner2 *p;
     s32 flags;
 
     p = D_801BBBF0.unkDC->unk68;
@@ -8244,7 +8244,7 @@ u8 playerGetFloorType(void) {
 }
 
 
-u8 func_801F1120(void) {
+u8 playerGetGwEF7(void) {
     return ((u8 *)&D_801BCAE0)[7];
 }
 
@@ -8439,26 +8439,26 @@ void playerEaseToPointStep(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4) {
 #define D_80216C50 D_80216C50__playerFireShot
 #define D_80216C80 D_80216C80__playerFireShot
 #define func_801518D4 func_801518D4__playerFireShot
-#define func_801F10C8_Struct func_801F10C8_Struct__playerFireShot
-#define func_801F10C8_Struct_Inner func_801F10C8_Struct_Inner__playerFireShot
-#define func_801F10C8_Struct_Inner2 func_801F10C8_Struct_Inner2__playerFireShot
+#define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot
+#define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot
+#define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot
 #define playerShotSpawn playerShotSpawn__playerFireShot
 #define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
-typedef struct func_801F10C8_Struct_Inner2 {
+typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
-} func_801F10C8_Struct_Inner2;
-typedef struct func_801F10C8_Struct_Inner {
+} playerTestFlag20Or880_Struct_Inner2;
+typedef struct playerTestFlag20Or880_Struct_Inner {
     u8 pad0[0x68];
-    func_801F10C8_Struct_Inner2 *unk68;
-} func_801F10C8_Struct_Inner;
-typedef struct func_801F10C8_Struct {
+    playerTestFlag20Or880_Struct_Inner2 *unk68;
+} playerTestFlag20Or880_Struct_Inner;
+typedef struct playerTestFlag20Or880_Struct {
     u8 pad0[0xDC];
-    func_801F10C8_Struct_Inner *unkDC;
+    playerTestFlag20Or880_Struct_Inner *unkDC;
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
-} func_801F10C8_Struct;
-extern func_801F10C8_Struct D_801BBBF0;
+} playerTestFlag20Or880_Struct;
+extern playerTestFlag20Or880_Struct D_801BBBF0;
 
 
 typedef struct playerFireShot_Tab { f32 f[4][3]; } playerFireShot_Tab;
@@ -8478,38 +8478,38 @@ void playerFireShot(s32);
 #undef D_80216C80
 #undef G
 #undef func_801518D4
-#undef func_801F10C8_Struct
-#undef func_801F10C8_Struct_Inner
-#undef func_801F10C8_Struct_Inner2
+#undef playerTestFlag20Or880_Struct
+#undef playerTestFlag20Or880_Struct_Inner
+#undef playerTestFlag20Or880_Struct_Inner2
 #undef playerShotSpawn
 #define D_801BBBF0 D_801BBBF0__playerFireShot_956cc63a
 #define D_80216C50 D_80216C50__playerFireShot_956cc63a
 #define D_80216C80 D_80216C80__playerFireShot_956cc63a
 #define func_801518D4 func_801518D4__playerFireShot_956cc63a
-#define func_801F10C8_Struct func_801F10C8_Struct__playerFireShot_956cc63a
-#define func_801F10C8_Struct_Inner func_801F10C8_Struct_Inner__playerFireShot_956cc63a
-#define func_801F10C8_Struct_Inner2 func_801F10C8_Struct_Inner2__playerFireShot_956cc63a
+#define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot_956cc63a
+#define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot_956cc63a
+#define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot_956cc63a
 #define playerFireShot_In playerFireShot_In__playerFireShot_956cc63a
 #define playerFireShot_Obj playerFireShot_Obj__playerFireShot_956cc63a
 #define playerFireShot_Struct playerFireShot_Struct__playerFireShot_956cc63a
 #define playerFireShot_Tab playerFireShot_Tab__playerFireShot_956cc63a
 #define playerShotSpawn playerShotSpawn__playerFireShot_956cc63a
 #define G (*(playerMoveAim_StructGlobal *)&D_801BBBF0)
-typedef struct func_801F10C8_Struct_Inner2 {
+typedef struct playerTestFlag20Or880_Struct_Inner2 {
     u8 pad0[0x4];
     u16 unk4;
-} func_801F10C8_Struct_Inner2;
-typedef struct func_801F10C8_Struct_Inner {
+} playerTestFlag20Or880_Struct_Inner2;
+typedef struct playerTestFlag20Or880_Struct_Inner {
     u8 pad0[0x68];
-    func_801F10C8_Struct_Inner2 *unk68;
-} func_801F10C8_Struct_Inner;
-typedef struct func_801F10C8_Struct {
+    playerTestFlag20Or880_Struct_Inner2 *unk68;
+} playerTestFlag20Or880_Struct_Inner;
+typedef struct playerTestFlag20Or880_Struct {
     u8 pad0[0xDC];
-    func_801F10C8_Struct_Inner *unkDC;
+    playerTestFlag20Or880_Struct_Inner *unkDC;
     u8 pad1[0xEF0 - 0xE0];
     u16 unkEF0;
-} func_801F10C8_Struct;
-extern func_801F10C8_Struct D_801BBBF0;
+} playerTestFlag20Or880_Struct;
+extern playerTestFlag20Or880_Struct D_801BBBF0;
 
 
 typedef struct playerFireShot_Tab { f32 f[4][3]; } playerFireShot_Tab;
@@ -8590,9 +8590,9 @@ end:
 #undef D_80216C50
 #undef D_80216C80
 #undef func_801518D4
-#undef func_801F10C8_Struct
-#undef func_801F10C8_Struct_Inner
-#undef func_801F10C8_Struct_Inner2
+#undef playerTestFlag20Or880_Struct
+#undef playerTestFlag20Or880_Struct_Inner
+#undef playerTestFlag20Or880_Struct_Inner2
 #undef playerFireShot_In
 #undef playerFireShot_Obj
 #undef playerFireShot_Struct
@@ -8603,28 +8603,28 @@ end:
 #define D_80216C80 D_80216C80__playerFireShot
 #define G ((playerFireShot_Struct *)&D_801BBBF0)
 #define func_801518D4 func_801518D4__playerFireShot
-#define func_801F10C8_Struct func_801F10C8_Struct__playerFireShot
-#define func_801F10C8_Struct_Inner func_801F10C8_Struct_Inner__playerFireShot
-#define func_801F10C8_Struct_Inner2 func_801F10C8_Struct_Inner2__playerFireShot
+#define playerTestFlag20Or880_Struct playerTestFlag20Or880_Struct__playerFireShot
+#define playerTestFlag20Or880_Struct_Inner playerTestFlag20Or880_Struct_Inner__playerFireShot
+#define playerTestFlag20Or880_Struct_Inner2 playerTestFlag20Or880_Struct_Inner2__playerFireShot
 #define playerShotSpawn playerShotSpawn__playerFireShot
 #undef G
 #undef D_801BBBF0
 #undef D_80216C50
 #undef D_80216C80
 #undef func_801518D4
-#undef func_801F10C8_Struct
-#undef func_801F10C8_Struct_Inner
-#undef func_801F10C8_Struct_Inner2
+#undef playerTestFlag20Or880_Struct
+#undef playerTestFlag20Or880_Struct_Inner
+#undef playerTestFlag20Or880_Struct_Inner2
 #undef playerShotSpawn
 
 #define func_801C5A1C func_801C5A1C__playerRideFloorObject
-#define func_80247294 func_80247294__playerRideFloorObject
+#define obj099GetFloorMove obj099GetFloorMove__playerRideFloorObject
 
 typedef struct playerRideFloorObject_Vec { u8 pad[4]; f32 x; f32 y; f32 z; } playerRideFloorObject_Vec;
 typedef struct playerRideFloorObject_Obj { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } playerRideFloorObject_Obj;
 typedef struct playerRideFloorObject_Buf { u8 pad[0xC]; s16 unkC; s16 unkE; f32 unk10; } playerRideFloorObject_Buf;
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern void func_80247294(s32, void *);
+extern void obj099GetFloorMove(s32, void *);
 
 #define V (*(playerRideFloorObject_Vec **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C))
 s32 playerRideFloorObject(void) {
@@ -8634,7 +8634,7 @@ s32 playerRideFloorObject(void) {
 
     o = (playerRideFloorObject_Obj *)D_801BBBF0.unkDC;
     if (func_801C5A1C(V->x, V->y + 2.0, V->z, V->x, V->y - 2.0, V->z) != 0 && ((u8 *)&D_801BBBF0)[0x35A] == 0x25) {
-        func_80247294(*(s32 *)((u8 *)&D_801BBBF0 + 0x38C), &sp3C);
+        obj099GetFloorMove(*(s32 *)((u8 *)&D_801BBBF0 + 0x38C), &sp3C);
         o->unk40 = -func_8001EAD0(sp3C.unkC) * sp3C.unk10;
         o->unk44 = 0.0f;
         o->unk48 = -func_8001EB64(sp3C.unkC) * sp3C.unk10;
@@ -8647,7 +8647,7 @@ s32 playerRideFloorObject(void) {
 }
 #undef V
 #undef func_801C5A1C
-#undef func_80247294
+#undef obj099GetFloorMove
 
 
 

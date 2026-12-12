@@ -1,0 +1,13 @@
+#include "context.h"
+extern void demoLightSetDir(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 D_801EA4BC;
+
+void demo13LightSweep(void)
+{
+  demoLightSetDir(0, *(((s8 *) (&D_801EA4BC)) + 3), 0, 0);
+  ;
+  if ((D_801EA4BC += 4) >= 0x70)
+  {
+    D_801EA4BC = 0x10;
+  }
+}

@@ -324,7 +324,7 @@ extern u8 D_80175D8C;
 extern u8 D_80175D90;
 extern u8 D_80175D94;
 
-void func_80129F70(void) {
+void fxResetStateBytes(void) {
     D_80175D78 = 0xFF;
     D_80175D7C = 0xFF;
     D_80175D80 = 0xFF;

@@ -53,8 +53,8 @@ extern s32 demo02Actor2F148IsBlending(void);
 extern s32 demo02Actor2F148IsMotionEnded(void);
 extern void demo02Actor2F148SetUseKind2F(s32);
 extern s32 demo02Actor2F148IsFadeDone(void);
-extern s32 func_801E2E34();
-extern s32 func_801E45B8();
+extern s32 demo18AmbientPulse();
+extern s32 demo18MeshPart2AlphaPulse();
 extern s32 demoTalkUpdate(void);
 extern s32 func_8038D850;
 extern u64 demoTimerGetMicros(s32, s32);
@@ -646,7 +646,7 @@ s32 demo18Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
 
 
 
-s32 func_801E2E34(void)
+s32 demo18AmbientPulse(void)
 {
     f32 t;
     s32 v;
@@ -689,113 +689,113 @@ s32 demo18Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act2
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act2
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act2(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x3;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act3
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act3
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act3(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x4;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act4
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act4
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act4(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x5;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act5
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act5
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act5(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x6;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act6
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act6
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act6(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x7;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act7
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act7
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act7(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x8;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act8
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act8
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act8(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0x9;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act9
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act9
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act9(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0xA;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act10
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act10
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act10(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0xB;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act11
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act11
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act11(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0xC;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act12
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act12
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act12(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0xD;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
-#define func_801E2E34 func_801E2E34__demo18Cut0Task1Thread0Act13
-extern s32 func_801E2E34();
+#define demo18AmbientPulse demo18AmbientPulse__demo18Cut0Task1Thread0Act13
+extern s32 demo18AmbientPulse();
 
 s32 demo18Cut0Task1Thread0Act13(s32 arg0, s32 arg1) {
-    func_801E2E34();
+    demo18AmbientPulse();
     return 0xD;
 }
-#undef func_801E2E34
+#undef demo18AmbientPulse
 
 
 typedef struct demo18Cut0Task1Thread1Act0_Struct {
@@ -1519,10 +1519,10 @@ s32 demo18Cut0Task3Thread2Act0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#define D_8038D8D0 D_8038D8D0__func_801E45B8
-#define demo18Cut0Task3Thread7Act5_Leaf demo18Cut0Task3Thread7Act5_Leaf__func_801E45B8
-#define demo18Cut0Task3Thread7Act5_Mid demo18Cut0Task3Thread7Act5_Mid__func_801E45B8
-#define demo18Cut0Task3Thread7Act5_Obj demo18Cut0Task3Thread7Act5_Obj__func_801E45B8
+#define D_8038D8D0 D_8038D8D0__demo18MeshPart2AlphaPulse
+#define demo18Cut0Task3Thread7Act5_Leaf demo18Cut0Task3Thread7Act5_Leaf__demo18MeshPart2AlphaPulse
+#define demo18Cut0Task3Thread7Act5_Mid demo18Cut0Task3Thread7Act5_Mid__demo18MeshPart2AlphaPulse
+#define demo18Cut0Task3Thread7Act5_Obj demo18Cut0Task3Thread7Act5_Obj__demo18MeshPart2AlphaPulse
 extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
 struct demo18Cut0Task3Thread7Act5_Leaf {
     u8 pad0[0x4];
@@ -1547,20 +1547,20 @@ struct demo18Cut0Task3Thread7Act5_Obj {
     struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 
-struct func_801E45B8_StructLeaf {
+struct demo18MeshPart2AlphaPulse_StructLeaf {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_801E45B8_StructMid {
+struct demo18MeshPart2AlphaPulse_StructMid {
     u8 pad[0x30];
-    struct func_801E45B8_StructLeaf *unk30;
+    struct demo18MeshPart2AlphaPulse_StructLeaf *unk30;
 };
-struct func_801E45B8_StructRoot {
+struct demo18MeshPart2AlphaPulse_StructRoot {
     u8 pad[8];
-    struct func_801E45B8_StructMid *unk8;
+    struct demo18MeshPart2AlphaPulse_StructMid *unk8;
 };
 
-s32 func_801E45B8(void) {
+s32 demo18MeshPart2AlphaPulse(void) {
     s32 temp_v1;
     s32 var_v0;
     f32 scale;
@@ -1572,7 +1572,7 @@ s32 func_801E45B8(void) {
     }
     scale = 255.0f;
     scale *= (f32)var_v0 / 30.0f;
-    ((struct func_801E45B8_StructRoot *)D_8038D8D0)->unk8->unk30->unk4B = (u32)scale;
+    ((struct demo18MeshPart2AlphaPulse_StructRoot *)D_8038D8D0)->unk8->unk30->unk4B = (u32)scale;
     temp_v1 = ++D_801ECB94;
     if (temp_v1 >= 30) {
         if (D_801ECB90 != 0) {
@@ -1596,113 +1596,113 @@ s32 demo18Cut0Task3Thread2Act1(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act2
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act2
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act2(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x3;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act3
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act3
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act3(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x4;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act4
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act4
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act4(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x5;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act5
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act5
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act5(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x6;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act6
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act6
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act6(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x7;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act7
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act7
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act7(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x8;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act8
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act8
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act8(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0x9;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act9
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act9
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act9(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0xA;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act10
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act10
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act10(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0xB;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act11
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act11
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act11(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0xC;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act12
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act12
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act12(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0xD;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
-#define func_801E45B8 func_801E45B8__demo18Cut0Task3Thread2Act13
-extern s32 func_801E45B8();
+#define demo18MeshPart2AlphaPulse demo18MeshPart2AlphaPulse__demo18Cut0Task3Thread2Act13
+extern s32 demo18MeshPart2AlphaPulse();
 
 s32 demo18Cut0Task3Thread2Act13(s32 arg0, s32 arg1) {
-    func_801E45B8();
+    demo18MeshPart2AlphaPulse();
     return 0xD;
 }
-#undef func_801E45B8
+#undef demo18MeshPart2AlphaPulse
 
 
 
